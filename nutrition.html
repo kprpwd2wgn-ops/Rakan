@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ميزان غذائي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+/* Layout: one narrow column (phone first), three tabs on a bottom bar: what I ate, the result, suggestions */
+:root{
+  --bg:#EDF3EF; --card:#FFFFFF; --ink:#15261E; --soft:#5A6D63; --line:#D5E1DA;
+  --leaf:#1D7C53; --leaf2:#DCEFE4; --pome:#C2364F; --pome2:#F8E0E5;
+  --amber:#B87A0C; --amber2:#FAEDD2; --shade:rgba(20,40,30,.08);
+  --font-d:'Reem Kufi','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1713; --card:#16231D; --ink:#E4EFE8; --soft:#9BB0A5; --line:#27382F;
+  --leaf:#4CC28A; --leaf2:#163A29; --pome:#F06F88; --pome2:#43202A;
+  --amber:#EFB54C; --amber2:#3B2D12; --shade:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1713; --card:#16231D; --ink:#E4EFE8; --soft:#9BB0A5; --line:#27382F;
+  --leaf:#4CC28A; --leaf2:#163A29; --pome:#F06F88; --pome2:#43202A;
+  --amber:#EFB54C; --amber2:#3B2D12; --shade:rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-d);font-weight:700;margin:0;text-wrap:balance;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{display:flex;align-items:center;gap:12px;padding-block:18px 10px}
+header.top svg{width:58px;height:58px;flex:none}
+header.top h1{font-size:1.7rem;color:var(--leaf)}
+header.top p{margin:0;color:var(--soft);font-size:.88rem}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-block:12px}
+.label{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* profile */
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.stepper button{border:0;background:transparent;width:42px;height:44px;font-size:1.3rem;font-weight:700;color:var(--leaf)}
+.stepper input{flex:1;min-width:0;width:100%;border:0;background:transparent;text-align:center;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{display:none}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;background:transparent;height:44px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--leaf);color:#fff}
+.note{font-size:.82rem;color:var(--soft);margin:8px 0 0}
+
+/* example banner */
+.banner{display:flex;gap:10px;align-items:center;background:var(--amber2);color:var(--ink);border-radius:14px;padding:10px 12px;margin-block:12px;font-size:.9rem}
+.banner b{color:var(--amber)}
+.banner button{margin-inline-start:auto;border:0;background:var(--amber);color:#fff;border-radius:10px;padding:6px 12px;font-weight:600;white-space:nowrap}
+
+/* food picker */
+.search{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--soft)}
+.chip[aria-pressed="true"]{border-color:var(--leaf);background:var(--leaf2);color:var(--leaf);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px;max-height:330px;overflow-y:auto;padding:2px}
+.tile{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.tile:active{transform:scale(.96)}
+.tile .e{font-size:1.7rem;line-height:1.2}
+.tile .n{font-size:.8rem;font-weight:600;line-height:1.3}
+.tile .p{font-size:.7rem;color:var(--soft)}
+
+/* log */
+.meal{margin-top:14px}
+.meal h3{font-size:1rem;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:4px}
+.meal h3 span{font-family:var(--font-b);font-size:.8rem;color:var(--soft);font-weight:500}
+.item{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+.item .e{font-size:1.4rem;width:32px;text-align:center}
+.item .t{flex:1;min-width:0;border:0;background:transparent;text-align:start;padding:0}
+.item .t b{display:block;font-size:.95rem}
+.item .t small{color:var(--soft)}
+.item .x{border:0;background:var(--pome2);color:var(--pome);width:32px;height:32px;border-radius:10px;font-size:1.1rem;font-weight:700}
+.empty{color:var(--soft);font-size:.88rem;padding:6px 2px}
+.bigbtn{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:var(--leaf);color:#fff;font-family:var(--font-d);font-size:1.15rem;margin-top:14px}
+.ghost{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 14px;color:var(--soft);font-weight:600}
+.ghost.warn{border-color:var(--pome);color:var(--pome)}
+
+/* result */
+.score{display:flex;align-items:center;gap:14px}
+.score svg.m{width:84px;height:84px;flex:none}
+.score .big{font-family:var(--font-d);font-size:2.4rem;line-height:1;color:var(--leaf)}
+.score p{margin:4px 0 0;font-size:.92rem}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+.nut{padding:10px 0;border-bottom:1px solid var(--line)}
+.nut:last-child{border-bottom:0}
+.nut .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nut .nm{font-weight:600}
+.nut .am{font-size:.8rem;color:var(--soft);white-space:nowrap}
+.bar{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:5px}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 9px;margin-inline-start:6px}
+.s-ok{--c:var(--leaf);--c2:var(--leaf2)} .s-near{--c:var(--amber);--c2:var(--amber2)} .s-low,.s-high{--c:var(--pome);--c2:var(--pome2)}
+.pill{background:var(--c2);color:var(--c)} .bar i{background:var(--c)}
+.sec{font-size:1.15rem;margin-top:4px}
+
+/* tips */
+.tip h3{font-size:1.1rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tip .why{margin:4px 0 8px;color:var(--soft);font-size:.9rem}
+.tip ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tip li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:7px 10px}
+.tip li .e{font-size:1.3rem}
+.tip li div{flex:1;min-width:0;font-size:.88rem}
+.tip li small{color:var(--soft)}
+.tip li button{border:0;background:var(--leaf);color:#fff;border-radius:9px;padding:4px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.tip .how{margin:10px 0 0;font-size:.88rem;border-inline-start:3px solid var(--c);padding-inline-start:10px}
+.fine{font-size:.78rem;color:var(--soft);margin:16px 4px}
+
+/* bottom nav */
+nav.tabs{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);
+  padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+nav.tabs div{max-width:560px;margin:0 auto;display:flex;gap:8px}
+nav.tabs button{flex:1;border:0;background:transparent;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--soft);font-weight:600}
+nav.tabs button b{font-size:1.25rem;line-height:1.3}
+nav.tabs button[aria-selected="true"]{background:var(--leaf2);color:var(--leaf)}
+nav.tabs .dot{display:inline-block;min-width:18px;border-radius:9px;background:var(--pome);color:#fff;font-size:.68rem;padding:0 5px;margin-inline-start:3px}
+
+/* sheet */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;
+  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  box-shadow:0 -8px 30px var(--shade);animation:up .22s ease-out;max-height:92vh;overflow-y:auto}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet .hd{display:flex;align-items:center;gap:12px}
+.sheet .hd .e{font-size:2.6rem}
+.sheet .hd h2{font-size:1.35rem}
+.qty{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.preview{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;text-align:center}
+.preview div{background:var(--bg);border-radius:12px;padding:8px 2px}
+.preview b{display:block;font-size:1.05rem}
+.preview small{font-size:.72rem;color:var(--soft)}
+.sheet .acts{display:flex;gap:10px;margin-top:16px}
+.sheet .acts .bigbtn{margin:0;flex:2}
+.sheet .acts .ghost{flex:1}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <svg id="logo" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div>
+      <h1>ميزان غذائي</h1>
+      <p>اكتب العمر وما أكلت اليوم، وأحسب لك البروتين والفيتامينات والمعادن.</p>
+    </div>
+  </header>
+
+  <section id="v-eat">
+    <div class="card">
+      <div class="profile">
+        <div class="field">
+          <span class="label">العمر (بالسنوات)</span>
+          <div class="stepper">
+            <button id="age-dn" aria-label="أنقص العمر">−</button>
+            <input id="age" type="number" inputmode="numeric" min="1" max="100" aria-label="العمر">
+            <button id="age-up" aria-label="زد العمر">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">الجنس</span>
+          <div class="seg" id="sex">
+            <button data-v="m" aria-pressed="false">ذكر</button>
+            <button data-v="f" aria-pressed="false">أنثى</button>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="need-note"></p>
+    </div>
+
+    <div class="banner" id="example" hidden>
+      <span>هذا <b>يوم تجريبي</b> لتشاهد كيف تعمل الحاسبة.</span>
+      <button id="clear-example">امسحه وابدأ</button>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">أضف ما أكلت</h2>
+      <input class="search" id="q" type="search" placeholder="ابحث: تمر، حليب، كبسة…" style="margin-top:10px">
+      <div class="chips" id="cats"></div>
+      <div class="grid" id="foods"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 class="sec">أكلي اليوم</h2>
+        <button class="ghost" id="new-day">يوم جديد</button>
+      </div>
+      <div id="log"></div>
+      <button class="bigbtn" id="go-result">احسب النتيجة</button>
+    </div>
+  </section>
+
+  <section id="v-res" hidden></section>
+  <section id="v-tips" hidden></section>
+
+  <p class="fine">الأرقام تقريبية، محسوبة من جداول غذائية عامة وحاجات يومية حسب العمر والجنس. الحاسبة للتوعية ولا تغني عن الطبيب أو أخصائي التغذية، وخصوصًا قبل أي مكمّل غذائي للأطفال.</p>
+</main>
+
+<nav class="tabs"><div role="tablist">
+  <button role="tab" data-v="eat" aria-selected="true"><b>🍽️</b>أكلي</button>
+  <button role="tab" data-v="res" aria-selected="false"><b>📊</b>النتيجة</button>
+  <button role="tab" data-v="tips" aria-selected="false"><b>💡</b><span>اقتراحات<span class="dot" id="tip-dot" hidden></span></span></button>
+</div></nav>
+
+<div class="shade" id="shade" hidden></div>
+
+<script>
+'use strict';
+/* ---------- nutrients ---------- */
+// every food row lists these per 100 g, in this order
+const KEYS=['kcal','pro','carb','fat','fib','A','C','D','E','K','B1','B2','B3','B6','B12','fol','ca','fe','mg','zn','k','na'];
+const IX=Object.fromEntries(KEYS.map((k,i)=>[k,i]));
+const NUT={
+ kcal:{n:'السعرات',u:'سعرة'},
+ pro:{n:'البروتين',u:'غ',why:'يبني العضلات ويساعد على النمو والشبع.',how:'اجعل في كل وجبة مصدر بروتين: بيض أو لبن أو دجاج أو سمك أو فول وحمص وعدس.'},
+ carb:{n:'الكربوهيدرات',u:'غ'}, fat:{n:'الدهون',u:'غ'},
+ fib:{n:'الألياف',u:'غ',why:'تريح الهضم وتمنع الإمساك وتشبع وقتًا أطول.',how:'اختر الخبز الأسمر والشوفان، وأكثر من الخضار والبقول، وكل الفاكهة بقشرها.'},
+ A:{n:'فيتامين أ (A)',u:'ميكروغرام',why:'للنظر في الضوء الخافت والمناعة وصحة الجلد.',how:'الخضار البرتقالية والورقية الداكنة: جزر، سبانخ، خس، مانجو، فلفل ملوّن.'},
+ C:{n:'فيتامين ج (C)',u:'ملغ',why:'يقوي المناعة ويساعد الجسم على امتصاص الحديد.',how:'فاكهة أو خضار طازجة كل يوم. الطبخ الطويل يتلف جزءًا منه، فالنيء أفضل.'},
+ D:{n:'فيتامين د (D)',u:'ميكروغرام',why:'للعظام والأسنان والعضلات والمناعة.',how:'قليل جدًا في الأكل، وأكثره من الشمس: ١٠ إلى ١٥ دقيقة على الذراعين والوجه في الصباح الباكر أو العصر. نقصه شائع في الخليج، فاسأل الطبيب عن فحصه وعن نقط أو حبوب فيتامين د.'},
+ E:{n:'فيتامين هـ (E)',u:'ملغ',why:'يحمي خلايا الجسم.',how:'حفنة لوز، أو ملعقة طحينة، أو زيت زيتون على السلطة.'},
+ K:{n:'فيتامين ك (K)',u:'ميكروغرام',why:'يساعد الدم على التجلط عند الجروح، ويقوي العظام.',how:'الخضار الورقية: خس، سبانخ، بروكلي، بقدونس في التبولة.'},
+ B1:{n:'فيتامين ب١ (B1)',u:'ملغ',why:'يحوّل الأكل إلى طاقة.',how:'الشوفان والخبز الأسمر والبقول والمكسرات.'},
+ B2:{n:'فيتامين ب٢ (B2)',u:'ملغ',why:'للطاقة وصحة الجلد والعين.',how:'الحليب واللبن والبيض واللوز.'},
+ B3:{n:'فيتامين ب٣ (B3)',u:'ملغ',why:'للطاقة وصحة الأعصاب.',how:'الدجاج والتونة والفول السوداني.'},
+ B6:{n:'فيتامين ب٦ (B6)',u:'ملغ',why:'للدماغ والمناعة.',how:'الموز والدجاج والحمص والبطاطس والسمك.'},
+ B12:{n:'فيتامين ب١٢ (B12)',u:'ميكروغرام',why:'للدم والأعصاب. لا يوجد إلا في الأطعمة الحيوانية.',how:'لحم أو سمك أو بيض أو حليب. إن كان الأكل نباتيًا أغلب الوقت فاسأل الطبيب عن مكمّل.'},
+ fol:{n:'الفولات (حمض الفوليك)',u:'ميكروغرام',why:'لبناء خلايا جديدة وتكوين الدم.',how:'العدس والحمص والفول، والسبانخ والخس، والخبز المدعّم.'},
+ ca:{n:'الكالسيوم',u:'ملغ',why:'لبناء العظام والأسنان، وأهم ما يكون في سن النمو.',how:'من حصتين إلى ثلاث حصص ألبان كل يوم: كوب حليب، علبة زبادي، كوب لبن، قطعة جبن.'},
+ fe:{n:'الحديد',u:'ملغ',why:'ينقل الأكسجين في الدم. نقصه يسبب التعب وقلة التركيز.',how:'كل معه مصدر فيتامين C (برتقال، طماطم، فلفل) ليمتصه الجسم أكثر، وأبعد الشاي ساعة عن الوجبة.'},
+ mg:{n:'المغنيسيوم',u:'ملغ',why:'للعضلات والأعصاب والنوم الهادئ.',how:'المكسرات والشوفان والبقول والخضار الورقية والتمر.'},
+ zn:{n:'الزنك',u:'ملغ',why:'للنمو والمناعة والتئام الجروح.',how:'اللحم الأحمر والكاجو والحمص والشوفان والجبن.'},
+ k:{n:'البوتاسيوم',u:'ملغ',why:'لضغط الدم وعمل العضلات والقلب.',how:'الخضار والفواكه: موز، تمر، بطاطس مسلوقة، أفوكادو، طماطم.'},
+ na:{n:'الصوديوم (الملح)',u:'ملغ',max:true,why:'كثرته ترفع ضغط الدم مع الوقت.',how:'قلّل الشيبس والمعلبات والجبن المالح والوجبات السريعة، وتذوّق الطعام قبل أن تزيد الملح.'},
+};
+const GROUPS=[['الأساسيات',['pro','fib']],['الفيتامينات',['A','C','D','E','K','B1','B2','B3','B6','B12','fol']],['المعادن',['ca','fe','mg','zn','k','na']]];
+const SCORED=['pro','fib','A','C','D','E','K','B1','B2','B3','B6','B12','fol','ca','fe','mg','zn','k'];
+
+/* daily needs (RDA or AI, US/Canada DRI) by age group:
+   1-3, 4-8, 9-13, 14-18, 19-30, 31-50, 51-70, 71+ ; [male, female] where they differ */
+const NEED={
+ kcal:[1000,1400,[1800,1600],[2400,1900],[2600,2000],[2400,1900],[2200,1700],[2000,1600]],
+ pro:[13,19,34,[52,46],[56,46],[56,46],[56,46],[56,46]],
+ fib:[19,25,[31,26],[38,26],[38,25],[38,25],[30,21],[30,21]],
+ A:[300,400,600,[900,700],[900,700],[900,700],[900,700],[900,700]],
+ C:[15,25,45,[75,65],[90,75],[90,75],[90,75],[90,75]],
+ D:[15,15,15,15,15,15,15,20],
+ E:[6,7,11,15,15,15,15,15],
+ K:[30,55,60,75,[120,90],[120,90],[120,90],[120,90]],
+ B1:[0.5,0.6,0.9,[1.2,1],[1.2,1.1],[1.2,1.1],[1.2,1.1],[1.2,1.1]],
+ B2:[0.5,0.6,0.9,[1.3,1],[1.3,1.1],[1.3,1.1],[1.3,1.1],[1.3,1.1]],
+ B3:[6,8,12,[16,14],[16,14],[16,14],[16,14],[16,14]],
+ B6:[0.5,0.6,1,[1.3,1.2],1.3,1.3,[1.7,1.5],[1.7,1.5]],
+ B12:[0.9,1.2,1.8,2.4,2.4,2.4,2.4,2.4],
+ fol:[150,200,300,400,400,400,400,400],
+ ca:[700,1000,1300,1300,1000,1000,[1000,1200],1200],
+ fe:[7,10,8,[11,15],[8,18],[8,18],8,8],
+ mg:[80,130,240,[410,360],[400,310],[420,320],[420,320],[420,320]],
+ zn:[3,5,8,[11,9],[11,8],[11,8],[11,8],[11,8]],
+ k:[2000,2300,[2500,2300],[3000,2300],[3400,2600],[3400,2600],[3400,2600],[3400,2600]],
+ na:[1200,1500,1800,2300,2300,2300,2300,2300],
+};
+const AGES=['من ١ إلى ٣ سنوات','من ٤ إلى ٨ سنوات','من ٩ إلى ١٣ سنة','من ١٤ إلى ١٨ سنة','من ١٩ إلى ٣٠ سنة','من ٣١ إلى ٥٠ سنة','من ٥١ إلى ٧٠ سنة','٧١ سنة فأكثر'];
+const ageGroup=a=>a<4?0:a<9?1:a<14?2:a<19?3:a<31?4:a<51?5:a<71?6:7;
+
+/* ---------- foods: name | emoji | category | portion | portion grams | values per 100 g | j = not suggested ---------- */
+const CATS=[['all','الكل'],['grain','خبز ونشويات'],['protein','لحوم وبيض وبقول'],['dairy','ألبان'],['veg','خضار'],['fruit','فواكه'],['nuts','مكسرات'],['dish','أطباق'],['sweet','حلويات وسناك'],['drink','مشروبات'],['fat','زيوت']];
+const ROWS=`
+خبز أبيض (توست)|🍞|grain|شريحة|28|266,8.9,49,3.3,2.7,0,0,0,0.2,0.2,0.47,0.3,4.5,0.08,0,110,150,3.6,23,0.7,100,490
+خبز بر أسمر|🍞|grain|شريحة|32|252,12.5,43,3.5,6,0,0,0,0.35,7.8,0.4,0.16,4.4,0.2,0,42,125,2.5,75,1.8,250,450
+خبز عربي (بيتا)|🫓|grain|رغيف|60|275,9.1,55.7,1.2,2.2,0,0,0,0.3,0.2,0.6,0.33,4.6,0.03,0,107,86,2.6,26,0.8,120,536
+تميس|🫓|grain|قطعة|100|290,8.5,52,5,2.4,0,0,0,0.5,1,0.45,0.25,4,0.05,0,60,40,2.2,25,0.8,110,520
+رز أبيض مطبوخ|🍚|grain|كوب|158|130,2.7,28,0.3,0.4,0,0,0,0.04,0,0.07,0.02,1.2,0.09,0,20,10,0.4,12,0.5,35,1
+رز بني مطبوخ|🍚|grain|كوب|195|112,2.3,23.5,0.8,1.8,0,0,0,0.03,0.2,0.1,0.01,1.5,0.15,0,4,10,0.4,43,0.6,43,5
+معكرونة مطبوخة|🍝|grain|كوب|140|158,5.8,31,0.9,1.8,0,0,0,0.06,0.1,0.27,0.14,1.7,0.05,0,70,7,1.3,18,0.5,44,1
+شوفان|🥣|grain|نصف كوب|40|379,13,68,6.5,10,0,0,0,0.4,2,0.46,0.16,1.1,0.1,0,32,52,4.3,138,3.6,362,6
+كورن فليكس مدعّم|🥣|grain|كوب|30|357,7.5,84,0.4,3.3,450,20,3,0.1,0,1.2,1.4,16,1.7,5,333,5,28,39,0.2,168,729
+بطاطس مسلوقة|🥔|grain|حبة|150|87,1.9,20,0.1,1.8,0,13,0,0.01,2,0.1,0.02,1.4,0.3,0,10,5,0.3,22,0.3,380,4
+بطاطس مقلية|🍟|grain|علبة وسط|117|312,3.4,41,15,3.8,0,4.7,0,1.9,16,0.17,0.03,2.4,0.37,0,30,18,0.8,35,0.5,580,210|j
+كرواسون|🥐|grain|حبة|57|406,8.2,46,21,2.6,200,0.2,0.2,0.8,2,0.39,0.24,2.2,0.06,0.16,88,37,2,16,0.8,118,470|j
+صدر دجاج مشوي|🍗|protein|قطعة|120|165,31,0,3.6,0,9,0,0.1,0.3,0,0.07,0.11,13.7,0.6,0.34,4,15,1,29,1,256,74
+دجاج مقلي (بروستد)|🍗|protein|قطعة|130|260,22,9,15,0.4,20,0,0.2,1.5,5,0.1,0.18,7,0.35,0.3,15,20,1.3,22,1.8,220,480|j
+لحم غنم مطبوخ|🍖|protein|قطعة|100|294,25,0,21,0,0,0,0.1,0.14,4,0.1,0.25,6.7,0.13,2.6,18,17,1.9,23,4.5,310,72
+لحم مفروم مطبوخ|🥩|protein|نصف كوب|85|250,26,0,15,0,0,0,0.1,0.4,1.5,0.05,0.18,5.4,0.35,2.6,9,18,2.6,21,6,330,75
+كبدة مطبوخة|🥘|protein|صحن صغير|85|175,27,5,4.7,0,7740,1.9,1.2,0.5,3,0.18,2.8,17.5,1,70.6,253,6,6.5,21,5.3,351,79|j
+سمك أبيض مشوي (هامور)|🐟|protein|قطعة|150|105,23,0,0.9,0,14,1,1,0.8,0.1,0.08,0.08,2.5,0.28,1,8,14,0.5,42,0.6,440,78
+سلمون|🐟|protein|قطعة|120|206,22,0,12,0,15,0,11,1.1,0.5,0.34,0.14,8,0.65,2.8,34,15,0.3,30,0.4,384,61
+تونة معلبة|🐟|protein|علبة صغيرة|85|116,26,0,0.8,0,17,0,1.7,0.3,0,0.03,0.08,13,0.35,2.5,4,11,1.5,27,0.8,237,247
+بيضة مسلوقة|🥚|protein|بيضة|50|155,12.6,1.1,10.6,0,149,0,2.2,1,0.3,0.07,0.51,0.06,0.12,1.1,44,50,1.2,10,1.05,126,124
+بيض مقلي أو أومليت|🍳|protein|بيضة|55|196,13.6,0.8,14.8,0,160,0,2.2,1.3,4,0.07,0.5,0.08,0.17,1,47,57,1.9,13,1.2,152,207
+فول مدمس|🫘|protein|صحن|200|125,7.6,19.6,2.4,5.4,1,0.3,0,0.5,2.9,0.1,0.09,0.7,0.07,0,104,36,1.5,43,1,268,240
+حمص بالطحينة|🥣|protein|نصف كوب|120|166,7.9,14.3,9.6,6,1,0,0,0.75,3,0.18,0.06,0.6,0.2,0,83,38,2.4,71,1.8,228,379
+حمص حب مطبوخ|🫘|protein|نصف كوب|82|164,8.9,27,2.6,7.6,1,1.3,0,0.35,4,0.12,0.06,0.5,0.14,0,172,49,2.9,48,1.5,291,7
+فاصوليا حمراء مطبوخة|🫘|protein|نصف كوب|90|127,8.7,22.8,0.5,6.4,0,1.2,0,0.03,8.4,0.16,0.06,0.6,0.12,0,130,35,2.2,45,1,405,2
+فلافل|🧆|protein|حبة|17|333,13.3,31.8,17.8,4.9,1,1.6,0,2,10,0.15,0.17,1,0.13,0,104,54,3.4,82,1.5,585,294
+حليب كامل الدسم|🥛|dairy|كوب|244|61,3.2,4.8,3.3,0,46,0,1,0.07,0.3,0.04,0.17,0.09,0.04,0.45,5,113,0.03,10,0.4,132,43
+حليب قليل الدسم|🥛|dairy|كوب|244|42,3.4,5,1,0,55,0,1.1,0.01,0.1,0.04,0.18,0.09,0.04,0.47,5,125,0.03,11,0.4,150,44
+لبن (روب)|🥛|dairy|كوب|240|45,3.3,4.8,1.5,0,15,0.5,0.1,0.02,0,0.04,0.15,0.1,0.04,0.35,7,120,0.05,11,0.45,150,70
+زبادي|🥣|dairy|علبة|170|61,3.5,4.7,3.3,0,27,0.5,0.1,0.06,0.2,0.03,0.14,0.08,0.03,0.37,7,121,0.05,12,0.6,155,46
+لبنة|🧀|dairy|ملعقتان|30|160,6,4,13,0,90,0,0.2,0.3,1,0.04,0.2,0.1,0.05,0.4,8,150,0.1,12,0.6,160,400
+جبن أبيض (فيتا)|🧀|dairy|قطعة|30|264,14,4,21,0,125,0,0.4,0.2,1.8,0.15,0.84,1,0.42,1.7,32,493,0.65,19,2.9,62,1116
+جبن شيدر|🧀|dairy|شريحة|20|403,25,1.3,33,0,265,0,0.6,0.7,2.4,0.03,0.43,0.06,0.07,1.1,27,710,0.7,27,3.6,76,620
+جبنة مثلثات|🧀|dairy|قطعة|17|250,11,6,20,0,180,0,0.3,0.3,1.5,0.03,0.35,0.1,0.05,0.6,8,400,0.3,18,1.8,200,1100
+خيار|🥒|veg|حبة|100|15,0.65,3.6,0.1,0.5,5,2.8,0,0.03,16.4,0.03,0.03,0.1,0.04,0,7,16,0.3,13,0.2,147,2
+طماطم|🍅|veg|حبة|120|18,0.9,3.9,0.2,1.2,42,13.7,0,0.54,7.9,0.04,0.02,0.6,0.08,0,15,10,0.3,11,0.2,237,5
+خس|🥬|veg|كوب|50|17,1.2,3.3,0.3,2.1,436,4,0,0.13,102,0.07,0.07,0.3,0.07,0,136,33,1,14,0.2,247,8
+جزر|🥕|veg|حبة|60|41,0.9,9.6,0.2,2.8,835,5.9,0,0.66,13.2,0.07,0.06,1,0.14,0,19,33,0.3,12,0.24,320,69
+سبانخ مطبوخة|🥬|veg|نصف كوب|90|23,3,3.8,0.3,2.4,524,9.8,0,2.1,494,0.1,0.24,0.5,0.24,0,146,136,3.6,87,0.76,466,70
+بروكلي|🥦|veg|كوب|90|35,2.4,7.2,0.4,3.3,77,64.9,0,1.45,141,0.06,0.12,0.55,0.2,0,108,40,0.67,21,0.45,293,41
+فلفل رومي ملوّن|🫑|veg|حبة|120|31,1,6,0.3,2.1,157,128,0,1.6,4.9,0.05,0.09,1,0.29,0,46,7,0.4,12,0.25,211,4
+بصل|🧅|veg|حبة|110|40,1.1,9.3,0.1,1.7,0,7.4,0,0.02,0.4,0.05,0.03,0.1,0.12,0,19,23,0.2,10,0.17,146,4
+كوسا مطبوخة|🥒|veg|كوب|180|15,1.1,2.7,0.4,1,10,13,0,0.12,4.2,0.04,0.04,0.4,0.08,0,17,18,0.4,19,0.2,264,3
+باذنجان مطبوخ|🍆|veg|كوب|100|35,0.8,8.7,0.2,2.5,1,1.3,0,0.4,2.9,0.08,0.02,0.6,0.09,0,14,6,0.25,11,0.12,123,1
+ذرة|🌽|veg|كوز|100|96,3.4,21,1.5,2.4,13,5.5,0,0.07,0.4,0.09,0.06,1.7,0.14,0,23,3,0.45,26,0.62,218,1
+سلطة خضار|🥗|veg|صحن|150|60,1,5,4,1.8,150,15,0,0.9,40,0.04,0.04,0.5,0.08,0,40,20,0.5,12,0.2,200,150
+تبولة|🥗|veg|صحن|150|120,2,10,8,2.5,100,25,0,1.4,300,0.06,0.05,0.6,0.1,0,40,35,1.2,20,0.3,230,300
+تمر|🌴|fruit|تمرة|10|282,2.5,75,0.4,8,0,0.4,0,0.05,2.7,0.05,0.07,1.3,0.17,0,19,39,1,43,0.29,656,2
+تفاح|🍎|fruit|حبة|180|52,0.3,13.8,0.2,2.4,3,4.6,0,0.18,2.2,0.02,0.03,0.1,0.04,0,3,6,0.1,5,0.04,107,1
+موز|🍌|fruit|حبة|118|89,1.1,22.8,0.3,2.6,3,8.7,0,0.1,0.5,0.03,0.07,0.67,0.37,0,20,5,0.26,27,0.15,358,1
+برتقال|🍊|fruit|حبة|130|47,0.9,11.8,0.1,2.4,11,53.2,0,0.18,0,0.09,0.04,0.28,0.06,0,30,40,0.1,10,0.07,181,0
+عنب|🍇|fruit|كوب|150|69,0.7,18,0.2,0.9,3,3.2,0,0.19,14.6,0.07,0.07,0.19,0.09,0,2,10,0.36,7,0.07,191,2
+بطيخ|🍉|fruit|شريحة|280|30,0.6,7.6,0.15,0.4,28,8.1,0,0.05,0.1,0.03,0.02,0.18,0.05,0,3,7,0.24,10,0.1,112,1
+فراولة|🍓|fruit|كوب|150|32,0.7,7.7,0.3,2,1,58.8,0,0.29,2.2,0.02,0.02,0.39,0.05,0,24,16,0.41,13,0.14,153,1
+مانجو|🥭|fruit|كوب|165|60,0.8,15,0.4,1.6,54,36.4,0,0.9,4.2,0.03,0.04,0.67,0.12,0,43,11,0.16,10,0.09,168,1
+كيوي|🥝|fruit|حبة|75|61,1.1,14.7,0.5,3,4,92.7,0,1.46,40.3,0.03,0.03,0.34,0.06,0,25,34,0.31,17,0.14,312,3
+رمان|🔴|fruit|نصف حبة|140|83,1.7,18.7,1.2,4,0,10.2,0,0.6,16.4,0.07,0.05,0.29,0.08,0,38,10,0.3,12,0.35,236,3
+أفوكادو|🥑|fruit|نصف حبة|100|160,2,8.5,14.7,6.7,7,10,0,2.07,21,0.07,0.13,1.74,0.26,0,81,12,0.55,29,0.64,485,7
+لوز|🌰|nuts|حفنة|28|579,21,21.6,49.9,12.5,0,0,0,25.6,0,0.2,1.14,3.6,0.14,0,44,269,3.7,270,3.1,733,1
+جوز (عين الجمل)|🌰|nuts|حفنة|28|654,15,13.7,65,6.7,1,1.3,0,0.7,2.7,0.34,0.15,1.1,0.54,0,98,98,2.9,158,3.1,441,2
+فستق|🥜|nuts|حفنة|28|560,20,27.2,45.3,10.6,26,5.6,0,2.86,0,0.87,0.16,1.3,1.7,0,51,105,3.9,121,2.2,1025,1
+كاجو|🥜|nuts|حفنة|28|553,18,30,44,3.3,0,0.5,0,0.9,34,0.42,0.06,1.06,0.42,0,25,37,6.7,292,5.8,660,12
+فول سوداني|🥜|nuts|حفنة|28|567,25.8,16.1,49.2,8.5,0,0,0,8.3,0,0.64,0.13,12,0.35,0,240,92,4.6,168,3.3,705,18
+زبدة فول سوداني|🥜|nuts|ملعقة|16|588,25,20,50,6,0,0,0,9,0.3,0.15,0.19,13.4,0.44,0,49,49,1.7,168,2.5,558,430
+طحينة|🥄|nuts|ملعقة|15|595,17,21,54,9.3,3,0,0,0.25,0,1.22,0.47,5.5,0.15,0,98,140,4.4,95,4.6,414,115
+بذور شيا|🌱|nuts|ملعقة|12|486,16.5,42,30.7,34.4,0,1.6,0,0.5,0,0.62,0.17,8.8,0,0,49,631,7.7,335,4.6,407,16
+كبسة دجاج|🍛|dish|صحن|350|160,9,18,6,0.8,30,2,0.1,0.6,3,0.06,0.07,3,0.15,0.1,8,15,0.8,18,0.8,180,320
+سليق|🍚|dish|صحن|300|140,7,16,5.5,0.3,40,0,0.3,0.2,1,0.05,0.12,2.5,0.12,0.25,5,70,0.4,15,0.6,140,300
+جريش|🥣|dish|صحن|250|100,4,15,3,2.5,20,0,0.1,0.2,0.5,0.07,0.07,1.2,0.07,0.1,10,60,0.8,25,0.7,120,250
+شوربة عدس|🍲|dish|صحن|250|65,4.2,10,1.2,3.5,20,1,0,0.2,1,0.08,0.04,0.5,0.08,0,80,12,1.5,18,0.6,180,280
+ملوخية|🥬|dish|صحن|250|40,2.5,5,1.5,1.5,180,20,0,0.5,100,0.06,0.12,0.6,0.25,0,60,120,2,35,0.5,350,250
+شكشوكة|🍳|dish|صحن|200|110,6.5,5,7,1.2,100,12,1,1.2,8,0.06,0.25,0.6,0.15,0.5,30,35,1.2,13,0.6,230,300
+شاورما دجاج|🌯|dish|ساندويتش|250|210,13,20,9,1.5,10,2,0.1,1,10,0.15,0.12,5,0.3,0.2,40,40,1.5,20,1,220,520|j
+بيتزا بالجبن|🍕|dish|شريحة|107|266,11.4,33,9.7,2.3,60,1,0.2,1.2,3.9,0.39,0.3,4.9,0.07,0.6,110,201,2.5,24,1.3,172,598|j
+برجر|🍔|dish|حبة|110|254,13,29,10,1.7,4,0.5,0.1,0.4,4,0.27,0.24,4.4,0.1,0.9,60,95,2.3,22,2.2,240,500|j
+سمبوسة|🥟|dish|حبة|40|300,8,30,17,2,10,2,0,1.5,10,0.2,0.12,2.5,0.12,0.4,40,25,1.8,18,1,180,400|j
+شوكولاتة بالحليب|🍫|sweet|لوح صغير|40|535,7.7,59.4,29.7,3.4,59,0,0,0.5,5.7,0.11,0.3,0.39,0.04,0.75,11,189,2.35,63,2.3,372,79|j
+شيبس|🥔|sweet|كيس صغير|30|536,7,53,34,4.4,0,10,0,4.9,20,0.14,0.2,4.2,0.3,0,20,24,1.6,67,1.1,1275,525|j
+بسكويت|🍪|sweet|٣ حبات|30|480,6,68,20,2,0,0,0,1.5,6,0.25,0.2,3,0.05,0,70,30,2.5,15,0.5,120,350|j
+كيك|🍰|sweet|قطعة|80|370,5,55,15,1,50,0,0.3,1.5,5,0.15,0.17,1.2,0.04,0.2,40,60,1.5,12,0.4,120,330|j
+آيس كريم|🍦|sweet|كرة|66|207,3.5,24,11,0.7,118,0.6,0.2,0.3,0.3,0.04,0.24,0.1,0.05,0.4,5,128,0.1,14,0.7,199,80|j
+عسل|🍯|sweet|ملعقة|21|304,0.3,82,0,0.2,0,0.5,0,0,0,0,0.04,0.12,0.02,0,2,6,0.42,2,0.22,52,4|j
+سكر|🍬|sweet|ملعقة صغيرة|4|387,0,100,0,0,0,0,0,0,0,0,0.02,0,0,0,0,1,0.05,0,0.01,2,1|j
+عصير برتقال طبيعي|🧃|drink|كوب|250|45,0.7,10.4,0.2,0.2,10,50,0,0.04,0.1,0.09,0.03,0.4,0.04,0,30,11,0.2,11,0.05,200,1
+عصير تفاح|🧃|drink|كوب|250|46,0.1,11.3,0.1,0.2,0,0.9,0,0.02,0,0.02,0.02,0.07,0.02,0,0,8,0.12,5,0.02,101,4|j
+مشروب غازي|🥤|drink|علبة|355|41,0,10.6,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0.02,0,0,2,4|j
+شاي بالسكر|🍵|drink|كوب|200|16,0,4,0,0,0,0,0,0,0,0,0.01,0,0,0,5,0,0.02,3,0.02,37,3|j
+قهوة عربية|☕|drink|فنجان|50|2,0.1,0.3,0,0,0,0,0,0,0,0,0.01,0.2,0,0,1,2,0.01,3,0,49,2|j
+زيت زيتون|🫒|fat|ملعقة|13.5|884,0,0,100,0,0,0,0,14.4,60,0,0,0,0,0,0,1,0.56,0,0,1,2
+زبدة|🧈|fat|ملعقة صغيرة|5|717,0.85,0.06,81,0,684,0,1.5,2.3,7,0.005,0.03,0.04,0,0.17,3,24,0.02,2,0.09,24,11|j`;
+const FOODS=ROWS.trim().split('\n').map(r=>{const [n,e,c,p,g,v,j]=r.split('|');return {n,e,c,p,g:+g,v:v.split(',').map(Number),j:!!j}});
+const FOOD=Object.fromEntries(FOODS.map(f=>[f.n,f]));
+const MEALS=[['b','الفطور'],['l','الغداء'],['d','العشاء'],['s','بين الوجبات']];
+
+/* ---------- state (kept in this browser only) ---------- */
+const SKEY='rakan-nutrition-v1';
+const EXAMPLE={age:9,sex:'m',example:true,items:[
+ {n:'بيضة مسلوقة',g:100,m:'b'},{n:'خبز عربي (بيتا)',g:60,m:'b'},{n:'شاي بالسكر',g:200,m:'b'},
+ {n:'كبسة دجاج',g:350,m:'l'},{n:'سلطة خضار',g:150,m:'l'},{n:'مشروب غازي',g:355,m:'l'},
+ {n:'تمر',g:30,m:'s'},{n:'شيبس',g:30,m:'s'},
+ {n:'جبنة مثلثات',g:34,m:'d'},{n:'خبز أبيض (توست)',g:56,m:'d'}]};
+let S;
+try{S=JSON.parse(localStorage.getItem(SKEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.items))S=JSON.parse(JSON.stringify(EXAMPLE));
+S.items=S.items.filter(it=>FOOD[it.n]);
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+let view='eat',cat='all',query='';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NF={};
+const fmt=(x,d)=>{if(d===undefined)d=Math.abs(x)<10&&x!==0?1:0;return (NF[d]||(NF[d]=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:d,minimumFractionDigits:0}))).format(x)};
+const need=k=>{const v=NEED[k][ageGroup(S.age)];return Array.isArray(v)?v[S.sex==='f'?1:0]:v};
+function totals(items){const t=KEYS.map(()=>0);for(const it of items){const f=FOOD[it.n];f.v.forEach((x,i)=>t[i]+=x*it.g/100)}return Object.fromEntries(KEYS.map((k,i)=>[k,t[i]]))}
+function status(k,pct){if(NUT[k]&&NUT[k].max)return pct>100?'high':'ok';return pct>=80?'ok':pct>=50?'near':'low'}
+const STXT={ok:'ممتاز',near:'قريب',low:'ناقص',high:'زائد'};
+const portionTxt=(f,g)=>{const q=g/f.g;const r=Math.round(q*2)/2;return Math.abs(q-r)<0.01?(r===1?f.p:fmt(r,1)+' × '+f.p):fmt(g,0)+' غ'};
+
+/* mascot: a round leaf-topped fruit whose face follows the score */
+function mascot(mood){
+  const mouth=mood==='happy'?'M38 62 Q50 74 62 62':mood==='ok'?'M40 64 Q50 68 60 64':'M40 67 Q50 59 60 67';
+  const blush=mood==='sad'?'':'<circle cx="31" cy="58" r="5" fill="#F48FA0" opacity=".6"/><circle cx="69" cy="58" r="5" fill="#F48FA0" opacity=".6"/>';
+  return `<path d="M50 20 C46 10 38 8 32 9 C36 16 42 20 50 22 Z" fill="#2E9E62"/>
+  <path d="M50 22 C56 12 66 10 72 12 C67 20 59 23 50 23 Z" fill="#47B877"/>
+  <path d="M50 22 L50 30" stroke="#6B4A2B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="58" r="34" fill="#E8485F"/>
+  <ellipse cx="38" cy="42" rx="9" ry="6" fill="#fff" opacity=".35"/>
+  <circle cx="40" cy="52" r="4.5" fill="#1B1B1B"/><circle cx="60" cy="52" r="4.5" fill="#1B1B1B"/>
+  <circle cx="41.5" cy="50.5" r="1.5" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.5" fill="#fff"/>
+  ${blush}<path d="${mouth}" stroke="#1B1B1B" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+}
+
+/* ---------- eat view ---------- */
+function renderProfile(){
+  $('#age').value=S.age;
+  document.querySelectorAll('#sex button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.sex));
+  $('#need-note').textContent=S.age<1?'هذه الحاسبة للأعمار من سنة فأكثر. حاجات الرضيع يحددها طبيب الأطفال.'
+    :`الحاجات المحسوبة لعمر ${AGES[ageGroup(S.age)]}: نحو ${fmt(need('kcal'))} سعرة و${fmt(need('pro'))} غ بروتين في اليوم.`;
+  $('#example').hidden=!S.example;
+}
+function renderCats(){
+  $('#cats').innerHTML=CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');
+}
+function renderFoods(){
+  const q=query.trim();
+  const list=FOODS.filter(f=>(cat==='all'||f.c===cat)&&(!q||f.n.includes(q)));
+  $('#foods').innerHTML=list.length?list.map(f=>`<button class="tile" data-f="${esc(f.n)}"><span class="e">${f.e}</span><span class="n">${esc(f.n)}</span><span class="p">${esc(f.p)}</span></button>`).join('')
+    :`<p class="empty" style="grid-column:1/-1">لا يوجد «${esc(q)}» في القائمة. جرّب اسمًا قريبًا، مثل «دجاج» أو «خبز».</p>`;
+}
+function renderLog(){
+  if(!S.items.length){$('#log').innerHTML='<p class="empty">لم تضف شيئًا بعد. اختر من القائمة فوق ما أكلته اليوم.</p>';return}
+  $('#log').innerHTML=MEALS.map(([m,mn])=>{
+    const its=S.items.map((it,i)=>[it,i]).filter(([it])=>it.m===m);
+    if(!its.length)return '';
+    const kc=its.reduce((a,[it])=>a+FOOD[it.n].v[0]*it.g/100,0);
+    return `<div class="meal"><h3>${mn}<span class="num">${fmt(kc,0)} سعرة</span></h3>${its.map(([it,i])=>{const f=FOOD[it.n];return `<div class="item">
+      <span class="e">${f.e}</span>
+      <button class="t" data-edit="${i}"><b>${esc(f.n)}</b><small class="num">${portionTxt(f,it.g)} · ${fmt(f.v[0]*it.g/100,0)} سعرة</small></button>
+      <button class="x" data-del="${i}" aria-label="احذف ${esc(f.n)}">×</button></div>`}).join('')}</div>`}).join('');
+}
+
+/* ---------- result view ---------- */
+function analysis(){
+  const t=totals(S.items);
+  const rows={};
+  for(const k of Object.keys(NEED)){const n=need(k);const pct=n?t[k]/n*100:0;rows[k]={k,v:t[k],n,pct,s:status(k,pct)}}
+  const score=Math.round(SCORED.reduce((a,k)=>a+Math.min(rows[k].pct,100),0)/SCORED.length);
+  return {t,rows,score};
+}
+function nutRow(r){
+  const N=NUT[r.k];
+  return `<div class="nut s-${r.s}"><div class="top"><span class="nm">${N.n}<span class="pill num">${fmt(Math.round(r.pct),0)}٪ ${STXT[r.s]}</span></span>
+   <span class="am num">${fmt(r.v)} / ${N.max?'الحد ':''}${fmt(r.n)} ${N.u}</span></div>
+   <div class="bar"><i style="width:${Math.min(r.pct,100).toFixed(1)}%"></i></div></div>`;
+}
+function renderResult(){
+  const el=$('#v-res');
+  if(S.age<1){el.innerHTML='<div class="card"><p>هذه الحاسبة للأعمار من سنة فأكثر.</p></div>';return}
+  if(!S.items.length){el.innerHTML=`<div class="card score"><svg class="m" viewBox="0 0 100 100">${mascot('ok')}</svg><div><h2>لا يوجد أكل بعد</h2><p>أضف ما أكلته اليوم من صفحة «أكلي» لتظهر النتيجة هنا.</p></div></div>`;return}
+  const {t,rows,score}=analysis();
+  const mood=score>=80?'happy':score>=55?'ok':'sad';
+  const head=score>=80?'يوم غذائي ممتاز!':score>=55?'يوم جيد، وينقصه القليل':'ينقص اليوم أشياء مهمة';
+  const lows=SCORED.filter(k=>rows[k].s!=='ok').length;
+  const kc=rows.kcal, kp=kc.pct;
+  const kmsg=kp<70?'أقل من الحاجة. هل سجّلت كل ما أُكل اليوم؟':kp>120?'أكثر من الحاجة التقريبية، وهي تختلف حسب الحركة والوزن.':'قريبة من الحاجة اليومية.';
+  const e=t.pro*4+t.carb*4+t.fat*9||1;
+  const pp=t.pro*4/e*100,pc=t.carb*4/e*100,pf=t.fat*9/e*100;
+  const a=S.age, fr=a<4?'٣٠–٤٠':a<19?'٢٥–٣٥':'٢٠–٣٥';
+  el.innerHTML=`
+  <div class="card score"><svg class="m" viewBox="0 0 100 100" aria-hidden="true">${mascot(mood)}</svg>
+    <div><div class="label">درجة اليوم</div><div class="big num">${fmt(score,0)}٪</div><h2 style="font-size:1.1rem">${head}</h2>
+    <p>${lows?`${fmt(lows,0)} من ${fmt(SCORED.length,0)} عناصر أقل من المطلوب. شاهد «اقتراحات».`:'كل العناصر وصلت إلى ٨٠٪ أو أكثر من الحاجة.'}</p></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 class="sec">السعرات</h2><span class="num"><b>${fmt(kc.v,0)}</b> من نحو ${fmt(kc.n,0)}</span></div>
+    <div class="bar s-${kp<70||kp>120?'near':'ok'}"><i style="width:${Math.min(kp,100).toFixed(1)}%"></i></div>
+    <p class="note">${kmsg}</p>
+    <div class="split" aria-hidden="true"><i style="width:${pc}%;background:var(--amber)"></i><i style="width:${pp}%;background:var(--leaf)"></i><i style="width:${pf}%;background:var(--pome)"></i></div>
+    <div class="legend num"><span style="--c:var(--amber)">نشويات ${fmt(t.carb,0)} غ (${fmt(pc,0)}٪)</span><span style="--c:var(--leaf)">بروتين ${fmt(t.pro,0)} غ (${fmt(pp,0)}٪)</span><span style="--c:var(--pome)">دهون ${fmt(t.fat,0)} غ (${fmt(pf,0)}٪)</span></div>
+    <p class="note">المناسب: النشويات ٤٥–٦٥٪ من السعرات، والدهون ${fr}٪.</p></div>
+  ${GROUPS.map(([gn,ks])=>`<div class="card"><h2 class="sec">${gn}</h2>${ks.map(k=>nutRow(rows[k])).join('')}</div>`).join('')}
+  <button class="bigbtn" data-go="tips">شاهد الاقتراحات</button>`;
+}
+
+/* ---------- suggestions ---------- */
+function bestFoods(k,n){
+  return FOODS.filter(f=>!f.j&&f.v[IX.na]*f.g/100<600)
+    .map(f=>({f,pct:f.v[IX[k]]*f.g/100/n*100}))
+    .filter(x=>x.pct>=5).sort((a,b)=>b.pct-a.pct).slice(0,4);
+}
+function renderTips(){
+  const el=$('#v-tips');
+  if(S.age<1||!S.items.length){el.innerHTML='<div class="card"><p>أضف ما أكلته اليوم أولًا، ثم ستجد هنا ما ينقصك وكيف تعوّضه.</p></div>';$('#tip-dot').hidden=true;return}
+  const {rows}=analysis();
+  const lows=SCORED.map(k=>rows[k]).filter(r=>r.s!=='ok').sort((a,b)=>a.pct-b.pct);
+  const salt=rows.na.s==='high';
+  $('#tip-dot').hidden=!lows.length;
+  $('#tip-dot').textContent=fmt(lows.length,0);
+  let h='';
+  if(!lows.length&&!salt)h+=`<div class="card score"><svg class="m" viewBox="0 0 100 100">${mascot('happy')}</svg><div><h2>لا يوجد نقص اليوم!</h2><p>كل العناصر وصلت إلى ٨٠٪ أو أكثر. استمر على هذا التنوع.</p></div></div>`;
+  else h+=`<div class="card"><h2 class="sec">ما ينقصك اليوم</h2><p class="note" style="margin-top:4px">مرتبة من الأكثر نقصًا. بجانب كل طعام كم يعطيك من حاجتك اليومية في حصة واحدة. اضغط «أضف» إن أكلته.</p></div>`;
+  if(salt){const r=rows.na;h+=`<div class="card tip s-high"><h3>${NUT.na.n}<span class="pill num">${fmt(Math.round(r.pct),0)}٪ من الحد</span></h3><p class="why">${NUT.na.why}</p>
+    <p class="how">${NUT.na.how} ${worstSalt()}</p></div>`}
+  for(const r of lows){
+    const N=NUT[r.k];const foods=bestFoods(r.k,r.n);
+    h+=`<div class="card tip s-${r.s}"><h3>${N.n}<span class="pill num">${fmt(Math.round(r.pct),0)}٪ ${STXT[r.s]}</span></h3>
+     <p class="why">${N.why} <span class="num">أكلت ${fmt(r.v)} من ${fmt(r.n)} ${N.u}.</span></p>
+     ${foods.length?`<ul>${foods.map(x=>`<li><span class="e">${x.f.e}</span><div><b>${esc(x.f.n)}</b><br><small class="num">${esc(x.f.p)} = ${fmt(Math.round(x.pct),0)}٪ من حاجتك</small></div><button data-add="${esc(x.f.n)}">أضف</button></li>`).join('')}</ul>`:''}
+     <p class="how">${N.how}</p></div>`;
+  }
+  el.innerHTML=h;
+}
+function worstSalt(){
+  const by=S.items.map(it=>({n:it.n,v:FOOD[it.n].v[IX.na]*it.g/100})).sort((a,b)=>b.v-a.v).slice(0,2).filter(x=>x.v>150);
+  return by.length?`أكثر الملح اليوم من: ${by.map(x=>esc(x.n)).join(' و')}.`:'';
+}
+
+/* ---------- sheet (add / edit one food) ---------- */
+let sh=null;
+function openSheet(name,idx){
+  const f=FOOD[name];const it=idx!=null?S.items[idx]:null;
+  const hour=new Date().getHours();
+  sh={f,idx,g:it?it.g:f.g,m:it?it.m:(hour<11?'b':hour<16?'l':hour<21?'d':'s')};
+  drawSheet();$('#shade').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>{const b=$('#sh-add');b&&b.focus()},50);
+}
+function drawSheet(){
+  const {f,g,m,idx}=sh;const q=g/f.g;const v=i=>f.v[i]*g/100;
+  $('#shade').innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(f.n)}">
+    <div class="hd"><span class="e">${f.e}</span><div><h2>${esc(f.n)}</h2><span class="label">الحصة: ${esc(f.p)} ≈ ${fmt(f.g,0)} غ</span></div></div>
+    <div class="qty">
+      <div class="field"><span class="label">كم ${esc(f.p)}؟</span><div class="stepper"><button data-q="-0.5" aria-label="أنقص">−</button><input id="sh-q" class="num" type="number" inputmode="decimal" step="0.5" min="0.5" value="${+q.toFixed(2)}" aria-label="عدد الحصص"><button data-q="0.5" aria-label="زد">+</button></div></div>
+      <div class="field"><span class="label">أو بالغرام</span><div class="stepper"><input id="sh-g" class="num" type="number" inputmode="numeric" min="1" value="${Math.round(g)}" aria-label="الوزن بالغرام"></div></div>
+    </div>
+    <div class="field" style="margin-top:12px"><span class="label">في أي وجبة؟</span><div class="seg">${MEALS.map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===m}">${n}</button>`).join('')}</div></div>
+    <div class="preview num"><div><b>${fmt(v(0),0)}</b><small>سعرة</small></div><div><b>${fmt(v(1))}</b><small>غ بروتين</small></div><div><b>${fmt(v(4))}</b><small>غ ألياف</small></div><div><b>${fmt(v(16),0)}</b><small>ملغ كالسيوم</small></div></div>
+    <div class="acts"><button class="ghost" id="sh-close">إلغاء</button><button class="bigbtn" id="sh-add">${idx!=null?'احفظ التعديل':'أضف إلى أكلي'}</button></div></div>`;
+}
+function closeSheet(){sh=null;$('#shade').hidden=true;$('#shade').innerHTML='';document.body.style.overflow=''}
+function setG(g){sh.g=Math.max(1,Math.min(3000,g));drawSheet()}
+
+/* ---------- wiring ---------- */
+function renderAll(){renderProfile();renderFoods();renderLog();renderResult();renderTips()}
+function show(v){
+  view=v;
+  ['eat','res','tips'].forEach(k=>$('#v-'+k).hidden=k!==v);
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  window.scrollTo({top:0});
+}
+function changed(){S.example=false;save();renderAll()}
+
+$('#age').addEventListener('change',e=>{let a=Math.round(+e.target.value);if(!(a>=0))a=S.age;S.age=Math.max(0,Math.min(100,a));save();renderAll()});
+$('#age-up').onclick=()=>{S.age=Math.min(100,(S.age||0)+1);save();renderAll()};
+$('#age-dn').onclick=()=>{S.age=Math.max(0,(S.age||0)-1);save();renderAll()};
+$('#sex').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sex=b.dataset.v;save();renderAll()};
+$('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderCats();renderFoods()};
+$('#q').addEventListener('input',e=>{query=e.target.value;if(query)cat='all';renderCats();renderFoods()});
+$('#foods').onclick=e=>{const b=e.target.closest('.tile');if(b)openSheet(b.dataset.f)};
+$('#log').onclick=e=>{
+  const d=e.target.closest('[data-del]');if(d){S.items.splice(+d.dataset.del,1);changed();return}
+  const t=e.target.closest('[data-edit]');if(t)openSheet(S.items[+t.dataset.edit].n,+t.dataset.edit);
+};
+$('#clear-example').onclick=()=>{S.items=[];S.example=false;save();renderAll()};
+let armed=0;
+$('#new-day').onclick=e=>{
+  const b=e.currentTarget;
+  if(!S.items.length)return;
+  if(Date.now()-armed<4000){S.items=[];armed=0;b.textContent='يوم جديد';b.classList.remove('warn');changed();return}
+  armed=Date.now();b.textContent='اضغط مرة ثانية للمسح';b.classList.add('warn');
+  setTimeout(()=>{if(Date.now()-armed>=3900){b.textContent='يوم جديد';b.classList.remove('warn')}},4000);
+};
+$('#go-result').onclick=()=>show('res');
+document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+$('#v-tips').onclick=e=>{
+  const b=e.target.closest('[data-add]');if(!b)return;
+  S.items.push({n:b.dataset.add,g:FOOD[b.dataset.add].g,m:'s'});changed();
+};
+$('#shade').addEventListener('click',e=>{
+  if(e.target.id==='shade'||e.target.id==='sh-close'){closeSheet();return}
+  const q=e.target.closest('[data-q]');if(q){const n=Math.max(0.5,Math.round((sh.g/sh.f.g+ +q.dataset.q)*2)/2);setG(n*sh.f.g);return}
+  const m=e.target.closest('[data-m]');if(m){sh.m=m.dataset.m;drawSheet();return}
+  if(e.target.id==='sh-add'){
+    const it={n:sh.f.n,g:Math.round(sh.g*10)/10,m:sh.m};
+    if(sh.idx!=null)S.items[sh.idx]=it;else S.items.push(it);
+    closeSheet();changed();
+  }
+});
+$('#shade').addEventListener('change',e=>{
+  if(e.target.id==='sh-q'){const q=+e.target.value;if(q>0)setG(q*sh.f.g);else drawSheet()}
+  if(e.target.id==='sh-g'){const g=+e.target.value;if(g>0)setG(g);else drawSheet()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh)closeSheet()});
+
+$('#logo').innerHTML=mascot('happy');
+renderCats();renderAll();
+</script>
+</body>
+</html>

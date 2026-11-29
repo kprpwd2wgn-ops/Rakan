@@ -1,0 +1,2362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mini Ved">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<title>Mini Ved</title>
+<link rel="icon" href="icon.png">
+<script type="importmap">{ "imports": { "mediabunny": "./lib/mediabunny-1.66.5.min.mjs" } }</script>
+<script>
+// the language, before anything is drawn: Arabic (right to left) unless English was chosen with the "English / العربية" button
+(() => {
+  let l = '';
+  try { l = localStorage.getItem('mv.lang') || ''; } catch (e) { /* no storage */ }
+  if (l !== 'en') l = 'ar';
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.add('phone');   // made for a phone's screen
+})();
+</script>
+<style>
+:root {
+  --bg: #f3f2ee; --card: #ffffff; --ink: #1c1b19; --muted: #716e67; --line: #e3e0d8;
+  --field: #f6f5f1; --accent: #5b3fd3; --accent-ink: #ffffff; --soft: #ece8fb;
+  --danger: #b3261e; --shadow: 0 1px 2px rgba(28, 27, 25, .06); --screen: #141413;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131312; --card: #1d1d1b; --ink: #eceae5; --muted: #9b978e; --line: #302f2b;
+    --field: #262624; --accent: #a998ff; --accent-ink: #170f3c; --soft: #26213d;
+    --danger: #ff8a80; --shadow: none; --screen: #0b0b0a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { max-width: 1360px; margin: 0 auto; padding: 16px 20px 40px; display: grid; gap: 18px; }
+@media (min-width: 980px) {
+  .app { grid-template-columns: minmax(0, 1fr) 352px; align-items: start; }
+  .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+}
+.card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; min-height: 34px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+.brand h1 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.status.ok .dot { background: #1f9d6b; }
+.status.busy .dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.status.bad { color: var(--danger); }
+.status.bad .dot { background: var(--danger); }
+@keyframes pulse { 50% { opacity: .3; } }
+
+/* the card when this browser can’t make videos */
+.setup { padding: 16px; margin-bottom: 14px; border: 2px solid var(--accent); }
+.setup b { font-size: 16px; }
+.setup p { color: var(--muted); margin: 6px 0 12px; line-height: 1.5; }
+
+/* stage: the video */
+.stage { padding: 10px; }
+.screenwrap {
+  position: relative; height: min(56vh, 620px); min-height: 240px; background: var(--screen);
+  border-radius: 12px; overflow: hidden; display: grid; place-items: center;
+}
+.screen { position: relative; overflow: hidden; background: #000; }
+.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.box { position: absolute; }
+.media { position: absolute; left: 50%; top: 50%; display: block; object-fit: fill; background: #000; max-width: none; }
+.crop {
+  position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6); cursor: grab; touch-action: none;
+  background-image:
+    linear-gradient(to right, transparent 33.1%, rgba(255,255,255,.35) 33.1%, rgba(255,255,255,.35) 33.5%, transparent 33.5%, transparent 66.4%, rgba(255,255,255,.35) 66.4%, rgba(255,255,255,.35) 66.8%, transparent 66.8%),
+    linear-gradient(to bottom, transparent 33.1%, rgba(255,255,255,.35) 33.1%, rgba(255,255,255,.35) 33.5%, transparent 33.5%, transparent 66.4%, rgba(255,255,255,.35) 66.4%, rgba(255,255,255,.35) 66.8%, transparent 66.8%);
+}
+.crop.drag { cursor: grabbing; }
+.crop span {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(0, 0, 0, .6); color: #fff;
+  font-size: 12px; padding: 4px 10px; border-radius: 8px; pointer-events: none; white-space: nowrap; transition: opacity .3s;
+}
+.crop.drag span { opacity: 0; }
+.soundonly { position: absolute; inset: 0; display: grid; place-items: center; color: #bdb8ae; text-align: center; font-size: 15px; }
+.soundonly svg { width: 54px; height: 54px; display: block; margin: 0 auto 8px; opacity: .7; }
+.pill {
+  position: absolute; inset-inline-start: 10px; top: 10px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 12px;
+  padding: 5px 10px; border-radius: 8px; pointer-events: none; max-width: calc(100% - 20px);
+}
+
+.controls { display: flex; align-items: center; gap: 6px; margin: 10px 2px 8px; flex-wrap: wrap; }
+.ib {
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  display: inline-grid; place-items: center; padding: 0; flex: none;
+}
+.ib svg { width: 20px; height: 20px; display: block; }
+.ib.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; width: 46px; }
+.ib:disabled { opacity: .4; }
+.time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); padding: 0 6px; white-space: nowrap; }
+.time b { color: var(--ink); font-weight: 600; }
+.grow { flex: 1; }
+.act {
+  height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  font-size: 14px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+}
+.act svg { width: 17px; height: 17px; flex: none; }
+.act.primary { background: var(--soft); color: var(--accent); border-color: transparent; }
+.act:disabled { opacity: .45; }
+.act kbd { margin-inline-start: 2px; }
+
+/* the timeline */
+.tl {
+  position: relative; height: 60px; border-radius: 10px; background: var(--field); cursor: pointer;
+  user-select: none; -webkit-user-select: none; touch-action: none; margin: 0 8px;
+}
+.strip { position: absolute; inset: 0; display: flex; border-radius: 10px; overflow: hidden; }
+.strip img { flex: 1; min-width: 0; height: 100%; object-fit: cover; display: block; }
+.shade { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--bg) 75%, transparent); pointer-events: none; }
+#shadeL { left: 0; border-radius: 10px 0 0 10px; }
+#shadeR { right: 0; border-radius: 0 10px 10px 0; }
+.range { position: absolute; top: -3px; bottom: -3px; border: 3px solid var(--accent); border-radius: 11px; pointer-events: none; }
+.h {
+  position: absolute; top: -3px; bottom: -3px; width: 16px; background: var(--accent); pointer-events: auto; cursor: ew-resize;
+  display: grid; place-items: center; touch-action: none;
+}
+.h::after { content: ''; width: 3px; height: 20px; border-radius: 2px; background: var(--accent-ink); opacity: .85; pointer-events: none; }
+.h.in { left: -11px; border-radius: 9px 0 0 9px; }
+.h.out { right: -11px; border-radius: 0 9px 9px 0; }
+.head {
+  position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: #fff; border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); pointer-events: none;
+}
+.trimrow { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: 12px 2px 2px; font-size: 14px; color: var(--muted); }
+.trimrow label { display: inline-flex; align-items: center; gap: 6px; }
+.tin {
+  width: 96px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--field); padding: 0 9px;
+  font-variant-numeric: tabular-nums; color: var(--ink); outline: none;
+}
+.tin:focus { border-color: var(--accent); }
+.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+/* nothing open yet */
+.empty {
+  min-height: min(56vh, 620px); display: grid; place-items: center; text-align: center; border: 2px dashed var(--line);
+  border-radius: 12px; padding: 30px 20px;
+}
+.empty img { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 16px; display: block; }
+.empty h2 { font-size: 22px; margin-bottom: 6px; }
+.empty p { color: var(--muted); max-width: 400px; margin: 0 auto 18px; line-height: 1.5; }
+.empty .btn { min-width: 190px; }
+.empty ul { margin: 22px auto 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 520px; }
+.empty li { font-size: 13px; padding: 4px 10px; border-radius: 12px; background: var(--field); color: var(--muted); }
+
+/* lists */
+.sechead { display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 8px; min-height: 28px; }
+.sechead h2 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.link { background: none; border: 0; padding: 6px 4px; font-size: 13px; color: var(--muted); border-radius: 6px; }
+.link:hover { color: var(--ink); }
+.link.strong { color: var(--accent); font-weight: 600; }
+.vlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.vitem {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px;
+  border-radius: 14px; background: var(--card); box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer;
+}
+.vitem.on { border-color: var(--accent); }
+.vitem.wait { cursor: default; }
+.vthumb {
+  width: 76px; height: 48px; border-radius: 8px; background: var(--field); overflow: hidden; display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+}
+.vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.name { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.x {
+  width: 34px; height: 36px; border: 0; background: none; border-radius: 10px; color: var(--muted);
+  font-size: 20px; line-height: 1; flex: none;
+}
+.x:hover { color: var(--danger); background: var(--field); }
+.ubar { height: 4px; border-radius: 2px; background: var(--field); margin-top: 6px; overflow: hidden; }
+.ubar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width .2s; }
+
+.job { padding: 12px; margin-bottom: 8px; }
+.job.new { animation: arrive 1.8s ease-out; }
+@keyframes arrive { from { background: var(--soft); } to { background: var(--card); } }
+.file { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.thumb {
+  width: 54px; height: 54px; border-radius: 10px; background: var(--field); overflow: hidden; display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acts { display: flex; gap: 6px; align-items: center; }
+.bar { height: 5px; border-radius: 3px; background: var(--field); margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .4s; }
+.job.wait .bar i { width: 0 !important; }
+.job.fail .meta { color: var(--danger); white-space: normal; }
+.job .notes { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.job .meta .good { color: #1f9d6b; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .job .meta .good { color: #5fd3a1; } }
+@media (max-width: 560px) { .file .acts .act { padding: 0 9px; } .file { grid-template-columns: 44px minmax(0, 1fr); } .file .acts { grid-column: 1 / -1; } .thumb { width: 44px; height: 44px; } }
+
+/* the settings panel */
+.side { padding: 16px; }
+.sidehead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.side h2 { font-size: 17px; font-weight: 700; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.preset {
+  height: 30px; padding: 0 11px; border-radius: 15px; border: 0; background: var(--field); font-size: 13px; font-weight: 600;
+}
+.preset:hover { background: var(--soft); color: var(--accent); }
+.group { margin-top: 16px; }
+.group.off { opacity: .4; pointer-events: none; }
+.glabel {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+}
+.glabel span { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 34px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.chip:disabled { opacity: .4; }
+.chip .ar { display: inline-block; border: 2px solid currentColor; border-radius: 3px; opacity: .85; }
+.seg { display: flex; background: var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+.seg button {
+  flex: 1 1 0; min-width: 0; height: 34px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 600;
+  color: var(--muted); padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.seg button:disabled { opacity: .4; }
+.seg + .seg { margin-top: 8px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.numrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.num {
+  width: 90px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); padding: 0 10px;
+  outline: none; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.num:focus { border-color: var(--accent); }
+.quick { display: flex; gap: 4px; flex-wrap: wrap; }
+.quick button { height: 28px; padding: 0 9px; border-radius: 8px; border: 0; background: var(--field); font-size: 12px; font-weight: 600; color: var(--muted); }
+.quick button:hover { color: var(--accent); background: var(--soft); }
+.turns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.turns .act { justify-content: center; padding: 0 6px; height: 36px; }
+.turns .act[aria-pressed="true"] { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.more { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+.more > summary {
+  list-style: none; cursor: pointer; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between;
+  align-items: center; gap: 10px; padding: 2px 0;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: '\203A'; font-size: 20px; color: var(--muted); transition: transform .2s; line-height: 1; }
+.more[open] > summary::after { transform: rotate(90deg); }
+.more summary .on { font-weight: 600; color: var(--accent); font-size: 13px; margin-inline-start: auto; text-align: end; }
+
+.plan { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--field); font-size: 14px; }
+.pname { font-weight: 700; overflow-wrap: anywhere; }
+.pmeta { color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.pest { margin-top: 8px; font-weight: 600; display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--soft); color: var(--accent); }
+.pnotes li { color: var(--muted); margin-top: 6px; font-size: 13px; padding-inline-start: 14px; position: relative; line-height: 1.4; }
+.pnotes li::before { content: '\2022'; position: absolute; inset-inline-start: 2px; color: var(--accent); }
+.perr { color: var(--danger); margin-top: 6px; line-height: 1.45; }
+.btn {
+  height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+  font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:disabled { opacity: .4; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.savebtn { width: 100%; height: 52px; margin-top: 12px; font-size: 16px; }
+.saveall { width: 100%; height: 42px; margin-top: 8px; font-size: 14px; }
+.where { font-size: 13px; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; line-height: 1.5; }
+.where .link { padding: 0 2px; font-size: 13px; }
+.sidefoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.switch input {
+  appearance: none; -webkit-appearance: none; width: 36px; height: 22px; border-radius: 11px; background: var(--line);
+  position: relative; margin: 0; cursor: pointer; transition: background .2s; flex: none;
+}
+.switch input::after {
+  content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s;
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(14px); }
+.keys { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.9; }
+kbd {
+  font: inherit; font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: var(--field);
+  border: 1px solid var(--line); color: var(--ink);
+}
+
+/* overlays */
+.drop {
+  position: fixed; inset: 12px; border-radius: 20px; border: 3px dashed var(--accent);
+  background: color-mix(in srgb, var(--soft) 92%, transparent); color: var(--accent);
+  display: none; place-items: center; font-size: 24px; font-weight: 700; z-index: 20; pointer-events: none;
+}
+.drop.on { display: grid; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg);
+  padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .2s, transform .2s;
+  pointer-events: none; z-index: 30; max-width: min(560px, calc(100vw - 32px)); text-align: center; line-height: 1.45;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.stopped { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; text-align: center; padding: 24px; z-index: 40; }
+.stopped h2 { font-size: 22px; margin-bottom: 8px; }
+.stopped p { color: var(--muted); max-width: 340px; line-height: 1.5; }
+
+/* the iPhone: the button and QR code on the PC, and where things come from */
+.tops { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pbtn {
+  height: 32px; padding: 0 12px 0 11px; border-radius: 16px; border: 1px solid var(--line); background: var(--card);
+  font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; color: var(--ink); white-space: nowrap;
+}
+.pbtn svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
+.pbtn .dot { display: none; }
+.pbtn.on .dot { display: block; background: #1f9d6b; }
+.pbtn.on svg { display: none; }
+.pbtn[aria-expanded="true"] { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #e3e0d8; border-top-color: #5b3fd3; animation: turn 1s linear infinite; margin: 0 auto 8px; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.from { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 6px; background: var(--soft); color: var(--accent); margin-inline-end: 6px; line-height: 18px; }
+.act.keep { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.act.keep.ready { box-shadow: 0 0 0 3px var(--soft); }
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.status.off .dot { background: var(--muted); }
+
+/* a phone (or a narrow window): one column, with "Make it" right under the video */
+@media (max-width: 979px) {
+  .app { display: flex; flex-direction: column; }
+  .app > main { display: contents; }
+  .top { order: 1; margin-bottom: 0; }
+  #noSupport { order: 2; margin-bottom: 0; }
+  .stage { order: 4; }
+  .side { order: 5; }
+  #videosSec { order: 6; }
+  #jobsSec { order: 7; }
+  .sechead { margin-top: 4px; }
+}
+html.phone .app { padding: max(12px, env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom)); gap: 12px; }
+html.phone .brand h1 { font-size: 20px; }
+html.phone .stage { padding: 8px; }
+html.phone .screenwrap { height: min(46vh, 520px); min-height: 200px; }
+html.phone .empty { min-height: 44vh; padding: 26px 16px; }
+html.phone .empty .btn { min-width: 220px; height: 52px; font-size: 16px; }
+html.phone .tin, html.phone .num { font-size: 16px; }    /* the iPhone zooms in on smaller text boxes */
+html.phone .tl { margin: 0 22px; height: 58px; }
+html.phone .h { width: 26px; }
+html.phone .h.in { left: -21px; }
+html.phone .h.out { right: -21px; }
+html.phone .controls .grow { flex-basis: 100%; height: 0; }
+html.phone .controls .act { flex: 1 1 0; justify-content: center; padding: 0 6px; height: 42px; }
+html.phone .controls .act svg { display: none; }
+html.phone .ib { width: 44px; height: 44px; }
+html.phone .chip, html.phone .seg button { height: 38px; }
+html.phone .side { padding: 14px; }
+html.phone .toast { bottom: calc(18px + env(safe-area-inset-bottom)); }
+html.phone .vlist { grid-template-columns: 1fr; }
+
+@media (max-width: 640px) { .top { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Arabic: right to left. The video, the timeline and the play buttons stay left to right (as in every video app);
+   file names take the direction of their own words; letter spacing would break the joined Arabic letters. */
+.transport { display: inline-flex; align-items: center; gap: 6px; }
+.name, .pname { text-align: left; }
+html[dir="rtl"] .name, html[dir="rtl"] .pname, html[dir="rtl"] .fpath { text-align: right; }
+html[dir="rtl"] .tin, html[dir="rtl"] .num { text-align: right; }
+html[dir="rtl"] .switch input:checked::after { transform: translateX(-14px); }
+html[dir="rtl"] .more > summary::after { content: '\2039'; }
+html[dir="rtl"] .more[open] > summary::after { transform: rotate(-90deg); }
+html[lang="ar"] body { line-height: 1.55; }
+html[lang="ar"] .sechead h2, html[lang="ar"] .glabel { letter-spacing: 0; font-size: 13px; }
+html[lang="ar"] .glabel span { font-size: 12.5px; }
+html[lang="ar"] .vthumb, html[lang="ar"] .thumb { letter-spacing: 0; }
+.langbtn { font-weight: 700; }
+.langbtn:lang(ar) { font-size: 14px; }
+.nw { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <header class="top">
+      <div class="brand"><img src="icon.png" alt=""><h1>Mini Ved</h1></div>
+      <div class="tops">
+        <div class="status ok" id="status"><span class="dot"></span><span id="statusText">Starting…</span></div>
+        <button class="pbtn langbtn" id="langBtn" type="button"></button>
+      </div>
+    </header>
+
+    <section class="card setup" id="noSupport" hidden>
+      <b>This browser can’t make videos</b>
+      <p>Mini Ved needs an up-to-date Safari on iPhone or iPad, or Chrome on Android. Update the phone, or open this page in one of those.</p>
+    </section>
+
+    <section class="card stage">
+      <div class="empty" id="emptyStage">
+        <div>
+          <img src="icon.png" alt="">
+          <h2>Add a video</h2>
+          <p>Pick one from your Photos or Files. Your phone makes it right here with its own video chip: nothing is uploaded, and it works with no internet.</p>
+          <button class="btn primary" id="pickBtn">Choose a video</button>
+          <input class="vh" type="file" id="filePick" accept="video/*,audio/*" multiple tabindex="-1" aria-hidden="true">
+          <ul>
+            <li>Make it smaller</li><li>Fit under 30 MB</li><li>Change the format</li><li>16:9 · 9:16 · square</li>
+            <li>Cut a part</li><li>GIF or MP3</li><li>Speed · louder sound</li><li>Save a frame</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="viewer" hidden>
+        <div class="screenwrap" id="screenwrap">
+          <div class="screen" id="screen">
+            <canvas id="blurCv" hidden></canvas>
+            <div class="box" id="box">
+              <video class="media" id="vid" playsinline preload="auto"></video>
+              <img class="media" id="still" alt="" hidden>
+              <div class="crop" id="crop" hidden><span>Drag to choose what stays</span></div>
+            </div>
+            <div class="soundonly" id="soundOnly" hidden>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Sound only</div>
+            </div>
+          </div>
+          <div class="pill" id="noPlay" hidden>This format can’t play here, so you see still frames. Saving works normally.</div>
+        </div>
+
+        <div class="controls">
+          <span class="transport" dir="ltr">
+          <button class="ib main" id="playBtn" title="Play / pause (Space)" aria-label="Play">
+            <svg id="icPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+            <svg id="icPause" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <button class="ib" id="backBtn" title="One frame back ( , )" aria-label="One frame back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 7-5 5 5 5"/></svg></button>
+          <button class="ib" id="fwdBtn" title="One frame forward ( . )" aria-label="One frame forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 5 5-5 5"/></svg></button>
+          <span class="time"><b id="tNow">0:00</b> / <span id="tDur">0:00</span></span>
+          </span>
+          <span class="grow"></span>
+          <button class="act" id="inBtn" title="Start the part you keep here (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M10 12h9M15 8l4 4-4 4"/></svg>Start here</button>
+          <button class="act" id="outBtn" title="End the part you keep here (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4v16M14 12H5M9 8l-4 4 4 4"/></svg>End here</button>
+          <button class="act" id="snapBtn" title="Save this frame as a picture (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Save frame</button>
+        </div>
+
+        <div class="tl" id="tl" dir="ltr">
+          <div class="strip" id="strip"></div>
+          <div class="shade" id="shadeL"></div><div class="shade" id="shadeR"></div>
+          <div class="range" id="range"><span class="h in" id="hIn" title="Drag to set the start"></span><span class="h out" id="hOut" title="Drag to set the end"></span></div>
+          <div class="head" id="head"></div>
+        </div>
+
+        <div class="trimrow">
+          <label>Start <input class="tin" id="inT" dir="ltr" spellcheck="false" autocomplete="off"></label>
+          <label>End <input class="tin" id="outT" dir="ltr" spellcheck="false" autocomplete="off"></label>
+          <span id="lenT"></span>
+          <button class="link strong" id="resetTrim" hidden>Use the whole video</button>
+          <label class="check" id="exactWrap" hidden title="Re-makes the start so it is exact to the frame. Slower."><input type="checkbox" id="exact">Exact cut</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="videosSec" hidden>
+      <div class="sechead"><h2>Videos</h2><button class="link strong" id="addMore">+ Add videos</button></div>
+      <ul class="vlist" id="vlist"></ul>
+    </section>
+
+    <section id="jobsSec" hidden>
+      <div class="sechead"><h2>Saved</h2><button class="link" id="clearDone">Clear the list</button></div>
+      <ul id="jobs"></ul>
+    </section>
+  </main>
+
+  <aside class="side card" id="side">
+    <div class="sidehead"><h2>Make it</h2><button class="link" id="resetAll" title="Put every setting back">Start over</button></div>
+    <div class="presets" id="presets"></div>
+
+    <div class="group">
+      <div class="glabel">Size</div>
+      <div id="gSize"></div>
+      <div class="numrow" id="mbRow" hidden>
+        <span>Under</span><input class="num" id="mb" dir="ltr" type="number" min="1" step="1" inputmode="decimal"><span>MB</span>
+        <div class="quick" id="mbQuick"></div>
+      </div>
+      <p class="hint" id="hSize"></p>
+    </div>
+
+    <div class="group">
+      <div class="glabel">Format</div>
+      <div id="gFormat"></div>
+      <p class="hint" id="hFormat"></p>
+    </div>
+
+    <div id="picGroups">
+      <div class="group">
+        <div class="glabel">Shape</div>
+        <div id="gAspect"></div>
+        <div id="fitWrap" hidden>
+          <div id="gFit" style="margin-top:8px"></div>
+          <p class="hint" id="hFit"></p>
+        </div>
+        <p class="hint" id="hAspect"></p>
+      </div>
+
+      <div class="group">
+        <div class="glabel">Resolution</div>
+        <div id="gRes"></div>
+      </div>
+    </div>
+
+    <details class="more" id="more">
+      <summary>More <span class="on" id="moreOn"></span></summary>
+      <div class="group" id="turnGroup">
+        <div class="glabel">Turn <span id="turnText"></span></div>
+        <div class="turns">
+          <button class="act" id="rotL" title="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 1.5 7"/><path d="M4 4v5h5"/></svg></button>
+          <button class="act" id="rotR" title="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8 8 0 1 0-1.5 7"/><path d="M20 4v5h-5"/></svg></button>
+          <button class="act" id="flipH" title="Mirror left to right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7 3 12l5 5zM16 7l5 5-5 5z"/></svg></button>
+          <button class="act" id="flipV" title="Mirror top to bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M7 8l5-5 5 5zM7 16l5 5 5-5z"/></svg></button>
+        </div>
+      </div>
+      <div class="group" id="speedGroup">
+        <div class="glabel">Speed</div>
+        <div id="gSpeed"></div>
+      </div>
+      <div class="group" id="soundGroup">
+        <div class="glabel">Sound</div>
+        <div id="gAudio"></div>
+        <p class="hint" id="hAudio"></p>
+      </div>
+      <div class="group" id="fpsGroup">
+        <div class="glabel">Frames a second</div>
+        <div id="gFps"></div>
+      </div>
+      <div class="group">
+        <div class="glabel">Cut into parts</div>
+        <div id="gSplit"></div>
+        <div class="numrow" id="splitMinRow" hidden><span>Every</span><input class="num" id="splitMin" dir="ltr" type="number" min="1" step="1"><span>minutes</span></div>
+        <div class="numrow" id="splitMbRow" hidden><span>Each under</span><input class="num" id="splitMb" dir="ltr" type="number" min="1" step="1"><span>MB</span></div>
+        <p class="hint" id="hSplit">Handy when a site only takes short or small files.</p>
+      </div>
+    </details>
+
+    <div class="plan" id="plan" hidden>
+      <div class="pname" id="pName" dir="auto"></div>
+      <div class="pmeta" id="pMeta"></div>
+      <div class="pest" id="pEst"></div>
+      <ul class="pnotes" id="pNotes"></ul>
+      <div class="perr" id="pErr" hidden></div>
+    </div>
+    <button class="btn primary savebtn" id="saveBtn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      <span id="saveLabel">Save video</span>
+    </button>
+    <button class="btn saveall" id="saveAllBtn" hidden></button>
+    <p class="where" id="where"></p>
+
+  </aside>
+</div>
+
+<div class="drop" id="drop">Drop videos to open them</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/* ---------- the language: Arabic or English ----------
+   What Mini Ved works out (the plans, what the video tools say) stays in English and is put into the chosen language
+   only where it is shown: T() for the page's own words, tr() for words from elsewhere, matched exactly or by pattern
+   ({x} stands for any text). In Arabic the page reads right to left; the video, the timeline and the play buttons
+   stay left to right, as in every video app. A new English sentence needs its Arabic here too. */
+let LANG = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+const AR = {
+  // the top
+  'Starting…': 'جارٍ التشغيل…', 'Ready': 'جاهز', 'Working · {p}%': 'جارٍ العمل · {p}%', ' · {n} waiting': ' · {n} في الانتظار',
+  'Can’t make videos here': 'لا يمكن صنع الفيديو هنا', 'This browser can’t make videos': 'هذا المتصفح لا يستطيع صنع الفيديو',
+  'Mini Ved needs an up-to-date Safari on iPhone or iPad, or Chrome on Android. Update the phone, or open this page in one of those.':
+    'يحتاج Mini Ved إلى Safari محدَّث على الآيفون أو الآيباد، أو Chrome على أندرويد. حدّث الجوال، أو افتح هذه الصفحة في أحدهما.',
+  // nothing open yet
+  'Add a video': 'أضف فيديو',
+  'Pick one from your Photos or Files. Your phone makes it right here with its own video chip: nothing is uploaded, and it works with no internet.':
+    'اختر فيديو من «الصور» أو «الملفات». يصنعه جوالك هنا بشريحة الفيديو الخاصة به: لا يُرفع شيء، ويعمل دون إنترنت.',
+  'Choose a video': 'اختر فيديو',
+  'Make it smaller': 'صغّر الحجم', 'Fit under 30 MB': 'أقل من 30 ميجابايت', 'Change the format': 'غيّر الصيغة',
+  '16:9 · 9:16 · square': '16:9 · 9:16 · مربع', 'Cut a part': 'قصّ جزءًا', 'Speed · louder sound': 'السرعة · رفع الصوت',
+  'GIF or MP3': 'GIF أو MP3', 'Save a frame': 'احفظ لقطة',
+  // the player and the cut
+  'Drag to choose what stays': 'اسحب لتختار ما يبقى', 'Sound only': 'الصوت فقط',
+  'This format can’t play here, so you see still frames. Saving works normally.': 'لا يمكن تشغيل هذه الصيغة هنا، لذا تظهر لقطات ثابتة. الحفظ يعمل كالمعتاد.',
+  'Play / pause (Space)': 'تشغيل / إيقاف مؤقت (مسافة)', 'Play': 'تشغيل', 'Pause': 'إيقاف مؤقت',
+  'One frame back ( , )': 'إطار للخلف ( , )', 'One frame back': 'إطار للخلف',
+  'One frame forward ( . )': 'إطار للأمام ( . )', 'One frame forward': 'إطار للأمام',
+  'Start the part you keep here (I)': 'ابدأ الجزء الذي تحتفظ به من هنا (I)', 'Start here': 'ابدأ من هنا',
+  'End the part you keep here (O)': 'أنهِ الجزء الذي تحتفظ به هنا (O)', 'End here': 'انتهِ هنا',
+  'Save this frame as a picture (P)': 'احفظ هذا الإطار صورةً (P)', 'Save frame': 'احفظ اللقطة',
+  'Drag to set the start': 'اسحب لتحديد البداية', 'Drag to set the end': 'اسحب لتحديد النهاية',
+  'Start': 'البداية', 'End': 'النهاية', 'Use the whole video': 'استخدم الفيديو كاملًا', 'Exact cut': 'قصّ دقيق',
+  'Re-makes the start so it is exact to the frame. Slower.': 'يعيد صنع البداية لتكون دقيقة حتى الإطار. أبطأ.',
+  'Whole video · {d}': 'الفيديو كاملًا · {d}', 'Keeping {a} of {b}': 'تحتفظ بـ {a} من {b}',
+  'Write the time like 1:23 or 1:23.5': 'اكتب الوقت هكذا: 1:23 أو 1:23.5',
+  'Drag left or right to choose what stays': 'اسحب يمينًا أو يسارًا لتختار ما يبقى',
+  'Drag up or down to choose what stays': 'اسحب للأعلى أو للأسفل لتختار ما يبقى',
+  'This sound can’t play here, but it can still be saved.': 'لا يمكن تشغيل هذا الصوت هنا، لكن يمكن حفظه.',
+  // the lists
+  'Videos': 'الفيديوهات', '+ Add videos': '+ أضف فيديوهات', 'Saved': 'المحفوظات', 'Clear the list': 'امسح القائمة',
+  'VIDEO': 'فيديو', 'SOUND': 'صوت', 'Take it off the list (the file stays where it is)': 'أزله من القائمة (يبقى الملف في مكانه)',
+  'Take off the list': 'أزل من القائمة', 'Opening…': 'جارٍ الفتح…', 'Take it off the list': 'أزله من القائمة',
+  'Save to phone': 'احفظ في الجوال', 'Share': 'مشاركة', 'Edit': 'تحرير', 'Try again': 'حاول مجددًا',
+  'Put it in Photos or Files': 'ضعه في «الصور» أو «الملفات»',
+  'Save it on this phone (Photos, Files or Downloads)': 'احفظه على هذا الجوال («الصور» أو «الملفات» أو «التنزيلات»)',
+  'Send it to WhatsApp, an email or another app': 'أرسله إلى واتساب أو بريد أو تطبيق آخر',
+  'Open the result in Mini Ved to keep working on it': 'افتح النتيجة في Mini Ved لتكمل العمل عليها',
+  'The video isn’t open any more. Open it again.': 'لم يعد الفيديو مفتوحًا. افتحه مرة أخرى.', 'Stop making this one?': 'إيقاف صنع هذا الملف؟',
+  'Stop': 'أوقف', 'It isn’t saved on the phone yet. Take it off the list anyway?': 'لم يُحفظ على الجوال بعد. أتريد إزالته من القائمة على أي حال؟',
+  'Some of these aren’t saved on the phone yet. Clear them anyway?': 'بعض هذه لم يُحفظ على الجوال بعد. أتريد مسحها على أي حال؟',
+  'Waiting · {n} before it': 'في الانتظار · قبله {n}', 'Next up': 'التالي', 'It didn’t work.': 'لم ينجح.', 'a picture': 'صورة',
+  'in {n} parts': 'في {n|parts}', 'was {size}': 'كان {size}',
+  '{p}% smaller': 'أصغر بنسبة {p}%', '{p}% bigger': 'أكبر بنسبة {p}%', 'same size': 'الحجم نفسه',
+  'just now': 'الآن', '{m} min ago': 'منذ {m} د', 'almost done': 'أوشك على الانتهاء', 'about {m} min left': 'بقي نحو {m} د',
+  'about {h} h {m} min left': 'بقي نحو {h} س {m} د', 'Save again': 'احفظ مرة أخرى', 'Ready · tap to save': 'جاهز · اضغط للحفظ',
+  // the settings panel
+  'Make it': 'طريقة الحفظ', 'Put every setting back': 'أعِد كل الإعدادات', 'Start over': 'ابدأ من جديد',
+  'Size': 'الحجم', 'Under': 'أقل من', 'MB': 'ميجابايت', 'Format': 'الصيغة', 'Shape': 'الشكل', 'Resolution': 'الدقة', 'More': 'المزيد',
+  'Turn': 'التدوير', 'Turn left': 'تدوير لليسار', 'Turn right': 'تدوير لليمين', 'Mirror left to right': 'عكس أفقي', 'Mirror top to bottom': 'عكس رأسي',
+  'Speed': 'السرعة', 'Sound': 'الصوت', 'Frames a second': 'الإطارات في الثانية', 'Cut into parts': 'التقسيم إلى أجزاء',
+  'Every': 'كل', 'minutes': 'دقيقة', 'Each under': 'كل جزء أقل من',
+  'Handy when a site only takes short or small files.': 'مفيد حين لا يقبل موقعٌ إلا ملفات قصيرة أو صغيرة.',
+  'Save video': 'احفظ الفيديو',
+  'Same': 'كما هو', 'Smaller': 'أصغر', 'Smallest': 'الأصغر', 'Under…': 'أقل من…', 'Original': 'الأصلي', 'res|Original': 'الأصلية',
+  'res|Auto': 'تلقائية', 'res|Auto (360p)': 'تلقائية (360p)', 'fps|Same': 'كما هي',
+  'Crop': 'قصّ', 'Bars': 'أشرطة', 'Blur': 'تمويه', 'Keep': 'إبقاء', 'Remove': 'إزالة', 'Louder': 'أعلى',
+  'No': 'لا', 'By time': 'حسب الوقت', 'By size': 'حسب الحجم',
+  'Keeps the quality. If nothing else changes, it’s instant.': 'يحافظ على الجودة. وإن لم يتغير شيء آخر فهو فوري.',
+  'Much smaller, and it still looks the same.': 'أصغر بكثير، ويبدو كما هو.',
+  'The smallest file. The picture gets a little softer.': 'أصغر ملف ممكن. تصبح الصورة أنعم قليلًا.',
+  'Mini Ved works out the quality so it fits.': 'يحسب Mini Ved الجودة المناسبة حتى يتسع للحجم.',
+  'Plays everywhere: phones, WhatsApp, YouTube, PowerPoint.': 'يعمل في كل مكان: الجوالات وواتساب ويوتيوب وباوربوينت.',
+  'For websites. Slower to make.': 'للمواقع الإلكترونية. صنعه أبطأ.', 'Keeps everything; plays in VLC.': 'يحتفظ بكل شيء، ويعمل في VLC.',
+  'For iPhone and Mac editing apps.': 'لتطبيقات التحرير على الآيفون والماك.',
+  'A moving picture with no sound. Best for short clips.': 'صورة متحركة بلا صوت. الأفضل للمقاطع القصيرة.',
+  'Just the sound.': 'الصوت فقط.', 'Just the sound, a little better than MP3.': 'الصوت فقط، بجودة أفضل قليلًا من MP3.',
+  'YouTube, TV and laptop screens.': 'يوتيوب والتلفاز وشاشات اللابتوب.', 'Reels, TikTok, Shorts and Status.': 'ريلز وتيك توك وشورتس والحالة.',
+  'Square posts.': 'المنشورات المربعة.', 'Instagram posts.': 'منشورات إنستغرام.', 'Old TV shape, iPad.': 'شكل التلفاز القديم، والآيباد.',
+  'Fills the frame and cuts the edges. Drag the box on the video to choose what stays.': 'يملأ الإطار ويقصّ الأطراف. اسحب المربع على الفيديو لتختار ما يبقى.',
+  'Keeps the whole picture, with black bars.': 'يُبقي الصورة كاملة، مع أشرطة سوداء.',
+  'Keeps the whole picture, with a blurred copy behind it.': 'يُبقي الصورة كاملة، مع نسخة مموّهة خلفها.',
+  'The video will have no sound.': 'سيكون الفيديو بلا صوت.', 'Evens out the sound and makes quiet videos louder.': 'يوازن الصوت ويرفع صوت الفيديوهات الهادئة.',
+  'Under 30 MB': 'أقل من 30 ميجابايت', 'Vertical 9:16': 'عمودي 9:16', 'Square': 'مربع', '{label} — ready to save': '{label} — جاهز للحفظ',
+  '{n} MB': '{n} ميجا', 'upside down': 'مقلوب', 'turned right': 'مُدار لليمين', 'turned left': 'مُدار لليسار', 'mirrored': 'معكوس أفقيًا',
+  'flipped': 'معكوس رأسيًا', 'turned': 'مُدار', 'no sound': 'بلا صوت', 'louder': 'صوت أعلى', '{n} fps': '{n} إطار/ث', 'in parts': 'أجزاء',
+  'Every setting is back to the start': 'عادت كل الإعدادات إلى البداية',
+  // what saving makes
+  'Save GIF': 'احفظ GIF', 'Save the sound': 'احفظ الصوت',
+  'Save in parts': 'احفظ في أجزاء', 'Save all {n} videos the same way': 'احفظ كل الفيديوهات ({n}) بالطريقة نفسها',
+  'Instant · no quality lost': 'فوري · دون فقدان للجودة', 'About {size}': 'نحو {size}', 'under {mb} MB': 'أقل من {mb} ميجابايت',
+  'Made on this phone with its own video chip: the video never leaves it. Keep Mini Ved open while it works, then tap “Save to phone”.':
+    'يُصنع على هذا الجوال بشريحة الفيديو الخاصة به: لا يغادره الفيديو أبدًا. أبقِ Mini Ved مفتوحًا أثناء العمل، ثم اضغط «احفظ في الجوال».',
+  'Your phone is making {n} videos — keep Mini Ved open': 'جوالك يصنع الفيديوهات ({n}) — أبقِ Mini Ved مفتوحًا',
+  'Your phone is making it — keep Mini Ved open': 'جوالك يصنعه الآن — أبقِ Mini Ved مفتوحًا',
+  'Ready: {name} — tap “Save to phone”': 'جاهز: {name} — اضغط «احفظ في الجوال»',
+  'Frame saved — tap “Save to phone” on it in Saved': 'حُفظت اللقطة — اضغط «احفظ في الجوال» عليها في «المحفوظات»',
+  'Couldn’t take that frame.': 'تعذّر التقاط هذا الإطار.',
+  // the phone's own video chip
+  'The phone’s video tools didn’t load. Connect to the internet once, then try again.': 'لم تُحمَّل أدوات الفيديو في الجوال. اتصل بالإنترنت مرة، ثم حاول مجددًا.',
+  'This phone can’t open {name}.': 'لا يستطيع هذا الجوال فتح {name}.',
+  'It’s still being made. Stop that first.': 'ما زال قيد الصنع. أوقفه أولًا.',
+  'This phone can’t {why}. Choose something else.': 'لا يستطيع هذا الجوال {why}. اختر شيئًا آخر.',
+  'make this sound smaller': 'تصغير هذا الصوت', 'make this kind of sound': 'صنع هذا النوع من الصوت', 'change this kind of video': 'تعديل هذا النوع من الفيديو',
+  'change this sound': 'تعديل هذا الصوت',
+  'This phone can’t make WebM videos. Choose MP4 or MKV.': 'لا يستطيع هذا الجوال صنع فيديوهات WebM. اختر MP4 أو MKV.',
+  'This phone can’t make WebM sound, so this WebM has no sound. MP4 and MKV keep it.':
+    'لا يستطيع هذا الجوال صنع صوت WebM، لذا سيكون ملف WebM هذا بلا صوت. MP4 وMKV يحتفظان به.',
+  'MP3 isn’t set up in this copy of Mini Ved yet. Choose M4A, or ask Claude Code to add the MP3 encoder (see CLAUDE.md).':
+    'صيغة MP3 غير مُعدّة في نسخة Mini Ved هذه بعد. اختر M4A، أو اطلب من Claude Code إضافة مُرمِّز MP3 (راجع CLAUDE.md).',
+  'This phone can’t make a video this big. Choose a lower resolution.': 'لا يستطيع هذا الجوال صنع فيديو بهذا الحجم. اختر دقة أقل.',
+  'This phone can’t read this video.': 'لا يستطيع هذا الجوال قراءة هذا الفيديو.', 'This phone can’t make this one.': 'لا يستطيع هذا الجوال صنع هذا الملف.',
+  'The sound couldn’t be kept.': 'تعذّر الاحتفاظ بالصوت.', 'It came out empty. Try again.': 'خرج الملف فارغًا. حاول مجددًا.',
+  'Making it a little smaller': 'جارٍ تصغيره قليلًا', 'It came out a little over {mb} MB.': 'خرج أكبر قليلًا من {mb} ميجابايت.',
+  'Choosing the colors': 'جارٍ اختيار الألوان', 'Something went wrong while making it.': 'حدث خطأ أثناء صنعه.',
+  'Cutting it into parts': 'جارٍ تقسيمه إلى أجزاء', 'Cutting it into parts (again, smaller)': 'جارٍ تقسيمه إلى أجزاء (مجددًا، أصغر)',
+  'A part is a little over the size: the video has few cut points there.': 'أحد الأجزاء أكبر قليلًا من الحجم: في الفيديو نقاط قصّ قليلة هناك.',
+  'It came out under {mb} MB, so it stays in one piece.': 'خرج بحجم أقل من {mb} ميجابايت، لذا يبقى قطعة واحدة.',
+  // plans
+  'This video has no sound to save.': 'لا يوجد في هذا الفيديو صوت لحفظه.',
+  'This file is sound only. Choose M4A or MP3.': 'هذا الملف صوت فقط. اختر M4A أو MP3.',
+  'The part you kept is too short.': 'الجزء الذي اخترته قصير جدًا.',
+  'Mini Ved can’t tell how long this video is, so it can’t aim for a size. Choose Smaller.': 'لا يعرف Mini Ved طول هذا الفيديو، فلا يستطيع استهداف حجم معيّن. اختر «أصغر».',
+  'It’s already {aspect}.': 'شكله {aspect} أصلًا.',
+  'Mini Ved never makes a video bigger than it is, so its size stays.': 'لا يكبّر Mini Ved الفيديو أبدًا عن حجمه، لذا تبقى أبعاده كما هي.',
+  'It’s already under {mb} MB, so it isn’t squeezed.': 'حجمه أقل من {mb} ميجابايت أصلًا، لذا لا يُضغط.',
+  '{len} of sound can’t fit in {mb} MB. It needs at least {need} MB.': 'لا يتسع {len} من الصوت في {mb} ميجابايت. يحتاج إلى {need} ميجابايت على الأقل.',
+  '{len} of video can’t fit in {mb} MB. It needs at least {need} MB — or keep a shorter part.':
+    'لا يتسع {len} من الفيديو في {mb} ميجابايت. يحتاج إلى {need} ميجابايت على الأقل — أو اختر جزءًا أقصر.',
+  'It’s already lighter than that, so it ends up smaller than the limit.': 'حجمه أخف من ذلك أصلًا، لذا سيخرج أصغر من الحد.',
+  'Made it {p}p so it still looks clean at {mb} MB.': 'صُنع بدقة {p}p ليبقى واضحًا بحجم {mb} ميجابايت.',
+  'It also plays at 15 frames a second, to keep the picture clear.': 'ويُعرض أيضًا بـ 15 إطارًا في الثانية، لتبقى الصورة واضحة.',
+  'It’s already small, so the picture stays as it is.': 'حجمه صغير أصلًا، لذا تبقى الصورة كما هي.',
+  'Cut in an instant at the nearest key frame, so it may start a moment early. Tick “Exact cut” for a frame-perfect start.':
+    'يُقصّ فورًا عند أقرب إطار رئيسي، لذا قد يبدأ قبل الموضع بلحظة. فعّل «قصّ دقيق» لبداية دقيقة حتى الإطار.',
+  'A GIF can’t aim for a size, so it’s made as small as it can be.': 'لا يمكن لملف GIF استهداف حجم معيّن، لذا يُصنع بأصغر حجم ممكن.',
+  'A GIF isn’t cut into parts.': 'لا يُقسَّم ملف GIF إلى أجزاء.',
+  'It’s shorter than {m} minutes, so it stays in one piece.': 'مدته أقل من {m|minutes}، لذا يبقى قطعة واحدة.',
+  'Cut into several parts of {m} {mins}.': 'يُقسَّم إلى عدة أجزاء من {m|minutes}.',
+  'Cut into {n} parts of {m} {mins}.': 'يُقسَّم إلى {n|parts} من {m|minutes}.',
+  'It’s under {mb} MB, so it stays in one piece.': 'حجمه أقل من {mb} ميجابايت، لذا يبقى قطعة واحدة.',
+  'Cut into about {n} parts, each under {mb} MB.': 'يُقسَّم إلى نحو {n|parts}، كلٌّ منها أقل من {mb} ميجابايت.',
+  'Cut into parts, each under {mb} MB.': 'يُقسَّم إلى أجزاء، كلٌّ منها أقل من {mb} ميجابايت.',
+  // opening videos
+  'That isn’t a video.': 'هذا ليس فيديو.', '{n} of those aren’t videos.': 'عدد الملفات التي ليست فيديو: {n}.',
+  'Drop videos to open them': 'أفلت الفيديوهات لفتحها',
+  // last: a name and what went wrong with it
+  '{name}: {err}': '{name}: {err}',
+};
+const AR_HTML = {};   // lines with keys or bold words in them, by their data-i18n name (none yet)
+const AR_PL = {   // Arabic counts after a word like "in" or "of": 1, 2, 3–10, 11–99, 100 and more
+  parts: ['جزء واحد', 'جزأين', '{n} أجزاء', '{n} جزءًا', '{n} جزء'],
+  minutes: ['دقيقة واحدة', 'دقيقتين', '{n} دقائق', '{n} دقيقة', '{n} دقيقة'],
+};
+const AR_TR = new Set(['err', 'what', 'why']);           // put into Arabic too
+const AR_ISO = new Set(['name', 'folder', 'keys']);       // names and folders keep their own direction
+const AR_PAT = Object.keys(AR).filter(k => k.includes('{')).map(k => [new RegExp('^' +
+  k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, '(?<$1>[\\s\\S]+?)') + '$'), k])
+  .sort((a, b) => b[1].replace(/\{[^}]*\}/g, '').length - a[1].replace(/\{[^}]*\}/g, '').length);   // the most exact first
+function arCount(v, noun) {
+  const n = Number(v), f = AR_PL[noun];
+  if (!f || !isFinite(n)) return String(v);
+  const m = n % 100, i = !Number.isInteger(n) ? 4 : n === 1 ? 0 : n === 2 ? 1 : m >= 3 && m <= 10 ? 2 : m >= 11 ? 3 : 4;
+  return f[i].replace('{n}', v);
+}
+function fill(s, vars) {
+  if (!vars) return s;
+  return s.replace(/\{(\w+)(?:\|(\w+))?\}/g, (m, k, noun) => {
+    if (!(k in vars)) return m;
+    const v = vars[k];
+    if (LANG !== 'ar') return String(v);
+    if (noun) return arCount(v, noun);
+    return AR_ISO.has(k) ? '⁨' + v + '⁩' : String(v);
+  });
+}
+const T = (key, vars) => fill(LANG === 'ar' && AR[key] != null ? AR[key] : key, vars);   // the page's own words
+const C = (ctx, key) => LANG === 'ar' && AR[ctx + '|' + key] != null ? AR[ctx + '|' + key] : T(key);   // ...where Arabic needs another word
+function tr(s, depth = 0) {   // words from elsewhere
+  if (LANG !== 'ar' || typeof s !== 'string' || !s) return s;
+  if (AR[s] != null) return AR[s];
+  if (depth > 2) return s;
+  for (const [re, k] of AR_PAT) {
+    const m = re.exec(s);
+    if (!m) continue;
+    const vars = {};
+    for (const [n, v] of Object.entries(m.groups)) vars[n] = AR_TR.has(n) ? tr(v, depth + 1) : v;
+    if (k === '{name}: {err}' && vars.err === m.groups.err) continue;   // only for a name and an error it knows
+    return fill(AR[k], vars);
+  }
+  return s;
+}
+const LTR = s => LANG === 'ar' ? '⁦' + s + '⁩' : s;   // sizes like 1920×1080 read left to right
+const LIST = a => a.join(LANG === 'ar' ? '، ' : ', ');
+const dims = (w, h) => LTR(`${w}×${h}`);
+// the page's own words as written (English), so the language can change back and forth without reloading (the
+// iPhone's own videos live only in the page)
+let STATIC = null;
+function translatePage() {
+  if (!STATIC) {
+    STATIC = { html: [], text: [], attr: [] };
+    for (const e of document.querySelectorAll('[data-i18n]')) STATIC.html.push([e, e.innerHTML]);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      if (n.nodeValue.trim() && !n.parentElement.closest('[data-i18n], script, style')) STATIC.text.push([n, n.nodeValue]);
+    }
+    for (const e of document.querySelectorAll('[title], [aria-label]')) {
+      for (const a of ['title', 'aria-label']) if (e.hasAttribute(a)) STATIC.attr.push([e, a, e.getAttribute(a)]);
+    }
+  }
+  for (const [e, en] of STATIC.html) e.innerHTML = LANG === 'ar' && AR_HTML[e.dataset.i18n] ? AR_HTML[e.dataset.i18n] : en;
+  for (const [n, en] of STATIC.text) { const k = en.trim(); n.nodeValue = en.replace(k, T(k)); }
+  for (const [e, a, en] of STATIC.attr) e.setAttribute(a, T(en));
+}
+function renderLangBtn() {   // it always offers the other language, in its own words
+  const b = $('langBtn'), ar = LANG === 'ar';
+  b.textContent = ar ? 'English' : 'العربية';
+  b.lang = ar ? 'en' : 'ar'; b.dir = ar ? 'ltr' : 'rtl';
+  b.title = ar ? 'Switch to English' : 'التبديل إلى العربية';
+}
+translatePage(); renderLangBtn();
+// This Mini Ved lives on the phone alone: the videos are opened in place, made by the phone's own video chip, and
+// saved back into Photos, Files or Downloads. Nothing is sent anywhere.
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+/* ---------- small helpers ---------- */
+let toastTimer;
+function toast(msg, long) {   // the page's words (already in the language) or the PC's (put into it here)
+  const t = $('toast'); t.textContent = tr(msg); t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), long ? 5200 : 2600);
+}
+function fmtSize(n) {
+  const ar = LANG === 'ar';
+  if (!n || n < 1024) return (n || 0) + (ar ? ' بايت' : ' B');
+  const u = ar ? ['كيلوبايت', 'ميجابايت', 'جيجابايت', 'تيرابايت'] : ['KB', 'MB', 'GB', 'TB']; let i = -1;
+  do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+  return (n >= 100 ? Math.round(n) : n.toFixed(1)) + ' ' + u[i];
+}
+function fmtTime(t, tenths) {
+  t = Math.max(0, t || 0);
+  if (tenths) t = Math.floor(t * 10 + 1e-6) / 10; else t = Math.floor(t);
+  const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t - Math.floor(t / 60) * 60;
+  const ss = tenths ? s.toFixed(1).padStart(4, '0') : String(Math.floor(s)).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+}
+function parseTime(str) {
+  const parts = String(str).trim().replace(',', '.').split(':');
+  if (!parts.length || parts.length > 3 || parts.some(p => p === '' || isNaN(+p))) return null;
+  return parts.map(Number).reduce((a, b) => a * 60 + b, 0);
+}
+function fmtWhen(t) {
+  const d = Date.now() / 1000 - t, date = new Date(t * 1000);
+  // Arabic with the usual digits and the usual calendar (ar-SA alone would give Hijri dates)
+  const loc = LANG === 'ar' ? 'ar-u-nu-latn-ca-gregory' : [];
+  if (d < 45) return T('just now');
+  if (d < 3600) return T('{m} min ago', { m: Math.round(d / 60) });
+  if (date.toDateString() === new Date().toDateString()) return date.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+}
+function fmtLeft(sec) {
+  if (sec < 50) return T('almost done');
+  const m = Math.round(sec / 60);
+  return m < 60 ? T('about {m} min left', { m }) : T('about {h} h {m} min left', { h: Math.floor(m / 60), m: m % 60 });
+}
+const ratio = a => { const [w, h] = a.split(':').map(Number); return w / h; };
+const isAudioFmt = f => f === 'mp3' || f === 'm4a';
+
+/* ---------- settings (kept in this browser) and per-video cut / crop ---------- */
+const DEF = { size: 'smaller', target_mb: 30, format: 'mp4', aspect: 'original', fit: 'crop', res: 0, rotate: 0, flip_h: false, flip_v: false,
+  speed: 1, audio: 'keep', fps: 0, split: 'off', split_min: 10, split_mb: 30, exact: false };
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('mv.settings') || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+let per = {};
+try { per = JSON.parse(localStorage.getItem('mv.per') || '{}') || {}; } catch (e) { per = {}; }
+const saveS = () => localStorage.setItem('mv.settings', JSON.stringify(S));
+const savePer = () => localStorage.setItem('mv.per', JSON.stringify(per));
+const PV = id => per[id] || (per[id] = { start: 0, end: null, cx: 0.5, cy: 0.5 });
+
+// The videos live only in this page (each is the phone's own file, opened in place), and so does what is made from
+// them, until "Save to phone" puts it in Photos, Files or Downloads.
+let videos = [], jobs = [], opening = [];   // the open videos, what is being made or was made, and files still opening
+let curId = localStorage.getItem('mv.cur') || '';
+const cur = () => videos.find(v => v.id === curId) || null;
+const CAN_MAKE = typeof VideoEncoder === 'function' && typeof VideoDecoder === 'function';   // the phone's video chip, through WebCodecs
+
+const GROUPS = {
+  size: { el: 'gSize', seg: true, opts: [['same', 'Same'], ['smaller', 'Smaller'], ['smallest', 'Smallest'], ['target', 'Under…']] },
+  format: { el: 'gFormat', opts: [['mp4', 'MP4'], ['webm', 'WebM'], ['mkv', 'MKV'], ['mov', 'MOV'], ['gif', 'GIF'], ['mp3', 'MP3'], ['m4a', 'M4A']] },
+  aspect: { el: 'gAspect', opts: [['original', 'Original'], ['16:9', '16:9'], ['9:16', '9:16'], ['1:1', '1:1'], ['4:5', '4:5'], ['4:3', '4:3']] },
+  fit: { el: 'gFit', seg: true, opts: [['crop', 'Crop'], ['bars', 'Bars'], ['blur', 'Blur']] },
+  res: { el: 'gRes', opts: [[0, 'Original'], [1080, '1080p'], [720, '720p'], [480, '480p'], [360, '360p']] },
+  speed: { el: 'gSpeed', opts: [[0.5, '0.5×'], [0.75, '0.75×'], [1, '1×'], [1.5, '1.5×'], [2, '2×'], [4, '4×']] },
+  audio: { el: 'gAudio', seg: true, opts: [['keep', 'Keep'], ['mute', 'Remove'], ['louder', 'Louder']] },
+  fps: { el: 'gFps', opts: [[0, 'Same'], [30, '30'], [24, '24'], [15, '15']] },
+  split: { el: 'gSplit', seg: true, opts: [['off', 'No'], ['minutes', 'By time'], ['mb', 'By size']] },
+};
+const HINTS = {
+  size: { same: 'Keeps the quality. If nothing else changes, it’s instant.', smaller: 'Much smaller, and it still looks the same.',
+    smallest: 'The smallest file. The picture gets a little softer.', target: 'Mini Ved works out the quality so it fits.' },
+  format: { mp4: 'Plays everywhere: phones, WhatsApp, YouTube, PowerPoint.', webm: 'For websites. Slower to make.', mkv: 'Keeps everything; plays in VLC.',
+    mov: 'For iPhone and Mac editing apps.', gif: 'A moving picture with no sound. Best for short clips.', mp3: 'Just the sound.', m4a: 'Just the sound, a little better than MP3.' },
+  aspect: { original: '', '16:9': 'YouTube, TV and laptop screens.', '9:16': 'Reels, TikTok, Shorts and Status.', '1:1': 'Square posts.', '4:5': 'Instagram posts.', '4:3': 'Old TV shape, iPad.' },
+  fit: { crop: 'Fills the frame and cuts the edges. Drag the box on the video to choose what stays.', bars: 'Keeps the whole picture, with black bars.',
+    blur: 'Keeps the whole picture, with a blurred copy behind it.' },
+  audio: { keep: '', mute: 'The video will have no sound.', louder: 'Evens out the sound and makes quiet videos louder.' },
+};
+const PRESETS = [
+  ['Under 30 MB', { size: 'target', target_mb: 30, format: 'mp4' }],
+  ['Smaller', { size: 'smaller', format: 'mp4' }],
+  ['Vertical 9:16', { aspect: '9:16', fit: 'blur', format: 'mp4' }],
+  ['Square', { aspect: '1:1', fit: 'crop', format: 'mp4' }],
+  ['Sound only', { format: 'm4a', size: 'same' }],
+  ['GIF', { format: 'gif', res: 0, fps: 0 }],
+];
+
+/* ---------- the settings panel ---------- */
+function buildPanel() {   // (again when the language changes)
+  for (const [key, g] of Object.entries(GROUPS)) {
+    const box = $(g.el); box.className = g.seg ? 'seg' : 'chips'; box.replaceChildren();
+    for (const [val, label] of g.opts) {
+      const b = el('button', g.seg ? '' : 'chip'); b.type = 'button'; b.dataset.val = String(val);
+      if (key === 'aspect' && val !== 'original') {
+        const [w, h] = val.split(':').map(Number), k = 15 / Math.max(w, h), i = el('i', 'ar');
+        i.style.width = Math.round(w * k) + 'px'; i.style.height = Math.round(h * k) + 'px'; b.append(i);
+      }
+      b.append(key === 'speed' ? LTR(label) : C(key, label));
+      b.onclick = () => set(key, val);
+      box.append(b);
+    }
+  }
+  $('presets').replaceChildren(); $('mbQuick').replaceChildren();
+  for (const [label, vals] of PRESETS) {
+    const b = el('button', 'preset', T(label)); b.type = 'button';
+    b.onclick = () => { Object.assign(S, vals); saveS(); applySettings(); toast(T('{label} — ready to save', { label: T(label) })); };
+    $('presets').append(b);
+  }
+  for (const mb of [10, 25, 30, 50, 100]) {
+    const b = el('button', '', T('{n} MB', { n: mb })); b.type = 'button';
+    b.onclick = () => { S.target_mb = mb; saveS(); applySettings(); };
+    $('mbQuick').append(b);
+  }
+}
+function set(key, val) { S[key] = val; saveS(); applySettings(); }
+function applySettings() { renderPanel(); layout(); drawTrim(); planSoon(); }
+function renderPanel() {
+  for (const [key, g] of Object.entries(GROUPS)) for (const b of $(g.el).children) b.setAttribute('aria-pressed', String(b.dataset.val === String(S[key])));
+  const audioOut = isAudioFmt(S.format), gif = S.format === 'gif';
+  $('mbRow').hidden = S.size !== 'target';
+  if (document.activeElement !== $('mb')) $('mb').value = S.target_mb;
+  $('hSize').textContent = T(HINTS.size[S.size] || '');
+  $('hFormat').textContent = T(HINTS.format[S.format] || '');
+  $('fitWrap').hidden = S.aspect === 'original';
+  $('hFit').textContent = T(HINTS.fit[S.fit] || '');
+  $('hAspect').textContent = T(HINTS.aspect[S.aspect] || '');
+  $('hAspect').hidden = !HINTS.aspect[S.aspect];
+  $('picGroups').classList.toggle('off', audioOut);
+  $('turnGroup').classList.toggle('off', audioOut);
+  $('fpsGroup').classList.toggle('off', audioOut);
+  $('soundGroup').classList.toggle('off', gif);
+  $('gRes').firstChild.lastChild.textContent = C('res', S.size === 'target' ? 'Auto' : gif ? 'Auto (360p)' : 'Original');
+  $('hAudio').textContent = T(HINTS.audio[S.audio] || ''); $('hAudio').hidden = !HINTS.audio[S.audio];
+  const rot = ((S.rotate % 360) + 360) % 360;
+  $('rotL').setAttribute('aria-pressed', String(rot === 270)); $('rotR').setAttribute('aria-pressed', String(rot === 90 || rot === 180));
+  $('flipH').setAttribute('aria-pressed', String(!!S.flip_h)); $('flipV').setAttribute('aria-pressed', String(!!S.flip_v));
+  const turn = [rot ? (rot === 180 ? 'upside down' : rot === 90 ? 'turned right' : 'turned left') : '', S.flip_h ? 'mirrored' : '', S.flip_v ? 'flipped' : ''].filter(Boolean);
+  $('turnText').textContent = LIST(turn.map(w => T(w)));
+  $('splitMinRow').hidden = S.split !== 'minutes'; $('splitMbRow').hidden = S.split !== 'mb';
+  if (document.activeElement !== $('splitMin')) $('splitMin').value = S.split_min;
+  if (document.activeElement !== $('splitMb')) $('splitMb').value = S.split_mb;
+  $('exact').checked = !!S.exact;
+  const extras = [];
+  if (rot || S.flip_h || S.flip_v) extras.push(T('turned'));
+  if (S.speed !== 1) extras.push(LTR(S.speed + '×'));
+  if (S.audio !== 'keep' && !gif) extras.push(T(S.audio === 'mute' ? 'no sound' : 'louder'));
+  if (S.fps && !audioOut) extras.push(T('{n} fps', { n: S.fps }));
+  if (S.split !== 'off') extras.push(T('in parts'));
+  $('moreOn').textContent = extras.join(' · ');
+}
+$('mb').addEventListener('input', () => { const v = parseFloat($('mb').value); if (v > 0) { S.target_mb = v; saveS(); planSoon(); } });
+$('mb').addEventListener('change', renderPanel);
+$('splitMin').addEventListener('input', () => { const v = parseFloat($('splitMin').value); if (v > 0) { S.split_min = v; saveS(); planSoon(); } });
+$('splitMb').addEventListener('input', () => { const v = parseFloat($('splitMb').value); if (v > 0) { S.split_mb = v; saveS(); planSoon(); } });
+$('rotL').onclick = () => set('rotate', (S.rotate + 270) % 360);
+$('rotR').onclick = () => set('rotate', (S.rotate + 90) % 360);
+$('flipH').onclick = () => set('flip_h', !S.flip_h);
+$('flipV').onclick = () => set('flip_v', !S.flip_v);
+$('exact').onchange = () => set('exact', $('exact').checked);
+$('resetAll').onclick = () => { S = Object.assign({}, DEF); saveS(); applySettings(); toast(T('Every setting is back to the start')); };
+
+/* ---------- the player ---------- */
+const vid = $('vid'), still = $('still'), screen = $('screen'), box = $('box'), cropEl = $('crop'), blurCv = $('blurCv'), tl = $('tl');
+let frameMode = false, fTime = 0, loadedId = '', dur = 0, geo = null;
+
+function loadMedia() {
+  const v = cur();
+  $('emptyStage').hidden = !!v; $('viewer').hidden = !v;
+  if (!v) {
+    if (loadedId) { vid.pause(); vid.removeAttribute('src'); vid.load(); loadedId = ''; }
+    return;
+  }
+  if (loadedId === v.id) return;
+  loadedId = v.id; dur = v.duration || 0; frameMode = false; stripFor = '';
+  vid.pause();
+  $('soundOnly').hidden = !!v.has_video; $('noPlay').hidden = true;
+  vid.hidden = !v.has_video; still.hidden = true; still.removeAttribute('src');
+  vid.src = v.url; vid.load();
+  fTime = PV(v.id).start || 0;
+  buildStrip(); drawTrim(); layout(); drawHead(); updateTime(); updatePlay();
+}
+vid.addEventListener('loadedmetadata', () => {
+  const v = cur(); if (!v) return;
+  if (v.has_video && !vid.videoWidth) { toFrameMode(); return; }
+  if (!dur && isFinite(vid.duration)) { dur = vid.duration; drawTrim(); }
+  const st = PV(v.id).start || 0; if (st) vid.currentTime = st;
+  layout(); updateTime();
+});
+vid.addEventListener('error', () => { if (cur() && vid.getAttribute('src')) toFrameMode(); });
+function toFrameMode() {
+  const v = cur(); if (!v) return;
+  if (!v.has_video) { toast(T('This sound can’t play here, but it can still be saved.')); return; }
+  if (frameMode) return;
+  frameMode = true; vid.pause(); vid.hidden = true; still.hidden = false; $('noPlay').hidden = false;
+  vid.removeAttribute('src'); vid.load();
+  layout(); updatePlay(); showFrame(fTime || PV(v.id).start || 0);
+}
+let frameBusy = false, frameWant = null;
+function showFrame(t) {
+  fTime = t; drawHead(); updateTime();
+  const v = cur(); if (!v || !frameMode) return;
+  frameWant = t; if (frameBusy) return;
+  frameBusy = true; const asked = t;
+  still.onload = still.onerror = () => {
+    frameBusy = false; drawBlur(true);
+    if (frameWant !== null && frameWant !== asked) showFrame(frameWant);
+  };
+  setFrame(still, v, t, 1280);
+}
+const now = () => frameMode ? fTime : (vid.currentTime || 0);
+function seek(t) {
+  t = clamp(t, 0, dur || 0);
+  if (frameMode) showFrame(t); else { vid.currentTime = t; drawHead(); updateTime(); }
+}
+function updateTime() { $('tNow').textContent = fmtTime(now(), true); $('tDur').textContent = fmtTime(dur); }
+function drawHead() { $('head').style.left = (dur ? clamp(now() / dur, 0, 1) * 100 : 0) + '%'; }
+function updatePlay() {
+  const playing = !frameMode && !vid.paused;
+  $('icPlay').hidden = playing; $('icPause').hidden = !playing;
+  $('playBtn').disabled = frameMode; $('playBtn').setAttribute('aria-label', T(playing ? 'Pause' : 'Play'));
+}
+function togglePlay() {
+  if (!cur() || frameMode) return;
+  if (vid.paused) {
+    const a = trimA(), b = trimB();
+    if (vid.currentTime < a - 0.05 || vid.currentTime >= b - 0.05) vid.currentTime = a;
+    vid.play().catch(() => {});
+  } else vid.pause();
+}
+vid.addEventListener('play', () => { updatePlay(); requestAnimationFrame(loop); });
+vid.addEventListener('pause', updatePlay);
+vid.addEventListener('ended', updatePlay);
+vid.addEventListener('seeked', () => { drawHead(); updateTime(); drawBlur(true); });
+vid.addEventListener('loadeddata', () => drawBlur(true));
+function loop() {
+  if (vid.paused || frameMode) return;
+  const b = trimB();
+  if (b < dur - 0.05 && vid.currentTime >= b - 0.02) { vid.pause(); vid.currentTime = b; }
+  drawHead(); updateTime(); drawBlur();
+  requestAnimationFrame(loop);
+}
+function step(n) {
+  const v = cur(); if (!v) return;
+  if (!frameMode) vid.pause();
+  seek(now() + n / (v.fps || 30));
+}
+
+/* ---------- the cut (start and end) ---------- */
+const trimA = () => { const v = cur(); return v ? Math.min(PV(v.id).start || 0, dur) : 0; };
+const trimB = () => { const v = cur(); if (!v) return 0; const e = PV(v.id).end; return e == null ? dur : Math.min(e, dur); };
+function setIn(t) {
+  const v = cur(); if (!v || !dur) return;
+  const p = PV(v.id); p.start = clamp(t, 0, trimB() - 0.2); if (p.start < 0.05) p.start = 0;
+  savePer(); drawTrim(); planSoon();
+}
+function setOut(t) {
+  const v = cur(); if (!v || !dur) return;
+  const p = PV(v.id), e = clamp(t, trimA() + 0.2, dur); p.end = e > dur - 0.05 ? null : e;
+  savePer(); drawTrim(); planSoon();
+}
+function drawTrim() {
+  if (!cur()) return;
+  const a = trimA(), b = trimB(), D = dur || 1;
+  $('range').style.left = (a / D * 100) + '%'; $('range').style.width = ((b - a) / D * 100) + '%';
+  $('shadeL').style.width = (a / D * 100) + '%'; $('shadeR').style.width = ((D - b) / D * 100) + '%';
+  if (document.activeElement !== $('inT')) $('inT').value = fmtTime(a, true);
+  if (document.activeElement !== $('outT')) $('outT').value = fmtTime(b, true);
+  const whole = a < 0.05 && b > D - 0.05;
+  $('lenT').textContent = !dur ? '' : whole ? T('Whole video · {d}', { d: fmtTime(D) }) : T('Keeping {a} of {b}', { a: fmtTime(b - a, true), b: fmtTime(D) });
+  $('resetTrim').hidden = whole;
+  $('exactWrap').hidden = whole || S.size !== 'same' || isAudioFmt(S.format);
+}
+$('inBtn').onclick = () => setIn(now());
+$('outBtn').onclick = () => setOut(now());
+$('resetTrim').onclick = () => { const v = cur(); if (!v) return; const p = PV(v.id); p.start = 0; p.end = null; savePer(); drawTrim(); planSoon(); };
+$('inT').onchange = () => { const t = parseTime($('inT').value); if (t == null) { toast(T('Write the time like 1:23 or 1:23.5')); drawTrim(); return; } setIn(t); seek(trimA()); $('inT').blur(); };
+$('outT').onchange = () => { const t = parseTime($('outT').value); if (t == null) { toast(T('Write the time like 1:23 or 1:23.5')); drawTrim(); return; } setOut(t); seek(trimB()); $('outT').blur(); };
+for (const id of ['inT', 'outT']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $(id).dispatchEvent(new Event('change')); if (e.key === 'Escape') { $(id).blur(); drawTrim(); } });
+
+tl.addEventListener('pointerdown', e => {
+  if (!cur() || !dur || e.button !== 0) return;
+  e.preventDefault();
+  const which = e.target.id === 'hIn' ? 'in' : e.target.id === 'hOut' ? 'out' : 'seek';
+  const r = tl.getBoundingClientRect();
+  const tAt = x => clamp((x - r.left) / r.width, 0, 1) * dur;
+  if (which !== 'seek' && !frameMode) vid.pause();
+  const move = ev => {
+    const t = tAt(ev.clientX);
+    if (which === 'in') { setIn(t); seek(trimA()); } else if (which === 'out') { setOut(t); seek(trimB()); } else seek(t);
+  };
+  move(e);
+  tl.setPointerCapture(e.pointerId);
+  tl.onpointermove = move;
+  tl.onpointerup = tl.onpointercancel = () => { tl.onpointermove = tl.onpointerup = tl.onpointercancel = null; };
+});
+
+let stripFor = '';
+function buildStrip() {
+  const v = cur(), strip = $('strip');
+  if (!v || !v.has_video || !dur) { strip.replaceChildren(); stripFor = ''; return; }
+  const n = clamp(Math.round(tl.clientWidth / 88), 4, 18), key = v.id + ':' + n;
+  if (key === stripFor) return; stripFor = key;
+  strip.replaceChildren(...Array.from({ length: n }, (_, i) => {
+    const im = el('img'); im.alt = ''; im.draggable = false; im.decoding = 'async';
+    im.onerror = () => { im.style.visibility = 'hidden'; };
+    setFrame(im, v, dur * (i + 0.5) / n, 160); return im;
+  }));
+}
+
+/* ---------- the preview of the shape (crop, bars, blur, turned) ---------- */
+function layout() {
+  const v = cur(); if (!v) return;
+  const wrap = $('screenwrap'), AW = wrap.clientWidth, AH = wrap.clientHeight; if (!AW || !AH) return;
+  if (!v.has_video) { screen.style.width = AW + 'px'; screen.style.height = AH + 'px'; cropEl.hidden = true; blurCv.hidden = true; geo = null; return; }
+  const rot = ((S.rotate % 360) + 360) % 360, sideways = rot % 180 !== 0;
+  const W = sideways ? v.height : v.width, H = sideways ? v.width : v.height;
+  const audioOut = isAudioFmt(S.format);
+  let r = (!audioOut && S.aspect !== 'original') ? ratio(S.aspect) : null;
+  if (r && Math.abs(W / H - r) / r < 0.01) r = null;
+  const mode = r ? S.fit : 'none';
+  const boxA = mode === 'bars' || mode === 'blur' ? r : W / H;
+  let sw = AW, sh = AW / boxA; if (sh > AH) { sh = AH; sw = AH * boxA; }
+  screen.style.width = sw + 'px'; screen.style.height = sh + 'px';
+  let cw, ch; if (W / H > sw / sh) { cw = sw; ch = sw * H / W; } else { ch = sh; cw = sh * W / H; }
+  box.style.left = (sw - cw) / 2 + 'px'; box.style.top = (sh - ch) / 2 + 'px'; box.style.width = cw + 'px'; box.style.height = ch + 'px';
+  const ew = sideways ? ch : cw, eh = sideways ? cw : ch;
+  for (const m of [vid, still]) {
+    m.style.width = ew + 'px'; m.style.height = eh + 'px';
+    m.style.transform = `translate(-50%, -50%) scale(${S.flip_h ? -1 : 1}, ${S.flip_v ? -1 : 1}) rotate(${rot}deg)`;
+  }
+  geo = null;
+  if (mode === 'crop') {
+    const p = PV(v.id), freeX = W / H > r;
+    let kw, kh, kx, ky;
+    if (freeX) { kh = ch; kw = ch * r; kx = (cw - kw) * p.cx; ky = 0; } else { kw = cw; kh = cw / r; kx = 0; ky = (ch - kh) * p.cy; }
+    geo = { cw, ch, kw, kh, freeX };
+    cropEl.hidden = false;
+    cropEl.style.left = kx + 'px'; cropEl.style.top = ky + 'px'; cropEl.style.width = kw + 'px'; cropEl.style.height = kh + 'px';
+    cropEl.querySelector('span').textContent = T(freeX ? 'Drag left or right to choose what stays' : 'Drag up or down to choose what stays');
+  } else cropEl.hidden = true;
+  blurCv.hidden = mode !== 'blur';
+  drawBlur(true);
+}
+let lastBlur = 0;
+function drawBlur(force) {
+  if (blurCv.hidden) return;
+  const v = cur(); if (!v) return;
+  const t = performance.now(); if (!force && t - lastBlur < 70) return; lastBlur = t;
+  const src = frameMode ? still : vid;
+  const iw = frameMode ? still.naturalWidth : vid.videoWidth, ih = frameMode ? still.naturalHeight : vid.videoHeight;
+  if (!iw || !ih) return;
+  // drawn a few pixels wide and stretched by the page: that is the blur (works the same in every browser)
+  const sw = parseFloat(screen.style.width) || 1, sh = parseFloat(screen.style.height) || 1;
+  const cw = 36, chh = Math.max(2, Math.round(36 * sh / sw));
+  if (blurCv.width !== cw) blurCv.width = cw;
+  if (blurCv.height !== chh) blurCv.height = chh;
+  const ctx = blurCv.getContext('2d'), rot = ((S.rotate % 360) + 360) % 360, sideways = rot % 180 !== 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.translate(cw / 2, chh / 2); ctx.scale(S.flip_h ? -1 : 1, S.flip_v ? -1 : 1); ctx.rotate(rot * Math.PI / 180);
+  const tw = sideways ? chh : cw, th = sideways ? cw : chh, ia = iw / ih;
+  let dw, dh; if (ia > tw / th) { dh = th; dw = th * ia; } else { dw = tw; dh = tw / ia; }
+  dw *= 1.25; dh *= 1.25;
+  try { ctx.drawImage(src, -dw / 2, -dh / 2, dw, dh); } catch (e) { /* not ready yet */ }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, cw, chh);
+}
+cropEl.addEventListener('pointerdown', e => {
+  if (!geo || e.button !== 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const v = cur(), p = PV(v.id), x0 = e.clientX, y0 = e.clientY, cx0 = p.cx, cy0 = p.cy;
+  cropEl.setPointerCapture(e.pointerId); cropEl.classList.add('drag');
+  cropEl.onpointermove = ev => {
+    if (geo.freeX) { const room = geo.cw - geo.kw; p.cx = room > 0 ? clamp(cx0 + (ev.clientX - x0) / room, 0, 1) : 0.5; }
+    else { const room = geo.ch - geo.kh; p.cy = room > 0 ? clamp(cy0 + (ev.clientY - y0) / room, 0, 1) : 0.5; }
+    layout();
+  };
+  cropEl.onpointerup = cropEl.onpointercancel = () => { cropEl.onpointermove = cropEl.onpointerup = cropEl.onpointercancel = null; cropEl.classList.remove('drag'); savePer(); planSoon(); };
+});
+let resizeRaf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(() => { layout(); buildStrip(); }); });
+
+/* ---------- the plan: what saving will make ---------- */
+let planTimer, lastPlan = null;
+function planSoon() { clearTimeout(planTimer); planTimer = setTimeout(getPlan, 120); }
+function getPlan() { const v = cur(); lastPlan = v ? plan(v) : null; renderPlan(); }
+function renderPlan() {
+  const v = cur(), d = lastPlan;
+  $('plan').hidden = !v || !d;
+  $('saveBtn').disabled = !(v && d && !d.error && CAN_MAKE);
+  const label = !d || d.error ? 'Save video' : d.kind === 'gif' ? 'Save GIF' : d.kind === 'audio' ? 'Save the sound' : d.split ? 'Save in parts' : 'Save video';
+  $('saveLabel').textContent = T(label);
+  $('saveAllBtn').hidden = videos.length < 2;
+  $('saveAllBtn').textContent = T('Save all {n} videos the same way', { n: videos.length });
+  if (!v || !d) { $('where').textContent = ''; return; }
+  $('pErr').hidden = !d.error; $('pErr').textContent = d.error ? tr(d.error) : '';   // the plan stays in English; it is put into the language here
+  $('pName').textContent = d.name || v.name;
+  const meta = [];
+  if (!d.error) {
+    meta.push(d.kind === 'audio' ? T('Sound only') : dims(d.w, d.h));
+    if (d.kind !== 'audio' && d.fps) meta.push(T('{n} fps', { n: Math.round(d.fps * 100) / 100 }));
+    if (d.dur) meta.push(fmtTime(d.dur));
+  }
+  $('pMeta').textContent = meta.join(' · ');
+  const est = $('pEst'); est.replaceChildren();
+  if (!d.error) {
+    if (d.instant) est.append(el('span', 'badge', T('Instant · no quality lost')));
+    if (d.est) est.append(el('span', '', estText(d.est, d.est_exact, !d.est_exact && v.size && d.est < v.size * 0.97 ? v.size : 0)));
+  }
+  est.hidden = !!d.error || !est.childNodes.length;
+  $('pNotes').replaceChildren(...(d.error ? [] : d.notes).map(n => el('li', '', tr(n))));
+  $('where').textContent = T('Made on this phone with its own video chip: the video never leaves it. Keep Mini Ved open while it works, then tap “Save to phone”.');
+}
+function estText(est, exact, was) {   // "About 12 MB · under 30 MB" or "About 12 MB · 40% smaller"
+  const bits = [T('About {size}', { size: fmtSize(est) })];
+  if (exact) bits.push(T('under {mb} MB', { mb: S.target_mb }));
+  else if (was) bits.push(T('{p}% smaller', { p: Math.round((1 - est / was) * 100) }));
+  return bits.join(' · ');
+}
+
+/* ---------- saving: each one waits its turn, and the phone makes them one after another ---------- */
+let jobN = 0;
+function save(ids) {
+  let n = 0;
+  for (const v of ids.map(id => videos.find(q => q.id === id)).filter(Boolean)) {
+    const P = plan(v);
+    if (P.error) { toast(P.error, true); continue; }
+    const t = Date.now() / 1000;
+    jobs.push({ id: 'J' + (++jobN), vid: v.id, kind: P.kind, name: P.name, ext: '.' + P.fmt, plan: P, status: 'wait', progress: 0,
+      created: t, src_size: v.size, src_name: v.name, notes: P.notes.slice(), a: P.a });
+    n++;
+  }
+  if (n) { toast(n > 1 ? T('Your phone is making {n} videos — keep Mini Ved open', { n }) : T('Your phone is making it — keep Mini Ved open')); refresh(); pump(); }
+}
+$('saveBtn').onclick = () => save([curId]);
+$('saveAllBtn').onclick = () => save(videos.map(v => v.id));
+
+/* ---------- the lists ---------- */
+function select(id) {
+  if (id === curId && loadedId === id) return;
+  curId = id || ''; localStorage.setItem('mv.cur', curId);
+  lastPlan = null; loadMedia(); renderVideos(); drawTrim(); renderPlan(); planSoon();
+}
+function removeVideo(id) {
+  const v = videos.find(q => q.id === id); if (!v) return;
+  if (jobs.some(j => j.vid === id && (j.status === 'run' || j.status === 'wait'))) { toast(T('It’s still being made. Stop that first.')); return; }
+  videos = videos.filter(q => q !== v);
+  URL.revokeObjectURL(v.url);
+  for (const k of [...frames.keys()]) if (k.startsWith(id + ':')) frames.delete(k);   // pictures already shown stay as they are
+  try { v.input.dispose(); } catch (e) { /* already gone */ }
+  delete per[id]; savePer();
+  refresh();
+}
+let vSig = '';
+function renderVideos() {
+  $('videosSec').hidden = !videos.length && !opening.length;
+  const sig = JSON.stringify([curId, videos.map(v => v.id), opening.map(u => u.id)]);
+  if (sig === vSig) return; vSig = sig;
+  const ul = $('vlist'); ul.replaceChildren();
+  for (const v of videos) {
+    const li = el('li'), b = el('div', 'vitem' + (v.id === curId ? ' on' : '')); b.tabIndex = 0; b.setAttribute('role', 'button');
+    const th = el('div', 'vthumb');
+    if (v.has_video) { const im = el('img'); im.alt = ''; im.onerror = () => { im.remove(); th.textContent = T('VIDEO'); }; th.append(im); setFrame(im, v, (v.duration || 0) * 0.1, 160); } else th.textContent = T('SOUND');
+    const info = el('div'), nm = el('div', 'name', v.name); nm.dir = 'auto'; nm.title = v.name;
+    const meta = [fmtTime(v.duration), fmtSize(v.size)]; if (v.has_video) meta.push(dims(v.width, v.height));
+    info.append(nm, el('div', 'meta', meta.join(' · ')));
+    const x = el('button', 'x', '×'); x.title = T('Take it off the list (the file stays where it is)'); x.setAttribute('aria-label', T('Take off the list'));
+    x.onclick = e => { e.stopPropagation(); removeVideo(v.id); };
+    b.append(th, info, x);
+    b.onclick = () => select(v.id);
+    b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(v.id); } };
+    li.append(b); ul.append(li);
+  }
+  for (const u of opening) {
+    const li = el('li'), b = el('div', 'vitem wait'), th = el('div', 'vthumb', '…'), info = el('div');
+    const nm = el('div', 'name', u.file.name); nm.dir = 'auto';
+    info.append(nm, el('div', 'meta', T('Opening…')));
+    b.append(th, info, el('span')); li.append(b); ul.append(li);
+  }
+}
+
+const jobEls = new Map();
+let firstJobs = true;
+function renderJobs() {
+  const ul = $('jobs');
+  $('jobsSec').hidden = !jobs.length;
+  const keep = new Set();
+  const rank = j => j.status === 'run' ? 0 : j.status === 'wait' ? 1 : 2;
+  const shown = [...jobs].sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? a.created - b.created : (b.finished || b.created) - (a.finished || a.created)));
+  shown.forEach((j, i) => {
+    keep.add(j.id);
+    let r = jobEls.get(j.id);
+    if (!r) { r = buildJob(j.id); jobEls.set(j.id, r); if (!firstJobs) r.li.classList.add('new'); }
+    updateJob(r, j);
+    if (ul.children[i] !== r.li) ul.insertBefore(r.li, ul.children[i] || null);
+  });
+  for (const [id, r] of jobEls) if (!keep.has(id)) { r.li.remove(); jobEls.delete(id); }
+  $('clearDone').hidden = !jobs.some(j => j.status === 'done' || j.status === 'fail');
+  firstJobs = false;
+}
+function buildJob(id) {
+  const li = el('li', 'job card'), row = el('div', 'file');
+  const th = el('div', 'thumb'), info = el('div'), name = el('div', 'name'), meta = el('div', 'meta');
+  name.dir = 'auto'; info.append(name, meta);
+  const acts = el('div', 'acts');
+  const keep = el('button', 'act keep', T('Save to phone')), share = el('button', 'act', T('Share'));
+  const edit = el('button', 'act', T('Edit')), retry = el('button', 'act primary', T('Try again')), x = el('button', 'x', '×');
+  keep.title = T(IOS ? 'Put it in Photos or Files' : 'Save it on this phone (Photos, Files or Downloads)');
+  share.title = T('Send it to WhatsApp, an email or another app');
+  edit.title = T('Open the result in Mini Ved to keep working on it');
+  const job = () => jobs.find(q => q.id === id);
+  keep.onclick = () => { const j = job(); if (j) keepOnPhone(j, keep, IOS); };   // the iPhone's share sheet has Save Video / Save Image
+  share.onclick = () => { const j = job(); if (j) keepOnPhone(j, share, true); };
+  edit.onclick = () => { const j = job(); if (j && j.files) addVideo(new File([j.files[0]], j.files[0].name, { type: j.files[0].type, lastModified: Date.now() })); };
+  retry.onclick = () => {
+    const j = job(); if (!j) return;
+    if (!videos.some(v => v.id === j.vid)) { toast(T('The video isn’t open any more. Open it again.')); return; }
+    Object.assign(j, { status: 'wait', progress: 0, error: '', step: '', created: Date.now() / 1000, notes: j.plan.notes.slice() });
+    refresh(); pump();
+  };
+  x.onclick = () => {
+    const j = job(); if (!j) return;
+    if (j.status === 'run') { if (confirm(T('Stop making this one?'))) { j.cancelled = true; if (j._conv) j._conv.cancel().catch(() => {}); } return; }
+    if (j.status === 'done' && !j.saved && !confirm(T('It isn’t saved on the phone yet. Take it off the list anyway?'))) return;
+    forget([j]);
+  };
+  acts.append(keep, share, edit, retry, x);
+  row.append(th, info, acts);
+  const bar = el('div', 'bar'), fill = el('i'); bar.append(fill);
+  const notes = el('div', 'notes');
+  li.append(row, bar, notes);
+  return { li, th, name, meta, keep, share, edit, retry, x, bar, fill, notes, thumbKey: '' };
+}
+function forget(gone) {   // off the list, and out of the page
+  for (const j of gone) if (j.thumb) URL.revokeObjectURL(j.thumb);
+  jobs = jobs.filter(j => !gone.includes(j));
+  refresh();
+}
+
+/* ---------- bringing it into the phone: Save Video / Save Image on the iPhone, a download on Android ---------- */
+const TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska',
+  gif: 'image/gif', mp3: 'audio/mpeg', m4a: 'audio/mp4', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+const typeOf = name => TYPES[(name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+const canShare = files => { try { return !!(navigator.canShare && navigator.canShare({ files })); } catch (e) { return false; } };
+async function keepOnPhone(j, btn, sheet) {
+  const files = j.files; if (!files) return;
+  const done = () => { j.saved = true; if (btn.classList.contains('keep')) { btn.textContent = T('Save again'); btn.classList.remove('ready'); } };
+  if (sheet && canShare(files)) {
+    try { await navigator.share({ files }); done(); return; }
+    catch (e) {
+      if (e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') { btn.textContent = T('Ready · tap to save'); btn.classList.add('ready'); return; }   // the next tap opens it
+    }
+  }
+  files.forEach((f, i) => setTimeout(() => {   // no share sheet here: a download (Files › Downloads, or the Downloads folder)
+    const a = el('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+  }, i * 700));
+  done();
+}
+function updateJob(r, j) {
+  const done = j.status === 'done', run = j.status === 'run', wait = j.status === 'wait', fail = j.status === 'fail';
+  r.li.classList.toggle('fail', fail); r.li.classList.toggle('wait', wait);
+  r.name.textContent = j.name || j.src_name; r.name.title = j.name || '';
+  const audio = ['.mp3', '.m4a'].includes(j.ext);
+  const tk = 'l' + (j.thumb || j.vid);
+  if (tk !== r.thumbKey) {
+    r.thumbKey = tk; r.th.replaceChildren();
+    const label = () => { r.th.textContent = (j.ext || '').slice(1).toUpperCase(); };
+    const src = videos.find(v => v.id === j.vid);
+    if (audio) label();
+    else if (j.thumb) { const im = el('img'); im.alt = ''; im.onerror = () => { im.remove(); label(); }; im.src = j.thumb; r.th.append(im); }
+    else if (src && src.has_video) { const im = el('img'); im.alt = ''; im.onerror = () => { im.remove(); label(); }; r.th.append(im); setFrame(im, src, (j.a || 0) + 0.1, 160); }
+    else label();
+  }
+  r.keep.hidden = !done;
+  r.share.hidden = !done || IOS || !j.files || !canShare(j.files);
+  r.edit.hidden = !done || j.kind === 'frame' || audio || j.ext === '.gif' || j.parts > 1;
+  r.retry.hidden = !fail;
+  r.bar.hidden = !run; r.fill.style.width = (j.progress * 100).toFixed(1) + '%';
+  r.x.title = T(run || wait ? 'Stop' : 'Take it off the list');
+  r.x.setAttribute('aria-label', r.x.title);
+  r.meta.replaceChildren();
+  if (run) {
+    const bits = [`${Math.floor(j.progress * 100)}%`];
+    if (j.step) bits.push(tr(j.step));
+    if (j.eta > 0 && j.progress > 0.08 && (j.eta >= 50 || j.progress > 0.6)) bits.push(fmtLeft(j.eta));   // (not "almost done" at 4%)
+    r.meta.textContent = bits.join(' · ');
+  } else if (wait) {
+    const ahead = jobs.filter(q => q.status === 'wait' && q.created < j.created).length;
+    r.meta.textContent = ahead ? T('Waiting · {n} before it', { n: ahead }) : T('Next up');
+  }
+  else if (fail) r.meta.textContent = j.error ? tr(j.error) : T('It didn’t work.');
+  else if (j.kind === 'frame') r.meta.textContent = [fmtSize(j.out_size), T('a picture'), fmtWhen(j.finished)].join(' · ');
+  else {
+    r.meta.append(fmtSize(j.out_size));
+    if (j.parts > 1) r.meta.append(' ' + T('in {n} parts', { n: j.parts }));
+    if (j.src_size) {
+      r.meta.append(' · ' + T('was {size}', { size: fmtSize(j.src_size) }) + ' · ');
+      const k = j.out_size / j.src_size;
+      if (k < 0.995) r.meta.append(el('span', 'good', T('{p}% smaller', { p: Math.round((1 - k) * 100) })));
+      else r.meta.append(k > 1.005 ? T('{p}% bigger', { p: Math.round((k - 1) * 100) }) : T('same size'));
+    }
+    r.meta.append(' · ' + fmtWhen(j.finished));
+  }
+  const notes = (run || done) ? (j.notes || []) : [];
+  r.notes.hidden = !notes.length; r.notes.textContent = notes.map(n => tr(n)).join(' ');
+}
+setInterval(() => { if (jobs.some(j => j.status === 'done')) for (const j of jobs) { const r = jobEls.get(j.id); if (r) updateJob(r, j); } }, 30000);
+$('clearDone').onclick = () => {
+  const gone = jobs.filter(j => j.status === 'done' || j.status === 'fail');
+  if (gone.some(j => j.status === 'done' && !j.saved) && !confirm(T('Some of these aren’t saved on the phone yet. Clear them anyway?'))) return;
+  if (gone.length) forget(gone);
+};
+// what was made lives only in this page until it's saved: the browser asks before the page is closed
+addEventListener('beforeunload', e => {
+  if (jobs.some(j => j.status === 'run' || j.status === 'wait' || (j.status === 'done' && !j.saved))) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ---------- the phone's own video chip ----------
+   Safari's (or Chrome's) WebCodecs drive the phone's hardware encoder, through Mediabunny (MPL-2.0, in lib/): the
+   phone opens, cuts, crops, turns, re-times and shrinks videos by itself. GIFs are put together here (makeGif), and
+   so are a new speed for the sound (Stretch) and louder sound (Leveler). MP3 needs an add-on encoder in lib/
+   (see CLAUDE.md); without it, MP3 says so. */
+const LIB = './lib/mediabunny-1.66.5.min.mjs', MP3_LIB = './lib/mediabunny-mp3-encoder.mjs';
+const caps = { aac: false, opus: false, mp3: false, webm: false };   // what this phone can make (known once the tools load)
+let mbP = null, localN = 0;
+const mb = () => mbP || (mbP = import(LIB).then(async M => {
+  const can = async f => { try { return !!(await f()); } catch (e) { return false; } };
+  try {   // the MP3 add-on (@mediabunny/mp3-encoder, see CLAUDE.md), only when the phone has no MP3 encoder of its own
+    if (!(await M.canEncodeAudio('mp3'))) { const X = await import(MP3_LIB); if (typeof X.registerMp3Encoder === 'function') X.registerMp3Encoder(); }
+  } catch (e) { /* not added yet */ }
+  [caps.aac, caps.opus, caps.mp3, caps.webm] = await Promise.all([
+    can(() => M.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: 48000 })),
+    can(() => M.canEncodeAudio('opus', { numberOfChannels: 2, sampleRate: 48000 })),
+    can(() => M.canEncodeAudio('mp3', { numberOfChannels: 2, sampleRate: 44100 })),
+    can(async () => { for (const c of ['vp9', 'vp8', 'av1']) if (await M.canEncodeVideo(c, { width: 1280, height: 720, bitrate: 2e6 })) return true; return false; }),
+  ]);
+  return M;
+}).catch(() => { mbP = null; throw new Error('The phone’s video tools didn’t load. Connect to the internet once, then try again.'); }));
+
+async function probe(f) {
+  const M = await mb();
+  const input = new M.Input({ source: new M.BlobSource(f), formats: M.ALL_FORMATS });
+  try {
+    const vt = await input.getPrimaryVideoTrack(), at = await input.getPrimaryAudioTrack();
+    if (!vt && !at) throw new Error('nothing to play');
+    const v = { input, vt, at, has_video: !!vt, has_audio: !!at, duration: await input.computeDuration(), width: 0, height: 0, fps: 0,
+      vcodec: '', acodec: '', vread: false, aread: false, vbitrate: 0, abitrate: 0 };
+    if (vt) {
+      v.width = await vt.getDisplayWidth(); v.height = await vt.getDisplayHeight();
+      v.vcodec = (await vt.getCodec()) || ''; v.vread = await vt.canDecode();
+      try { v.fps = Math.round(((await vt.computePacketStats(90)).averagePacketRate || 0) * 100) / 100; } catch (e) { /* unknown */ }
+    }
+    if (at) {
+      v.acodec = (await at.getCodec()) || ''; v.aread = await at.canDecode();
+      const val = async (get, prop) => { try { if (typeof at[get] === 'function') return (await at[get]()) || 0; } catch (e) { /* older */ } try { return at[prop] || 0; } catch (e) { return 0; } };
+      v.sr = await val('getSampleRate', 'sampleRate'); v.ch = await val('getNumberOfChannels', 'numberOfChannels');
+      try { v.abitrate = (await at.computePacketStats(300)).averageBitrate || 0; } catch (e) { /* unknown */ }
+    }
+    if (vt && !v.vread && !at) throw new Error('can’t read');
+    if (v.duration > 0) v.vbitrate = Math.max(0, f.size * 8 / v.duration - v.abitrate);
+    return v;
+  } catch (e) { input.dispose(); throw e; }
+}
+async function addVideo(f) {
+  const u = { file: f, id: 'o' + Math.random().toString(36).slice(2, 10) };
+  opening.push(u); renderVideos();
+  try {
+    const p = await probe(f);
+    const id = 'L' + (++localN) + Math.random().toString(36).slice(2, 6);
+    videos.push(Object.assign(p, { id, name: f.name, size: f.size, file: f, url: URL.createObjectURL(f) }));
+    opening = opening.filter(q => q !== u); vSig = '';
+    refresh(); select(id);
+  } catch (e) {
+    opening = opening.filter(q => q !== u); vSig = ''; renderVideos();
+    toast(/video tools/.test(e.message || '') ? e.message : T('This phone can’t open {name}.', { name: f.name }), true);
+  }
+}
+
+// pictures of a video (the strip, the thumbnails, the still when it can't play), one at a time
+const frames = new Map();
+let frameChain = Promise.resolve();
+function localFrame(v, t, w) {
+  const key = v.id + ':' + w + ':' + t.toFixed(3);
+  if (frames.has(key)) return frames.get(key);
+  const p = frameChain.then(async () => {
+    const M = await mb();
+    v.sinks = v.sinks || {};
+    const sink = v.sinks[w] || (v.sinks[w] = new M.CanvasSink(v.vt, { width: Math.min(w, v.width || w), poolSize: 0 }));
+    const got = await sink.getCanvas(Math.max(0, t));
+    if (!got) throw new Error('no picture there');
+    const c = got.canvas;
+    const blob = c.convertToBlob ? await c.convertToBlob({ type: 'image/jpeg', quality: 0.8 }) : await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.8));
+    return URL.createObjectURL(blob);
+  });
+  frameChain = p.catch(() => {});
+  frames.set(key, p); p.catch(() => frames.delete(key));
+  if (frames.size > 400) frames.delete(frames.keys().next().value);
+  return p;
+}
+function setFrame(im, v, t, w) {
+  if (!v.has_video) { im.dispatchEvent(new Event('error')); return; }
+  localFrame(v, Math.max(0, t || 0), w).then(src => { im.src = src; }, () => im.dispatchEvent(new Event('error')));
+}
+
+function refresh() {
+  if (!cur() && (curId || videos.length)) select(videos.length ? videos[videos.length - 1].id : '');
+  renderVideos(); renderJobs(); renderStatus(); renderPlan(); planSoon();
+}
+let jobTimer = 0;
+function touchJobs() {   // progress: just the rows and the status, a few times a second
+  if (!jobTimer) jobTimer = setTimeout(() => { jobTimer = 0; renderJobs(); renderStatus(); }, 150);
+}
+
+// what saving a video will make (the same rules as the PC's Mini Ved)
+const ASPECT = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1, '4:5': 0.8, '4:3': 4 / 3 };
+const evenDown = x => Math.max(2, Math.floor(x / 2) * 2);
+const KBPS = { aac: { same: 192, smaller: 128, smallest: 96 }, opus: { same: 160, smaller: 112, smallest: 80 }, mp3: { same: 256, smaller: 160, smallest: 96 } };
+const BPP = { same: 0.11, smaller: 0.055, smallest: 0.03 };     // bits per pixel per frame for the phone's encoder
+const KEEP = { same: 1, smaller: 0.6, smallest: 0.4 };          // never more than this share of what the video had
+const COPY_V = { mp4: ['avc', 'hevc', 'av1'], mov: ['avc', 'hevc', 'prores'], mkv: ['avc', 'hevc', 'vp8', 'vp9', 'av1'], webm: ['vp8', 'vp9', 'av1'] };
+const COPY_A = { mp4: ['aac', 'mp3', 'ac3', 'eac3'], mov: ['aac', 'mp3', 'ac3', 'eac3', 'pcm-s16', 'pcm-s24'], m4a: ['aac'],
+  mkv: ['aac', 'mp3', 'opus', 'vorbis', 'flac', 'ac3', 'eac3'], webm: ['opus', 'vorbis'], mp3: ['mp3'] };
+const soundCodec = fmt => fmt === 'webm' ? (caps.opus ? 'opus' : '') : fmt === 'mp3' ? (caps.mp3 ? 'mp3' : '')
+  : fmt === 'mkv' ? (caps.aac ? 'aac' : caps.opus ? 'opus' : '') : caps.aac ? 'aac' : '';
+const fmtLen = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`; };
+const num = x => String(Math.round(x * 100) / 100);   // 10, 2.5
+const cant = why => `This phone can’t ${why}. Choose something else.`;
+
+function plan(v) {
+  const s = S, p = PV(v.id);
+  const P = { error: '', notes: [], instant: false, est: null, est_exact: false, vbr: 0, abr: 0, crop: null, w: 0, h: 0, fw: 0, fh: 0,
+    fps: 0, cap: 0, fpsOut: 0, copyV: false, copyA: false, fit: 'none', rotate: 0, flip: false, limit: 0, aCodec: '', louder: false, split: '' };
+  const dur = v.duration || 0, known = dur > 0;
+  let a = 0, b = dur;
+  if (known) {
+    a = clamp(p.start || 0, 0, dur); b = p.end == null ? dur : clamp(p.end, 0, dur);
+    if (b - a < 0.05) { a = 0; b = dur; }
+  }
+  const trimmed = known && (a > 0.05 || b < dur - 0.05);
+  if (!trimmed) { a = 0; b = dur; }
+  const length = b - a, fmt = s.format, speed = s.speed || 1, retime = speed !== 1;
+  const kind = fmt === 'mp3' || fmt === 'm4a' ? 'audio' : fmt === 'gif' ? 'gif' : 'video';
+  const has_v = v.has_video && kind !== 'audio';
+  let has_a = v.has_audio && kind !== 'gif' && !(kind === 'video' && s.audio === 'mute');
+  let mode = s.size;
+  Object.assign(P, { fmt, kind, a, b, trimmed, speed, dur: length / speed, has_v, has_a, mode, split_mb: s.split_mb, split_min: s.split_min });
+  if (kind === 'audio' && !v.has_audio) { P.error = 'This video has no sound to save.'; return P; }
+  if (kind !== 'audio' && !v.has_video) { P.error = 'This file is sound only. Choose M4A or MP3.'; return P; }
+  if (trimmed && length < 0.2) { P.error = 'The part you kept is too short.'; return P; }
+  if (fmt === 'mp3' && !caps.mp3) { P.error = 'MP3 isn’t set up in this copy of Mini Ved yet. Choose M4A, or ask Claude Code to add the MP3 encoder (see CLAUDE.md).'; return P; }
+  if (fmt === 'webm' && !caps.webm) { P.error = 'This phone can’t make WebM videos. Choose MP4 or MKV.'; return P; }
+  const copyVok = (COPY_V[fmt] || []).includes(v.vcodec), copyAok = (COPY_A[fmt] || []).includes(v.acodec);
+  const aCodec = soundCodec(fmt), aEnc = !!aCodec && v.aread;
+  if (fmt === 'webm' && has_a && !aEnc && !copyAok) {
+    has_a = P.has_a = false;
+    P.notes.push('This phone can’t make WebM sound, so this WebM has no sound. MP4 and MKV keep it.');
+  }
+  P.louder = has_a && s.audio === 'louder'; P.aCodec = aCodec;
+  if (mode === 'target' && kind === 'gif') { P.notes.push('A GIF can’t aim for a size, so it’s made as small as it can be.'); mode = 'smallest'; }
+  if (mode === 'target') {
+    P.limit = s.target_mb * 1e6;
+    if (!known) { P.error = 'Mini Ved can’t tell how long this video is, so it can’t aim for a size. Choose Smaller.'; return P; }
+  }
+
+  // the picture: turned, then cropped or fitted into the new shape, then made smaller
+  const rot = ((s.rotate % 360) + 360) % 360;
+  let W = 0, H = 0, r = null, short = 1, bw = 0, bh = 0, gw = 0, gh = 0, cw0 = 0, ch0 = 0, fps = 0, srcFps = 30, fpsCut = false, targetShort = 0;
+  if (has_v) {
+    W = v.width; H = v.height; if (rot === 90 || rot === 270) [W, H] = [H, W];
+    r = s.aspect !== 'original' ? ASPECT[s.aspect] || null : null;
+    if (r && Math.abs(W / H - r) / r < 0.01) { r = null; P.notes.push(`It’s already ${s.aspect}.`); }
+    if (!r) { gw = bw = W; gh = bh = H; }
+    else if (s.fit === 'crop') {
+      let cw, ch;
+      if (W / H > r) { ch = evenDown(H); cw = Math.min(evenDown(W), evenDown(ch * r)); }
+      else { cw = evenDown(W); ch = Math.min(evenDown(H), evenDown(cw / r)); }
+      const x = Math.min(W - cw, Math.round((W - cw) * p.cx)), y = Math.min(H - ch, Math.round((H - ch) * p.cy));
+      P.crop = { left: Math.max(0, x), top: Math.max(0, y), width: cw, height: ch };
+      gw = bw = cw; gh = bh = ch;
+    } else {   // bars or blur: the new frame keeps the video's short side
+      gw = W; gh = H; const m = Math.min(W, H);
+      if (r >= 1) { bw = m * r; bh = m; } else { bw = m; bh = m / r; }
+    }
+    const k0 = Math.min(bw / gw, bh / gh, 1); cw0 = gw * k0; ch0 = gh * k0;
+    short = Math.min(bw, bh);
+    srcFps = v.fps || 30;
+    const want = kind === 'gif' ? Math.min(s.fps || 12, 30) : s.fps;   // a GIF: 12 a second unless asked
+    fps = want ? Math.min(want, srcFps) : srcFps;
+    fpsCut = !!(want && want < srcFps - 0.5);
+    targetShort = short;
+    const res = s.res || (kind === 'gif' ? 360 : 0);
+    if (res && res < short - 1) { targetShort = res; P.res_applied = !!s.res; }
+    else if (s.res && s.res > short + 1) P.notes.push('Mini Ved never makes a video bigger than it is, so its size stays.');
+  }
+  const geom = has_v && (r !== null || !!rot || s.flip_h || s.flip_v || targetShort < short - 1 || fpsCut || retime || kind === 'gif');
+  const shown = () => Math.min(fps, srcFps * speed);   // frames a second in what comes out
+
+  // aiming for a size, but it's already small enough: keep it as it is
+  if (mode === 'target' && !geom && !retime && !(trimmed && s.exact)) {
+    const part = kind === 'audio' ? (v.abitrate && copyAok ? v.abitrate * length / 8 : null) : copyVok ? v.size * length / dur : null;
+    if (part && part <= P.limit * 0.95) { mode = 'same'; P.notes.push(`It’s already under ${num(s.target_mb)} MB, so it isn’t squeezed.`); }
+  }
+  // aiming for a size: share the room between picture and sound
+  if (mode === 'target') {
+    const budget = P.limit * 8 * 0.94 / P.dur / 1000;   // kbit/s for everything
+    if (kind === 'audio') {
+      if (!aEnc) { P.error = cant('make this sound smaller'); return P; }
+      const abr = Math.floor(Math.min(256, budget));
+      if (abr < 32) { P.error = `${fmtLen(P.dur)} of sound can’t fit in ${num(s.target_mb)} MB. It needs at least ${Math.ceil(32 * 1000 / 8 * P.dur / 1e6 / 0.94)} MB.`; return P; }
+      P.abr = abr;
+    } else {
+      let abr = 0;
+      if (has_a) {
+        if (aEnc) abr = budget > 1500 ? 128 : budget > 700 ? 96 : budget > 300 ? 64 : budget > 150 ? 48 : 32;
+        else if (copyAok && !retime && !P.louder) abr = Math.ceil((v.abitrate || 128000) / 1000);   // the sound is kept as it is
+        else { P.error = cant('make this kind of sound'); return P; }
+      }
+      let vbr = budget - abr;
+      if (vbr < 60) {
+        P.error = `${fmtLen(P.dur)} of video can’t fit in ${num(s.target_mb)} MB. It needs at least ${Math.ceil((60 + abr) * 1000 / 8 * P.dur / 1e6 / 0.94)} MB — or keep a shorter part.`;
+        return P;
+      }
+      const srcV = (v.vbitrate || 0) / 1000; let capped = false;
+      if (srcV) {   // never spend more than the video itself had
+        const eff = ['hevc', 'vp9', 'av1'].includes(v.vcodec) ? 1.5 : 1, k = targetShort / short;
+        const cap = srcV * eff * Math.min(1, (cw0 * k) * (ch0 * k) / (W * H)) * Math.max(1, speed);
+        if (vbr > cap) { vbr = Math.max(60, cap); capped = true; P.notes.push('It’s already lighter than that, so it ends up smaller than the limit.'); }
+      }
+      if (!s.res && !capped) {
+        const ladder = [short, ...[2160, 1440, 1080, 720, 540, 480, 360, 270, 240].filter(x => x < short)];
+        let pick = ladder[ladder.length - 1];
+        for (const L of ladder) { const k = L / short; if (vbr * 1000 / (evenDown(bw * k) * evenDown(bh * k) * shown()) >= 0.05) { pick = L; break; } }
+        targetShort = pick;
+        if (pick < short - 1) P.notes.push(`Made it ${pick}p so it still looks clean at ${num(s.target_mb)} MB.`);
+        const k = pick / short;
+        if (vbr * 1000 / (evenDown(bw * k) * evenDown(bh * k) * shown()) < 0.03 && fps > 15 && !s.fps) {
+          fps = 15; fpsCut = true; P.notes.push('It also plays at 15 frames a second, to keep the picture clear.');
+        }
+      }
+      P.vbr = Math.floor(vbr); P.abr = abr;
+    }
+  }
+  P.mode = mode;
+
+  // the final picture, and whether it has to be made again
+  if (has_v) {
+    const k = targetShort / short, ow = evenDown(bw * k), oh = evenDown(bh * k);
+    P.fw = Math.min(ow, evenDown(cw0 * k)); P.fh = Math.min(oh, evenDown(ch0 * k));
+    P.cap = fps; P.fps = Math.round(shown() * 100) / 100;
+    P.fpsOut = fpsCut && !retime && kind !== 'gif' ? fps : 0;   // (a new speed and a GIF leave pictures out themselves)
+    let change = geom || fpsCut || mode !== 'same' || (trimmed && s.exact) || !copyVok;
+    if (change && (mode === 'smaller' || mode === 'smallest') && !geom && !fpsCut && !(trimmed && s.exact) && copyVok) {
+      const would = BPP[mode] * ow * oh * fps / 1000, srcV = (v.vbitrate || 0) / 1000;
+      if (srcV && would >= srcV * 0.85) { change = false; P.notes.push('It’s already small, so the picture stays as it is.'); }
+    }
+    P.copyV = !change;
+    if (P.copyV) { P.w = v.width; P.h = v.height; P.fps = srcFps; }
+    else {
+      if (!v.vread) { P.error = cant('change this kind of video'); return P; }
+      P.w = ow; P.h = oh;
+      P.fit = r ? s.fit : 'none';
+      P.rotate = (rot + (s.flip_v ? 180 : 0)) % 360;   // turn, then mirror: a flip top to bottom is a half turn and a mirror
+      P.flip = !!s.flip_h !== !!s.flip_v;
+      if (mode !== 'target' && kind !== 'gif') {
+        let vbr = BPP[mode] * ow * oh * (P.fps || 30) / 1000;
+        const srcV = (v.vbitrate || 0) / 1000;
+        if (srcV) {
+          const eff = ['hevc', 'vp9', 'av1'].includes(v.vcodec) ? 1.5 : 1;
+          vbr = Math.min(vbr, srcV * eff * Math.min(1, (P.fw * P.fh) / (W * H)) * KEEP[mode] * Math.max(1, speed));
+        }
+        P.vbr = Math.max(150, Math.round(vbr));
+      }
+    }
+  }
+  if (has_a) {
+    let change = mode === 'target' || !copyAok || retime || P.louder;
+    if ((mode === 'smaller' || mode === 'smallest') && (!v.abitrate || v.abitrate > KBPS[aCodec || 'aac'][mode] * 1000 * 1.3)) change = true;
+    if (change && !aEnc) {
+      if (copyAok && !retime && !P.louder) change = false;   // the phone can't make this sound here, so it's kept as it is
+      else { P.error = cant(retime || P.louder ? 'change this sound' : 'make this kind of sound'); return P; }
+    }
+    P.copyA = !change;
+    if (change && !P.abr) P.abr = KBPS[aCodec][mode] || KBPS[aCodec].same;
+  }
+  P.instant = (!has_v || P.copyV) && (!has_a || P.copyA);
+  if (P.instant && trimmed && has_v) P.notes.push('Cut in an instant at the nearest key frame, so it may start a moment early. Tick “Exact cut” for a frame-perfect start.');
+
+  // how big will it be? (a GIF can't tell before it's made)
+  if (known && kind !== 'gif') {
+    if (P.instant) P.est = kind === 'audio' ? (v.abitrate ? v.abitrate * length / 8 : null) : v.size * length / dur;
+    else if (mode === 'target') { P.est = (P.vbr + P.abr) * 1000 / 8 * P.dur; P.est_exact = true; }
+    else {
+      const vb = !has_v ? 0 : P.copyV ? v.vbitrate || 0 : P.vbr * 1000;
+      const ab = !has_a ? 0 : P.copyA ? v.abitrate || 0 : P.abr * 1000;
+      P.est = (vb + ab) / 8 * P.dur || null;
+    }
+  }
+  // cut into parts
+  if (s.split !== 'off') {
+    if (kind === 'gif') P.notes.push('A GIF isn’t cut into parts.');
+    else if (s.split === 'minutes') {
+      const n = known ? Math.ceil(P.dur / (s.split_min * 60)) : 0, mins = s.split_min === 1 ? 'minute' : 'minutes';
+      if (known && n <= 1) P.notes.push(`It’s shorter than ${num(s.split_min)} minutes, so it stays in one piece.`);
+      else P.notes.push(n ? `Cut into ${n} parts of ${num(s.split_min)} ${mins}.` : `Cut into several parts of ${num(s.split_min)} ${mins}.`);
+    } else {
+      const lim = s.split_mb * 1e6;
+      if (P.est && P.est <= lim * 0.98) P.notes.push(`It’s under ${num(s.split_mb)} MB, so it stays in one piece.`);
+      else if (P.est) P.notes.push(`Cut into about ${Math.ceil(P.est / (lim * 0.9))} parts, each under ${num(s.split_mb)} MB.`);
+      else P.notes.push(`Cut into parts, each under ${num(s.split_mb)} MB.`);
+    }
+    if (kind !== 'gif') P.split = s.split;
+  }
+  // what it's called: the same words as the PC's Mini Ved uses
+  const tags = [];
+  if (kind !== 'gif') {
+    if (s.size === 'target') tags.push(`under ${num(s.target_mb)}MB`);
+    else if (mode === 'smaller') tags.push('small');
+    else if (mode === 'smallest') tags.push('smallest');
+  }
+  if (r) tags.push(s.aspect.replace(':', 'x'));
+  if (P.res_applied && !P.copyV) tags.push(Math.min(P.w, P.h) + 'p');
+  if (trimmed) tags.push('cut');
+  if (retime) tags.push(num(speed) + 'x');
+  if (rot || s.flip_h || s.flip_v) tags.push('turned');
+  if (kind === 'video' && s.audio === 'mute' && v.has_audio) tags.push('no sound');
+  if (P.louder) tags.push('louder');
+  const stem = v.name.replace(/\.[^.]+$/, '');
+  P.base = tags.length ? `${stem} (${tags.join(', ')})` : stem;
+  P.name = P.base + '.' + fmt;
+  return P;
+}
+
+// making it
+function framer(P) {   // bars or blur: the picture in the middle of the new frame
+  const cv = new OffscreenCanvas(P.w, P.h), ctx = cv.getContext('2d'), blur = P.fit === 'blur';
+  const mw = Math.max(8, Math.round(P.w / 8)), mh = Math.max(8, Math.round(P.h / 8));
+  const tw = Math.max(4, Math.round(P.w / 40)), th = Math.max(4, Math.round(P.h / 40));
+  const mid = blur && new OffscreenCanvas(mw, mh), mctx = mid && mid.getContext('2d');
+  const tiny = blur && new OffscreenCanvas(tw, th), tctx = tiny && tiny.getContext('2d');
+  const x = Math.round((P.w - P.fw) / 2), y = Math.round((P.h - P.fh) / 2);
+  return sample => {
+    if (blur) {   // made small in two steps and stretched back: a soft copy of the same picture behind it
+      const k = Math.max(mw / P.fw, mh / P.fh), dw = P.fw * k, dh = P.fh * k;
+      for (const c of [mctx, tctx, ctx]) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; }
+      sample.draw(mctx, (mw - dw) / 2, (mh - dh) / 2, dw, dh);
+      tctx.drawImage(mid, 0, 0, tw, th);
+      ctx.drawImage(tiny, 0, 0, P.w, P.h);
+      ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, P.w, P.h);
+    } else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, P.w, P.h); }
+    sample.draw(ctx, x, y, P.fw, P.fh);
+    return cv;
+  };
+}
+function outFormat(M, fmt) {
+  if (fmt === 'mov') return new M.MovOutputFormat({ fastStart: 'in-memory' });
+  if (fmt === 'mkv') return new M.MkvOutputFormat();
+  if (fmt === 'webm') return new M.WebMOutputFormat();
+  if (fmt === 'mp3') return new M.Mp3OutputFormat();
+  return new M.Mp4OutputFormat({ fastStart: 'in-memory' });   // MP4 and M4A
+}
+function shapeOpts(P) {   // turned, mirrored, cropped and made smaller (by Mediabunny, before process sees it)
+  const o = { forceTranscode: true, allowTransformationMetadata: false, fit: 'fill' };
+  if (P.rotate) o.rotate = P.rotate;
+  if (P.flip) o.flip = true;
+  if (P.crop) o.crop = P.crop;
+  const framed = P.fit === 'blur' || P.fit === 'bars';
+  Object.assign(o, framed ? { width: P.fw, height: P.fh } : { width: P.w, height: P.h });
+  return { o, draw: framed ? framer(P) : null };
+}
+function videoOpts(M, P, vbr, codec) {
+  if (!P.has_v) return { discard: true };
+  if (P.copyV) return {};
+  const { o, draw } = shapeOpts(P);
+  Object.assign(o, { codec, quality: new M.Quality({ bitrate: Math.round(vbr * 1000) }) });
+  if (draw) Object.assign(o, { processedWidth: P.w, processedHeight: P.h });
+  if (P.speed !== 1) o.process = retimer(M, P, draw);
+  else if (draw) o.process = draw;
+  if (P.fpsOut) o.frameRate = P.fpsOut;
+  return o;
+}
+function retimer(M, P, draw) {   // a new speed: each picture moves to its new time, and extra ones are left out
+  const gap = 1 / (P.cap || 30);
+  let next = -Infinity;
+  return sample => {
+    const t = sample.timestamp / P.speed;
+    if (t + 1e-4 < next) return null;
+    next = t - next > gap ? t + gap : next + gap;
+    const d = Math.max(sample.duration / P.speed, gap);
+    if (draw) return new M.VideoSample(draw(sample), { timestamp: t, duration: d });
+    const c = sample.clone(); c.setTimestamp(t); c.setDuration(d);
+    return c;
+  };
+}
+function audioOpts(M, P, snd) {
+  if (!P.has_a) return { discard: true };
+  if (P.copyA) return {};
+  const o = { codec: P.aCodec, forceTranscode: true, quality: new M.Quality({ bitrate: (snd ? snd.abr : P.abr) * 1000 }) };
+  if (snd) { if (snd.ch !== snd.srcCh) o.numberOfChannels = snd.ch; if (snd.rate !== snd.srcRate) o.sampleRate = snd.rate; }
+  else if (P.abr <= 48 && P.aCodec !== 'mp3') o.numberOfChannels = 1;
+  if (P.speed !== 1 || P.louder) o.process = soundFx(M, P);
+  return o;
+}
+async function soundPlan(M, v, P) {   // a rate the phone's own sound encoder takes (some take only a few, like 96–192 kbit/s)
+  const srcRate = v.sr || 48000, srcCh = v.ch || 2, want = P.abr;
+  const ch0 = want <= 48 && P.aCodec !== 'mp3' ? 1 : Math.min(2, srcCh);
+  const all = [want, 32, 48, 64, 96, 128, 160, 192, 256, 320].filter((b, i, a) => a.indexOf(b) === i);
+  const rates = P.mode === 'target'   // aiming for a size: lower first, so it still fits
+    ? [...all.filter(b => b <= want).sort((a, b) => b - a), ...all.filter(b => b > want).sort((a, b) => a - b)]
+    : all.sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || a - b);
+  const chs = ch0 === 1 ? [1, Math.min(2, srcCh)] : [ch0, 1], srs = [...new Set([P.aCodec === 'opus' ? 48000 : srcRate, 48000, 44100])];
+  for (const abr of rates) for (const ch of new Set(chs)) for (const rate of srs) {
+    try { if (await M.canEncodeAudio(P.aCodec, { numberOfChannels: ch, sampleRate: rate, bitrate: abr * 1000 })) return { abr, ch, rate, srcCh, srcRate }; }
+    catch (e) { /* try the next */ }
+  }
+  return null;   // none: Mediabunny tries by itself, and says if the sound couldn't be kept
+}
+function soundFx(M, P) {   // the sound at the new speed (same pitch), and/or louder
+  let stretch = null, level = null, t0 = null, out = 0;
+  return s => {
+    const ch = s.numberOfChannels, sr = s.sampleRate, n = s.numberOfFrames;
+    if (t0 === null) t0 = s.timestamp / P.speed;
+    let planes = [];
+    for (let c = 0; c < ch; c++) { const a = new Float32Array(n); s.copyTo(a, { planeIndex: c, format: 'f32-planar' }); planes.push(a); }
+    if (P.speed !== 1) planes = (stretch || (stretch = new Stretch(ch, sr, P.speed))).push(planes);
+    const m = planes[0].length;
+    if (!m) return null;
+    if (P.louder) (level || (level = new Leveler(sr))).run(planes);
+    const data = new Float32Array(m * ch);
+    planes.forEach((p, c) => data.set(p, c * m));
+    const at = P.speed === 1 ? s.timestamp : t0 + out / sr;
+    out += m;
+    return new M.AudioSample({ data, format: 'f32-planar', numberOfChannels: ch, sampleRate: sr, timestamp: at });
+  };
+}
+class Stretch {   // a new speed without a new pitch (WSOLA): overlapping 40 ms pieces, each taken from near where it
+                  // should be, at the spot that best continues the piece before it
+  constructor(ch, sr, speed) {
+    this.ch = ch; this.speed = speed;
+    this.H = Math.round(sr * 0.02); this.N = this.H * 2; this.tol = Math.round(sr * 0.012);
+    this.win = new Float32Array(this.N).map((_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / this.N));
+    this.buf = Array.from({ length: ch }, () => new Float32Array(0)); this.start = 0;   // the input still kept, and where it starts
+    this.acc = Array.from({ length: ch }, () => new Float32Array(this.N));
+    this.k = 0; this.prev = -1;
+  }
+  push(planes) {
+    const { ch, H, N, tol } = this, n = planes[0].length;
+    for (let c = 0; c < ch; c++) {
+      const old = this.buf[c], b = new Float32Array(old.length + n);
+      b.set(old); b.set(planes[c] || planes[0], old.length); this.buf[c] = b;
+    }
+    const have = this.start + this.buf[0].length, outs = [];
+    for (;;) {
+      const ideal = Math.round(this.k * H * this.speed);
+      if (Math.max(ideal + tol, this.prev + H) + N > have) break;
+      const pos = this.prev < 0 ? ideal : this.seek(ideal, this.prev + H), o = pos - this.start;
+      for (let c = 0; c < ch; c++) { const acc = this.acc[c], x = this.buf[c]; for (let i = 0; i < N; i++) acc[i] += x[o + i] * this.win[i]; }
+      outs.push(this.acc.map(acc => acc.slice(0, H)));
+      for (const acc of this.acc) { acc.copyWithin(0, H); acc.fill(0, N - H); }
+      this.prev = pos; this.k++;
+    }
+    const keep = Math.min(this.prev + H, Math.round(this.k * H * this.speed) - tol) - this.start;   // what can't be needed again goes
+    if (keep > 0) { for (let c = 0; c < ch; c++) this.buf[c] = this.buf[c].slice(keep); this.start += keep; }
+    const res = Array.from({ length: ch }, () => new Float32Array(outs.length * H));
+    outs.forEach((o, i) => o.forEach((piece, c) => res[c].set(piece, i * H)));
+    return res;
+  }
+  seek(ideal, nat) {   // near the ideal place: where the input looks most like the natural next piece
+    const x = this.buf[0], s = this.start, N = this.N, tol = this.tol, lo = Math.max(-tol, s - ideal);
+    const score = d => {
+      let xy = 0, yy = 1e-9; const p = ideal + d - s, q = nat - s;
+      for (let i = 0; i < N; i += 4) { const y = x[p + i]; xy += y * x[q + i]; yy += y * y; }
+      return xy / Math.sqrt(yy);
+    };
+    let best = lo, bs = -Infinity;
+    for (let d = lo; d <= tol; d += 8) { const v = score(d); if (v > bs) { bs = v; best = d; } }
+    for (let d = Math.max(lo, best - 7), e = Math.min(tol, best + 7); d <= e; d++) { const v = score(d); if (v > bs) { bs = v; best = d; } }
+    return ideal + best;
+  }
+}
+class Leveler {   // louder, evened-out sound that never clips (the PC's Mini Ved aims at -16 LUFS with FFmpeg's loudnorm)
+  constructor(sr) { this.step = Math.max(64, Math.round(sr * 0.05)); this.loud = 0; this.gain = 1; }
+  run(planes) {
+    const ch = planes.length, n = planes[0].length;
+    for (let i0 = 0; i0 < n; i0 += this.step) {
+      const i1 = Math.min(n, i0 + this.step);
+      let e = 0; for (const p of planes) for (let i = i0; i < i1; i++) e += p[i] * p[i];
+      const rms = Math.sqrt(e / ((i1 - i0) * ch));
+      const first = !this.loud;
+      if (rms > 0.0005) this.loud = this.loud ? this.loud + (rms - this.loud) * (rms > this.loud ? 0.25 : 0.03) : rms;   // silence doesn't count
+      const want = this.loud ? Math.min(30, Math.max(0.5, 0.12 / this.loud)) : 1;
+      if (first && this.loud) this.gain = want;   // the first sound starts at the right level (before it, only silence)
+      const g0 = this.gain, g1 = g0 + (want - g0) * 0.15; this.gain = g1;
+      for (const p of planes) for (let i = i0; i < i1; i++) {
+        let y = p[i] * (g0 + (g1 - g0) * (i - i0) / (i1 - i0));
+        const a = Math.abs(y); if (a > 0.7) y = Math.sign(y) * (0.7 + 0.14 * Math.tanh((a - 0.7) / 0.14));   // soft top, never past -1.5 dB
+        p[i] = y;
+      }
+    }
+  }
+}
+
+async function makeMedia(M, v, P, j, span) {   // a video or its sound, in one go (and once more, smaller, if it came out over the size)
+  let codec = null;
+  if (P.has_v && !P.copyV) {
+    for (const c of P.fmt === 'webm' ? ['vp9', 'vp8', 'av1'] : ['avc', 'hevc']) {
+      try { if (await M.canEncodeVideo(c, { width: P.w, height: P.h, bitrate: P.vbr * 1000 })) { codec = c; break; } } catch (e) { /* try the next */ }
+    }
+    if (!codec) throw new Error('This phone can’t make a video this big. Choose a lower resolution.');
+  }
+  let vbr = P.vbr, snd = null;
+  if (P.has_a && !P.copyA && P.aCodec) {
+    snd = await soundPlan(M, v, P);
+    if (snd && P.mode === 'target' && snd.abr > P.abr && P.has_v && !P.copyV) vbr = Math.max(60, vbr - (snd.abr - P.abr));   // the room comes from the picture
+  }
+  for (let round = 0; round < 2; round++) {
+    const input = new M.Input({ source: new M.BlobSource(v.file), formats: M.ALL_FORMATS });
+    const target = new M.BufferTarget(), output = new M.Output({ format: outFormat(M, P.fmt), target });
+    let buf = null;
+    try {
+      const conv = await M.Conversion.init({ input, output, tracks: 'primary', trim: P.trimmed ? { start: P.a, end: P.b } : undefined,
+        video: videoOpts(M, P, vbr, codec), audio: audioOpts(M, P, snd), showWarnings: false });
+      const lost = conv.discardedTracks.filter(d => d.reason !== 'discarded_by_user');
+      if (!conv.isValid || (P.has_v && lost.some(d => d.track.type === 'video'))) {
+        throw new Error(lost.some(d => /decod|unknown/.test(d.reason)) ? 'This phone can’t read this video.' : 'This phone can’t make this one.');
+      }
+      if (P.has_a && lost.some(d => d.track.type === 'audio') && !j.notes.includes('The sound couldn’t be kept.')) j.notes.push('The sound couldn’t be kept.');
+      if (j.cancelled) { await conv.cancel(); throw new Error('stopped'); }
+      j._conv = conv;
+      const t0 = performance.now();
+      conv.onProgress = p => {
+        j.progress = span[0] + (span[1] - span[0]) * (round ? 0.5 + p / 2 : p);
+        const took = (performance.now() - t0) / 1000;
+        j.eta = p > 0.02 ? took * (1 - p) / p : 0;
+        touchJobs();
+      };
+      await conv.execute();
+      buf = target.buffer;
+    } finally { j._conv = null; try { input.dispose(); } catch (e) { /* gone */ } }
+    if (j.cancelled) throw new Error('stopped');
+    if (!buf || !buf.byteLength) throw new Error('It came out empty. Try again.');
+    if (P.mode === 'target' && buf.byteLength > P.limit && P.has_v && !P.copyV && round === 0) {
+      const over = (buf.byteLength - P.limit * 0.96) * 8 / P.dur / 1000;   // kbit/s too many
+      vbr = Math.max(60, Math.floor(vbr - over * 1.1));
+      j.step = 'Making it a little smaller'; j.progress = span[0] + (span[1] - span[0]) * 0.5; touchJobs();
+      continue;
+    }
+    if (P.mode === 'target' && buf.byteLength > P.limit) j.notes.push(`It came out a little over ${num(P.limit / 1e6)} MB.`);
+    j.step = '';
+    return new Blob([buf], { type: typeOf(P.name) });
+  }
+}
+
+// a GIF: 127 colors chosen from across the part, a light pattern for smooth shades (as the PC's bayer dither), and
+// after the first picture only what changed, with the rest left see-through
+async function makeGif(M, v, P, j) {
+  j.step = 'Choosing the colors'; touchJobs();
+  const gif = new GifMaker(P.w, P.h, await gifColors(M, v, P));
+  j.step = ''; touchJobs();
+  const cv = new OffscreenCanvas(P.w, P.h), ctx = cv.getContext('2d', { willReadFrequently: true });
+  const { o, draw } = shapeOpts(P), gap = 1 / (P.cap || 12);
+  let next = -Infinity, held = null;   // each picture is written when the next one comes: that says how long it shows
+  o.process = sample => {
+    const t = sample.timestamp / P.speed;
+    if (t + 1e-4 < next) return null;
+    next = t - next > gap ? t + gap : next + gap;
+    if (draw) ctx.drawImage(draw(sample), 0, 0); else sample.draw(ctx, 0, 0, P.w, P.h);
+    const px = ctx.getImageData(0, 0, P.w, P.h).data;
+    if (held) gif.add(held.px, t - held.t);
+    held = { px, t };
+    return null;   // nothing goes on to a video encoder
+  };
+  const input = new M.Input({ source: new M.BlobSource(v.file), formats: M.ALL_FORMATS });
+  const output = new M.Output({ format: new M.Mp4OutputFormat(), target: new M.NullTarget() });
+  try {
+    const conv = await M.Conversion.init({ input, output, tracks: 'primary', trim: P.trimmed ? { start: P.a, end: P.b } : undefined,
+      video: o, audio: { discard: true }, showWarnings: false });
+    if (!conv.isValid) throw new Error('This phone can’t read this video.');
+    if (j.cancelled) { await conv.cancel(); throw new Error('stopped'); }
+    j._conv = conv;
+    const t0 = performance.now();
+    conv.onProgress = p => {
+      j.progress = 0.03 + 0.96 * p;
+      const took = (performance.now() - t0) / 1000;
+      j.eta = p > 0.02 ? took * (1 - p) / p : 0;
+      touchJobs();
+    };
+    await conv.execute();
+  } finally { j._conv = null; try { input.dispose(); } catch (e) { /* gone */ } }
+  if (j.cancelled) throw new Error('stopped');
+  if (!held) throw new Error('It came out empty. Try again.');
+  gif.add(held.px, Math.max(gap, P.dur - held.t));
+  return new Blob(gif.end(), { type: 'image/gif' });
+}
+async function gifColors(M, v, P) {   // 16 small pictures from across the part: their colors, counted, then 127 picked
+  const hist = new Uint32Array(32768);
+  const sink = new M.CanvasSink(v.vt, { width: Math.min(160, v.width || 160), poolSize: 0 });
+  let all = 0;
+  for (let i = 0; i < 16; i++) {
+    const got = await sink.getCanvas(P.a + (P.b - P.a) * (i + 0.5) / 16);
+    if (!got) continue;
+    const c = got.canvas, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    for (let k = 0; k < d.length; k += 4) hist[((d[k] >> 3) << 10) | ((d[k + 1] >> 3) << 5) | (d[k + 2] >> 3)]++;
+    all += d.length / 4;
+  }
+  if (P.fit === 'bars') hist[0] += Math.ceil(all / 8);   // the black bars
+  if (!all) hist[0] = 1;
+  return medianCut(hist, 127);
+}
+function medianCut(hist, n) {   // the colors that are there, split again and again at the middle of the widest spread
+  const ch = (i, c) => c === 0 ? i >> 10 : c === 1 ? (i >> 5) & 31 : i & 31;
+  const first = []; for (let i = 0; i < 32768; i++) if (hist[i]) first.push(i);
+  const boxes = [first];
+  while (boxes.length < n) {
+    let best = -1, bi = -1, bc = 0;
+    boxes.forEach((bx, i) => {
+      if (bx.length < 2) return;
+      let cnt = 0; const lo = [31, 31, 31], hi = [0, 0, 0];
+      for (const b of bx) { cnt += hist[b]; for (let c = 0; c < 3; c++) { const x = ch(b, c); if (x < lo[c]) lo[c] = x; if (x > hi[c]) hi[c] = x; } }
+      const rng = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], c = rng.indexOf(Math.max(...rng)), score = cnt * (rng[c] + 1);
+      if (score > best) { best = score; bi = i; bc = c; }
+    });
+    if (bi < 0) break;
+    const bx = boxes[bi].sort((x, y) => ch(x, bc) - ch(y, bc));
+    let tot = 0; for (const b of bx) tot += hist[b];
+    let cut = 0, half = 0;
+    for (; cut < bx.length - 2; cut++) { half += hist[bx[cut]]; if (half >= tot / 2) break; }
+    boxes.splice(bi, 1, bx.slice(0, cut + 1), bx.slice(cut + 1));
+  }
+  const pal = new Uint8Array(128 * 3);
+  boxes.forEach((bx, i) => {
+    let r = 0, g = 0, b = 0, w = 0;
+    for (const x of bx) { const k = hist[x]; r += (ch(x, 0) * 8 + 4) * k; g += (ch(x, 1) * 8 + 4) * k; b += (ch(x, 2) * 8 + 4) * k; w += k; }
+    pal[i * 3] = Math.round(r / w); pal[i * 3 + 1] = Math.round(g / w); pal[i * 3 + 2] = Math.round(b / w);
+  });
+  return { pal, count: boxes.length };
+}
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(m => (m / 16 - 0.5) * 12);
+const SEE_THROUGH = 127;   // the one color index never used for a color
+class Bytes {   // a growing row of bytes
+  constructor() { this.a = new Uint8Array(1 << 16); this.n = 0; }
+  room(k) { if (this.n + k > this.a.length) { const b = new Uint8Array(Math.max(this.a.length * 2, this.n + k)); b.set(this.a.subarray(0, this.n)); this.a = b; } }
+  byte(x) { this.room(1); this.a[this.n++] = x; }
+  u16(x) { this.byte(x & 255); this.byte((x >> 8) & 255); }
+  str(s) { for (const c of s) this.byte(c.charCodeAt(0)); }
+  bytes(u, from, to) { this.room(to - from); this.a.set(u.subarray(from, to), this.n); this.n += to - from; }
+  done() { return this.a.slice(0, this.n); }
+}
+class GifMaker {
+  constructor(w, h, { pal, count }) {
+    Object.assign(this, { w, h, pal, count, parts: [], prev: null, lut: new Int16Array(32768).fill(-1), time: 0, cs: 0 });
+    const b = new Bytes();
+    b.str('GIF89a'); b.u16(w); b.u16(h); b.byte(0xF6); b.byte(0); b.byte(0);   // one table of 128 colors for every picture
+    b.bytes(pal, 0, 128 * 3);
+    b.byte(0x21); b.byte(0xFF); b.byte(11); b.str('NETSCAPE2.0'); b.byte(3); b.byte(1); b.u16(0); b.byte(0);   // play forever
+    this.parts.push(b.done());
+  }
+  near(key) {   // the closest of the colors (green counts most, as for the eye)
+    const r = ((key >> 10) << 3) + 4, g = (((key >> 5) & 31) << 3) + 4, bl = ((key & 31) << 3) + 4, p = this.pal;
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < this.count; i++) {
+      const dr = p[i * 3] - r, dg = p[i * 3 + 1] - g, db = p[i * 3 + 2] - bl, d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+  add(px, secs) {
+    const { w, h, lut } = this, idx = new Uint8Array(w * h);
+    for (let y = 0, i = 0; y < h; y++) {
+      for (let x = 0; x < w; x++, i++) {
+        const d = BAYER[((y & 3) << 2) | (x & 3)], k = i * 4;
+        const r = Math.min(255, Math.max(0, px[k] + d)), g = Math.min(255, Math.max(0, px[k + 1] + d)), b = Math.min(255, Math.max(0, px[k + 2] + d));
+        const key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+        let c = lut[key]; if (c < 0) c = lut[key] = this.near(key);
+        idx[i] = c;
+      }
+    }
+    this.time += secs;   // how long it shows, in whole hundredths of a second that add up to the right time
+    const cs = Math.max(2, Math.round(this.time * 100) - this.cs); this.cs += cs;
+    let x0 = 0, y0 = 0, x1 = w - 1, y1 = h - 1, data = idx;
+    const prev = this.prev;
+    if (prev) {   // only the part that changed
+      x0 = w; y0 = h; x1 = -1; y1 = -1;
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+        if (idx[i] !== prev[i]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < 0) { x0 = y0 = x1 = y1 = 0; }   // nothing changed: one see-through dot keeps the timing
+      const rw = x1 - x0 + 1, rh = y1 - y0 + 1;
+      data = new Uint8Array(rw * rh);
+      for (let yy = 0, o = 0; yy < rh; yy++) for (let xx = 0, i = (y0 + yy) * w + x0; xx < rw; xx++, i++, o++) data[o] = idx[i] === prev[i] ? SEE_THROUGH : idx[i];
+    }
+    this.prev = idx;
+    const b = new Bytes();
+    b.byte(0x21); b.byte(0xF9); b.byte(4); b.byte(prev ? 0x05 : 0x04); b.u16(cs); b.byte(prev ? SEE_THROUGH : 0); b.byte(0);   // keep what's under it
+    b.byte(0x2C); b.u16(x0); b.u16(y0); b.u16(x1 - x0 + 1); b.u16(y1 - y0 + 1); b.byte(0);
+    b.byte(7); lzw(data, 7, b); b.byte(0);
+    this.parts.push(b.done());
+  }
+  end() { this.parts.push(new Uint8Array([0x3B])); return this.parts; }
+}
+function lzw(px, minBits, out) {   // GIF's LZW: codes that grow from 8 to 12 bits, a fresh table each time it fills (as the classic GIFEncoder)
+  const HSIZE = 5003, MAXBITS = 12, MAXMAX = 1 << MAXBITS, htab = new Int32Array(HSIZE).fill(-1), ctab = new Int32Array(HSIZE);
+  const initBits = minBits + 1, CLEAR = 1 << minBits, EOI = CLEAR + 1;
+  let nBits = initBits, maxcode = (1 << nBits) - 1, free = CLEAR + 2, clearFlag = false, acc = 0, bits = 0;
+  const blk = new Uint8Array(256); let bn = 0;
+  const flush = () => { if (bn) { out.byte(bn); out.bytes(blk, 0, bn); bn = 0; } };
+  const put = c => { blk[bn++] = c; if (bn >= 254) flush(); };
+  const output = code => {
+    acc = bits > 0 ? (acc & ((1 << bits) - 1)) | (code << bits) : code;
+    bits += nBits;
+    while (bits >= 8) { put(acc & 255); acc >>= 8; bits -= 8; }
+    if (free > maxcode || clearFlag) {
+      if (clearFlag) { nBits = initBits; maxcode = (1 << nBits) - 1; clearFlag = false; }
+      else { nBits++; maxcode = nBits === MAXBITS ? MAXMAX : (1 << nBits) - 1; }
+    }
+    if (code === EOI) { while (bits > 0) { put(acc & 255); acc >>= 8; bits -= 8; } flush(); }
+  };
+  output(CLEAR);
+  let ent = px[0];
+  outer: for (let k = 1; k < px.length; k++) {
+    const c = px[k], fcode = (c << MAXBITS) + ent;
+    let i = (c << 4) ^ ent;
+    if (htab[i] === fcode) { ent = ctab[i]; continue; }
+    if (htab[i] >= 0) {
+      const disp = i === 0 ? 1 : HSIZE - i;
+      do {
+        if ((i -= disp) < 0) i += HSIZE;
+        if (htab[i] === fcode) { ent = ctab[i]; continue outer; }
+      } while (htab[i] >= 0);
+    }
+    output(ent); ent = c;
+    if (free < MAXMAX) { ctab[i] = free++; htab[i] = fcode; }
+    else { htab.fill(-1); free = CLEAR + 2; clearFlag = true; output(CLEAR); }
+  }
+  output(ent); output(EOI);
+}
+
+// cut what was made into parts, at its key frames, without making it again (as the PC's Mini Ved does)
+async function cutParts(M, blob, P, j) {
+  const input = new M.Input({ source: new M.BlobSource(blob), formats: M.ALL_FORMATS });
+  let total = 0, keys = null;
+  try {
+    total = await input.computeDuration();
+    const vt = await input.getPrimaryVideoTrack();
+    if (vt) {   // a video can only be cut where a key frame starts; sound anywhere
+      keys = [];
+      for await (const pk of new M.EncodedPacketSink(vt).packets(undefined, undefined, { metadataOnly: true })) if (pk.type === 'key') keys.push(pk.timestamp);
+      keys.sort((x, y) => x - y);
+    }
+  } finally { input.dispose(); }
+  const limit = P.split_mb * 1e6;
+  let seg = P.split === 'mb' ? Math.max(2, total / Math.ceil(blob.size / (limit * 0.9))) : P.split_min * 60, parts = [];   // parts of even length
+  for (let attempt = 0; attempt < 6; attempt++) {
+    j.step = attempt ? 'Cutting it into parts (again, smaller)' : 'Cutting it into parts'; touchJobs();
+    const cuts = [0];
+    for (let k = 1; k * seg < total - 0.5; k++) {
+      const at = keys ? keys.find(t => t >= k * seg - 0.01) : k * seg;
+      if (at == null || at >= total - 0.5) break;
+      if (at > cuts[cuts.length - 1] + 0.5) cuts.push(at);
+    }
+    parts = [];
+    for (let i = 0; i < cuts.length; i++) {
+      if (j.cancelled) throw new Error('stopped');
+      parts.push(await copyPart(M, blob, P, cuts[i], cuts[i + 1], j));
+      j.progress = 0.9 + 0.1 * (i + 1) / cuts.length; touchJobs();
+    }
+    if (P.split === 'mb') {
+      const big = Math.max(...parts.map(b => b.size));
+      if (big > limit && attempt < 5 && seg > 1.5) { seg = Math.max(1, seg * limit * 0.9 / big); continue; }
+      if (big > limit) j.notes.push('A part is a little over the size: the video has few cut points there.');
+    }
+    break;
+  }
+  j.step = '';
+  return parts.map((b, i) => new File([b], `${P.base} part ${i + 1}.${P.fmt}`, { type: typeOf(P.name) }));
+}
+async function copyPart(M, blob, P, start, end, j) {
+  const input = new M.Input({ source: new M.BlobSource(blob), formats: M.ALL_FORMATS });
+  const target = new M.BufferTarget(), output = new M.Output({ format: outFormat(M, P.fmt), target });
+  try {
+    const conv = await M.Conversion.init({ input, output, tracks: 'primary', trim: end == null ? { start } : { start, end }, showWarnings: false });
+    j._conv = conv;
+    await conv.execute();
+  } finally { j._conv = null; try { input.dispose(); } catch (e) { /* gone */ } }
+  return new Blob([target.buffer], { type: typeOf(P.name) });
+}
+
+async function make(j) {
+  const v = videos.find(q => q.id === j.vid);
+  if (!v) throw new Error('The video isn’t open any more. Open it again.');
+  const M = await mb(), P = j.plan;
+  const blob = P.kind === 'gif' ? await makeGif(M, v, P, j) : await makeMedia(M, v, P, j, P.split ? [0, 0.9] : [0, 1]);
+  let files = [new File([blob], P.name, { type: blob.type || typeOf(P.name) })];
+  if (P.split) {
+    const need = P.split === 'mb' ? blob.size > P.split_mb * 1e6 : P.dur > P.split_min * 60 + 1;
+    if (need) files = await cutParts(M, blob, P, j);
+    else if (P.split === 'mb') {
+      j.notes = j.notes.filter(n => !n.startsWith('Cut into') && !n.includes('one piece'));
+      j.notes.push(`It came out under ${num(P.split_mb)} MB, so it stays in one piece.`);
+    }
+  }
+  j.files = files; j.parts = files.length;
+  j.name = files.length > 1 ? `${P.base} part 1–${files.length}.${P.fmt}` : P.name;
+  j.out_size = files.reduce((n, f) => n + f.size, 0);
+}
+let pumping = false, wakeLock = null;
+async function holdScreen() {
+  try { if (navigator.wakeLock && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.onrelease = () => { wakeLock = null; }; } }
+  catch (e) { /* not allowed now */ }
+}
+document.addEventListener('visibilitychange', () => { if (pumping && document.visibilityState === 'visible') holdScreen(); });
+const MINE = /^(This phone can’t|This file|This video|The video isn’t|It came out|MP3 isn’t|The part you|Mini Ved can’t|\d)/;   // its own words, shown as they are
+async function pump() {
+  if (pumping) return;
+  pumping = true;
+  try {
+    for (;;) {
+      const j = jobs.filter(q => q.status === 'wait').sort((a, b) => a.created - b.created)[0];
+      if (!j) break;
+      Object.assign(j, { status: 'run', progress: 0, step: '', eta: 0, cancelled: false });
+      touchJobs(); holdScreen();
+      try {
+        await make(j);
+        Object.assign(j, { status: 'done', progress: 1, finished: Date.now() / 1000, step: '' });
+        toast(T('Ready: {name} — tap “Save to phone”', { name: j.name }), true);
+      } catch (e) {
+        if (j.cancelled) jobs = jobs.filter(q => q !== j);
+        else {
+          const msg = (e && e.message) || '';
+          if (!MINE.test(msg)) console.error('Mini Ved:', e);
+          Object.assign(j, { status: 'fail', error: MINE.test(msg) ? msg : 'Something went wrong while making it.', finished: Date.now() / 1000, step: '' });
+        }
+      }
+      renderJobs(); renderStatus();
+    }
+  } finally {
+    pumping = false;
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+}
+async function snap() {   // the frame on the screen, as a picture
+  const v = cur(); if (!v || !v.has_video) return;
+  if (!frameMode) vid.pause();
+  const t = now();
+  try {
+    const M = await mb();
+    const got = await new M.CanvasSink(v.vt, { poolSize: 0 }).getCanvas(Math.max(0, t));
+    if (!got) throw new Error('no picture');
+    const c = got.canvas;
+    const blob = c.convertToBlob ? await c.convertToBlob({ type: 'image/jpeg', quality: 0.92 }) : await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.92));
+    const s = Math.floor(t), name = `${v.name.replace(/\.[^.]+$/, '')} (frame ${String(Math.floor(s / 60)).padStart(2, '0')}-${String(s % 60).padStart(2, '0')}).jpg`;
+    const at = Date.now() / 1000;
+    jobs.push({ id: 'J' + (++jobN), vid: v.id, kind: 'frame', name, ext: '.jpg', status: 'done', progress: 1, created: at, finished: at,
+      files: [new File([blob], name, { type: 'image/jpeg' })], out_size: blob.size, thumb: URL.createObjectURL(blob), notes: [], a: t });
+    refresh();
+    toast(T('Frame saved — tap “Save to phone” on it in Saved'));
+  } catch (e) { toast(T('Couldn’t take that frame.')); }
+}
+
+/* ---------- the status at the top ---------- */
+function setStatus(kind, msg) { const s = $('status'); s.className = 'status ' + kind; $('statusText').textContent = msg; }
+function renderStatus() {
+  const waiting = jobs.filter(j => j.status === 'wait').length, more = waiting ? T(' · {n} waiting', { n: waiting }) : '';
+  const run = jobs.find(j => j.status === 'run');
+  if (!CAN_MAKE) setStatus('bad', T('Can’t make videos here'));
+  else if (run) setStatus('busy', T('Working · {p}%', { p: Math.floor(run.progress * 100) }) + more);
+  else setStatus('ok', T('Ready'));
+  document.title = run ? `Mini Ved · ${Math.floor(run.progress * 100)}%` : 'Mini Ved';
+  $('noSupport').hidden = CAN_MAKE;
+}
+
+/* ---------- opening videos: the button, dropping, pasting ---------- */
+const MEDIA = /\.(mp4|m4v|mov|mkv|webm|avi|wmv|flv|3gp|3g2|mts|m2ts|ts|mpg|mpeg|vob|ogv|gif|mxf|f4v|asf|divx|mp3|m4a|aac|wav|flac|ogg|opus|wma|aiff?|amr)$/i;
+function pick() { $('filePick').value = ''; $('filePick').click(); }   // the phone's own picker: Photos, Files
+$('pickBtn').onclick = pick; $('addMore').onclick = pick;
+$('filePick').onchange = () => { const fs = [...($('filePick').files || [])]; if (fs.length) addFiles(fs); };
+function addFiles(files) {
+  let skipped = 0;
+  for (const f of files) { if (!MEDIA.test(f.name) && !/^(video|audio)\//.test(f.type)) skipped++; else addVideo(f); }
+  if (skipped) toast(skipped === 1 ? T('That isn’t a video.') : T('{n} of those aren’t videos.', { n: skipped }));
+}
+let depth = 0;
+const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); depth++; $('drop').classList.add('on'); });
+addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+addEventListener('dragleave', e => { if (!hasFiles(e)) return; depth = Math.max(0, depth - 1); if (!depth) $('drop').classList.remove('on'); });
+addEventListener('drop', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); depth = 0; $('drop').classList.remove('on');
+  const files = [...(e.dataTransfer.files || [])];
+  if (files.length) addFiles(files);
+});
+addEventListener('paste', e => {
+  if (e.target.matches && e.target.matches('input')) return;
+  const fs = e.clipboardData && e.clipboardData.files;
+  if (fs && fs.length) { e.preventDefault(); addFiles([...fs]); }
+});
+
+/* ---------- other buttons, and keys (for an iPad or a phone with a keyboard) ---------- */
+$('playBtn').onclick = togglePlay;
+$('backBtn').onclick = () => step(-1);
+$('fwdBtn').onclick = () => step(1);
+$('snapBtn').onclick = snap;
+addEventListener('keydown', e => {
+  if (e.target.matches && e.target.matches('input, textarea, select')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!$('saveBtn').disabled) save([curId]); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); pick(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || !cur()) return;
+  const k = e.key;
+  if (k === ' ' || k === 'k' || k === 'K') { if (e.target.tagName === 'BUTTON' && k === ' ') return; e.preventDefault(); togglePlay(); }
+  else if (k === 'i' || k === 'I') setIn(now());
+  else if (k === 'o' || k === 'O') setOut(now());
+  else if (k === ',') step(-1);
+  else if (k === '.') step(1);
+  else if (k === 'ArrowLeft') { e.preventDefault(); seek(now() - (e.shiftKey ? 1 : 5)); }
+  else if (k === 'ArrowRight') { e.preventDefault(); seek(now() + (e.shiftKey ? 1 : 5)); }
+  else if (k === 'Home') { e.preventDefault(); seek(trimA()); }
+  else if (k === 'End') { e.preventDefault(); seek(trimB()); }
+  else if (k === 'p' || k === 'P') snap();
+});
+
+/* ---------- the language button: everything is drawn again in the other language, nothing is reloaded ---------- */
+function setLang(l) {
+  LANG = l === 'ar' ? 'ar' : 'en';
+  localStorage.setItem('mv.lang', LANG);
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  translatePage(); renderLangBtn(); $('toast').classList.remove('on');   // (a message in the other language goes)
+  buildPanel();
+  for (const r of jobEls.values()) r.li.remove();   // the Saved rows are made again with the new words
+  jobEls.clear(); firstJobs = true; vSig = '';
+  renderPanel(); renderVideos(); renderJobs(); renderStatus(); renderPlan(); planSoon();
+  drawTrim(); layout(); updatePlay(); updateTime();
+}
+$('langBtn').onclick = () => setLang(LANG === 'ar' ? 'en' : 'ar');
+
+// the videos live only in the page: forget their cut and crop from last time
+for (const id of Object.keys(per)) if (id[0] === 'L') delete per[id];
+savePer();
+// keep the page and its video tools on the phone, so the Home Screen icon opens Mini Ved even with no internet
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+buildPanel(); renderPanel(); loadMedia(); refresh();
+if (CAN_MAKE) mb().then(planSoon, () => {});   // the tools load early, so the first video opens at once
+})();
+</script>
+</body>
+</html>

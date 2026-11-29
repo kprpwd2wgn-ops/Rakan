@@ -1,3 +1,12 @@
+# Two projects in this repo
+
+1. The family game workshop: everything from "Family game workshop" down to "Mini Ved" below.
+2. Mini Ved للجوال, a phone video editor: `index.html`, `sw.js`, `manifest.webmanifest`, `icon.png`, `apple-touch-icon.png`,
+   `lib/`, `.nojekyll`, `README.md`. Its rules are in the "Mini Ved" section at the end and apply only to it:
+   replies in simple Arabic for an owner who has only a phone, every change in a pull request to `main`.
+   The game rules (push to `main`, artifacts, kid-friendly replies, no-music) do not apply to Mini Ved, and Mini Ved's rules do
+   not apply to the games. Its link is https://kprpwd2wgn-ops.github.io/Rakan/ (the site root); the games stay at their own files.
+
 # Family game workshop
 
 This repo holds small browser games made with Claude. An adult (the son's mother) does the typing;
@@ -348,3 +357,105 @@ Web Audio unlocked by that first tap is what lets a line play later from a game 
 - Azure's free tier: 500,000 characters a month (about 10,000 vowelled lines) and about 20 requests a
   minute; the script waits when told to slow down. When the month's quota runs out, Azure refuses until
   the next month and nothing is charged.
+
+# Mini Ved
+
+### صاحب المشروع
+- يستخدم **الجوال فقط**، ولا يملك كمبيوتر يعمل عليه. لا تطلب منه تشغيل أوامر أو تثبيت برامج أو فتح Terminal.
+- يتكلم العربية: **ردّ عليه دائمًا بالعربية**، بلغة بسيطة بلا مصطلحات تقنية، وبخطوات قصيرة مرقّمة يقدر ينفّذها من الجوال.
+- عنده **صلاحية تعديل كاملة**: نفّذ أي تعديل يطلبه في التطبيق (ميزة جديدة، شكل، نصوص، حذف…) دون تردد، ما دام يلتزم بالقواعد أدناه.
+- **كل تعديل في Pull Request** (فرع جديد ثم PR إلى `main`). بعد فتح الـ PR اشرح له باختصار ما تغيّر، وكيف يدمجه من الجوال:
+  افتح رابط الـ PR ← اضغط **Merge pull request** ← **Confirm merge**.
+  بعد الدمج ينشر GitHub Pages النسخة الجديدة خلال دقيقة أو دقيقتين؛ يغلق التطبيق ويفتحه من جديد ليرى التغيير.
+
+### ما هو المشروع
+محرر فيديو صغير يعمل **كله داخل متصفح الجوال**: يفتح الفيديو من «الصور» أو «الملفات»، ويصنع النتيجة بشريحة الفيديو في الجوال نفسه
+(WebCodecs عبر مكتبة Mediabunny)، ثم يحفظها في الجوال. **لا خادم، ولا رفع، ولا حسابات**، ويعمل دون إنترنت بعد أول فتح.
+يُنشر على **GitHub Pages** من جذر الفرع `main`.
+
+الميزات: صغّر الحجم (كما هو / أصغر / الأصغر / أقل من N ميجابايت)، الصيغ MP4 وWebM وMKV وMOV وGIF وM4A (وMP3 بعد إضافة مُرمِّزه)،
+الشكل 16:9 و9:16 و1:1 و4:5 و4:3 بالقص أو الأشرطة أو التمويه، الدقة، التدوير والقلب، السرعة 0.5× إلى 4× (دون تغيير طبقة الصوت)،
+رفع الصوت، إزالة الصوت، عدد الإطارات، قص جزء (فوري أو دقيق)، التقسيم إلى أجزاء (بالوقت أو بالحجم)، حفظ لقطة صورةً، وقائمة انتظار.
+
+### الملفات
+| الملف | ما هو |
+|---|---|
+| `index.html` | الصفحة كلها: HTML وCSS وJavaScript في ملف واحد، بلا أدوات بناء |
+| `sw.js` | يحفظ نسخة من التطبيق على الجوال ليعمل دون إنترنت |
+| `manifest.webmanifest`, `icon.png`, `apple-touch-icon.png` | أيقونة الشاشة الرئيسية |
+| `lib/mediabunny-1.66.5.min.mjs` | مكتبة Mediabunny (رخصة MPL-2.0، انظر `lib/mediabunny-LICENSE.txt`). **لا تعدّلها** |
+| `lib/mediabunny-mp3-encoder.mjs` | مُرمِّز MP3 (`@mediabunny/mp3-encoder` 1.66.5، مبني على LAME). رخصته `lib/mediabunny-mp3-encoder-LICENSE.txt` (MPL-2.0) و`lib/lame-COPYING.txt` و`lib/lame-LICENSE.txt` (LGPL). **لا تعدّله** |
+| `.nojekyll` | يجعل GitHub Pages يقدّم الملفات كما هي |
+
+### داخل `index.html`
+الكود مقسّم بعناوين على شكل `/* ---------- ... ---------- */`. أهم الأجزاء:
+- **اللغة**: القاموس `AR`، و`T()` لكلمات الصفحة، و`tr()` لكلمات من مصادر أخرى (ملاحظات الخطة والأخطاء) بالمطابقة التامة
+  أو بأنماط فيها `{x}`، و`AR_PL` لصيغ الجمع بعد الأعداد. العربية هي اللغة الافتراضية، وزر «English» أعلى الصفحة يبدّل.
+- **الإعدادات**: `DEF` و`GROUPS` و`HINTS` و`PRESETS`. اللوحة: `buildPanel` و`renderPanel`.
+- **المشغّل والقص والمعاينة**: `loadMedia` و`drawTrim` و`layout`.
+- **الخطة** `plan(v)`: تحسب ما سيصنعه الحفظ (الأبعاد، معدّل البت، هل يُنسخ دون إعادة ترميز، الملاحظات، اسم الملف).
+- **الصنع**:
+  - `mb()` يحمّل Mediabunny ويكتشف ما يقدر الجوال صنعه (`caps`).
+  - `makeMedia` للفيديو والصوت، و`soundPlan` يختار معدّل صوت يقبله مُرمِّز الجوال.
+  - `makeGif` مع `GifMaker` و`lzw`: صانع GIF مكتوب هنا (127 لونًا، نمط Bayer، والأجزاء المتغيّرة فقط).
+  - `soundFx` مع `Stretch` (سرعة جديدة دون تغيير طبقة الصوت، WSOLA) و`Leveler` (رفع الصوت دون تشويه).
+  - `retimer` يعيد توقيت الإطارات عند تغيير السرعة. `framer` يرسم الأشرطة أو التمويه.
+  - `cutParts` يقسّم الناتج إلى أجزاء عند الإطارات الرئيسية دون إعادة ترميز.
+  - `make` و`pump`: قائمة الانتظار، واحدًا بعد الآخر.
+- **الحفظ في الجوال** `keepOnPhone`: في الآيفون تفتح قائمة المشاركة (حفظ الفيديو / حفظ الصورة)، وفي أندرويد يُنزَّل الملف.
+
+### قواعد لا تُكسر
+1. **المسارات نسبية دائمًا** (`./lib/...`، `icon.png`، `sw.js`): الموقع يعمل تحت `/<اسم-المستودع>/` وليس في جذر النطاق.
+2. **كل نص إنجليزي جديد يظهر للمستخدم يحتاج مقابله العربي في `AR`.** نصوص الخطة والأخطاء تبقى إنجليزية في الكود وتُترجم عند
+   العرض بـ `tr()`. النص الذي فيه قيمة متغيرة يُضاف إلى `AR` كنمط، مثل `'It’s under {mb} MB…': 'حجمه أقل من {mb} ميجابايت…'`.
+3. **لا شيء يغادر الجوال**: لا رفع، ولا تحليلات، ولا مكتبات من CDN وقت التشغيل (يجب أن يعمل دون إنترنت).
+4. **ملف واحد بلا خطوة بناء ولا أطر عمل.** GitHub Pages ينشر الملفات كما هي.
+5. عند تغيير أي ملف في `lib/` أو قائمة `FILES` في `sw.js`: **غيّر `KEEP` في `sw.js`** (مثلًا `minived-phone-2`) حتى تحذف الجوالات
+   النسخة القديمة. الصفحة نفسها تُجلب من الشبكة أولًا فلا تحتاج ذلك.
+6. لترقية Mediabunny: ملف جديد في `lib/` باسم الإصدار، ثم حدّث الـ importmap في `index.html` و`LIB` في الكود و`FILES` و`KEEP` في
+   `sw.js`، ومُرمِّز MP3 بالإصدار نفسه.
+7. أسماء ملفات الناتج بالكلمات الإنجليزية نفسها (`small`, `cut`, `9x16`, `2x`, `louder`…) كما في النسخة الأصلية.
+8. الواجهة مصمّمة لشاشة الجوال (`html.phone`) ومن اليمين إلى اليسار؛ المشغّل والخط الزمني يبقيان من اليسار إلى اليمين.
+
+### التحقق قبل كل Pull Request
+1. فحص صياغة الكود:
+   ```sh
+   python3 -c "import re;s=open('index.html',encoding='utf-8').read();open('/tmp/main.js','w',encoding='utf-8').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])" && node --check /tmp/main.js
+   node --check sw.js
+   ```
+2. إن توفّر Chromium (مثل Playwright): شغّل `python3 -m http.server 8000` وافتح `http://localhost:8000/` بمقاس جوال؛ Chromium على
+   الكمبيوتر يدعم WebCodecs، فتقدر تصنع فيديو فعلًا. لتجربة فيديو دون ملفات: اصنع مقطعًا بـ ffmpeg إن وُجد
+   (`ffmpeg -f lavfi -i testsrc2=s=1280x720:d=8 -f lavfi -i sine=d=8 -c:v libx264 -pix_fmt yuv420p -c:a aac test.mp4`).
+3. تأكد أن الصفحة بالعربية لا تُظهر كلمات إنجليزية غير أسماء الصيغ وأسماء الملفات.
+
+جُرّبت هذه النسخة قبل تسليمها في Chromium بمقاس جوال: كل الصيغ، والسرعة 0.5× و0.75× و1.5× و2× (الصوت بالطبقة نفسها)، ورفع الصوت،
+والتقسيم بالوقت وبالحجم، والقص الفوري والدقيق، والأشكال بالقص والأشرطة والتمويه، والتدوير والقلب، و«أقل من N ميجابايت»، وGIF،
+وحفظ اللقطة، والعمل دون إنترنت، والتبديل بين العربية والإنجليزية.
+
+### مهمة: MP3 (أُنجزت في 29 نوفمبر 2026)
+أُضيف المُرمِّز بالخطوات أدناه، و`KEEP` الآن `minived-phone-2`. أعدها بالإصدار الجديد عند ترقية Mediabunny.
+MP3 يحتاج مُرمِّزًا إضافيًا. الصفحة تحاول تحميل `lib/mediabunny-mp3-encoder.mjs` وتستدعي `registerMp3Encoder()`
+إن لم يكن في الجوال مُرمِّز MP3 خاص به؛ وإن لم تجده تقول للمستخدم إن MP3 غير مُعدّ وتقترح M4A.
+
+الخطوات:
+1. في مجلد مؤقت خارج المستودع: `npm pack @mediabunny/mp3-encoder@1.66.5` ثم فك الملف الناتج (`tar xzf mediabunny-mp3-encoder-1.66.5.tgz`).
+   الإصدار يجب أن يطابق `lib/mediabunny-1.66.5.min.mjs` تمامًا.
+2. انسخ `package/dist/bundles/mediabunny-mp3-encoder.mjs` كما هو إلى `lib/mediabunny-mp3-encoder.mjs`.
+   هذا الملف يستورد `mediabunny` باسمه، والـ importmap في `index.html` يوجّهه إلى نسخة المكتبة نفسها في `lib/`.
+   كل شيء فيه (الـ Worker والـ WASM) مضمّن في الملف نفسه.
+3. انسخ ترخيصه (`package/LICENSE`، رخصة MPL-2.0) إلى `lib/mediabunny-mp3-encoder-LICENSE.txt`.
+4. غيّر `KEEP` في `sw.js` (الملف موجود أصلًا في `FILES`).
+5. تحقّق: الملف يصدّر `registerMp3Encoder`، وفيه استيراد من `"mediabunny"`. وإن أمكن جرّب في Chromium: اختر MP3 واحفظ، والناتج ملف MP3 يعمل.
+6. لا تضف `node_modules` إلى المستودع.
+
+### نشر GitHub Pages (مرة واحدة، يفعلها صاحب المشروع من الجوال)
+**Settings** ← **Pages** ← تحت *Build and deployment*: **Source = Deploy from a branch**، **Branch = main** و**/ (root)** ← **Save**.
+الرابط بعد دقيقة أو دقيقتين: `https://<اسم-المستخدم>.github.io/<اسم-المستودع>/`.
+في الحساب المجاني يجب أن يكون المستودع **عامًا (Public)** حتى يعمل GitHub Pages.
+إن لم تظهر «Settings» في تطبيق GitHub فليفتح github.com في المتصفح (ويختار «عرض موقع سطح المكتب» إن لزم).
+
+### على الجوال
+- **آيفون/آيباد**: افتح الرابط في **Safari** ← مشاركة ← **إضافة إلى الشاشة الرئيسية**. بعد الصنع: «احفظ في الجوال» ← حفظ الفيديو.
+- **أندرويد**: افتح الرابط في **Chrome** ← ⋮ ← **إضافة إلى الشاشة الرئيسية** (أو «تثبيت التطبيق»). «احفظ في الجوال» ينزّل الملف إلى
+  «التنزيلات»، وزر «مشاركة» يرسله إلى واتساب أو غيره.
+- يبقى Mini Ved مفتوحًا على الشاشة أثناء الصنع (يُبقي الشاشة مضاءة بنفسه). ما يُصنع يبقى في الصفحة حتى يُحفظ في الجوال.

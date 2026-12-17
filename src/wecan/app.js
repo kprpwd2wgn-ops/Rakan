@@ -52,7 +52,31 @@ const CORE = {
   "review": "كُلُّ سُؤَالٍ أَخْطَأْتَ فِيهِ يَعُودُ إِلَيْكَ، حَتَّى تُتْقِنَهُ.",
   "learned": "أَتْقَنْتَهُ! خَرَجَ مِنْ قَائِمَةِ الْأَخْطَاءِ.",
   "revend": "أَنْهَيْتَ الْمُرَاجَعَةَ! الْأَسْئِلَةُ الَّتِي لَمْ تُتْقِنْهَا بَعْدُ سَتَعُودُ إِلَيْكَ فِي الْمُرَاجَعَةِ الْقَادِمَةِ.",
-  "nomiss": "رَائِعٌ! أَتْقَنْتَ كُلَّ أَخْطَائِكَ، وَلَمْ يَبْقَ شَيْءٌ لِلْمُرَاجَعَةِ."
+  "nomiss": "رَائِعٌ! أَتْقَنْتَ كُلَّ أَخْطَائِكَ، وَلَمْ يَبْقَ شَيْءٌ لِلْمُرَاجَعَةِ.",
+  "map": "هَذِهِ خَرِيطَةُ الدَّرْسِ: مَحَطَّاتٌ قَصِيرَةٌ، وَبَعْدَ كُلِّ مَحَطَّةٍ لُعْبَةٌ وَهَدِيَّةٌ. اِبْدَأْ بِالْمَحَطَّةِ الْمُضِيئَةِ!",
+  "st1": "الْمَحَطَّةُ الْأُولَى!",
+  "st2": "الْمَحَطَّةُ الثَّانِيَةُ!",
+  "st3": "الْمَحَطَّةُ الثَّالِثَةُ!",
+  "st4": "الْمَحَطَّةُ الرَّابِعَةُ!",
+  "st5": "الْمَحَطَّةُ الْخَامِسَةُ!",
+  "st6": "الْمَحَطَّةُ السَّادِسَةُ!",
+  "st7": "الْمَحَطَّةُ السَّابِعَةُ!",
+  "stlast": "وَالْآنَ، الْمَحَطَّةُ الْأَخِيرَةُ!",
+  "gametime": "أَنْهَيْتَ الْمَحَطَّةَ! وَالْآنَ، وَقْتُ اللَّعِبِ.",
+  "g_balloon": "اِسْتَمِعْ إِلَى الْكَلِمَةِ، ثُمَّ فَرْقِعِ الْبَالُونَ الَّذِي فِيهِ صُورَتُهَا.",
+  "g_balloonm": "اِسْتَمِعْ إِلَى الْكَلِمَةِ، ثُمَّ فَرْقِعِ الْبَالُونَ الَّذِي فِيهِ مَعْنَاهَا.",
+  "g_mystery": "صُورَةٌ مُخْتَبِئَةٌ! اِخْتَرْ كَلِمَتَهَا قَبْلَ أَنْ تَظْهَرَ كُلُّهَا.",
+  "g_memorym": "اِقْلِبِ الْبِطَاقَاتِ، وَجِدْ كُلَّ كَلِمَةٍ مَعَ مَعْنَاهَا.",
+  "g_rocket": "سِبَاقُ الصَّارُوخِ! هَلْ هَذَا صَحِيحٌ أَمْ خَطَأٌ؟ أَجِبْ بِسُرْعَةٍ قَبْلَ أَنْ يَنْتَهِيَ الْوَقْتُ!",
+  "g_train": "قِطَارُ الْكَلِمَاتِ! اِضْغَطِ الْكَلِمَاتِ بِالتَّرْتِيبِ لِتَصْنَعَ الْجُمْلَةَ.",
+  "g_hear": "اِسْتَمِعْ جَيِّدًا، ثُمَّ اخْتَرِ الْجُمْلَةَ الَّتِي سَمِعْتَهَا.",
+  "g_fish": "صَيْدُ الْأَصْوَاتِ! اِصْطَدْ كُلَّ سَمَكَةٍ فِي كَلِمَتِهَا هَذِهِ الْحُرُوفُ.",
+  "timeup": "اِنْتَهَى الْوَقْتُ!",
+  "gift": "اِضْغَطْ عَلَى الْهَدِيَّةِ لِتَفْتَحَهَا!",
+  "sticker": "حَصَلْتَ عَلَى مُلْصَقٍ جَدِيدٍ لِأَلْبُومِكَ!",
+  "gold": "لَعِبْتَ بِلَا أَيِّ خَطَأٍ، فَصَارَ مُلْصَقُكَ ذَهَبِيًّا!",
+  "album": "هَذَا أَلْبُومُ مُلْصَقَاتِكَ. كُلُّ مَحَطَّةٍ تُنْهِيهَا تُعْطِيكَ مُلْصَقًا. اِضْغَطْ عَلَى أَيِّ مُلْصَقٍ لِتَسْمَعَ كَلِمَتَهُ.",
+  "games": "سَاحَةُ الْأَلْعَابِ! اِخْتَرْ وَحْدَةً وَلُعْبَةً، وَالْعَبْ بِكَلِمَاتِهَا."
 };
 const PRAISE = ["Great job!", "Well done!", "Excellent!", "You got it!", "Super!", "Fantastic!"];
 const EN_UI = ["Unit Challenge", "True", "False"];
@@ -238,11 +262,11 @@ const isPic = p => p && !/^[\dA-Za-z:.,+\- ]+$/.test(p);
 let SC = { name: '' };
 const nav = [];
 function go(name, arg, push = true) {
-  VO.stop();
+  VO.stop(); GT++; window.onresize = null;
   if (push && SC.name && SC.name !== 'splash') nav.push(SC);
   SC = { name, arg };
   window.scrollTo(0, 0);
-  ({ splash, home, unit, player, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, memory, end: endScreen, report: reportPage })[name](arg);
+  ({ splash, home, unit, map: lessonMap, player, game: gameScreen, reward, album, games: gamesRoom, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, memory, end: endScreen, report: reportPage })[name](arg);
 }
 function back() { VO.stop(); const s = nav.pop(); if (s) go(s.name, s.arg, false); else go('home', null, false); }
 const topBar = (title, sub) => `<div class="top"><button class="icon-btn" data-act="back" aria-label="رجوع">➡️</button><h2>${title}${sub ? `<small>${sub}</small>` : ''}</h2><span class="starcount">⭐ ${num(totalStars())}</span></div>`;
@@ -265,16 +289,21 @@ function splash() {
 
 function home() {
   const units = UNITS.map(u => {
-    const ls = u.lessons, done = ls.filter(L => lsOf(L.id).d).length, st = ls.reduce((a, L) => a + lsOf(L.id).s, 0);
+    const ls = u.lessons, st = ls.reduce((a, L) => a + lsOf(L.id).s, 0);
+    const steps = ls.reduce((a, L) => a + (L.parts ? L.parts.length : 1), 0), done = ls.reduce((a, L) => a + (L.parts ? partsGot(L) : lsOf(L.id).d ? 1 : 0), 0);
     return `<button class="ucard" data-u="${u.n}"><span class="ue" style="background:${u.color}">${u.icon}</span>
       <span class="ut"><div class="un">${u.n ? 'Unit ' + u.n : 'Start here'}</div><div class="uen">${esc(u.en)}</div><div class="uar">${seg(u.a)}</div>
-      <div class="bar"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div></span>
+      <div class="bar"><i style="width:${Math.round(100 * done / steps)}%"></i></div></span>
       <span class="us">⭐ ${num(st)}</span></button>`;
   }).join('');
   const due = dueMiss().length, all = Object.keys(ST.miss).length;
   const rev = all ? `<button class="revcard${due ? '' : ' wait'}" id="rev"><span class="ue">🔁</span><span class="ut"><b>مراجعة أخطائي</b><small>${due ? 'جاهزة الآن: ' + qCount(due) : 'تعود غدًا: ' + qCount(all)}</small></span><span class="us">${due ? '▶' : '⏳'}</span></button>` : '';
   app.innerHTML = `<div class="hero">${ROBO()}<div><h1>روبو يشرح <span class="en" style="white-space:nowrap">We Can! 3</span></h1><p>الجزء الأول: ٦ وحدات، والأصوات، وكتاب النشاط</p></div><span class="starcount" style="margin-inline-start:auto;color:var(--ink)">⭐ ${num(totalStars())}</span></div>
     ${rev}
+    <div class="funrow">
+      <button class="fun f1" data-go="games"><span>🎮</span><b>ساحة الألعاب<small>٧ ألعاب بكلمات كتابك</small></b></button>
+      <button class="fun f2" data-go="album"><span>🎖️</span><b>ملصقاتي<small>${num(stickerCount())} من ${num(UNITS.reduce((a, u) => a + u.lessons.reduce((b, L) => b + (L.parts ? L.parts.length : 0), 0), 0))}</small></b></button>
+    </div>
     <div class="units">${units}</div>
     <div class="sec-title">📚 مكتبتي</div>
     <div class="lib">
@@ -298,9 +327,10 @@ function home() {
 
 function unit(u) {
   const rows = u.lessons.map(L => {
-    const s = lsOf(L.id);
+    const s = lsOf(L.id), n = L.parts ? L.parts.length : 0, dn = n ? partsGot(L) : 0;
+    const prog = n ? `<div class="pdots">${L.parts.map((_, i) => `<i class="${partGot(L, i) ? 'on' : ''}"></i>`).join('')}<span>${s.d ? '✔ ' : ''}${num(dn)} من ${num(n)} محطات</span></div>` : '';
     return `<button class="lesson" data-l="${L.id}"><span class="li">${KIND_ICON[L.kind] || '📘'}</span>
-      <span class="lt"><div class="len">${esc(L.en)}</div><div class="lar">${seg(L.a)}</div><div class="lp">${pages(L.page)}${s.at && !s.d ? ' · ⏵ تابع' : ''}</div></span>${starRow(s.s)}</button>`;
+      <span class="lt"><div class="len">${esc(L.en)}</div><div class="lar">${seg(L.a)}</div><div class="lp">${pages(L.page)}</div>${prog}</span>${starRow(s.s)}</button>`;
   }).join('');
   const hasPics = unitWords(u).filter(w => isPic(w.p)).length >= 6;
   app.innerHTML = topBar(u.n ? '<span class="en">Unit ' + u.n + '</span>' : 'مفتاح الكتاب') + `
@@ -311,25 +341,25 @@ function unit(u) {
       <button data-x="words"><span>🖼️</span>كلمات الوحدة</button>
       <button data-x="chants"><span>📜</span>قصائدها</button>
     </div>`;
-  app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sfx('tap'); go('player', LESSON[b.dataset.l]); });
+  app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sfx('tap'); const L = LESSON[b.dataset.l]; go(L.parts ? 'map' : 'player', L); });
   app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sfx('tap'); const x = b.dataset.x; if (x === 'mem') go('memory', u); else if (x === 'words') go('words', u.n); else go('chants', u.n); });
-  if (!u.lessons.some(L => lsOf(L.id).d || lsOf(L.id).at)) VO.say(C('unit'));
+  if (!u.lessons.some(L => lsOf(L.id).d || partsGot(L))) VO.say(C('unit'));
   const next = u.lessons.find(L => !lsOf(L.id).d);
   if (VO.idx && next) VO.pack(next.kind === 'quiz' ? 'u' + u.n + 'q' : next.id);
 }
 
 /* ---------- the lesson player ---------- */
 let P = null;
-function player(L) {
+function player(arg) {
+  // arg: {L, si} plays part si of lesson L; a lesson itself is the unit challenge or the mistakes review
+  const L = arg.L || arg, si = arg.L ? arg.si : null, part = si != null ? L.parts[si] : null;
   const review = L.kind === 'review';
-  const scenes = [{ k: 'intro' }].concat(L.kind === 'quiz' ? challenge(L.u) : L.scenes);
-  const s = review ? { at: 0 } : lsOf(L.id);
-  P = { L, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review };
+  const scenes = part ? [{ k: 'sintro' }].concat(L.scenes.slice(part.a, part.b)) : [{ k: 'intro' }].concat(L.kind === 'quiz' ? challenge(L.u) : L.scenes);
+  P = { L, si, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review, streak: 0 };
   tick.at = 0;
-  if (s.at > 0 && s.at < scenes.length - 1 && !s.d && L.kind !== 'quiz') { P.i = s.at; toast('نكمل من حيث توقفت'); }
   app.innerHTML = `<div class="player">
     <div class="ptop"><button class="icon-btn" data-act="back" aria-label="خروج">✖️</button><div class="prog" id="prog"><i></i></div><span class="starcount" id="pscore">✔ ${num(0)}</span></div>
-    <div class="plabel">${esc(L.en)} · ${seg(L.a)}</div>
+    <div class="plabel">${part ? `🚩 المحطة ${num(si + 1)} من ${num(L.parts.length)} · ${seg(part.t)}` : `${esc(L.en)} · ${seg(L.a)}`}</div>
     <div class="stage" id="stage"></div>
     <div class="cast">${ROBO()}${OLLIE()}</div>
     <div class="ctrl">
@@ -362,7 +392,6 @@ async function show() {
   VO.stop();
   const tok = ++P.tok, s = P.scenes[P.i], st = document.getElementById('stage');
   document.querySelector('#prog i').style.width = (100 * (P.i + 1) / P.scenes.length) + '%';
-  if (!P.review && !s.re) { const sv = lsOf(P.L.id); if (P.i > sv.at) sv.at = P.i; }
   tick(); save();
   st.innerHTML = '';
   if (s.re) {   // a question answered wrong a moment ago comes back once before the end
@@ -380,6 +409,14 @@ function finish() {
   const L = P.L, first = P.scenes.map((s, i) => [s, i]).filter(([s]) => s.k === 'q' && !s.re);   // second tries do not count
   const qs = first.length, ok = first.filter(([, i]) => P.ans[i]).length;
   tick();
+  if (P.si != null) {   // a part: keep its answers (the better of two tries), then its game, then its sticker
+    const sv = lsOf(L.id); sv.p = sv.p || {};
+    const r = sv.p[P.si] || (sv.p[P.si] = {});
+    if (!r.t || r.qs == null || (qs && ok / qs >= (r.ok || 0) / (r.qs || 1))) { r.ok = ok; r.qs = qs; }
+    r.t = Date.now(); save();
+    const g = { L, si: P.si, ok, qs };
+    return L.parts[P.si].g ? go('game', g, false) : go('reward', Object.assign(g, { score: 0, max: 0 }), false);
+  }
   if (P.review) { save(); return go('end', { L, stars: 0, ok, qs, review: true }, false); }
   const r = qs ? ok / qs : 1, stars = r >= .85 ? 3 : r >= .6 ? 2 : 1;
   const sv = lsOf(L.id); sv.s = Math.max(sv.s, stars); sv.d = true; sv.at = 0; sv.t = Date.now(); sv.q = [ok, qs]; save();
@@ -388,17 +425,19 @@ function finish() {
 function endScreen({ L, stars, ok, qs, review }) {
   if (review) return reviewEnd(ok, qs);
   const u = L.u, i = u.lessons.indexOf(L), nxt = u.lessons[i + 1];
-  app.innerHTML = `<div class="stage"><div class="card endc">
+  const stk = L.parts ? `<div class="estk">${L.parts.map((p, k) => `<span class="${partRec(L, k) && partRec(L, k).gold ? 'gold' : ''}">${stickerHTML(p.s)}</span>`).join('')}</div>` : '';
+  app.innerHTML = `<div class="stage full"><div class="card endc">
     <div class="duo">${ROBO('talk')}${OLLIE()}</div>
     <div class="bigstars">${Array.from({ length: 3 }, (_, k) => `<span class="${k < stars ? '' : 'off'}">⭐</span>`).join('')}</div>
     <h2>${stars === 3 ? 'رائع يا بطل!' : stars === 2 ? 'أحسنت!' : 'أنهيت الدرس!'}</h2>
-    <div style="font-weight:700;color:var(--soft)">${qs ? `أجبت صحيحًا ${num(ok)} من ${num(qs)}` : ''}</div>
+    <div style="font-weight:700;color:var(--soft)">${qs ? `أجبت صحيحًا ${num(ok)} من ${num(qs)}` : ''}</div>${stk}
     <div class="btns">${nxt ? `<button class="big-btn" id="enext">الدرس التالي ⬅</button>` : ''}
       <button class="small-btn" id="eagain">🔁 أعد الدرس</button><button class="small-btn" id="eunit">📚 دروس الوحدة</button></div></div></div>`;
   FX.confetti(); sfx('win');
   VO.say([C('end' + stars), 300, E(pick(PRAISE))]);
-  if (nxt) document.getElementById('enext').onclick = () => { sfx('tap'); go('player', nxt, false); };
-  document.getElementById('eagain').onclick = () => { sfx('tap'); go('player', L, false); };
+  const toUnit = () => { nav.length = 0; nav.push({ name: 'home' }, { name: 'unit', arg: u }); };
+  if (nxt) document.getElementById('enext').onclick = () => { sfx('tap'); toUnit(); go(nxt.parts ? 'map' : 'player', nxt, false); };
+  document.getElementById('eagain').onclick = () => { sfx('tap'); toUnit(); go(L.parts ? 'map' : 'player', L, false); };
   document.getElementById('eunit').onclick = () => { sfx('tap'); nav.length = 0; nav.push({ name: 'home' }); go('unit', u, false); };
 }
 
@@ -419,7 +458,23 @@ function karaoke(el, tok) {
 // an English line said with its words lit
 function EK(t, el) { return { k: 'e', t, on: d => karaoke(el, VO.tok)(d) }; }
 
+const wCount = n => count3('كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة')(n), sCount = n => count3('جملة واحدة', 'جملتان', 'جمل', 'جملة')(n);
 const RUN = {
+  async sintro(st) {   // the start of a part: what is in it, and what comes after it
+    const L = P.L, p = L.parts[P.si], n = L.parts.length, G = GAMES[p.g], sc = P.scenes;
+    const c = k => sc.filter(x => x.k === k).length, chips = [];
+    if (c('w')) chips.push('🖼️ ' + wCount(c('w')));
+    if (c('s')) chips.push('💬 ' + sCount(c('s')));
+    if (c('tab')) chips.push('🧠 قاعدة');
+    if (c('ch0')) chips.push('📜 قصيدة');
+    if (c('snd')) chips.push('🔤 أصوات');
+    if (c('q')) chips.push('🎯 ' + qCount(c('q')));
+    st.innerHTML = `<div class="card scard"><div class="snum">🚩 المحطة ${num(P.si + 1)} من ${num(n)}</div><div class="sic">${partIcon(p)}</div>
+      <div class="stt">${seg(p.t)}</div>${p.e ? `<div class="ste en">${esc(p.e)}</div>` : ''}<div class="schips">${chips.map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="sgoal">بعدها: ${G ? `<b>${G.icon} ${esc(G.name)}</b> ثم ` : ''}<b>🎁 ملصق مفاجأة</b></div></div>`;
+    const first = P.si === 0, last = P.si === n - 1 && n > 1;
+    return VO.say([first ? [E(L.en), 200, R(L.a), 300] : [], C(last ? 'stlast' : 'st' + Math.min(7, P.si + 1))]);
+  },
   async intro(st, s) {
     const L = P.L;
     if (P.review) {
@@ -566,7 +621,8 @@ function answered(i, ok, el) {
     }
   }
   score();
-  if (ok) { sfx('ok'); burstAt(el); } else sfx('no');
+  if (ok) { sfx('ok'); burstAt(el); react('yay'); P.streak = (P.streak || 0) + 1; if (P.streak === 3 || P.streak === 6 || P.streak === 10) toast('🔥 ' + num(P.streak) + ' إجابات صحيحة متتالية!'); }
+  else { sfx('no'); react('oops'); P.streak = 0; }
   if (learned) toast('🎉 أتقنته! خرج من قائمة الأخطاء');
   return learned;
 }
@@ -880,6 +936,8 @@ function repData() {
   const tot = ST.tot.ok + ST.tot.no;
   return {
     all, done, last, next: all.find(L => !lsOf(L.id).d), week: week.map(w => ({ ...w, m: mins(w.k) })),
+    parts: all.reduce((a, L) => a + (L.parts ? L.parts.length : 0), 0),
+    gold: all.reduce((a, L) => a + (L.parts ? L.parts.filter((_, i) => partRec(L, i) && partRec(L, i).gold).length : 0), 0),
     today: mins(dayKey()), wk: week.reduce((a, w) => a + mins(w.k), 0), wdays: week.filter(w => mins(w.k) >= 1).length,
     acc: tot ? Math.round(100 * ST.tot.ok / tot) : null, tot,
     focus: Object.values(ST.miss).sort((a, b) => b.n - a.n || b.t - a.t),
@@ -896,6 +954,7 @@ function reportText() {
   const D = repData(), L = [];
   L.push(`📘 تقرير «روبو يشرح We Can! 3» — ${dshort(Date.now())}`);
   L.push(`✅ الدروس المنتهية: ${num(D.done.length)} من ${num(D.all.length)} · ⭐ ${num(totalStars())}`);
+  L.push(`🚩 المحطات: ${num(stickerCount())} من ${num(D.parts)} · 🎖️ ملصقات ذهبية: ${num(D.gold)}`);
   L.push(`⏱️ اليوم: ${mCount(D.today)} · آخر ٧ أيام: ${mCount(D.wk)} في ${dCount(D.wdays)}`);
   if (D.acc != null) L.push(`🎯 الإجابات الصحيحة من أول مرة: ${num(D.acc)}٪ (من ${qCount(D.tot)})`);
   L.push(`📍 آخر درس: ${lastLine(D)}`);
@@ -922,6 +981,8 @@ function reportPage() {
       ${kpi(mCount(D.wk), 'آخر ٧ أيام، في ' + dCount(D.wdays))}
       ${kpi(D.acc == null ? '—' : num(D.acc) + '٪', 'صحيحة من أول مرة')}
       ${kpi(num(ST.learned), 'أتقنها بعد المراجعة')}
+      ${kpi(`${num(stickerCount())} من ${num(D.parts)}`, 'المحطات المنتهية')}
+      ${kpi('✨ ' + num(D.gold), 'ملصقات ذهبية (لعب بلا خطأ)')}
     </div>
     <div class="box"><h3>📍 أين وصل</h3>
       <div class="rr"><span class="nm">آخر درس أنهاه<small class="lt">${lastLine(D, true)}</small></span></div>
@@ -944,5 +1005,4 @@ function reportPage() {
   };
 }
 
-/* ---------- start ---------- */
-go('splash');
+const stickerCount = () => UNITS.reduce((a, u) => a + u.lessons.reduce((b, L) => b + partsGot(L), 0), 0);

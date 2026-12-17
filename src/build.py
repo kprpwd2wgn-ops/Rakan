@@ -175,13 +175,14 @@ def build_leveltest():
     print('built level-test.html',len(html))
 # ---- روبو يشرح We Can! 3: python3 src/build.py wecan  ->  we-can-3-explain.html ----
 # The lessons are plain text in src/wecan/content/*.txt, read by src/wecan/content.py (also used by tools/wecan-voices.py);
-# the page is page.html with style.css, art.js and app.js. Its voices come from tools/wecan-voices.py.
+# the page is page.html with style.css, art.js, app.js and games.js (stations, games, stickers). Its voices come from
+# tools/wecan-voices.py.
 def build_wecan():
     S=os.path.join(R,'wecan'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
     sys.path.insert(0,S); import content
     book=content.load()
     data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
-    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js'))
+    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*GAMES*/',rd('games.js'))
     open(os.path.join(O,'we-can-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built we-can-3-explain.html',len(html),content.stats(book))
 # ---- اختبار We Can! 3: python3 src/build.py wecantest  ->  we-can-3-test.html ----

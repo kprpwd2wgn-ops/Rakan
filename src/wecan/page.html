@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>روبو يشرح We Can! 3</title>
-<meta name="claude:search" content="An English textbook explainer for children, told in Arabic by Robo the robot while Ollie the bird says every English word and sentence. Children go unit by unit through words with pictures, conversations, grammar rules, spoken poems and phonics sounds, then answer quick quizzes for stars. Bright cartoon cards on a phone-sized screen. Also an English lesson tutor, phonics practice and vocabulary game.">
+<meta name="claude:search" content="An English textbook explainer for children, told in Arabic by Robo the robot while Ollie the bird says every English word and sentence. Children go unit by unit through words with pictures, conversations, grammar rules, spoken poems and phonics sounds, then answer quick quizzes for stars. Each lesson is split into short stations on a map, each followed by a mini game (balloon pop, hidden picture, memory, rocket race, word train, listening, sound fishing) and a sticker for an album, plus a games room. Bright cartoon cards on a phone-sized screen. Also an English lesson tutor, phonics practice and vocabulary game.">
 <meta name="theme-color" content="#5b4bdb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -22,11 +22,13 @@
 <div id="toast" hidden></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
-/* روبو يشرح We Can! 3. Built by `python3 src/build.py wecan` from src/wecan/ (content/*.txt, art.js, app.js, style.css).
+/* روبو يشرح We Can! 3. Built by `python3 src/build.py wecan` from src/wecan/ (content/*.txt, art.js, app.js, games.js, style.css).
    Change the files there, not this page. */
 const BOOK = /*DATA*/;
 /*ART*/
 /*APP*/
+/*GAMES*/
+migrate(); planGames(); go('splash');
 </script>
 </body>
 </html>

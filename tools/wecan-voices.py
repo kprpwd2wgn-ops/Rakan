@@ -2,7 +2,8 @@
 """Voices of «روبو يشرح We Can! 3» (we-can-3-explain.html): lists every line the page can say, records the missing
 ones with Azure, and packs every clip into we-can-3-explain/voices/ (pack-*.mp3 and packs.json).
 
-What the page says (src/wecan/content.py, plus the CORE, PRAISE and EN_UI blocks of src/wecan/app.js):
+What the page says (src/wecan/content.py, plus the PRAISE and EN_UI blocks of src/wecan/app.js; CORE there holds texts
+only shown on screen, since on 17 Dec 2026 she asked that Hamed say only translations and explanations):
   English (Ollie's voice, en-US-AvaNeural)  ollie/voices/<sha1(text)[:12]>.mp3, shared with the other games;
                                             <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
   spelled (Ava, letter by letter)           we-can-3-explain/sp/<sha1('spell:'+text)[:12]>.mp3
@@ -10,7 +11,7 @@ What the page says (src/wecan/content.py, plus the CORE, PRAISE and EN_UI blocks
                                             Word Falcon already has that exact vowelled text
 Lines are recorded in batches like tools/english-voices.py (one request for up to 24 lines, cut at long pauses).
 
-The packs: pack-core (the page's own lines), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
+The packs: pack-core (Ollie's praise, True and False), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
 words the unit challenge may spell), pack-z<N> (slow copies of unit N).
 packs.json maps 'e'|'r'|'p'|'z' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length].
 
@@ -58,14 +59,13 @@ def fnv36(text):
 
 
 def page_lines():
-    """The CORE (Arabic), PRAISE and EN_UI (English) blocks of app.js."""
+    """The PRAISE and EN_UI (English) blocks of app.js."""
     src = (ROOT / 'src/wecan/app.js').read_text(encoding='utf-8')
     block = src[src.index('/*CORE-START*/'):src.index('/*CORE-END*/')]
-    core = json.loads(re.search(r'const CORE = (\{.*?\});', block, re.S).group(1))
     en = []
     for name in ('PRAISE', 'EN_UI'):
         en += json.loads(re.search(rf'const {name} = (\[.*?\]);', block, re.S).group(1))
-    return core, en
+    return en
 
 
 def clip_path(kind, text):
@@ -84,7 +84,7 @@ def clip_path(kind, text):
 def collect():
     """[(pack, kind, text)] in the order the page first meets them; a line is in the pack of its first unit."""
     book = content.load()
-    core, en_ui = page_lines()
+    en_ui = page_lines()
     out, seen = [], set()
 
     def add(pack, kind, text):
@@ -98,11 +98,10 @@ def collect():
         for k, v in content.pieces(text):
             add(pack, k, v)
 
-    for t in core.values():
-        ar('core', t)
     for t in en_ui:
         add('core', 'e', t)
     for u in book['units']:
+        # unit and lesson titles are no longer said (17 Dec 2026), but they stay in the packs so these keep their clips
         ar(u['lessons'][0]['id'] if u['lessons'] else 'core', u['a'])
         for L in u['lessons']:
             pk = L['id']   # each lesson's pack holds the clips first heard in it, so a lesson starts after one small download

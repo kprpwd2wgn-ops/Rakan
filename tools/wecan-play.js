@@ -23,6 +23,8 @@ const { chromium } = require('playwright');
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, (ms || 0) / 20, ...a); });
   await page.goto('file://' + file);
+  // every Arabic line Hamed says, to check that none is an instruction (since 17 Dec 2026 he says only translations and explanations)
+  await page.evaluate(() => { const play = VO.play.bind(VO); window.SAID = []; VO.play = (x, tok) => { if (x && x.k === 'r') SAID.push(x.t); return play(x, tok); }; });
   await page.click('#start');
   await page.waitForTimeout(200);
   const units = await page.evaluate(() => UNITS.map(u => ({ n: u.n, lessons: u.lessons.map(L => ({ id: L.id, parts: L.parts ? L.parts.length : 0 })) })));
@@ -244,7 +246,7 @@ const { chromium } = require('playwright');
   await shot('home-review');
   // round 1: every question right, so each comes back the next day
   await page.click('#rev'); await page.waitForTimeout(150);
-  const round = await page.evaluate(() => SC.name === 'player' && P.review ? P.scenes.length - 1 : -1);
+  const round = await page.evaluate(() => SC.name === 'player' && P.review ? P.scenes.length : -1);   // questions only: no start card
   if (round !== Math.min(10, missed)) errors.push(`review round has ${round} questions, expected ${Math.min(10, missed)}`);
   await playOn('review 1', 'right');
   await shot('review-end');
@@ -271,6 +273,10 @@ const { chromium } = require('playwright');
   await page.evaluate(() => { ST.ls = { u1l1: { s: 2, d: true, at: 0, t: Date.now() }, u1l2: { s: 0, d: false, at: 30 } }; migrate(); });
   const mig = await page.evaluate(() => ({ a: partsGot(LESSON.u1l1), an: LESSON.u1l1.parts.length, b: partsGot(LESSON.u1l2), bn: LESSON.u1l2.parts.filter(p => p.b < 30).length }));
   if (mig.a !== mig.an || mig.b !== mig.bn) errors.push(`old progress: ${JSON.stringify(mig)}`);
+  const said = await page.evaluate(() => { const shown = new Set(Object.values(CORE).flatMap(t => pieces(t).filter(x => x.k === 'r').map(x => x.t)));
+    return { n: SAID.length, bad: [...new Set(SAID.filter(t => shown.has(t) || /الْمَحَطَّةُ|اِضْغَطْ/.test(t)))] }; });
+  if (!said.n) errors.push('Hamed said nothing at all');
+  if (said.bad.length) errors.push('Hamed said an instruction: ' + said.bad.join(' | '));
   await browser.close();
   console.log(`${parts} stations, ${scenes} scenes, ${questions} questions, ${games} games ${JSON.stringify(gameStats)}; review: ${missed} mistakes, ${round} a round, ${after.learned} learned, ${after.left} left`);
   if (errors.length) { console.log('ERRORS:\n' + [...new Set(errors)].map(e => '  ' + e).join('\n')); process.exit(1); }

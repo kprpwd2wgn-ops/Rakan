@@ -12,71 +12,20 @@ const HAR = /[\u064B-\u0652\u0670]/g, plain = s => String(s).replace(HAR, '');
 const AR_LETTER = /[\u0621-\u064A]/;
 
 /*CORE-START*/
+// texts shown on screen; since 17 Dec 2026 Hamed says only translations and explanations, none of these
 const CORE = {
-  "hello": "أَهْلًا يَا بَطَلُ! اِخْتَرْ وَحْدَةً، وَهَيَّا نَتَعَلَّمُ مَعًا.",
-  "unit": "اِخْتَرْ دَرْسًا. كُلُّ دَرْسٍ يَشْرَحُ صَفَحَاتٍ مِنْ كِتَابِكَ.",
   "qp": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الصُّورَةَ الصَّحِيحَةَ.",
   "qm": "مَا مَعْنَى هَذِهِ الْكَلِمَةِ؟",
   "qg": "اِخْتَرِ الْكَلِمَةَ النَّاقِصَةَ.",
+  "ql": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحُرُوفَ النَّاقِصَةَ.",
+  "qa": "اِخْتَرِ الرَّدَّ الصَّحِيحَ.",
+  "qt": "صَحِيحٌ أَمْ خَطَأٌ؟",
   "qo": "رَتِّبِ الْكَلِمَاتِ لِتَصْنَعَ الْجُمْلَةَ.",
   "qk": "اِسْتَمِعْ، ثُمَّ رَتِّبِ الْحُرُوفَ لِتَكْتُبَ الْكَلِمَةَ.",
-  "ql": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحُرُوفَ النَّاقِصَةَ.",
-  "qt": "صَحِيحٌ أَمْ خَطَأٌ؟",
-  "qa": "اِخْتَرِ الرَّدَّ الصَّحِيحَ.",
   "qc": "أَيُّ كَلِمَةٍ نَاقِصَةٌ مِنَ الْقَصِيدَةِ؟",
-  "ok1": "أَحْسَنْتَ!",
-  "ok2": "مُمْتَازٌ!",
-  "ok3": "رَائِعٌ يَا بَطَلُ!",
-  "ok4": "إِجَابَةٌ صَحِيحَةٌ!",
-  "no": "لَا بَأْسَ. هَذِهِ هِيَ الْإِجَابَةُ الصَّحِيحَةُ.",
-  "chant": "هَذِهِ قَصِيدَةٌ مِنْ كِتَابِكَ. سَنَفْهَمُهَا سَطْرًا سَطْرًا.",
-  "along": "وَالْآنَ نَقْرَؤُهَا كُلَّهَا مَعًا. تَابِعْ بِعَيْنِكَ.",
-  "yourread": "دَوْرُكَ! اِقْرَأْهَا أَنْتَ بِصَوْتٍ عَالٍ.",
-  "you": "دَوْرُكَ! أَجِبْ بِصَوْتٍ عَالٍ.",
-  "act": "هَيَّا نُمَثِّلْهَا!",
-  "adv": "وَقْتُ النَّصِيحَةِ.",
-  "end3": "رَائِعٌ! حَصَلْتَ عَلَى ثَلَاثِ نُجُومٍ!",
-  "end2": "أَحْسَنْتَ! حَصَلْتَ عَلَى نَجْمَتَيْنِ.",
-  "end1": "أَنْهَيْتَ الدَّرْسَ! أَعِدْهُ لِتَجْمَعَ نُجُومًا أَكْثَرَ.",
-  "memory": "اِقْلِبِ الْبِطَاقَاتِ، وَجِدْ كُلَّ صُورَةٍ مَعَ كَلِمَتِهَا.",
-  "memwin": "رَائِعٌ! وَجَدْتَ كُلَّ الْأَزْوَاجِ!",
-  "challenge": "تَحَدِّي الْوَحْدَةِ: أَسْئِلَةٌ مِنْ كُلِّ الدُّرُوسِ. هَيَّا!",
-  "words": "هَذَا قَامُوسُكَ الْمُصَوَّرُ. اِضْغَطْ عَلَى أَيِّ كَلِمَةٍ لِتَسْمَعَهَا.",
-  "chants": "قَصَائِدُ الْكِتَابِ كُلُّهَا هُنَا، يَقْرَؤُهَا أُولِي بِلَا مُوسِيقَى.",
-  "rules": "قَوَاعِدُ الْكِتَابِ كُلُّهَا فِي مَكَانٍ وَاحِدٍ.",
-  "sounds": "أَصْوَاتُ الْحُرُوفِ كُلُّهَا. اِضْغَطْ عَلَى أَيِّ صَوْتٍ.",
-  "resume": "نُكْمِلُ مِنْ حَيْثُ تَوَقَّفْتَ.",
-  "chTitle": "تَحَدِّي الْوَحْدَةِ",
-  "again": "هَذَا سُؤَالٌ أَخْطَأْتَ فِيهِ قَبْلَ قَلِيلٍ. جَرِّبْهُ مَرَّةً أُخْرَى!",
+  "again": "سُؤَالٌ أَخْطَأْتَ فِيهِ قَبْلَ قَلِيلٍ",
   "revTitle": "مُرَاجَعَةُ أَخْطَائِي",
-  "review": "كُلُّ سُؤَالٍ أَخْطَأْتَ فِيهِ يَعُودُ إِلَيْكَ، حَتَّى تُتْقِنَهُ.",
-  "learned": "أَتْقَنْتَهُ! خَرَجَ مِنْ قَائِمَةِ الْأَخْطَاءِ.",
-  "revend": "أَنْهَيْتَ الْمُرَاجَعَةَ! الْأَسْئِلَةُ الَّتِي لَمْ تُتْقِنْهَا بَعْدُ سَتَعُودُ إِلَيْكَ فِي الْمُرَاجَعَةِ الْقَادِمَةِ.",
-  "nomiss": "رَائِعٌ! أَتْقَنْتَ كُلَّ أَخْطَائِكَ، وَلَمْ يَبْقَ شَيْءٌ لِلْمُرَاجَعَةِ.",
-  "map": "هَذِهِ خَرِيطَةُ الدَّرْسِ: مَحَطَّاتٌ قَصِيرَةٌ، وَبَعْدَ كُلِّ مَحَطَّةٍ لُعْبَةٌ وَهَدِيَّةٌ. اِبْدَأْ بِالْمَحَطَّةِ الْمُضِيئَةِ!",
-  "st1": "الْمَحَطَّةُ الْأُولَى!",
-  "st2": "الْمَحَطَّةُ الثَّانِيَةُ!",
-  "st3": "الْمَحَطَّةُ الثَّالِثَةُ!",
-  "st4": "الْمَحَطَّةُ الرَّابِعَةُ!",
-  "st5": "الْمَحَطَّةُ الْخَامِسَةُ!",
-  "st6": "الْمَحَطَّةُ السَّادِسَةُ!",
-  "st7": "الْمَحَطَّةُ السَّابِعَةُ!",
-  "stlast": "وَالْآنَ، الْمَحَطَّةُ الْأَخِيرَةُ!",
-  "gametime": "أَنْهَيْتَ الْمَحَطَّةَ! وَالْآنَ، وَقْتُ اللَّعِبِ.",
-  "g_balloon": "اِسْتَمِعْ إِلَى الْكَلِمَةِ، ثُمَّ فَرْقِعِ الْبَالُونَ الَّذِي فِيهِ صُورَتُهَا.",
-  "g_balloonm": "اِسْتَمِعْ إِلَى الْكَلِمَةِ، ثُمَّ فَرْقِعِ الْبَالُونَ الَّذِي فِيهِ مَعْنَاهَا.",
-  "g_mystery": "صُورَةٌ مُخْتَبِئَةٌ! اِخْتَرْ كَلِمَتَهَا قَبْلَ أَنْ تَظْهَرَ كُلُّهَا.",
-  "g_memorym": "اِقْلِبِ الْبِطَاقَاتِ، وَجِدْ كُلَّ كَلِمَةٍ مَعَ مَعْنَاهَا.",
-  "g_rocket": "سِبَاقُ الصَّارُوخِ! هَلْ هَذَا صَحِيحٌ أَمْ خَطَأٌ؟ أَجِبْ بِسُرْعَةٍ قَبْلَ أَنْ يَنْتَهِيَ الْوَقْتُ!",
-  "g_train": "قِطَارُ الْكَلِمَاتِ! اِضْغَطِ الْكَلِمَاتِ بِالتَّرْتِيبِ لِتَصْنَعَ الْجُمْلَةَ.",
-  "g_hear": "اِسْتَمِعْ جَيِّدًا، ثُمَّ اخْتَرِ الْجُمْلَةَ الَّتِي سَمِعْتَهَا.",
-  "g_fish": "صَيْدُ الْأَصْوَاتِ! اِصْطَدْ كُلَّ سَمَكَةٍ فِي كَلِمَتِهَا هَذِهِ الْحُرُوفُ.",
-  "timeup": "اِنْتَهَى الْوَقْتُ!",
-  "gift": "اِضْغَطْ عَلَى الْهَدِيَّةِ لِتَفْتَحَهَا!",
-  "sticker": "حَصَلْتَ عَلَى مُلْصَقٍ جَدِيدٍ لِأَلْبُومِكَ!",
-  "gold": "لَعِبْتَ بِلَا أَيِّ خَطَأٍ، فَصَارَ مُلْصَقُكَ ذَهَبِيًّا!",
-  "album": "هَذَا أَلْبُومُ مُلْصَقَاتِكَ. كُلُّ مَحَطَّةٍ تُنْهِيهَا تُعْطِيكَ مُلْصَقًا. اِضْغَطْ عَلَى أَيِّ مُلْصَقٍ لِتَسْمَعَ كَلِمَتَهُ.",
-  "games": "سَاحَةُ الْأَلْعَابِ! اِخْتَرْ وَحْدَةً وَلُعْبَةً، وَالْعَبْ بِكَلِمَاتِهَا."
+  "chTitle": "تَحَدِّي الْوَحْدَةِ"
 };
 const PRAISE = ["Great job!", "Well done!", "Excellent!", "You got it!", "Super!", "Fantastic!"];
 const EN_UI = ["Unit Challenge", "True", "False"];
@@ -99,7 +48,6 @@ function pieces(text) {
 const seg = text => esc(plain(text)).replace(/‹(#?)([^›]+)›/g, (_, sp, t) => `<b class="en${sp ? ' sp' : ''}">${t}</b>`);
 const E = t => ({ k: 'e', t });
 const R = text => pieces(text);
-const C = id => pieces(CORE[id]);
 
 /* ---------- the recorded voices, in pack files ---------- */
 function fnv(text) { let h = 2166136261; for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
@@ -284,7 +232,7 @@ function splash() {
     <p>كل كلمة، وكل حرف، وكل قاعدة، وكل قصيدة في كتابك… بطريقة ممتعة!</p>
     <button class="big-btn" id="start">ابدأ ▶</button>
     <div class="nomusic">🔊 أصوات حقيقية بلا موسيقى</div></div>`;
-  document.getElementById('start').onclick = () => { UNMUTE.go(); VO.start(); FX.init(); sfx('pop'); go('home'); if (!ST.hello) { ST.hello = true; save(); } VO.say(C('hello')); };
+  document.getElementById('start').onclick = () => { UNMUTE.go(); VO.start(); FX.init(); sfx('pop'); go('home'); if (!ST.hello) { ST.hello = true; save(); } };
 }
 
 function home() {
@@ -343,7 +291,6 @@ function unit(u) {
     </div>`;
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sfx('tap'); const L = LESSON[b.dataset.l]; go(L.parts ? 'map' : 'player', L); });
   app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sfx('tap'); const x = b.dataset.x; if (x === 'mem') go('memory', u); else if (x === 'words') go('words', u.n); else go('chants', u.n); });
-  if (!u.lessons.some(L => lsOf(L.id).d || partsGot(L))) VO.say(C('unit'));
   const next = u.lessons.find(L => !lsOf(L.id).d);
   if (VO.idx && next) VO.pack(next.kind === 'quiz' ? 'u' + u.n + 'q' : next.id);
 }
@@ -354,7 +301,7 @@ function player(arg) {
   // arg: {L, si} plays part si of lesson L; a lesson itself is the unit challenge or the mistakes review
   const L = arg.L || arg, si = arg.L ? arg.si : null, part = si != null ? L.parts[si] : null;
   const review = L.kind === 'review';
-  const scenes = part ? [{ k: 'sintro' }].concat(L.scenes.slice(part.a, part.b)) : [{ k: 'intro' }].concat(L.kind === 'quiz' ? challenge(L.u) : L.scenes);
+  const scenes = part ? L.scenes.slice(part.a, part.b) : L.kind === 'quiz' ? challenge(L.u) : L.scenes;
   P = { L, si, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review, streak: 0 };
   tick.at = 0;
   app.innerHTML = `<div class="player">
@@ -394,11 +341,6 @@ async function show() {
   document.querySelector('#prog i').style.width = (100 * (P.i + 1) / P.scenes.length) + '%';
   tick(); save();
   st.innerHTML = '';
-  if (s.re) {   // a question answered wrong a moment ago comes back once before the end
-    st.innerHTML = `<div class="card sayc">${ROBO()}<div class="bubble">🔁 ${seg(CORE.again)}</div></div>`;
-    await VO.say(C('again'));
-    if (!live(tok)) return;
-  }
   const res = await RUN[s.k === 'q' ? 'q' + s.t : s.k](st, s, tok);
   if (tok !== P.tok || SC.name !== 'player') return;
   if (res === 'wait') return;           // the scene moves on by itself (a button)
@@ -434,7 +376,7 @@ function endScreen({ L, stars, ok, qs, review }) {
     <div class="btns">${nxt ? `<button class="big-btn" id="enext">الدرس التالي ⬅</button>` : ''}
       <button class="small-btn" id="eagain">🔁 أعد الدرس</button><button class="small-btn" id="eunit">📚 دروس الوحدة</button></div></div></div>`;
   FX.confetti(); sfx('win');
-  VO.say([C('end' + stars), 300, E(pick(PRAISE))]);
+  VO.say(E(pick(PRAISE)));
   const toUnit = () => { nav.length = 0; nav.push({ name: 'home' }, { name: 'unit', arg: u }); };
   if (nxt) document.getElementById('enext').onclick = () => { sfx('tap'); toUnit(); go(nxt.parts ? 'map' : 'player', nxt, false); };
   document.getElementById('eagain').onclick = () => { sfx('tap'); toUnit(); go(L.parts ? 'map' : 'player', L, false); };
@@ -458,34 +400,7 @@ function karaoke(el, tok) {
 // an English line said with its words lit
 function EK(t, el) { return { k: 'e', t, on: d => karaoke(el, VO.tok)(d) }; }
 
-const wCount = n => count3('كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة')(n), sCount = n => count3('جملة واحدة', 'جملتان', 'جمل', 'جملة')(n);
 const RUN = {
-  async sintro(st) {   // the start of a part: what is in it, and what comes after it
-    const L = P.L, p = L.parts[P.si], n = L.parts.length, G = GAMES[p.g], sc = P.scenes;
-    const c = k => sc.filter(x => x.k === k).length, chips = [];
-    if (c('w')) chips.push('🖼️ ' + wCount(c('w')));
-    if (c('s')) chips.push('💬 ' + sCount(c('s')));
-    if (c('tab')) chips.push('🧠 قاعدة');
-    if (c('ch0')) chips.push('📜 قصيدة');
-    if (c('snd')) chips.push('🔤 أصوات');
-    if (c('q')) chips.push('🎯 ' + qCount(c('q')));
-    st.innerHTML = `<div class="card scard"><div class="snum">🚩 المحطة ${num(P.si + 1)} من ${num(n)}</div><div class="sic">${partIcon(p)}</div>
-      <div class="stt">${seg(p.t)}</div>${p.e ? `<div class="ste en">${esc(p.e)}</div>` : ''}<div class="schips">${chips.map(x => `<span>${x}</span>`).join('')}</div>
-      <div class="sgoal">بعدها: ${G ? `<b>${G.icon} ${esc(G.name)}</b> ثم ` : ''}<b>🎁 ملصق مفاجأة</b></div></div>`;
-    const first = P.si === 0, last = P.si === n - 1 && n > 1;
-    return VO.say([first ? [E(L.en), 200, R(L.a), 300] : [], C(last ? 'stlast' : 'st' + Math.min(7, P.si + 1))]);
-  },
-  async intro(st, s) {
-    const L = P.L;
-    if (P.review) {
-      st.innerHTML = `<div class="card tcard"><div class="pic">🔁</div><div class="tar">${seg(CORE.revTitle)}</div>
-        <div style="margin-top:8px;font-weight:700;color:var(--soft)">${qCount(P.scenes.length - 1)} من دروس مختلفة</div></div>`;
-      return VO.say([C('revTitle'), 200, C('review')]);
-    }
-    st.innerHTML = `<div class="card tcard"><div class="pic">${KIND_ICON[L.kind] || '📘'}</div><div class="tbig">${esc(L.en)}</div><div class="tar">${seg(L.a)}</div>
-      <div style="margin-top:8px;font-weight:700;color:var(--soft)">${L.kind === 'quiz' ? 'أسئلة من كل دروس الوحدة' : pages(L.page) ? '📖 ' + pages(L.page) + ' في كتابك' : ''}</div></div>`;
-    return VO.say([E(L.en), 200, R(L.a), L.kind === 'quiz' ? [200, C('challenge')] : []]);
-  },
   async say(st, s) {
     st.innerHTML = `<div class="card sayc">${ROBO()}<div class="bubble">${seg(s.a)}</div></div>`;
     return VO.say(R(s.a));
@@ -526,7 +441,7 @@ const RUN = {
     const el = st.querySelector('[data-k]');
     el.onclick = () => VO.say(EK(s.e, el));
     st.querySelector('#said').onclick = () => { sfx('ok'); burstAt(st.querySelector('#said')); VO.say(E(pick(PRAISE))).then(() => { if (live(tok)) step(1); }); };
-    VO.say([EK(s.e, el), 250, C('you'), 200, R(s.a)]);
+    VO.say([EK(s.e, el), 250, R(s.a)]);
     return 'wait';
   },
   async tab(st, s) {
@@ -541,7 +456,7 @@ const RUN = {
   async ch0(st, s) {
     const c = CHANTS[s.c];
     st.innerHTML = `<div class="card poem"><span class="tag">📜 قصيدة · Chant</span><h3>${esc(c.e)}</h3><h4>${seg(c.a)}</h4><div class="plines">${c.lines.map(l => `<div>${esc(l[0])}</div>`).join('')}</div></div>`;
-    return VO.say([C('chant'), 200, E(c.e), 150, R(c.a)]);
+    return VO.say([E(c.e), 150, R(c.a)]);
   },
   async chl(st, s) {
     const c = CHANTS[s.c], l = c.lines[s.i], pv = c.lines[s.i - 1], nx = c.lines[s.i + 1];
@@ -558,7 +473,7 @@ const RUN = {
       <div id="cend" hidden><div class="mean" style="font-size:20px;margin-top:8px">🗣️ دورك! اقرأها أنت</div><button class="go-btn" id="cread">✔ قرأتها</button> <button class="small-btn" id="cagain">🔁 مرة أخرى</button></div></div>`;
     const ls = [...st.querySelectorAll('.plines div')];
     const along = () => {
-      const list = [C('along'), 300];
+      const list = [];
       c.lines.forEach((l, i) => list.push(() => { ls.forEach(x => x.classList.remove('on')); ls[i].classList.add('on'); ls[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, EK(l[0], ls[i]), 250));
       list.push(() => ls.forEach(x => x.classList.remove('on')));
       return VO.say(list);
@@ -567,7 +482,7 @@ const RUN = {
     st.querySelector('#cread').onclick = () => { sfx('ok'); burstAt(st.querySelector('#cread')); VO.say(E(pick(PRAISE))).then(() => { if (live(tok)) step(1); }); };
     st.querySelector('#cagain').onclick = () => along();
     const done = await along();
-    if (done && live(tok)) { st.querySelector('#cend').hidden = false; VO.say(C('yourread')); }
+    if (done && live(tok)) st.querySelector('#cend').hidden = false;
     return 'wait';
   },
   async snd(st, s) {
@@ -585,12 +500,12 @@ const RUN = {
       <div class="mean">${seg(s.a)}</div>${s.x ? `<div class="tip">${seg(s.x)}</div>` : ''}</div>`;
     const el = st.querySelector('[data-k]');
     el.onclick = () => VO.say(EK(s.e, el));
-    return VO.say([C('adv'), 200, EK(s.e, el), 250, R(s.a), s.x ? [300, R(s.x)] : []]);
+    return VO.say([EK(s.e, el), 250, R(s.a), s.x ? [300, R(s.x)] : []]);
   },
   async act(st, s, tok) {
     st.innerHTML = `<div class="card"><div class="pic">${pic(s.p)}</div><div class="wbig long" data-k>${kwords(s.e)}</div><div class="mean">${seg(s.a)}</div><div class="count" id="cnt">🎭</div></div>`;
     const el = st.querySelector('[data-k]'), cnt = st.querySelector('#cnt');
-    const ok = await VO.say([C('act'), 150, EK(s.e, el), 200, R(s.a)]);
+    const ok = await VO.say([EK(s.e, el), 200, R(s.a)]);
     if (!ok || !live(tok)) return;
     for (const n of [3, 2, 1]) { cnt.textContent = num(n); sfx('tick'); await wait(900); if (!live(tok)) return; }
     cnt.textContent = '👏'; sfx('ok'); burstAt(cnt);
@@ -626,23 +541,22 @@ function answered(i, ok, el) {
   if (learned) toast('🎉 أتقنته! خرج من قائمة الأخطاء');
   return learned;
 }
-// after a question: say the praise or the fix, then «learned» if it just left the mistakes list
-const afterAll = (learned, fin) => learned ? Promise.resolve(fin).then(r => r === false ? r : VO.say(C('learned'))) : fin;
-function praiseOrFix(ok, fix) { return ok ? (Math.random() < .5 ? E(pick(PRAISE)) : C('ok' + (1 + Math.floor(Math.random() * 4)))) : [C('no'), 150, fix]; }
+// after a question: Ollie's praise, or the fix (the right answer, said with its meaning or reason after it)
+const praiseOrFix = (ok, fix) => ok ? E(pick(PRAISE)) : fix;
 // a choice question: options are {h: html, v: value, en: bool}; ans is the right value
 function choices(st, head, body, opts, ans, after, cls = '') {
   return new Promise(resolve => {
-    st.innerHTML = `<div class="card qc"><div class="qh">${head}</div>${body}<div class="opts ${cls}">${opts.map((o, i) => `<button class="opt ${o.en ? 'en' : ''} ${o.pic ? 'pico' : ''}" data-i="${i}">${o.h}</button>`).join('')}</div><div class="feedback" id="fb"></div></div>`;
+    st.innerHTML = `<div class="card qc">${reTag()}<div class="qh">${head}</div>${body}<div class="opts ${cls}">${opts.map((o, i) => `<button class="opt ${o.en ? 'en' : ''} ${o.pic ? 'pico' : ''}" data-i="${i}">${o.h}</button>`).join('')}</div><div class="feedback" id="fb"></div></div>`;
     const bs = [...st.querySelectorAll('.opt')]; let done = false;
     bs.forEach((b, i) => b.onclick = async () => {
       if (done) return; done = true;
       const ok = opts[i].v === ans, right = bs[opts.findIndex(o => o.v === ans)];
       bs.forEach(x => { if (x !== b && x !== right) x.classList.add('dim'); });
       b.classList.add(ok ? 'ok' : 'no'); right.classList.add('ok');
-      const learned = answered(P.i, ok, b);
+      answered(P.i, ok, b);
       const fb = st.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? '✔ إجابة صحيحة' : '✘ الصحيحة باللون الأخضر';
       nextBtn(st);
-      resolve(afterAll(learned, after ? after(ok) : true));
+      resolve(after ? after(ok) : true);
     });
   });
 }
@@ -650,7 +564,7 @@ function choices(st, head, body, opts, ans, after, cls = '') {
 function build(st, head, body, parts, joiner, ans, after) {
   return new Promise(resolve => {
     let order = mix(parts.map((p, i) => i)); if (parts.length > 1 && order.every((x, i) => x === i)) order = order.reverse();
-    st.innerHTML = `<div class="card qc"><div class="qh">${head}</div>${body}<div class="built" id="built"></div><div class="tiles">${order.map(i => `<button class="tile" data-i="${i}">${esc(parts[i])}</button>`).join('')}</div><div class="feedback" id="fb"></div></div>`;
+    st.innerHTML = `<div class="card qc">${reTag()}<div class="qh">${head}</div>${body}<div class="built" id="built"></div><div class="tiles">${order.map(i => `<button class="tile" data-i="${i}">${esc(parts[i])}</button>`).join('')}</div><div class="feedback" id="fb"></div></div>`;
     const got = [], B = st.querySelector('#built'), tiles = [...st.querySelectorAll('.tile')];
     const draw = () => { B.innerHTML = got.map((i, k) => `<span data-k="${k}">${esc(parts[i])}</span>`).join(''); B.querySelectorAll('span').forEach(sp => sp.onclick = () => { const k = +sp.dataset.k; const i = got.splice(k, 1)[0]; tiles.find(t => +t.dataset.i === i).classList.remove('used'); sfx('tap'); draw(); }); };
     tiles.forEach(t => t.onclick = () => {
@@ -659,24 +573,26 @@ function build(st, head, body, parts, joiner, ans, after) {
       if (got.length === parts.length) {
         const said = got.map(i => parts[i]).join(joiner), ok = said === ans;
         B.classList.add(ok ? 'ok' : 'no');
-        const learned = answered(P.i, ok, B);
+        answered(P.i, ok, B);
         const fb = st.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'ok' : 'no'); fb.innerHTML = ok ? '✔ صحيح' : `✘ الصحيح: <b class="en">${esc(ans)}</b>`;
         tiles.forEach(x => x.disabled = true);
         nextBtn(st);
-        resolve(afterAll(learned, after(ok)));
+        resolve(after(ok));
       }
     });
   });
 }
+// a question answered wrong a moment ago, asked again once before the end
+const reTag = () => P && P.scenes[P.i] && P.scenes[P.i].re ? `<div class="retag">🔁 ${seg(CORE.again)}</div>` : '';
 function nextBtn(st) { if (SC.name !== 'player') return; const c = st.querySelector('.card'); if (!c || c.querySelector('.qnext')) return; const b = document.createElement('button'); b.className = 'go-btn qnext'; b.textContent = 'التالي ⬅'; b.onclick = () => { sfx('tap'); step(1); }; c.appendChild(b); }
 const optWords = (ans, no) => mix([ans, ...no]).map(v => ({ h: esc(v), v, en: true }));
 Object.assign(RUN, {
   async qp(st, s) {   // hear a word, pick its picture
     const ws = [s.e, ...(s.no || [])].map(wordOf).filter(Boolean), ans = wordOf(s.e);
     const opts = mix(ws).map(w => ({ h: pic(w.p), v: w.e, pic: true }));
-    const p = choices(st, '👂 ' + seg(CORE.qp), `<div class="qbig">🔊</div>`, opts, ans.e, ok => VO.say([praiseOrFix(ok, E(ans.e)), 200, E(ans.e), 150, R(ans.a)]), opts.length > 3 ? '' : 'three');
+    const p = choices(st, '👂 ' + seg(CORE.qp), `<div class="qbig">🔊</div>`, opts, ans.e, ok => VO.say([praiseOrFix(ok, []), 200, E(ans.e), 150, R(ans.a)]), opts.length > 3 ? '' : 'three');
     st.querySelector('.qbig').onclick = () => VO.say(E(ans.e));
-    VO.say([C('qp'), 200, E(s.e)]);
+    VO.say([200, E(s.e)]);
     return p.then(x => x);
   },
   async qm(st, s) {   // what does it mean
@@ -687,16 +603,15 @@ Object.assign(RUN, {
       for (const x of pool) { if (no.length >= 2) break; if (!no.some(n => plain(n) === plain(x.a))) no.push(x.a); }
     }
     const opts = mix([w.a, ...no.slice(0, 2)]).map(v => ({ h: seg(v), v }));
-    const p = choices(st, '🤔 ' + seg(CORE.qm), `<div class="qbig" data-k>${esc(w.e)}</div>`, opts, w.a, ok => VO.say([praiseOrFix(ok, R(w.a)), 200, E(w.e), 150, R(w.a)]), 'one');
+    const p = choices(st, '🤔 ' + seg(CORE.qm), `<div class="qbig" data-k>${esc(w.e)}</div>`, opts, w.a, ok => VO.say([praiseOrFix(ok, []), 200, E(w.e), 150, R(w.a)]), 'one');
     st.querySelector('.qbig').onclick = () => VO.say(E(w.e));
-    VO.say([C('qm'), 200, E(w.e)]);
+    VO.say([200, E(w.e)]);
     return p;
   },
   async qg(st, s) {   // the missing word
     const m = s.e.match(/\[([^\]]+)\]/), ans = m[1], full = s.e.replace(/\[([^\]]+)\]/, '$1');
     const body = `<div class="qgap">${esc(s.e.slice(0, m.index))}<span class="blank" id="bl">?</span>${esc(s.e.slice(m.index + m[0].length))}</div>`;
     const p = choices(st, '🧩 ' + seg(CORE.qg), body, optWords(ans, s.no), ans, ok => { st.querySelector('#bl').textContent = ans; return VO.say([praiseOrFix(ok, []), 200, E(full)]); });
-    VO.say(C('qg'));
     return p;
   },
   async ql(st, s) {   // the missing letters
@@ -704,14 +619,14 @@ Object.assign(RUN, {
     const body = `<div class="qbig" id="lw">${parts.map((x, i) => i % 2 ? `<span class="blank">${'_'.repeat(x.length)}</span>` : esc(x)).join('')}</div>`;
     const p = choices(st, '🔤 ' + seg(CORE.ql), body, optWords(ans, s.no), ans, ok => { st.querySelector('#lw').innerHTML = parts.map((x, i) => i % 2 ? `<u style="color:#ff4f8b;text-decoration:none">${esc(x)}</u>` : esc(x)).join(''); return VO.say([praiseOrFix(ok, []), 200, E(word)]); }, 'three');
     st.querySelector('#lw').onclick = () => VO.say(E(word));
-    VO.say([C('ql'), 200, E(word)]);
+    VO.say([200, E(word)]);
     return p;
   },
   async qa(st, s) {   // the right reply
     const body = `<div class="qbig" data-k style="font-size:28px">${kwords(s.e)}</div>`;
     const p = choices(st, '💬 ' + seg(CORE.qa), body, optWords(s.ok, s.no), s.ok, ok => VO.say([praiseOrFix(ok, []), 200, E(s.ok)]), 'one');
     const el = st.querySelector('[data-k]'); el.onclick = () => VO.say(EK(s.e, el));
-    VO.say([C('qa'), 200, EK(s.e, el)]);
+    VO.say([200, EK(s.e, el)]);
     return p;
   },
   async qt(st, s) {   // true or false
@@ -719,13 +634,12 @@ Object.assign(RUN, {
     const opts = [{ h: '✔ True صح', v: true }, { h: '✘ False خطأ', v: false }];
     const p = choices(st, '❓ ' + seg(CORE.qt), body, opts, s.ok, ok => VO.say([praiseOrFix(ok, E(s.ok ? 'True' : 'False')), s.x ? [250, R(s.x)] : []]));
     const el = st.querySelector('[data-k]'); el.onclick = () => VO.say(EK(s.e, el));
-    VO.say([C('qt'), 200, EK(s.e, el)]);
+    VO.say([200, EK(s.e, el)]);
     return p;
   },
   async qo(st, s) {   // put the words in order
     const parts = s.e.split(/\s+/);
     const p = build(st, '🧱 ' + seg(CORE.qo), '', parts, ' ', s.e, ok => VO.say([praiseOrFix(ok, []), 200, E(s.e)]));
-    VO.say(C('qo'));
     return p;
   },
   async qk(st, s) {   // spell it
@@ -733,7 +647,7 @@ Object.assign(RUN, {
     const body = `<div class="qbig" id="kq">🔊 ${wordOf(w) && isPic(wordOf(w).p) ? pic(wordOf(w).p) : ''}</div>`;
     const p = build(st, '✏️ ' + seg(CORE.qk), body, parts, '', parts.join(''), ok => VO.say([praiseOrFix(ok, []), 200, E(w), 150, { k: 'p', t: parts.join('') }]));
     st.querySelector('#kq').onclick = () => VO.say(E(w));
-    VO.say([C('qk'), 200, E(w)]);
+    VO.say([200, E(w)]);
     return p;
   },
   async qc(st, s) {   // a missing word from the chant
@@ -741,7 +655,6 @@ Object.assign(RUN, {
     if (!q) return true;
     const body = `<div class="qgap">${esc(q.before)}<span class="blank" id="bl">?</span>${esc(q.after)}</div>`;
     const p = choices(st, '📜 ' + seg(CORE.qc), body, optWords(q.ans, q.no), q.ans, ok => { st.querySelector('#bl').textContent = q.ans; return VO.say([praiseOrFix(ok, []), 200, E(q.line)]); });
-    VO.say(C('qc'));
     return p;
   },
 });
@@ -786,13 +699,11 @@ function wordBook(unitN) {
     tiles.forEach((b, i) => b.onclick = () => { tiles.forEach(x => x.classList.remove('on')); b.classList.add('on'); VO.say([E(ws[i].e), 200, R(ws[i].a)]); });
   };
   draw(tab);
-  VO.say(C('words'));
 }
 function chantList(unitN) {
   const list = CHANTS.map((c, i) => ({ c, i })).filter(x => unitN == null || x.c.u === unitN);
   app.innerHTML = topBar('قصائد الكتاب', 'يقرؤها أولي بلا موسيقى') + `<div class="list">${list.map(({ c, i }) => `<button class="litem" data-c="${i}"><span style="font-size:30px">📜</span><span class="lx"><div class="le">${esc(c.e)}</div><div class="la">${seg(c.a)}</div></span><span class="lu en">Unit ${c.u}</span></button>`).join('')}</div>`;
   app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { sfx('tap'); go('reader', CHANTS[+b.dataset.c]); });
-  VO.say(C('chants'));
 }
 function reader(c) {
   let showM = true;
@@ -813,13 +724,11 @@ function ruleList() {
   const list = allScenes('tab');
   app.innerHTML = topBar('القواعد', 'كل قاعدة في الكتاب') + `<div class="list">${list.map((x, i) => `<button class="litem" data-r="${i}"><span style="font-size:28px">🧠</span><span class="lx"><div class="la" style="color:var(--ink);font-size:17px">${seg(x.s.a)}</div><div class="le" style="font-size:14px;color:var(--soft)">${esc(x.s.rows.slice(0, 3).map(r => r[0]).join(' · '))}</div></span><span class="lu en">Unit ${x.u.n}</span></button>`).join('')}</div>`;
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { sfx('tap'); const x = list[+b.dataset.r]; libScene('tab', x.s); });
-  VO.say(C('rules'));
 }
 function soundList() {
   const list = allScenes('snd');
   app.innerHTML = topBar('الأصوات', 'كيف تُنطق الحروف معًا') + `<div class="wgrid">${list.map((x, i) => `<button class="wt" data-r="${i}"><span class="team" style="font-size:32px;padding:0 12px;box-shadow:0 4px 0 #c93a6b;animation:none;margin:0">${esc(x.s.l)}</span><span class="we">${esc(x.s.w.slice(0, 3).join(', '))}</span><span class="wa en">Unit ${x.u.n}</span></button>`).join('')}</div>`;
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { sfx('tap'); libScene('snd', list[+b.dataset.r].s); });
-  VO.say(C('sounds'));
 }
 // one table or sound card on its own page, played once
 function libScene(k, s) {
@@ -853,11 +762,10 @@ function memory(u) {
       setTimeout(() => { els[a].classList.add('done'); els[b].classList.add('done'); sfx('ok'); burstAt(els[b]); VO.say([E(ws[cards[a].i].e), 150, R(ws[cards[a].i].a)]); }, 350);
       if (found === ws.length) {
         const best = ST.mem[u.n]; if (!best || moves < best) { ST.mem[u.n] = moves; save(); }
-        setTimeout(() => { FX.confetti(); sfx('win'); VO.say(C('memwin')); toast(`🏆 فزت في ${num(moves)} محاولة`); }, 1400);
+        setTimeout(() => { FX.confetti(); sfx('win'); toast(`🏆 فزت في ${num(moves)} محاولة`); }, 1400);
       }
     } else { lock = true; setTimeout(() => { els[a].classList.remove('open'); els[b].classList.remove('open'); lock = false; }, 1000); }
   });
-  VO.say(C('memory'));
 }
 
 /* ---------- mistakes that come back until they are learned, and the parents' report ---------- */
@@ -919,7 +827,6 @@ function reviewEnd(ok, qs) {
     ${left - due ? `<div style="font-weight:700;color:var(--soft);margin-top:4px">تعود إليك غدًا: ${qCount(left - due)}</div>` : ''}
     <div class="btns">${due ? `<button class="big-btn" id="eagain">🔁 راجع مرة أخرى</button>` : ''}<button class="small-btn" id="ehome">🏠 الصفحة الرئيسية</button></div></div></div>`;
   FX.confetti(); sfx('win');
-  VO.say(C(left ? 'revend' : 'nomiss'));
   const a = document.getElementById('eagain'); if (a) a.onclick = () => { sfx('tap'); startReview(false); };
   document.getElementById('ehome').onclick = () => { sfx('tap'); nav.length = 0; go('home', null, false); };
 }

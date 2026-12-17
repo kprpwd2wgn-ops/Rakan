@@ -49,34 +49,32 @@ const GAMES = {
       if (enough(ow, ol, 3, relax)) return { pics: false, t: take(ow, ol, 5) };
       return null;
     },
-    line: s => s.pics ? 'g_balloon' : 'g_balloonm',
     run: runBalloon },
   mystery: { icon: '🔦', name: 'الصورة المخفية', desc: 'صورة تختبئ خلف المربعات. اعرف كلمتها قبل أن تظهر كلها!',
     fit(m, relax) { const o = m.own.pics.filter(w => /^[A-Za-z' -]+$/.test(w.e)), d = m.old.pics.filter(w => /^[A-Za-z' -]+$/.test(w.e));
       return enough(o, d, 3, relax) ? { t: take(o, d, 4) } : null; },
-    line: () => 'g_mystery', run: runMystery },
+    run: runMystery },
   memory: { icon: '🃏', name: 'ذاكرة سريعة', desc: 'اقلب البطاقات، وجد كل زوجين معًا.',
     fit(m, relax) {
       if (enough(m.own.pics, m.old.pics, 4, relax)) return { pics: true, t: take(m.own.pics, m.old.pics, 4) };
       const ow = meanWords(m.own.words), ol = meanWords(m.old.words);
       if (enough(ow, ol, 4, relax)) return { pics: false, t: take(ow, ol, 4) };
       return null;
-    },
-    line: s => s.pics ? 'memory' : 'g_memorym', run: runMemory },
+    }, run: runMemory },
   rocket: { icon: '🚀', name: 'سباق الصاروخ', desc: 'صح أم خطأ؟ أجب بسرعة، واصعد بالصاروخ إلى القمر!',
     fit(m, relax) { const o = m.own.words.filter(w => hasPic(w.p) || !w.a.includes('‹')), d = m.old.words.filter(w => hasPic(w.p) || !w.a.includes('‹'));
       return enough(o, d, 4, relax) ? { t: take(o, d, 8), all: o.concat(d) } : null; },
-    line: () => 'g_rocket', run: runRocket },
+    run: runRocket },
   train: { icon: '🚂', name: 'قطار الكلمات', desc: 'اضغط الكلمات بالترتيب لتصنع الجملة، فينطلق القطار!',
     fit(m, relax) { const ok = e => { const n = e.split(/\s+/).length; return n >= 3 && n <= 7; }, o = m.own.sents.filter(ok), d = m.old.sents.filter(ok);
       return (relax ? o.length + d.length >= 2 : o.length >= 2 || (o.length >= 1 && d.length >= 1)) ? { t: take(o, d, 3) } : null; },
-    line: () => 'g_train', run: runTrain },
+    run: runTrain },
   hear: { icon: '👂', name: 'ماذا سمعت؟', desc: 'استمع إلى أولي، ثم اختر الجملة التي قالها.',
     fit(m, relax) {
       if (enough(m.own.sents, m.old.sents, 3, relax)) return { t: take(m.own.sents, m.old.sents, 4) };
       return enough(m.own.rows, m.old.rows, 3, relax) ? { rows: true, t: take(m.own.rows, m.old.rows, 4) } : null;
     },
-    line: () => 'g_hear', run: runHear },
+    run: runHear },
   fish: { icon: '🐟', name: 'صيد الأصوات', desc: 'اصطد كل سمكة كلمتها فيها هذه الحروف.',
     fit(m) {
       const book = bookTeams(), near = m.own.teams.concat(m.old.teams, m.unit.teams, book);
@@ -88,7 +86,7 @@ const GAMES = {
       }
       return best;
     },
-    line: () => 'g_fish', run: runFish },
+    run: runFish },
 };
 // which games suit a part best, by what it teaches; a lesson's parts get different games
 const PREF = { words: ['balloon', 'mystery', 'memory', 'rocket'], sound: ['fish', 'balloon', 'memory', 'rocket', 'mystery'],
@@ -181,7 +179,6 @@ function lessonMap(L) {
   document.getElementById('mend').onclick = () => { sfx('tap'); if (allDone) go('end', Object.assign({ L }, { stars: sv.s, ok: sv.q ? sv.q[0] : 0, qs: sv.q ? sv.q[1] : 0 })); else toast('🚩 أكمل المحطات أولًا'); };
   const here = app.querySelector('.mrow.next');
   if (here) setTimeout(() => { if (SC.name === 'map') here.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); }, 350);
-  if (!done && !partRec(L, 0)) VO.say(C('map'));
   if (VO.idx) VO.pack(L.id);
 }
 
@@ -225,7 +222,8 @@ function gameScreen(g) {   // g: {L, si, ok, qs} after a part, or {free: unit nu
   document.getElementById('gstart').onclick = () => { sfx('tap'); start(); };
   const sk = document.getElementById('gskip');
   if (sk) sk.onclick = () => { sfx('tap'); GT++; VO.stop(); go('reward', Object.assign({}, g, { score: 0, max: 0, skipped: true }), false); };
-  VO.say([free ? [] : [C('gametime'), 250], C(G.line(setup))]).then(ok => { if (ok) start(); });
+  const gt = GT;   // no spoken instructions: the card stays a moment to be read, then the game starts
+  setTimeout(() => { if (gt === GT) start(); }, 3500);
 }
 function gameOver(g, G, api, timeUp) {
   const free = g.free != null, max = api.max, score = Math.min(api.score, max), gold = max > 0 && score >= max && api.slips === 0;
@@ -238,7 +236,7 @@ function gameOver(g, G, api, timeUp) {
       <div class="gbig">⭐ ${num(score)} من ${num(max)}</div>${rec && best ? '<div class="grec">🎉 رقم قياسي جديد!</div>' : best ? `<div class="grec off">أفضل نتيجة: ${num(best)}</div>` : ''}
       <div class="btns"><button class="big-btn" id="gagain">🔁 العب مرة أخرى</button><button class="small-btn" id="groom">🎮 ساحة الألعاب</button></div></div>`;
     FX.confetti(); sfx('win');
-    VO.say([timeUp ? [C('timeup'), 250] : [], score >= max * .6 ? E(pick(PRAISE)) : C('ok1')]);
+    if (score >= max * .6) VO.say(E(pick(PRAISE)));
     document.getElementById('gagain').onclick = () => { sfx('tap'); go('game', g, false); };
     document.getElementById('groom').onclick = () => { sfx('tap'); back(); };
     return;
@@ -248,7 +246,8 @@ function gameOver(g, G, api, timeUp) {
   sfx('win');
   const nxt = () => { if (SC.name === 'game') go('reward', Object.assign({}, g, { score, max, gold }), false); };
   document.getElementById('gnext').onclick = () => { sfx('tap'); VO.stop(); nxt(); };
-  VO.say([timeUp ? [C('timeup'), 250] : [], gold ? E(pick(PRAISE)) : score >= max * .6 ? C('ok' + (1 + Math.floor(Math.random() * 4))) : []]).then(ok => { if (ok) setTimeout(nxt, 900); });
+  const good = gold || score >= max * .6;
+  VO.say(good ? E(pick(PRAISE)) : []).then(ok => { if (ok) setTimeout(nxt, good ? 900 : 1800); });
 }
 
 /* the gift and its sticker */
@@ -272,10 +271,11 @@ function reward(g) {
     if (opened || SC.name !== 'reward') return; opened = true;
     const gift = document.getElementById('gift'); gift.classList.add('open'); sfx('pop');
     setTimeout(() => { if (SC.name !== 'reward') return; gift.hidden = true; document.getElementById('stk').hidden = false; document.getElementById('rword').hidden = false; document.getElementById('rbtns').hidden = false; FX.confetti(); sfx('win'); }, 380);
-    VO.say([400, C(gold ? 'gold' : 'sticker'), w ? [250, E(w.e)] : []]);
+    if (w) VO.say([400, E(w.e), 200, R(w.a)]);
   };
   document.getElementById('gift').onclick = () => open();
-  VO.say(C('gift')).then(ok => { if (ok) setTimeout(open, 2500); });
+  const gt = GT;
+  setTimeout(() => { if (gt === GT) open(); }, 1800);
   const b = id => document.getElementById(id);
   if (b('rnext')) b('rnext').onclick = () => { sfx('tap'); go('player', { L, si: nx }, false); };
   if (b('rend')) b('rend').onclick = () => { sfx('tap'); go('end', Object.assign({ L }, res), false); };
@@ -296,7 +296,6 @@ function album() {
     b.classList.remove('yay'); void b.offsetWidth; b.classList.add('yay'); burstAt(b);
     if (w) VO.say([E(w.e), 200, R(w.a)]); else sfx('pop');
   });
-  VO.say(C('album'));
 }
 
 /* ---------- the games room: any game with any unit's words ---------- */
@@ -309,7 +308,6 @@ function gamesRoom() {
       return `<button class="gtile${ok ? '' : ' off'}" data-g="${k}"><span class="gi">${G.icon}</span><b>${G.name}</b><small>${ok ? esc(G.desc) : 'لا تناسب هذه الوحدة'}</small>${best ? `<em>🏆 ${num(best)}</em>` : ''}</button>`; }).join('')}</div>`;
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { sfx('tap'); ROOM_U = +b.dataset.u; VO.stop(); gamesRoom(); });
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { sfx('tap'); if (b.classList.contains('off')) return toast('اختر وحدة أخرى لهذه اللعبة'); go('game', { free: ROOM_U, kind: b.dataset.g }); });
-  if (!gamesRoom.said) { gamesRoom.said = true; VO.say(C('games')); }
 }
 
 /* ---------- the seven games. run(api, setup, material): set api.max, call api.hit / api.slip, then api.end() ---------- */

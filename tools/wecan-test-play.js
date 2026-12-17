@@ -1,5 +1,6 @@
 // Takes «اختبار We Can! 3» (we-can-3-test.html) like a child in headless Chromium, served over http so the voices load:
-// a test of 20 (units and skills spread, at most 2 listening, a listening clip plays), 17 right, 2 wrong and 1 left out,
+// a test of 20 (units and skills spread, at most 2 listening, a listening clip plays and nothing else is said), 17 right,
+// 2 wrong and 1 left out,
 // the hand-in warning, the result and its corrections, the mistakes round, the same test again, leaving and coming
 // back, the time running out, one unit only, and listening switched off. Saves screenshots in the scratch folder given.
 // usage: node tools/wecan-test-play.js [out-folder]
@@ -26,8 +27,9 @@ const ok = (c, m) => { if (!c) fail(m); };
   const url = `http://127.0.0.1:${server.address().port}/we-can-3-test.html`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1 });
-  const errors = [];
+  const errors = [], asked = [];
   page.on('pageerror', e => errors.push(e.message));
+  page.on('request', r => asked.push(r.url()));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource.*fonts/.test(m.text())) errors.push(m.text()); });
   const shot = (name, full) => page.screenshot({ path: path.join(OUT, `wtest-${name}.png`), fullPage: !!full });
   const S = () => page.evaluate(() => JSON.parse(JSON.stringify(ST)));
@@ -66,9 +68,9 @@ const ok = (c, m) => { if (!c) fail(m); };
     ok(played, 'the listening clip loaded and decoded');
     await shot('listen');
   }
-  // Hamed's lines are listed and load
-  const man = await page.evaluate(async () => { await VO.ready; return VO.man ? Object.keys(VO.man).length : 0; });
-  ok(man >= 15, 'Hamed\'s voice lines are listed: ' + man);
+  // nothing is said but the listening clips (no spoken instructions since 17 Dec 2026)
+  const sounds = asked.filter(u => /\.(mp3|json)(\?|$)/.test(u));
+  ok(sounds.every(u => /\/ollie\/voices\/[0-9a-f]{12}\.mp3/.test(u)), 'only listening clips are loaded: ' + sounds.join(' '));
   // a picture zooms
   const pi = await page.evaluate(() => ST.cur.qs.findIndex(q => QB[q.id].pic));
   if (pi >= 0) { await page.click(`#q${pi} .qpic`); await page.waitForTimeout(300); ok(await page.locator('#dlg .zbig').isVisible(), 'a picture opens big'); await shot('zoom'); await clickDlg('إغلاق'); }

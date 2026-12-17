@@ -337,16 +337,6 @@ b.en.sp{letter-spacing:.12em;color:#e8590c}
 .mrow.done .mlab small{color:#138a55}
 .mend .mbtn{font-size:44px;background:radial-gradient(circle at 35% 30%,#fff,#efeaff)}
 .mend.done .mbtn{background:radial-gradient(circle at 35% 30%,#fff3a6,#ffc93c);box-shadow:0 7px 0 #d98a00}
-/* the start of a part */
-.scard{background:linear-gradient(160deg,#fff,#f3efff)}
-.snum{display:inline-block;background:var(--pu);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800;font-size:16px}
-.sic{font-size:84px;line-height:1.15;margin:6px 0 2px;animation:bounce 1.6s ease-in-out infinite}
-.stt{font-size:26px;font-weight:800;line-height:1.4}
-.ste{font-size:20px;color:var(--soft);font-weight:700;margin-top:2px}
-.schips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
-.schips span{background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--line)}
-.sgoal{margin-top:12px;font-size:16px;font-weight:700;color:var(--soft)}
-.sgoal b{color:var(--ink)}
 /* Robo's face after an answer */
 .robo.yay{animation:yayjump .7s ease-out}
 @keyframes yayjump{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
@@ -501,3 +491,4 @@ b.en.sp{letter-spacing:.12em;color:#e8590c}
 .fun small{display:block;font-size:13px;font-weight:700;opacity:.92}
 .fun.f1{background:linear-gradient(135deg,#2bd49a,#12a07a)}
 .fun.f2{background:linear-gradient(135deg,#ffbe3d,#ff7a45)}
+.retag{display:inline-block;margin:0 auto 8px;padding:4px 14px;border-radius:999px;background:#fff1e6;color:#e8590c;font-weight:800;font-size:15px}

@@ -3,8 +3,9 @@
    and lettered أ ب ج د. A countdown runs while the page is open, answers can change until the test is handed in, and
    the result shows the mark, the units and skills, every question corrected with its reason, and a round to practise
    the mistakes. Progress is kept in this browser under KEY.
-   Voices: Hamed's few remarks are we-can-3-test/voices/<id>.mp3 (manifest.json); a listening question plays Ollie's
-   clip ollie/voices/<sha1 of the line, 12 letters>.mp3. Never the device's own voice. */
+   Voices: a listening question plays Ollie's clip ollie/voices/<sha1 of the line, 12 letters>.mp3, and nothing else is
+   spoken (Hamed's remarks were taken out on 17 Dec 2026, when she asked for no spoken instructions). Never the device's
+   own voice. */
 const KEY = 'rakan-wecan3-test-v1';
 const N = 20;
 const LET = ['أ', 'ب', 'ج', 'د'];
@@ -64,16 +65,13 @@ const clipUrl = text => 'ollie/voices/' + sha1(text).slice(0, 12) + '.mp3';
 
 /* ---------- voices (Web Audio, so they play on iPhone and iPad after the first tap) ---------- */
 const VO = {
-  dir: 'we-can-3-test/voices', ctx: null, man: null, bufs: {}, src: null, tok: 0, ready: null,
+  ctx: null, bufs: {}, src: null, tok: 0, ready: null,
   start() {
     if (this.ready) return this.ready;
     const AC = window.AudioContext || window.webkitAudioContext;
     try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-    if (!this.ctx || location.protocol === 'file:') return this.ready = Promise.resolve();
-    return this.ready = fetch(this.dir + '/manifest.json').then(r => r.json())
-      .then(m => { this.man = {}; m.lines.forEach(l => { this.man[l.id] = this.dir + '/' + l.file; }); })
-      .catch(e => console.warn('voices not loaded', e));
+    return this.ready = Promise.resolve();
   },
   load(url) {
     if (!this.ctx || location.protocol === 'file:') return Promise.resolve(null);
@@ -95,7 +93,6 @@ const VO = {
     s.onended = () => { if (this.src === s) this.src = null; if (done) done(); };
     this.src = s; s.start();
   },
-  say(id) { if (!ST.set.sound) return; this.start().then(() => { if (this.man && this.man[id]) this.play(this.man[id]); }); },
   en(text, done) { return this.play(clipUrl(text), done); },
 };
 
@@ -240,7 +237,6 @@ function newTest(ids, units) {
   ST.cur = { qs: ids.map(id => ({ id, o: shuffle([0, 1, 2, 3]) })), ans: {}, units, mins: ST.set.mins, left: ST.set.mins ? ST.set.mins * 60 : null, used: 0, at: Date.now(), w: {} };
   save();
   go('exam');
-  VO.say('intro');
   VO.start().then(() => ST.cur && ST.cur.qs.forEach(q => { const b = QB[q.id]; if (b.say) VO.load(clipUrl(b.say)); }));
 }
 function grade(T) {
@@ -336,7 +332,7 @@ function home() {
     <section class="box"><h2>⚙️ إعدادات الاختبار</h2>
       <div class="set"><span>⏱ مدة الاختبار</span>${seg('mins', [[20, '20 د'], [30, '30 د'], [45, '45 د'], [0, 'بلا وقت']], S.mins)}</div>
       <div class="set"><span>🔊 أسئلة الاستماع</span>${seg('listen', [[1, 'نعم'], [0, 'لا']], S.listen ? 1 : 0)}</div>
-      <div class="set"><span>🗣️ صوت المعلم والمؤثرات</span>${seg('sound', [[1, 'نعم'], [0, 'لا']], S.sound ? 1 : 0)}</div>
+      <div class="set"><span>🔊 المؤثرات الصوتية</span>${seg('sound', [[1, 'نعم'], [0, 'لا']], S.sound ? 1 : 0)}</div>
     </section>
     <section class="box"><h2>📋 التعليمات</h2><ul class="rules">
       <li>الاختبار ${N} سؤالًا من نوع «اختيار من متعدد»، ولكل سؤال درجة واحدة.</li>
@@ -406,11 +402,9 @@ function exam() {
     const miss = ST.cur.qs.map((q, i) => ST.cur.ans[i] == null ? i : -1).filter(i => i >= 0);
     sfx('pop');
     if (miss.length) {
-      VO.say('unans');
       dialog({ ic: '⚠️', title: 'هل تريد تسليم الاختبار؟', text: `ما زال ${qCount(miss.length)} بدون إجابة (${miss.length === 1 ? 'السؤال' : 'الأسئلة'}: ${miss.map(i => i + 1).join('، ')}). السؤال الذي لا تُجيب عنه درجته صفر.`,
         buttons: [{ t: 'رجوع للأسئلة', c: 'w', f: () => jump(miss[0]) }, { t: 'تسليم الآن', c: 'g', f: () => finish(false) }] });
     } else {
-      VO.say('allans');
       dialog({ ic: '📤', title: 'تسليم الاختبار', text: 'أجبت عن كل الأسئلة. هل أنت متأكد؟ بعد التسليم لا يمكنك تغيير إجاباتك.', buttons: [{ t: 'مراجعة إجاباتي', c: 'w' }, { t: 'نعم، سلّم', c: 'g', f: () => finish(false) }] });
     }
   };
@@ -440,8 +434,8 @@ function tick() {
   C.used++;
   if (C.left != null) {
     C.left = Math.max(0, C.left - 1);
-    if (C.left <= 300 && C.mins * 60 > 300 && !C.w.five) { C.w.five = 1; VO.say('five'); toast('⏰ بقيت 5 دقائق'); }
-    if (C.left <= 60 && !C.w.one) { C.w.one = 1; VO.say('one'); toast('⏰ بقيت دقيقة واحدة'); }
+    if (C.left <= 300 && C.mins * 60 > 300 && !C.w.five) { C.w.five = 1; toast('⏰ بقيت 5 دقائق'); }
+    if (C.left <= 60 && !C.w.one) { C.w.one = 1; toast('⏰ بقيت دقيقة واحدة'); }
     if (C.left <= 0) { timer(); finish(true); return; }
   }
   timer();
@@ -502,8 +496,8 @@ function result(arg = {}) {
     $$('#rev .qc').forEach(c => { c.hidden = b.dataset.v === 'bad' && !bad.has(+c.dataset.i); });
   };
   if (arg.fresh) {
-    setTimeout(() => { if (screen !== 'result') return; VO.say(bd); if (p >= .8) { FX.confetti(); sfx('win'); } }, arg.timeUp ? 3600 : 500);
-    if (arg.timeUp) { VO.say('timeup'); dialog({ ic: '⏰', title: 'انتهى الوقت', text: `سلّمنا الاختبار بالإجابات التي اخترتها. أجبت عن ${qCount(Object.keys(L.ans).length)} من ${g.n}.`, buttons: [{ t: 'عرض النتيجة', c: 'g' }] }); }
+    setTimeout(() => { if (screen !== 'result') return; if (p >= .8) { FX.confetti(); sfx('win'); } }, arg.timeUp ? 3600 : 500);
+    if (arg.timeUp) { dialog({ ic: '⏰', title: 'انتهى الوقت', text: `سلّمنا الاختبار بالإجابات التي اخترتها. أجبت عن ${qCount(Object.keys(L.ans).length)} من ${g.n}.`, buttons: [{ t: 'عرض النتيجة', c: 'g' }] }); }
   }
 }
 function resultText() {
@@ -552,12 +546,11 @@ function practice() {
     const j = +o.dataset.j; PR.ans[i] = j;
     const ok = PR.items[i].o[j] === 0;
     c.outerHTML = card(PR.items[i], i, 'practice', j);
-    sfx(ok ? 'ok' : 'no'); VO.say(ok ? 'right' : 'wrong');
+    sfx(ok ? 'ok' : 'no');
     pstatus();
   });
   $('#back').onclick = () => go('result');
   pstatus();
-  VO.say('practice');
 }
 function pstatus() {
   const n = PR.items.length, a = Object.keys(PR.ans).length, ok = PR.items.filter((q, i) => PR.ans[i] != null && q.o[PR.ans[i]] === 0).length;
@@ -570,7 +563,6 @@ function pstatus() {
   $('#pres').onclick = () => go('result');
   $('#pnew').onclick = () => { const L = ST.last; newTest(draw(L.units, ST.set.listen), L.units.slice()); };
   setTimeout(() => { el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); if (ok === n) { FX.confetti(); sfx('win'); } }, 900);
-  setTimeout(() => { if (screen === 'practice') VO.say('practiceend'); }, 2700);
 }
 
 /* ---------- start ---------- */

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار We Can! 3</title>
+<meta name="claude:search" content="A school-style English test for children on the We Can! 3 textbook, units 1 to 6: twenty multiple-choice questions with a countdown timer, a progress bar, pictures, drawn clocks, reading texts and listening questions, then a score with every answer corrected and explained in Arabic, and a round to practise the mistakes. Clean exam-platform look with white question cards. Also an English quiz, exam practice and homework review for primary school.">
+<meta name="theme-color" content="#4338ca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اختبار We Can">
+<link rel="apple-touch-icon" sizes="180x180" href="https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-test-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-test-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f4fa;--ink:#1f2433;--mut:#6b7280;--line:#e4e7f1;--pri:#4338ca;--pri2:#7c3aed;--blue:#1e40af;--ok:#16a34a;--okbg:#dcfce7;--no:#dc2626;--nobg:#fee2e2;
+  --ar:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;--en:'Andika','Readex Pro',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ar)}
+body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px 40px}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+bdi.en{font-weight:700}
+h1,h2,h3{font-weight:700}
+
+/* home */
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;border-radius:0 0 28px 28px;margin:0 -12px 16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(67,56,202,.25)}
+.hero h1{margin:0;font-size:26px;line-height:1.3}
+.hero p{margin:4px 0 0;opacity:.92;font-size:15px;line-height:1.6}
+.cast{display:flex;align-items:flex-end;gap:2px;flex:none}
+.cast .robo{width:78px}.cast .ollie{width:52px;margin-bottom:4px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,40,90,.04)}
+.box h2{margin:0 0 12px;font-size:18px}
+.start{display:flex;flex-direction:column;gap:10px;text-align:center}
+.start .sub{margin:2px 0 0;color:var(--mut);font-size:15px;line-height:1.7}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;text-align:right;border:1.5px solid #dfe3ee;background:#fff;border-radius:14px;padding:9px 10px;font-weight:500;font-size:15px;line-height:1.35}
+.chip b{flex:none;width:28px;height:28px;border-radius:9px;background:#f1f3f8;display:grid;place-items:center;font-size:15px}
+.chip .ck{margin-inline-start:auto;width:22px;height:22px;border-radius:7px;border:2px solid #cbd2e1;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.chip.on{background:#eef2ff;border-color:var(--pri)}
+.chip.on b{background:var(--pri);color:#fff}
+.chip.on .ck{background:var(--pri);border-color:var(--pri)}
+.row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}
+.link{border:0;background:none;color:var(--pri);font-weight:700;padding:6px 4px;font-size:15px}
+.seg{display:flex;background:#f1f3f8;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:600;color:#4b5563;font-size:15px}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.set{display:flex;align-items:center;gap:10px;margin-top:12px}
+.set>span{flex:0 0 44%;font-size:15px;font-weight:500}
+.set .seg{flex:1}
+ul.rules{margin:0;padding-inline-start:20px;line-height:1.95;font-size:15.5px}
+.hist .h{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.hist .h:first-of-type{border-top:0}
+.hist .h .d{flex:0 0 38%;color:var(--mut)}
+.hist .h .bb{flex:1;height:9px;background:#eef0f6;border-radius:9px;overflow:hidden}
+.hist .h .bb i{display:block;height:100%;border-radius:9px}
+.hist .h .s{flex:none;font-weight:700;min-width:54px;text-align:left;direction:ltr}
+.empty{color:var(--mut);font-size:15px;margin:0}
+
+/* buttons */
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:700;font-size:17px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 18px rgba(67,56,202,.25);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 8px 18px rgba(22,163,74,.25)}
+.btn.w{background:#fff;color:var(--pri);border:1.5px solid #c7d2fe;box-shadow:none}
+.btn.big{width:100%;font-size:19px;padding:16px}
+.xbtn{border:1.5px solid #dfe3ee;background:#fff;border-radius:12px;padding:7px 14px;font-weight:600;font-size:14.5px;color:#4b5563;flex:none}
+
+/* exam */
+.ebar{display:flex;align-items:center;gap:10px;padding:14px 2px 10px}
+.ebar .et{flex:1;min-width:0}
+.ebar .et b{display:block;font-size:17px}
+.ebar .et small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.status{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;margin:0 -12px 16px;box-shadow:0 8px 20px rgba(30,40,90,.07)}
+.st1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.done{font-weight:700;font-size:17px}
+.timer{display:flex;align-items:center;gap:6px;background:#111827;color:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;direction:ltr;flex:none}
+.timer.up{background:#374151}
+.timer.warn{background:#b45309}
+.timer.crit{background:#b91c1c;animation:pulse 1s infinite alternate}
+.bar{height:8px;border-radius:8px;background:#e8e9f3;overflow:hidden;margin:9px 0 7px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri2),var(--pri));border-radius:8px;transition:width .3s}
+.st2{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.st2 b{color:var(--ink)}
+.dots{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dots::-webkit-scrollbar{display:none}
+.dot{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1.5px solid #dfe3ee;background:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;padding:0;color:#4b5563}
+.dot.a{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.no{background:var(--no);border-color:var(--no);color:#fff}
+
+.qc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 18px 16px;margin:0 0 16px;box-shadow:0 4px 14px rgba(30,40,90,.05);scroll-margin-top:190px}
+.qc::before{content:'';position:absolute;top:16px;bottom:16px;right:-1px;width:4px;border-radius:4px;background:#2563eb}
+.qc.a::before,.qc.ok::before{background:var(--ok)}
+.qc.no::before{background:var(--no)}
+.qc.skip::before{background:#9ca3af}
+.qc.flash{animation:flash 1s}
+@keyframes flash{30%{box-shadow:0 0 0 4px rgba(67,56,202,.35)}}
+.qh{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.qn{flex:none;min-width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center;padding:0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px 8px;align-items:center;padding-top:4px}
+.tag{font-size:13.5px;padding:4px 12px;border-radius:999px;background:#e8edf7;color:#1e3a8a;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:#15803d}
+.tag.no{background:var(--nobg);color:#b91c1c}
+.tag.wait{background:#f1f3f8;color:#6b7280}
+.tag.pt{background:transparent;color:#6b7280;padding-inline:2px;font-weight:500}
+.tag.u{background:#fef3c7;color:#92400e}
+.rl{font-size:13.5px;font-weight:600;color:#1e3a8a;margin:0 0 6px}
+.rt{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-family:var(--en);direction:ltr;text-align:left;font-size:17.5px;line-height:1.7}
+.rt b{display:block;margin-bottom:4px;color:#1e3a8a}
+.qt{font-family:var(--en);direction:ltr;text-align:left;font-size:20px;font-weight:700;line-height:1.55;margin:4px 2px 14px}
+.gap{display:inline-block;width:70px;border-bottom:2.5px solid #374151;margin:0 5px;height:1.1em;vertical-align:baseline}
+.pics{display:flex;justify-content:flex-start;margin:0 0 14px}
+.qpic{position:relative;border:0;background:linear-gradient(135deg,#d9f99d,#a7f3d0);border-radius:18px;padding:9px;cursor:zoom-in}
+.qpic .in{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:12px;min-width:150px;min-height:128px;padding:10px 16px}
+.qpic .zoom{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:10px;background:rgba(17,24,39,.72);color:#fff;display:grid;place-items:center;font-size:15px}
+.emo{font-size:72px;line-height:1.1}
+.art svg{width:118px;height:118px;display:block}
+.clock{width:128px;height:128px;display:block}
+.ncard{font-weight:700;font-size:42px;background:#fffbea;border:2px dashed #e0b84a;border-radius:12px;padding:4px 16px;color:#7c4a03}
+.listen{display:inline-flex;align-items:center;gap:10px;border:0;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border-radius:16px;padding:12px 22px;font-weight:700;font-size:18px;margin:0 0 14px;box-shadow:0 6px 14px rgba(37,99,235,.25)}
+.listen .ic{font-size:22px}
+.listen.on{animation:pulse .5s infinite alternate}
+.script{font-size:14.5px;color:#334155;background:#f1f5f9;border-radius:12px;padding:8px 12px;margin:-4px 0 12px;line-height:1.7}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid #dfe3ee;border-radius:16px;padding:12px 14px;min-height:58px;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt .L{flex:none;width:36px;height:36px;border-radius:10px;background:#f1f3f8;color:#374151;font-weight:700;display:grid;place-items:center;font-size:17px;font-family:var(--ar)}
+.opt .v{flex:1;font-family:var(--en);font-size:19px;font-weight:700;direction:ltr;text-align:left;line-height:1.4}
+.opt .mk{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;font-family:var(--ar)}
+.opt.sel{border:2px solid #1e1b4b;padding:11.5px 13.5px;background:linear-gradient(270deg,#fff,#eef0ff);box-shadow:0 0 0 3px rgba(67,56,202,.12)}
+.opt.sel .L{background:var(--pri);color:#fff}
+.opts.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.pg .opt{position:relative;flex-direction:column;justify-content:center;min-height:128px;padding:16px 10px}
+.opts.pg .opt .L{position:absolute;top:8px;right:8px;width:30px;height:30px;font-size:15px}
+.opts.pg .opt .v{text-align:center;display:flex;justify-content:center}
+.opts.pg .opt .v .emo{font-size:62px}
+.opts.pg .opt .v .art svg{width:84px;height:84px}
+.opts.pg .opt .mk{position:absolute;bottom:6px;left:6px}
+.opt.right{border:2px solid var(--ok);padding:11.5px 13.5px;background:#f0fdf4}
+.opt.right .L{background:var(--ok);color:#fff}
+.opt.right .mk{background:var(--okbg);color:#15803d}
+.opt.wrong{border:2px solid var(--no);padding:11.5px 13.5px;background:#fef2f2}
+.opt.wrong .L{background:var(--no);color:#fff}
+.opt.wrong .mk{background:var(--nobg);color:#b91c1c}
+.opts.done .opt{cursor:default}
+.why{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.8}
+.why b.t{color:#92400e}
+
+.submit{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;margin-top:6px}
+.note{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:10px 12px;text-align:right;font-size:15px;line-height:1.7;margin-bottom:12px}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
+.miss:empty{display:none}
+.miss .dot{border-color:#fdba74;color:#c2410c}
+.allok{color:#15803d;font-weight:600;margin:0 0 12px}
+
+/* results */
+.score{text-align:center}
+.ring{width:168px;height:168px;margin:4px auto 8px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:44px;direction:ltr;font-family:var(--en)}
+.ring .n small{font-size:22px;color:var(--mut);margin-top:12px}
+.grade{font-size:24px;font-weight:700}
+.kp{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.kp span{background:#f1f3f8;border-radius:999px;padding:6px 12px;font-size:14px}
+.said{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px}
+.said .robo{width:56px;flex:none}
+.said p{margin:0;background:#eef2ff;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.7;text-align:right}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.acts .btn{font-size:16px;padding:13px 8px}
+.acts .btn.full{grid-column:1/-1}
+.rows .r{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:15px}
+.rows .r .nm{flex:0 0 48%;line-height:1.4}
+.rows .r .bb{flex:1;height:10px;background:#eef0f6;border-radius:10px;overflow:hidden}
+.rows .r .bb i{display:block;height:100%;border-radius:10px}
+.rows .r .sc{flex:none;font-weight:700;direction:ltr;min-width:38px;text-align:left}
+.fl{margin:-2px 0 14px}
+textarea#ctext{width:100%;height:180px;border:1.5px solid #dfe3ee;border-radius:14px;padding:10px;font:inherit;font-size:14px;margin-top:10px}
+.pend{text-align:center}
+.pend .big{font-size:46px}
+.pend p{font-size:17px;line-height:1.7;margin:6px 0 14px}
+.ptop{display:flex;align-items:center;gap:12px}
+.ptop .robo{width:60px;flex:none}
+.ptop p{margin:0;font-size:15.5px;line-height:1.7}
+
+/* dialog, toast, effects */
+#dlg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+#dlg[hidden]{display:none}
+.dl{background:#fff;border-radius:24px;max-width:430px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:pop .22s ease-out;max-height:90vh;overflow:auto}
+.dl .ic{font-size:46px;line-height:1.2}
+.dl h3{margin:6px 0 8px;font-size:21px}
+.dl p{margin:0 0 16px;color:#4b5563;line-height:1.75;font-size:16px}
+.dl .bs{display:flex;gap:10px}
+.dl .bs .btn{flex:1;font-size:16.5px;padding:13px 8px}
+.zbig{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.zbig .emo{font-size:150px}
+.zbig .art svg,.zbig .clock{width:250px;height:250px}
+.zbig .ncard{font-size:80px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;border-radius:14px;padding:11px 18px;z-index:60;font-weight:600;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pop .2s ease-out;max-width:90vw;text-align:center}
+#toast[hidden]{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{to{transform:scale(1.05)}}
+.robo .mouth{transform-origin:50px 56px}
+.robo .eyes{animation:blink 4s infinite;transform-origin:50px 44px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.robo .ant{animation:glow 1.6s infinite alternate}
+@keyframes glow{from{fill:#ff8a3d}to{fill:#ffd35a}}
+
+@media (min-width:700px){
+  .qt{font-size:22px}
+  .opt .v{font-size:20px}
+  .chips{grid-template-columns:1fr 1fr 1fr}
+  .hero h1{font-size:30px}
+  .acts{grid-template-columns:repeat(4,1fr)}
+  .acts .btn.full{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dlg" hidden></div>
+<div id="toast" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* اختبار We Can! 3. Built by `python3 src/build.py wecantest` from src/wecantest/ (bank.js, app.js, style.css, page.html)
+   and the drawings of src/wecan/art.js. Change the files there, not this page. */
+/* The questions of «اختبار We Can! 3» (we-can-3-test.html), taken from the book's units 1-6 and written like a school
+   test: an English question, four choices, one mark each. Built into the page by `python3 src/build.py wecantest`;
+   checked by `node tools/wecan-test-check.js`.
+
+   One question per entry:
+     u    unit, 1-6
+     k    skill: v words, g grammar, p sounds and spelling, c conversation, r reading, l listening
+     q    the question, in English; ___ is the gap
+     pic  a picture (optional): an emoji, svg:name (a drawing in src/wecan/art.js), clock:H:MM (a drawn clock),
+          card:TEXT (a card with a number or a time on it); several parts are joined with |
+     t    a reading text from TEXTS, shown above the question (one question per text in a test)
+     say  listening: the English line Ollie says when 🔊 is tapped (its clip is ollie/voices/<sha1 of the text>.mp3)
+     o    the four choices, the RIGHT ONE FIRST (they are shuffled on the screen); "pic:🐭" is a picture choice
+     x    why, in Arabic, shown with the corrections; English in it is written ‹like this›
+*/
+const UNITS = {
+  1: { en: "It's Nice to Meet You!", ar: 'سعيد بلقائك', e: '👋' },
+  2: { en: 'Sea Animals', ar: 'حيوانات البحر', e: '🐬' },
+  3: { en: 'Sports and Activities', ar: 'الرياضات والأنشطة', e: '⚽' },
+  4: { en: 'Chores', ar: 'الأعمال المنزلية', e: '🧹' },
+  5: { en: 'Yesterday and Today', ar: 'أمس واليوم', e: '⏰' },
+  6: { en: 'Jobs', ar: 'المهن', e: '👨‍🚀' },
+};
+const SKILLS = { v: 'المفردات', g: 'القواعد', p: 'الأصوات والتهجئة', c: 'المحادثة', r: 'القراءة', l: 'الاستماع' };
+
+const TEXTS = {
+  kim: { title: 'Meet Kim', text: "Hello. My name is Kim. I'm eleven years old and I live in New York. This is my mother. Her name is Jasmine. These are my sisters. Their names are Judy and Rose. This is our little brother. His name is Pete." },
+  jack: { title: "This Is Jack's House", text: "This is Jack's house.\nThis is the cheese that is in Jack's house.\nThis is the mouse that eats the cheese.\nThis is the cat that chases the mouse.\nThis is the snake that scares the cat.\nThis is the cow with the pointed horns that tosses the snake." },
+  joe: { title: 'Joe', text: 'Joe likes apples. Joe likes bananas. Joe likes grapes. He likes all kinds of fruit. He is eating apple pie and drinking a glass of juice. He is wearing a blue tie. He looks very cool!' },
+  falcon: { title: 'The Traditional Sport of Falconry', text: 'Falconry is a popular sport in the Kingdom of Saudi Arabia. Many people have falcons that are trained to hunt other birds and animals. Falcons are very strong birds. They can fly fast and dive even faster. They see very far, so they can spot animals that are kilometers away. They have very sharp talons that they use to attack and catch their prey. They are amazing to watch!' },
+  robot: { title: 'Clever Robot', text: 'I have a little robot,\nthe smartest ever seen.\nHe washes my dishes,\nand keeps the house clean.\nHe bakes my bread,\nand makes me a drink.\nHe sits by the fire,\nand gives me a smile.' },
+  helper: { title: 'What Is She Doing Now?', text: "She usually vacuums and cleans up her room, early in the morning or in the afternoon! What is she doing now? She's watching TV and eating a snack. Her room is clean, her chores all done!" },
+  helper2: { title: 'What Is He Doing Now?', text: "He usually feeds the fish and goes shopping. What is he doing now? He's playing games and sitting back. The fish is full, his chores all done!" },
+  day: { title: 'What Time Do You Do It?', text: "At six o'clock, I jump out of bed and brush my teeth.\nAt one o'clock, I finish school and ride the bus home.\nAt two o'clock, I eat my lunch and meet my friends.\nAt ten o'clock, I jump into bed and dream a lot!" },
+  market: { title: 'To the Market', text: 'Monday morning was market day. I went to the market to buy food. But I ate it all. Now I have a tummyache!' },
+  camping: { title: "He's Going Camping", text: "He's going camping. He's packing his backpack. His cousins are coming to pick him up! He's packing his socks. He's taking his books. His cousins are calling. He's tying his shoes! Oh! Where are his keys? He has to unpack and look in the bag!" },
+  crew: { title: 'Space Station Crew', text: "Who's he? He's Abdullah.\nWhat does he do? He's the pilot.\nWhere does he work? In a station.\nIn the train station? No, in the space station!\nWho's he? He's Faisal.\nWhat does he do? He's a doctor.\nWhere does he work? In a hospital.\nIn the city hospital? No, in the space hospital." },
+  diary: { title: 'Monday, August 31st', text: 'Yesterday, my basketball team had a big game. We met at the station to go to the tournament. When I tried to catch a fly ball, I crashed into another player and fell on the ground. I twisted my wrist and injured my knee. It really hurt! After the game, I went to the hospital. Luckily, I am okay now. The doctor was very nice, so I will write him a thank-you note. I want to be a doctor or a basketball player in the future.' },
+};
+
+const BANK = [
+  // ---------- Unit 1: It's Nice to Meet You! ----------
+  { u: 1, k: 'v', q: 'What is this?', pic: '👗', o: ['a dress', 'a coat', 'a shirt', 'a hat'], x: '👗 فستان = ‹a dress›. ‹coat› معطف، ‹shirt› قميص، ‹hat› قبعة.' },
+  { u: 1, k: 'v', q: 'What are these?', pic: '✂️', o: ['scissors', 'pens', 'shoes', 'sandals'], x: '✂️ مقص = ‹scissors›، ونقول عنه دائمًا بالجمع: ‹These are scissors.›' },
+  { u: 1, k: 'v', q: 'Which picture shows a coat?', o: ['pic:🧥', 'pic:👗', 'pic:🧢', 'pic:🩴'], x: '‹coat› معطف 🧥. 👗 ‹dress› فستان، 🧢 ‹hat› قبعة، 🩴 ‹sandals› صندل.' },
+  { u: 1, k: 'v', q: 'Which picture shows a pair of trousers?', o: ['pic:👖', 'pic:👕', 'pic:👟', 'pic:🧥'], x: '‹a pair of trousers› بنطال 👖. 👕 ‹shirt›، 👟 ‹shoes›، 🧥 ‹coat›.' },
+  { u: 1, k: 'v', q: 'Which word is NOT a family member?', o: ['shoes', 'mother', 'sister', 'brother'], x: '‹shoes› حذاء، أما ‹mother› و‹sister› و‹brother› فمن أفراد العائلة.' },
+  { u: 1, k: 'v', q: 'How do we write the number “twelve”?', o: ['12', '20', '2', '11'], x: '‹twelve› = 12. أما ‹twenty› فهي 20، و‹eleven› هي 11.' },
+  { u: 1, k: 'v', q: 'Look at the card. What number is it?', pic: 'card:13', o: ['thirteen', 'thirty', 'three', 'eleven'], x: '13 = ‹thirteen›. أما ‹thirty› فهي 30، و‹three› هي 3.' },
+  { u: 1, k: 'v', q: 'Which number comes after thirteen?', o: ['fourteen', 'twelve', 'eleven', 'forty'], x: 'بعد 13 ‹thirteen› يأتي 14 ‹fourteen›. أما ‹forty› فهي 40.' },
+  { u: 1, k: 'g', q: 'This is my mother. ___ name is Jasmine.', o: ['Her', 'His', 'Their', 'Our'], x: 'الأم أنثى واحدة، فنقول ‹Her name›: اسمها.' },
+  { u: 1, k: 'g', q: 'This is our little brother. ___ name is Pete.', o: ['His', 'Her', 'Their', 'My'], x: 'الأخ ذكر واحد، فنقول ‹His name›: اسمه.' },
+  { u: 1, k: 'g', q: 'These are my sisters. ___ names are Judy and Rose.', o: ['Their', 'Her', 'His', 'Its'], x: 'نتكلم عن أكثر من شخص، فنقول ‹Their names›: اسماهما.' },
+  { u: 1, k: 'g', q: 'Hello! ___ name is Kim.', o: ['My', 'Her', 'His', 'Their'], x: 'عندما أتكلم عن نفسي أقول ‹My name›: اسمي.' },
+  { u: 1, k: 'g', q: 'Our ___ are Ali and Omar.', o: ['names', 'name', 'name is', 'naming'], x: 'اسمان اثنان، فنقول ‹names› بالجمع، ومعها ‹are›.' },
+  { u: 1, k: 'g', q: "Look at the picture. Whose dress is this? It's ___.", pic: '👧🏽|👗', o: ['hers', 'her', 'she', 'he'], x: '‹hers› تعني: لها، وتأتي وحدها في آخر الجملة. أما ‹her› فتحتاج اسمًا بعدها: ‹her dress›.' },
+  { u: 1, k: 'g', q: "Is it your hat? Yes, it's ___.", o: ['mine', 'my', 'me', 'I'], x: '‹mine› تعني: لي، وتأتي وحدها. أما ‹my› فتحتاج اسمًا بعدها: ‹my hat›.' },
+  { u: 1, k: 'g', q: "Look at the picture. Whose shoes are these? They're ___.", pic: 'card:Steve|👟', o: ["Steve's", 'Steve', 'Steves', 'Steve is'], x: 'نضيف ‹’s› إلى الاسم ليعني «لِـ»: ‹Steve’s› = لِستيف.' },
+  { u: 1, k: 'g', q: "___ shoes are these? They're Steve's.", o: ['Whose', 'Who', 'Where', 'How'], x: '‹Whose› = لمن؟ نسأل بها عن صاحب الشيء.' },
+  { u: 1, k: 'g', q: 'Whose coats are ___? (The coats are far away.)', o: ['those', 'this', 'that', 'it'], x: '‹those› لأكثر من شيء بعيد. أما ‹this› و‹that› فلشيء واحد.' },
+  { u: 1, k: 'g', q: '___ is my book. (One book, near me.)', o: ['This', 'These', 'Those', 'They'], x: '‹This› لشيء واحد قريب. أما ‹These› و‹Those› فلأكثر من شيء.' },
+  { u: 1, k: 'g', q: 'These ___ my sisters.', o: ['are', 'is', 'am', 'be'], x: 'مع ‹These› (أكثر من واحد) نستخدم ‹are›.' },
+  { u: 1, k: 'g', q: 'She ___ nine years old.', o: ['is', 'are', 'am', 'be'], x: 'مع ‹She› نستخدم ‹is›.' },
+  { u: 1, k: 'g', q: 'They ___ twelve years old.', o: ['are', 'is', 'am', 'has'], x: 'مع ‹They› نستخدم ‹are›.' },
+  { u: 1, k: 'g', q: 'He ___ in Abha.', o: ['lives', 'live', 'living', 'to live'], x: 'مع ‹He› نضيف ‹s› إلى الفعل: ‹He lives›.' },
+  { u: 1, k: 'g', q: 'You have ___ i.', o: ['an', 'a', 'am', 'and'], x: 'نطق الحرف ‹i› يبدأ بصوت حرف علة، فنقول ‹an i›.' },
+  { u: 1, k: 'g', q: 'She has ___ y.', o: ['a', 'an', 'am', 'and'], x: 'الحرف ‹y› يُنطق «واي»، ولا يبدأ بصوت حرف علة، فنقول ‹a y›.' },
+  { u: 1, k: 'g', q: 'He ___ a c.', o: ['has', 'have', 'is', 'are'], x: 'مع ‹He› و‹She› نقول ‹has›، ومع ‹I› و‹You› و‹We› و‹They› نقول ‹have›.' },
+  { u: 1, k: 'g', q: 'Do you have a smartphone? No, I ___.', o: ["don't", "can't", 'am not', "doesn't"], x: 'السؤال بـ‹Do you›، فالجواب ‹Yes, I do.› أو ‹No, I don’t.›' },
+  { u: 1, k: 'g', q: 'Can you draw? Yes, I ___.', o: ['can', 'do', 'am', "can't"], x: 'السؤال بـ‹Can›، فالجواب ‹Yes, I can.›' },
+  { u: 1, k: 'c', q: 'Choose the right answer: “What’s your name?”', o: ["My name's Hashim.", "I'm eleven years old.", 'I live in Jeddah.', 'Nice to meet you.'], x: '‹What’s your name?› = ما اسمك؟ والجواب: ‹My name’s Hashim.›' },
+  { u: 1, k: 'c', q: 'Choose the right answer: “How old are you?”', o: ["I'm eleven years old.", 'I live in Jeddah.', "My name's Hashim.", "They're mine."], x: '‹How old› سؤال عن العمر: ‹I’m eleven years old.›' },
+  { u: 1, k: 'c', q: 'Choose the right answer: “Where do you live?”', o: ['I live in Riyadh.', "I'm ten years old.", "My name's Jack.", 'Nice to meet you, too.'], x: '‹Where› = أين؟ والجواب مكان: ‹I live in Riyadh.›' },
+  { u: 1, k: 'c', q: 'Choose the right answer: “Nice to meet you.”', o: ['Nice to meet you, too.', "I'm Jack.", 'Where do you live?', "They're mine."], x: 'نرد على ‹Nice to meet you.› بقولنا ‹Nice to meet you, too.› أي: وأنا أيضًا سعيد بلقائك.' },
+  { u: 1, k: 'c', q: 'Choose the right answer: “How do you go to school?”', o: ['I go by school bus.', 'I live in Dammam.', 'I have two brothers.', 'Yes, I can.'], x: '‹How do you go to school?› = كيف تذهب إلى المدرسة؟ ‹by school bus› = بالحافلة المدرسية.' },
+  { u: 1, k: 'c', q: 'Choose the question for this answer: “I have two brothers and one sister.”', o: ['Do you have brothers or sisters?', 'How old are you?', 'Where do you live?', 'Whose shoes are these?'], x: 'الجواب عن الإخوة والأخوات، فالسؤال: ‹Do you have brothers or sisters?›' },
+  { u: 1, k: 'r', t: 'kim', q: 'How old is Kim?', o: ['eleven', 'nine', 'twelve', 'ten'], x: 'في النص: ‹I’m eleven years old.›' },
+  { u: 1, k: 'r', t: 'kim', q: "What is the name of Kim's brother?", o: ['Pete', 'Judy', 'Rose', 'Jasmine'], x: 'في النص: ‹This is our little brother. His name is Pete.›' },
+  { u: 1, k: 'r', t: 'kim', q: 'Who is Jasmine?', o: ["Kim's mother", "Kim's sister", "Kim's brother", "Kim's friend"], x: 'في النص: ‹This is my mother. Her name is Jasmine.›' },
+  { u: 1, k: 'r', t: 'kim', q: 'Where does Kim live?', o: ['in New York', 'in Jeddah', 'in Abha', 'in Riyadh'], x: 'في النص: ‹I live in New York.›' },
+  { u: 1, k: 'p', q: 'Which word has the same sound as “sheep”?', o: ['cheese', 'train', 'pie', 'rain'], x: '‹ee› في ‹sheep› و‹cheese› تُنطق «إي» طويلة.' },
+  { u: 1, k: 'p', q: 'Which word has the same sound as “rain”?', o: ['play', 'pie', 'meet', 'read'], x: '‹ai› في ‹rain› و‹ay› في ‹play› تُنطقان «إيه».' },
+  { u: 1, k: 'p', q: 'Choose the missing letters: p _ _', pic: '🥧', o: ['ie', 'ee', 'ai', 'oa'], x: '‹pie› فطيرة، و‹ie› تُنطق «آي».' },
+  { u: 1, k: 'p', q: 'Choose the missing letters: tr _ _ n', pic: '🚆', o: ['ai', 'ee', 'ie', 'oa'], x: '‹train› قطار، و‹ai› تُنطق «إيه».' },
+  { u: 1, k: 'p', q: 'Choose the missing letters: ch _ _ se', pic: '🧀', o: ['ee', 'ai', 'ie', 'oa'], x: '‹cheese› جبن، و‹ee› تُنطق «إي».' },
+  { u: 1, k: 'p', q: 'Which word rhymes with “cake”?', o: ['break', 'beach', 'bear', 'head'], x: '‹break› تُنطق «بريك» مثل ‹cake› «كيك»، مع أنها تُكتب بـ‹ea›.' },
+  { u: 1, k: 'p', q: 'In which word does “ea” sound short, like the “e” in “bed”?', o: ['head', 'beach', 'read', 'seal'], x: 'في ‹head› تُنطق ‹ea› «إ» قصيرة، وفي ‹beach› و‹read› و‹seal› تُنطق «إي» طويلة.' },
+  { u: 1, k: 'l', say: 'sheep', q: 'Listen and choose the word you hear.', o: ['sheep', 'ship', 'sleep', 'cheese'], x: 'سمعت ‹sheep›: خروف 🐑.' },
+  { u: 1, k: 'l', say: "I'm eleven years old.", q: 'Listen. How old is she?', o: ['11', '7', '12', '10'], x: 'سمعت ‹I’m eleven years old.› = عمري 11 سنة.' },
+  { u: 1, k: 'l', say: 'I live in Jeddah.', q: 'Listen. Where does she live?', o: ['Jeddah', 'Riyadh', 'Abha', 'Dammam'], x: 'سمعت ‹I live in Jeddah.› = أسكن في جدة.' },
+
+  // ---------- Unit 2: Sea Animals ----------
+  { u: 2, k: 'v', q: 'What is the name of this sea animal?', pic: '🐙', o: ['octopus', 'squid', 'crab', 'jellyfish'], x: '🐙 أخطبوط = ‹octopus›، وله ثمانية أذرع.' },
+  { u: 2, k: 'v', q: 'What is the name of this sea animal?', pic: '🦀', o: ['crab', 'shark', 'seal', 'starfish'], x: '🦀 سلطعون = ‹crab›.' },
+  { u: 2, k: 'v', q: 'What is the name of this sea animal?', pic: 'svg:walrus', o: ['walrus', 'whale', 'dolphin', 'seahorse'], x: 'هذا فظ = ‹walrus›، وله نابان طويلان.' },
+  { u: 2, k: 'v', q: 'What is the name of this sea animal?', pic: 'svg:seahorse', o: ['seahorse', 'starfish', 'eel', 'seagull'], x: 'هذا حصان البحر = ‹seahorse›.' },
+  { u: 2, k: 'v', q: 'Which picture shows a shark?', o: ['pic:🦈', 'pic:🐋', 'pic:🐬', 'pic:🦭'], x: '‹shark› قرش 🦈. 🐋 ‹whale› حوت، 🐬 ‹dolphin› دلفين، 🦭 ‹seal› فقمة.' },
+  { u: 2, k: 'v', q: 'Which picture shows a mouse?', o: ['pic:🐭', 'pic:🐄', 'pic:🐱', 'pic:🐍'], x: '‹mouse› فأر 🐭. 🐄 ‹cow› بقرة، 🐱 ‹cat› قطة، 🐍 ‹snake› ثعبان.' },
+  { u: 2, k: 'v', q: 'Which animal is NOT a sea animal?', o: ['kangaroo', 'dolphin', 'whale', 'crab'], x: '‹kangaroo› الكنغر يعيش على اليابسة، والباقي حيوانات بحرية.' },
+  { u: 2, k: 'r', q: 'It has eight legs. It has suckers. It can walk and swim. What is it?', o: ['an octopus', 'a crab', 'a shark', 'a starfish'], x: 'ثمانية أذرع وممصات: إنه الأخطبوط ‹octopus›.' },
+  { u: 2, k: 'r', q: "It has five arms. It can't swim. It looks like a star. What is it?", o: ['a starfish', 'an octopus', 'a squid', 'a jellyfish'], x: 'خمسة أذرع وشكله مثل النجمة: نجم البحر ‹starfish›.' },
+  { u: 2, k: 'r', q: 'It has a hard shell. It has two big claws. It can pinch. What is it?', o: ['a crab', 'a seal', 'an eel', 'a whale'], x: 'صدفة صلبة ومخلبان كبيران: السلطعون ‹crab›.' },
+  { u: 2, k: 'r', q: "It's like an octopus, but it has ten legs. It can change color. What is it?", o: ['a squid', 'a crab', 'a shark', 'a seahorse'], x: 'يشبه الأخطبوط وله عشرة أذرع: الحبار ‹squid›.' },
+  { u: 2, k: 'r', q: "It can sting. It's not a fish. It's like jelly. What is it?", o: ['a jellyfish', 'a dolphin', 'a walrus', 'a seagull'], x: 'يلسع ويشبه الهلام: قنديل البحر ‹jellyfish›.' },
+  { u: 2, k: 'r', q: "It's scary. It has big teeth. It can bite! What is it?", o: ['a shark', 'a seahorse', 'a starfish', 'a jellyfish'], x: 'مخيف وله أسنان كبيرة ويعض: القرش ‹shark›.' },
+  { u: 2, k: 'g', q: 'What do you think about dolphins? They are ___.', pic: '🐬', o: ['fast', 'slow', 'fat', 'scary'], x: 'الدلافين سريعة: ‹I think dolphins are fast.›' },
+  { u: 2, k: 'g', q: 'A seahorse is ___ than a dolphin.', o: ['cuter', 'cute', 'the cutest', 'cutter'], x: 'للمقارنة بين اثنين نضيف ‹r› أو ‹er› ثم ‹than›: ‹cuter than›.' },
+  { u: 2, k: 'g', q: 'Dolphins are the ___.', o: ['fastest', 'fast', 'faster', 'most fast'], x: 'للأفضل بين الجميع نقول ‹the› ونضيف ‹est›: ‹the fastest›.' },
+  { u: 2, k: 'g', q: 'A whale is ___ than a shark.', o: ['bigger', 'big', 'biggest', 'more big'], x: '‹big› تصبح ‹bigger›: نكرر ‹g› ثم نضيف ‹er›.' },
+  { u: 2, k: 'g', q: 'Sharks are ___ than seals.', o: ['scarier', 'scary', 'the scariest', 'scaryer'], x: '‹scary› تنتهي بـ‹y›، فنحذفها ونضيف ‹ier›: ‹scarier›.' },
+  { u: 2, k: 'g', q: 'big, bigger, the ___', o: ['biggest', 'bigest', 'bigger', 'most big'], x: '‹big, bigger, the biggest›: نكرر ‹g›.' },
+  { u: 2, k: 'g', q: 'cute, ___, the cutest', o: ['cuter', 'cutter', 'cutest', 'cute'], x: '‹cute, cuter, the cutest›: الكلمة تنتهي بـ‹e›، فنضيف ‹r› فقط.' },
+  { u: 2, k: 'g', q: "What ___ those? They're seals.", o: ['are', 'is', 'am', 'do'], x: 'مع ‹those› (أكثر من واحد) نستخدم ‹are›.' },
+  { u: 2, k: 'g', q: "What's that? It's ___ whale.", o: ['a', 'an', 'are', 'is'], x: '‹whale› لا تبدأ بصوت حرف علة، فنقول ‹a whale›.' },
+  { u: 2, k: 'g', q: "I don't ___ they're scary.", o: ['think', 'thinks', 'thinking', 'to think'], x: '‹I don’t think› = لا أظن. بعد ‹don’t› يأتي الفعل كما هو.' },
+  { u: 2, k: 'g', q: 'As fat as a ___.', o: ['walrus', 'seahorse', 'starfish', 'seagull'], x: 'في القصيدة: ‹As fat as a walrus.› = سمين مثل الفظ.' },
+  { u: 2, k: 'g', q: 'As noisy as a ___.', o: ['seagull', 'fish', 'snail', 'starfish'], x: 'في القصيدة: ‹As noisy as a seagull.› = مزعج مثل النورس.' },
+  { u: 2, k: 'g', q: 'As slippery as an ___.', o: ['eel', 'elephant', 'apple', 'ant'], x: 'في القصيدة: ‹As slippery as an eel.› = زلق مثل ثعبان البحر.' },
+  { u: 2, k: 'r', q: 'It is as white as snow and as strong as a lion. What is it?', o: ['a polar bear', 'a mouse', 'a crocodile', 'a seagull'], x: 'أبيض مثل الثلج وقوي مثل الأسد: الدب القطبي ‹polar bear›.' },
+  { u: 2, k: 'r', q: 'It is smaller than a cat and as gray as an elephant. What is it?', o: ['a mouse', 'a cow', 'a whale', 'a horse'], x: 'أصغر من القطة ورمادي مثل الفيل: الفأر ‹mouse›.' },
+  { u: 2, k: 'r', q: 'It is as scary as a tiger and as quiet as a fish. What is it?', o: ['a crocodile', 'a rabbit', 'a parrot', 'a seal'], x: 'مخيف مثل النمر وهادئ مثل السمكة: التمساح ‹crocodile›.' },
+  { u: 2, k: 'r', q: "It's beautiful and as fast as the wind. What is it?", o: ['a horse', 'a turtle', 'a snail', 'a walrus'], x: 'جميل وسريع مثل الريح: الحصان ‹horse›.' },
+  { u: 2, k: 'r', t: 'jack', q: 'What does the cat do?', o: ['It chases the mouse.', 'It eats the cheese.', 'It tosses the snake.', 'It scares the cow.'], x: 'في النص: ‹This is the cat that chases the mouse.›' },
+  { u: 2, k: 'r', t: 'jack', q: 'What eats the cheese?', o: ['the mouse', 'the cat', 'the snake', 'the cow'], x: 'في النص: ‹This is the mouse that eats the cheese.›' },
+  { u: 2, k: 'r', t: 'jack', q: 'What does the cow have?', o: ['pointed horns', 'big claws', 'a hard shell', 'eight legs'], x: 'في النص: ‹the cow with the pointed horns› = البقرة ذات القرون المدببة.' },
+  { u: 2, k: 'r', t: 'joe', q: 'What is Joe drinking?', o: ['a glass of juice', 'a glass of milk', 'a glass of water', 'a cup of tea'], x: 'في النص: ‹drinking a glass of juice›.' },
+  { u: 2, k: 'r', t: 'joe', q: "What color is Joe's tie?", o: ['blue', 'yellow', 'brown', 'white'], x: 'في النص: ‹He is wearing a blue tie.›' },
+  { u: 2, k: 'p', q: 'Which word has the same sound as “boat”?', o: ['coat', 'cow', 'house', 'brown'], x: '‹oa› في ‹boat› و‹coat› تُنطق «أو» طويلة.' },
+  { u: 2, k: 'p', q: 'In which word does “ow” sound like in “cow”?', o: ['brown', 'snow', 'window', 'yellow'], x: '‹ow› في ‹cow› و‹brown› تُنطق «آو»، وفي ‹snow› و‹window› و‹yellow› تُنطق «أو».' },
+  { u: 2, k: 'p', q: 'Choose the missing letters: h _ _ se', pic: '🏠', o: ['ou', 'oa', 'oi', 'ee'], x: '‹house› بيت، و‹ou› تُنطق «آو».' },
+  { u: 2, k: 'p', q: 'Choose the missing letters: g _ _ t', pic: '🐐', o: ['oa', 'ou', 'ee', 'ai'], x: '‹goat› ماعز، و‹oa› تُنطق «أو».' },
+  { u: 2, k: 'p', q: 'Which word rhymes with “toe”?', o: ['Joe', 'cow', 'blue', 'house'], x: '‹toe› و‹Joe›: ‹oe› تُنطق «أو».' },
+  { u: 2, k: 'p', q: 'Choose the missing letters: T _ _ sday', o: ['ue', 'oe', 'oa', 'ou'], x: '‹Tuesday› يوم الثلاثاء، و‹ue› تُنطق «أو» طويلة.' },
+  { u: 2, k: 'p', q: 'Which word has the same sound as “fruit”?', o: ['juice', 'house', 'cow', 'brown'], x: '‹ui› في ‹fruit› و‹juice› لها الصوت نفسه: «أو» طويلة.' },
+  { u: 2, k: 'c', q: 'Choose the right answer: “What do you think about it?”', o: ["I think it's big.", "It's a whale.", "They're seals.", 'It has two claws.'], x: '‹What do you think about it?› = ما رأيك فيه؟ والجواب رأي: ‹I think it’s big.›' },
+  { u: 2, k: 'c', q: 'Choose the right answer: “What are those?”', o: ["They're seals.", "It's a whale.", "I think it's cute.", 'It has eight legs.'], x: '‹What are those?› = ما تلك؟ (أكثر من واحد)، والجواب: ‹They’re seals.›' },
+  { u: 2, k: 'l', say: 'seahorse', q: 'Listen and choose the picture.', o: ['pic:svg:seahorse', 'pic:🐬', 'pic:🦈', 'pic:🐙'], x: 'سمعت ‹seahorse›: حصان البحر.' },
+  { u: 2, k: 'l', say: 'I think sharks are scary.', q: 'Listen. What does she think about sharks?', o: ["They're scary.", "They're cute.", "They're slow.", "They're fat."], x: 'سمعت ‹I think sharks are scary.› = أظن أن أسماك القرش مخيفة.' },
+  { u: 2, k: 'l', say: 'Dolphins are the fastest.', q: 'Listen and choose the sentence you hear.', o: ['Dolphins are the fastest.', 'Dolphins are faster.', 'Dolphins are fast.', 'Dolphins are the cutest.'], x: 'سمعت ‹the fastest› = الأسرع بين الجميع.' },
+
+  // ---------- Unit 3: Sports and Activities ----------
+  { u: 3, k: 'g', q: '___ your father play golf?', o: ['Does', 'Do', 'Are', 'Is'], x: '‹your father› = هو، فنسأل بـ‹Does›.' },
+  { u: 3, k: 'g', q: "___ you ski? No, I don't.", o: ['Do', 'Does', 'Are', 'Is'], x: 'مع ‹you› نسأل بـ‹Do›، والجواب ‹No, I don’t.›' },
+  { u: 3, k: 'g', q: 'Does she play computer games? No, she ___.', o: ["doesn't", "don't", "isn't", 'not'], x: 'السؤال بـ‹Does she›، فالجواب ‹No, she doesn’t.›' },
+  { u: 3, k: 'g', q: 'Do they ride horses? Yes, they ___.', o: ['do', 'does', 'are', 'is'], x: 'السؤال بـ‹Do they›، فالجواب ‹Yes, they do.›' },
+  { u: 3, k: 'g', q: 'Does he play basketball? Yes, he ___.', o: ['does', 'do', 'is', 'has'], x: 'السؤال بـ‹Does he›، فالجواب ‹Yes, he does.›' },
+  { u: 3, k: 'g', q: 'He ___ tennis.', o: ['likes', 'like', 'liking', 'to like'], x: 'مع ‹He› نضيف ‹s›: ‹He likes tennis.›' },
+  { u: 3, k: 'g', q: 'She ___ to try sky diving.', o: ['wants', 'want', 'wanting', 'is want'], x: 'مع ‹She› نضيف ‹s›: ‹She wants to try›.' },
+  { u: 3, k: 'g', q: 'What sport ___ your brother like?', o: ['does', 'do', 'is', 'are'], x: '‹your brother› = هو، فنسأل بـ‹does›.' },
+  { u: 3, k: 'g', q: 'Rock climbing is more ___ than jogging, so climbers must be very careful.', pic: '🧗', o: ['dangerous', 'amazing', 'boring', 'exciting'], x: '‹so climbers must be very careful› = لذلك يجب أن يكون المتسلقون حذرين جدًا، فالتسلق أخطر: ‹more dangerous›.' },
+  { u: 3, k: 'g', q: 'Hang gliding is the ___ dangerous.', o: ['most', 'more', 'much', 'many'], x: 'للأكثر بين الجميع نقول ‹the most›: ‹the most dangerous›.' },
+  { u: 3, k: 'g', q: 'Tennis is ___ than golf.', o: ['more exciting', 'most exciting', 'exciting', 'the most exciting'], x: 'للمقارنة بين اثنين بكلمة طويلة نقول ‹more ... than›.' },
+  { u: 3, k: 'g', q: 'Look at the picture. Which is ___, a giraffe or a goat?', pic: '🦒|🐐', o: ['taller', 'tall', 'tallest', 'more tall'], x: 'للمقارنة بين اثنين: ‹tall› تصبح ‹taller›.' },
+  { u: 3, k: 'g', q: 'A shark is ___ than a whale.', o: ['faster', 'fast', 'fastest', 'more fast'], x: '‹fast› تصبح ‹faster than›.' },
+  { u: 3, k: 'g', q: 'Which sentence is correct?', o: ['She likes painting.', 'She like painting.', 'She liking painting.', 'She are likes painting.'], x: 'مع ‹She› نضيف ‹s› إلى الفعل: ‹She likes›.' },
+  { u: 3, k: 'g', q: "I'd like to play tennis, but I have no ___.", o: ['racket', 'sea', 'horse', 'camera'], x: 'للتنس نحتاج مضربًا ‹racket›.' },
+  { u: 3, k: 'g', q: "I'd like to try scuba diving, but there is no ___.", o: ['sea', 'racket', 'falcon', 'rock'], x: 'الغوص يكون في البحر ‹sea›.' },
+  { u: 3, k: 'v', q: 'What sport is this?', pic: '🎾', o: ['tennis', 'golf', 'volleyball', 'basketball'], x: '🎾 = ‹tennis› التنس.' },
+  { u: 3, k: 'v', q: 'What sport is this?', pic: '⛳', o: ['golf', 'tennis', 'ski', 'football'], x: '⛳ = ‹golf› الجولف.' },
+  { u: 3, k: 'v', q: 'What activity is this?', pic: '🏇', o: ['horse riding', 'rock climbing', 'sky diving', 'jogging'], x: '🏇 = ‹horse riding› ركوب الخيل.' },
+  { u: 3, k: 'v', q: 'What activity is this?', pic: '🤿', o: ['scuba diving', 'sky diving', 'snowboarding', 'cycling'], x: '🤿 = ‹scuba diving› الغوص.' },
+  { u: 3, k: 'v', q: 'What activity is this?', pic: '🪂', o: ['sky diving', 'scuba diving', 'karate', 'golf'], x: '🪂 = ‹sky diving› القفز بالمظلة.' },
+  { u: 3, k: 'v', q: 'Which picture shows pottery?', o: ['pic:svg:pottery', 'pic:🎨', 'pic:🎮', 'pic:⚽'], x: '‹pottery› صناعة الفخار. 🎨 ‹painting› الرسم، 🎮 ‹computer games›، ⚽ ‹football›.' },
+  { u: 3, k: 'v', q: 'What do you need for tennis?', o: ['a racket and a ball', 'a saddle and riding boots', 'an airplane', 'a ball and a goal'], x: 'للتنس نحتاج مضربًا وكرة: ‹a racket and a ball›.' },
+  { u: 3, k: 'v', q: 'What do you need for horse riding?', o: ['a saddle and riding boots', 'a racket and a ball', 'a ball and a goal', 'an airplane'], x: 'لركوب الخيل: سرج وحذاء ركوب ‹a saddle and riding boots›.' },
+  { u: 3, k: 'v', q: 'Which word is the opposite of “exciting”?', o: ['boring', 'amazing', 'dangerous', 'difficult'], x: '‹exciting› مثير، وعكسها ‹boring› ممل.' },
+  { u: 3, k: 'r', t: 'falcon', q: 'Falcons have very ___ talons.', o: ['sharp', 'soft', 'small', 'slow'], x: 'في النص: ‹They have very sharp talons.› = مخالب حادة جدًا.' },
+  { u: 3, k: 'r', t: 'falcon', q: 'Which sentence is true?', o: ['Falcons can see very far.', 'Falcons are weak birds.', 'Falcons have soft talons.', "Falcons can't fly fast."], x: 'في النص: ‹They see very far.› = ترى إلى مسافة بعيدة جدًا.' },
+  { u: 3, k: 'r', t: 'falcon', q: 'What do falcons use their talons for?', o: ['to catch their prey', 'to swim', 'to dig', 'to sleep'], x: 'في النص: ‹sharp talons that they use to attack and catch their prey› = تصطاد بها فريستها.' },
+  { u: 3, k: 'c', q: 'Choose the right answer: “What sport or activity do you like?”', o: ['I like football.', 'He likes tennis.', 'Yes, I do.', "I'm ten years old."], x: 'السؤال لك (‹you›)، فالجواب: ‹I like football.›' },
+  { u: 3, k: 'c', q: 'Choose the right answer: “What sport does he want to try?”', o: ['He wants to try rock climbing.', 'I want to try scuba diving.', 'He likes tennis.', 'Yes, he does.'], x: 'السؤال عنه وعما يريد أن يجربه: ‹He wants to try ...›.' },
+  { u: 3, k: 'c', q: 'Choose the right answer: “Do you play word games?”', o: ['Yes, I do.', 'Yes, I am.', 'Yes, I does.', 'Yes, it is.'], x: 'السؤال بـ‹Do you›، فالجواب ‹Yes, I do.›' },
+  { u: 3, k: 'p', q: 'Which word has the same sound as “toy”?', o: ['coin', 'cow', 'hair', 'bear'], x: '‹oy› في ‹toy› و‹oi› في ‹coin› تُنطقان «أوي».' },
+  { u: 3, k: 'p', q: 'Choose the missing letters: ch _ _ r', pic: '🪑', o: ['ai', 'oi', 'oa', 'ou'], x: '‹chair› كرسي، و‹air› تُنطق «إير».' },
+  { u: 3, k: 'p', q: 'Choose the missing letters: c _ _ n', pic: '🪙', o: ['oi', 'oy', 'ow', 'ai'], x: '‹coin› عملة، و‹oi› تأتي في وسط الكلمة.' },
+  { u: 3, k: 'p', q: 'Choose the missing letters: t _ _', pic: '🧸', o: ['oy', 'oi', 'ai', 'ui'], x: '‹toy› لعبة، و‹oy› تأتي في آخر الكلمة.' },
+  { u: 3, k: 'p', q: 'Which word has the same sound as “hair”?', o: ['pear', 'toy', 'cow', 'boat'], x: '‹air› في ‹hair› و‹ear› في ‹pear› تُنطقان «إير».' },
+  { u: 3, k: 'p', q: 'Which word begins with “cl”?', o: ['clown', 'crab', 'cry', 'coin'], x: '‹clown› تبدأ بـ‹cl›، أما ‹crab› و‹cry› فتبدآن بـ‹cr›.' },
+  { u: 3, k: 'p', q: 'Which word begins with “cr”?', o: ['crab', 'cloud', 'clothes', 'car'], x: '‹crab› تبدأ بـ‹cr›، أما ‹cloud› و‹clothes› فتبدآن بـ‹cl›.' },
+  { u: 3, k: 'l', say: 'He likes horse riding.', q: 'Listen. What sport does he like?', o: ['horse riding', 'football', 'golf', 'karate'], x: 'سمعت ‹He likes horse riding.› = يحب ركوب الخيل.' },
+  { u: 3, k: 'l', say: 'volleyball', q: 'Listen and choose the picture.', o: ['pic:🏐', 'pic:🏀', 'pic:⚽', 'pic:🎾'], x: 'سمعت ‹volleyball›: الكرة الطائرة 🏐.' },
+  { u: 3, k: 'l', say: 'Rock climbing is more dangerous than jogging.', q: 'Listen. Which is more dangerous?', o: ['rock climbing', 'jogging', 'golf', 'tennis'], x: 'سمعت: ‹Rock climbing is more dangerous than jogging.› = تسلق الصخور أخطر من الهرولة.' },
+
+  // ---------- Unit 4: Chores ----------
+  { u: 4, k: 'g', q: 'Look at the picture. Which sentence is correct?', pic: '👧🏽|🍽️|👧🏻', o: ['They wash the dishes.', 'She wash the dishes.', 'They washes the dishes.', 'He wash the dishes.'], x: 'في الصورة بنتان (‹They›)، ومع ‹They› يبقى الفعل كما هو: ‹They wash›.' },
+  { u: 4, k: 'g', q: 'He ___ the dishes.', o: ['washes', 'wash', 'washs', 'washing'], x: 'بعد ‹sh› نضيف ‹es›: ‹He washes›.' },
+  { u: 4, k: 'g', q: 'She ___ shopping.', o: ['goes', 'go', 'gos', 'going'], x: '‹go› مع ‹She› تصبح ‹goes›.' },
+  { u: 4, k: 'g', q: 'He ___ the fish.', o: ['feeds', 'feed', 'feedes', 'feeding'], x: 'مع ‹He› نضيف ‹s›: ‹He feeds›.' },
+  { u: 4, k: 'g', q: 'They ___ the laundry.', o: ['fold', 'folds', 'foldes', 'folding'], x: 'مع ‹They› لا نضيف ‹s›: ‹They fold›.' },
+  { u: 4, k: 'g', q: 'Every day, she ___ breakfast.', o: ['cooks', 'cook', 'cooking', 'to cook'], x: '‹Every day› = كل يوم، ومع ‹she› نضيف ‹s›: ‹she cooks›.' },
+  { u: 4, k: 'g', q: 'I feed the fish every day. I ___ feed the fish.', o: ['always', 'never', 'sometimes', 'too'], x: 'كل يوم = دائمًا ‹always›.' },
+  { u: 4, k: 'g', q: "I don't like shopping. I ___ go shopping.", o: ['never', 'always', 'usually', 'too'], x: 'لا أحب التسوق، فأنا لا أذهب إليه أبدًا: ‹never›.' },
+  { u: 4, k: 'g', q: 'Do you take out the trash, ___?', o: ['too', 'to', 'two', 'so'], x: '‹too› في آخر السؤال تعني: أيضًا. أما ‹two› فهي الرقم 2.' },
+  { u: 4, k: 'g', q: 'What chores ___ your sister do?', o: ['does', 'do', 'is', 'are'], x: '‹your sister› = هي، فنسأل بـ‹does›.' },
+  { u: 4, k: 'g', q: "What is she doing now? She's ___ TV.", o: ['watching', 'watch', 'watches', 'watched'], x: '‹now› = الآن، فنقول ‹She’s watching›: نضيف ‹ing›.' },
+  { u: 4, k: 'g', q: "He's ___ games and sitting back.", o: ['playing', 'play', 'plays', 'played'], x: 'بعد ‹He’s› للشيء الذي يحدث الآن نضيف ‹ing›: ‹playing›.' },
+  { u: 4, k: 'g', q: 'There ___ a horse on the farm.', o: ['is', 'are', 'am', 'be'], x: 'حصان واحد، فنقول ‹There is›.' },
+  { u: 4, k: 'g', q: 'Look at the picture. Which is ___, an alligator or a hippo?', pic: '🐊|🦛', o: ['heavier', 'heavy', 'heaviest', 'more heavy'], x: '‹heavy› تنتهي بـ‹y›: نحذفها ونضيف ‹ier›، فتصبح ‹heavier›.' },
+  { u: 4, k: 'v', q: 'What chore is this?', pic: '🗑️', o: ['take out the trash', 'set the table', 'feed the fish', 'fold the laundry'], x: '🗑️ = ‹take out the trash› إخراج القمامة.' },
+  { u: 4, k: 'v', q: 'What chore is this?', pic: '🐠', o: ['feed the fish', 'wash the dishes', 'go shopping', 'clean up your room'], x: '🐠 = ‹feed the fish› إطعام السمك.' },
+  { u: 4, k: 'v', q: 'What chore is this?', pic: 'svg:vacuum', o: ['vacuum the floor', 'set the table', 'wash the dishes', 'take out the trash'], x: 'المكنسة الكهربائية: ‹vacuum the floor› كنس الأرض.' },
+  { u: 4, k: 'v', q: 'What chore is this?', pic: '🛒', o: ['go shopping', 'feed the fish', 'fold the laundry', 'vacuum the floor'], x: '🛒 = ‹go shopping› التسوق.' },
+  { u: 4, k: 'v', q: 'Which one is a chore?', o: ['wash the dishes', 'play football', 'watch TV', 'eat a snack'], x: '‹chore› عمل منزلي، مثل غسل الصحون ‹wash the dishes›.' },
+  { u: 4, k: 'v', q: "I'm a ___ helper at home. I do all my chores.", o: ['great', 'poor', 'lazy', 'full'], x: 'أقوم بكل أعمالي، فأنا مساعد رائع: ‹great›.' },
+  { u: 4, k: 'r', t: 'robot', q: 'What does the robot bake?', o: ['bread', 'a cake', 'cookies', 'a pie'], x: 'في القصيدة: ‹He bakes my bread.›' },
+  { u: 4, k: 'r', t: 'robot', q: 'Where does the robot sit?', o: ['by the fire', 'in the car', 'on the farm', 'in the park'], x: 'في القصيدة: ‹He sits by the fire.›' },
+  { u: 4, k: 'r', t: 'robot', q: 'The robot keeps the house ___.', o: ['clean', 'dark', 'full', 'big'], x: 'في القصيدة: ‹and keeps the house clean.›' },
+  { u: 4, k: 'r', t: 'helper', q: 'What is she doing now?', o: ["She's watching TV.", "She's vacuuming.", "She's cleaning her room.", "She's feeding the fish."], x: 'في النص: ‹She’s watching TV and eating a snack.› أما الكنس وتنظيف الغرفة فتفعلهما عادةً ‹usually›.' },
+  { u: 4, k: 'r', t: 'helper2', q: 'What does he usually do?', o: ['He feeds the fish.', 'He sets the table.', 'He washes the dishes.', 'He folds the laundry.'], x: 'في النص: ‹He usually feeds the fish and goes shopping.›' },
+  { u: 4, k: 'c', q: 'Choose the right answer: “What chores do you do?”', o: ['I feed the fish.', 'She folds the laundry.', 'Yes, she does.', 'I like football.'], x: 'السؤال لك، فالجواب عن أعمالك: ‹I feed the fish.›' },
+  { u: 4, k: 'c', q: 'Choose the right answer: “Does she vacuum the floor, too?”', o: ['Yes, she does sometimes.', 'Yes, I do sometimes.', 'Yes, she is.', "No, I don't."], x: 'السؤال بـ‹Does she›، فالجواب ‹Yes, she does.›' },
+  { u: 4, k: 'p', q: 'Which word has the same sound as “car”?', o: ['farm', 'fork', 'corn', 'teacher'], x: '‹ar› في ‹car› و‹farm› تُنطق «آر».' },
+  { u: 4, k: 'p', q: 'Choose the missing letters: f _ _ k', pic: '🍴', o: ['or', 'ar', 'er', 'ir'], x: '‹fork› شوكة، و‹or› تُنطق «أور».' },
+  { u: 4, k: 'p', q: 'Choose the missing letters: teach _ _', pic: '👨‍🏫', o: ['er', 'ar', 'or', 'ir'], x: '‹teacher› معلم، و‹er› في آخر الكلمة صوتها خفيف «أر».' },
+  { u: 4, k: 'p', q: 'Choose the missing letters: b _ _ d', pic: '🐦', o: ['ir', 'or', 'ar', 'oa'], x: '‹bird› طائر، و‹ir› تُنطق «أر».' },
+  { u: 4, k: 'p', q: 'Choose the missing letters: p _ _ ple', pic: '💜', o: ['ur', 'ar', 'or', 'oa'], x: '‹purple› بنفسجي، و‹ur› تُنطق «أر».' },
+  { u: 4, k: 'p', q: 'Which word has the same sound as “corn”?', o: ['horse', 'car', 'bird', 'sister'], x: '‹or› في ‹corn› و‹horse› تُنطق «أور».' },
+  { u: 4, k: 'l', say: 'She sets the table.', q: 'Listen. What does she do?', o: ['She sets the table.', 'She feeds the fish.', 'She goes shopping.', 'She washes the dishes.'], x: 'سمعت ‹She sets the table.› = هي تجهز المائدة.' },
+  { u: 4, k: 'l', say: 'fork', q: 'Listen and choose the picture.', o: ['pic:🍴', 'pic:🌽', 'pic:🚗', 'pic:🐴'], x: 'سمعت ‹fork›: شوكة 🍴.' },
+  { u: 4, k: 'l', say: 'He feeds the fish and goes shopping.', q: 'Listen. What chores does he do?', o: ['He feeds the fish and goes shopping.', 'He washes the dishes.', 'He sets the table and cooks.', 'He folds the laundry.'], x: 'سمعت: ‹He feeds the fish and goes shopping.› = يطعم السمك ويذهب للتسوق.' },
+
+  // ---------- Unit 5: Yesterday and Today ----------
+  { u: 5, k: 'v', q: 'The boy is still awake in bed. What time is it?', pic: '🛌|clock:11:00', o: ['11:00', '8:00', '9:00', '5:00'], x: 'العقرب القصير على 11 والطويل على 12: الساعة ‹eleven o’clock›.' },
+  { u: 5, k: 'v', q: 'What time is it?', pic: 'clock:7:00', o: ["It's seven o'clock.", "It's eleven o'clock.", "It's twelve o'clock.", "It's seven thirty."], x: 'العقرب القصير على 7 والطويل على 12: ‹seven o’clock›.' },
+  { u: 5, k: 'v', q: 'What time is it?', pic: 'clock:9:30', o: ['nine thirty', "nine o'clock", 'six thirty', 'ten thirty'], x: 'الطويل على 6 يعني نصف ساعة: ‹nine thirty› = التاسعة والنصف.' },
+  { u: 5, k: 'v', q: 'What time is it?', pic: 'clock:7:15', o: ['a quarter past seven', 'a quarter to seven', 'half past seven', "seven o'clock"], x: 'الطويل على 3 يعني ربع ساعة بعد السابعة: ‹a quarter past seven› = السابعة والربع.' },
+  { u: 5, k: 'v', q: 'What time is it?', pic: 'clock:12:30', o: ['half past twelve', "twelve o'clock", 'a quarter past twelve', 'half past six'], x: 'الطويل على 6: ‹half past twelve› = الثانية عشرة والنصف.' },
+  { u: 5, k: 'v', q: 'What time is it?', pic: 'clock:8:45', o: ['a quarter to nine', 'a quarter past nine', 'a quarter past eight', 'half past eight'], x: 'الطويل على 9 يعني ربع ساعة قبل التاسعة: ‹a quarter to nine› = التاسعة إلا ربعًا.' },
+  { u: 5, k: 'v', q: 'How do we say this time?', pic: 'card:2:20', o: ['two twenty', 'twelve twenty', 'two twelve', 'twenty two'], x: '2:20 = ‹two twenty›: نقول الساعة أولًا ثم الدقائق.' },
+  { u: 5, k: 'v', q: 'How do we say this time?', pic: 'card:4:15', o: ['four fifteen', 'four fifty', 'five fifteen', 'fourteen five'], x: '4:15 = ‹four fifteen›. أما ‹fifty› فهي 50.' },
+  { u: 5, k: 'v', q: 'To avoid a toothache, you should ___ every day.', pic: '🪥', o: ['brush your teeth', 'play games', 'clean your ears', 'ride a bike'], x: 'لنتجنب ألم الأسنان نفرّش أسناننا كل يوم: ‹brush your teeth›.' },
+  { u: 5, k: 'v', q: 'Which words match the picture?', pic: '🛁', o: ['take a bath', 'eat lunch', 'do my homework', 'go to bed'], x: '🛁 = ‹take a bath› الاستحمام.' },
+  { u: 5, k: 'v', q: 'Which words match the picture?', pic: '📝', o: ['do my homework', 'take a bath', 'come home', 'get up'], x: '📝 = ‹do my homework› أحل واجبي.' },
+  { u: 5, k: 'v', q: 'Which words match the picture?', pic: '🛌', o: ['go to bed', 'get up', 'eat lunch', 'come home'], x: '🛌 = ‹go to bed› الذهاب إلى النوم.' },
+  { u: 5, k: 'g', q: "Yesterday, I ___ up at eight o'clock.", o: ['got', 'get', 'gets', 'getting'], x: '‹Yesterday› = أمس، فنستخدم الماضي: ‹get› تصبح ‹got›.' },
+  { u: 5, k: 'g', q: "Yesterday, I ___ lunch at one o'clock.", o: ['ate', 'eat', 'eated', 'eating'], x: 'ماضي ‹eat› هو ‹ate›.' },
+  { u: 5, k: 'g', q: 'Yesterday, I ___ home at three thirty.', o: ['came', 'come', 'comed', 'comes'], x: 'ماضي ‹come› هو ‹came›.' },
+  { u: 5, k: 'g', q: 'Yesterday, I ___ my homework at eight thirty.', o: ['did', 'do', 'does', 'doed'], x: 'ماضي ‹do› هو ‹did›.' },
+  { u: 5, k: 'g', q: 'Yesterday, I ___ a bath at six thirty.', o: ['took', 'take', 'taked', 'takes'], x: 'ماضي ‹take› هو ‹took›.' },
+  { u: 5, k: 'g', q: 'Yesterday, I ___ to bed at nine thirty.', o: ['went', 'go', 'goed', 'goes'], x: 'ماضي ‹go› هو ‹went›.' },
+  { u: 5, k: 'g', q: 'I usually ___ to bed at nine thirty.', o: ['go', 'went', 'goes', 'going'], x: '‹usually› = عادةً، فنستخدم المضارع: ‹I go›.' },
+  { u: 5, k: 'g', q: 'Complete the answer: “Yes, I ___ breakfast this morning.”', o: ['ate', 'eat', 'eating', 'eaten'], x: '‹this morning› = صباح اليوم، وقد انتهى، فنستخدم الماضي ‹ate›.' },
+  { u: 5, k: 'g', q: 'Look at the picture. Choose the correct past tense verb: I ___ a rocket last week.', pic: '🚀', o: ['made', 'make', 'maked', 'making'], x: '‹last week› = الأسبوع الماضي، وماضي ‹make› هو ‹made›.' },
+  { u: 5, k: 'g', q: 'What time ___ you go to bed yesterday?', o: ['did', 'do', 'does', 'are'], x: '‹yesterday› = أمس، فنسأل بـ‹did›.' },
+  { u: 5, k: 'g', q: 'What time ___ you usually get up?', o: ['do', 'does', 'is', 'are'], x: 'للعادة مع ‹you› نسأل بـ‹do›.' },
+  { u: 5, k: 'g', q: 'Which sentence is about yesterday?', o: ["I went to bed at ten o'clock.", "I go to bed at ten o'clock.", 'I usually go to bed at ten.', "I'm going to bed now."], x: '‹went› ماضي ‹go›، فهذه الجملة عن الأمس.' },
+  { u: 5, k: 'c', q: 'Choose the right answer: “What time do you get up in the morning?”', o: ["I usually get up at six o'clock.", "Yesterday, I went to bed at ten o'clock.", "It's a whale.", 'I like football.'], x: 'السؤال عن وقت الاستيقاظ في العادة: ‹I usually get up at six o’clock.›' },
+  { u: 5, k: 'c', q: 'Choose the right answer: “What time did you go to bed yesterday?”', o: ["Yesterday, I went to bed at ten o'clock.", 'I usually go to bed at nine thirty.', 'I go by bus.', "I get up at six o'clock."], x: 'السؤال بـ‹did› عن الأمس، فالجواب بالماضي: ‹went›.' },
+  { u: 5, k: 'r', t: 'day', q: 'What time does he finish school?', o: ["at one o'clock", "at six o'clock", "at two o'clock", "at ten o'clock"], x: 'في القصيدة: ‹At one o’clock, I finish school.›' },
+  { u: 5, k: 'r', t: 'day', q: "What does he do at six o'clock?", o: ['He brushes his teeth.', 'He eats his lunch.', 'He rides the bus home.', 'He meets his friends.'], x: 'في القصيدة: ‹At six o’clock, I jump out of bed and brush my teeth.›' },
+  { u: 5, k: 'r', t: 'day', q: "What does he do at ten o'clock?", o: ['He jumps into bed.', 'He finishes school.', 'He eats his lunch.', 'He brushes his teeth.'], x: 'في القصيدة: ‹At ten o’clock, I jump into bed and dream a lot!›' },
+  { u: 5, k: 'r', t: 'market', q: 'Why does he have a tummyache?', o: ['He ate all the food.', 'He went to bed late.', "He didn't eat lunch.", 'He ran to the market.'], x: 'في النص: ‹But I ate it all. Now I have a tummyache!› = أكل كل الطعام.' },
+  { u: 5, k: 'r', t: 'market', q: 'Which day was market day?', o: ['Monday', 'Tuesday', 'Saturday', 'Friday'], x: 'في النص: ‹Monday morning was market day.›' },
+  { u: 5, k: 'r', t: 'camping', q: "What can't he find?", o: ['his keys', 'his socks', 'his books', 'his shoes'], x: 'في النص: ‹Oh! Where are his keys?› = أين مفاتيحه؟' },
+  { u: 5, k: 'r', t: 'camping', q: 'Who is coming to pick him up?', o: ['his cousins', 'his teacher', 'his sister', 'his dad'], x: 'في النص: ‹His cousins are coming to pick him up!›' },
+  { u: 5, k: 'p', q: 'Which word ends with “ng”?', o: ['ring', 'rock', 'ink', 'duck'], x: '‹ring› تنتهي بـ‹ng›. أما ‹rock› و‹duck› فتنتهيان بـ‹ck›، و‹ink› بـ‹nk›.' },
+  { u: 5, k: 'p', q: 'Choose the missing letters: clo _ _', pic: '🕰️', o: ['ck', 'ng', 'nk', 'sh'], x: '‹clock› ساعة، و‹ck› تُنطق «ك» واحدة.' },
+  { u: 5, k: 'p', q: 'Choose the missing letters: dri _ _', pic: '🥤', o: ['nk', 'ng', 'ck', 'sh'], x: '‹drink› مشروب، و‹nk› تُنطق «نك».' },
+  { u: 5, k: 'p', q: 'Which word begins with “ph”, which sounds like “f”?', o: ['phone', 'ship', 'cheese', 'whale'], x: '‹ph› تُنطق «ف»: ‹phone›.' },
+  { u: 5, k: 'p', q: 'Which word begins with “sh”?', o: ['ship', 'chocolate', 'phone', 'whistle'], x: '‹ship› تبدأ بـ‹sh› وتُنطق «ش».' },
+  { u: 5, k: 'p', q: 'Choose the missing letters: _ _ ale', pic: '🐋', o: ['wh', 'sh', 'ch', 'ph'], x: '‹whale› حوت، و‹wh› تُنطق «و».' },
+  { u: 5, k: 'l', say: "It's seven thirty.", q: 'Listen and choose the time you hear.', o: ['7:30', '7:00', '3:30', '11:30'], x: 'سمعت ‹seven thirty› = 7:30.' },
+  { u: 5, k: 'l', say: 'Yesterday, I came home at three thirty.', q: 'Listen. When did she come home yesterday?', o: ['at three thirty', "at three o'clock", 'at one thirty', "at ten o'clock"], x: 'سمعت ‹at three thirty› = الساعة الثالثة والنصف.' },
+  { u: 5, k: 'l', say: "I usually get up at six o'clock.", q: 'Listen. What time does she usually get up?', o: ['6:00', '7:00', '8:00', '9:30'], x: 'سمعت ‹I usually get up at six o’clock.› = أستيقظ عادةً الساعة 6:00.' },
+
+  // ---------- Unit 6: Jobs ----------
+  { u: 6, k: 'v', q: 'He designs buildings. He is an ___.', o: ['architect', 'astronaut', 'pilot', 'reporter'], x: '‹architect› مهندس معماري، يصمم المباني ‹designs buildings›.' },
+  { u: 6, k: 'v', q: 'He puts out fires. He is a ___.', o: ['firefighter', 'teacher', 'lawyer', 'pilot'], x: '‹firefighter› رجل الإطفاء، يطفئ الحرائق ‹puts out fires›.' },
+  { u: 6, k: 'v', q: 'A pilot flies airplanes and works in an ___.', o: ['airport', 'hospital', 'office', 'restaurant'], x: 'الطيار يعمل في المطار ‹airport›.' },
+  { u: 6, k: 'v', q: 'A cook cooks food. He works in a ___.', o: ['restaurant', 'hospital', 'laboratory', 'airport'], x: 'الطباخ يعمل في المطعم ‹restaurant›.' },
+  { u: 6, k: 'v', q: 'A scientist studies things. He works in a ___.', o: ['laboratory', 'restaurant', 'airport', 'train station'], x: 'العالِم يعمل في المختبر ‹laboratory›.' },
+  { u: 6, k: 'v', q: 'A doctor helps sick people and works in a ___.', o: ['hospital', 'restaurant', 'airport', 'farm'], x: 'الطبيب يعمل في المستشفى ‹hospital›.' },
+  { u: 6, k: 'v', q: 'What does he do?', pic: '👨‍🚀', o: ["He's an astronaut.", "He's a pilot.", "He's a diver.", "He's a reporter."], x: '👨‍🚀 = ‹astronaut› رائد فضاء.' },
+  { u: 6, k: 'v', q: 'What does he do?', pic: '👨‍✈️', o: ["He's a pilot.", "He's an astronaut.", "He's a firefighter.", "He's a cook."], x: '👨‍✈️ = ‹pilot› طيار.' },
+  { u: 6, k: 'v', q: 'What does she do?', pic: '👩‍🏫', o: ["She's a teacher.", "She's a pilot.", "She's a cook.", "She's a diver."], x: '👩‍🏫 = ‹teacher› معلمة.' },
+  { u: 6, k: 'v', q: 'Who uses this?', pic: '🤿', o: ['a diver', 'a pilot', 'a lawyer', 'a teacher'], x: '🤿 قناع الغوص، يستخدمه الغواص ‹diver›.' },
+  { u: 6, k: 'v', q: 'Which picture shows a firefighter?', o: ['pic:👨‍🚒', 'pic:👨‍✈️', 'pic:👨‍🍳', 'pic:👨‍🚀'], x: '‹firefighter› رجل الإطفاء 👨‍🚒.' },
+  { u: 6, k: 'v', q: 'The man in the picture cooks food in a restaurant. Who is he?', pic: '👨‍🍳', o: ['a cook', 'a doctor', 'a teacher', 'a pilot'], x: '👨‍🍳 = ‹a cook› طباخ.' },
+  { u: 6, k: 'v', q: 'How do we write the number “nine hundred”?', o: ['900', '90', '9000', '19'], x: '‹nine hundred› = 900. أما ‹ninety› فهي 90.' },
+  { u: 6, k: 'v', q: 'How do we write “two hundred fifty”?', o: ['250', '215', '2050', '205'], x: '‹two hundred› = 200، و‹fifty› = 50، فيكون العدد 250.' },
+  { u: 6, k: 'v', q: 'Which number is “seven hundred eighty”?', o: ['780', '718', '7080', '870'], x: '‹seven hundred› = 700، و‹eighty› = 80، فيكون العدد 780.' },
+  { u: 6, k: 'v', q: 'Ten, twenty, thirty, ___, fifty', o: ['forty', 'fourteen', 'fourty', 'four'], x: '40 = ‹forty›، وتُكتب بلا ‹u›.' },
+  { u: 6, k: 'v', q: 'Look at the card. How do we say this number?', pic: 'card:1000', o: ['one thousand', 'one hundred', 'ten hundred', 'one million'], x: '1000 = ‹one thousand› ألف.' },
+  { u: 6, k: 'g', q: "She's ___ engineer.", o: ['an', 'a', 'am', 'and'], x: '‹engineer› تبدأ بصوت حرف علة، فنقول ‹an engineer›.' },
+  { u: 6, k: 'g', q: "He's ___ pilot.", o: ['a', 'an', 'am', 'and'], x: '‹pilot› لا تبدأ بصوت حرف علة، فنقول ‹a pilot›.' },
+  { u: 6, k: 'g', q: 'What ___ your dad do?', o: ['does', 'do', 'is', 'are'], x: '‹your dad› = هو، فنسأل بـ‹does›.' },
+  { u: 6, k: 'g', q: 'Where ___ he work? In a hospital.', o: ['does', 'do', 'is', 'are'], x: 'مع ‹he› نسأل بـ‹does›.' },
+  { u: 6, k: 'g', q: "What ___ they do? They're the cooks.", o: ['do', 'does', 'is', 'are'], x: 'مع ‹they› نسأل بـ‹do›.' },
+  { u: 6, k: 'g', q: '___ puts out fires? A firefighter.', o: ['Who', 'What', 'Where', 'When'], x: '‹Who› = مَن؟ نسأل بها عن الأشخاص.' },
+  { u: 6, k: 'g', q: '___ does he work? In a space station.', o: ['Where', 'Who', 'What', 'How old'], x: '‹Where› = أين؟ والجواب مكان.' },
+  { u: 6, k: 'g', q: "___ are they? They're Ali and Omar.", o: ['Who', 'Where', 'What', 'How'], x: '‹Who› = مَن؟ والجواب أسماء أشخاص.' },
+  { u: 6, k: 'g', q: 'When I grow up, I ___ to be a doctor.', o: ['want', 'wants', 'wanting', 'to want'], x: 'مع ‹I› يبقى الفعل كما هو: ‹I want›.' },
+  { u: 6, k: 'g', q: 'When I ___ up, I want to be a writer.', o: ['grow', 'grows', 'growing', 'to grow'], x: '‹When I grow up› = عندما أكبر.' },
+  { u: 6, k: 'g', q: 'Who flies planes? Choose the correct answer.', o: ['A pilot flies planes.', 'A pilot fly planes.', 'A pilot flying planes.', 'A pilot are flies planes.'], x: 'مع الاسم المفرد (هو) نضيف ‹s›: ‹A pilot flies›.' },
+  { u: 6, k: 'p', q: 'Which word has a silent “k”?', o: ['knife', 'cook', 'bake', 'duck'], x: 'في ‹knife› لا نَنطق ‹k›، فنقول «نايف».' },
+  { u: 6, k: 'p', q: 'Which letters are silent in “night”?', o: ['gh', 'ni', 'ht', 'ng'], x: 'في ‹night› الحرفان ‹gh› صامتان، فنقول «نايت».' },
+  { u: 6, k: 'p', q: 'Which word has a silent “g”?', o: ['sign', 'goat', 'bag', 'game'], x: 'في ‹sign› حرف ‹g› صامت، فنقول «ساين».' },
+  { u: 6, k: 'p', q: 'Which word has the /iz/ sound at the end?', o: ['washes', 'walks', 'sleeps', 'plays'], x: 'بعد ‹sh› و‹ch› تُنطق ‹es› «إز»: ‹washes›.' },
+  { u: 6, k: 'p', q: 'Which word ends with an /s/ sound?', o: ['walks', 'plays', 'reads', 'goes'], x: '‹walks› تنتهي بصوت «س»، أما ‹plays› و‹reads› و‹goes› فتنتهي بصوت «ز».' },
+  { u: 6, k: 'p', q: 'Which word ends with a /z/ sound?', o: ['plays', 'walks', 'eats', 'sleeps'], x: '‹plays› تنتهي بصوت «ز»، أما ‹walks› و‹eats› و‹sleeps› فتنتهي بصوت «س».' },
+  { u: 6, k: 'p', q: 'Choose the missing letters: _ _ ife', pic: '🔪', o: ['kn', 'gn', 'wh', 'gh'], x: '‹knife› سكين، وحرف ‹k› فيها صامت.' },
+  { u: 6, k: 'p', q: 'Choose the missing letters: li _ _ t', pic: '💡', o: ['gh', 'kn', 'ng', 'ck'], x: '‹light› ضوء، والحرفان ‹gh› صامتان.' },
+  { u: 6, k: 'r', t: 'diary', q: 'Where did he go after the game?', o: ['to the hospital', 'to the station', 'to school', 'to a restaurant'], x: 'في النص: ‹After the game, I went to the hospital.›' },
+  { u: 6, k: 'r', t: 'diary', q: 'What will he write to the doctor?', o: ['a thank-you note', 'a story', 'a diary', 'a menu'], x: 'في النص: ‹I will write him a thank-you note.›' },
+  { u: 6, k: 'r', t: 'diary', q: 'What did he twist?', o: ['his wrist', 'his knee', 'his foot', 'his head'], x: 'في النص: ‹I twisted my wrist and injured my knee.› أي لوى معصمه وجرح ركبته.' },
+  { u: 6, k: 'r', t: 'diary', q: 'What does he want to be in the future?', o: ['a doctor or a basketball player', 'a pilot or a cook', 'a teacher', 'an astronaut'], x: 'في النص: ‹I want to be a doctor or a basketball player in the future.›' },
+  { u: 6, k: 'r', t: 'crew', q: 'Where does Faisal work?', o: ['in the space hospital', 'in the city hospital', 'in the train station', 'in a restaurant'], x: 'في النص: ‹In the city hospital? No, in the space hospital.›' },
+  { u: 6, k: 'r', t: 'crew', q: 'What does Abdullah do?', o: ["He's the pilot.", "He's a doctor.", "He's a cook.", "He's a teacher."], x: 'في النص: ‹What does he do? He’s the pilot.›' },
+  { u: 6, k: 'c', q: 'Choose the right answer: “What does your mom do?”', o: ["She's a teacher.", "He's a pilot.", 'Her name is Fatima.', "She's ten years old."], x: '‹What does your mom do?› = ماذا تعمل أمك؟ والجواب مهنتها.' },
+  { u: 6, k: 'c', q: 'Choose the right answer: “What’s your dad’s name?”', o: ["My dad's name is Omar.", "He's a pilot.", 'He works in an airport.', "He's tall."], x: 'السؤال عن الاسم: ‹My dad’s name is Omar.›' },
+  { u: 6, k: 'l', say: 'When I grow up, I want to be a baker.', q: 'Listen. What does she want to be?', o: ['a baker', 'a writer', 'a designer', 'a doctor'], x: 'سمعت ‹I want to be a baker.› = أريد أن أصبح خبازًا.' },
+  { u: 6, k: 'l', say: 'architect', q: 'Listen and choose the word you hear.', o: ['architect', 'astronaut', 'engineer', 'firefighter'], x: 'سمعت ‹architect› = مهندس معماري.' },
+  { u: 6, k: 'l', say: 'nine hundred', q: 'Listen and choose the number you hear.', o: ['900', '90', '19', '9000'], x: 'سمعت ‹nine hundred› = 900.' },
+];
+
+/* Drawings: Robo the robot teacher (Hamed's Arabic voice), Ollie the bird (Ollie's English voice),
+   the people in the book's talks, and pictures for words that have no emoji. */
+const ROBO = cls => `<svg class="robo ${cls || ''}" viewBox="0 0 100 112" aria-hidden="true">
+<line x1="50" y1="9" x2="50" y2="22" stroke="#5b4bdb" stroke-width="4" stroke-linecap="round"/><circle class="ant" cx="50" cy="8" r="6" fill="#ff8a3d"/>
+<rect x="12" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/><rect x="79" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/>
+<rect x="17" y="20" width="66" height="52" rx="20" fill="#d7ecff" stroke="#5b4bdb" stroke-width="3"/>
+<rect x="25" y="29" width="50" height="34" rx="13" fill="#23214a"/>
+<g class="eyes"><ellipse cx="39" cy="43" rx="5" ry="6" fill="#7df9ff"/><ellipse cx="61" cy="43" rx="5" ry="6" fill="#7df9ff"/><circle cx="40.5" cy="41" r="1.8" fill="#fff"/><circle cx="62.5" cy="41" r="1.8" fill="#fff"/></g>
+<circle cx="31" cy="54" r="3" fill="#ff7aa8" opacity=".7"/><circle cx="69" cy="54" r="3" fill="#ff7aa8" opacity=".7"/>
+<rect class="mouth" x="43" y="53" width="14" height="5" rx="2.5" fill="#7df9ff"/>
+<path d="M30 80 16 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/><path d="M70 80 84 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="14" cy="96" r="6" fill="#5b4bdb"/><circle cx="86" cy="96" r="6" fill="#5b4bdb"/>
+<rect x="27" y="74" width="46" height="32" rx="13" fill="#7c6cf2" stroke="#5b4bdb" stroke-width="3"/>
+<path d="M50 96l-7-7a4.5 4.5 0 0 1 7-5.5a4.5 4.5 0 0 1 7 5.5z" fill="#ffc93c"/>
+</svg>`;
+const OLLIE = cls => `<svg class="ollie ${cls || ''}" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 15c-1-6 3-10 8-9-3 2-4 5-3 8z" fill="#F29E1F"/><path d="M33 13c2-5 7-6 10-4-3 1-5 3-6 6z" fill="#F29E1F"/><ellipse cx="31" cy="37" rx="22" ry="20" fill="#FFC23B"/><ellipse cx="33" cy="44" rx="13" ry="10" fill="#FFE7A3"/><path d="M11 36c-6 1-9 6-9 10 6 1 12-2 15-6z" fill="#F29E1F"/><path d="M18 37c3 9 14 12 19 7-4-2-11-9-19-7z" fill="#E8901A"/><circle cx="40" cy="29" r="5" fill="#1A2A3A"/><circle cx="41.8" cy="27.2" r="1.7" fill="#fff"/><path d="M50 31l11 3.5L50 38z" fill="#F0702A"/><circle cx="45" cy="38" r="3.2" fill="#FF8A80" opacity=".55"/><path d="M26 56v5M34 56v5" stroke="#F0702A" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+
+// the people who talk in the book (unknown names get their first letter)
+const PEOPLE = { Jack: '👦🏼', Hashim: '👦🏽', Kim: '👧🏻', Ken: '👦🏻', Steve: '👱‍♂️', Noura: '👧🏽', Saeed: '👦🏽', Omar: '👨🏽', Abdullah: '👨🏽‍✈️', Faisal: '👨🏽‍⚕️',
+  Ali: '👨🏽‍🍳', Joe: '👦🏼', Robot: '🤖', Teacher: '🧑‍🏫', Fatima: '👩🏽', Jimmy: '👦🏻', Badr: '👦🏽', Sara: '👧🏽',
+  Horse: '🐴', Bird: '🐦', Turtle: '🐢', Mom: '👩🏽', Dad: '👨🏽' };
+
+// pictures for words with no emoji (64-unit boxes)
+const ART = {
+  walrus: '<svg viewBox="0 0 64 64"><ellipse cx="36" cy="46" rx="24" ry="13" fill="#a5714a"/><path d="M46 56c5 3 12 2 15-3" stroke="#8b5a36" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="24" cy="30" r="15" fill="#b98258"/><ellipse cx="23" cy="37" rx="10" ry="6.5" fill="#dcae84"/><path d="M18 40l-1.5 13M28 40l1.5 13" stroke="#fffdf5" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="26" r="2.4" fill="#2b1d12"/><circle cx="29" cy="26" r="2.4" fill="#2b1d12"/><ellipse cx="23" cy="33" rx="2.6" ry="1.8" fill="#5a3a22"/><g stroke="#5a3a22" stroke-width="1.1" stroke-linecap="round"><path d="M15 37h-7M15 39.5l-6 2M31 37h7M31 39.5l6 2"/></g></svg>',
+  seahorse: '<svg viewBox="0 0 64 64"><path d="M34 8c7 0 11 5 10 11-1 4-4 6-3 9 6 4 7 13 3 20-3 6-11 9-14 4-2-4 2-6 5-6 4-1 5-6 2-9l-7-5c-5-4-5-11-1-15-5 0-9-1-10-4-1-3 3-4 6-3 2 1 5 1 9-2z" fill="#ff9f43"/><path d="M20 12c-6-1-10 1-12 3" stroke="#ff9f43" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="35" cy="15" r="2.6" fill="#2b2b2b"/><circle cx="36" cy="14" r=".9" fill="#fff"/><g stroke="#ffd29d" stroke-width="2.4" stroke-linecap="round"><path d="M41 30l5-2M43 36h5M42 42l5 2"/></g><path d="M30 8l2-5 3 4 3-4 2 6" fill="#ff7f50"/><path d="M27 31c-5 1-8 4-8 8 4 0 7-2 9-5z" fill="#ffbe76"/></svg>',
+  starfish: '<svg viewBox="0 0 64 64"><path d="M32 5l8 17 19 3-14 13 4 19-17-10-17 10 4-19L5 25l19-3z" fill="#ff8a65" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="29" r="2.4" fill="#3a1f12"/><circle cx="37" cy="29" r="2.4" fill="#3a1f12"/><path d="M27 36q5 4 10 0" stroke="#3a1f12" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#ffd2c2"><circle cx="32" cy="15" r="1.6"/><circle cx="48" cy="27" r="1.6"/><circle cx="16" cy="27" r="1.6"/><circle cx="42" cy="47" r="1.6"/><circle cx="22" cy="47" r="1.6"/></g></svg>',
+  eel: '<svg viewBox="0 0 64 64"><path d="M5 42c8-11 15 7 23-4s14-15 22-7c4 4 6 5 9 3" stroke="#5f7f33" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M5 42c8-11 15 7 23-4s14-15 22-7c4 4 6 5 9 3" stroke="#b5d17a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 6"/><circle cx="56" cy="33" r="2.2" fill="#1d2a10"/><path d="M57 38l4 1" stroke="#1d2a10" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  seagull: '<svg viewBox="0 0 64 64"><path d="M3 27c10-9 21-7 29 4 8-11 19-13 29-4-10 0-18 4-24 12h-10C21 31 13 27 3 27z" fill="#9aa5b1"/><path d="M3 27c3-2 5-2 7-2M61 27c-3-2-5-2-7-2" stroke="#4a5560" stroke-width="3" stroke-linecap="round"/><ellipse cx="31" cy="40" rx="13" ry="8.5" fill="#fff" stroke="#c9d1d9" stroke-width="1.5"/><circle cx="41" cy="32" r="6.5" fill="#fff" stroke="#c9d1d9" stroke-width="1.5"/><circle cx="43" cy="31" r="1.7" fill="#222"/><path d="M46.5 33l9 2-9 2.5z" fill="#ffc93c"/><path d="M27 48v7M34 48v7" stroke="#ffb142" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  jellyfish: '<svg viewBox="0 0 64 64"><g stroke="#f8a5c2" stroke-width="3" fill="none" stroke-linecap="round"><path d="M16 31c0 8 4 10 0 18M24 31c-2 8 4 12 0 22M32 31c0 8 4 12 0 23M40 31c-2 8 4 12 0 22M48 31c0 8 4 10 0 18"/></g><path d="M9 31C9 15 21 6 32 6s23 9 23 25z" fill="#f78fb3"/><path d="M9 31h46" stroke="#e05297" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="15" rx="5" ry="3" fill="#fff" opacity=".4"/><circle cx="25" cy="21" r="2.3" fill="#3b1530"/><circle cx="39" cy="21" r="2.3" fill="#3b1530"/><path d="M27 26q5 4 10 0" stroke="#3b1530" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  vacuum: '<svg viewBox="0 0 64 64"><path d="M34 42C22 42 16 32 19 16" stroke="#7f8c8d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M19 16 13 55" stroke="#95a5a6" stroke-width="3.4" stroke-linecap="round"/><rect x="4" y="54" width="18" height="6" rx="3" fill="#555"/><rect x="30" y="34" width="28" height="19" rx="9.5" fill="#9b59b6"/><rect x="36" y="38" width="12" height="5" rx="2.5" fill="#d7b6e8"/><circle cx="37" cy="55" r="5" fill="#333"/><circle cx="52" cy="55" r="5" fill="#333"/></svg>',
+  whistle: '<svg viewBox="0 0 64 64"><path d="M6 28h32a15 15 0 1 1-15 15H6z" fill="#ffb400"/><circle cx="38" cy="43" r="7" fill="#fff3c4"/><rect x="6" y="24" width="9" height="9" rx="2" fill="#e09400"/><path d="M48 18c4 1 7 4 8 8M52 12c5 2 8 6 9 11" stroke="#e09400" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  knob: '<svg viewBox="0 0 64 64"><rect x="9" y="3" width="46" height="59" rx="5" fill="#c58b4b"/><rect x="15" y="9" width="34" height="18" rx="3" fill="#b57a3d"/><rect x="15" y="33" width="34" height="23" rx="3" fill="#b57a3d"/><circle cx="43" cy="38" r="8" fill="#ffd34d" stroke="#d4a017" stroke-width="3"/><circle cx="40" cy="35" r="2" fill="#fff6cf"/></svg>',
+  bungee: '<svg viewBox="0 0 64 64"><path d="M4 6h56" stroke="#7f8c8d" stroke-width="4" stroke-linecap="round"/><path d="M32 6c-6 5 6 9 0 14s6 9 0 14" stroke="#2ecc71" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 34l-5 8M32 34l5 8" stroke="#34495e" stroke-width="3.5" stroke-linecap="round"/><rect x="27" y="40" width="10" height="13" rx="4" fill="#e74c3c"/><path d="M27 47l-7 5M37 47l7 5" stroke="#f5c6a5" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="57" r="5.5" fill="#f5c6a5"/></svg>',
+  hangglider: '<svg viewBox="0 0 64 64"><path d="M4 26 32 8l28 18z" fill="#ff6b6b"/><path d="M18 17 32 8l14 9z" fill="#ffd93d"/><path d="M32 8v20M18 26l14 10 14-10" stroke="#555" stroke-width="1.6" fill="none"/><circle cx="32" cy="36" r="4" fill="#f5c6a5"/><rect x="25" y="39" width="14" height="6" rx="3" fill="#4d96ff"/><path d="M6 54c8-4 14 2 22-2s14-4 30 1" stroke="#8ccf7e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+  polar: '<svg viewBox="0 0 64 64"><circle cx="16" cy="16" r="7" fill="#f4f7fb" stroke="#c9d6e3" stroke-width="2"/><circle cx="48" cy="16" r="7" fill="#f4f7fb" stroke="#c9d6e3" stroke-width="2"/><circle cx="32" cy="34" r="23" fill="#fbfdff" stroke="#c9d6e3" stroke-width="2"/><ellipse cx="32" cy="43" rx="10" ry="8" fill="#eef3f8"/><circle cx="24" cy="30" r="2.6" fill="#1d2733"/><circle cx="40" cy="30" r="2.6" fill="#1d2733"/><ellipse cx="32" cy="39" rx="4" ry="3" fill="#1d2733"/><path d="M28 46q4 3 8 0" stroke="#1d2733" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  tape: '<svg viewBox="0 0 64 64"><path d="M44 40h16v8H40z" fill="#e8d9a8" stroke="#c9b67a" stroke-width="1.5"/><circle cx="28" cy="34" r="22" fill="#e8d9a8" stroke="#c9b67a" stroke-width="2"/><circle cx="28" cy="34" r="15" fill="#d9c58a"/><circle cx="28" cy="34" r="11" fill="#fff" stroke="#b9a466" stroke-width="2"/><path d="M14 24a17 17 0 0 1 10-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>',
+  swing: '<svg viewBox="0 0 64 64"><path d="M10 58 16 8M54 58 48 8" stroke="#8d6e63" stroke-width="4.5" stroke-linecap="round"/><path d="M8 9h48" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/><path d="M25 10l-2 32M39 10l2 32" stroke="#7f8c8d" stroke-width="2"/><rect x="18" y="41" width="28" height="6" rx="3" fill="#e67e22"/><path d="M4 60h56" stroke="#8ccf7e" stroke-width="4" stroke-linecap="round"/></svg>',
+  rug: '<svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="3" fill="#c0392b"/><rect x="16" y="18" width="32" height="28" rx="2" fill="none" stroke="#f5cba7" stroke-width="2.5"/><path d="M32 22l8 10-8 10-8-10z" fill="#f5cba7"/><g stroke="#e8b48f" stroke-width="2"><path d="M14 12V6M20 12V6M26 12V6M32 12V6M38 12V6M44 12V6M50 12V6M14 52v6M20 52v6M26 52v6M32 52v6M38 52v6M44 52v6M50 52v6"/></g></svg>',
+  pottery: '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="56" rx="24" ry="5" fill="#8d6e63"/><path d="M22 12h20c-2 5-2 7 3 12 7 7 5 22-13 26-18-4-20-19-13-26 5-5 5-7 3-12z" fill="#d35400"/><path d="M20 30c8 3 16 3 24 0" stroke="#f0b27a" stroke-width="3" fill="none"/><ellipse cx="32" cy="12" rx="10" ry="3" fill="#a04000"/></svg>',
+};
+// a picture: an emoji, a number (shown in a badge) or svg:name
+function pic(p) {
+  if (!p) return '';
+  if (p.startsWith('svg:')) return ART[p.slice(4)] || '';
+  if (/^[\dA-Za-z:.,+\- ]+$/.test(p)) return `<span class="numpic">${esc(p)}</span>`;
+  return esc(p);
+}
+
+/* اختبار We Can! 3: a test that looks and works like the school's online test. Twenty questions are drawn from the
+   chosen units of BANK (bank.js), spread over the units and the skills, the least seen first; the choices are shuffled
+   and lettered أ ب ج د. A countdown runs while the page is open, answers can change until the test is handed in, and
+   the result shows the mark, the units and skills, every question corrected with its reason, and a round to practise
+   the mistakes. Progress is kept in this browser under KEY.
+   Voices: Hamed's few remarks are we-can-3-test/voices/<id>.mp3 (manifest.json); a listening question plays Ollie's
+   clip ollie/voices/<sha1 of the line, 12 letters>.mp3. Never the device's own voice. */
+const KEY = 'rakan-wecan3-test-v1';
+const N = 20;
+const LET = ['أ', 'ب', 'ج', 'د'];
+const ALL = [1, 2, 3, 4, 5, 6];
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ar = s => esc(s).replace(/‹([^›]*)›/g, '<bdi class="en">$1</bdi>');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pick = a => a[Math.random() * a.length | 0];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
+
+// every question gets a lasting id from its content
+BANK.forEach(b => { b.id = fnv([b.u, b.q, b.o[0], b.t || '', b.say || '', b.pic || ''].join('|')); });
+const QB = Object.fromEntries(BANK.map(b => [b.id, b]));
+
+/* ---------- saved state ---------- */
+const DEF = () => ({ set: { units: ALL.slice(), mins: 30, listen: true, sound: true }, seen: {}, hist: [], cur: null, last: null });
+let ST = load();
+function load() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  s = Object.assign(DEF(), s && s.set ? s : {});
+  s.set = Object.assign(DEF().set, s.set);
+  s.set.units = (s.set.units || []).filter(u => ALL.includes(u));
+  if (!s.set.units.length) s.set.units = ALL.slice();
+  const ok = t => t && Array.isArray(t.qs) && t.qs.length && t.qs.every(q => QB[q.id] && Array.isArray(q.o) && q.o.length === 4);
+  if (!ok(s.cur)) s.cur = null;
+  if (!ok(s.last)) s.last = null;
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+
+/* ---------- SHA-1, to find a listening line's clip ---------- */
+const rol = (v, s) => (v << s) | (v >>> (32 - s));
+function sha1(str) {
+  const b = new TextEncoder().encode(str), n = b.length, blocks = ((n + 8) >> 6) + 1, w = new Int32Array(blocks * 16), x = new Int32Array(80);
+  for (let i = 0; i < n; i++) w[i >> 2] |= b[i] << (24 - (i % 4) * 8);
+  w[n >> 2] |= 0x80 << (24 - (n % 4) * 8);
+  w[blocks * 16 - 1] = n * 8;
+  let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+  for (let i = 0; i < w.length; i += 16) {
+    let a = h0, bb = h1, c = h2, d = h3, e = h4;
+    for (let t = 0; t < 80; t++) {
+      x[t] = t < 16 ? w[i + t] : rol(x[t - 3] ^ x[t - 8] ^ x[t - 14] ^ x[t - 16], 1);
+      const f = t < 20 ? (bb & c) | (~bb & d) : t < 40 ? bb ^ c ^ d : t < 60 ? (bb & c) | (bb & d) | (c & d) : bb ^ c ^ d;
+      const k = t < 20 ? 0x5A827999 : t < 40 ? 0x6ED9EBA1 : t < 60 ? 0x8F1BBCDC : 0xCA62C1D6;
+      const tmp = (rol(a, 5) + f + e + k + x[t]) | 0;
+      e = d; d = c; c = rol(bb, 30); bb = a; a = tmp;
+    }
+    h0 = (h0 + a) | 0; h1 = (h1 + bb) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+  }
+  return [h0, h1, h2, h3, h4].map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const clipUrl = text => 'ollie/voices/' + sha1(text).slice(0, 12) + '.mp3';
+
+/* ---------- voices (Web Audio, so they play on iPhone and iPad after the first tap) ---------- */
+const VO = {
+  dir: 'we-can-3-test/voices', ctx: null, man: null, bufs: {}, src: null, tok: 0, ready: null,
+  start() {
+    if (this.ready) return this.ready;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    if (!this.ctx || location.protocol === 'file:') return this.ready = Promise.resolve();
+    return this.ready = fetch(this.dir + '/manifest.json').then(r => r.json())
+      .then(m => { this.man = {}; m.lines.forEach(l => { this.man[l.id] = this.dir + '/' + l.file; }); })
+      .catch(e => console.warn('voices not loaded', e));
+  },
+  load(url) {
+    if (!this.ctx || location.protocol === 'file:') return Promise.resolve(null);
+    if (!this.bufs[url]) this.bufs[url] = fetch(url).then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && new Promise(res => {
+      try { const d = this.ctx.decodeAudioData(ab, res, () => res(null)); if (d && d.catch) d.catch(() => res(null)); } catch (e) { res(null); }
+    })).catch(() => null);
+    return this.bufs[url];
+  },
+  stop() { this.tok++; if (this.src) { try { this.src.onended = null; this.src.stop(); } catch (e) {} this.src = null; } $$('.listen.on').forEach(b => b.classList.remove('on')); },
+  // plays one clip; done() is called when it ends (or at once when there is no clip)
+  async play(url, done) {
+    this.stop(); const tok = this.tok;
+    await this.start();
+    const b = await this.load(url);
+    if (tok !== this.tok) return;
+    if (!b) { if (done) setTimeout(done, 400); return; }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination);
+    s.onended = () => { if (this.src === s) this.src = null; if (done) done(); };
+    this.src = s; s.start();
+  },
+  say(id) { if (!ST.set.sound) return; this.start().then(() => { if (this.man && this.man[id]) this.play(this.man[id]); }); },
+  en(text, done) { return this.play(clipUrl(text), done); },
+};
+
+// the iPhone/iPad silent switch mutes Web Audio: ask for media playback and keep a silent sound playing after the first tap
+const UNMUTE = { a: null,
+  url() { const sr = 8000, n = sr, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); },
+  go() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (document.hidden) return;
+    try { if (!this.a) { const a = document.createElement('audio'); a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny'); a.loop = true; a.preload = 'auto'; a.src = this.url(); this.a = a; }
+      if (this.a.paused) { const p = this.a.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} },
+};
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { UNMUTE.go(); VO.start(); if (VO.ctx && VO.ctx.state === 'suspended') VO.ctx.resume(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (UNMUTE.a) { if (document.hidden) UNMUTE.a.pause(); else UNMUTE.go(); }
+  if (document.hidden) { VO.stop(); save(); }
+});
+
+// sound effects: short bursts of filtered noise only, never notes or tunes (no music)
+const SFX = { noise: null,
+  burst(at, dur, type, freq, q, vol, to) { const c = VO.ctx;
+    if (!this.noise) { const n = c.createBuffer(1, c.sampleRate * .6 | 0, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = n; }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; f.type = type; f.frequency.setValueAtTime(freq, at); f.Q.value = q;
+    if (to) f.frequency.exponentialRampToValueAtTime(to, at + dur);
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(at, Math.random() * .3); s.stop(at + dur + .03); },
+  play(kind) { if (!ST.set.sound) return; try { const c = VO.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime + .01, B = this.burst.bind(this);
+    switch (kind) {
+      case 'tick': B(t, .03, 'highpass', 3000, 1, .3); break;
+      case 'ok': B(t, .045, 'bandpass', 1500, 1.4, .7); B(t + .08, .07, 'bandpass', 2300, 1.4, .6); break;
+      case 'no': B(t, .2, 'lowpass', 240, .7, 1.4); break;
+      case 'pop': B(t, .08, 'bandpass', 800, 1.6, 1.2); break;
+      case 'whoosh': B(t, .4, 'bandpass', 300, 1.2, .8, 2400); break;
+      case 'win': for (let k = 0; k < 16; k++) B(t + k * .05 + Math.random() * .03, .05, 'bandpass', 1200 + Math.random() * 1800, 1, .4); break;
+    } } catch (e) {} },
+};
+const sfx = k => SFX.play(k);
+
+// confetti on the canvas over the page
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX = { c: null, x: null, p: [], raf: 0,
+  init() { if (this.x) return; this.c = document.getElementById('fx'); if (!this.c) return; this.x = this.c.getContext('2d'); const rs = () => { const d = Math.min(2, window.devicePixelRatio || 1); this.c.width = innerWidth * d; this.c.height = innerHeight * d; this.x.setTransform(d, 0, 0, d, 0, 0); }; rs(); addEventListener('resize', rs); },
+  confetti() { this.init(); if (REDUCED || !this.x) return; const cols = ['#ffd95a', '#ff8a80', '#8fe3ff', '#b8f28c', '#c9a8ff', '#ffb86b'];
+    for (let i = 0; i < 120; i++) this.p.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .4, vx: (Math.random() - .5) * 160, vy: 80 + Math.random() * 160, g: 120, life: 0, max: 2.6 + Math.random(), r: 4 + Math.random() * 5, col: pick(cols), rot: Math.random() * 6, vr: (Math.random() - .5) * 8 });
+    this.run(); },
+  run() { if (this.raf) return; let last = performance.now();
+    const step = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; const x = this.x; x.clearRect(0, 0, innerWidth, innerHeight);
+      this.p = this.p.filter(q => (q.life += dt) < q.max);
+      for (const q of this.p) { q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt; x.globalAlpha = Math.max(0, Math.min(1, (1 - q.life / q.max) * 1.4)); x.fillStyle = q.col;
+        x.save(); x.translate(q.x, q.y); x.rotate(q.rot); x.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); x.restore(); }
+      x.globalAlpha = 1; if (this.p.length) this.raf = requestAnimationFrame(step); else { this.raf = 0; x.clearRect(0, 0, innerWidth, innerHeight); } };
+    this.raf = requestAnimationFrame(step); },
+};
+
+/* ---------- small helpers ---------- */
+let toastT = 0;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600); }
+function dialog({ ic, title, text, html, buttons, keep }) {
+  const d = $('#dlg');
+  d.innerHTML = `<div class="dl" role="dialog" aria-modal="true">${ic ? `<div class="ic">${ic}</div>` : ''}${title ? `<h3>${title}</h3>` : ''}${text ? `<p>${text}</p>` : ''}${html || ''}
+    <div class="bs">${buttons.map((b, i) => `<button class="btn ${b.c || ''}" data-b="${i}">${b.t}</button>`).join('')}</div></div>`;
+  d.hidden = false;
+  d.onclick = e => {
+    const bt = e.target.closest('[data-b]');
+    if (bt) { d.hidden = true; const f = buttons[+bt.dataset.b].f; if (f) f(); }
+    else if (e.target === d && !keep) d.hidden = true;
+  };
+}
+const closeDialog = () => { $('#dlg').hidden = true; };
+const two = n => String(n).padStart(2, '0');
+const clock = s => `${two(Math.floor(s / 60))}:${two(s % 60)}`;
+const DATE = (() => { try { return new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return null; } })();
+const fdate = t => DATE ? DATE.format(new Date(t)) : new Date(t).toLocaleDateString();
+const dshort = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
+const qCount = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n <= 10 ? `${n} أسئلة` : `${n} سؤالًا`;
+function unitsLabel(us) {
+  const u = us.slice().sort((a, b) => a - b);
+  if (u.length === 6) return 'كل الوحدات من 1 إلى 6';
+  if (u.length === 1) return `الوحدة ${u[0]}: ${UNITS[u[0]].ar}`;
+  return 'الوحدات: ' + u.join('، ');
+}
+
+/* ---------- pictures ---------- */
+function clockSVG(h, m) {
+  const r = v => Math.round(v * 100) / 100, P = (deg, len) => { const a = deg * Math.PI / 180; return [r(50 + len * Math.sin(a)), r(50 - len * Math.cos(a))]; };
+  let s = '';
+  for (let i = 0; i < 60; i++) { const [x1, y1] = P(i * 6, i % 5 ? 44 : 41.5), [x2, y2] = P(i * 6, 46.5); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 5 ? '#b6bfd0' : '#475569'}" stroke-width="${i % 5 ? .8 : 1.8}"/>`; }
+  for (let i = 1; i <= 12; i++) { const [x, y] = P(i * 30, 34); s += `<text x="${x}" y="${r(y + 4.2)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433" font-family="Andika,sans-serif">${i}</text>`; }
+  const [hx, hy] = P(((h % 12) + m / 60) * 30, 21), [mx, my] = P(m * 6, 32);
+  return `<svg class="clock" viewBox="0 0 100 100" direction="ltr"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#4338ca" stroke-width="3"/>${s}
+    <line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#1f2433" stroke-width="5" stroke-linecap="round"/>
+    <line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.4" fill="#1f2433"/></svg>`;
+}
+function picHTML(p) {
+  return p.split('|').map(part => {
+    if (part.startsWith('svg:')) return `<span class="art">${ART[part.slice(4)] || ''}</span>`;
+    if (part.startsWith('clock:')) { const [h, m] = part.slice(6).split(':').map(Number); return clockSVG(h, m); }
+    if (part.startsWith('card:')) return `<span class="ncard en">${esc(part.slice(5))}</span>`;
+    return `<span class="emo">${esc(part)}</span>`;
+  }).join('');
+}
+
+/* ---------- drawing a test ---------- */
+const COST = { g: 0, v: 0, p: 1, r: 1.5, c: 2, l: 2 };
+function draw(units, listen) {
+  const us = shuffle(units.slice()), per = {}, out = [], texts = new Set();
+  let nl = 0;
+  const maxL = listen ? 2 : 0;
+  us.forEach((u, i) => { per[u] = Math.floor(N / us.length) + (i < N % us.length ? 1 : 0); });
+  const can = b => !out.includes(b) && !(b.t && texts.has(b.t)) && !(b.k === 'l' && nl >= maxL);
+  const take = b => { out.push(b); if (b.t) texts.add(b.t); if (b.k === 'l') nl++; };
+  const kindsOf = {};
+  // listening first: two questions from two different units, so a test with listening always has some
+  if (maxL) {
+    const done = new Set();
+    for (const b of shuffle(BANK.filter(b => b.k === 'l' && units.includes(b.u))).sort((a, b) => (ST.seen[a.id] || 0) - (ST.seen[b.id] || 0))) {
+      if (nl >= maxL || (done.has(b.u) && us.length > 1) || per[b.u] < 1) continue;
+      take(b); done.add(b.u); per[b.u]--; kindsOf[b.u] = { l: 1 };
+    }
+  }
+  for (const u of us) {
+    const pool = BANK.filter(b => b.u === u), kinds = kindsOf[u] || {};
+    for (let n = 0; n < per[u]; n++) {
+      let best = null, bs = Infinity;
+      for (const b of pool) {
+        if (!can(b)) continue;
+        const sc = (kinds[b.k] || 0) * 10 + (ST.seen[b.id] || 0) * 4 + COST[b.k] + Math.random() * 3;
+        if (sc < bs) { bs = sc; best = b; }
+      }
+      if (!best) break;
+      take(best); kinds[best.k] = (kinds[best.k] || 0) + 1;
+    }
+  }
+  // a unit too small to give its share: fill from the other chosen units
+  const rest = shuffle(BANK.filter(b => units.includes(b.u))).sort((a, b) => (ST.seen[a.id] || 0) - (ST.seen[b.id] || 0));
+  for (const b of rest) { if (out.length >= N) break; if (can(b)) take(b); }
+  return shuffle(out).map(b => b.id);
+}
+function newTest(ids, units) {
+  ST.cur = { qs: ids.map(id => ({ id, o: shuffle([0, 1, 2, 3]) })), ans: {}, units, mins: ST.set.mins, left: ST.set.mins ? ST.set.mins * 60 : null, used: 0, at: Date.now(), w: {} };
+  save();
+  go('exam');
+  VO.say('intro');
+  VO.start().then(() => ST.cur && ST.cur.qs.forEach(q => { const b = QB[q.id]; if (b.say) VO.load(clipUrl(b.say)); }));
+}
+function grade(T) {
+  const byU = {}, byK = {}, wrong = [];
+  let score = 0;
+  T.qs.forEach((q, i) => {
+    const b = QB[q.id], a = T.ans[i], ok = a != null && q.o[a] === 0;
+    if (ok) score++; else wrong.push(i);
+    (byU[b.u] = byU[b.u] || [0, 0])[1]++; if (ok) byU[b.u][0]++;
+    (byK[b.k] = byK[b.k] || [0, 0])[1]++; if (ok) byK[b.k][0]++;
+  });
+  return { score, n: T.qs.length, byU, byK, wrong };
+}
+const BAND = {
+  full: { w: 'الدرجة الكاملة', e: '🏆', say: 'كل إجاباتك صحيحة. أنت بطل!' },
+  excellent: { w: 'ممتاز', e: '🌟', say: 'نتيجة رائعة جدًا!' },
+  verygood: { w: 'جيد جدًا', e: '👏', say: 'أحسنت! راجع أخطاءك القليلة.' },
+  good: { w: 'جيد', e: '👍', say: 'راجع الأسئلة التي أخطأت فيها، وستتحسن نتيجتك.' },
+  low: { w: 'تحتاج إلى مراجعة', e: '💪', say: 'لا بأس، نتعلم من أخطائنا. راجع الإجابات، ثم حاول مرة أخرى.' },
+};
+const band = (s, n) => s === n ? 'full' : s / n >= .9 ? 'excellent' : s / n >= .75 ? 'verygood' : s / n >= .55 ? 'good' : 'low';
+const barColor = p => p >= .75 ? '#16a34a' : p >= .5 ? '#f59e0b' : '#ef4444';
+
+/* ---------- a question card ---------- */
+// mode: 'exam' (choose, change), 'review' (corrected), 'practice' (choose once, then corrected)
+function card(item, i, mode, chosen) {
+  const b = QB[item.id], has = chosen != null, ok = has && item.o[chosen] === 0, shown = mode === 'review' || (mode === 'practice' && has);
+  let tags = '<span class="tag">اختيار من متعدد</span>';
+  if (!shown) tags += has ? '<span class="tag ok">✓ تمت الإجابة</span>' : '<span class="tag wait">🕓 بانتظار الإجابة</span>';
+  else tags += ok ? '<span class="tag ok">✓ إجابة صحيحة</span>' : has ? '<span class="tag no">✗ إجابة خاطئة</span>' : '<span class="tag wait">لم تُجب</span>';
+  tags += shown ? `<span class="tag pt">☆ الدرجة: ${ok ? 1 : 0} من 1</span>` : '<span class="tag pt">☆ درجة واحدة</span>';
+  if (mode !== 'exam') tags += `<span class="tag u">الوحدة ${b.u}</span>`;
+  const pg = b.o[0].startsWith('pic:');
+  const opts = item.o.map((oi, j) => {
+    const txt = b.o[oi], v = pg ? picHTML(txt.slice(4)) : esc(txt);
+    let cls = '', mk = '';
+    if (shown) {
+      if (oi === 0) { cls = 'right'; mk = chosen === j ? '✓ إجابتك' : '✓ الإجابة الصحيحة'; }
+      else if (chosen === j) { cls = 'wrong'; mk = '✗ إجابتك'; }
+    } else if (chosen === j) cls = 'sel';
+    return `<button class="opt ${cls}" data-j="${j}" role="radio" aria-checked="${chosen === j}"><span class="L">${LET[j]}</span><span class="v">${v}</span>${mk ? `<span class="mk">${mk}</span>` : ''}</button>`;
+  }).join('');
+  const cc = shown ? (ok ? 'ok' : has ? 'no' : 'skip') : has ? 'a' : '';
+  return `<article class="qc ${cc}" id="q${i}" data-i="${i}">
+    <div class="qh"><div class="qn">${i + 1}</div><div class="tags">${tags}</div></div>
+    ${b.t ? `<div class="rl">📖 اقرأ النص، ثم أجب:</div><div class="rt"><b>${esc(TEXTS[b.t].title)}</b>${esc(TEXTS[b.t].text).replace(/\n/g, '<br>')}</div>` : ''}
+    <div class="qt">${esc(b.q).replace(/_{3,}/g, '<span class="gap"></span>')}</div>
+    ${b.pic ? `<div class="pics"><button class="qpic" data-zoom="${i}" aria-label="تكبير الصورة"><span class="in">${picHTML(b.pic)}</span><span class="zoom">🔍</span></button></div>` : ''}
+    ${b.say ? `<button class="listen" data-say="${i}"><span class="ic">🔊</span><span>${shown ? 'استمع مرة أخرى' : 'استمع'}</span></button>` : ''}
+    ${b.say && shown ? `<div class="script">📝 النص المسموع: <bdi class="en">${esc(b.say)}</bdi></div>` : ''}
+    <div class="opts ${pg ? 'pg' : ''} ${shown ? 'done' : ''}" role="radiogroup">${opts}</div>
+    ${shown ? `<div class="why">💡 <b class="t">الشرح:</b> ${ar(b.x)}</div>` : ''}
+  </article>`;
+}
+// the 🔊 and 🔍 buttons of the cards in a list
+function cardTools(list, items) {
+  list.addEventListener('click', e => {
+    const s = e.target.closest('[data-say]');
+    if (s) {
+      const b = QB[items()[+s.dataset.say].id];
+      s.classList.add('on');
+      VO.en(b.say, () => s.classList.remove('on'));
+      return true;
+    }
+    const z = e.target.closest('[data-zoom]');
+    if (z) { const b = QB[items()[+z.dataset.zoom].id]; sfx('pop'); dialog({ html: `<div class="zbig">${picHTML(b.pic)}</div>`, buttons: [{ t: 'إغلاق', c: 'w' }] }); }
+  });
+}
+
+/* ---------- screens ---------- */
+const app = $('#app');
+let screen = '';
+const TICK = { id: 0 };
+const SCREENS = { home, exam, result, practice };
+function go(name, arg) { VO.stop(); closeDialog(); clearInterval(TICK.id); screen = name; SCREENS[name](arg); window.scrollTo(0, 0); }
+
+function home() {
+  const C = ST.cur, left = C ? C.qs.length - Object.keys(C.ans).length : 0, S = ST.set;
+  const hist = ST.hist.slice(0, 8).map(h => { const p = h.s / h.n; return `<div class="h"><span class="d">${fdate(h.d)}</span><span class="bb"><i style="width:${Math.round(p * 100)}%;background:${barColor(p)}"></i></span><span class="s">${h.s}/${h.n}</span></div>`; }).join('');
+  const seg = (id, vals, cur) => `<div class="seg" id="${id}">${vals.map(([v, t]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  app.innerHTML = `<div class="wrap">
+    <header class="hero"><div class="cast">${ROBO()}${OLLIE()}</div>
+      <div><h1>اختبار <span class="en">We Can! 3</span></h1><p>اختبار فتري تجريبي في اللغة الإنجليزية، يشبه اختبار المدرسة.</p></div></header>
+    <section class="box start">
+      ${C ? `<button class="btn big g" id="resume">▶️ أكمل اختبارك (${left ? 'بقي ' + qCount(left) : 'أجبت عن كل الأسئلة'})</button>` : ''}
+      <button class="btn big ${C ? 'w' : ''}" id="go">📝 ابدأ اختبارًا جديدًا</button>
+      <p class="sub">${N} سؤالًا من ${unitsLabel(S.units).replace('كل الوحدات', 'كل وحدات الكتاب')}، لكل سؤال درجة واحدة.</p>
+    </section>
+    <section class="box"><h2>📚 الوحدات</h2>
+      <div class="chips" id="units">${ALL.map(u => `<button class="chip ${S.units.includes(u) ? 'on' : ''}" data-u="${u}"><b>${u}</b><span>${UNITS[u].e} ${UNITS[u].ar}</span><span class="ck">✓</span></button>`).join('')}</div>
+      <div class="row2"><span id="ucount">اخترت ${S.units.length === 6 ? 'كل الوحدات' : S.units.length === 1 ? 'وحدة واحدة' : S.units.length === 2 ? 'وحدتين' : S.units.length + ' وحدات'}</span><button class="link" id="all">اختر كل الكتاب</button></div>
+    </section>
+    <section class="box"><h2>⚙️ إعدادات الاختبار</h2>
+      <div class="set"><span>⏱ مدة الاختبار</span>${seg('mins', [[20, '20 د'], [30, '30 د'], [45, '45 د'], [0, 'بلا وقت']], S.mins)}</div>
+      <div class="set"><span>🔊 أسئلة الاستماع</span>${seg('listen', [[1, 'نعم'], [0, 'لا']], S.listen ? 1 : 0)}</div>
+      <div class="set"><span>🗣️ صوت المعلم والمؤثرات</span>${seg('sound', [[1, 'نعم'], [0, 'لا']], S.sound ? 1 : 0)}</div>
+    </section>
+    <section class="box"><h2>📋 التعليمات</h2><ul class="rules">
+      <li>الاختبار ${N} سؤالًا من نوع «اختيار من متعدد»، ولكل سؤال درجة واحدة.</li>
+      <li>اقرأ السؤال جيدًا، ثم اضغط إجابة واحدة من (أ، ب، ج، د).</li>
+      <li>يمكنك تغيير إجابتك في أي وقت قبل التسليم.</li>
+      <li>في أسئلة الاستماع اضغط زر 🔊 لتسمع، ويمكنك أن تعيد الاستماع.</li>
+      <li>عندما تنتهي اضغط «تسليم الاختبار». إذا انتهى الوقت يُسلَّم الاختبار وحده.</li>
+      <li>بعد التسليم ترى درجتك، وتصحيح كل سؤال مع شرحه.</li></ul></section>
+    <section class="box hist"><h2>🏅 نتائجك السابقة</h2>${hist || '<p class="empty">لم تختبر بعد. ابدأ أول اختبار!</p>'}
+      ${ST.last ? '<button class="btn w big" id="lastres" style="margin-top:12px">عرض آخر نتيجة</button>' : ''}</section>
+  </div>`;
+  const begin = () => newTest(draw(ST.set.units, ST.set.listen), ST.set.units.slice());
+  $('#go').onclick = () => {
+    sfx('pop');
+    if (ST.cur) dialog({ ic: '📝', title: 'عندك اختبار لم يكتمل', text: 'إذا بدأت اختبارًا جديدًا يُحذف الاختبار الذي لم تُكمله.', buttons: [{ t: 'أكمل السابق', c: 'w', f: () => go('exam') }, { t: 'اختبار جديد', f: begin }] });
+    else begin();
+  };
+  if ($('#resume')) $('#resume').onclick = () => { sfx('pop'); go('exam'); };
+  if ($('#lastres')) $('#lastres').onclick = () => go('result');
+  $('#units').onclick = e => {
+    const c = e.target.closest('[data-u]'); if (!c) return;
+    const u = +c.dataset.u, us = ST.set.units;
+    if (us.includes(u)) { if (us.length === 1) { toast('اختر وحدة واحدة على الأقل'); return; } us.splice(us.indexOf(u), 1); } else us.push(u);
+    us.sort((a, b) => a - b); save(); sfx('tick'); home();
+  };
+  $('#all').onclick = () => { ST.set.units = ALL.slice(); save(); sfx('tick'); home(); };
+  const segs = { mins: v => { ST.set.mins = +v; }, listen: v => { ST.set.listen = v === '1'; }, sound: v => { ST.set.sound = v === '1'; } };
+  for (const id in segs) $('#' + id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; segs[id](b.dataset.v); save(); sfx('tick'); $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); };
+}
+
+function exam() {
+  const C = ST.cur;
+  if (!C) return go('home');
+  const n = C.qs.length;
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>اختبار فتري: اللغة الإنجليزية</b><small><span class="en">We Can! 3</span> · ${unitsLabel(C.units)}</small></div><button class="xbtn" id="exit">خروج</button></div>
+    <div class="status">
+      <div class="st1"><div class="done" id="done"></div><div class="timer" id="timer">⏱ <span></span></div></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="st2"><span id="unans"></span><span>النقاط الكلية: <b>${n}</b></span></div>
+      <div class="dots" id="dots">${C.qs.map((q, i) => `<button class="dot" data-go="${i}">${i + 1}</button>`).join('')}</div>
+    </div>
+    <div id="qs">${C.qs.map((q, i) => card(q, i, 'exam', C.ans[i])).join('')}</div>
+    <section class="submit">
+      <div class="note">⚠️ <span><b>قبل الإرسال:</b> تأكد من مراجعة الأسئلة التي ما زالت بدون إجابة.</span></div>
+      <div class="miss" id="miss"></div>
+      <button class="btn big g" id="send">📤 تسليم الاختبار</button>
+    </section></div>`;
+  const list = $('#qs');
+  cardTools(list, () => ST.cur.qs);
+  list.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const cardEl = o.closest('.qc'), i = +cardEl.dataset.i, j = +o.dataset.j;
+    ST.cur.ans[i] = j; save(); sfx('tick');
+    $$('.opt', cardEl).forEach(x => { const on = +x.dataset.j === j; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+    if (!cardEl.classList.contains('a')) {
+      cardEl.classList.add('a');
+      const t = $('.tag.wait', cardEl); if (t) { t.className = 'tag ok'; t.textContent = '✓ تمت الإجابة'; }
+    }
+    status();
+  });
+  const jump = i => { const el = $('#q' + i); if (!el) return; el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+  $('#dots').onclick = e => { const d = e.target.closest('[data-go]'); if (d) jump(+d.dataset.go); };
+  $('#miss').onclick = e => { const d = e.target.closest('[data-go]'); if (d) jump(+d.dataset.go); };
+  $('#exit').onclick = () => dialog({ ic: '🚪', title: 'الخروج من الاختبار؟', text: 'نحفظ إجاباتك والوقت الباقي، ويمكنك أن تُكمل الاختبار من الصفحة الرئيسية.', buttons: [{ t: 'متابعة الاختبار', c: 'w' }, { t: 'خروج', f: () => { save(); go('home'); } }] });
+  $('#send').onclick = () => {
+    const miss = ST.cur.qs.map((q, i) => ST.cur.ans[i] == null ? i : -1).filter(i => i >= 0);
+    sfx('pop');
+    if (miss.length) {
+      VO.say('unans');
+      dialog({ ic: '⚠️', title: 'هل تريد تسليم الاختبار؟', text: `ما زال ${qCount(miss.length)} بدون إجابة (${miss.length === 1 ? 'السؤال' : 'الأسئلة'}: ${miss.map(i => i + 1).join('، ')}). السؤال الذي لا تُجيب عنه درجته صفر.`,
+        buttons: [{ t: 'رجوع للأسئلة', c: 'w', f: () => jump(miss[0]) }, { t: 'تسليم الآن', c: 'g', f: () => finish(false) }] });
+    } else {
+      VO.say('allans');
+      dialog({ ic: '📤', title: 'تسليم الاختبار', text: 'أجبت عن كل الأسئلة. هل أنت متأكد؟ بعد التسليم لا يمكنك تغيير إجاباتك.', buttons: [{ t: 'مراجعة إجاباتي', c: 'w' }, { t: 'نعم، سلّم', c: 'g', f: () => finish(false) }] });
+    }
+  };
+  status(); timer();
+  TICK.id = setInterval(tick, 1000);
+}
+function status() {
+  const C = ST.cur, n = C.qs.length, a = Object.keys(C.ans).length;
+  $('#done').textContent = `${a} من ${n} أسئلة مكتملة`;
+  $('#pbar').style.width = (a / n * 100) + '%';
+  $('#unans').innerHTML = `غير مجاب: <b>${n - a}</b>`;
+  $$('#dots .dot').forEach((d, i) => d.classList.toggle('a', C.ans[i] != null));
+  const miss = C.qs.map((q, i) => C.ans[i] == null ? i : -1).filter(i => i >= 0);
+  $('#miss').innerHTML = miss.map(i => `<button class="dot" data-go="${i}">${i + 1}</button>`).join('');
+}
+function timer() {
+  const C = ST.cur, el = $('#timer'); if (!el || !C) return;
+  const lim = C.left != null;
+  $('span', el).textContent = clock(lim ? C.left : C.used);
+  el.classList.toggle('up', !lim);
+  el.classList.toggle('warn', lim && C.left <= 300 && C.left > 60);
+  el.classList.toggle('crit', lim && C.left <= 60);
+}
+function tick() {
+  const C = ST.cur;
+  if (!C || screen !== 'exam' || document.hidden) return;
+  C.used++;
+  if (C.left != null) {
+    C.left = Math.max(0, C.left - 1);
+    if (C.left <= 300 && C.mins * 60 > 300 && !C.w.five) { C.w.five = 1; VO.say('five'); toast('⏰ بقيت 5 دقائق'); }
+    if (C.left <= 60 && !C.w.one) { C.w.one = 1; VO.say('one'); toast('⏰ بقيت دقيقة واحدة'); }
+    if (C.left <= 0) { timer(); finish(true); return; }
+  }
+  timer();
+  if (C.used % 5 === 0) save();
+}
+function finish(timeUp) {
+  clearInterval(TICK.id);
+  const C = ST.cur; if (!C) return;
+  const g = grade(C);
+  ST.last = { qs: C.qs, ans: C.ans, used: C.used, d: Date.now(), units: C.units, timeUp: !!timeUp };
+  C.qs.forEach(q => { ST.seen[q.id] = (ST.seen[q.id] || 0) + 1; });
+  ST.hist.unshift({ d: ST.last.d, s: g.score, n: g.n, u: C.units, t: C.used });
+  ST.hist = ST.hist.slice(0, 30);
+  ST.cur = null; save();
+  sfx('whoosh');
+  go('result', { fresh: true, timeUp });
+}
+
+function result(arg = {}) {
+  const L = ST.last;
+  if (!L) return go('home');
+  const g = grade(L), p = g.score / g.n, bd = band(g.score, g.n), R = 70, CIRC = 2 * Math.PI * R;
+  const rows = (o, name) => Object.keys(o).sort().map(k => { const [a, n] = o[k], q = a / n; return `<div class="r"><span class="nm">${name(k)}</span><span class="bb"><i style="width:${Math.round(q * 100)}%;background:${barColor(q)}"></i></span><span class="sc">${a}/${n}</span></div>`; }).join('');
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>نتيجة الاختبار</b><small><span class="en">We Can! 3</span> · ${unitsLabel(L.units)}</small></div><button class="xbtn" id="home">الرئيسية</button></div>
+    <section class="box score">
+      <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#eef0f6" stroke-width="14"/>
+        <circle id="arc" cx="80" cy="80" r="${R}" fill="none" stroke="${barColor(p)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" style="transition:stroke-dashoffset 1.2s ease-out"/></svg>
+        <div class="n">${g.score}<small>/${g.n}</small></div></div>
+      <div class="grade">${BAND[bd].e} ${BAND[bd].w}</div>
+      <div class="kp"><span>النسبة: <b>${Math.round(p * 100)}%</b></span><span>الوقت: <b>${clock(L.used)}</b></span><span>${fdate(L.d)}</span>${L.timeUp ? '<span>⏰ انتهى الوقت</span>' : ''}</div>
+      <div class="said">${ROBO()}<p>${BAND[bd].say}</p></div>
+    </section>
+    <section class="acts">
+      ${g.wrong.length ? `<button class="btn g" id="prac">🎯 تدرّب على أخطائك (${g.wrong.length})</button>` : ''}
+      <button class="btn" id="again">🔁 أعد نفس الاختبار</button>
+      <button class="btn w" id="new">📝 اختبار جديد</button>
+      <button class="btn w ${g.wrong.length ? '' : 'full'}" id="copy">📋 نسخ النتيجة</button>
+    </section>
+    <textarea id="ctext" hidden readonly></textarea>
+    <section class="box"><h2>📚 حسب الوحدة</h2><div class="rows">${rows(g.byU, u => `الوحدة ${u}: ${UNITS[u].ar}`)}</div></section>
+    <section class="box"><h2>🧩 حسب المهارة</h2><div class="rows">${rows(g.byK, k => SKILLS[k])}</div></section>
+    <section class="box"><h2>✅ تصحيح الإجابات</h2>
+      <div class="seg fl" id="flt"><button data-v="all" class="on">كل الأسئلة (${g.n})</button><button data-v="bad">الأخطاء فقط (${g.wrong.length})</button></div></section>
+    <div id="rev">${L.qs.map((q, i) => card(q, i, 'review', L.ans[i])).join('')}</div>
+  </div>`;
+  requestAnimationFrame(() => setTimeout(() => { const a = $('#arc'); if (a) a.style.strokeDashoffset = CIRC * (1 - p); }, 60));
+  cardTools($('#rev'), () => ST.last.qs);
+  $('#home').onclick = () => go('home');
+  $('#again').onclick = () => { sfx('pop'); newTest(L.qs.map(q => q.id), L.units); };
+  $('#new').onclick = () => { sfx('pop'); newTest(draw(L.units, ST.set.listen), L.units.slice()); };
+  if ($('#prac')) $('#prac').onclick = () => { sfx('pop'); go('practice'); };
+  $('#copy').onclick = () => copyText(resultText());
+  $('#flt').onclick = e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    $$('#flt button').forEach(x => x.classList.toggle('on', x === b)); sfx('tick');
+    const bad = new Set(g.wrong);
+    $$('#rev .qc').forEach(c => { c.hidden = b.dataset.v === 'bad' && !bad.has(+c.dataset.i); });
+  };
+  if (arg.fresh) {
+    setTimeout(() => { if (screen !== 'result') return; VO.say(bd); if (p >= .8) { FX.confetti(); sfx('win'); } }, arg.timeUp ? 3600 : 500);
+    if (arg.timeUp) { VO.say('timeup'); dialog({ ic: '⏰', title: 'انتهى الوقت', text: `سلّمنا الاختبار بالإجابات التي اخترتها. أجبت عن ${qCount(Object.keys(L.ans).length)} من ${g.n}.`, buttons: [{ t: 'عرض النتيجة', c: 'g' }] }); }
+  }
+}
+function resultText() {
+  const L = ST.last, g = grade(L), p = Math.round(g.score / g.n * 100);
+  const out = [`📝 نتيجة اختبار We Can! 3`, `الدرجة: ${g.score} من ${g.n} (${p}%): ${BAND[band(g.score, g.n)].w}`, `التاريخ: ${fdate(L.d)}، الوقت: ${clock(L.used)}${L.timeUp ? ' (انتهى الوقت)' : ''}`, `${unitsLabel(L.units)}`, '', 'حسب الوحدة:'];
+  Object.keys(g.byU).sort().forEach(u => out.push(`- الوحدة ${u} (${UNITS[u].ar}): ${g.byU[u][0]} من ${g.byU[u][1]}`));
+  out.push('', 'حسب المهارة:');
+  Object.keys(g.byK).sort().forEach(k => out.push(`- ${SKILLS[k]}: ${g.byK[k][0]} من ${g.byK[k][1]}`));
+  if (g.wrong.length) {
+    out.push('', 'أسئلة تحتاج مراجعة:');
+    g.wrong.forEach(i => {
+      const q = L.qs[i], b = QB[q.id], a = L.ans[i], name = o => o.startsWith('pic:') ? o.slice(4).replace(/svg:\w+/, 'صورة') : o;
+      out.push(`- (${i + 1}) ${b.q.replace(/_{3,}/g, '___')}${b.t ? ' [نص: ' + TEXTS[b.t].title + ']' : ''}`);
+      out.push(`  إجابته: ${a == null ? 'لم يُجب' : name(b.o[q.o[a]])}، والصحيح: ${name(b.o[0])}`);
+    });
+  }
+  return out.join('\n');
+}
+function copyText(t) {
+  const fall = () => { const ta = $('#ctext'); ta.hidden = false; ta.value = t; ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} toast(ok ? '✅ نُسخت النتيجة' : 'انسخ النص من المربع'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('✅ نُسخت النتيجة، يمكنك لصقها في رسالة'), fall);
+    else fall();
+  } catch (e) { fall(); }
+}
+
+let PR = null;
+function practice() {
+  const L = ST.last;
+  if (!L) return go('home');
+  const g = grade(L);
+  if (!g.wrong.length) return go('result');
+  PR = { items: g.wrong.map(i => ({ id: L.qs[i].id, o: shuffle([0, 1, 2, 3]) })), ans: {} };
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>🎯 تدرّب على أخطائك</b><small id="pcount"></small></div><button class="xbtn" id="back">النتيجة</button></div>
+    <section class="box ptop">${ROBO()}<p>هذه الأسئلة التي أخطأت فيها أو تركتها. اختر الإجابة، وسترى التصحيح والشرح مباشرة.</p></section>
+    <div id="pq">${PR.items.map((q, i) => card(q, i, 'practice')).join('')}</div>
+    <section class="box pend" id="pend" hidden></section>
+  </div>`;
+  const list = $('#pq');
+  cardTools(list, () => PR.items);
+  list.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const c = o.closest('.qc'), i = +c.dataset.i;
+    if (PR.ans[i] != null) return;
+    const j = +o.dataset.j; PR.ans[i] = j;
+    const ok = PR.items[i].o[j] === 0;
+    c.outerHTML = card(PR.items[i], i, 'practice', j);
+    sfx(ok ? 'ok' : 'no'); VO.say(ok ? 'right' : 'wrong');
+    pstatus();
+  });
+  $('#back').onclick = () => go('result');
+  pstatus();
+  VO.say('practice');
+}
+function pstatus() {
+  const n = PR.items.length, a = Object.keys(PR.ans).length, ok = PR.items.filter((q, i) => PR.ans[i] != null && q.o[PR.ans[i]] === 0).length;
+  $('#pcount').textContent = `أجبت عن ${a} من ${n}، الصحيح منها ${ok}`;
+  if (a < n) return;
+  const el = $('#pend');
+  el.hidden = false;
+  el.innerHTML = `<div class="big">${ok === n ? '🏆' : '💪'}</div><p>أنهيت التدريب! أجبت إجابة صحيحة عن <b>${ok}</b> من <b>${n}</b>.</p>
+    <div class="acts" style="grid-template-columns:1fr 1fr"><button class="btn w" id="pres">عودة إلى النتيجة</button><button class="btn" id="pnew">📝 اختبار جديد</button></div>`;
+  $('#pres').onclick = () => go('result');
+  $('#pnew').onclick = () => { const L = ST.last; newTest(draw(L.units, ST.set.listen), L.units.slice()); };
+  setTimeout(() => { el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); if (ok === n) { FX.confetti(); sfx('win'); } }, 900);
+  setTimeout(() => { if (screen === 'practice') VO.say('practiceend'); }, 2700);
+}
+
+/* ---------- start ---------- */
+window.addEventListener('pagehide', save);
+go('home');
+
+</script>
+</body>
+</html>

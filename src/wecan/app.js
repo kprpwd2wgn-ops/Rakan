@@ -46,7 +46,13 @@ const CORE = {
   "rules": "قَوَاعِدُ الْكِتَابِ كُلُّهَا فِي مَكَانٍ وَاحِدٍ.",
   "sounds": "أَصْوَاتُ الْحُرُوفِ كُلُّهَا. اِضْغَطْ عَلَى أَيِّ صَوْتٍ.",
   "resume": "نُكْمِلُ مِنْ حَيْثُ تَوَقَّفْتَ.",
-  "chTitle": "تَحَدِّي الْوَحْدَةِ"
+  "chTitle": "تَحَدِّي الْوَحْدَةِ",
+  "again": "هَذَا سُؤَالٌ أَخْطَأْتَ فِيهِ قَبْلَ قَلِيلٍ. جَرِّبْهُ مَرَّةً أُخْرَى!",
+  "revTitle": "مُرَاجَعَةُ أَخْطَائِي",
+  "review": "كُلُّ سُؤَالٍ أَخْطَأْتَ فِيهِ يَعُودُ إِلَيْكَ، حَتَّى تُتْقِنَهُ.",
+  "learned": "أَتْقَنْتَهُ! خَرَجَ مِنْ قَائِمَةِ الْأَخْطَاءِ.",
+  "revend": "أَنْهَيْتَ الْمُرَاجَعَةَ! الْأَسْئِلَةُ الَّتِي لَمْ تُتْقِنْهَا بَعْدُ سَتَعُودُ إِلَيْكَ فِي الْمُرَاجَعَةِ الْقَادِمَةِ.",
+  "nomiss": "رَائِعٌ! أَتْقَنْتَ كُلَّ أَخْطَائِكَ، وَلَمْ يَبْقَ شَيْءٌ لِلْمُرَاجَعَةِ."
 };
 const PRAISE = ["Great job!", "Well done!", "Excellent!", "You got it!", "Super!", "Fantastic!"];
 const EN_UI = ["Unit Challenge", "True", "False"];
@@ -200,10 +206,18 @@ function toast(msg) { const t = document.getElementById('toast'); t.textContent 
 
 /* ---------- progress, kept in this browser ---------- */
 const KEY = 'rakan-wecan3-explain-v1';
-const DEF = () => ({ ls: {}, mem: {}, set: { sfx: true, auto: true, slow: false }, hello: false });
+const DEF = () => ({ ls: {}, mem: {}, set: { sfx: true, auto: true, slow: false }, hello: false, miss: {}, won: [], learned: 0, days: {}, tot: { ok: 0, no: 0 } });
 let ST = (() => { try { const r = localStorage.getItem(KEY); if (r) { const o = Object.assign(DEF(), JSON.parse(r)); o.set = Object.assign(DEF().set, o.set); return o; } } catch (e) {} return DEF(); })();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
 const lsOf = id => ST.ls[id] || (ST.ls[id] = { s: 0, d: false, at: 0 });
+// minutes of learning per day (local date), for the parents' report; a pause of over two minutes is not counted
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function tick() {
+  const now = Date.now();
+  if (tick.at && now - tick.at < 120000) { const k = dayKey(); ST.days[k] = (ST.days[k] || 0) + Math.round((now - tick.at) / 1000); }
+  tick.at = now;
+}
+(() => { const old = dayKey(new Date(Date.now() - 60 * 864e5)); Object.keys(ST.days).forEach(k => { if (k < old) delete ST.days[k]; }); })();
 
 /* ---------- the book ---------- */
 const UNITS = BOOK.units, WORDS = BOOK.words, CHANTS = BOOK.chants;
@@ -228,7 +242,7 @@ function go(name, arg, push = true) {
   if (push && SC.name && SC.name !== 'splash') nav.push(SC);
   SC = { name, arg };
   window.scrollTo(0, 0);
-  ({ splash, home, unit, player, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, memory, end: endScreen })[name](arg);
+  ({ splash, home, unit, player, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, memory, end: endScreen, report: reportPage })[name](arg);
 }
 function back() { VO.stop(); const s = nav.pop(); if (s) go(s.name, s.arg, false); else go('home', null, false); }
 const topBar = (title, sub) => `<div class="top"><button class="icon-btn" data-act="back" aria-label="رجوع">➡️</button><h2>${title}${sub ? `<small>${sub}</small>` : ''}</h2><span class="starcount">⭐ ${num(totalStars())}</span></div>`;
@@ -257,7 +271,10 @@ function home() {
       <div class="bar"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div></span>
       <span class="us">⭐ ${num(st)}</span></button>`;
   }).join('');
+  const due = dueMiss().length, all = Object.keys(ST.miss).length;
+  const rev = all ? `<button class="revcard${due ? '' : ' wait'}" id="rev"><span class="ue">🔁</span><span class="ut"><b>مراجعة أخطائي</b><small>${due ? 'جاهزة الآن: ' + qCount(due) : 'تعود غدًا: ' + qCount(all)}</small></span><span class="us">${due ? '▶' : '⏳'}</span></button>` : '';
   app.innerHTML = `<div class="hero">${ROBO()}<div><h1>روبو يشرح <span class="en" style="white-space:nowrap">We Can! 3</span></h1><p>الجزء الأول: ٦ وحدات، والأصوات، وكتاب النشاط</p></div><span class="starcount" style="margin-inline-start:auto;color:var(--ink)">⭐ ${num(totalStars())}</span></div>
+    ${rev}
     <div class="units">${units}</div>
     <div class="sec-title">📚 مكتبتي</div>
     <div class="lib">
@@ -270,7 +287,10 @@ function home() {
       <button class="chip ${ST.set.sfx ? 'on' : ''}" data-set="sfx">🔊 المؤثرات</button>
       <button class="chip ${ST.set.auto ? 'on' : ''}" data-set="auto">▶ تشغيل تلقائي</button>
       <button class="chip ${ST.set.slow ? 'on' : ''}" data-set="slow">🐢 إنجليزي بطيء</button>
-    </div>`;
+    </div>
+    <button class="repbtn" data-go="report"><span>👪</span><span>تقرير للوالدين<small>أين وصل، ووقت التعلّم، والكلمات التي تحتاج تركيزًا</small></span></button>`;
+  const rb = document.getElementById('rev');
+  if (rb) rb.onclick = () => { sfx('tap'); if (dueMiss().length) startReview(); else toast('⏳ أسئلة المراجعة تعود إليك غدًا'); };
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { sfx('tap'); go('unit', UNITS.find(u => u.n === +b.dataset.u)); });
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { sfx('tap'); go(b.dataset.go); });
   app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const k = b.dataset.set; ST.set[k] = !ST.set[k]; save(); b.classList.toggle('on', ST.set[k]); sfx('tap'); });
@@ -301,9 +321,11 @@ function unit(u) {
 /* ---------- the lesson player ---------- */
 let P = null;
 function player(L) {
+  const review = L.kind === 'review';
   const scenes = [{ k: 'intro' }].concat(L.kind === 'quiz' ? challenge(L.u) : L.scenes);
-  const s = lsOf(L.id);
-  P = { L, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto };
+  const s = review ? { at: 0 } : lsOf(L.id);
+  P = { L, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review };
+  tick.at = 0;
   if (s.at > 0 && s.at < scenes.length - 1 && !s.d && L.kind !== 'quiz') { P.i = s.at; toast('نكمل من حيث توقفت'); }
   app.innerHTML = `<div class="player">
     <div class="ptop"><button class="icon-btn" data-act="back" aria-label="خروج">✖️</button><div class="prog" id="prog"><i></i></div><span class="starcount" id="pscore">✔ ${num(0)}</span></div>
@@ -325,7 +347,7 @@ function player(L) {
   $('bslow').onclick = () => { ST.set.slow = !ST.set.slow; save(); $('bslow').classList.toggle('on', ST.set.slow); toast(ST.set.slow ? '🐢 الإنجليزي بطيء' : 'الإنجليزي بسرعته العادية'); };
   $('bplay').onclick = () => { P.auto = !P.auto; ST.set.auto = P.auto; save(); $('bplay').textContent = P.auto ? '⏸️' : '▶️'; if (P.auto) show(); else VO.stop(); };
   $('prog').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); let f = (e.clientX - r.left) / r.width; if (document.dir === 'rtl' || getComputedStyle(e.currentTarget).direction === 'rtl') f = 1 - f; P.i = Math.max(0, Math.min(P.scenes.length - 1, Math.floor(f * P.scenes.length))); show(); };
-  if (VO.idx) VO.pack(L.kind === 'quiz' ? 'u' + L.u.n + 'q' : L.id);
+  if (VO.idx) (review ? [...new Set(scenes.map(x => x.from).filter(Boolean))] : [L.kind === 'quiz' ? 'u' + L.u.n + 'q' : L.id]).forEach(id => VO.pack(id));
   show();
 }
 function step(d) {
@@ -334,14 +356,20 @@ function step(d) {
   if (n >= P.scenes.length) return finish();
   P.i = Math.max(0, n); show();
 }
-function score() { const el = document.getElementById('pscore'); if (el) el.textContent = '✔ ' + num(Object.values(P.ans).filter(Boolean).length); }
+function score() { const el = document.getElementById('pscore'); if (el) el.textContent = '✔ ' + num(Object.keys(P.ans).filter(i => P.ans[i] && !P.scenes[i].re).length); }
 async function show() {
   if (!P || SC.name !== 'player') return;
   VO.stop();
   const tok = ++P.tok, s = P.scenes[P.i], st = document.getElementById('stage');
   document.querySelector('#prog i').style.width = (100 * (P.i + 1) / P.scenes.length) + '%';
-  const sv = lsOf(P.L.id); if (P.i > sv.at) { sv.at = P.i; save(); }
+  if (!P.review && !s.re) { const sv = lsOf(P.L.id); if (P.i > sv.at) sv.at = P.i; }
+  tick(); save();
   st.innerHTML = '';
+  if (s.re) {   // a question answered wrong a moment ago comes back once before the end
+    st.innerHTML = `<div class="card sayc">${ROBO()}<div class="bubble">🔁 ${seg(CORE.again)}</div></div>`;
+    await VO.say(C('again'));
+    if (!live(tok)) return;
+  }
   const res = await RUN[s.k === 'q' ? 'q' + s.t : s.k](st, s, tok);
   if (tok !== P.tok || SC.name !== 'player') return;
   if (res === 'wait') return;           // the scene moves on by itself (a button)
@@ -349,12 +377,16 @@ async function show() {
 }
 const live = tok => P && tok === P.tok && SC.name === 'player';
 function finish() {
-  const L = P.L, qs = P.scenes.filter(s => s.k === 'q').length, ok = Object.values(P.ans).filter(Boolean).length;
+  const L = P.L, first = P.scenes.map((s, i) => [s, i]).filter(([s]) => s.k === 'q' && !s.re);   // second tries do not count
+  const qs = first.length, ok = first.filter(([, i]) => P.ans[i]).length;
+  tick();
+  if (P.review) { save(); return go('end', { L, stars: 0, ok, qs, review: true }, false); }
   const r = qs ? ok / qs : 1, stars = r >= .85 ? 3 : r >= .6 ? 2 : 1;
-  const sv = lsOf(L.id); sv.s = Math.max(sv.s, stars); sv.d = true; sv.at = 0; save();
+  const sv = lsOf(L.id); sv.s = Math.max(sv.s, stars); sv.d = true; sv.at = 0; sv.t = Date.now(); sv.q = [ok, qs]; save();
   go('end', { L, stars, ok, qs }, false);
 }
-function endScreen({ L, stars, ok, qs }) {
+function endScreen({ L, stars, ok, qs, review }) {
+  if (review) return reviewEnd(ok, qs);
   const u = L.u, i = u.lessons.indexOf(L), nxt = u.lessons[i + 1];
   app.innerHTML = `<div class="stage"><div class="card endc">
     <div class="duo">${ROBO('talk')}${OLLIE()}</div>
@@ -390,6 +422,11 @@ function EK(t, el) { return { k: 'e', t, on: d => karaoke(el, VO.tok)(d) }; }
 const RUN = {
   async intro(st, s) {
     const L = P.L;
+    if (P.review) {
+      st.innerHTML = `<div class="card tcard"><div class="pic">🔁</div><div class="tar">${seg(CORE.revTitle)}</div>
+        <div style="margin-top:8px;font-weight:700;color:var(--soft)">${qCount(P.scenes.length - 1)} من دروس مختلفة</div></div>`;
+      return VO.say([C('revTitle'), 200, C('review')]);
+    }
     st.innerHTML = `<div class="card tcard"><div class="pic">${KIND_ICON[L.kind] || '📘'}</div><div class="tbig">${esc(L.en)}</div><div class="tar">${seg(L.a)}</div>
       <div style="margin-top:8px;font-weight:700;color:var(--soft)">${L.kind === 'quiz' ? 'أسئلة من كل دروس الوحدة' : pages(L.page) ? '📖 ' + pages(L.page) + ' في كتابك' : ''}</div></div>`;
     return VO.say([E(L.en), 200, R(L.a), L.kind === 'quiz' ? [200, C('challenge')] : []]);
@@ -518,10 +555,23 @@ function teamWord(w, l) {
 
 /* ---------- questions ---------- */
 function answered(i, ok, el) {
-  if (!(i in P.ans)) P.ans[i] = ok;
+  const s = P.scenes[i]; let learned = false;
+  if (!(i in P.ans)) {
+    P.ans[i] = ok;
+    if (s.k === 'q') {
+      if (!s.re) ST.tot[ok ? 'ok' : 'no']++;
+      learned = remember(s, ok);
+      if (!ok && !s.re) P.scenes.push(Object.assign({}, s, { re: 1 }));   // once in the lesson; the review brings it back after
+      tick(); save();
+    }
+  }
   score();
   if (ok) { sfx('ok'); burstAt(el); } else sfx('no');
+  if (learned) toast('🎉 أتقنته! خرج من قائمة الأخطاء');
+  return learned;
 }
+// after a question: say the praise or the fix, then «learned» if it just left the mistakes list
+const afterAll = (learned, fin) => learned ? Promise.resolve(fin).then(r => r === false ? r : VO.say(C('learned'))) : fin;
 function praiseOrFix(ok, fix) { return ok ? (Math.random() < .5 ? E(pick(PRAISE)) : C('ok' + (1 + Math.floor(Math.random() * 4)))) : [C('no'), 150, fix]; }
 // a choice question: options are {h: html, v: value, en: bool}; ans is the right value
 function choices(st, head, body, opts, ans, after, cls = '') {
@@ -533,10 +583,10 @@ function choices(st, head, body, opts, ans, after, cls = '') {
       const ok = opts[i].v === ans, right = bs[opts.findIndex(o => o.v === ans)];
       bs.forEach(x => { if (x !== b && x !== right) x.classList.add('dim'); });
       b.classList.add(ok ? 'ok' : 'no'); right.classList.add('ok');
-      answered(P.i, ok, b);
+      const learned = answered(P.i, ok, b);
       const fb = st.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? '✔ إجابة صحيحة' : '✘ الصحيحة باللون الأخضر';
       nextBtn(st);
-      resolve(after ? after(ok) : true);
+      resolve(afterAll(learned, after ? after(ok) : true));
     });
   });
 }
@@ -553,11 +603,11 @@ function build(st, head, body, parts, joiner, ans, after) {
       if (got.length === parts.length) {
         const said = got.map(i => parts[i]).join(joiner), ok = said === ans;
         B.classList.add(ok ? 'ok' : 'no');
-        answered(P.i, ok, B);
+        const learned = answered(P.i, ok, B);
         const fb = st.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'ok' : 'no'); fb.innerHTML = ok ? '✔ صحيح' : `✘ الصحيح: <b class="en">${esc(ans)}</b>`;
         tiles.forEach(x => x.disabled = true);
         nextBtn(st);
-        resolve(after(ok));
+        resolve(afterAll(learned, after(ok)));
       }
     });
   });
@@ -577,7 +627,7 @@ Object.assign(RUN, {
     const w = wordOf(s.e) || { e: s.e, a: s.no[0] };
     let no = s.no && s.no.length ? s.no.slice(wordOf(s.e) ? 0 : 1) : [];
     if (no.length < 2) {
-      const pool = mix(Object.values(WORDS).filter(x => x.u === (w.u != null ? w.u : P.L.u.n) && plain(x.a) !== plain(w.a) && !x.a.includes('‹')));
+      const pool = mix(Object.values(WORDS).filter(x => x.u === (w.u != null ? w.u : s.un != null ? s.un : P.L.u ? P.L.u.n : 1) && plain(x.a) !== plain(w.a) && !x.a.includes('‹')));
       for (const x of pool) { if (no.length >= 2) break; if (!no.some(n => plain(n) === plain(x.a))) no.push(x.a); }
     }
     const opts = mix([w.a, ...no.slice(0, 2)]).map(v => ({ h: seg(v), v }));
@@ -752,6 +802,146 @@ function memory(u) {
     } else { lock = true; setTimeout(() => { els[a].classList.remove('open'); els[b].classList.remove('open'); lock = false; }, 1000); }
   });
   VO.say(C('memory'));
+}
+
+/* ---------- mistakes that come back until they are learned, and the parents' report ---------- */
+// Arabic counts: سؤال واحد، سؤالان، ٣ أسئلة، ١١ سؤالًا (and the same for minutes and days)
+const count3 = (one, two, few, many) => n => n === 1 ? one : n === 2 ? two : num(n) + ' ' + (n <= 10 ? few : many);
+const qCount = count3('سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا');
+const mCount = count3('دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة');
+const dCount = count3('يوم واحد', 'يومان', 'أيام', 'يومًا');
+const tCount = count3('مرة واحدة', 'مرتين', 'مرات', 'مرة');
+const qkey = q => [q.t, q.e, q.c, q.n].join('|');
+// what a question was about: its word, its sentence, or the line of the poem
+function qlabel(q) {
+  if (q.t === 'c') { const g = chantGap(q.c, q.n); return g ? g.line : CHANTS[q.c] ? CHANTS[q.c].e : ''; }
+  if (q.t === 'g') return q.e.replace(/\[([^\]]+)\]/, '$1');
+  if (q.t === 'l') return q.e.replace(/\[|\]/g, '');
+  const short = t => { const w = t.split(/\s+/); return w.length > 7 ? w.slice(0, 6).join(' ') + '…' : t; };
+  if (q.t === 'a') return short(q.e) + ' → ' + q.ok;
+  if (q.t === 't') return short(q.e) + ' → ' + (q.ok ? 'True' : 'False');
+  return q.e || '';
+}
+const flat = t => plain(t || '').replace(/[‹›#]/g, '');
+const qmeaning = q => { const w = /^[pmkl]$/.test(q.t) && wordOf(qlabel(q)); return w ? flat(w.a) : ''; };
+// a wrong answer puts the question on the list (ready at once); a right answer when it is ready counts once and
+// brings it back the next day; the second one takes it off. A second try in the same lesson does not count.
+const NEXT_DAY = 20 * 3600e3;
+function remember(q, ok) {
+  const k = qkey(q), m = ST.miss[k], now = Date.now();
+  if (!ok) {
+    if (m) { m.n++; m.r = 0; m.due = 0; m.t = now; return false; }
+    const base = Object.assign({}, q); delete base.re; delete base.un; delete base.from;
+    const L = P.L, inLesson = !!L.u;
+    ST.miss[k] = { q: base, un: inLesson ? L.u.n : q.un, from: inLesson ? (L.kind === 'quiz' ? 'u' + L.u.n + 'q' : L.id) : q.from, n: 1, r: 0, due: 0, t: now };
+    return false;
+  }
+  if (!m || q.re || (m.due || 0) > now) return false;
+  m.r = (m.r || 0) + 1;
+  if (m.r < 2) { m.due = now + NEXT_DAY; return false; }
+  delete ST.miss[k];
+  ST.learned++;
+  ST.won = (ST.won || []).concat([{ l: qlabel(m.q), m: qmeaning(m.q), t: now }]).slice(-30);
+  return true;
+}
+const dueMiss = () => { const now = Date.now(); return Object.values(ST.miss).filter(m => (m.due || 0) <= now); };
+// a review round: up to ten of the questions that are ready, the most missed first
+function startReview(push = true) {
+  const qs = dueMiss().sort((a, b) => b.n - a.n || a.t - b.t).slice(0, 10);
+  if (!qs.length) return;
+  go('player', { id: 'review', kind: 'review', en: 'My Mistakes', a: CORE.revTitle, page: '', u: null,
+    scenes: mix(qs.map(m => Object.assign({}, m.q, { un: m.un, from: m.from }))) }, push);
+}
+function reviewEnd(ok, qs) {
+  const left = Object.keys(ST.miss).length, due = dueMiss().length;
+  app.innerHTML = `<div class="stage"><div class="card endc">
+    <div class="duo">${ROBO('talk')}${OLLIE()}</div>
+    <div class="pic" style="font-size:72px">${left ? '🔁' : '🏆'}</div>
+    <h2>${left ? 'أنهيت المراجعة!' : 'أتقنت كل أخطائك!'}</h2>
+    <div style="font-weight:700;color:var(--soft)">${qs ? `أجبت صحيحًا ${num(ok)} من ${num(qs)}` : ''}</div>
+    ${due ? `<div style="font-weight:700;color:var(--soft);margin-top:4px">جاهزة للمراجعة الآن: ${qCount(due)}</div>` : ''}
+    ${left - due ? `<div style="font-weight:700;color:var(--soft);margin-top:4px">تعود إليك غدًا: ${qCount(left - due)}</div>` : ''}
+    <div class="btns">${due ? `<button class="big-btn" id="eagain">🔁 راجع مرة أخرى</button>` : ''}<button class="small-btn" id="ehome">🏠 الصفحة الرئيسية</button></div></div></div>`;
+  FX.confetti(); sfx('win');
+  VO.say(C(left ? 'revend' : 'nomiss'));
+  const a = document.getElementById('eagain'); if (a) a.onclick = () => { sfx('tap'); startReview(false); };
+  document.getElementById('ehome').onclick = () => { sfx('tap'); nav.length = 0; go('home', null, false); };
+}
+
+// the parents' report: where he is, how long he learns, and what needs more practice
+const dshort = t => { const d = new Date(t); return num(d.getDate()) + '/' + num(d.getMonth() + 1); };
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const lname = L => (L.u.n ? 'Unit ' + L.u.n : 'Start here') + ' · ' + L.en;
+function repData() {
+  const all = UNITS.flatMap(u => u.lessons), done = all.filter(L => lsOf(L.id).d);
+  const mins = k => Math.round((ST.days[k] || 0) / 60);
+  const week = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - i * 864e5); return { k: dayKey(d), d }; });
+  const last = done.slice().sort((a, b) => (lsOf(b.id).t || 0) - (lsOf(a.id).t || 0))[0];
+  const tot = ST.tot.ok + ST.tot.no;
+  return {
+    all, done, last, next: all.find(L => !lsOf(L.id).d), week: week.map(w => ({ ...w, m: mins(w.k) })),
+    today: mins(dayKey()), wk: week.reduce((a, w) => a + mins(w.k), 0), wdays: week.filter(w => mins(w.k) >= 1).length,
+    acc: tot ? Math.round(100 * ST.tot.ok / tot) : null, tot,
+    focus: Object.values(ST.miss).sort((a, b) => b.n - a.n || b.t - a.t),
+    units: UNITS.map(u => ({ u, d: u.lessons.filter(L => lsOf(L.id).d).length, n: u.lessons.length, s: u.lessons.reduce((a, L) => a + lsOf(L.id).s, 0) })),
+  };
+}
+const iso = t => '\u2068' + t + '\u2069';
+function lastLine(D, html) {
+  if (!D.last) return 'لم يُنهِ أي درس بعد.';
+  const v = lsOf(D.last.id), name = html ? `<b class="en">${esc(lname(D.last))}</b>` : iso(lname(D.last));
+  return `${v.t ? '(' + dshort(v.t) + ') ' : ''}${name}${v.q && v.q[1] ? ` — أجاب صحيحًا ${num(v.q[0])} من ${num(v.q[1])}` : ''}`;
+}
+function reportText() {
+  const D = repData(), L = [];
+  L.push(`📘 تقرير «روبو يشرح We Can! 3» — ${dshort(Date.now())}`);
+  L.push(`✅ الدروس المنتهية: ${num(D.done.length)} من ${num(D.all.length)} · ⭐ ${num(totalStars())}`);
+  L.push(`⏱️ اليوم: ${mCount(D.today)} · آخر ٧ أيام: ${mCount(D.wk)} في ${dCount(D.wdays)}`);
+  if (D.acc != null) L.push(`🎯 الإجابات الصحيحة من أول مرة: ${num(D.acc)}٪ (من ${qCount(D.tot)})`);
+  L.push(`📍 آخر درس: ${lastLine(D)}`);
+  if (D.next) L.push(`➡️ التالي: ${iso(lname(D.next))}`);
+  if (D.focus.length) {
+    L.push(`🔁 تحتاج تركيزًا (${qCount(D.focus.length)}):`);
+    D.focus.slice(0, 15).forEach(m => { const mn = qmeaning(m.q); L.push(`• ${iso(qlabel(m.q))}${mn ? ' (' + mn + ')' : ''} — أخطأ ${tCount(m.n)}`); });
+    if (D.focus.length > 15) L.push(`… و${num(D.focus.length - 15)} أخرى`);
+  } else L.push('🔁 لا أخطاء تنتظر المراجعة الآن.');
+  if (ST.learned) L.push(`🏆 أتقنها بعد المراجعة: ${num(ST.learned)}`);
+  return L.join('\n');
+}
+function reportPage() {
+  const D = repData(), maxm = Math.max(1, ...D.week.map(w => w.m));
+  const kpi = (v, t) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`;
+  const focus = D.focus.slice(0, 20).map(m => { const mn = qmeaning(m.q), now = (m.due || 0) <= Date.now();
+    return `<div class="rr"><span class="nm"><b class="en">${esc(qlabel(m.q))}</b>${mn ? `<small>${esc(mn)}</small>` : ''}</span><span class="tag${now ? ' now' : ''}">${now ? 'للمراجعة الآن' : 'تعود غدًا'}</span><span class="tag">أخطأ ${tCount(m.n)}</span></div>`; }).join('');
+  const won = (ST.won || []).slice(-10).reverse().map(w => `<div class="rr"><span class="nm"><b class="en">${esc(w.l)}</b>${w.m ? `<small>${esc(w.m)}</small>` : ''}</span><span class="tag ok">${dshort(w.t)}</span></div>`).join('');
+  app.innerHTML = topBar('تقرير للوالدين', 'حتى ' + dshort(Date.now())) + `<div class="rep">
+    <div class="kpis">
+      ${kpi(`${num(D.done.length)} من ${num(D.all.length)}`, 'الدروس المنتهية')}
+      ${kpi('⭐ ' + num(totalStars()), 'النجوم')}
+      ${kpi(mCount(D.today), 'وقت التعلّم اليوم')}
+      ${kpi(mCount(D.wk), 'آخر ٧ أيام، في ' + dCount(D.wdays))}
+      ${kpi(D.acc == null ? '—' : num(D.acc) + '٪', 'صحيحة من أول مرة')}
+      ${kpi(num(ST.learned), 'أتقنها بعد المراجعة')}
+    </div>
+    <div class="box"><h3>📍 أين وصل</h3>
+      <div class="rr"><span class="nm">آخر درس أنهاه<small class="lt">${lastLine(D, true)}</small></span></div>
+      ${D.next ? `<div class="rr"><span class="nm">الدرس التالي<small class="lt"><b class="en">${esc(lname(D.next))}</b> · ${esc(flat(D.next.a))}</small></span></div>` : '<div class="rr">أنهى كل الدروس! 🏆</div>'}
+    </div>
+    <div class="box"><h3>📚 الوحدات</h3>${D.units.map(x => `<div class="rr"><span class="nm">${x.u.n ? `<b class="en">Unit ${x.u.n}</b> ` : ''}${esc(flat(x.u.a))}<div class="bar"><i style="width:${Math.round(100 * x.d / x.n)}%"></i></div></span><span class="tag">${num(x.d)} من ${num(x.n)}</span><span class="tag">⭐ ${num(x.s)}</span></div>`).join('')}</div>
+    <div class="box"><h3>🔁 تحتاج تركيزًا${D.focus.length ? ` (${qCount(D.focus.length)})` : ''}</h3>${focus || '<div class="rr">لا أخطاء تنتظر المراجعة الآن 🎉</div>'}${D.focus.length > 20 ? `<div class="rr">و${num(D.focus.length - 20)} أخرى</div>` : ''}
+      <p class="hint">كل سؤال يخطئ فيه يعود إليه في «مراجعة أخطائي»، ويخرج من القائمة بعد أن يجيب عنه صحيحًا في يومين.</p></div>
+    ${won ? `<div class="box"><h3>🏆 أتقنها بعد المراجعة</h3>${won}</div>` : ''}
+    <div class="box"><h3>⏱️ دقائق التعلّم في آخر ٧ أيام</h3>${D.week.map(w => `<div class="rr"><span class="dn">${DAYS[w.d.getDay()]}</span><span class="nm"><div class="bar"><i style="width:${Math.round(100 * w.m / maxm)}%"></i></div></span><span class="tag">${mCount(w.m)}</span></div>`).join('')}</div>
+    <button class="big-btn" id="rcopy" style="width:100%">📋 انسخ التقرير لإرساله</button>
+    <textarea id="rtext" readonly hidden aria-label="نص التقرير"></textarea>
+    <p class="hint">يُحفظ التقدّم في هذا الجهاز فقط.</p>
+  </div>`;
+  document.getElementById('rcopy').onclick = () => {
+    sfx('tap');
+    const t = reportText(), ta = document.getElementById('rtext');
+    const manual = () => { ta.hidden = false; ta.value = t; ta.focus(); ta.select(); toast('يمكن نسخ النص من المربع'); };
+    try { navigator.clipboard.writeText(t).then(() => toast('✔ نُسخ التقرير، ويمكن لصقه في أي رسالة'), manual); } catch (e) { manual(); }
+  };
 }
 
 /* ---------- start ---------- */

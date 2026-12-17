@@ -173,4 +173,15 @@ def build_leveltest():
     html=rd(S,'page.html').replace('/*CSS*/',css).replace('/*DATA*/',rd(S,'items.js')).replace('/*APP*/',rd(F,'art.js')+'\n'+rd(S,'app.js'))
     open(os.path.join(O,'level-test.html'),'w',encoding='utf-8').write(html)
     print('built level-test.html',len(html))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build(n)
+# ---- روبو يشرح We Can! 3: python3 src/build.py wecan  ->  we-can-3-explain.html ----
+# The lessons are plain text in src/wecan/content/*.txt, read by src/wecan/content.py (also used by tools/wecan-voices.py);
+# the page is page.html with style.css, art.js and app.js. Its voices come from tools/wecan-voices.py.
+def build_wecan():
+    S=os.path.join(R,'wecan'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    sys.path.insert(0,S); import content
+    book=content.load()
+    data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
+    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js'))
+    open(os.path.join(O,'we-can-3-explain.html'),'w',encoding='utf-8').write(html)
+    print('built we-can-3-explain.html',len(html),content.stats(book))
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build(n)

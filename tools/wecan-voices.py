@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Voices of «روبو يشرح We Can! 3» (we-can-3-explain.html): lists every line the page can say, records the missing
+ones with Azure, and packs every clip into we-can-3-explain/voices/ (pack-*.mp3 and packs.json).
+
+What the page says (src/wecan/content.py, plus the CORE, PRAISE and EN_UI blocks of src/wecan/app.js):
+  English (Ollie's voice, en-US-AvaNeural)  ollie/voices/<sha1(text)[:12]>.mp3, shared with the other games;
+                                            <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
+  spelled (Ava, letter by letter)           we-can-3-explain/sp/<sha1('spell:'+text)[:12]>.mp3
+  Arabic (Hamed, ar-SA-HamedNeural)         we-can-3-explain/ar/<sha1(text)[:12]>.mp3, or word-falcon/arw/ when
+                                            Word Falcon already has that exact vowelled text
+Lines are recorded in batches like tools/english-voices.py (one request for up to 24 lines, cut at long pauses).
+
+The packs: pack-core (the page's own lines), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
+words the unit challenge may spell), pack-z<N> (slow copies of unit N).
+packs.json maps 'e'|'r'|'p'|'z' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length].
+
+usage: python3 tools/wecan-voices.py            (report what is missing, pack what exists)
+       python3 tools/wecan-voices.py --record   (record the missing lines first; needs the Azure key setup of game-voices.py)
+"""
+import hashlib
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'src' / 'wecan'))
+import content  # noqa: E402
+
+spec = importlib.util.spec_from_file_location('ev', Path(__file__).with_name('english-voices.py'))
+ev = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ev)
+gv = ev.gv
+
+EN_DIR, SP_DIR, AR_DIR, ARW_DIR = ROOT / 'ollie/voices', ROOT / 'we-can-3-explain/sp', ROOT / 'we-can-3-explain/ar', ROOT / 'word-falcon/arw'
+OUT = ROOT / 'we-can-3-explain/voices'
+EN_VOICE, AR_VOICE = 'en-US-AvaNeural', 'ar-SA-HamedNeural'
+
+
+def sha(text):
+    return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
+def fnv36(text):
+    h = 2166136261
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 16777619) & 0xFFFFFFFF
+    digits, out = '0123456789abcdefghijklmnopqrstuvwxyz', ''
+    while True:
+        h, r = divmod(h, 36)
+        out = digits[r] + out
+        if not h:
+            return out
+
+
+def page_lines():
+    """The CORE (Arabic), PRAISE and EN_UI (English) blocks of app.js."""
+    src = (ROOT / 'src/wecan/app.js').read_text(encoding='utf-8')
+    block = src[src.index('/*CORE-START*/'):src.index('/*CORE-END*/')]
+    core = json.loads(re.search(r'const CORE = (\{.*?\});', block, re.S).group(1))
+    en = []
+    for name in ('PRAISE', 'EN_UI'):
+        en += json.loads(re.search(rf'const {name} = (\[.*?\]);', block, re.S).group(1))
+    return core, en
+
+
+def clip_path(kind, text):
+    if kind == 'e':
+        return EN_DIR / f'{sha(text)}.mp3'
+    if kind == 'z':
+        return EN_DIR / f'{sha(text)}-slow.mp3'
+    if kind == 'p':
+        return SP_DIR / f'{sha("spell:" + text)}.mp3'
+    own = AR_DIR / f'{sha(text)}.mp3'
+    if not own.exists() and (ARW_DIR / f'{sha(text)}.mp3').exists():
+        return ARW_DIR / f'{sha(text)}.mp3'
+    return own
+
+
+def collect():
+    """[(pack, kind, text)] in the order the page first meets them; a line is in the pack of its first unit."""
+    book = content.load()
+    core, en_ui = page_lines()
+    out, seen = [], set()
+
+    def add(pack, kind, text):
+        text = text.strip()
+        if not text or (kind, text) in seen:
+            return
+        seen.add((kind, text))
+        out.append((pack, kind, text))
+
+    def ar(pack, text):
+        for k, v in content.pieces(text):
+            add(pack, k, v)
+
+    for t in core.values():
+        ar('core', t)
+    for t in en_ui:
+        add('core', 'e', t)
+    for u in book['units']:
+        ar(u['lessons'][0]['id'] if u['lessons'] else 'core', u['a'])
+        for L in u['lessons']:
+            pk = L['id']   # each lesson's pack holds the clips first heard in it, so a lesson starts after one small download
+            one = {'units': [dict(u, a='', lessons=[L])], 'chants': [c for c in book['chants'] if c['lesson'] == L['id']], 'words': {}}
+            sp = content.spoken(one)
+            # keep the order of the scenes, then add whatever spoken() found
+            add(pk, 'e', L['en'])
+            ar(pk, L['a'])
+            for s in L['scenes']:
+                if s.get('k') in ('t', 'w', 's', 'adv', 'act', 'you') and s.get('e'):
+                    add(pk, 'e', s['e'])
+                for key in ('a', 'x'):
+                    if s.get('k') != 'q' and isinstance(s.get(key), str):
+                        ar(pk, s[key])
+            for k in ('e', 'p', 'r'):
+                for t in sorted(sp[k]):
+                    add(pk, k, t)
+            for s in L['scenes']:
+                if s.get('k') == 'q' and s['t'] == 'k':
+                    add(pk, 'p', re.sub('[^A-Za-z]', '', s['e']))
+        # every word the unit challenge may ask to spell (the book key, unit 0, has no challenge)
+        for w in book['words'].values():
+            if u['n'] > 0 and w['u'] == u['n'] and re.fullmatch('[A-Za-z]{3,8}', w['e']):
+                add(f'u{u["n"]}q', 'p', w['e'])
+    # slow copies of English lines of two words or more
+    for pack, kind, text in list(out):
+        if kind == 'e' and re.search(r'\s', text):
+            add('z' + re.match(r'u(\d+)', pack).group(1) if pack.startswith('u') else 'zcore', 'z', text)
+    return out
+
+
+def speak(key, region, voice, items):
+    """One Azure request for several lines; items are (kind, text), 'p' spelled letter by letter."""
+    lang = '-'.join(voice.split('-')[:2])
+    say = lambda k, t: f'<say-as interpret-as="characters">{escape(t)}</say-as>' if k == 'p' else escape(t)
+    body = f'<break time="{ev.GAP_MS}ms"/>'.join(say(k, t) for k, t in items)
+    ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{voice}'>"
+            f"<break time='300ms'/>{body}</voice></speak>")
+    return gv.azure(key, region, 'v1', ssml.encode())
+
+
+def record(key, region, voice, items, log):
+    pcm = speak(key, region, voice, items)
+    parts = ev.pieces(pcm)
+    if len(parts) == len(items):
+        for (k, t), p in zip(items, parts):
+            ev.save(p, clip_path(k, t))
+        log(len(items))
+        return
+    if len(items) == 1:
+        ev.save(pcm, clip_path(*items[0]))
+        log(1)
+        return
+    mid = len(items) // 2
+    record(key, region, voice, items[:mid], log)
+    record(key, region, voice, items[mid:], log)
+
+
+def record_missing(lines):
+    todo = {'en': [], 'ar': []}
+    for pack, kind, text in lines:
+        if kind in ('e', 'p') and not clip_path(kind, text).exists():
+            todo['en'].append((kind, text))
+        elif kind == 'r' and not clip_path(kind, text).exists():
+            todo['ar'].append((kind, text))
+    for d in (SP_DIR, AR_DIR, EN_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+    key, region = gv.credentials()
+    for group, voice, lufs in (('en', EN_VOICE, -16.0), ('ar', AR_VOICE, -14.5)):
+        items = todo[group]
+        if not items:
+            continue
+        ev.TARGET_LUFS = lufs
+        chars = sum(len(t) for _, t in items)
+        print(f'recording {len(items)} {group} lines ({chars} characters) with {voice}', flush=True)
+        done = [0]
+
+        def log(n):
+            done[0] += n
+            if done[0] % 100 < n or done[0] == len(items):
+                print(f'  {done[0]}/{len(items)}', flush=True)
+
+        for i in range(0, len(items), ev.BATCH):
+            record(key, region, voice, items[i:i + ev.BATCH], log)
+    # slow copies, made from the recorded clips
+    made = 0
+    for pack, kind, text in lines:
+        if kind == 'z':
+            src, dest = clip_path('e', text), clip_path('z', text)
+            if src.exists() and not dest.exists():
+                ev.run(['-y', '-i', str(src), '-af', 'atempo=0.75', '-codec:a', 'libmp3lame', '-b:a', '48k', str(dest)])
+                made += 1
+    print(f'{made} slow copies made')
+
+
+def pack(lines):
+    packs, index, missing = {}, {}, []
+    for name, kind, text in lines:
+        path = clip_path(kind, text)
+        if not path.exists():
+            missing.append((kind, text))
+            continue
+        data = path.read_bytes()
+        buf = packs.setdefault(name, bytearray())
+        index[kind + fnv36(text)] = [name, len(buf), len(data)]
+        buf.extend(data)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob('pack-*.mp3'):
+        if old.stem[5:] not in packs:
+            old.unlink()
+    for name, buf in packs.items():
+        (OUT / f'pack-{name}.mp3').write_bytes(bytes(buf))
+    (OUT / 'packs.json').write_text(json.dumps({'packs': {n: f'pack-{n}.mp3' for n in sorted(packs)}, 'c': index, 'done': not missing},
+                                               ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    return packs, missing
+
+
+def main():
+    lines = collect()
+    kinds = {}
+    for _, k, t in lines:
+        kinds.setdefault(k, [0, 0])
+        kinds[k][0] += 1
+        kinds[k][1] += 0 if clip_path(k, t).exists() else 1
+    print('lines:', ', '.join(f'{k} {n} ({m} missing)' for k, (n, m) in sorted(kinds.items())))
+    if '--record' in sys.argv:
+        record_missing(lines)
+    packs, missing = pack(lines)
+    size = sum(len(b) for b in packs.values())
+    print(f'{len(packs)} packs, {size / 1e6:.1f} MB; {len(missing)} lines still without a clip')
+    if missing:
+        chars = sum(len(t) for k, t in missing if k != 'z')
+        print(f'  to record: {chars} characters, e.g.', missing[:3])
+
+
+if __name__ == '__main__':
+    main()

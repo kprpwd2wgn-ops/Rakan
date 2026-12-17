@@ -1,0 +1,363 @@
+# Unit 1 · It's Nice to Meet You! · Student's Book pages 2-9, Phonics Practice 50-51, Workbook 71-78
+@unit 1 | It's Nice to Meet You! | سَعِيدٌ بِلِقَائِكَ! | 👋 | #ff7a45
+
+@lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: نَتَعَارَفُ | 2-3
+> الْوَحْدَةُ الْأُولَى عُنْوَانُهَا:
+s It's Nice to Meet You! | سَعِيدٌ بِلِقَائِكَ! | نَقُولُهَا عِنْدَمَا نَتَعَرَّفُ عَلَى شَخْصٍ جَدِيدٍ.
+> اُنْظُرْ إِلَى الصَّفْحَةِ الثَّانِيَةِ: وَلَدَانِ يَتَعَارَفَانِ. هَيَّا نَسْمَعُهُمَا جُمْلَةً جُمْلَةً!
+s [Jack] Hi. | مَرْحَبًا. | ‹Hi› تَحِيَّةٌ سَرِيعَةٌ بَيْنَ الْأَصْدِقَاءِ، مِثْلُ ‹Hello›.
+s [Jack] I'm Jack. | أَنَا جَاك. | ‹I'm› هِيَ ‹I am› مُخْتَصَرَةً، وَمَعْنَاهَا: أَنَا.
+s [Jack] What's your name? | مَا اسْمُكَ؟ | ‹What's› هِيَ ‹What is› مُخْتَصَرَةً. ‹your› تَعْنِي: لَكَ.
+s [Hashim] My name's Hashim. | اِسْمِي هَاشِمٌ. | ‹My name's› هِيَ ‹My name is›، أَيِ: اسْمِي.
+s [Jack] Where do you live? | أَيْنَ تَسْكُنُ؟ | ‹Where› تَعْنِي: أَيْنَ. ‹live› تَعْنِي: يَسْكُنُ.
+s [Hashim] I live in Jeddah. | أَسْكُنُ فِي جُدَّةَ. | ‹in› تَعْنِي: فِي.
+s [Jack] How old are you? | كَمْ عُمْرُكَ؟ | ‹How old› سُؤَالٌ عَنِ الْعُمْرِ.
+s [Hashim] I'm eleven years old. | عُمْرِي إِحْدَى عَشْرَةَ سَنَةً. | ‹years old› تَعْنِي: سَنَوَاتٍ مِنَ الْعُمْرِ.
+s [Jack] Nice to meet you. | سَعِيدٌ بِلِقَائِكَ.
+s [Hashim] Nice to meet you, too. | وَأَنَا أَيْضًا سَعِيدٌ بِلِقَائِكَ. | ‹too› فِي آخِرِ الْجُمْلَةِ تَعْنِي: أَيْضًا.
+w name | اِسْمٌ | 🏷️
+w live | يَسْكُنُ | 🏠
+w old | عُمْرٌ، كَبِيرٌ فِي السِّنِّ | 🎂 | فِي سُؤَالِ ‹How old are you?› نَسْأَلُ عَنِ الْعُمْرِ.
+w nice | لَطِيفٌ | 😊
+w meet | يُقَابِلُ | 🤝
+w eleven | أَحَدَ عَشَرَ | 11
+> هَيَّا نُرَاجِعْ: اِخْتَرِ الرَّدَّ الْمُنَاسِبَ.
+qa What's your name? | My name's Hashim. | I'm eleven years old. | I live in Jeddah.
+qa Where do you live? | I live in Jeddah. | My name's Hashim. | Nice to meet you.
+qa How old are you? | I'm eleven years old. | I live in Jeddah. | Nice to meet you, too.
+qa Nice to meet you. | Nice to meet you, too. | I'm Jack. | Where do you live?
+t Small Talk | حَدِيثٌ قَصِيرٌ
+> الْآنَ دَوْرُكَ! أُولِي سَيَسْأَلُكَ، وَأَنْتَ تُجِيبُ بِصَوْتٍ عَالٍ عَنْ نَفْسِكَ.
+you What's your name? | My name's ____. | قُلْ: ‹My name's›، ثُمَّ قُلِ اسْمَكَ.
+you How old are you? | I'm ____ years old. | قُلْ: ‹I'm›، ثُمَّ عُمْرَكَ، ثُمَّ ‹years old›.
+you Where do you live? | I live in ____. | قُلْ: ‹I live in›، ثُمَّ اسْمَ مَدِينَتِكَ.
+t Challenge Time! | وَقْتُ التَّحَدِّي!
+> فِي تَحَدِّي الصَّفْحَةِ الثَّالِثَةِ أَسْمَاءُ مُدُنٍ مِنْ بِلَادِنَا. اِسْتَمِعْ إِلَيْهَا بِالْإِنْجِلِيزِيَّةِ.
+w Riyadh | الرِّيَاضُ | 🏙️
+w Jeddah | جُدَّةُ | 🏖️
+w Madinah | الْمَدِينَةُ الْمُنَوَّرَةُ | 🕌
+w Dammam | الدَّمَّامُ | ⚓
+w Abha | أَبْهَا | ⛰️
+w Jizan | جَازَانُ | 🌴
+> وَفِي التَّحَدِّي نَتَكَلَّمُ عَنْ غَيْرِنَا: عَنْ وَلَدٍ، أَوْ بِنْتٍ، أَوْ أَكْثَرَ مِنْ شَخْصٍ.
+tab ‹He› وَ‹She› وَ‹They›
+r He is ten years old. | هُوَ عُمْرُهُ عَشْرُ سَنَوَاتٍ.
+r She is nine years old. | هِيَ عُمْرُهَا تِسْعُ سَنَوَاتٍ.
+r They are twelve years old. | هُمْ عُمْرُهُمُ اثْنَتَا عَشْرَةَ سَنَةً.
+r Is he ten? | هَلْ عُمْرُهُ عَشْرُ سَنَوَاتٍ؟
+r Are they twelve? | هَلْ عُمْرُهُمُ اثْنَتَا عَشْرَةَ سَنَةً؟
+end
+> ‹He› لِلْوَلَدِ. ‹She› لِلْبِنْتِ. ‹They› لِلْجَمَاعَةِ.
+> مَعَ ‹He› وَمَعَ ‹She› نَقُولُ ‹is›. وَمَعَ ‹They› نَقُولُ ‹are›.
+> وَفِي السُّؤَالِ نُقَدِّمُ ‹is› أَوْ ‹are› إِلَى أَوَّلِ الْجُمْلَةِ.
+s Where does he live? | أَيْنَ يَسْكُنُ هُوَ؟
+s He lives in Abha. | هُوَ يَسْكُنُ فِي أَبْهَا. | لَاحِظْ: مَعَ ‹He› أَضَفْنَا ‹#s› إِلَى ‹live›، فَصَارَتْ ‹lives›.
+s She lives in Riyadh. | هِيَ تَسْكُنُ فِي الرِّيَاضِ.
+s They live in Madinah. | هُمْ يَسْكُنُونَ فِي الْمَدِينَةِ الْمُنَوَّرَةِ.
+w nine | تِسْعَةٌ | 9
+w ten | عَشَرَةٌ | 10
+w twelve | اثْنَا عَشَرَ | 12
+w thirteen | ثَلَاثَةَ عَشَرَ | 13
+w fourteen | أَرْبَعَةَ عَشَرَ | 14
+qg She [is] nine years old. | are, am
+qg They [are] twelve years old. | is, am
+qg He [lives] in Abha. | live, living
+qo Where do you live?
+qo I'm eleven years old.
+> الْآنَ تَسْتَطِيعُ أَنْ تُمَثِّلَ مُحَادَثَةَ التَّعَارُفِ مَعَ زَمِيلِكَ، وَتَسْأَلَ عَنْ الِاسْمِ وَالْعُمْرِ وَالْمَدِينَةِ!
+
+@lesson grammar | Grammar in Action | الْقَوَاعِدُ: لِمَنْ هَذَا؟ | 4-5
+> فِي هَذَا الدَّرْسِ سِرٌّ مُهِمٌّ: كَلِمَاتُ الْمِلْكِيَّةِ. أَيْ: كَيْفَ نَقُولُ هَذَا لِي، وَهَذَا لَكَ.
+> تَعَرَّفْ عَلَى ‹Kim›. بِنْتٌ تُعَرِّفُنَا بِعَائِلَتِهَا.
+s [Kim] Hello. | مَرْحَبًا.
+s [Kim] My name is Kim. | اِسْمِي كِيم.
+s [Kim] I'm eleven years old and I live in New York. | عُمْرِي إِحْدَى عَشْرَةَ سَنَةً، وَأَسْكُنُ فِي مَدِينَةِ نِيُويُورْكَ. | ‹and› تَعْنِي: وَ. نَصِلُ بِهَا جُمْلَتَيْنِ.
+s [Kim] This is my mother. | هَذِهِ أُمِّي. | ‹This is› لِشَخْصٍ وَاحِدٍ أَوْ شَيْءٍ وَاحِدٍ قَرِيبٍ.
+s [Kim] Her name is Jasmine. | اِسْمُهَا يَاسْمِينُ. | ‹Her› تَعْنِي: لَهَا، لِأَنَّ الْأُمَّ أُنْثَى.
+s [Kim] These are my sisters. | هَاتَانِ أُخْتَايَ. | ‹These are› لِأَكْثَرَ مِنْ وَاحِدٍ، قَرِيبٍ مِنَّا.
+s [Kim] Their names are Judy and Rose. | اِسْمَاهُمَا جُودِي وَرُوز. | ‹Their› تَعْنِي: لَهُمْ أَوْ لَهُنَّ.
+s [Kim] This is our little brother. | هَذَا أَخُونَا الصَّغِيرُ. | ‹our› تَعْنِي: لَنَا. ‹little› تَعْنِي: صَغِيرٌ.
+s [Kim] His name is Pete. | اِسْمُهُ بِيت. | ‹His› تَعْنِي: لَهُ، لِأَنَّ الْأَخَ ذَكَرٌ.
+w mother | أُمٌّ | 👩
+w sister | أُخْتٌ | 👧
+w sisters | أَخَوَاتٌ | 👭
+w brother | أَخٌ | 👦
+w brothers | إِخْوَةٌ | 👬
+w little | صَغِيرٌ | 🐣
+w family | عَائِلَةٌ | 👨‍👩‍👧‍👦
+> وَالْآنَ الْقَاعِدَةُ! كُلُّ ضَمِيرٍ لَهُ كَلِمَةُ مِلْكِيَّةٍ تَأْتِي قَبْلَ الشَّيْءِ.
+tab كَلِمَاتُ الْمِلْكِيَّةِ
+r I, my | أَنَا: كِتَابِي
+r you, your | أَنْتَ: كِتَابُكَ
+r he, his | هُوَ: كِتَابُهُ
+r she, her | هِيَ: كِتَابُهَا
+r we, our | نَحْنُ: كِتَابُنَا
+r they, their | هُمْ: كِتَابُهُمْ
+end
+> خُدْعَةٌ لِلْحِفْظِ: ‹her› صَوْتُهَا يُشْبِهُ كَلِمَةَ «هِرَّة»، وَالْهِرَّةُ أُنْثَى. إِذَنْ ‹her› لِلْبِنْتِ!
+> وَ‹his› لِلْوَلَدِ.
+> تَمْرِينُ الصَّفْحَةِ الرَّابِعَةِ: اِسْتَمِعْ إِلَى أُولِي، وَقُلْ مَعَهُ.
+tab نَتَكَلَّمُ عَنِ الْأَسْمَاءِ
+r My name is Kim. | اِسْمِي كِيم.
+r Your name is Fahad. | اِسْمُكَ فَهْدٌ.
+r His name is Pete. | اِسْمُهُ بِيت.
+r Her name is Jasmine. | اِسْمُهَا يَاسْمِينُ.
+r Our names are Ali and Omar. | اِسْمَانَا عَلِيٌّ وَعُمَرُ.
+r Your names are Saeed and Badr. | اِسْمَاكُمَا سَعِيدٌ وَبَدْرٌ.
+r Their names are Judy and Rose. | اِسْمَاهُمَا جُودِي وَرُوز.
+end
+> لَاحِظْ: مَعَ اسْمٍ وَاحِدٍ نَقُولُ ‹name is›. وَمَعَ أَكْثَرَ مِنِ اسْمٍ نَقُولُ ‹names are›.
+qg This is my mother. [Her] name is Jasmine. | His, Their
+qg This is our little brother. [His] name is Pete. | Her, Our
+qg These are my sisters. [Their] names are Judy and Rose. | His, Her
+qg Hello. [My] name is Kim. | Her, Their
+you Tell me about your family. | This is my mother. Her name is ____. | تَكَلَّمْ عَنْ عَائِلَتِكَ: قُلِ اسْمَ أُمِّكَ أَوْ أَخِيكَ.
+t Challenge Time! | وَقْتُ التَّحَدِّي!
+> سُؤَالٌ جَدِيدٌ: ‹Whose›. وَمَعْنَاهَا: لِمَنْ؟
+w Whose | لِمَنْ؟ | 🤷
+s Whose clothes are these? | لِمَنْ هَذِهِ الْمَلَابِسُ؟
+s [Ken] Whose shoes are these? | لِمَنْ هَذَا الْحِذَاءُ؟ | قُلْنَا ‹these› لِأَنَّ الْحِذَاءَ فَرْدَتَانِ.
+s [Steve] They're Steve's. | إِنَّهُ لِسْتِيف. | ‹Steve's›: إِذَا أَضَفْنَا عَلَامَةً وَحَرْفَ ‹#s› بَعْدَ الِاسْمِ، صَارَ مَعْنَاهَا: مِلْكُ هَذَا الشَّخْصِ.
+s [Ken] They're his. | إِنَّهُ لَهُ.
+w clothes | مَلَابِسُ | 👚
+w shirt | قَمِيصٌ | 👕
+w shoes | حِذَاءٌ | 👟
+w hat | قُبَّعَةٌ | 🧢
+w sandals | صَنْدَلٌ | 🩴
+w coat | مِعْطَفٌ | 🧥
+w dress | فُسْتَانٌ | 👗
+w a pair of trousers | بِنْطَالٌ | 👖 | ‹pair› تَعْنِي: زَوْجٌ. نَقُولُ: زَوْجٌ مِنَ الْبَنَاطِيلِ لِأَنَّ لَهُ رِجْلَيْنِ.
+> وَهَذِهِ كَلِمَاتُ مِلْكِيَّةٍ أُخْرَى، تَقِفُ وَحْدَهَا فِي آخِرِ الْجُمْلَةِ.
+tab الْكَلِمَاتُ الَّتِي تَقِفُ وَحْدَهَا
+r mine | لِي
+r yours | لَكَ
+r his | لَهُ
+r hers | لَهَا
+r ours | لَنَا
+r theirs | لَهُمْ
+r Steve's | لِسْتِيف
+end
+> الْفَرْقُ سَهْلٌ: ‹my› يَأْتِي بَعْدَهَا الشَّيْءُ. ‹mine› تَقِفُ وَحْدَهَا.
+s It's my hat. | إِنَّهَا قُبَّعَتِي.
+s It's mine. | إِنَّهَا لِي.
+s Whose dress is this? | لِمَنْ هَذَا الْفُسْتَانُ؟
+s It's hers. | إِنَّهُ لَهَا.
+s Whose coats are those? | لِمَنْ تِلْكَ الْمَعَاطِفُ؟
+s They're theirs. | إِنَّهَا لَهُمْ.
+tab ‹this› وَ‹that› وَ‹these› وَ‹those›
+r this | هَذَا: وَاحِدٌ قَرِيبٌ
+r that | ذَلِكَ: وَاحِدٌ بَعِيدٌ
+r these | هَؤُلَاءِ: أَكْثَرُ مِنْ وَاحِدٍ قَرِيبٍ
+r those | أُولَئِكَ: أَكْثَرُ مِنْ وَاحِدٍ بَعِيدٍ
+end
+> وَفِي كِتَابِ النَّشَاطِ هَذَا الْحِوَارُ:
+s [A] Whose scissors are these? Do you know? | لِمَنْ هَذَا الْمِقَصُّ؟ هَلْ تَعْرِفُ؟
+s [B] Yes. They're mine. | نَعَمْ. إِنَّهُ لِي.
+s [A] And what about those pens? | وَمَاذَا عَنْ تِلْكَ الْأَقْلَامِ؟
+s [B] They're not mine. I think they're Jack's. | لَيْسَتْ لِي. أَظُنُّ أَنَّهَا لِجَاك.
+w scissors | مِقَصٌّ | ✂️
+w pens | أَقْلَامٌ | 🖊️
+qg Is it your hat? Yes, it's [mine]. | my, me
+qg Whose dress is this? It's [hers]. | her, she
+qg Whose shoes are these? They're [Steve's]. | Steve, his is
+qp shoes | hat, coat
+qp dress | shirt, sandals
+qo Whose shoes are these?
+> الْآنَ تَسْتَطِيعُ أَنْ تَتَكَلَّمَ عَنِ النَّاسِ وَالْأَشْيَاءِ بِكَلِمَاتٍ مِثْلِ ‹my› وَ‹your› وَ‹his›، وَأَنْ تَسْأَلَ بِكَلِمَةِ ‹Whose›!
+
+@lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: قَصِيدَةُ الْحُرُوفِ | 6-7
+> الْيَوْمَ قَصِيدَةٌ مُمْتِعَةٌ عَنِ الْحُرُوفِ! كُلُّ وَاحِدٍ مَعَهُ حَرْفٌ، وَمَعًا نَكْتُبُ كَلِمَةً.
+> قَبْلَهَا قَاعِدَةٌ صَغِيرَةٌ: ‹have› وَ‹has›، وَمَعْنَاهُمَا: مَعِي أَوْ عِنْدِي.
+tab ‹have› وَ‹has›
+r I have | أَنَا مَعِي
+r You have | أَنْتَ مَعَكَ
+r He has | هُوَ مَعَهُ
+r She has | هِيَ مَعَهَا
+r We have | نَحْنُ مَعَنَا
+r They have | هُمْ مَعَهُمْ
+end
+> اِحْفَظْهَا هَكَذَا: ‹he› وَ‹she› يَأْخُذَانِ ‹has›، وَالْبَاقِي ‹have›.
+> وَقَاعِدَةٌ ثَانِيَةٌ: نَقُولُ ‹an› بَدَلَ ‹a› إِذَا بَدَأَ اسْمُ الْحَرْفِ بِصَوْتٍ مِثْلِ الْأَلِفِ.
+s a b, a c, a y, a p | ‹a› قَبْلَ هَذِهِ الْحُرُوفِ.
+s an i, an e, an o, an l, an m | ‹an› قَبْلَ هَذِهِ الْحُرُوفِ، لِأَنَّ أَسْمَاءَهَا تَبْدَأُ بِصَوْتِ أَلِفٍ.
+chant I Have a … You Have a … | قَصِيدَةُ: مَعِي حَرْفٌ، وَمَعَكَ حَرْفٌ
+l I have a b | مَعِي حَرْفُ ‹#b›
+l You have an i | مَعَكَ حَرْفُ ‹#i›
+l He has a c | مَعَهُ حَرْفُ ‹#c›
+l She has a y | مَعَهَا حَرْفُ ‹#y›
+l If you have a c, an l, an e, | إِذَا كَانَتْ مَعَكَ الْحُرُوفُ ‹#cle›
+l Then we have all the letters | فَمَعَنَا كُلُّ الْحُرُوفِ
+l To write bicycle. | لِنَكْتُبَ كَلِمَةَ: دَرَّاجَةٍ!
+l I have a c | مَعِي حَرْفُ ‹#c›
+l You have an o | مَعَكَ حَرْفُ ‹#o›
+l He has an m | مَعَهُ حَرْفُ ‹#m›
+l She has a p | مَعَهَا حَرْفُ ‹#p›
+l If you have u-t-e-r, | إِذَا كَانَتْ مَعَكَ الْحُرُوفُ ‹#uter›
+l Then we have all the letters | فَمَعَنَا كُلُّ الْحُرُوفِ
+l To write computer. | لِنَكْتُبَ كَلِمَةَ: حَاسُوبٍ!
+end
+w letter | حَرْفٌ | 🔤
+w letters | حُرُوفٌ | 🔠
+w bicycle | دَرَّاجَةٌ | 🚲 | تُكْتَبُ هَكَذَا: ‹#bicycle›.
+w computer | حَاسُوبٌ | 💻 | تُكْتَبُ هَكَذَا: ‹#computer›.
+w all | كُلُّ | 💯
+w if | إِذَا | 🤔
+qk bicycle
+qk computer
+qg He [has] a c. | have, is
+qg You have [an] i. | a, the
+t Challenge Time! | وَقْتُ التَّحَدِّي!
+> لُعْبَةُ مُشَارَكَةِ الْحُرُوفِ: أَنْتَ وَزَمِيلُكَ تَجْمَعَانِ حُرُوفَكُمَا لِتَكْتُبَا كَلِمَةً.
+s [A] I have a d, an e, and an s. What about you? | مَعِي الْحُرُوفُ ‹#des›. وَأَنْتَ؟ | ‹What about you?› تَعْنِي: وَأَنْتَ؟
+s [B] I have an r and an s. | مَعِي ‹#r› وَ‹#s›.
+s [B] We can write dress. | نَسْتَطِيعُ أَنْ نَكْتُبَ كَلِمَةَ: فُسْتَانٍ.
+s [A] Can we write hat? | هَلْ نَسْتَطِيعُ أَنْ نَكْتُبَ كَلِمَةَ: قُبَّعَةٍ؟
+s [B] No, we can't write hat. | لَا، لَا نَسْتَطِيعُ أَنْ نَكْتُبَ كَلِمَةَ قُبَّعَةٍ. | لِأَنَّهُ لَيْسَ مَعَنَا حَرْفُ ‹#h› وَلَا حَرْفُ ‹#t›.
+tab ‹can› وَ‹can't›
+r I can | أَنَا أَسْتَطِيعُ
+r I can't | أَنَا لَا أَسْتَطِيعُ
+r Can you? | هَلْ تَسْتَطِيعُ …؟
+r Yes, I can. | نَعَمْ، أَسْتَطِيعُ.
+r No, I can't. | لَا، لَا أَسْتَطِيعُ.
+end
+> ‹can't› هِيَ ‹cannot› مُخْتَصَرَةً.
+qk dress
+qk hat
+> وَفِي كِتَابِ النَّشَاطِ أَسْئِلَةٌ، جَوَابُهَا: ‹Yes, I can› أَوْ ‹No, I can't›.
+you Can you read English words? | Yes, I can. / No, I can't. | أَجِبْ عَنْ نَفْسِكَ.
+you Can you play basketball? | Yes, I can. / No, I can't. | أَجِبْ عَنْ نَفْسِكَ.
+you Can you cook? | Yes, I can. / No, I can't. | أَجِبْ عَنْ نَفْسِكَ.
+qa Can you draw? | Yes, I can. | Yes, I am. | Yes, I have.
+> الْآنَ تَسْتَطِيعُ أَنْ تُرَدِّدَ قَصِيدَةَ الْحُرُوفِ، وَتَقُولَ أَيَّ كَلِمَةٍ تَسْتَطِيعُ أَنْ تَكْتُبَهَا!
+
+@lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ee› ‹#ea› ‹#ie› ‹#ai› | 8-9
+> فِي دَرْسِ الْأَصْوَاتِ نَتَعَلَّمُ حَرْفَيْنِ يَجْتَمِعَانِ، فَيَصْنَعَانِ صَوْتًا وَاحِدًا.
+> قَاعِدَةٌ ذَهَبِيَّةٌ: إِذَا مَشَى حَرْفَا عِلَّةٍ مَعًا، تَكَلَّمَ الْأَوَّلُ بِاسْمِهِ، وَسَكَتَ الثَّانِي!
+snd ee | ‹#ee› تُنْطَقُ يَاءً طَوِيلَةً: «إِي». | meet cheese sleep sheep
+snd ea | ‹#ea› تُنْطَقُ «إِي» أَيْضًا. الْحَرْفُ ‹#e› يَتَكَلَّمُ، وَحَرْفُ ‹#a› سَاكِتٌ. | meat read seal peach
+w meat | لَحْمٌ | 🥩
+w read | يَقْرَأُ | 📖
+w meet | يُقَابِلُ | 🤝 | ‹meet› وَ‹meat› لَهُمَا الصَّوْتُ نَفْسُهُ، لَكِنَّ الْمَعْنَى مُخْتَلِفٌ. فَانْتَبِهْ لِلْكِتَابَةِ!
+w cheese | جُبْنٌ | 🧀
+w seal | فُقْمَةٌ | 🦭
+w sleep | يَنَامُ | 😴
+w sheep | خَرُوفٌ | 🐑
+w peach | خَوْخٌ | 🍑
+ql s[ea]l | ee, ai
+ql sl[ee]p | ea, ay
+ql sh[ee]p | ea, ie
+ql p[ea]ch | ee, ai
+snd i_e | حَرْفُ ‹#i›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› صَامِتَةٌ فِي الْآخِرِ. هَذَا الْحَرْفُ ‹#e› سِحْرِيٌّ: يَجْعَلُ ‹#i› يُنْطَقُ بِاسْمِهِ «آيْ». | rice pine
+snd ie | ‹#ie› تُنْطَقُ «آيْ» أَيْضًا. | pie tie
+w rice | أَرُزٌّ | 🍚
+w pine | شَجَرَةُ صَنَوْبَرٍ | 🌲
+w pie | فَطِيرَةٌ | 🥧
+w tie | رَبْطَةُ عُنُقٍ | 👔
+snd ai | ‹#ai› تُنْطَقُ «إِيه»، مِثْلَ اسْمِ الْحَرْفِ ‹#a›. | rain train
+snd ay | ‹#ay› تُنْطَقُ «إِيه» أَيْضًا، وَتَأْتِي غَالِبًا فِي آخِرِ الْكَلِمَةِ. | play day
+w rain | مَطَرٌ | 🌧️
+w train | قِطَارٌ | 🚆
+w play | يَلْعَبُ | ⚽
+w day | يَوْمٌ | 📅
+qp pie | pine, rice
+qp train | rain, day
+ql tr[ai]n | ay, ee
+ql d[ay] | ai, ie
+adv Show me your friend and I'll tell you who you are. | قُلْ لِي مَنْ صَدِيقُكَ، أَقُلْ لَكَ مَنْ أَنْتَ. | الصَّدِيقُ يُشْبِهُ صَدِيقَهُ. فَاخْتَرْ صَدِيقًا طَيِّبًا!
+t Challenge Time! | وَقْتُ التَّحَدِّي!
+> فِي تَحَدِّي الصَّفْحَةِ التَّاسِعَةِ أَسْئِلَةٌ عَنْ ‹Noura›. هَذِهِ الْأَسْئِلَةُ وَمَعَانِيهَا:
+s Do you have brothers or sisters? | هَلْ لَدَيْكَ إِخْوَةٌ أَوْ أَخَوَاتٌ؟ | ‹or› تَعْنِي: أَوْ.
+s I have two brothers and one sister. | لَدَيَّ أَخَوَانِ وَأُخْتٌ وَاحِدَةٌ.
+s Do you have a smartphone? | هَلْ لَدَيْكَ هَاتِفٌ ذَكِيٌّ؟
+s Yes, I do. | نَعَمْ.
+s No, I don't. | لَا.
+s How do you go to school? | كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟ | ‹How› تَعْنِي: كَيْفَ.
+s I go by school bus. | أَذْهَبُ بِالْحَافِلَةِ الْمَدْرَسِيَّةِ. | كَلِمَةُ ‹by› قَبْلَ وَسِيلَةِ النَّقْلِ، مِثْلُ: ‹by bus›، ‹by car›، ‹by plane›.
+s I go by taxi. | أَذْهَبُ بِسَيَّارَةِ الْأُجْرَةِ.
+w smartphone | هَاتِفٌ ذَكِيٌّ | 📱
+w school | مَدْرَسَةٌ | 🏫
+w school bus | حَافِلَةٌ مَدْرَسِيَّةٌ | 🚌
+w taxi | سَيَّارَةُ أُجْرَةٍ | 🚕
+you How do you go to school? | I go by ____. | أَجِبْ عَنْ نَفْسِكَ.
+> وَمِنْ كِتَابِ النَّشَاطِ: رَتِّبِ الْكَلِمَاتِ لِتَصْنَعَ جُمَلًا فِيهَا أَصْوَاتُ الدَّرْسِ.
+s Ken is eating cheese. | كِين يَأْكُلُ الْجُبْنَ.
+s He goes to school by train. | يَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْقِطَارِ.
+s It is raining today. | إِنَّهَا تُمْطِرُ الْيَوْمَ.
+s Ken is looking at a snail. | كِين يَنْظُرُ إِلَى حَلَزُونٍ.
+qo Ken is eating cheese.
+qo It is raining today.
+qa Do you have a smartphone? | Yes, I do. | Yes, I am. | I go by taxi.
+> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ وَتَكْتُبَ كَلِمَاتٍ فِيهَا ‹#ee› وَ‹#ea› وَ‹#ie› وَ‹#ai› وَ‹#ay›!
+
+@lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 50-51
+> فِي صَفْحَةِ خَمْسِينَ نُرَاجِعُ ‹#ee› وَ‹#ea› وَ‹#ie›، وَنَتَعَلَّمُ كَلِمَاتٍ جَدِيدَةً.
+snd ee | «إِي» طَوِيلَةٌ. | sleep cheese sheep meet
+snd ea | غَالِبًا «إِي» طَوِيلَةٌ. | read beach meat seal
+snd ie | «آيْ». | tie pie
+w beach | شَاطِئٌ | 🏖️
+ql b[ea]ch | ee, ai
+ql ch[ee]se | ea, ie
+ql m[ea]t | ee, ai
+ql p[ie] | ea, ay
+> وَالْآنَ قَصِيدَةٌ مُضْحِكَةٌ! فِيهَا سِرٌّ: ‹#ea› لَا تُنْطَقُ دَائِمًا «إِي».
+> أَحْيَانًا تُنْطَقُ «إِ» قَصِيرَةً، مِثْلَ ‹head›. وَأَحْيَانًا «إِيه»، مِثْلَ ‹steak›.
+chant Piece of Cake! | قَصِيدَةُ: سَهْلَةٌ جِدًّا!
+l B-e-a-c-h says beach. | حُرُوفُ ‹#beach› تَقُولُ: ‹beach›، أَيْ: شَاطِئٌ.
+l But head says head. | لَكِنَّ ‹head› تَقُولُ: ‹head›، أَيْ: رَأْسٌ.
+l Sneaker says sneaker. | ‹sneaker› تَقُولُ: ‹sneaker›، أَيْ: حِذَاءٌ رِيَاضِيٌّ.
+l But sweater, sweater! | لَكِنَّ ‹sweater›، أَيْ: كَنْزَةُ صُوفٍ.
+l Treasure says treasure. | ‹treasure› تَقُولُ: ‹treasure›، أَيْ: كَنْزٌ.
+l And bear says bear. | وَ‹bear› تَقُولُ: ‹bear›، أَيْ: دُبٌّ.
+l But steak says steak. | لَكِنَّ ‹steak› تَقُولُ: ‹steak›، أَيْ: شَرِيحَةُ لَحْمٍ.
+l And so does break! | وَكَذَلِكَ ‹break›، أَيْ: يَكْسِرُ!
+l It's not a mistake. | لَيْسَ هَذَا خَطَأً.
+l Piece of cake! | إِنَّهُ سَهْلٌ جِدًّا!
+end
+w head | رَأْسٌ | 🧑
+w sneaker | حِذَاءٌ رِيَاضِيٌّ | 👟
+w sweater | كَنْزَةُ صُوفٍ | 🧶
+w treasure | كَنْزٌ | 💰
+w bear | دُبٌّ | 🐻
+w steak | شَرِيحَةُ لَحْمٍ | 🥩
+w break | يَكْسِرُ | 🔨
+w mistake | خَطَأٌ | ❌
+w piece of cake | قِطْعَةُ كَعْكٍ | 🍰 | الْإِنْجِلِيزُ يَقُولُونَهَا عَنِ الشَّيْءِ السَّهْلِ جِدًّا، كَأَنَّهُ قِطْعَةُ كَعْكٍ!
+> وَفِي الصَّفْحَةِ الْحَادِيَةِ وَالْخَمْسِينَ: ‹#ai› وَ‹#ay›، وَ‹#a› مَعَ ‹#e› فِي الْآخِرِ. الثَّلَاثَةُ تُنْطَقُ «إِيه».
+snd ai | «إِيه» فِي وَسَطِ الْكَلِمَةِ. | train snail chain raincoat tail
+snd ay | «إِيه» فِي آخِرِ الْكَلِمَةِ. | day May crayon play
+snd a_e | حَرْفُ ‹#a›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› سِحْرِيَّةٌ صَامِتَةٌ تَجْعَلُ ‹#a› تُنْطَقُ «إِيه». | tape cake
+w snail | حَلَزُونٌ | 🐌
+w May | شَهْرُ مَايُو | 🗓️
+w crayon | قَلَمُ تَلْوِينٍ | 🖍️
+w chain | سِلْسِلَةٌ | ⛓️
+w raincoat | مِعْطَفُ الْمَطَرِ | 🧥
+w tape | شَرِيطٌ لَاصِقٌ | svg:tape
+w cake | كَعْكَةٌ | 🎂
+w tail | ذَيْلٌ | 🐿️
+ql sn[ai]l | ay, a_e
+ql cr[ay]on | ai, ee
+ql c[a]k[e] | ai, ay
+ql t[ai]l | ay, ee
+chant A Rainy Day | قَصِيدَةُ: يَوْمٌ مُمْطِرٌ
+l It's a rainy day today. | الْيَوْمُ يَوْمٌ مُمْطِرٌ.
+l Stay in and play! | اِبْقَ فِي الْبَيْتِ وَالْعَبْ!
+l It's a rainy Saturday. | إِنَّهُ سَبْتٌ مُمْطِرٌ.
+l Let's play I say! | هَيَّا نَلْعَبُ لُعْبَةَ: أَنَا أَقُولُ!
+l The snails are out. | الْحَلَزُونَاتُ خَرَجَتْ.
+l They're big and fat! | إِنَّهَا كَبِيرَةٌ وَسَمِينَةٌ!
+l It's a rainy day today. | الْيَوْمُ يَوْمٌ مُمْطِرٌ.
+l A rainy Saturday! | سَبْتٌ مُمْطِرٌ!
+l So fresh, so cool … | مُنْعِشٌ جِدًّا، وَبَارِدٌ جِدًّا …
+end
+w rainy | مُمْطِرٌ | 🌧️
+w today | الْيَوْمَ | 📆
+w Saturday | يَوْمُ السَّبْتِ | 🗓️
+w stay in | اِبْقَ فِي الْبَيْتِ | 🏠
+w fat | سَمِينٌ | 🦛
+w fresh | مُنْعِشٌ | 🍃
+w cool | بَارِدٌ قَلِيلًا | 🧊
+> ‹Let's play I say› لُعْبَةٌ: يَقُولُ الْقَائِدُ: أَنَا أَقُولُ اقْفِزْ، فَتَقْفِزُ!
+> لَاحِظْ: كُلُّ هَذِهِ الْكَلِمَاتِ فِيهَا ‹#ai› أَوْ ‹#ay›: ‹rainy› ‹day› ‹today› ‹stay› ‹play› ‹Saturday› ‹say› ‹snails›.
+qp snail | tail, cake
+qp crayon | tape, chain
+> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَةَ الْأُولَى كُلَّهَا!

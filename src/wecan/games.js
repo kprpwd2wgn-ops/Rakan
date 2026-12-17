@@ -114,9 +114,13 @@ const nextPart = L => { const i = L.parts.findIndex((_, k) => !partGot(L, k)); r
 function migrate() {
   UNITS.forEach(u => u.lessons.forEach(L => {
     const sv = ST.ls[L.id];
-    if (!L.parts || !sv || sv.p) return;
-    sv.p = {};
-    L.parts.forEach((p, i) => { if (sv.d || (sv.at && p.b < sv.at)) sv.p[i] = { ok: 0, qs: 0, got: 1, old: 1, t: sv.t || Date.now() }; });
+    if (!L.parts || !sv) return;
+    if (!sv.p) {
+      sv.p = {};
+      L.parts.forEach((p, i) => { if (sv.d || (sv.at && p.b < sv.at)) sv.p[i] = { ok: 0, qs: 0, got: 1, old: 1, t: sv.t || Date.now() }; });
+    }
+    // a lesson cut into fewer stations since (Robo's extra lines taken out): all of them won, so it is done
+    if (!sv.d && L.parts.length && L.parts.every((_, i) => partGot(L, i))) lessonDone(L);
   }));
   save();
 }

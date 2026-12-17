@@ -2,9 +2,8 @@
 @unit 5 | Yesterday and Today | أَمْسِ وَالْيَوْمَ | ⏰ | #f39c12
 
 @lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: كَمِ السَّاعَةُ؟ | 34-35
-> الْوَحْدَةُ الْخَامِسَةُ عُنْوَانُهَا:
 s Yesterday and Today | أَمْسِ وَالْيَوْمَ. | ‹yesterday› تَعْنِي: أَمْسِ، ‹today› تَعْنِي: الْيَوْمَ.
-> نَبْدَأُ بِالسَّاعَةِ! لِنَقُولَ السَّاعَةَ تَمَامًا، نَقُولُ الرَّقْمَ، ثُمَّ ‹o'clock›.
+> لِنَقُولَ السَّاعَةَ تَمَامًا، نَقُولُ الرَّقْمَ، ثُمَّ ‹o'clock›.
 w o'clock | تَمَامًا، لِلسَّاعَةِ | ⌚
 tab السَّاعَاتُ
 r one o'clock | السَّاعَةُ الْوَاحِدَةُ
@@ -29,7 +28,6 @@ qp three o'clock | six o'clock, twelve o'clock
 qp ten o'clock | one o'clock, six o'clock
 > وَإِذَا مَرَّ نِصْفُ سَاعَةٍ، نَقُولُ الرَّقْمَ ثُمَّ ‹thirty›، أَيْ: ثَلَاثُونَ دَقِيقَةً.
 w nine thirty | التَّاسِعَةُ وَالنِّصْفُ | 🕤
-> الْآنَ الْحِوَارُ: نَسْأَلُ عَنْ وَقْتِ الِاسْتِيقَاظِ وَوَقْتِ النَّوْمِ.
 s [A] What time do you get up in the morning? | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟ | ‹What time› تَعْنِي: فِي أَيِّ سَاعَةٍ؟
 s [B] I usually get up at six o'clock. | عَادَةً أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ. | ‹at› قَبْلَ الْوَقْتِ تَعْنِي: فِي.
 s [A] What time did you get up yesterday? | فِي أَيِّ سَاعَةٍ اسْتَيْقَظْتَ أَمْسِ؟ | ‹did› نَسْأَلُ بِهَا عَنِ الْمَاضِي.
@@ -51,20 +49,17 @@ qg Yesterday, I [got] up at eight o'clock. | get, gets
 qg I usually [go] to bed at nine thirty. | went, goes
 qo What time did you get up yesterday?
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What time do you get up in the morning? | I usually get up at ____. | أَجِبْ عَنْ نَفْسِكَ.
-you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | أَجِبْ عَنْ نَفْسِكَ.
+you What time do you get up in the morning? | I usually get up at ____. | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟
+you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | فِي أَيِّ سَاعَةٍ نِمْتَ أَمْسِ؟
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> تَحَدِّي الصَّفْحَةِ الْخَامِسَةِ وَالثَّلَاثِينَ: اِسْأَلْ مُعَلِّمَكَ وَأَصْدِقَاءَكَ عَنْ وَقْتِ نَوْمِهِمْ. هَذَا جَوَابُ الْمُعَلِّمِ فِي الْكِتَابِ:
 s [Teacher] I usually go to bed at nine thirty. | عَادَةً أَنَامُ فِي التَّاسِعَةِ وَالنِّصْفِ.
 s [Teacher] Yesterday, I went to bed at ten o'clock. | أَمْسِ نِمْتُ فِي السَّاعَةِ الْعَاشِرَةِ.
 w interview | يُجْرِي مُقَابَلَةً | 🗣️
-> وَفِي كِتَابِ النَّشَاطِ أَسْئِلَةٌ مُمْتِعَةٌ:
 w sweeter | أَحْلَى | 🍬
 w watermelon | بِطِّيخٌ | 🍉
 qa Which is sweeter, a watermelon or a lemon? | A watermelon. | A lemon.
 w fox | ثَعْلَبٌ | 🦊
 qa Which is faster, a fox or a goat? | A fox. | A goat.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ السَّاعَةَ، وَتَسْأَلَ عَنْ وَقْتِ النَّوْمِ عَادَةً وَأَمْسِ!
 
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: الْفِعْلُ فِي الْمَاضِي | 36-37
 > عِنْدَمَا نَتَكَلَّمُ عَنْ أَمْسِ، يَتَغَيَّرُ الْفِعْلُ. وَهَذِهِ أَفْعَالٌ تَتَغَيَّرُ تَغَيُّرًا كَامِلًا، فَلْنَحْفَظْهَا!
@@ -80,7 +75,6 @@ w eat lunch | يَتَغَدَّى | 🥪
 w come home | يَعُودُ إِلَى الْبَيْتِ | 🚪
 w do my homework | أَحُلُّ وَاجِبِي | 📝
 w take a bath | يَسْتَحِمُّ | 🛁
-> وَالْآنَ قَصِيدَةُ: عَادَةً، وَأَمْسِ. اِنْتَبِهْ لِلْوَقْتِ، وَلِلْفِعْلِ.
 chant Usually and Yesterday | قَصِيدَةُ: عَادَةً، وَأَمْسِ
 l I usually get up at seven o'clock. | عَادَةً أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ.
 l Yesterday, I got up at eight o'clock. | أَمْسِ اسْتَيْقَظْتُ فِي السَّاعَةِ الثَّامِنَةِ.
@@ -100,7 +94,7 @@ qg Yesterday, I [came] home at three thirty. | come, comes
 qg Yesterday, I [did] my homework at eight thirty. | do, does
 qg Yesterday, I [took] a bath at six thirty. | take, takes
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> كَمِ السَّاعَةُ؟ نَسْأَلُ: ‹What time is it?›. اِسْمَعِ الْوَقْتَ، ثُمَّ اخْتَرِ السَّاعَةَ الصَّحِيحَةَ.
+> كَمِ السَّاعَةُ؟ نَسْأَلُ: ‹What time is it?›.
 w What time is it? | كَمِ السَّاعَةُ؟ | ⏱️
 w seven o'clock | السَّاعَةُ السَّابِعَةُ | 🕖
 w seven thirty | السَّابِعَةُ وَالنِّصْفُ | 🕢
@@ -118,17 +112,14 @@ qp seven thirty | seven o'clock, nine thirty
 qp four fifteen | five ten, ten fifteen
 qp eleven forty-five | nine twenty-five, two twenty
 qp one ten | five ten, two twenty
-> وَفِي كِتَابِ النَّشَاطِ أَوْقَاتٌ أُخْرَى. اِقْرَأْهَا مَعَ أُولِي:
 s two twenty, one forty, three ten | الثَّانِيَةُ وَعِشْرُونَ دَقِيقَةً، الْوَاحِدَةُ وَأَرْبَعُونَ دَقِيقَةً، الثَّالِثَةُ وَعَشْرُ دَقَائِقَ.
 s five twenty, six thirty, seven fifty | الْخَامِسَةُ وَعِشْرُونَ دَقِيقَةً، السَّادِسَةُ وَالنِّصْفُ، السَّابِعَةُ وَخَمْسُونَ دَقِيقَةً.
 w fly | ذُبَابَةٌ | 🪰
 qa Which is faster, a fly or a snail? | A fly. | A snail.
 w stripes | خُطُوطٌ | 🦓
 qa Which has more stripes, a zebra or a watermelon? | A zebra. | A watermelon.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ جُمَلًا عَنْ أَمْسِ، وَتَقْرَأَ السَّاعَةَ!
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: فِي أَيِّ سَاعَةٍ تَفْعَلُهُ؟ | 38-39
-> قَصِيدَةُ الْيَوْمِ عَنْ يَوْمِ وَلَدٍ، مِنَ الصَّبَاحِ إِلَى اللَّيْلِ. قُلْهَا، وَمَثِّلْهَا!
 chant What Time Do You Do It? | قَصِيدَةُ: فِي أَيِّ سَاعَةٍ تَفْعَلُهُ؟
 l At six o'clock, | فِي السَّاعَةِ السَّادِسَةِ،
 l I jump out of bed | أَقْفِزُ مِنَ السَّرِيرِ،
@@ -155,7 +146,6 @@ act And dream a lot! | ضَعْ يَدَيْكَ تَحْتَ خَدِّكَ، �
 qg At one o'clock, I [finish] school. | brush, dream
 qg At ten o'clock, I jump into [bed]. | bus, school
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> لُعْبَةُ التَّمْثِيلِ: مَثِّلْ مَا تَفْعَلُهُ فِي هَذِهِ الْأَوْقَاتِ. وَفِيهَا طَرِيقَةٌ أُخْرَى لِقَوْلِ السَّاعَةِ:
 tab الرُّبْعُ وَالنِّصْفُ
 r a quarter past seven | السَّابِعَةُ وَالرُّبْعُ
 r half past twelve | الثَّانِيَةَ عَشْرَةَ وَالنِّصْفُ
@@ -168,18 +158,15 @@ w past | بَعْدَ | ⏩
 w to | قَبْلَ، إِلَّا | ⏪
 > ‹past› تَعْنِي: بَعْدَ، ‹to› تَعْنِي: قَبْلَ، أَوْ إِلَّا.
 act At a quarter past seven, I jump out of bed! | قُلْهَا، وَاقْفِزْ! | 🤸
-you What do you do at half past twelve? | At half past twelve, I eat lunch. | قُلْ مَاذَا تَفْعَلُ فِي هَذَا الْوَقْتِ، وَمَثِّلْهُ.
-> وَفِي كِتَابِ النَّشَاطِ: اُكْتُبِ الْقَصِيدَةَ عَنْ يَوْمِكَ أَنْتَ، وَغَيِّرِ الْأَوْقَاتَ وَالْأَنْشِطَةَ.
+you What do you do at half past twelve? | At half past twelve, I eat lunch. | مَاذَا تَفْعَلُ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفِ؟
 w sit with friends | يَجْلِسُ مَعَ أَصْدِقَائِهِ | 🧑‍🤝‍🧑
 w ride a bike | يَرْكَبُ الدَّرَّاجَةَ | 🚲
-> وَفِي كِتَابِ النَّشَاطِ أَيْضًا: اِعْرِفِ الْحَرْفَ النَّاقِصَ.
 ql An [a]pple is a fruit. | e, o
 ql A [b]anana is a yellow fruit. | d, p
 ql I have a cute c[a]t as a pet. | u, o
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ قَصِيدَةَ: فِي أَيِّ سَاعَةٍ تَفْعَلُهُ، وَتَقْرَأَهَا وَحْدَكَ!
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ng› ‹#nk› ‹#ck› | 40-41
-> فِي هَذَا الدَّرْسِ نِهَايَاتٌ لِلْكَلِمَاتِ: حَرْفَانِ فِي الْآخِرِ يَصْنَعَانِ صَوْتًا وَاحِدًا.
+> حَرْفَانِ فِي الْآخِرِ يَصْنَعَانِ صَوْتًا وَاحِدًا.
 snd ng | ‹#ng› نُونٌ تَخْرُجُ مِنَ الْأَنْفِ، وَحَرْفُ ‹#g› فِيهَا لَا يُنْطَقُ وَاضِحًا. | ring spring swing wing
 snd nk | ‹#nk› تُنْطَقُ «نْكْ». | think drink ink
 snd ck | ‹#ck› تُنْطَقُ «كْ» وَاحِدَةً، مَعَ أَنَّهُمَا حَرْفَانِ. | rock clock back thick
@@ -203,7 +190,6 @@ w early | مُبَكِّرًا | 🐓
 w rise | يَنْهَضُ | 🌞
 w wise | حَكِيمٌ | 🦉
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> تَحَدِّي الصَّفْحَةِ الْحَادِيَةِ وَالْأَرْبَعِينَ: اُكْتُبِ الْكَلِمَةَ بِجَانِبِ الصُّورَةِ.
 s Is this a whale? Yes, it is. | هَلْ هَذَا حُوتٌ؟ نَعَمْ.
 s Do you like cheese? Yes, I do. | هَلْ تُحِبُّ الْجُبْنَ؟ نَعَمْ.
 s Is he on the ship? Yes, he is. | هَلْ هُوَ عَلَى السَّفِينَةِ؟ نَعَمْ.
@@ -226,15 +212,12 @@ ql [sh]ip | ch, wh
 ql [ch]eese | sh, ph
 ql [ph]one | f, sh
 ql [wh]ale | w, sh
-> وَمِنْ كِتَابِ النَّشَاطِ:
-you Did you drink a lot of water yesterday? | Yes, I did. / No, I didn't. | أَجِبْ عَنْ نَفْسِكَ.
+you Did you drink a lot of water yesterday? | Yes, I did. / No, I didn't. | هَلْ شَرِبْتَ مَاءً كَثِيرًا أَمْسِ؟
 qa Is an elephant white? | No, it isn't. | Yes, it is.
 qa Do birds have wings? | Yes, they do. | No, they don't.
 ql A do[l]phin can swim very fast. | r, n
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ وَتَكْتُبَ كَلِمَاتٍ فِيهَا ‹#ng› ‹#nk› ‹#ck›، وَكَلِمَاتٍ أَوَّلُهَا ‹#sh› ‹#ch› ‹#ph› ‹#wh›!
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 58-59
-> فِي الصَّفْحَةِ الثَّامِنَةِ وَالْخَمْسِينَ ثَلَاثُ نِهَايَاتٍ: ‹#ng› ‹#ck› ‹#g›.
 snd ng | «نْغْ» خَفِيفَةٌ مِنَ الْأَنْفِ. | ring swing wing
 snd ck | تُنْطَقُ «كْ». | rock sick duck back clock
 snd g | ‹#g› وَحْدَهَا صَوْتُهَا وَاضِحٌ، مِثْلُ الْجِيمِ الْمِصْرِيَّةِ. | rug bug bag
@@ -248,7 +231,6 @@ ql du[ck] | ng, g
 ql swi[ng] | ck, g
 ql ba[g] | ck, ng
 ql bu[g] | ck, ng
-> وَالْآنَ قَصِيدَةٌ عَنْ وَلَدٍ يَذْهَبُ إِلَى رِحْلَةِ تَخْيِيمٍ. فِيهَا كَلِمَاتٌ كَثِيرَةٌ آخِرُهَا ‹#ng› أَوْ ‹#ck›.
 chant He's Going Camping | قَصِيدَةُ: ذَاهِبٌ إِلَى التَّخْيِيمِ
 l He's going camping. | إِنَّهُ ذَاهِبٌ إِلَى التَّخْيِيمِ.
 l He's packing his backpack. | إِنَّهُ يَجْمَعُ أَغْرَاضَهُ فِي حَقِيبَةِ الظَّهْرِ.
@@ -273,11 +255,9 @@ w tying | يَرْبِطُ | 🎀
 w unpack | يُفْرِغُ الْحَقِيبَةَ | 📤
 act He's packing his backpack! | تَخَيَّلْ أَنَّكَ تَضَعُ أَغْرَاضَكَ فِي الْحَقِيبَةِ! | 🎒
 act Oh! Where are his keys? | اِبْحَثْ حَوْلَكَ، كَأَنَّكَ أَضَعْتَ مَفَاتِيحَكَ! | 🔑
-> فِي الصَّفْحَةِ التَّاسِعَةِ وَالْخَمْسِينَ: هَلْ آخِرُ الْكَلِمَةِ ‹#ng› أَمْ ‹#ck›؟
 ql thi[ck] | ng, g
 ql ro[ck] | ng, g
 ql ri[ng] | ck, g
-> وَهَذِهِ قَصِيدَةُ السُّوقِ. فِيهَا عَدٌّ مِنْ وَاحِدٍ إِلَى عَشَرَةٍ!
 chant To the Market | قَصِيدَةُ: إِلَى السُّوقِ
 l Monday morning is market day. | صَبَاحُ الِاثْنَيْنِ يَوْمُ السُّوقِ.
 l I go to the market for | أَذْهَبُ إِلَى السُّوقِ لِأَشْتَرِيَ:
@@ -304,4 +284,3 @@ w tummyache | أَلَمٌ فِي الْبَطْنِ | 🤢
 qg Seven cookies, for eight [cookies]. | eggs, plums
 qg Now I have a [tummyache]! | market, cookie
 qo I went to the market to buy food.
-> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَةَ الْخَامِسَةَ كُلَّهَا!

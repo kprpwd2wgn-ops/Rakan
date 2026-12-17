@@ -6,11 +6,12 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   # comment
   @unit N | English title | Arabic title | emoji | colour
   @lesson kind | English title | Arabic title | book pages
-  > Arabic                                   Robo talks (Hamed)
+  > Arabic                                   Robo explains (Hamed): a rule, a meaning, how letters sound, a tip; never a
+                                             page pointer, an announcement, an instruction or praise (she asked)
   t English | Arabic                         a title card
   w English | Arabic | picture | Arabic      a word card: Ollie says it, Hamed its meaning, Ollie again, then a tip
   s [Who] English | Arabic | Arabic          a sentence: Ollie says it, Hamed its meaning, then a note
-  you English | English hint | Arabic        your turn: Ollie asks, the child answers out loud
+  you English | English hint | Arabic        your turn: Ollie asks, Hamed says what it means, the child answers out loud
   tab Arabic title / r English | Arabic / end           a table, each row said in English then Arabic
   chant English title | Arabic title / l English | Arabic / end   a chant: line by line, then read along
   snd letters | Arabic | word word ...        a letter team: how it sounds, then its words

@@ -2,9 +2,7 @@
 @unit 4 | Chores | الْأَعْمَالُ الْمَنْزِلِيَّةُ | 🧹 | #8e44ad
 
 @lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: كَيْفَ تُسَاعِدُ فِي الْبَيْتِ؟ | 26-27
-> الْوَحْدَةُ الرَّابِعَةُ عُنْوَانُهَا:
 s Chores | الْأَعْمَالُ الْمَنْزِلِيَّةُ. | ‹chores› هِيَ الْأَعْمَالُ الَّتِي نُسَاعِدُ بِهَا فِي الْبَيْتِ.
-> فِي الصَّفْحَةِ السَّادِسَةِ وَالْعِشْرِينَ ثَمَانِي صُوَرٍ، فِي كُلِّ صُورَةٍ عَمَلٌ مِنْ أَعْمَالِ الْبَيْتِ. اِسْمَعْ، وَقُلْ، وَمَثِّلْ!
 w feed the fish | أَطْعِمِ السَّمَكَ | 🐠
 w wash the dishes | اِغْسِلِ الصُّحُونَ | 🍽️
 w clean up your room | رَتِّبْ غُرْفَتَكَ | 🛏️
@@ -16,7 +14,6 @@ w fold the laundry | اِطْوِ الْغَسِيلَ | 👕
 act Wash the dishes! | تَخَيَّلْ أَنَّكَ تَغْسِلُ الصُّحُونَ! | 🍽️
 act Fold the laundry! | تَخَيَّلْ أَنَّكَ تَطْوِي قَمِيصًا! | 👕
 act Vacuum the floor! | تَخَيَّلْ أَنَّكَ تُنَظِّفُ الْأَرْضَ بِالْمِكْنَسَةِ! | svg:vacuum
-> الْآنَ الْحِوَارُ:
 s [A] What chores do you do? | مَا الْأَعْمَالُ الَّتِي تَقُومُ بِهَا فِي الْبَيْتِ؟
 s [B] I feed the fish. | أُطْعِمُ السَّمَكَ.
 s [A] Do you take out the trash, too? | هَلْ تُخْرِجُ الْقُمَامَةَ أَيْضًا؟
@@ -33,10 +30,9 @@ qg She [folds] the laundry. | fold, folding
 qa What chores do you do? | I feed the fish. | I'm a fish. | I like fish.
 qa Does she vacuum the floor, too? | Yes, she does sometimes. | Yes, I do sometimes. | Yes, she is.
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What chores do you do? | I ____. | قُلْ مَا تَفْعَلُهُ لِتُسَاعِدَ فِي بَيْتِكُمْ.
-you Do you set the table, too? | Yes, I do sometimes. | أَجِبْ عَنْ نَفْسِكَ بِصِدْقٍ.
+you What chores do you do? | I ____. | مَا الْأَعْمَالُ الْمَنْزِلِيَّةُ الَّتِي تَقُومُ بِهَا؟
+you Do you set the table, too? | Yes, I do sometimes. | هَلْ تُجَهِّزُ الْمَائِدَةَ أَيْضًا؟
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> اِخْتِبَارُ الصَّفْحَةِ السَّابِعَةِ وَالْعِشْرِينَ: هَلْ أَنْتَ مُسَاعِدٌ جَيِّدٌ فِي الْبَيْتِ؟
 tab ‹always›، ‹sometimes›، ‹never›
 r always | دَائِمًا
 r sometimes | أَحْيَانًا
@@ -45,7 +41,6 @@ end
 w always | دَائِمًا | 🔁
 w sometimes | أَحْيَانًا | 🌗
 w never | أَبَدًا | 🙅
-> كُلُّ ‹always› بِنُقْطَتَيْنِ، وَكُلُّ ‹sometimes› بِنُقْطَةٍ، وَ‹never› بِلَا نِقَاطٍ.
 s Do you feed the fish? | هَلْ تُطْعِمُ السَّمَكَ؟
 s I always feed the fish. | أُطْعِمُ السَّمَكَ دَائِمًا. | لَاحِظْ: ‹always› تَأْتِي قَبْلَ الْفِعْلِ.
 s I never go shopping. | لَا أَذْهَبُ لِلتَّسَوُّقِ أَبَدًا.
@@ -59,18 +54,15 @@ w helper | مُسَاعِدٌ | 🙌
 w great | رَائِعٌ | 🌟
 w average | مُتَوَسِّطٌ | 🆗
 w poor | ضَعِيفٌ | 😕
-> مَنْ جَمَعَ ثَلَاثَ عَشْرَةَ نُقْطَةً أَوْ أَكْثَرَ، فَهُوَ مُسَاعِدٌ رَائِعٌ. كُنْ مُسَاعِدًا رَائِعًا لِأَهْلِكَ!
-you Are you a good helper at home? | I'm a great helper at home. | قُلْ أَيَّ مُسَاعِدٍ أَنْتَ.
-> وَفِي كِتَابِ النَّشَاطِ أَسْئِلَةٌ مُمْتِعَةٌ:
+you Are you a good helper at home? | I'm a great helper at home. | هَلْ أَنْتَ مُسَاعِدٌ جَيِّدٌ فِي الْبَيْتِ؟
 w onion | بَصَلَةٌ | 🧅
 w cabbage | مَلْفُوفٌ | 🥬
 qa Which is bigger, an onion or a cabbage? | A cabbage. | An onion.
 w stronger | أَقْوَى | 💪
 qa Which is stronger, a bear or a monkey? | A bear. | A monkey.
-> الْآنَ تَسْتَطِيعُ أَنْ تَسْأَلَ عَنِ الْأَعْمَالِ الْمَنْزِلِيَّةِ، وَتَقُولَ أَيَّ مُسَاعِدٍ أَنْتَ!
 
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: الْفِعْلُ مَعَ هُوَ وَهِيَ | 28-29
-> دَرْسُ الْيَوْمِ عَنِ الْفِعْلِ مَعَ ‹he› وَ‹she›. نُضِيفُ إِلَى آخِرِهِ ‹#s› أَوْ ‹#es›.
+> مَعَ ‹he› وَ‹she› نُضِيفُ إِلَى آخِرِ الْفِعْلِ ‹#s› أَوْ ‹#es›.
 tab الْفِعْلُ مَعَ ‹he› وَ‹she›
 r feed, feeds | يُطْعِمُ
 r set, sets | يُجَهِّزُ
@@ -87,7 +79,6 @@ qg He [washes] the dishes. | wash, washs
 qg She [goes] shopping. | go, gos
 qg He [feeds] the fish. | feed, feedes
 qg They [fold] the laundry. | folds, foldes
-> وَالْآنَ قَصِيدَةُ أَعْمَالِ الْبَيْتِ: اِنْتَبِهْ مَتَى نَقُولُ ‹wash›، وَمَتَى نَقُولُ ‹washes›.
 chant Chores | قَصِيدَةُ: أَعْمَالُ الْبَيْتِ
 l I wash the dishes. | أَنَا أَغْسِلُ الصُّحُونَ.
 l You wash the dishes. | أَنْتَ تَغْسِلُ الصُّحُونَ.
@@ -99,29 +90,24 @@ l They wash the dishes. | هُمْ يَغْسِلُونَ الصُّحُونَ.
 end
 > لَاحِظْ: ‹you› لَهَا مَعْنَيَانِ: أَنْتَ، وَأَنْتُمْ.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> اِصْنَعْ جُمَلًا: اِخْتَرِ الشَّخْصَ، ثُمَّ الْفِعْلَ الْمُنَاسِبَ، ثُمَّ الْبَاقِيَ.
 s I feed the fish. | أَنَا أُطْعِمُ السَّمَكَ.
 s He washes the dishes. | هُوَ يَغْسِلُ الصُّحُونَ.
 s They set the table. | هُمْ يُجَهِّزُونَ الْمَائِدَةَ.
 qo She sets the table.
 qo He feeds the fish.
-> وَمِنْ كِتَابِ النَّشَاطِ:
 s I feed the fish and take out the trash. | أُطْعِمُ السَّمَكَ، وَأُخْرِجُ الْقُمَامَةَ.
 s He feeds the fish and goes shopping. | يُطْعِمُ السَّمَكَ، وَيَذْهَبُ لِلتَّسَوُّقِ.
 s I cook and set the table. | أَطْبُخُ، وَأُجَهِّزُ الْمَائِدَةَ.
 s She cooks and sets the table. | تَطْبُخُ، وَتُجَهِّزُ الْمَائِدَةَ.
 w cook | يَطْبُخُ | 🥘
 w walk | يَمْشِي | 🚶
-> رَتِّبِ الْحُرُوفَ لِتَكْتُبَ الْفِعْلَ:
 qk take
 qk fold
 qk walk
 qt An octopus has eight legs. | T | نَعَمْ، لِلْأُخْطُبُوطِ ثَمَانِي أَرْجُلٍ.
 qa Which can jump higher, a rabbit or a kangaroo? | A kangaroo. | A rabbit.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ الْفِعْلَ بِصُورَتَيْهِ، مِثْلُ ‹take› وَ‹takes›، وَتَقُولَ قَصِيدَةَ أَعْمَالِ الْبَيْتِ!
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: الرُّوبُوتُ الذَّكِيُّ | 30-31
-> هَذِهِ الْقَصِيدَةُ عَنْ رُوبُوتٍ يُسَاعِدُ فِي الْبَيْتِ. مِثْلِي تَمَامًا!
 chant Clever Robot | قَصِيدَةُ: الرُّوبُوتُ الذَّكِيُّ
 l I have a little robot, | عِنْدِي رُوبُوتٌ صَغِيرٌ،
 l the smartest ever seen. | أَذْكَى رُوبُوتٍ رَآهُ النَّاسُ.
@@ -148,7 +134,6 @@ qg He [bakes] my bread. | makes, keeps
 qg And keeps the house [clean]. | smile, drink
 qp bread | fire, drink
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> قَصِيدَةُ الصَّفْحَةِ الْحَادِيَةِ وَالثَّلَاثِينَ: مَاذَا يَفْعَلُونَ الْآنَ؟ فِيهَا فَرْقٌ مُهِمٌّ.
 > ‹usually› تَعْنِي: عَادَةً. نَقُولُهَا لِمَا نَفْعَلُهُ كُلَّ يَوْمٍ، مِثْلُ: ‹She usually vacuums›.
 > وَ‹now› تَعْنِي: الْآنَ. وَمَعَهَا نَقُولُ ‹is›، وَنُضِيفُ إِلَى الْفِعْلِ ‹#ing›، مِثْلُ: ‹She's watching TV›.
 w usually | عَادَةً | 🔄
@@ -175,10 +160,9 @@ w heavier | أَثْقَلُ | 🏋️‍♂️
 w alligator | تِمْسَاحٌ أَمْرِيكِيٌّ | 🐊
 qa Which is heavier, an alligator or a hippo? | A hippo. | An alligator.
 qa Which is the fastest, a tiger, a giraffe, or an elephant? | A tiger. | A giraffe. | An elephant.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ قَصِيدَةَ الرُّوبُوتِ الذَّكِيِّ وَحْدَكَ، وَتَعْرِفَ الْفَرْقَ بَيْنَ ‹usually› وَ‹now›!
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ar› ‹#or› ‹#er› | 32-33
-> فِي هَذَا الدَّرْسِ حَرْفُ ‹#r› يُغَيِّرُ صَوْتَ الْحَرْفِ الَّذِي قَبْلَهُ.
+> حَرْفُ ‹#r› يُغَيِّرُ صَوْتَ الْحَرْفِ الَّذِي قَبْلَهُ.
 snd ar | ‹#ar› تُنْطَقُ «آرْ» طَوِيلَةً. | car farm park dark
 snd or | ‹#or› تُنْطَقُ «أُورْ». | fork horse corn
 snd er | ‹#er› فِي آخِرِ الْكَلِمَةِ صَوْتُهَا قَصِيرٌ خَفِيفٌ: «أَرْ». | teacher sister brothers
@@ -191,7 +175,6 @@ w fork | شَوْكَةٌ | 🍴
 w corn | ذُرَةٌ | 🌽
 w teacher | مُعَلِّمٌ | 👨‍🏫
 w doctor | طَبِيبٌ | 👨‍⚕️
-> تَمْرِينُ الصَّفْحَةِ الثَّانِيَةِ وَالثَّلَاثِينَ: أَكْمِلِ الْكَلِمَةَ. هَلْ هِيَ ‹#ar› أَمْ ‹#or› أَمْ ‹#er›؟
 s He is playing with a toy car. | إِنَّهُ يَلْعَبُ بِسَيَّارَةِ أَلْعَابٍ.
 s There is a horse on the farm. | يُوجَدُ حِصَانٌ فِي الْمَزْرَعَةِ.
 s She is a doctor. | إِنَّهَا طَبِيبَةٌ.
@@ -210,7 +193,7 @@ adv Don't put off until tomorrow what you can do today. | لَا تُؤَجِّ�
 w put off | يُؤَجِّلُ | ⏸️
 w tomorrow | غَدًا | 🌅
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> مُسَابَقَةُ التَّهْجِئَةِ: نَسْأَلُ ‹How do you spell›، أَيْ: كَيْفَ تَتَهَجَّى الْكَلِمَةَ؟
+> نَسْأَلُ ‹How do you spell›، أَيْ: كَيْفَ تَتَهَجَّى الْكَلِمَةَ؟
 s How do you spell teacher? | كَيْفَ تَتَهَجَّى كَلِمَةَ مُعَلِّمٍ؟ | ‹#teacher›
 s How do you spell fork? | كَيْفَ تَتَهَجَّى كَلِمَةَ شَوْكَةٍ؟ | ‹#fork›
 w spell | يَتَهَجَّى | 🔡
@@ -219,7 +202,6 @@ qk fork
 qk sister
 qk doctor
 qk farm
-> وَمِنْ كِتَابِ النَّشَاطِ:
 s My brother has a new car. | أَخِي عِنْدَهُ سَيَّارَةٌ جَدِيدَةٌ.
 s Her father is a doctor and her mother is a teacher. | أَبُوهَا طَبِيبٌ، وَأُمُّهَا مُعَلِّمَةٌ.
 s He can't use a fork. | لَا يَسْتَطِيعُ أَنْ يَسْتَعْمِلَ الشَّوْكَةَ.
@@ -230,10 +212,8 @@ w volcano | بُرْكَانٌ | 🌋
 w soup | حَسَاءٌ | 🍲
 w hotter | أَسْخَنُ | 🌡️
 qa Which is hotter, a volcano or soup? | A volcano. | Soup.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ وَتَتَهَجَّى كَلِمَاتٍ فِيهَا ‹#ar› ‹#or› ‹#er›!
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 56-57
-> فِي الصَّفْحَةِ السَّادِسَةِ وَالْخَمْسِينَ نُرَاجِعُ: ‹#ar› ‹#or› ‹#er›.
 snd ar | «آرْ». | scarf car shark star
 snd or | «أُورْ». | horse corn fork
 snd er | «أَرْ» خَفِيفَةٌ. | sister brothers tiger
@@ -245,7 +225,7 @@ ql sh[ar]k | or, er
 ql h[or]se | ar, er
 ql tig[er] | ar, or
 ql st[ar] | or, er
-> وَفِي الصَّفْحَةِ السَّابِعَةِ وَالْخَمْسِينَ صَوْتَانِ جَدِيدَانِ: ‹#ur› ‹#ir›. وَكِلَاهُمَا يُنْطَقُ مِثْلَ ‹#er›.
+> ‹#ur› ‹#ir›. وَكِلَاهُمَا يُنْطَقُ مِثْلَ ‹#er›.
 snd ur | «أَرْ». | purple turtle
 snd ir | «أَرْ» أَيْضًا. | bird shirt
 w purple | بَنَفْسَجِيٌّ | 💜
@@ -254,7 +234,6 @@ ql p[ur]ple | ir, ar
 ql b[ir]d | ur, or
 ql sh[ir]t | ur, ar
 ql t[ur]tle | ir, or
-> فِي التَّمْرِينِ صُوَرٌ مُضْحِكَةٌ، وَعَلَيْكَ أَنْ تَخْتَارَ الْجُمْلَةَ الصَّحِيحَةَ. هَذِهِ هِيَ الْجُمَلُ الصَّحِيحَةُ:
 s There is a horse and a purple turtle on the farm. | فِي الْمَزْرَعَةِ حِصَانٌ وَسُلَحْفَاةٌ بَنَفْسَجِيَّةٌ.
 s The bird in the park is wearing a shirt. | الطَّائِرُ الَّذِي فِي الْحَدِيقَةِ يَلْبَسُ قَمِيصًا.
 s [Horse] Hello! | مَرْحَبًا!
@@ -266,4 +245,3 @@ w hose | خُرْطُومُ مَاءٍ | 🚿
 qg There is a [horse] and a purple turtle on the farm. | house, hose
 qg The [bird] in the park is wearing a shirt. | bard, bed
 qg The bird in the park is wearing a [shirt]. | shorts, short
-> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَةَ الرَّابِعَةَ كُلَّهَا!

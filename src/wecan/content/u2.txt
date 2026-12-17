@@ -2,9 +2,7 @@
 @unit 2 | Sea Animals | حَيَوَانَاتُ الْبَحْرِ | 🐬 | #1e88e5
 
 @lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: مَاذَا تَظُنُّ؟ | 10-11
-> الْوَحْدَةُ الثَّانِيَةُ عُنْوَانُهَا:
 s Sea Animals | حَيَوَانَاتُ الْبَحْرِ. | ‹sea› تَعْنِي: بَحْرٌ، ‹animals› تَعْنِي: حَيَوَانَاتٌ.
-> اُنْظُرْ إِلَى الصَّفْحَةِ الْعَاشِرَةِ: سِتَّةُ حَيَوَانَاتٍ بَحْرِيَّةٍ، وَمَعَ كُلِّ حَيَوَانٍ كَلِمَةٌ تَصِفُهُ.
 w walrus | فَظُّ الْبَحْرِ | svg:walrus | حَيَوَانٌ ضَخْمٌ لَهُ نَابَانِ طَوِيلَانِ، يَعِيشُ فِي الْبِحَارِ الْبَارِدَةِ.
 w fat | سَمِينٌ | 🦛
 w seahorse | حِصَانُ الْبَحْرِ | svg:seahorse | سَمَكَةٌ صَغِيرَةٌ، رَأْسُهَا يُشْبِهُ رَأْسَ الْحِصَانِ.
@@ -17,7 +15,6 @@ w seals | فُقْمَاتٌ | 🦭
 w cute | لَطِيفٌ | 🥰
 w dolphins | دَلَافِينُ | 🐬
 w fast | سَرِيعٌ | 💨
-> الْآنَ نَسْمَعُ الْحِوَارَ. صَدِيقَانِ يَنْظُرَانِ إِلَى الْبَحْرِ.
 s [A] What's that? | مَا ذَلِكَ؟ | ‹that› لِشَيْءٍ وَاحِدٍ بَعِيدٍ.
 s [B] It's a whale. | إِنَّهُ حُوتٌ.
 s [A] What do you think about it? | مَا رَأْيُكَ فِيهِ؟ | ‹think› تَعْنِي: يَظُنُّ أَوْ يُفَكِّرُ. ‹about it› تَعْنِي: عَنْهُ.
@@ -45,24 +42,20 @@ qa What do you think about it? | I think it's cute. | It's a seahorse. | They're
 qg What [are] those? They're sharks. | is, am
 qg I don't [think] they're scary. | thinks, thinking
 t Small Talk | حَدِيثٌ قَصِيرٌ
-> دَوْرُكَ! أُولِي يَسْأَلُ، وَأَنْتَ تُجِيبُ بِرَأْيِكَ الْحَقِيقِيِّ.
-you What's that? It's a shark. What do you think about it? | I think it's scary. | قُلْ رَأْيَكَ بِصَوْتٍ عَالٍ.
-you What are those? They're dolphins. What do you think about them? | I think they're fast. | قُلْ رَأْيَكَ فِي الدَّلَافِينِ.
+you What's that? It's a shark. What do you think about it? | I think it's scary. | مَا ذَلِكَ؟ إِنَّهُ قِرْشٌ. مَا رَأْيُكَ فِيهِ؟
+you What are those? They're dolphins. What do you think about them? | I think they're fast. | مَا تِلْكَ؟ إِنَّهَا دَلَافِينُ. مَا رَأْيُكَ فِيهَا؟
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> تَحَدِّي الصَّفْحَةِ الْحَادِيَةَ عَشْرَةَ: قُلْ ثَلَاثَ جُمَلٍ فِيهَا رَأْيُكَ فِي حَيَوَانَاتِ الْبَحْرِ. هَذِهِ أَمْثِلَةُ الْكِتَابِ:
 s I think a seahorse is cute. | أَظُنُّ أَنَّ حِصَانَ الْبَحْرِ لَطِيفٌ.
 s I think sharks are scary. | أَظُنُّ أَنَّ أَسْمَاكَ الْقِرْشِ مُخِيفَةٌ.
 s I don't think whales are fast. | لَا أَظُنُّ أَنَّ الْحِيتَانَ سَرِيعَةٌ.
 > لَاحِظْ: ‹a seahorse is› لِلْوَاحِدِ، ‹sharks are› لِلْكَثِيرِ.
-you Tell me what you think about a sea animal. | I think a whale is big. | قُلْ جُمْلَةً أَوَّلُهَا ‹I think›.
-> وَفِي كِتَابِ النَّشَاطِ أَسْئِلَةٌ: صَوَابٌ أَمْ خَطَأٌ؟
+you Tell me what you think about a sea animal. | I think a whale is big. | قُلْ لِي رَأْيَكَ فِي حَيَوَانٍ بَحْرِيٍّ.
 w kangaroo | كَنْغَرٌ | 🦘
 qt Kangaroos can jump two meters. | T | الْكَنْغَرُ يَقْفِزُ بِرِجْلَيْهِ الْقَوِيَّتَيْنِ أَكْثَرَ مِنْ مِتْرَيْنِ!
 qt Rabbits drink water. | T | كُلُّ الْحَيَوَانَاتِ تَحْتَاجُ إِلَى الْمَاءِ.
-> الْآنَ تَسْتَطِيعُ أَنْ تَسْأَلَ عَنْ حَيَوَانَاتِ الْبَحْرِ، وَتَقُولَ رَأْيَكَ فِيهَا!
 
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: لَطِيفٌ، أَلْطَفُ، الْأَلْطَفُ | 12-13
-> دَرْسُ الْيَوْمِ عَنِ الْمُقَارَنَةِ. فِي الْعَرَبِيَّةِ نَقُولُ: كَبِيرٌ، أَكْبَرُ، الْأَكْبَرُ.
+> فِي الْعَرَبِيَّةِ نَقُولُ: كَبِيرٌ، أَكْبَرُ، الْأَكْبَرُ.
 > وَفِي الْإِنْجِلِيزِيَّةِ نُضِيفُ حُرُوفًا إِلَى آخِرِ الصِّفَةِ.
 tab لَطِيفٌ، أَلْطَفُ، الْأَلْطَفُ
 r cute, cuter, the cutest | لَطِيفٌ، أَلْطَفُ، الْأَلْطَفُ
@@ -81,7 +74,6 @@ qg A seahorse is [cuter] than a dolphin. | cute, cutest
 qg Dolphins are the [fastest]. | faster, fast
 qg A whale is [bigger] than a shark. | big, biggest
 qg Sharks are [scarier] than seals. | scary, scariest
-> وَالْآنَ قَصِيدَةُ حَيَوَانَاتِ الْبَحْرِ! فِيهَا الْقَاعِدَةُ كُلُّهَا.
 chant Sea Animals | قَصِيدَةُ: حَيَوَانَاتُ الْبَحْرِ
 l I think a dolphin is cute. | أَظُنُّ أَنَّ الدُّلْفِينَ لَطِيفٌ.
 l I think a seahorse is cuter than a dolphin. | أَظُنُّ أَنَّ حِصَانَ الْبَحْرِ أَلْطَفُ مِنَ الدُّلْفِينِ.
@@ -96,14 +88,12 @@ w whales | حِيتَانٌ | 🐳
 qo I think a baby seal is the cutest.
 qo Sharks are faster than whales.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> لُعْبَةُ التَّلْمِيحَاتِ الثَّلَاثَةِ: تَسْمَعُ ثَلَاثَةَ تَلْمِيحَاتٍ، ثُمَّ تُخَمِّنُ الْحَيَوَانَ. أَوَّلًا تَعَرَّفْ عَلَى الْحَيَوَانَاتِ.
 w starfish | نَجْمُ الْبَحْرِ | svg:starfish
 w crab | سَرَطَانُ الْبَحْرِ | 🦀
 w jellyfish | قِنْدِيلُ الْبَحْرِ | svg:jellyfish
 w octopus | أُخْطُبُوطٌ | 🐙
 w squid | حَبَّارٌ | 🦑
 w shark | سَمَكُ الْقِرْشِ | 🦈
-> وَهَذِهِ كَلِمَاتُ التَّلْمِيحَاتِ:
 w teeth | أَسْنَانٌ | 🦷
 w bite | يَعَضُّ | 😬
 w legs | أَرْجُلٌ | 🦵
@@ -116,7 +106,6 @@ w star | نَجْمَةٌ | ⭐
 w shell | قِشْرَةٌ صُلْبَةٌ | 🐚
 w claws | مَخَالِبُ | 🦞
 w pinch | يَقْرُصُ | 🤏
-> الْآنَ خَمِّنْ! أُولِي يُعْطِيكَ التَّلْمِيحَاتِ.
 qa It's scary. It has big teeth. It can bite! | It's a shark. | It's a crab. | It's a starfish.
 qa It can walk and swim. It has suckers. It has eight legs. | It's an octopus. | It's a jellyfish. | It's a seal.
 qa It can sting. It's not a fish. It's like jelly. | It's a jellyfish. | It's a squid. | It's a whale.
@@ -124,12 +113,11 @@ qa It's like an octopus. But it has ten legs. It can change color. | It's a squi
 qa It has five arms. It can't swim. It looks like a star. | It's a starfish. | It's a seahorse. | It's a shark.
 qa It has a hard shell. It has two big claws. It can pinch. | It's a crab. | It's a starfish. | It's a dolphin.
 > لَاحِظْ: نَقُولُ ‹a shark›، لَكِنْ ‹an octopus›، لِأَنَّ ‹octopus› تَبْدَأُ بِصَوْتٍ مِثْلِ الْأَلِفِ.
-you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | صِفْ حَيَوَانًا بِثَلَاثِ جُمَلٍ، وَدَعْ أَهْلَكَ يُخَمِّنُونَ.
+you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | أَعْطِنِي ثَلَاثَةَ تَلْمِيحَاتٍ عَنْ حَيَوَانٍ بَحْرِيٍّ.
 qt Turtles have hard shells. | T | لِلسُّلَحْفَاةِ قِشْرَةٌ صُلْبَةٌ تَحْمِيهَا.
-> الْآنَ تَسْتَطِيعُ أَنْ تُقَارِنَ بَيْنَ الْحَيَوَانَاتِ، وَتَقُولَ قَصِيدَةَ حَيَوَانَاتِ الْبَحْرِ!
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: مِثْلُ شَيْءٍ مَا | 14-15
-> قَصِيدَةُ الْيَوْمِ فِيهَا تَشْبِيهَاتٌ جَمِيلَةٌ. فِي الْعَرَبِيَّةِ نَقُولُ: سَرِيعٌ كَالدُّلْفِينِ!
+> فِي الْعَرَبِيَّةِ نَقُولُ: سَرِيعٌ كَالدُّلْفِينِ!
 > وَفِي الْإِنْجِلِيزِيَّةِ نَقُولُ: ‹as fast as a dolphin›.
 tab التَّشْبِيهُ
 r as fast as a dolphin | سَرِيعٌ كَالدُّلْفِينِ
@@ -158,13 +146,11 @@ qg As fat as a [walrus]. | seagull, eel
 qg As noisy as a [seagull]. | whale, seahorse
 qg As [slippery] as an eel. | slow, big
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> سِبَاقُ الْقِرَاءَةِ: اِقْرَأْ بِسُرْعَةٍ، وَاعْرِفِ الْحَيَوَانَ. أَوَّلًا الْحَيَوَانَاتُ:
 w polar bear | دُبٌّ قُطْبِيٌّ | svg:polar
 w crocodile | تِمْسَاحٌ | 🐊
 w horse | حِصَانٌ | 🐎
 w turtle | سُلَحْفَاةٌ | 🐢
 w mouse | فَأْرٌ | 🐭
-> وَهَذِهِ كَلِمَاتٌ جَدِيدَةٌ فِي الْجُمَلِ:
 w white | أَبْيَضُ | ⚪
 w snow | ثَلْجٌ | ❄️
 w strong | قَوِيٌّ | 🏋️
@@ -188,8 +174,7 @@ s It is very quiet and as slow as a snail. | إِنَّهَا هَادِئَةٌ
 qa It is smaller than a cat and as gray as an elephant. | It's a mouse. | It's a polar bear. | It's a horse.
 s It is smaller than a cat and as gray as an elephant. | إِنَّهُ أَصْغَرُ مِنَ الْقِطَّةِ، وَرَمَادِيٌّ كَالْفِيلِ. | إِنَّهُ الْفَأْرُ!
 > لَاحِظْ: ‹smaller than› مِثْلُ ‹faster than›: مُقَارَنَةٌ بَيْنَ اثْنَيْنِ.
-you Make your own sentence about an animal. | It is as big as a whale. | قُلْ جُمْلَةً عَنْ حَيَوَانٍ، فِيهَا ‹as› مَرَّتَيْنِ.
-> وَفِي كِتَابِ النَّشَاطِ نَكْتُبُ الْقَصِيدَةَ بِحَيَوَانَاتِ الْبَرِّ. مِثْلُ:
+you Make your own sentence about an animal. | It is as big as a whale. | قُلْ جُمْلَةً مِنْ عِنْدِكَ عَنْ حَيَوَانٍ.
 s As big as an elephant. | كَبِيرٌ كَالْفِيلِ.
 s As slow as a turtle. | بَطِيءٌ كَالسُّلَحْفَاةِ.
 s As noisy as a parrot. | مُزْعِجٌ كَالْبَبَّغَاءِ.
@@ -204,10 +189,8 @@ qk dolphin
 qk seagull
 qt Lions eat grass. | F | الْأُسُودُ تَأْكُلُ اللَّحْمَ، لَا الْعُشْبَ.
 qt An ostrich is a big bird. | T | النَّعَامَةُ أَكْبَرُ طَائِرٍ، لَكِنَّهَا لَا تَطِيرُ!
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ قَصِيدَةَ التَّشْبِيهَاتِ، وَتَقْرَأَ جُمَلًا عَنِ الْحَيَوَانَاتِ وَحْدَكَ!
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#oa› ‹#ow› ‹#ou› | 16-17
-> فِي هَذَا الدَّرْسِ حُرُوفٌ تَجْتَمِعُ، فَتَصْنَعُ صَوْتَ «أُو» الطَّوِيلَ، وَصَوْتَ «آوْ».
 snd oa | ‹#oa› تُنْطَقُ «أُو» طَوِيلَةً. حَرْفُ ‹#o› يَتَكَلَّمُ بِاسْمِهِ، وَحَرْفُ ‹#a› سَاكِتٌ. | goat boat coat
 snd ow | ‹#ow› فِي آخِرِ الْكَلِمَةِ تُنْطَقُ غَالِبًا «أُو» أَيْضًا. | snow window yellow
 w goat | مَاعِزٌ | 🐐
@@ -227,7 +210,6 @@ w house | بَيْتٌ | 🏠
 w cow | بَقَرَةٌ | 🐄
 w brown | بُنِّيٌّ | 🟤
 > اِنْتَبِهْ! ‹#ow› لَهَا صَوْتَانِ: «أُو» فِي ‹snow›، وَ«آوْ» فِي ‹cow›. نَتَعَلَّمُ صَوْتَ كُلِّ كَلِمَةٍ بِسَمَاعِهَا.
-> فِي تَمْرِينِ الصَّفْحَةِ السَّادِسَةَ عَشْرَةَ: اِقْرَأِ الْكَلِمَاتِ، وَانْتَبِهْ لِلصَّوْتِ.
 w how | كَيْفَ | ❓
 w now | الْآنَ | ⏰
 w show | عَرْضٌ، يَعْرِضُ | 📺
@@ -241,7 +223,6 @@ w fisherman | صَيَّادُ السَّمَكِ | 🎣
 w catch | يَصْطَادُ، يُمْسِكُ | 🤲
 w the best | الْأَفْضَلُ | 🏆
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> تَحَدِّي الصَّفْحَةِ السَّابِعَةَ عَشْرَةَ: قَصِيدَةُ بَيْتِ جَاك. كُلُّ مَقْطَعٍ يَزِيدُ جُمْلَةً جَدِيدَةً!
 w cheese | جُبْنٌ | 🧀
 w chases | يُطَارِدُ | 🏃
 w scares | يُخِيفُ | 😨
@@ -266,15 +247,13 @@ end
 qg This is the [mouse] that eats the cheese. | cat, cow
 qg This is the cat that [chases] the mouse. | eats, tosses
 qg This is the cow with the pointed [horns]. | house, cheese
-> وَمِنْ كِتَابِ النَّشَاطِ: رَتِّبِ الْكَلِمَاتِ.
 w chair | كُرْسِيٌّ | 🪑
 qo There is a mouse on the chair.
 qo The boy is opening the window.
 qt A walrus is a big sea animal. | T | فَظُّ الْبَحْرِ ضَخْمٌ جِدًّا، قَدْ يَزِنُ أَكْثَرَ مِنْ سَيَّارَةٍ!
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ وَتَكْتُبَ كَلِمَاتٍ فِيهَا ‹#oa› ‹#ow› ‹#ou›، وَتَقُولَ قَصِيدَةَ بَيْتِ جَاك!
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 52-53
-> فِي الصَّفْحَةِ الثَّانِيَةِ وَالْخَمْسِينَ ثَلَاثَةُ أَزْوَاجٍ مِنَ الْحُرُوفِ، كُلُّهَا تُنْطَقُ «أُو».
+> ثَلَاثَةُ أَزْوَاجٍ مِنَ الْحُرُوفِ، كُلُّهَا تُنْطَقُ «أُو».
 snd ow | «أُو» فِي آخِرِ الْكَلِمَةِ. | snow window show yellow
 snd oa | «أُو» فِي وَسَطِ الْكَلِمَةِ. | boat coat goat soap
 snd oe | «أُو» أَيْضًا. | toe Joe
@@ -284,7 +263,6 @@ w Joe | اِسْمُ وَلَدٍ: جُو | 👦
 ql t[oe] | oa, ow
 ql s[oa]p | ow, oe
 ql sh[ow] | oa, oe
-> وَالْآنَ قَصِيدَةٌ قَصِيرَةٌ عَنْ بِنْتٍ أُصِيبَ إِصْبَعُ قَدَمِهَا، فَلَا تَسْتَطِيعُ الذَّهَابَ إِلَى النُّزْهَةِ.
 chant Oh, no! She can't go! | قَصِيدَةُ: يَا لَلْأَسَفِ! لَا تَسْتَطِيعُ الذَّهَابَ!
 l She fell down and broke her toe. | سَقَطَتْ وَكَسَرَتْ إِصْبَعَ قَدَمِهَا.
 l She's hugging her pillow. | إِنَّهَا تَحْضُنُ وِسَادَتَهَا.
@@ -303,7 +281,6 @@ w picnic | نُزْهَةٌ | 🧺
 w miss | يَفُوتُهُ | ⌛
 act Oh, no! She can't go! | اِمْسِكْ قَدَمَكَ، وَاصْنَعْ وَجْهًا حَزِينًا! | 🤕
 > لَاحِظْ: ‹toe› ‹low› ‹go› ‹no› ‹pillow›: كُلُّهَا تَنْتَهِي بِصَوْتِ «أُو».
-> وَفِي الصَّفْحَةِ الثَّالِثَةِ وَالْخَمْسِينَ: ‹#ie› ‹#ue› ‹#ui›.
 snd ie | «آيْ»، كَمَا تَعَلَّمْنَا. | pie tie
 snd ue | «أُو» طَوِيلَةٌ. | blue Tuesday
 snd ui | «أُو» طَوِيلَةٌ أَيْضًا. | fruit juice
@@ -315,7 +292,6 @@ ql bl[ue] | ui, ie
 ql fr[ui]t | ue, ie
 ql j[ui]ce | ue, oa
 ql T[ue]sday | ui, ie
-> وَهَذِهِ قِصَّةُ ‹Joe›: اِسْتَمِعْ، وَلَاحِظِ الْأَصْوَاتَ.
 s Joe likes apples. | جُو يُحِبُّ التُّفَّاحَ.
 s Joe likes bananas. | جُو يُحِبُّ الْمَوْزَ.
 s Joe likes grapes. | جُو يُحِبُّ الْعِنَبَ.
@@ -332,4 +308,3 @@ qg He is wearing a [blue] tie. | fruit, pie
 qp juice | fruit, pie
 qk blue
 qk juice
-> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَةَ الثَّانِيَةَ كُلَّهَا!

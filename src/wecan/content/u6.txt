@@ -2,9 +2,7 @@
 @unit 6 | Jobs | الْمِهَنُ | 👨‍🚀 | #e74c3c
 
 @lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: مَاذَا يَعْمَلُ؟ | 42-43
-> الْوَحْدَةُ السَّادِسَةُ عُنْوَانُهَا:
 s Jobs | الْمِهَنُ. | ‹job› تَعْنِي: مِهْنَةٌ أَوْ وَظِيفَةٌ.
-> فِي الصَّفْحَةِ الثَّانِيَةِ وَالْأَرْبَعِينَ خَمْسَ عَشْرَةَ مِهْنَةً. هَيَّا نَتَعَرَّفْ عَلَيْهَا!
 w astronaut | رَائِدُ فَضَاءٍ | 👨‍🚀
 w reporter | مُرَاسِلٌ صَحَفِيٌّ | 📰
 w architect | مُهَنْدِسٌ مِعْمَارِيٌّ | 📐 | يَرْسُمُ تَصَامِيمَ الْبُيُوتِ وَالْمَبَانِي.
@@ -20,7 +18,6 @@ w businessman | رَجُلُ أَعْمَالٍ | 👨‍💼
 w housewife | رَبَّةُ مَنْزِلٍ | 👩‍👧
 w lawyer | مُحَامٍ | ⚖️ | يُدَافِعُ عَنِ النَّاسِ أَمَامَ الْقَاضِي.
 w doctor | طَبِيبٌ | 👨‍⚕️
-> الْآنَ نَسْأَلُ عَنْ عَمَلِ الْأَبِ وَالْأُمِّ.
 s [A] What does your dad do? | مَاذَا يَعْمَلُ أَبُوكَ؟ | ‹What does he do?› سُؤَالٌ عَنِ الْمِهْنَةِ.
 s [B] He's a pilot. | إِنَّهُ طَيَّارٌ.
 s [A] What does your mom do? | مَاذَا تَعْمَلُ أُمُّكَ؟
@@ -38,10 +35,9 @@ qg He's [a] pilot. | an, am
 qa What does your dad do? | He's a pilot. | His name is Omar. | He's ten.
 qa What's your dad's name? | My dad's name is Omar. | He's a pilot. | She's a nurse.
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What does your dad do? | He's a ____. | أَجِبْ عَنْ أَبِيكَ.
-you What does your mom do? | She's a ____. | أَجِبْ عَنْ أُمِّكَ.
+you What does your dad do? | He's a ____. | مَاذَا يَعْمَلُ أَبُوكَ؟
+you What does your mom do? | She's a ____. | مَاذَا تَعْمَلُ أُمُّكَ؟
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> اِسْأَلْ أَصْدِقَاءَكَ عَنِ اسْمِ الْأَبِ وَعَمَلِهِ. هَذَا الْمِثَالُ مِنَ الْكِتَابِ:
 s [A] What's your dad's name? | مَا اسْمُ أَبِيكَ؟ | ‹dad's› تَعْنِي: لِلْأَبِ.
 s [B] My dad's name is Omar. | اِسْمُ أَبِي عُمَرُ.
 s [A] What does he do? | مَاذَا يَعْمَلُ؟
@@ -50,16 +46,13 @@ s [A] What's your mom's name? | مَا اسْمُ أُمِّكَ؟
 s [B] My mom's name is Fatima. | اِسْمُ أُمِّي فَاطِمَةُ.
 s [A] What does she do? | مَاذَا تَعْمَلُ؟
 s [B] She's a teacher. | إِنَّهَا مُعَلِّمَةٌ.
-> رَتِّبِ الْحُرُوفَ لِتَكْتُبَ الْمِهْنَةَ، كَمَا فِي كِتَابِ النَّشَاطِ:
 qk cook
 qk pilot
 qk diver
 qk teacher
 ql An [e]el is a long fish. | a, i
-> الْآنَ تَسْتَطِيعُ أَنْ تَسْأَلَ عَنْ مِهَنِ النَّاسِ، وَتَقُولَ مِهْنَةَ أَبِيكَ!
 
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: مَنْ؟ مَاذَا؟ أَيْنَ؟ | 44-45
-> فِي هَذَا الدَّرْسِ ثَلَاثَةُ أَسْئِلَةٍ مُهِمَّةٍ:
 tab ثَلَاثَةُ أَسْئِلَةٍ
 r Who's he? | مَنْ هُوَ؟
 r What does he do? | مَاذَا يَعْمَلُ؟
@@ -69,7 +62,6 @@ r What do they do? | مَاذَا يَعْمَلُونَ؟
 r Where do they work? | أَيْنَ يَعْمَلُونَ؟
 end
 > تَذَكَّرْ: مَعَ ‹he› نَقُولُ ‹does›، وَمَعَ ‹they› نَقُولُ ‹do›.
-> وَالْآنَ قَصِيدَةُ طَاقَمِ مَحَطَّةِ الْفَضَاءِ!
 chant Space Station Crew | قَصِيدَةُ: طَاقَمُ مَحَطَّةِ الْفَضَاءِ
 l Who's he? He's Abdullah. | مَنْ هُوَ؟ إِنَّهُ عَبْدُ اللَّهِ.
 l What does he do? He's the pilot. | مَاذَا يَعْمَلُ؟ إِنَّهُ الطَّيَّارُ.
@@ -99,7 +91,6 @@ qg What [do] they do? They're the cooks. | does, is
 qa Where does he work? | In a hospital. | He's a doctor. | He's Faisal.
 qa Who's he? | He's Abdullah. | He's the pilot. | In a station.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> مَاذَا يَعْمَلُونَ؟ صِلْ كُلَّ مِهْنَةٍ بِمَكَانِهَا، وَبِمَا يَفْعَلُهُ صَاحِبُهَا.
 s They put out fires. | يُطْفِئُونَ الْحَرَائِقَ. | هَؤُلَاءِ رِجَالُ الْإِطْفَاءِ.
 s They fly planes. | يَقُودُونَ الطَّائِرَاتِ. | هَؤُلَاءِ الطَّيَّارُونَ.
 s He helps sick people. | يُسَاعِدُ الْمَرْضَى. | هَذَا هُوَ الطَّبِيبُ.
@@ -107,7 +98,6 @@ w put out fires | يُطْفِئُ الْحَرَائِقَ | 🧯
 w helps | يُسَاعِدُ | 🤝
 qa Who puts out fires? | A firefighter. | A pilot. | A cook.
 qa Who flies planes? | A pilot. | A nurse. | A diver.
-> وَفِي كِتَابِ النَّشَاطِ جُمَلٌ عَنِ الْمِهَنِ وَأَمَاكِنِهَا:
 s A doctor helps sick people and works in a hospital. | الطَّبِيبُ يُسَاعِدُ الْمَرْضَى، وَيَعْمَلُ فِي الْمُسْتَشْفَى.
 s A pilot flies airplanes and works in an airport. | الطَّيَّارُ يَقُودُ الطَّائِرَاتِ، وَيَعْمَلُ فِي الْمَطَارِ.
 s A scientist studies things. He works in a laboratory. | الْعَالِمُ يَدْرُسُ الْأَشْيَاءَ، وَيَعْمَلُ فِي الْمُخْتَبَرِ.
@@ -124,7 +114,6 @@ qg A doctor helps [sick] people. | fast, big
 qa Which is faster, a dolphin or a turtle? | A dolphin. | A turtle.
 ql [F]lamingoes are pink. | P, B
 ql [G]orillas live in Africa. | C, K
-> الْآنَ تَسْتَطِيعُ أَنْ تَقُولَ قَصِيدَةَ طَاقَمِ الْفَضَاءِ، وَتَقُولَ مَاذَا يَفْعَلُ أَصْحَابُ الْمِهَنِ!
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: عِنْدَمَا أَكْبَرُ | 46-47
 > مَاذَا تُرِيدُ أَنْ تَكُونَ عِنْدَمَا تَكْبَرُ؟ بِالْإِنْجِلِيزِيَّةِ نَقُولُ: ‹When I grow up, I want to be›.
@@ -149,14 +138,12 @@ act When I grow up, I want to be a doctor! | تَخَيَّلْ أَنَّكَ �
 act When I grow up, I want to be a baker! | تَخَيَّلْ أَنَّكَ تَعْجِنُ الْخُبْزَ! | 🥐
 qg When I grow up, I want to be a [baker]. | bread, bake
 qg When I [grow] up, I want to be a writer. | go, glow
-you What do you want to be when you grow up? | When I grow up, I want to be a ____. | قُلْ مَاذَا تُرِيدُ أَنْ تَكُونَ.
-> وَفِي كِتَابِ النَّشَاطِ أَحْلَامٌ أُخْرَى:
+you What do you want to be when you grow up? | When I grow up, I want to be a ____. | مَاذَا تُرِيدُ أَنْ تَكُونَ عِنْدَمَا تَكْبَرُ؟
 s When I grow up, I want to be a computer programmer. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ مُبَرْمِجَ حَاسُوبٍ.
 s When I grow up, I want to be an engineer. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ مُهَنْدِسًا.
 s When I grow up, I want to be a businessman. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ رَجُلَ أَعْمَالٍ.
 w computer programmer | مُبَرْمِجُ حَاسُوبٍ | ⌨️
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> لُعْبَةُ تَخْمِينِ الْمِهْنَةِ: سَعِيدٌ يُجِيبُ عَنْ أَسْئِلَةٍ، وَنَحْنُ نُخَمِّنُ مَاذَا يُرِيدُ أَنْ يَكُونَ. هَذِهِ هِيَ الْأَسْئِلَةُ:
 s Where do you want to work? | أَيْنَ تُرِيدُ أَنْ تَعْمَلَ؟
 s In my country, or in different countries. | فِي بَلَدِي، أَوْ فِي بُلْدَانٍ مُخْتَلِفَةٍ.
 s What do you want to do? | مَاذَا تُرِيدُ أَنْ تَفْعَلَ؟
@@ -172,14 +159,12 @@ w travel | يُسَافِرُ | 🧳
 w languages | لُغَاتٌ | 💬
 w planning | يُخَطِّطُ | 🗒️
 w study | يَدْرُسُ | 📖
-you Do you like to travel? | Yes, I do. / No, I don't. | أَجِبْ عَنْ نَفْسِكَ.
-you Do you like to help people? | Yes, I do. / No, I don't. | أَجِبْ عَنْ نَفْسِكَ.
-> مَنْ يُحِبُّ السَّفَرَ، وَيُرِيدُ أَنْ يَعْمَلَ فِي بُلْدَانٍ مُخْتَلِفَةٍ، قَدْ يَصِيرُ طَيَّارًا أَوْ مُرَاسِلًا!
+you Do you like to travel? | Yes, I do. / No, I don't. | هَلْ تُحِبُّ السَّفَرَ؟
+you Do you like to help people? | Yes, I do. / No, I don't. | هَلْ تُحِبُّ مُسَاعَدَةَ النَّاسِ؟
 ql A [j]et is faster than a helicopter. | g, ch
 ql A lemo[n] is a yellow and sour fruit. | m, r
 w ant | نَمْلَةٌ | 🐜
 qa Which is bigger, an ant or an elephant? | An elephant. | An ant.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ قَصِيدَةَ الْمِهَنِ وَحْدَكَ، وَتَتَكَلَّمَ عَمَّا تُرِيدُ أَنْ تَكُونَ!
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: الْحُرُوفُ الصَّامِتَةُ، وَصَوْتُ ‹#s› فِي آخِرِ الْفِعْلِ | 48-49
 > فِي الْإِنْجِلِيزِيَّةِ حُرُوفٌ تُكْتَبُ وَلَا تُنْطَقُ! نُسَمِّيهَا: الْحُرُوفَ الصَّامِتَةَ.
@@ -205,7 +190,6 @@ adv Winners work hard. | الْفَائِزُونَ يَعْمَلُونَ بِ�
 w winners | فَائِزُونَ | 🏆
 w work hard | يَعْمَلُ بِجِدٍّ | 💪
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> قَصِيدَةُ: أَلْفُ نَجْمَةٍ. نَعُدُّ النُّجُومَ عَشَرَةً عَشَرَةً، ثُمَّ مِئَةً مِئَةً!
 chant One Thousand Stars | قَصِيدَةُ: أَلْفُ نَجْمَةٍ
 l I like to count the stars at night, | أُحِبُّ أَنْ أَعُدَّ النُّجُومَ فِي اللَّيْلِ،
 l ten at a time! | عَشَرَةً عَشَرَةً!
@@ -226,15 +210,12 @@ w hundred | مِئَةٌ | 100
 w together | مَعًا | 👨‍👩‍👦
 qg I like to count the [stars] at night. | cars, stairs
 qg Ten at a [time]! | tame, team
-> وَفِي كِتَابِ النَّشَاطِ: اِقْرَأِ الْأَرْقَامَ مَعَ أُولِي.
 s one hundred, two hundred fifty, seven hundred eighty | مِئَةٌ، مِئَتَانِ وَخَمْسُونَ، سَبْعُمِئَةٍ وَثَمَانُونَ.
 s three hundred twenty, four hundred ten, six hundred seventy | ثَلَاثُمِئَةٍ وَعِشْرُونَ، أَرْبَعُمِئَةٍ وَعَشَرَةٌ، سِتُّمِئَةٍ وَسَبْعُونَ.
 s eight hundred thirty, nine hundred forty, one thousand | ثَمَانِمِئَةٍ وَثَلَاثُونَ، تِسْعُمِئَةٍ وَأَرْبَعُونَ، أَلْفٌ.
 ql [O]nions can make you cry when you cut them. | A, U
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ كَلِمَاتٍ فِيهَا حُرُوفٌ صَامِتَةٌ، وَتَعُدَّ إِلَى أَلْفٍ!
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 60-61
-> فِي الصَّفْحَةِ السِّتِّينَ أَرْبَعَةُ حُرُوفٍ صَامِتَةٍ: ‹#g› وَ‹#gh› وَ‹#k› وَ‹#h›.
 snd gn | ‹#g› صَامِتَةٌ فِي ‹sign›. | sign
 snd gh | ‹#gh› صَامِتَتَانِ. | night right light
 snd kn | ‹#k› صَامِتَةٌ. | knee knife knock
@@ -248,7 +229,6 @@ ql si[g]n | k, h
 ql [wh]ite | w, h
 ql s[ch]ool | k, sh
 ql spa[gh]etti | g, j
-> وَفِي الصَّفْحَةِ الْحَادِيَةِ وَالسِّتِّينَ يَوْمِيَّاتُ وَلَدٍ أُصِيبَ فِي مُبَارَاةِ كُرَةِ السَّلَّةِ.
 w diary | يَوْمِيَّاتٌ | 📔
 w wrist | رُسْغٌ | 🤚
 w future | الْمُسْتَقْبَلُ | ⏭️
@@ -278,4 +258,3 @@ qg I want to be a doctor in the [future]. | station, catch
 qt He fell on the ground. | T | اِصْطَدَمَ بِلَاعِبٍ آخَرَ، فَسَقَطَ عَلَى الْأَرْضِ.
 qt He is still very sick now. | F | لِحُسْنِ الْحَظِّ، هُوَ بِخَيْرٍ الْآنَ.
 qo After the game, I went to the hospital.
-> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَاتِ السِّتَّ كُلَّهَا، وَشَرَحْنَا كِتَابَكَ كُلَّهُ. أَنْتَ بَطَلٌ حَقِيقِيٌّ!

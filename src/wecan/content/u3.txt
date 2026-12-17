@@ -2,9 +2,7 @@
 @unit 3 | Sports and Activities | الرِّيَاضَاتُ وَالْأَنْشِطَةُ | ⚽ | #2e9d4f
 
 @lesson talk | Finding Out Time | وَقْتُ الِاكْتِشَافِ: مَاذَا تُحِبُّ؟ | 18-19
-> الْوَحْدَةُ الثَّالِثَةُ عُنْوَانُهَا:
 s Sports and Activities | الرِّيَاضَاتُ وَالْأَنْشِطَةُ. | ‹sports› تَعْنِي: رِيَاضَاتٌ، ‹activities› تَعْنِي: أَنْشِطَةٌ.
-> فِي الصَّفْحَةِ الثَّامِنَةَ عَشْرَةَ نَوْعَانِ مِنَ الرِّيَاضَاتِ: رِيَاضَاتٌ مَشْهُورَةٌ، وَرِيَاضَاتٌ خَطِيرَةٌ.
 t Common Sports | رِيَاضَاتٌ مَشْهُورَةٌ
 w tennis | التِّنِسُ | 🎾
 w football | كُرَةُ الْقَدَمِ | ⚽
@@ -18,7 +16,6 @@ w hang gliding | الطَّيَرَانُ الشِّرَاعِيُّ | svg:hangg
 w bungee jumping | الْقَفْزُ بِالْحَبْلِ الْمَطَّاطِيِّ | svg:bungee
 w rock climbing | تَسَلُّقُ الصُّخُورِ | 🧗
 w dangerous | خَطِيرٌ | ⚠️
-> الْآنَ الْحِوَارُ: نَسْأَلُ عَمَّا نُحِبُّ، وَعَمَّا نُرِيدُ أَنْ نُجَرِّبَ.
 s [A] What sport or activity do you like? | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُحِبُّ؟ | ‹like› تَعْنِي: يُحِبُّ.
 s [B] I like football. | أُحِبُّ كُرَةَ الْقَدَمِ.
 s [A] What sport or activity do you want to try? | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُرِيدُ أَنْ تُجَرِّبَ؟ | ‹want to try› تَعْنِي: يُرِيدُ أَنْ يُجَرِّبَ.
@@ -46,32 +43,26 @@ qa What sport do you like? | I like tennis. | He likes tennis. | I am tennis.
 qa What sport does Omar like? | He likes horse riding. | I like horse riding. | He like horse riding.
 qo What sport does he want to try?
 t Small Talk | حَدِيثٌ قَصِيرٌ
-> دَوْرُكَ! أَجِبْ عَنْ نَفْسِكَ بِصَوْتٍ عَالٍ.
-you What sport or activity do you like? | I like ____. | قُلْ: ‹I like›، ثُمَّ الرِّيَاضَةَ الَّتِي تُحِبُّهَا.
-you What sport or activity do you want to try? | I want to try ____. | قُلْ: ‹I want to try›، ثُمَّ الرِّيَاضَةَ.
-you What sport does your brother like? | He likes ____. | أَجِبْ عَنْ أَخِيكَ أَوْ صَدِيقِكَ.
+you What sport or activity do you like? | I like ____. | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُحِبُّ؟
+you What sport or activity do you want to try? | I want to try ____. | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُرِيدُ أَنْ تُجَرِّبَ؟
+you What sport does your brother like? | He likes ____. | أَيَّ رِيَاضَةٍ يُحِبُّ أَخُوكَ؟
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> مُسَابَقَةُ الذَّاكِرَةِ: اِسْأَلْ أَصْدِقَاءَكَ، ثُمَّ تَذَكَّرْ مَاذَا يُحِبُّونَ، وَمَاذَا يُرِيدُونَ أَنْ يُجَرِّبُوا.
 s What sports does he like? | أَيَّ رِيَاضَاتٍ يُحِبُّ؟
 s He likes volleyball. | يُحِبُّ الْكُرَةَ الطَّائِرَةَ.
 s What activities does she want to try? | أَيَّ أَنْشِطَةٍ تُرِيدُ أَنْ تُجَرِّبَ؟
 s She wants to try painting. | تُرِيدُ أَنْ تُجَرِّبَ الرَّسْمَ.
-> وَمِنْ كِتَابِ النَّشَاطِ:
 s [A] What sport does Jimmy like? | أَيَّ رِيَاضَةٍ يُحِبُّ جِيمِي؟
 s [B] He likes snowboarding. | يُحِبُّ التَّزَلُّجَ عَلَى اللَّوْحِ.
 s [A] What sport does Omar want to try? | أَيَّ رِيَاضَةٍ يُرِيدُ عُمَرُ أَنْ يُجَرِّبَ؟
 s [B] He wants to try rock climbing. | يُرِيدُ أَنْ يُجَرِّبَ تَسَلُّقَ الصُّخُورِ.
 w snowboarding | التَّزَلُّجُ عَلَى اللَّوْحِ | 🏂
-> وَفِي كِتَابِ النَّشَاطِ أَسْئِلَةٌ مُمْتِعَةٌ:
 w giraffe | زَرَافَةٌ | 🦒
 w taller | أَطْوَلُ | 📏
 qa Which is taller, a giraffe or a goat? | A giraffe. | A goat.
 w zebra | حِمَارٌ وَحْشِيٌّ | 🦓
 qt Zebras have black and white spots. | F | لِلْحِمَارِ الْوَحْشِيِّ خُطُوطٌ، لَا بُقَعٌ. ‹spots› تَعْنِي: بُقَعٌ.
-> الْآنَ تَسْتَطِيعُ أَنْ تَسْأَلَ أَصْدِقَاءَكَ عَنِ الرِّيَاضَاتِ الَّتِي يُحِبُّونَهَا، وَتُجِيبَ عَنْ نَفْسِكَ!
 
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: الْأَفْعَالُ الْمُسَاعِدَةُ | 20-21
-> كَيْفَ نَسْأَلُ بِالْإِنْجِلِيزِيَّةِ: هَلْ تَلْعَبُ التِّنِسَ؟ نَحْتَاجُ إِلَى كَلِمَةٍ مُسَاعِدَةٍ.
 > ‹Do› وَ‹Does› مِثْلُ «هَلْ» فِي الْعَرَبِيَّةِ: نَبْدَأُ بِهِمَا السُّؤَالَ.
 chant Verb Helpers | قَصِيدَةُ: الْأَفْعَالُ الْمُسَاعِدَةُ
 l Do you? Yes, I do. No, I don't. | هَلْ تَفْعَلُ؟ نَعَمْ، أَفْعَلُ. لَا، لَا أَفْعَلُ.
@@ -127,23 +118,21 @@ act Play basketball! | تَخَيَّلْ أَنَّكَ تَرْمِي الْك
 act Ski! | تَخَيَّلْ أَنَّكَ تَتَزَلَّجُ عَلَى الثَّلْجِ! | ⛷️
 act Do karate! | قُمْ بِحَرَكَةِ كَارَاتِيهْ! | 🥋
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> سِبَاقُ الْأَسْئِلَةِ: هَلْ تَسْتَطِيعُ أَنْ تَسْأَلَ سِتَّةَ أَسْئِلَةٍ فِي دَقِيقَةٍ وَاحِدَةٍ؟
 s Do you play tennis? | هَلْ تَلْعَبُ التِّنِسَ؟
 s Does your father play golf? | هَلْ يَلْعَبُ أَبُوكَ الْجُولْفَ؟
 s Do you play computer games? | هَلْ تَلْعَبُ أَلْعَابَ الْحَاسُوبِ؟
 s Do you play word games? | هَلْ تَلْعَبُ أَلْعَابَ الْكَلِمَاتِ؟
 s Does your brother do karate? | هَلْ يُمَارِسُ أَخُوكَ الْكَارَاتِيهْ؟
 s Does your friend play computer games? | هَلْ يَلْعَبُ صَدِيقُكَ أَلْعَابَ الْحَاسُوبِ؟
-you Do you play tennis? | Yes, I do. / No, I don't. | أَجِبْ عَنْ نَفْسِكَ.
-you Does your father play golf? | Yes, he does. / No, he doesn't. | أَجِبْ عَنْ أَبِيكَ.
-you Do you play computer games? | Yes, I do. / No, I don't. | أَجِبْ عَنْ نَفْسِكَ.
+you Do you play tennis? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ التِّنِسَ؟
+you Does your father play golf? | Yes, he does. / No, he doesn't. | هَلْ يَلْعَبُ أَبُوكَ الْجُولْفَ؟
+you Do you play computer games? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ أَلْعَابَ الْحَاسُوبِ؟
 qo Does your brother do karate?
 w colder | أَبْرَدُ | 🥶
 w ice cream | مُثَلَّجَاتٌ | 🍦
 qa Which is colder, ice cream or water? | Ice cream. | Water.
 w jet | طَائِرَةٌ نَفَّاثَةٌ | ✈️
 qa Which is faster, a jet or a train? | A jet. | A train.
-> الْآنَ تَسْتَطِيعُ أَنْ تَسْأَلَ أَسْئِلَةً أَوَّلُهَا ‹Do› أَوْ ‹Does›، وَتُجِيبَ عَنْهَا!
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: أَكْثَرُ وَالْأَكْثَرُ | 22-23
 > فِي الْوَحْدَةِ الثَّانِيَةِ قُلْنَا: ‹faster›، ‹the fastest›. لَكِنَّ بَعْضَ الصِّفَاتِ طَوِيلَةٌ، فَلَا نُضِيفُ إِلَيْهَا حُرُوفًا.
@@ -164,7 +153,6 @@ qg Rock climbing is [more] dangerous than jogging. | most, the
 qg Hang gliding is the [most] dangerous. | more, much
 qg A shark is [faster] than a whale. | more fast, fastest
 qg Tennis is [more exciting] than golf. | excitinger, the most exciting
-> وَالْآنَ قَصِيدَةُ: أَكْثَرُ وَالْأَكْثَرُ.
 chant More and Most | قَصِيدَةُ: أَكْثَرُ وَالْأَكْثَرُ
 l Horse riding is more exciting than cycling. | رُكُوبُ الْخَيْلِ أَكْثَرُ إِثَارَةً مِنْ رُكُوبِ الدَّرَّاجَةِ.
 l Is it? | هَلْ هُوَ كَذَلِكَ؟
@@ -180,8 +168,7 @@ w jogging | الْجَرْيُ الْخَفِيفُ | 🏃
 w roller skating | التَّزَلُّجُ بِالْعَجَلَاتِ | 🛼
 w running | الرَّكْضُ | 🏃‍♂️
 w Really? | حَقًّا؟ | 😮
-you What's the most exciting sport for you? | Football is the most exciting. | قُلْ رَأْيَكَ: مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟
-> فِي كِتَابِ النَّشَاطِ: صِلْ كُلَّ رِيَاضَةٍ بِمَا تَحْتَاجُ إِلَيْهِ.
+you What's the most exciting sport for you? | Football is the most exciting. | مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟
 s Sky diving: an airplane. | الْقَفْزُ بِالْمِظَلَّةِ: طَائِرَةٌ.
 s Horse riding: a saddle and riding boots. | رُكُوبُ الْخَيْلِ: سَرْجٌ وَحِذَاءُ الْفُرُوسِيَّةِ.
 s Basketball: a ball and a basketball stand. | كُرَةُ السَّلَّةِ: كُرَةٌ وَحَامِلُ السَّلَّةِ.
@@ -194,7 +181,6 @@ w goal | مَرْمًى | 🥅
 qa What do you need for tennis? | A racket and a ball. | A saddle. | An airplane.
 qa What do you need for sky diving? | An airplane. | A goal. | A racket.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> قِرَاءَةُ الصَّفْحَةِ الثَّالِثَةِ وَالْعِشْرِينَ عَنْ رِيَاضَةٍ مِنْ بِلَادِنَا: الصَّيْدُ بِالصُّقُورِ.
 s The Traditional Sport of Falconry | الرِّيَاضَةُ التَّقْلِيدِيَّةُ: الصَّيْدُ بِالصُّقُورِ | ‹traditional› تَعْنِي: تَقْلِيدِيٌّ، مِنْ عَادَاتِ الْآبَاءِ وَالْأَجْدَادِ.
 s Falconry is a popular sport in the Kingdom of Saudi Arabia. | الصَّيْدُ بِالصُّقُورِ رِيَاضَةٌ مَحْبُوبَةٌ فِي الْمَمْلَكَةِ الْعَرَبِيَّةِ السُّعُودِيَّةِ. | ‹popular› تَعْنِي: مَحْبُوبٌ وَمَشْهُورٌ.
 s Many people have falcons that are trained to hunt other birds and animals. | كَثِيرٌ مِنَ النَّاسِ عِنْدَهُمْ صُقُورٌ مُدَرَّبَةٌ عَلَى صَيْدِ الطُّيُورِ وَالْحَيَوَانَاتِ الْأُخْرَى. | ‹trained› تَعْنِي: مُدَرَّبٌ. ‹hunt› تَعْنِي: يَصْطَادُ.
@@ -219,10 +205,8 @@ qa Which is faster, a kangaroo or a koala? | A kangaroo. | A koala.
 w lemon | لَيْمُونٌ | 🍋
 w orange | بُرْتُقَالٌ | 🍊
 qa Which one is yellow, a lemon or an orange? | A lemon. | An orange.
-> الْآنَ تَسْتَطِيعُ أَنْ تُقَارِنَ بَيْنَ الرِّيَاضَاتِ بِكَلِمَتَيْ ‹more› وَ‹the most›، وَتَقْرَأَ عَنِ الصَّيْدِ بِالصُّقُورِ!
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#oi› ‹#oy› ‹#air› ‹#ear› ‹#ere› | 24-25
-> فِي هَذَا الدَّرْسِ أَصْوَاتٌ جَدِيدَةٌ. أَوَّلُهَا صَوْتُ «أُويْ».
 snd oi | ‹#oi› تُنْطَقُ «أُويْ»، وَتَأْتِي فِي وَسَطِ الْكَلِمَةِ. | coin point
 snd oy | ‹#oy› تُنْطَقُ «أُويْ» أَيْضًا، وَتَأْتِي فِي آخِرِ الْكَلِمَةِ. | toy boy
 w coin | قِطْعَةٌ نَقْدِيَّةٌ | 🪙
@@ -245,7 +229,6 @@ w pair | زَوْجٌ | 👞
 w pear | كُمَّثْرَى | 🍐
 w wearing | يَلْبَسُ | 👚
 > لَاحِظْ: ‹#ear› لَيْسَتْ دَائِمًا «إِيرْ». فِي ‹ear›، أَيْ: أُذُنٌ، صَوْتُهَا مُخْتَلِفٌ قَلِيلًا.
-> وَفِي تَمْرِينِ الصَّفْحَةِ الرَّابِعَةِ وَالْعِشْرِينَ نُكْمِلُ الْكَلِمَاتِ:
 s I want to eat a pear. | أُرِيدُ أَنْ آكُلَ كُمَّثْرَى.
 s Look at this pair of shoes. | اُنْظُرْ إِلَى هَذَا الزَّوْجِ مِنَ الْأَحْذِيَةِ.
 s I'd like to sit on that chair. | أَوَدُّ أَنْ أَجْلِسَ عَلَى ذَلِكَ الْكُرْسِيِّ. | ‹I'd like to› تَعْنِي: أَوَدُّ أَنْ.
@@ -254,7 +237,6 @@ ql p[ear] | air, ere
 ql ch[air] | ear, ere
 ql wh[ere] | air, ear
 ql h[air] | ear, oy
-> وَمِنْ كِتَابِ النَّشَاطِ: اِخْتَرِ الْجَوَابَ.
 qa Do bears fish? | Yes, they do. | No, they don't.
 qa Is a pear green? | Yes, it is. | No, it isn't.
 qa Can you point to the moon? | Yes, I can. | No, I can't.
@@ -264,7 +246,6 @@ w mind | عَقْلٌ | 🧠
 w needs | يَحْتَاجُ | 🔋
 w body | جِسْمٌ | 🧍
 t Challenge Time! | وَقْتُ التَّحَدِّي!
-> قَصِيدَةُ: أَوَدُّ أَنْ، لَكِنْ. فِي كُلِّ سَطْرٍ شَيْءٌ نَوَدُّ أَنْ نُجَرِّبَهُ، وَسَبَبٌ يَمْنَعُنَا!
 chant I'd like to, but | قَصِيدَةُ: أَوَدُّ أَنْ، لَكِنْ
 l I'd like to play tennis, but I have no racket. | أَوَدُّ أَنْ أَلْعَبَ التِّنِسَ، لَكِنْ لَيْسَ عِنْدِي مِضْرَبٌ.
 l I'd like to try falconing, but I have no falcon. | أَوَدُّ أَنْ أُجَرِّبَ الصَّيْدَ بِالصُّقُورِ، لَكِنْ لَيْسَ عِنْدِي صَقْرٌ.
@@ -286,15 +267,13 @@ w rock | صَخْرَةٌ | 🪨
 qg I'd like to play tennis, but I have no [racket]. | horse, falcon
 qg I'd like to try scuba diving, but there is no [sea]. | rock, plane
 qg I'd like to try cooking, but don't know [how]. | who, now
-you What would you like to try? | I'd like to try ____. | قُلْ: ‹I'd like to try›، ثُمَّ مَا تَوَدُّ أَنْ تُجَرِّبَهُ.
+you What would you like to try? | I'd like to try ____. | مَاذَا تَوَدُّ أَنْ تُجَرِّبَ؟
 w melon | شَمَّامٌ | 🍈
 w cherry | كَرَزٌ | 🍒
 qa Which is bigger, a melon or a cherry? | A melon. | A cherry.
 qa Which is bigger, nine or three? | Nine. | Three.
-> الْآنَ تَسْتَطِيعُ أَنْ تَقْرَأَ وَتَكْتُبَ كَلِمَاتٍ فِيهَا ‹#oi› ‹#oy› ‹#air› ‹#ear› ‹#ere›، وَتَقُولَ قَصِيدَةَ: أَوَدُّ أَنْ!
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 54-55
-> فِي الصَّفْحَةِ الرَّابِعَةِ وَالْخَمْسِينَ نُرَاجِعُ صَوْتَيْنِ: «آوْ» وَ«أُويْ».
 snd ow | «آوْ». | cow flower clown brown
 snd ou | «آوْ» أَيْضًا. | house mouth thousand cloud
 snd oi | «أُويْ». | coin point boil
@@ -311,7 +290,7 @@ ql m[ou]th | ow, oi
 ql cl[ou]d | ow, oa
 ql b[oi]l | oy, ou
 > اِنْتَبِهْ لِلْكَلِمَاتِ الْمُتَشَابِهَةِ فِي تَمْرِينِ الْكِتَابِ: ‹mouth› وَ‹mouse›، ‹cloud› وَ‹clone›، ‹boy› وَ‹boil›. حَرْفٌ وَاحِدٌ يُغَيِّرُ الْكَلِمَةَ!
-> وَفِي الصَّفْحَةِ الْخَامِسَةِ وَالْخَمْسِينَ: ‹#cl› ‹#cr›. حَرْفَانِ نَنْطِقُهُمَا مَعًا بِسُرْعَةٍ.
+> ‹#cl› ‹#cr›. حَرْفَانِ نَنْطِقُهُمَا مَعًا بِسُرْعَةٍ.
 snd cl | ‹#cl›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: «كْلْ». | cloud clothes clown
 snd cr | ‹#cr›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: «كْرْ». | crab crayon cry
 w cry | يَبْكِي | 😢
@@ -322,7 +301,6 @@ ql [cl]oud | cr, ch
 ql [cr]ab | cl, ch
 ql [cr]y | cl, tr
 ql [cl]own | cr, gr
-> وَالْآنَ قَصِيدَةٌ فِيهَا ‹clap›، أَيْ: صَفِّقْ، وَ‹cry›، أَيِ: ابْكِ. نَقُولُهَا كَلَامًا، وَنَعْمَلُ الْحَرَكَاتِ!
 chant If You're Happy | قَصِيدَةُ: إِذَا كُنْتَ سَعِيدًا
 l If you're happy and you know it, | إِذَا كُنْتَ سَعِيدًا وَتَعْرِفُ ذَلِكَ،
 l clap your hands. Clap, clap! | فَصَفِّقْ بِيَدَيْكَ!
@@ -339,4 +317,3 @@ w show | يُظْهِرُ | 👀
 act Clap your hands! | صَفِّقْ بِيَدَيْكَ مَرَّتَيْنِ! | 👏
 qg If you're happy and you know it, [clap] your hands. | cry, crab
 qg If you're sad and you know it, [cry] and cry. | clap, cloud
-> أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْوَحْدَةَ الثَّالِثَةَ كُلَّهَا!

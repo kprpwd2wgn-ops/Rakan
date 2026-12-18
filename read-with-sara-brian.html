@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Read with Sara &amp; Brian</title>
-<meta name="claude:search" content="An English reading practice app for a child, with two friendly characters, Sara and Brian, who read dialogue stories aloud. The child learns phonics reading secrets, reads along, takes turns, builds colour-coded sentences, beats his own reading time, and pastes his own school text to read. Bright cobalt and highlighter-yellow design with simple cartoon faces; like a phonics trainer, a read-along book and a fluency timer in one.">
+<title>Read with Sara &amp; Ryan</title>
+<meta name="claude:search" content="An English reading practice app for a child, with two friendly characters, Sara and Ryan, who read dialogue stories aloud. The child learns phonics reading secrets, reads along, takes turns, builds colour-coded sentences, beats his own reading time, and pastes his own school text to read. Bright cobalt and highlighter-yellow design with simple cartoon faces; like a phonics trainer, a read-along book and a fluency timer in one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#151a30;--mute:#5b627a;--panel:#f2f4ff;--panel2:#e4e9ff;--line:#dbe1f6;--blue:#2350f5;--blue2:#1a3cc2;--sara:#e8473a;--brian:#2350f5;--hl:#ffe14d;--good:#0f8a55;--bad:#d23b3b;
+:root{color-scheme:light dark;--bg:#fff;--ink:#151a30;--mute:#5b627a;--panel:#f2f4ff;--panel2:#e4e9ff;--line:#dbe1f6;--blue:#2350f5;--blue2:#1a3cc2;--sara:#e8473a;--ryan:#2350f5;--hl:#ffe14d;--good:#0f8a55;--bad:#d23b3b;
 --c-two:#2f62f0;--c-team:#d93a40;--c-magic:#8343c4;--c-bossy:#d96a00;--c-soft:#0b8f7e;--c-silent:#8f98ab;--c-end:#8a6500;--c-heart:#d1306b;--c-vowel:#2f62f0;--c-big:#2350f5;
 --r-who:#ff8a2b;--r-does:#e8445a;--r-what:#10a085;--r-where:#2f7bef;--r-when:#8b5cf6;--r-how:#d39b00;--r-link:#8a93a6;--fs:22px;--fh:"Fredoka",system-ui,sans-serif;--fb:"Lexend",system-ui,sans-serif;--fa:"Tajawal","SF Arabic",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--brian:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--ryan:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
 --c-two:#86a4ff;--c-team:#ff8086;--c-magic:#c49bff;--c-bossy:#ffa04d;--c-soft:#4fd8c4;--c-silent:#7c86a6;--c-end:#e8c04a;--c-heart:#ff79a8;--c-vowel:#86a4ff;--c-big:#86a4ff}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--brian:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--ryan:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
 --c-two:#86a4ff;--c-team:#ff8086;--c-magic:#c49bff;--c-bossy:#ffa04d;--c-soft:#4fd8c4;--c-silent:#7c86a6;--c-end:#e8c04a;--c-heart:#ff79a8;--c-vowel:#86a4ff;--c-big:#86a4ff}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -55,7 +55,7 @@ body.ctl-on .view{padding-bottom:190px}
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1.6 6-1.6 9 0V20c-3-1.6-6-1.6-9 0zM21 5.5c-3-1.6-6-1.6-9 0V20c3-1.6 6-1.6 9 0z"/></symbol>
  <symbol id="i-train" viewBox="0 0 24 24"><rect x="1.5" y="7" width="6" height="8" rx="1.6"/><rect x="9" y="7" width="6" height="8" rx="1.6"/><rect x="16.5" y="7" width="6" height="8" rx="1.6"/><path d="M4.5 19h.01M12 19h.01M19.5 19h.01" stroke-width="3.4"/></symbol>
  <symbol id="i-text" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.5 3v4.5H19M9 12h7M9 16h7"/></symbol>
- <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/><circle cx="12" cy="12" r="6.4"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor"/></symbol>
@@ -74,7 +74,7 @@ body.ctl-on .view{padding-bottom:190px}
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="av-sara" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff6f59"/><ellipse cx="31.5" cy="15" rx="4.2" ry="6.4" fill="#3b2314" transform="rotate(22 31.5 15)"/><circle cx="20" cy="19.5" r="12.4" fill="#3b2314"/><circle cx="20" cy="22.5" r="10" fill="#edb990"/><path d="M10 21Q11 9.6 20 10q9-.4 10 11-4.6-6-10-5.6Q14.6 15 10 21z" fill="#3b2314"/><circle cx="16.4" cy="23" r="1.4" fill="#1d1d1d"/><circle cx="23.6" cy="23" r="1.4" fill="#1d1d1d"/><circle cx="14.4" cy="26.4" r="1.6" fill="#f28c7a" opacity=".75"/><circle cx="25.6" cy="26.4" r="1.6" fill="#f28c7a" opacity=".75"/><path d="M16.8 27q3.2 2.8 6.4 0" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
- <symbol id="av-brian" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#2350f5"/><circle cx="9.8" cy="23" r="2.4" fill="#c68a5e"/><circle cx="30.2" cy="23" r="2.4" fill="#c68a5e"/><circle cx="20" cy="22.5" r="10" fill="#c68a5e"/><path d="M10 21.5Q8.6 9.4 20 9.4t10 12.1q-1.6-6.2-7.4-6Q15.6 13.4 10 21.5z" fill="#1f1a17"/><circle cx="16.4" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="23.6" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><path d="M19.5 23h1" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="16.4" cy="23.2" r="1.1" fill="#1d1d1d"/><circle cx="23.6" cy="23.2" r="1.1" fill="#1d1d1d"/><path d="M16.8 27.6q3.2 2.6 6.4 0" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="av-ryan" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#2350f5"/><circle cx="9.8" cy="23" r="2.4" fill="#c68a5e"/><circle cx="30.2" cy="23" r="2.4" fill="#c68a5e"/><circle cx="20" cy="22.5" r="10" fill="#c68a5e"/><path d="M10 21.5Q8.6 9.4 20 9.4t10 12.1q-1.6-6.2-7.4-6Q15.6 13.4 10 21.5z" fill="#1f1a17"/><circle cx="16.4" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="23.6" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><path d="M19.5 23h1" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="16.4" cy="23.2" r="1.1" fill="#1d1d1d"/><circle cx="23.6" cy="23.2" r="1.1" fill="#1d1d1d"/><path d="M16.8 27.6q3.2 2.6 6.4 0" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
 <style>
@@ -93,12 +93,12 @@ body.ctl-on .view{padding-bottom:190px}
 @media (max-width:420px){.brand .bt{display:none}}
 </style>
 <claude-header class="top">
-  <button class="brand" id="brandBtn" aria-label="Home"><span class="duo"><svg><use href="#av-sara"/></svg><svg><use href="#av-brian"/></svg></span><span class="bt">Sara &amp; Brian</span></button>
+  <button class="brand" id="brandBtn" aria-label="Home"><span class="duo"><svg><use href="#av-sara"/></svg><svg><use href="#av-ryan"/></svg></span><span class="bt">Sara &amp; Ryan</span></button>
   <span class="pill" id="hStars" title="Stars"><svg><use href="#i-star"/></svg><b>0</b></span>
   <div class="slot" id="soundSlot"><button class="ibtn" id="muteBtn" aria-label="Turn sound off"><svg class="i"><use href="#i-sound"/></svg></button></div>
   <button class="ibtn" id="setBtn" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
 </claude-header>
-<p class="snd-hint" id="sndHint" hidden>Tap the round sound button at the top, next to the star, to hear Sara and Brian.<span class="ar" lang="ar">اضغط زر الصوت الدائري في الأعلى بجانب النجمة ليعمل صوت سارا وبراين.</span></p>
+<p class="snd-hint" id="sndHint" hidden>Tap the round sound button at the top, next to the star, to hear Sara and Ryan.<span class="ar" lang="ar">اضغط زر الصوت الدائري في الأعلى بجانب النجمة ليعمل صوت سارا ورايان.</span></p>
 
 <main>
 <!-- ================= HOME ================= -->
@@ -136,7 +136,7 @@ body.ctl-on .view{padding-bottom:190px}
     <div class="hero-in">
       <div>
         <h1 id="hTitle">Let's read together!</h1>
-        <p>Learn the reading secrets, read stories with Sara and Brian, and get faster every day.</p>
+        <p>Learn the reading secrets, read stories with Sara and Ryan, and get faster every day.</p>
         <div class="hstats">
           <div><b id="stStars">0</b><span>stars</span></div>
           <div><b id="stDays">0</b><span>days in a row</span></div>
@@ -144,7 +144,7 @@ body.ctl-on .view{padding-bottom:190px}
         </div>
         <button class="btn big yel" id="startToday"><svg class="i"><use href="#i-play"/></svg>Start today's practice</button>
       </div>
-      <svg class="hero-art" viewBox="0 0 400 262" role="img" aria-label="Sara and Brian reading a big book together">
+      <svg class="hero-art" viewBox="0 0 400 262" role="img" aria-label="Sara and Ryan reading a big book together">
         <circle cx="200" cy="142" r="130" fill="#fff" opacity=".07"/><circle cx="200" cy="142" r="92" fill="#fff" opacity=".07"/>
         <g transform="rotate(-8 53 63)"><rect x="22" y="40" width="62" height="46" rx="12" fill="#ffe14d"/><text x="53" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#1b1b1b">sh</text></g>
         <g transform="rotate(7 346 54)"><rect x="314" y="31" width="64" height="46" rx="12" fill="#fff"/><text x="346" y="63" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#2350f5">ee</text></g>
@@ -177,7 +177,7 @@ body.ctl-on .view{padding-bottom:190px}
   <div class="band"><div class="wrap">
     <div class="card setup" id="voiceSetup" hidden>
       <h2>Choose the voices</h2>
-      <p class="mute">Tap a voice to hear it. Pick one for Sara and one for Brian.</p>
+      <p class="mute">Tap a voice to hear it. Pick one for Sara and one for Ryan.</p>
       <div id="setupPick"></div>
       <button class="btn pri" id="setupDone"><svg class="i"><use href="#i-check"/></svg>These voices are good</button>
     </div>
@@ -292,7 +292,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 </style>
 <section class="view" id="v-read" aria-labelledby="rdTitle">
   <div class="band head" id="rdHead"><div class="wrap">
-    <h1 id="rdTitle">Read with Sara &amp; Brian</h1>
+    <h1 id="rdTitle">Read with Sara &amp; Ryan</h1>
     <div class="seg" id="rdSeg" role="tablist" aria-label="Read sections">
       <button role="tab" data-rt="stories" class="on">Stories</button><button role="tab" data-rt="speed">Speed</button><button role="tab" data-rt="words">My words</button>
     </div>
@@ -320,7 +320,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 .rl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 10px 10px 8px;border-radius:18px;transition:background .2s}
 .rl .ava{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%}
 .rl .ava svg{width:44px;height:44px;display:block}
-.rl .nm{font-size:13px;font-weight:700;letter-spacing:.02em}.rl.who-sara .nm{color:var(--sara)}.rl.who-brian .nm{color:var(--brian)}.rl.who-me .nm{color:var(--good)}
+.rl .nm{font-size:13px;font-weight:700;letter-spacing:.02em}.rl.who-sara .nm{color:var(--sara)}.rl.who-ryan .nm{color:var(--ryan)}.rl.who-me .nm{color:var(--good)}
 .rl .tx{margin:0;font-size:var(--fs);line-height:1.62;word-break:normal;overflow-wrap:break-word}
 .rl.cur{background:var(--panel2)}
 .rl.you{background:color-mix(in srgb,var(--good) 14%,var(--bg));box-shadow:inset 0 0 0 3px var(--good)}
@@ -423,7 +423,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
         <div class="card"><h3>كل يوم ١٥–٢٠ دقيقة</h3>
           <ol>
             <li><b>سرّ واحد</b> (٣ دقائق): يسمع القاعدة، يقرأ الكلمات وحده ثم يضغط ليتأكد، ثم الاختبار.</li>
-            <li><b>قصة</b> (٧ دقائق): <bdi>Listen</bdi> ثم <bdi>Echo</bdi> (يردّد) ثم <bdi>Turns</bdi> (يقرأ دور براين) ثم <bdi>You read</bdi> ثم <bdi>Timer</bdi>.</li>
+            <li><b>قصة</b> (٧ دقائق): <bdi>Listen</bdi> ثم <bdi>Echo</bdi> (يردّد) ثم <bdi>Turns</bdi> (يقرأ دور رايان) ثم <bdi>You read</bdi> ثم <bdi>Timer</bdi>.</li>
             <li><b>الجمل</b> (٣ دقائق): يرتّب ٣–٥ جمل بالألوان.</li>
             <li><b>السرعة</b> (دقيقتان): كلمات القلب أو العبارات السريعة.</li>
           </ol>
@@ -439,11 +439,15 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
             <li>امدح الجهد بشيء محدد: <span dir="ltr">You read that long word in chunks!</span></li>
           </ul>
         </div>
+        <div class="card"><h3>الميكروفون: يقرأ ويصحّح له</h3>
+          <p>اضغط زر الميكروفون الأخضر <bdi dir="ltr">Read to me</bdi> ثم يقرأ السطر بصوته. البرنامج يكتب ما سمعه، ويلوّن كل كلمة: خط أخضر للصحيحة، وأحمر للخطأ أو الناقصة، ثم تنطق سارا الكلمات الخطأ. يوجد في القصص (<bdi>Echo</bdi> و<bdi>Turns</bdi> و<bdi>You read</bdi>)، وفي كلمات الأسرار وجملها، وعند الضغط على أي كلمة (<bdi dir="ltr">Say it</bdi>)، وفي بطاقات الكلمات.</p>
+          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a dir="ltr" href="https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html" target="_blank" rel="noopener" style="word-break:break-all">kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html</a></p>
+        </div>
         <div class="card"><h3>كتابه المدرسي</h3>
           <p>افتح <b dir="ltr">My text</b> والصق السطور (أو صوّر الصفحة إن ظهر زر الصورة). ابدأ بكلمات الإحماء، ثم القراءة. في المؤقّت، اضغط على الكلمات التي أخطأ فيها لتظهر نسبة الدقة: ٩٥٪ فأكثر تعني أن النص مناسب له.</p>
         </div>
         <div class="card"><h3>الإعدادات</h3>
-          <p>من زر الإعدادات أعلى الصفحة: صوت سارا وبراين، سرعة القراءة، حجم الخط، والتلميح العربي (مطفأ في الأصل حتى يبقى كل شيء بالإنجليزي).</p>
+          <p>من زر الإعدادات أعلى الصفحة: صوت سارا ورايان، سرعة القراءة، حجم الخط، والتلميح العربي (مطفأ في الأصل حتى يبقى كل شيء بالإنجليزي).</p>
         </div>
       </div>
     </div>
@@ -495,6 +499,38 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 .ce-in h2{font-size:32px}.ce-in .plus{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:20px;background:var(--panel2);border-radius:99px;padding:6px 14px;margin:6px 0 16px}
 .ce-in .plus svg{width:20px;height:20px;color:#e0b800}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;background:#14182b;color:#fff;border-radius:14px;padding:10px 16px;font-weight:600;font-size:15px;max-width:min(92vw,520px);text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+
+/* microphone: he reads, the page writes what it heard and marks each word */
+.btn.mic{background:var(--good);color:#fff;border-color:transparent}
+.btn.mic.on{background:var(--bad);animation:micp 1.1s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 55%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bad) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.btn.mic.on{animation:none}}
+.ibtn.mic,.sline .ibtn.mic{background:var(--good)}
+.ibtn.mic.on,.sline .ibtn.mic.on{background:var(--bad);animation:micp 1.1s ease-in-out infinite}
+.w.mk-ok{box-shadow:inset 0 -4px 0 var(--good)}
+.w.mk-bad,.w.mk-miss{background:color-mix(in srgb,var(--bad) 18%,var(--bg));box-shadow:0 0 0 2px var(--bad);border-radius:6px;cursor:pointer}
+.w.mk-miss{opacity:.8;text-decoration:underline wavy var(--bad)}
+.heard{font-size:16px;color:var(--mute);margin:6px 0 0;line-height:1.4}
+.heard b{color:var(--ink);font-weight:600}
+.heard.live b{color:var(--blue)}
+#ctl .mres{flex-basis:100%;text-align:center;font-weight:700;font-size:16px;margin:-2px 0 0}
+#ctl .mres.good{color:var(--good)}
+#ctl .mres.try{color:var(--bad)}
+#ctl .live{flex-basis:100%;text-align:center;font-size:15px;color:var(--mute);margin:-4px 0 0;max-height:3.2em;overflow:hidden}
+.wbtn.m-ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.wbtn.m-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.wbtn.m-on{border-color:var(--bad);animation:micp 1.1s ease-in-out infinite}
+.wbtn .mh{font-size:13px;font-weight:600;color:var(--bad);margin-top:2px}
+.micbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.micbar .tg.on{background:var(--good);color:#fff;border-color:var(--good)}
+.mres-box{background:var(--panel);border-radius:14px;padding:10px 12px;margin:-2px 0 10px;font-size:17px}
+.mres-box .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.mres-box .chips span{padding:2px 8px;border-radius:8px;border:2px solid var(--good);font-weight:600}
+.mres-box .chips span.bad,.mres-box .chips span.miss{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg));cursor:pointer}
+.sh-mic{margin-top:10px;font-size:17px;font-weight:600;min-height:1.4em}
+.sh-mic.ok{color:var(--good)}
+.sh-mic.bad{color:var(--bad)}
+.helpbox a{word-break:break-all;font-weight:700}
 </style>
 <div class="sheet" id="sheet" hidden>
   <div class="sh-in" role="dialog" aria-modal="true" aria-labelledby="shWord">
@@ -503,8 +539,10 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
     <div class="row">
       <button class="btn pri" id="shHear"><svg class="i"><use href="#i-sound"/></svg>Hear it</button>
       <button class="btn" id="shSlow"><svg class="i"><use href="#i-slow"/></svg>Slowly</button>
+      <button class="btn mic" id="shMic"><svg class="i"><use href="#i-mic"/></svg>Say it</button>
       <button class="btn ghost" id="shAdd"><svg class="i"><use href="#i-plus"/></svg>My words</button>
     </div>
+    <div class="sh-mic" id="shMicR" aria-live="polite"></div>
     <div class="sh-chunks" id="shChunks"></div>
     <div id="shMean"></div>
     <div class="sh-notes" id="shNotes"></div>
@@ -521,7 +559,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 
 <script>
 /* js/content.js */
-/* Read with Sara & Brian — learning content.
+/* Read with Sara & Ryan — learning content.
    Words use {braces} to mark the letters that the secret is about. */
 window.RS = window.RS || {};
 
@@ -830,7 +868,7 @@ RS.secrets = [
   say: 'A small chunk at the end changes a word too. F U L means full of: helpful. L E S S means without: careless. L Y means in that way: slowly. E R means more: taller. E S T means the most: tallest.',
   items: [{ w: 'helpful', b: 'help', s: 'ful', m: 'full of help' }, { w: 'careless', b: 'care', s: 'less', m: 'without care' },
           { w: 'slowly', b: 'slow', s: 'ly', m: 'in a slow way' }, { w: 'kindness', b: 'kind', s: 'ness', m: 'being kind' },
-          { w: 'taller', b: 'tall', s: 'er', m: 'more tall: Brian is taller than Sara' }, { w: 'tallest', b: 'tall', s: 'est', m: 'the most tall: Dad is the tallest' },
+          { w: 'taller', b: 'tall', s: 'er', m: 'more tall: Ryan is taller than Sara' }, { w: 'tallest', b: 'tall', s: 'est', m: 'the most tall: Dad is the tallest' },
           { w: 'teacher', b: 'teach', s: 'er', m: 'a person who teaches' }, { w: 'jumping', b: 'jump', s: 'ing', m: 'doing it now' }],
   mq: [{ q: 'careful means…', a: 'full of care', o: ['without care', 'not care'] },
        { q: 'helpless means…', a: 'without help', o: ['full of help', 'help again'] },
@@ -886,11 +924,11 @@ RS.tips = [
     ok: 'a red ball', no: 'a ball red',
     q: [['a big house', 'a house big'], ['my new shoes', 'my shoes new'], ['a little blue bird', 'a bird little blue']] },
   { id: 's', t: 'He, she, it: add s', d: 'When one person or thing does it now, add s to the action word.',
-    ok: 'Brian plays football.', no: 'Brian play football.',
+    ok: 'Ryan plays football.', no: 'Ryan play football.',
     q: [['She likes cats.', 'She like cats.'], ['It runs fast.', 'It run fast.'], ['My dad drives a car.', 'My dad drive a car.']] },
   { id: 'order', t: 'WHO comes first', d: 'Start with WHO. Then DOES, then WHAT, then WHERE, then WHEN.',
     ok: 'I eat lunch at school.', no: 'Eat I lunch at school.',
-    q: [['Sara reads a book at night.', 'A book reads Sara at night.'], ['We go to school every day.', 'We every day go to school.'], ['Brian kicked the ball.', 'Kicked Brian the ball.']] },
+    q: [['Sara reads a book at night.', 'A book reads Sara at night.'], ['We go to school every day.', 'We every day go to school.'], ['Ryan kicked the ball.', 'Kicked Ryan the ball.']] },
   { id: 'qs', t: 'Questions start with a helper', d: 'Put do, does, is, are or can first. After does, the action word has no s.',
     ok: 'Do you like milk?', no: 'Like you milk?',
     q: [['Does he have a pet?', 'Does he has a pet?'], ['Where do you live?', 'Where you live?'], ['Is your sister here?', 'Is here your sister?']] },
@@ -921,34 +959,44 @@ RS.phraseSets = [
   { id: 'p1', t: 'Easy phrases', items: ['a big dog', 'in the box', 'I can see it', 'look at me', 'it is red', 'on the bed', 'I like it', 'come with me', 'go to bed', 'a little cat', 'we can run', 'my mom and dad'] },
   { id: 'p2', t: 'Every day', items: ['in the park', 'after school', 'every day', 'I want to play', 'Let\'s go home.', 'Where is my bag?', 'Can I have one?', 'I don\'t know.', 'It is my turn.', 'Thank you very much.', 'under the table', 'What is your name?'] },
   { id: 'p3', t: 'At school', items: ['Open your book.', 'Read the first line.', 'Raise your hand.', 'Write your name.', 'Listen to the teacher.', 'Look at the board.', 'Close the door, please.', 'Work with a friend.', 'Can you help me?', 'I finished my work.', 'May I go out?', 'Let\'s read together.'] },
-  { id: 'p4', t: 'Longer lines', items: ['We are going to the beach.', 'She was happy because it was sunny.', 'He found his ball under the bed.', 'They played football after lunch.', 'I can read big words now.', 'The little bird is in the tree.', 'My brother likes to draw pictures.', 'We had pizza for dinner.', 'It was cold, so I wore my coat.', 'Sara and Brian are best friends.', 'I always try my best.', 'Reading every day makes me faster.'] }
+  { id: 'p4', t: 'Longer lines', items: ['We are going to the beach.', 'She was happy because it was sunny.', 'He found his ball under the bed.', 'They played football after lunch.', 'I can read big words now.', 'The little bird is in the tree.', 'My brother likes to draw pictures.', 'We had pizza for dinner.', 'It was cold, so I wore my coat.', 'Sara and Ryan are best friends.', 'I always try my best.', 'Reading every day makes me faster.'] }
 ];
 
+/* the example text of «My text» (its sentences are recorded too) */
+RS.EXAMPLE = 'Today is a sunny day. Tom and his little sister go to the beach. They bring a red ball, a big towel and some sandwiches.\nTom swims in the cool water. His sister builds a sandcastle near the waves. After lunch, they look for shells. Tom finds a white shell with pink spots. "This is my treasure!" he says. They walk home slowly. What a wonderful day!';
+/* lines the page says outside the lessons (all recorded; keep app.js using these) */
+RS.ui = {
+  sample: { sara: 'Hi! I am Sara. Let\'s read together!', ryan: 'Hello! I am Ryan. Reading is fun!' },
+  speed: 'This is my reading speed.',
+  ready: 'Great! Let\'s read!',
+  train: 'Ryan plays football in the park after school.',
+  t: { secret: 'Secret learned!', practice: 'Great practice!', allok: 'All correct!', well: 'Well done!', best: 'New best!', great: 'Great reading!', done: 'Done!' }
+};
 RS.cheer = ['Great job!', 'You did it!', 'Awesome reading!', 'Super!', 'Wow, well done!', 'Nice and smooth!', 'That was perfect!', 'You are a star!', 'Fantastic!', 'Keep going!'];
 RS.retry = ['Almost! Try again.', 'Good try! Look again.', 'So close! One more time.', 'Try again. You can do it!'];
 
 </script>
 <script>
 /* js/stories.js */
-/* Sara & Brian stories. "|" marks a phrase break (for phrase reading).
+/* Sara & Ryan stories. "|" marks a phrase break (for phrase reading).
    words: hard words explained in simple English (d), a picture (p), an example (x),
    chunks (ch) with what to say for each chunk (s), other forms in the story (f), Arabic hint (ar). */
 window.RS = window.RS || {};
 
 RS.stories = [
-{ id: 'ball', t: 'A New Ball', lv: 1, c: '#FF7A59', blurb: 'Brian has a new red ball. Where will it go?',
+{ id: 'ball', t: 'A New Ball', lv: 1, c: '#FF7A59', blurb: 'Ryan has a new red ball. Where will it go?',
   lines: [
-    ['brian', 'Hi, Sara! | Look at this.'],
+    ['ryan', 'Hi, Sara! | Look at this.'],
     ['sara', 'Is it a new ball?'],
-    ['brian', 'Yes! | It is big | and red.'],
+    ['ryan', 'Yes! | It is big | and red.'],
     ['sara', 'Can I kick it?'],
-    ['brian', 'Yes, you can. | Kick it to me!'],
+    ['ryan', 'Yes, you can. | Kick it to me!'],
     ['sara', 'Bam! | It went up, | up, | up!'],
-    ['brian', 'Oh no! | It is in the big tree.'],
+    ['ryan', 'Oh no! | It is in the big tree.'],
     ['sara', 'I can get it. | I have a long stick.'],
-    ['brian', 'Hit it | with the stick. | Hit it hard!'],
+    ['ryan', 'Hit it | with the stick. | Hit it hard!'],
     ['sara', 'Got it! | The ball is back.'],
-    ['brian', 'Thanks, Sara! | You are the best.'],
+    ['ryan', 'Thanks, Sara! | You are the best.'],
     ['sara', 'Let\'s play | in the sun!']],
   words: [
     { w: 'kick', d: 'to hit something with your foot', p: '⚽', x: 'Kick the ball to me!', ar: 'يركل' },
@@ -962,26 +1010,26 @@ RS.stories = [
     { q: 'Where did the ball go?', a: 'into the big tree', o: ['into a box', 'under a car'] },
     { q: 'What did Sara use to get the ball?', a: 'a long stick', o: ['her hands', 'a ladder'] }],
   build: [
-    { m: 'c', p: [['Brian', 'who'], ['has', 'does'], ['a new ball', 'what']], e: '.' },
+    { m: 'c', p: [['Ryan', 'who'], ['has', 'does'], ['a new ball', 'what']], e: '.' },
     { m: 'c', p: [['The ball', 'who'], ['is', 'does'], ['big and red', 'how']], e: '.' },
     { m: 'c', p: [['Sara', 'who'], ['kicks', 'does'], ['the ball', 'what']], e: '.' },
     { m: 'c', p: [['The ball', 'who'], ['is', 'does'], ['in the tree', 'where']], e: '.' },
     { m: 'c', p: [['They', 'who'], ['play', 'does'], ['in the sun', 'where']], e: '.' }] },
 
-{ id: 'lunch', t: 'Lunch at School', lv: 1, c: '#F2B705', blurb: 'Sara and Brian share their lunch. Then, oh no, the milk!',
+{ id: 'lunch', t: 'Lunch at School', lv: 1, c: '#F2B705', blurb: 'Sara and Ryan share their lunch. Then, oh no, the milk!',
   lines: [
     ['sara', 'It is lunch time! | I am so hungry.'],
-    ['brian', 'Me too. | What is in your lunch box?'],
+    ['ryan', 'Me too. | What is in your lunch box?'],
     ['sara', 'I have a cheese sandwich | and a peach.'],
-    ['brian', 'I have fish, | rice, | and a little cake.'],
+    ['ryan', 'I have fish, | rice, | and a little cake.'],
     ['sara', 'Yum! | Can I have a bite | of your cake?'],
-    ['brian', 'Yes, | if you share your peach | with me.'],
+    ['ryan', 'Yes, | if you share your peach | with me.'],
     ['sara', 'That is fair. | Let\'s share!'],
-    ['brian', 'Oh no! | I spilled my milk | on my shirt.'],
+    ['ryan', 'Oh no! | I spilled my milk | on my shirt.'],
     ['sara', 'Don\'t worry. | Here is a napkin.'],
-    ['brian', 'Thank you, Sara. | You are a good friend.'],
+    ['ryan', 'Thank you, Sara. | You are a good friend.'],
     ['sara', 'Quick! | The bell is ringing.'],
-    ['brian', 'Let\'s go back | to class.']],
+    ['ryan', 'Let\'s go back | to class.']],
   words: [
     { w: 'hungry', d: 'you want to eat', p: '🍽️', x: 'I am hungry. Can I have some bread?', ch: ['hun', 'gry'], s: ['hun', 'gree'], ar: 'جائع' },
     { w: 'sandwich', d: 'bread with food in the middle', p: '🥪', x: 'I have a cheese sandwich.', ch: ['sand', 'wich'], s: ['sand', 'witch'], ar: 'شطيرة' },
@@ -993,31 +1041,31 @@ RS.stories = [
     { w: 'napkin', d: 'a small paper to clean your mouth and hands', p: '🧻', x: 'Here is a napkin.', ch: ['nap', 'kin'], ar: 'منديل' }],
   qs: [
     { q: 'What is in Sara\'s lunch box?', a: 'a cheese sandwich and a peach', o: ['fish and rice', 'chips and milk'] },
-    { q: 'What did Brian spill?', a: 'his milk', o: ['his juice', 'his rice'] },
+    { q: 'What did Ryan spill?', a: 'his milk', o: ['his juice', 'his rice'] },
     { q: 'Why do they go back to class?', a: 'The bell is ringing.', o: ['It is raining.', 'They are hungry.'] }],
   build: [
     { m: 'c', p: [['I', 'who'], ['have', 'does'], ['a cheese sandwich', 'what']], e: '.' },
-    { m: 'c', p: [['Brian', 'who'], ['spilled', 'does'], ['his milk', 'what'], ['on his shirt', 'where']], e: '.' },
+    { m: 'c', p: [['Ryan', 'who'], ['spilled', 'does'], ['his milk', 'what'], ['on his shirt', 'where']], e: '.' },
     { m: 'c', p: [['The bell', 'who'], ['is ringing', 'does'], ['at school', 'where']], e: '.' },
     { m: 'c', p: [['They', 'who'], ['eat', 'does'], ['lunch', 'what'], ['at school', 'where'], ['every day', 'when']], e: '.' },
     { m: 'w', p: [['Sara', 'who'], ['is', 'does'], ['a', 'what'], ['good', 'what'], ['friend', 'what']], e: '.' }] },
 
-{ id: 'kitten', t: 'The Lost Kitten', lv: 2, c: '#1FA39A', blurb: 'A tiny kitten is cold and wet. Can Sara and Brian help it?',
+{ id: 'kitten', t: 'The Lost Kitten', lv: 2, c: '#1FA39A', blurb: 'A tiny kitten is cold and wet. Can Sara and Ryan help it?',
   lines: [
-    ['sara', 'Brian, listen! | Can you hear that?'],
-    ['brian', 'Yes! | It sounds like | a little cry.'],
+    ['sara', 'Ryan, listen! | Can you hear that?'],
+    ['ryan', 'Yes! | It sounds like | a little cry.'],
     ['sara', 'It is coming | from under the green gate.'],
-    ['brian', 'Look! | It is a tiny kitten.'],
+    ['ryan', 'Look! | It is a tiny kitten.'],
     ['sara', 'Poor kitten! | It is wet | from the rain.'],
-    ['brian', 'It is shaking. | I think | it is cold and afraid.'],
+    ['ryan', 'It is shaking. | I think | it is cold and afraid.'],
     ['sara', 'Let\'s be gentle. | We must not scare it.'],
-    ['brian', 'I will get a soft towel | from my home.'],
+    ['ryan', 'I will get a soft towel | from my home.'],
     ['sara', 'And I will bring | a small plate of milk.'],
-    ['brian', 'Look, | it is drinking the milk | slowly.'],
+    ['ryan', 'Look, | it is drinking the milk | slowly.'],
     ['sara', 'Now it is warm | and safe. | It looks happy!'],
-    ['brian', 'Can we keep it?'],
+    ['ryan', 'Can we keep it?'],
     ['sara', 'First | we must ask Mom and Dad. | Maybe it has a home.'],
-    ['brian', 'Let\'s make a sign: | We found a kitten!']],
+    ['ryan', 'Let\'s make a sign: | We found a kitten!']],
   words: [
     { w: 'kitten', d: 'a baby cat', p: '🐱', x: 'The kitten is drinking milk.', ch: ['kit', 'ten'], ar: 'قطة صغيرة' },
     { w: 'tiny', d: 'very, very small', p: '🐜', x: 'An ant is tiny.', ch: ['ti', 'ny'], s: ['tie', 'nee'], ar: 'صغير جدًا' },
@@ -1032,32 +1080,32 @@ RS.stories = [
   qs: [
     { q: 'Where was the kitten?', a: 'under the green gate', o: ['on the roof', 'in a car'] },
     { q: 'Why was the kitten wet?', a: 'It was in the rain.', o: ['It fell in the milk.', 'It was in the sea.'] },
-    { q: 'What will Sara and Brian make?', a: 'a sign', o: ['a cake', 'a box'] }],
+    { q: 'What will Sara and Ryan make?', a: 'a sign', o: ['a cake', 'a box'] }],
   build: [
     { m: 'c', p: [['Sara', 'who'], ['hears', 'does'], ['a little cry', 'what']], e: '.' },
     { m: 'c', p: [['The kitten', 'who'], ['is', 'does'], ['under the gate', 'where']], e: '.' },
-    { m: 'c', p: [['Brian', 'who'], ['gets', 'does'], ['a soft towel', 'what'], ['from his home', 'where']], e: '.' },
+    { m: 'c', p: [['Ryan', 'who'], ['gets', 'does'], ['a soft towel', 'what'], ['from his home', 'where']], e: '.' },
     { m: 'c', p: [['Now', 'when'], ['the kitten', 'who'], ['is', 'does'], ['warm and safe', 'how']], e: '.' },
     { m: 'w', p: [['The', 'who'], ['kitten', 'who'], ['is', 'does'], ['drinking', 'does'], ['the', 'what'], ['milk', 'what']], e: '.' }] },
 
-{ id: 'bigday', t: 'Brian\'s Big Day', lv: 3, c: '#2350F5', blurb: 'Brian must read in front of the class. He is nervous.',
+{ id: 'bigday', t: 'Ryan\'s Big Day', lv: 3, c: '#2350F5', blurb: 'Ryan must read in front of the class. He is nervous.',
   lines: [
-    ['brian', 'Sara, | I am nervous. | Tomorrow I have to read | in front of the class.'],
+    ['ryan', 'Sara, | I am nervous. | Tomorrow I have to read | in front of the class.'],
     ['sara', 'Why are you nervous? | You are a good reader.'],
-    ['brian', 'Some words are long. | I am afraid | I will make a mistake.'],
+    ['ryan', 'Some words are long. | I am afraid | I will make a mistake.'],
     ['sara', 'Everyone makes mistakes. | That is how we learn.'],
-    ['brian', 'But what if | I read too slowly?'],
+    ['ryan', 'But what if | I read too slowly?'],
     ['sara', 'Let\'s practice together. | Read it three times. | Every time, | you will get faster.'],
-    ['brian', 'Okay. | I will try my best.'],
+    ['ryan', 'Okay. | I will try my best.'],
     ['scene', 'The next day'],
-    ['sara', 'How did it go, | Brian?'],
-    ['brian', 'I was scared | at the start, | so I took a deep breath.'],
+    ['sara', 'How did it go, | Ryan?'],
+    ['ryan', 'I was scared | at the start, | so I took a deep breath.'],
     ['sara', 'Then what happened?'],
-    ['brian', 'I looked at each long word | and read it in chunks. | I did not stop!'],
+    ['ryan', 'I looked at each long word | and read it in chunks. | I did not stop!'],
     ['sara', 'Wow! | What did the teacher say?'],
-    ['brian', 'She smiled and said, | Great reading, Brian!'],
+    ['ryan', 'She smiled and said, | Great reading, Ryan!'],
     ['sara', 'I knew you could do it. | I am so proud of you!'],
-    ['brian', 'Thank you, Sara. | Now I feel brave | and confident.']],
+    ['ryan', 'Thank you, Sara. | Now I feel brave | and confident.']],
   words: [
     { w: 'nervous', d: 'a little afraid, because something big will happen', p: '😬', x: 'I am nervous before a test.', ch: ['ner', 'vous'], s: ['nur', 'vus'], ar: 'متوتر' },
     { w: 'tomorrow', d: 'the day after today', p: '📅', x: 'See you tomorrow!', ch: ['to', 'mor', 'row'], s: ['tuh', 'more', 'row'], ar: 'غدًا' },
@@ -1070,30 +1118,30 @@ RS.stories = [
     { w: 'brave', d: 'not afraid to do something hard', p: '🦁', x: 'The brave boy read to the class.', ar: 'شجاع' },
     { w: 'confident', d: 'you believe you can do it', p: '💪', x: 'I am confident. I can read this!', ch: ['con', 'fi', 'dent'], s: ['con', 'fih', 'dent'], ar: 'واثق' }],
   qs: [
-    { q: 'Why was Brian nervous?', a: 'He had to read in front of the class.', o: ['He lost his book.', 'He was sick.'] },
-    { q: 'What did Brian do when he was scared?', a: 'He took a deep breath.', o: ['He ran home.', 'He closed his book.'] },
-    { q: 'How did Brian feel at the end?', a: 'brave and confident', o: ['sad and tired', 'angry'] }],
+    { q: 'Why was Ryan nervous?', a: 'He had to read in front of the class.', o: ['He lost his book.', 'He was sick.'] },
+    { q: 'What did Ryan do when he was scared?', a: 'He took a deep breath.', o: ['He ran home.', 'He closed his book.'] },
+    { q: 'How did Ryan feel at the end?', a: 'brave and confident', o: ['sad and tired', 'angry'] }],
   build: [
     { m: 'w', p: [['Everyone', 'who'], ['makes', 'does'], ['mistakes', 'what']], e: '.' },
-    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Brian', 'who'], ['practice', 'does'], ['together', 'how']], e: '.' },
-    { m: 'w', p: [['Brian', 'who'], ['read', 'does'], ['the', 'what'], ['words', 'what'], ['in', 'how'], ['chunks', 'how']], e: '.' },
-    { m: 'w', p: [['The', 'who'], ['teacher', 'who'], ['smiled', 'does'], ['at', 'what'], ['Brian', 'what']], e: '.' },
-    { m: 'w', p: [['Brian', 'who'], ['was', 'does'], ['scared,', 'how'], ['but', 'link'], ['he', 'who'], ['did', 'does'], ['not', 'does'], ['stop', 'does']], e: '.' }] },
+    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Ryan', 'who'], ['practice', 'does'], ['together', 'how']], e: '.' },
+    { m: 'w', p: [['Ryan', 'who'], ['read', 'does'], ['the', 'what'], ['words', 'what'], ['in', 'how'], ['chunks', 'how']], e: '.' },
+    { m: 'w', p: [['The', 'who'], ['teacher', 'who'], ['smiled', 'does'], ['at', 'what'], ['Ryan', 'what']], e: '.' },
+    { m: 'w', p: [['Ryan', 'who'], ['was', 'does'], ['scared,', 'how'], ['but', 'link'], ['he', 'who'], ['did', 'does'], ['not', 'does'], ['stop', 'does']], e: '.' }] },
 
-{ id: 'boat', t: 'The Paper Boat', lv: 3, c: '#0A84C9', blurb: 'It is raining. Sara and Brian make paper boats.',
+{ id: 'boat', t: 'The Paper Boat', lv: 3, c: '#0A84C9', blurb: 'It is raining. Sara and Ryan make paper boats.',
   lines: [
     ['sara', 'Oh no, | it is raining again. | We can\'t play outside.'],
-    ['brian', 'Let\'s make something | at home instead.'],
+    ['ryan', 'Let\'s make something | at home instead.'],
     ['sara', 'Good idea! | We can make paper boats.'],
-    ['brian', 'How do we make them?'],
+    ['ryan', 'How do we make them?'],
     ['sara', 'First, | fold the paper in half. | Then fold the corners down.'],
-    ['brian', 'Like this? | My boat looks funny.'],
+    ['ryan', 'Like this? | My boat looks funny.'],
     ['sara', 'It looks great! | Now open the bottom | and pull the sides out.'],
-    ['brian', 'Wow, | it really looks like a boat!'],
+    ['ryan', 'Wow, | it really looks like a boat!'],
     ['sara', 'Let\'s draw a flag | and write our names on it.'],
-    ['brian', 'Look! | The rain stopped. | There is a big puddle outside.'],
+    ['ryan', 'Look! | The rain stopped. | There is a big puddle outside.'],
     ['sara', 'Let\'s see | if our boats can float.'],
-    ['brian', 'Hooray! | They are floating! | My boat is the fastest | in the world!']],
+    ['ryan', 'Hooray! | They are floating! | My boat is the fastest | in the world!']],
   words: [
     { w: 'instead', d: 'in place of another thing', p: '🔄', x: 'No juice? I will drink water instead.', ch: ['in', 'stead'], s: ['in', 'sted'], ar: 'بدلًا من ذلك' },
     { w: 'idea', d: 'a thought or a plan in your head', p: '💡', x: 'I have a good idea!', ch: ['i', 'de', 'a'], s: ['eye', 'dee', 'uh'], ar: 'فكرة' },
@@ -1113,23 +1161,23 @@ RS.stories = [
     { m: 'c', p: [['Sara', 'who'], ['folds', 'does'], ['the paper', 'what'], ['in half', 'how']], e: '.' },
     { m: 'w', p: [['The', 'who'], ['rain', 'who'], ['stopped', 'does']], e: '.' },
     { m: 'c', p: [['The boats', 'who'], ['float', 'does'], ['on the water', 'where']], e: '.' },
-    { m: 'w', p: [['Brian', 'who'], ['has', 'does'], ['the', 'what'], ['fastest', 'what'], ['boat', 'what']], e: '.' }] },
+    { m: 'w', p: [['Ryan', 'who'], ['has', 'does'], ['the', 'what'], ['fastest', 'what'], ['boat', 'what']], e: '.' }] },
 
 { id: 'map', t: 'The Secret Map', lv: 4, c: '#3E8E41', blurb: 'An old map, a forest, a river… and a big X.',
   lines: [
-    ['brian', 'Sara, | I found an old map | in my grandfather\'s box.'],
+    ['ryan', 'Sara, | I found an old map | in my grandfather\'s box.'],
     ['sara', 'Really? | Let me see it. | What does it show?'],
-    ['brian', 'It shows a path | through the forest | to a big X | near the river.'],
+    ['ryan', 'It shows a path | through the forest | to a big X | near the river.'],
     ['sara', 'An X on a map | usually means treasure! | Let\'s explore!'],
-    ['brian', 'Okay, | but we must be careful, | because the path is narrow.'],
+    ['ryan', 'Okay, | but we must be careful, | because the path is narrow.'],
     ['sara', 'I am a little nervous, | but I am also excited.'],
-    ['brian', 'Listen! | I can hear the river. | We are getting close.'],
+    ['ryan', 'Listen! | I can hear the river. | We are getting close.'],
     ['sara', 'Wait! | I can see something shiny | under those rocks!'],
-    ['brian', 'It is a metal box! | Let\'s open it carefully.'],
+    ['ryan', 'It is a metal box! | Let\'s open it carefully.'],
     ['sara', 'There is a letter inside. | It is from your grandfather!'],
-    ['brian', 'It says, | The real treasure | is the adventure | you share with a friend.'],
+    ['ryan', 'It says, | The real treasure | is the adventure | you share with a friend.'],
     ['sara', 'That is beautiful. | Your grandfather was very wise.'],
-    ['brian', 'Today we discovered a treasure, | and we found it together.']],
+    ['ryan', 'Today we discovered a treasure, | and we found it together.']],
   words: [
     { w: 'map', d: 'a picture that shows where places are', p: '🗺️', x: 'Look at the map to find the park.', ar: 'خريطة' },
     { w: 'path', d: 'a small road for walking', p: '🥾', x: 'Walk on the path.', ar: 'ممر' },
@@ -1146,16 +1194,156 @@ RS.stories = [
     { w: 'wise', d: 'smart, and knows a lot about life', p: '🦉', x: 'My grandmother is very wise.', ar: 'حكيم' },
     { w: 'discovered', d: 'found something for the first time', p: '🔍', x: 'We discovered a little cave.', ch: ['dis', 'cov', 'ered'], s: ['diss', 'cuv', 'erd'], ar: 'اكتشف' }],
   qs: [
-    { q: 'Where did Brian find the map?', a: 'in his grandfather\'s box', o: ['in the forest', 'at school'] },
+    { q: 'Where did Ryan find the map?', a: 'in his grandfather\'s box', o: ['in the forest', 'at school'] },
     { q: 'Why did they need to be careful?', a: 'because the path was narrow', o: ['because it was dark', 'because of a big dog'] },
     { q: 'What was the real treasure?', a: 'the adventure you share with a friend', o: ['a box of gold', 'a new map'] }],
   build: [
-    { m: 'w', p: [['Brian', 'who'], ['found', 'does'], ['an', 'what'], ['old', 'what'], ['map', 'what']], e: '.' },
+    { m: 'w', p: [['Ryan', 'who'], ['found', 'does'], ['an', 'what'], ['old', 'what'], ['map', 'what']], e: '.' },
     { m: 'w', p: [['A', 'who'], ['letter', 'who'], ['is', 'does'], ['inside', 'where'], ['the', 'where'], ['box', 'where']], e: '.' },
     { m: 'w', p: [['Sara', 'who'], ['is', 'does'], ['nervous,', 'how'], ['but', 'link'], ['she', 'who'], ['is', 'does'], ['excited', 'how']], e: '.' },
     { m: 'w', p: [['We', 'who'], ['must', 'does'], ['be', 'does'], ['careful', 'how'], ['because', 'link'], ['the', 'who'], ['path', 'who'], ['is', 'does'], ['narrow', 'how']], e: '.' },
     { m: 'w', p: [['They', 'who'], ['discovered', 'does'], ['a', 'what'], ['treasure', 'what'], ['together', 'how']], e: '.' }] }
 ];
+
+</script>
+<script>
+/* js/voices.js */
+/* Azure voices: Sara (en-US-SaraNeural) and Ryan (en-US-RyanMultilingualNeural), the two voices she chose from
+   Azure's sample page on 18 Dec 2026 («الصوت من ازور sara و Ryan»).
+   tools/read-voices.py records every fixed line (src/read/lines.js lists them) and packs the clips in
+   read-with-sara-brian/voices/: pack-*.mp3 and packs.json, which maps 's' (Sara) or 'r' (Ryan) + the FNV-1a hash
+   of the text ('zs'/'zr' for the slow copies, 75% speed) to [pack, start, length].
+   A line plays its own clip only when one was made from exactly its text. A single word may use Sara's clip.
+   A line with no clip of its own is read word by word when every word has a clip, and otherwise by the fallback
+   voice (Claude's on the play link, the device's on other pages), which is also what speaks before anything is
+   recorded. Clips play through Web Audio, unlocked by the first tap; UNMUTE keeps them audible on an iPhone whose
+   silent switch is on. */
+window.RS = window.RS || {};
+(function () {
+'use strict';
+
+const fnv = text => { let h = 2166136261; for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+
+/* iPhone: Web Audio is muted by the silent switch unless the page asks for media playback (as in src/kit/base.js) */
+const UNMUTE = RS.unmute = {
+  a: null,
+  url() {
+    const sr = 8000, n = sr, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  },
+  go() {
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { }
+    if (document.hidden || RS.vo.held) return;
+    try {
+      if (!this.a) { const a = document.createElement('audio'); a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny'); a.loop = true; a.preload = 'auto'; a.src = this.url(); this.a = a; }
+      if (this.a.paused) { const p = this.a.play(); if (p && p.catch) p.catch(() => { }); }
+    } catch (e) { }
+  }
+};
+
+const VO = RS.vo = {
+  dir: 'read-with-sara-brian/voices', ctx: null, idx: null, packs: {}, bufs: {}, order: [], loading: null, src: null, held: false, fns: [],
+  fnv,
+  /* packs.json is fetched afresh at each visit; a pack's address carries ?v=<hash of its bytes> */
+  load() {
+    if (this.loading) return this.loading;
+    if (location.protocol === 'file:') return this.loading = Promise.resolve();
+    return this.loading = fetch(this.dir + '/packs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.c && j.packs) { this.idx = j; this.fns.forEach(f => { try { f(); } catch (e) { } }); } })
+      .catch(() => { });
+  },
+  onReady(f) { this.fns.push(f); },
+  /* inside the first tap: an AudioContext made there is allowed to play on iPhone */
+  unlock() {
+    UNMUTE.go();
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; }
+    }
+    if (this.ctx && this.ctx.state === 'suspended' && !this.paused) { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); }
+  },
+  ok() { return !!(this.idx && this.ctx); },
+  done() { return !!(this.idx && this.idx.done); },
+  has(k) { return !!(this.idx && this.idx.c[k]); },
+  key(who, text, slow) { return (slow ? 'z' : '') + (who === 'ryan' ? 'r' : 's') + fnv(text); },
+  /* the clip for a line: its own voice first, then (for one word) the lower-case word in Sara's or Ryan's voice */
+  find(who, text, slow) {
+    if (!this.idx) return '';
+    const t = String(text || '').replace(/[’‘]/g, "'").trim();
+    if (!t) return '';
+    const tries = [[who === 'ryan' ? 'ryan' : 'sara', t]];
+    if (/^[A-Za-z][A-Za-z'-]*$/.test(t)) { const lw = t.toLowerCase(); tries.push([tries[0][0], lw], ['sara', lw], ['ryan', lw]); }
+    for (const [w, x] of tries) {
+      if (slow) { const k = this.key(w, x, true); if (this.has(k)) return k; }
+      const k = this.key(w, x, false); if (this.has(k)) return k;
+    }
+    return '';
+  },
+  wordKey(w, who, slow) { return this.find(who, String(w).replace(/^'+|'+$/g, ''), slow); },
+  pack(name) {
+    if (!this.idx || !this.idx.packs[name]) return Promise.resolve(null);
+    // an MP3 starts with an ID3 tag or a frame; anything else, such as a page sent in its place, is refused
+    const mp3 = ab => { const b = new Uint8Array(ab, 0, Math.min(3, ab.byteLength)); return b.length === 3 && ((b[0] === 73 && b[1] === 68 && b[2] === 51) || (b[0] === 255 && (b[1] & 224) === 224)); };
+    const url = this.dir + '/' + this.idx.packs[name], get = u => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && mp3(ab) ? ab : null).catch(() => null);
+    // a host that will not serve an address with ?v= gets the plain address
+    return this.packs[name] || (this.packs[name] = get(url).then(ab => ab || (url.includes('?') ? get(url.split('?')[0]) : null)).then(ab => { if (!ab) delete this.packs[name]; return ab; }));
+  },
+  prefetch(names) { (names || []).forEach(n => { if (this.idx && this.idx.packs[n]) this.pack(n); }); },
+  clip(k) {
+    if (this.bufs[k]) return this.bufs[k];
+    const e = this.idx && this.idx.c[k];
+    if (!e || !this.ctx) return Promise.resolve(null);
+    const p = this.pack(e[0]).then(ab => ab ? new Promise(res => {
+      try { const d = this.ctx.decodeAudioData(ab.slice(e[1], e[1] + e[2]), res, () => res(null)); if (d && d.catch) d.catch(() => res(null)); } catch (err) { res(null); }
+    }) : null).then(b => { if (!b) delete this.bufs[k]; return b; });
+    this.bufs[k] = p; this.order.push(k);
+    if (this.order.length > 160) delete this.bufs[this.order.shift()];
+    return p;
+  },
+  /* play parts of one line in a row: [{k, a, b}] where a..b are the characters of the line each clip says.
+     onPos(charIndex) follows the voice for word highlighting. Resolves 'end', 'stop' or 'none' (a clip failed). */
+  run(job, parts, onPos, gap) {
+    const self = this;
+    return new Promise(res => {
+      let i = 0, timer = 0;
+      const finish = r => { clearInterval(timer); if (job.vo === fin) job.vo = null; res(r); };
+      const fin = { stop() { clearInterval(timer); if (self.src) { try { self.src.onended = null; self.src.stop(); } catch (e) { } self.src = null; } finish('stop'); } };
+      job.vo = fin;
+      const nextPart = () => {
+        if (job.stopped) return finish('stop');
+        if (i >= parts.length) return finish('end');
+        const p = parts[i++];
+        self.clip(p.k).then(buf => {
+          if (job.stopped || job.vo !== fin) return;
+          if (!buf) return finish('none');
+          if (self.ctx.state === 'suspended' && !self.paused) { const q = self.ctx.resume(); if (q && q.catch) q.catch(() => { }); }
+          const s = self.ctx.createBufferSource(); s.buffer = buf; s.connect(self.ctx.destination);
+          const t0 = self.ctx.currentTime, dur = buf.duration || 0.01;
+          s.onended = () => { if (self.src === s) self.src = null; clearInterval(timer); if (job.stopped || job.vo !== fin) return; if (i < parts.length && gap) setTimeout(nextPart, gap); else nextPart(); };
+          self.src = s; s.start();
+          if (onPos) {
+            onPos(p.a);
+            timer = setInterval(() => { const f = Math.min(1, Math.max(0, (self.ctx.currentTime - t0) / dur)); onPos(Math.min(p.b - 1, Math.floor(p.a + f * (p.b - p.a)))); }, 50);
+          }
+        });
+      };
+      nextPart();
+    });
+  },
+  pause() { this.paused = true; if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => { }); },
+  resume() { this.paused = false; if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => { }); },
+  /* while the microphone listens, the page holds its own sounds */
+  hold(on) { this.held = !!on; if (on && UNMUTE.a) { try { UNMUTE.a.pause(); } catch (e) { } } }
+};
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+  ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => VO.unlock(), { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (UNMUTE.a) { if (document.hidden) UNMUTE.a.pause(); else UNMUTE.go(); } });
+  VO.load();
+}
+})();
 
 </script>
 <script>
@@ -1184,6 +1372,32 @@ U.tokens = text => {
   return out;
 };
 U.countWords = text => U.tokens(text).length;
+/* What a reader line says: phrase breaks ("|") out, spaces tidied. src/read/lines.js uses the same, so the recorded
+   clip of a line is found by its exact text. */
+U.lineText = raw => String(raw).replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+/* A text he typed, cut into sentences (a piece that starts with a small letter stays with the one before). */
+U.splitText = t => {
+  const out = [];
+  String(t).replace(/\r/g, '').split(/\n+/).forEach(par => {
+    par = par.replace(/\s+/g, ' ').trim(); if (!par) return;
+    const re = /[^.!?]+[.!?]+["'”’)\]]*|[^.!?]+$/g; let m, first = true;
+    while ((m = re.exec(par))) {
+      const s = m[0].trim(); if (!s) continue;
+      if (!first && /^[a-z]/.test(s) && out.length) out[out.length - 1] += ' ' + s; else out.push(s);
+      first = false;
+    }
+  });
+  return out.slice(0, 60);
+};
+/* the lines a secret's buttons say, built the same way here and in src/read/lines.js */
+RS.tx = {
+  pair: (a, c) => a + '. ' + c + '.',
+  clap: it => (it.s || it.c).join('. ') + '. ' + it.w + '!',
+  join: (a, c) => a + '. ' + c + '. ' + a + c + '!',
+  myLine: s => s.replace(/,\s+/g, ', | '),
+  teller: idx => idx % 2 ? 'ryan' : 'sara',
+  builder: idx => idx % 2 ? 'ryan' : 'sara'
+};
 
 /* ---------------- saved data ---------------- */
 const LS = {
@@ -1193,8 +1407,10 @@ const LS = {
 const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], plan: {}, gen: [], dict: {}, seen: {} };
 RS.P = Object.assign({}, P0, LS.get('rs-p', {}));
 for (const k of Object.keys(P0)) if (RS.P[k] == null) RS.P[k] = P0[k];
-const S0 = { engine: 'auto', cv: { sara: 'airy', brian: 'rounded' }, wv: { sara: '', brian: '' }, rate: 0.9, size: 2, ar: false, colors: true, chunks: false, phr: false, setup: false };
+const S0 = { engine: 'auto', cv: { sara: 'airy', ryan: 'rounded' }, wv: { sara: '', ryan: '' }, rate: 0.9, size: 2, ar: false, colors: true, chunks: false, phr: false, setup: false };
 RS.S = Object.assign({}, S0, LS.get('rs-s', {}));
+// the boy was called Brian until 18 Dec 2026, when she chose Azure's Ryan voice: carry his saved voice picks over
+for (const k of ['cv', 'wv']) { const o = RS.S[k] = Object.assign({}, S0[k], RS.S[k] || {}); if (o['bri' + 'an'] != null) { if (!o.ryan || o.ryan === S0[k].ryan) o.ryan = o['bri' + 'an']; delete o['bri' + 'an']; } }
 RS.save = () => LS.set('rs-p', RS.P);
 RS.saveS = () => LS.set('rs-s', RS.S);
 RS.markDay = () => { const t = U.today(); if (RS.P.days[RS.P.days.length - 1] !== t) { RS.P.days.push(t); if (RS.P.days.length > 400) RS.P.days.shift(); } };
@@ -1548,16 +1764,16 @@ function score(v) {
   return s;
 }
 const FEM = /\bsara(h)?\b|samantha|ava|allison|susan|zoe|nicky|karen|serena|kate|moira|tessa|martha|catherine|joelle|noelle|aria|jenny|emma|michelle|libby|sonia|female|victoria|fiona|google us english|google uk english female/i;
-const MAL = /\bbrian\b|aaron|daniel|evan|nathan|\btom\b|alex|arthur|gordon|oliver|rishi|guy|andrew|christopher|eric|roger|steffan|ryan|thomas|male|lee|james|google uk english male/i;
+const MAL = /\bryan\b|aaron|daniel|evan|nathan|\btom\b|alex|arthur|gordon|oliver|rishi|guy|andrew|christopher|eric|roger|steffan|ryan|thomas|male|lee|james|google uk english male/i;
 SP.autoWeb = who => {
   const L = SP.web; if (!L.length) return null;
-  const byName = who === 'sara' ? L.find(v => /\bsara(h)?\b/i.test(v.name)) : L.find(v => /\bbrian\b/i.test(v.name));
+  const byName = who === 'sara' ? L.find(v => /\bsara(h)?\b/i.test(v.name)) : L.find(v => /\bryan\b/i.test(v.name));
   if (byName) return byName;
   const re = who === 'sara' ? FEM : MAL;
   return L.find(v => re.test(v.name) && !NOVELTY.test(v.name)) || L.find(v => !NOVELTY.test(v.name)) || L[0];
 };
 SP.wvoice = who => { const nm = RS.S.wv[who]; return (nm && SP.web.find(v => v.name === nm)) || SP.autoWeb(who); };
-SP.cvoice = who => { const v = RS.S.cv[who]; if (SP.cvoices.includes(v)) return v; return who === 'brian' ? (SP.cvoices.includes('rounded') ? 'rounded' : SP.cvoices[1] || SP.cvoices[0]) : (SP.cvoices.includes('airy') ? 'airy' : SP.cvoices[0]); };
+SP.cvoice = who => { const v = RS.S.cv[who]; if (SP.cvoices.includes(v)) return v; return who === 'ryan' ? (SP.cvoices.includes('rounded') ? 'rounded' : SP.cvoices[1] || SP.cvoices[0]) : (SP.cvoices.includes('airy') ? 'airy' : SP.cvoices[0]); };
 SP.mode = () => {
   if (SP.blocked) return 'off';
   const pref = RS.S.engine;
@@ -1570,6 +1786,7 @@ SP.init = slot => {
   SP.hasWeb = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
   if (SP.hasWeb) { SP.loadWeb(); try { speechSynthesis.addEventListener('voiceschanged', SP.loadWeb); } catch (e) { } [300, 1200, 3500].forEach(t => setTimeout(SP.loadWeb, t)); }
   SP.slot = slot;
+  RS.vo.onReady(() => SP.emit('engine'));
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('tts').then(t => { if (!t) return; SP.t = t; wire(t); SP.emit('engine'); }).catch(() => { });
   }
@@ -1582,14 +1799,14 @@ async function wire(t) {
     if (reason === 'not_granted') block();
   });
   t.onLine(({ line, id }) => {
-    const c = SP.cur; if (!c || c.eng !== 'claude') return;
+    const c = SP.cur && SP.cur.eng === 'seq' ? SP.cur.sub : SP.cur; if (!c || c.eng !== 'claude') return;
     const idx = id && id[0] === 'L' ? +id.slice(1) : line;
     if (c.li != null && c.lastMs > 400) { const pl = c.lines[c.li]; const chars = (pl && pl.text.length) || 1; const est = c.lastMs * (c.rate || 1) / chars; if (est > 25 && est < 220) SP.mpc = SP.mpc * 0.5 + est * 0.5; }
     c.li = idx; c.lastMs = 0;
     if (c.cb.onLine) c.cb.onLine(idx);
   });
   t.onPosition(({ ms, line, id }) => {
-    const c = SP.cur; if (!c || c.eng !== 'claude') return;
+    const c = SP.cur && SP.cur.eng === 'seq' ? SP.cur.sub : SP.cur; if (!c || c.eng !== 'claude') return;
     const idx = id && id[0] === 'L' ? +id.slice(1) : c.li; c.lastMs = ms;
     const l = c.lines[idx]; if (!l || !c.cb.onWord || !l.words) return;
     const total = l.text.length * SP.mpc / (c.rate || 1);
@@ -1597,11 +1814,15 @@ async function wire(t) {
     c.cb.onWord(idx, wordAt(l, pos));
   });
   if (t.onSound) t.onSound(({ drawn, on }) => { SP.soundKnown = true; SP.owned = !!drawn; SP.soundOn = !!on; SP.emit('sound'); });
-  if (t.soundButton && SP.slot) {
-    try { const owned = await t.soundButton(SP.slot); SP.owned = !!owned; if (owned && !SP.soundKnown) SP.soundOn = false; SP.emit('sound'); } catch (e) { }
-  }
+  await RS.vo.loading;
+  if (!RS.vo.done()) await SP.soundButton();
   try { if (t.setRate) t.setRate(RS.S.rate); } catch (e) { }
 }
+SP.soundButton = async () => {
+  const t = SP.t; if (!t || !t.soundButton || !SP.slot || SP.drawn) return;
+  SP.drawn = true;
+  try { const owned = await t.soundButton(SP.slot); SP.owned = !!owned; if (owned && !SP.soundKnown) SP.soundOn = false; SP.emit('sound'); } catch (e) { }
+};
 let needT = 0;
 function needSound() {
   if (RS.pulseSound) RS.pulseSound();
@@ -1622,11 +1843,84 @@ SP.errMsg = e => {
   if (msg && RS.toast) RS.toast(msg);
 };
 /* Play lines: [{text, who, lang, words}] — cb: {onLine(i), onWord(i, w), onDone(reason)} */
+/* Stop a reading that is being replaced or stopped, in whichever engine it is. */
+function halt(c) {
+  c.stopped = true; clearTimeout(c.gt);
+  if (c.vo) c.vo.stop();
+  const e = c.eng === 'seq' ? (c.sub && c.sub.eng) : c.eng;
+  if (e === 'claude' && SP.t) { try { SP.t.stop().catch(() => { }); } catch (err) { } }
+  if (e === 'web' && SP.hasWeb) { try { speechSynthesis.cancel(); } catch (err) { } }
+}
+/* With Azure clips (voices.js): each line plays its own clip, or its words' clips one by one,
+   or, for a line that has neither (a text he typed, a story Claude wrote), the fallback voice. */
+const NOWORDS = /[0-9&%$@#+=£€]/;
+function wordParts(l, slow) {
+  if (NOWORDS.test(l.text)) return null;
+  const toks = l.words || U.tokens(l.text);
+  if (!toks.length || toks.length > 60) return null;
+  const out = [];
+  for (const t of toks) { const k = RS.vo.wordKey(t.w, l.who, slow); if (!k) return null; out.push({ k, a: t.s, b: t.e }); }
+  return out;
+}
+function fallbackLine(cur, l, idx, rate) {
+  const mode = SP.mode();
+  return new Promise(res => {
+    if (cur.stopped) return res('stop');
+    if (mode === 'claude') {
+      if (!SP.drawn) SP.soundButton();
+      if (SP.owned && !SP.soundOn) needSound();
+      const sub = cur.sub = { eng: 'claude', lines: [l], rate, li: 0, lastMs: 0, cb: { onWord: cur.cb.onWord ? (j, w) => cur.cb.onWord(idx, w) : null } };
+      const o = { text: l.text, voice: SP.cvoice(l.who), rate, id: 'L0' }; if (l.lang) o.language = l.lang;
+      SP.t.speak([o]).then(() => { if (cur.sub === sub) cur.sub = null; res('end'); },
+        e => { if (cur.sub === sub) cur.sub = null; if (!(e && e.code === 'stopped' && (e.reason === 'replaced' || e.reason === 'stopped'))) SP.errMsg(e); res(cur.stopped ? 'stop' : 'end'); });
+      return;
+    }
+    if (mode === 'web') {
+      const synth = window.speechSynthesis, u = new SpeechSynthesisUtterance(l.text);
+      const v = SP.wvoice(l.who || 'sara'); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = rate;
+      u.onboundary = e => { if (!cur.stopped && cur.cb.onWord && (!e.name || e.name === 'word')) cur.cb.onWord(idx, wordAt(l, e.charIndex)); };
+      u.onend = () => { if (cur.sub && cur.sub.u === u) cur.sub = null; res('end'); };
+      u.onerror = () => { if (cur.sub && cur.sub.u === u) cur.sub = null; res(cur.stopped ? 'stop' : 'end'); };
+      cur.sub = { eng: 'web', u };
+      if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(() => { if (!cur.stopped) synth.speak(u); }, 60); } else synth.speak(u);
+      return;
+    }
+    res('end');
+  });
+}
+function seqPlay(lines, cb, opts, rate) {
+  const VO = RS.vo, slow = rate < 0.85;
+  const cur = SP.cur = { lines, cb, rate, eng: 'seq', li: null, stopped: false, sub: null, vo: null };
+  let i = 0;
+  const finish = r => { if (SP.cur !== cur) return; SP.cur = null; if (cb.onDone) cb.onDone(r); };
+  const next = () => {
+    if (cur.stopped || SP.cur !== cur) return;
+    if (i >= lines.length) return finish('completed');
+    const l = lines[i], idx = i; i++;
+    cur.li = idx; cur.clipLine = false;
+    if (cb.onLine) cb.onLine(idx);
+    const after = r => {
+      if (cur.stopped || SP.cur !== cur || r === 'stop') return;
+      if (i < lines.length && opts.gap !== 0) cur.gt = setTimeout(next, opts.gap || 260); else next();
+    };
+    const onPos = cb.onWord && l.words ? pos => { if (!cur.stopped && SP.cur === cur) cb.onWord(idx, wordAt(l, pos)); } : null;
+    const k = VO.find(l.who, l.text, slow);
+    const parts = k ? [{ k, a: 0, b: l.text.length }] : wordParts(l, slow);
+    if (!parts) { fallbackLine(cur, l, idx, rate).then(after); return; }
+    cur.clipLine = true;
+    VO.run(cur, parts, onPos, k ? 0 : (slow ? 170 : 90)).then(r => { if (r === 'none') fallbackLine(cur, l, idx, rate).then(after); else after(r); });
+  };
+  next();
+}
 SP.play = (lines, cb, opts) => {
   cb = cb || {}; opts = opts || {};
   const old = SP.cur; SP.cur = null;
-  if (old) { old.stopped = true; if (old.cb.onDone) try { old.cb.onDone('replaced'); } catch (e) { } }
-  const mode = SP.mode(), rate = opts.rate || RS.S.rate;
+  if (old) { halt(old); if (old.cb.onDone) try { old.cb.onDone('replaced'); } catch (e) { } }
+  if (RS.vo.paused) RS.vo.resume();
+  const rate = opts.rate || RS.S.rate;
+  if (lines.length && RS.vo.ok()) { seqPlay(lines, cb, opts, rate); return; }
+  const mode = SP.mode();
   if (mode === 'off' || mode === 'none' || !lines.length) { if (mode === 'none' && RS.toast) RS.toast('This browser cannot read aloud.'); if (cb.onDone) cb.onDone('none'); return; }
   const cur = SP.cur = { lines, cb, rate, eng: mode, li: null, lastMs: 0, stopped: false };
   if (mode === 'claude') {
@@ -1637,7 +1931,7 @@ SP.play = (lines, cb, opts) => {
     return;
   }
   const synth = window.speechSynthesis; let i = 0;
-  const same = SP.wvoice('sara') && SP.wvoice('brian') && SP.wvoice('sara').name === SP.wvoice('brian').name;
+  const same = SP.wvoice('sara') && SP.wvoice('ryan') && SP.wvoice('sara').name === SP.wvoice('ryan').name;
   const next = () => {
     if (cur.stopped || SP.cur !== cur) return;
     if (i >= lines.length) { SP.cur = null; if (cb.onDone) cb.onDone('completed'); return; }
@@ -1645,7 +1939,7 @@ SP.play = (lines, cb, opts) => {
     const u = new SpeechSynthesisUtterance(l.text);
     const v = SP.wvoice(l.who || 'sara');
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = rate; u.pitch = same ? (l.who === 'brian' ? 0.8 : 1.15) : 1;
+    u.rate = rate; u.pitch = same ? (l.who === 'ryan' ? 0.8 : 1.15) : 1;
     u.onstart = () => { if (!cur.stopped && cb.onLine) cb.onLine(idx); };
     u.onboundary = e => { if (!cur.stopped && cb.onWord && (!e.name || e.name === 'word')) cb.onWord(idx, wordAt(l, e.charIndex)); };
     u.onend = () => setTimeout(next, opts.gap === 0 ? 0 : 240);
@@ -1658,12 +1952,25 @@ SP.play = (lines, cb, opts) => {
 SP.say = (text, who, opts) => SP.play([{ text, who: who || 'sara', lang: (opts && opts.lang) || null }], (opts && opts.cb) || {}, opts);
 SP.stop = () => {
   const c = SP.cur; SP.cur = null;
-  if (c) { c.stopped = true; if (c.cb.onDone) try { c.cb.onDone('stopped'); } catch (e) { } }
+  if (c) { halt(c); if (c.cb.onDone) try { c.cb.onDone('stopped'); } catch (e) { } }
+  if (RS.vo.paused) RS.vo.resume();
   if (SP.t) { try { SP.t.stop().catch(() => { }); } catch (e) { } }
   if (SP.hasWeb) { try { speechSynthesis.cancel(); } catch (e) { } }
 };
-SP.pause = () => { const c = SP.cur; if (!c) return; c.paused = true; if (c.eng === 'claude') SP.t.pause().catch(() => { }); else try { speechSynthesis.pause(); } catch (e) { } };
-SP.resume = () => { const c = SP.cur; if (!c) return; c.paused = false; if (c.eng === 'claude') SP.t.resume().catch(() => { }); else try { speechSynthesis.resume(); } catch (e) { } };
+SP.pause = () => {
+  const c = SP.cur; if (!c) return; c.paused = true;
+  const e = c.eng === 'seq' ? (c.sub && c.sub.eng) : c.eng;
+  if (c.eng === 'seq') RS.vo.pause();
+  if (e === 'claude') SP.t.pause().catch(() => { }); else if (e === 'web') try { speechSynthesis.pause(); } catch (err) { }
+};
+SP.resume = () => {
+  const c = SP.cur; if (!c) return; c.paused = false;
+  const e = c.eng === 'seq' ? (c.sub && c.sub.eng) : c.eng;
+  if (c.eng === 'seq') RS.vo.resume();
+  if (e === 'claude') SP.t.resume().catch(() => { }); else if (e === 'web') try { speechSynthesis.resume(); } catch (err) { }
+};
+/* something can speak: a recorded clip, Claude's voice or the device's */
+SP.can = () => RS.vo.ok() || SP.mode() === 'claude' || SP.mode() === 'web';
 SP.setRate = r => { RS.S.rate = r; RS.saveS(); if (SP.t && SP.t.setRate) { try { SP.t.setRate(r); } catch (e) { } } };
 SP.busy = () => !!SP.cur;
 
@@ -1692,17 +1999,213 @@ AI.msg = e => ({ not_granted: 'Ask Claude is not allowed for this page.', rate_l
 
 </script>
 <script>
-/* js/app.js */
-/* Read with Sara & Brian — screens and interaction. */
+/* js/mic.js */
+/* The microphone: he reads aloud, the page writes what it heard and marks every word right or wrong.
+   On the play link the platform's dictation is used where it is offered (Chrome on a computer, the desktop app);
+   elsewhere the browser's own speech recognition (Safari on iPhone and iPad, Chrome), which is why the GitHub link
+   is the one to use on an iPhone. Only the words are kept for the moment, never the sound.
+   A word counts as right when the recognizer wrote the same word, a word that sounds the same (to, too, two), or,
+   for a long word, the word with one letter off. */
+window.RS = window.RS || {};
 (function () {
 'use strict';
-const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai;
+const U = RS.u;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+RS.GH = 'https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html';
+
+const EAR = RS.ear = {
+  dict: null, asked: false, blocked: false, cur: null, fake: null, why: '', on: false,
+  init() {
+    if (this.asked) return; this.asked = true;
+    try { if (window.claude && window.claude.use) window.claude.use('dictation').then(d => { this.dict = d || null; }, () => { }); } catch (e) { }
+  },
+  can() { return !!this.fake || !!this.dict || (!this.blocked && !!SR && location.protocol !== 'file:'); },
+  inLink() { return !!(window.claude && window.claude.use); },
+  stop() { try { if (this.cur) this.cur(); } catch (e) { } },
+  /* Call it straight from a tap (dictation must start inside it). o.word: one word, so it stops sooner.
+     onLive(text) shows the words as they come. Resolves {text, alts} or {err}. */
+  listen(onLive, o) {
+    o = o || {};
+    const idleMs = o.word ? 1400 : 2800, capMs = o.word ? 8000 : 30000, quietMs = o.word ? 6000 : 9000;
+    RS.sp.stop();
+    this.on = true;
+    const done = x => { this.on = false; return x; };
+    if (this.fake) return new Promise(r => setTimeout(r, 250)).then(() => { const t = this.fake(o); onLive(t || ''); return done(t ? { text: t, alts: [] } : { err: 'no_speech' }); });
+    if (this.dict) {
+      const d = this.dict;
+      return new Promise(res => {
+        let text = '', live = '', fin = false, idle = 0;
+        const subs = [], stop = () => { d.stop().catch(() => { }); };
+        const end = x => { if (fin) return; fin = true; clearTimeout(idle); clearTimeout(cap); clearTimeout(quiet); subs.forEach(u => { try { u(); } catch (e) { } }); this.cur = null; res(done(x)); };
+        const settle = () => { clearTimeout(idle); idle = setTimeout(stop, idleMs); };
+        subs.push(d.onPartial(e => { live = e.text || ''; onLive((text + ' ' + live).trim()); if (live) settle(); }));
+        subs.push(d.onFinal(e => { text = (text + ' ' + (e.text || '')).trim(); live = ''; onLive(text); settle(); }));
+        subs.push(d.onState(e => {
+          if (e.state !== 'idle') return; const why = e.reason || 'stopped';
+          if (why === 'not_granted' || why === 'unavailable') { this.dict = null; this.why = 'dict-' + why; }
+          const t = (text + ' ' + live).trim(); end(t ? { text: t, alts: [] } : { err: why === 'not_granted' ? 'not_granted' : 'no_speech' });
+        }));
+        const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!text && !live) stop(); }, quietMs);
+        this.cur = stop;
+        d.start({ language: 'en' }).catch(err => {
+          const why = (err && err.code) || 'upstream_error';
+          if (why === 'not_granted' || why === 'unavailable') { this.dict = null; this.why = 'dict-' + why; }
+          end({ err: why === 'not_granted' ? 'not_granted' : why === 'unavailable' ? 'unavailable' : 'error' });
+        });
+      });
+    }
+    if (!SR || this.blocked) return Promise.resolve(done({ err: 'unavailable' }));
+    return new Promise(res => {
+      let r; try { r = new SR(); } catch (e) { this.blocked = true; return res(done({ err: 'unavailable' })); }
+      r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = !o.word;
+      const fin = [], alts = []; let live = '', ended = false, idle = 0;
+      const stop = () => { try { r.stop(); } catch (e) { } };
+      // iPhone: the page asks for media playback (UNMUTE); while he reads it asks for recording instead
+      const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { } };
+      const end = x => { if (ended) return; ended = true; clearTimeout(idle); clearTimeout(cap); clearTimeout(quiet); this.cur = null; try { r.abort(); } catch (e) { } RS.vo.hold(false); session('playback'); RS.unmute.go(); res(done(x)); };
+      const settle = () => { clearTimeout(idle); idle = setTimeout(stop, idleMs); };
+      r.onresult = e => {
+        live = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const R = e.results[i];
+          if (R.isFinal) { fin[i] = R[0].transcript.trim(); alts[i] = Array.from(R).map(a => a.transcript.trim()).filter(Boolean); }
+          else live += R[0].transcript;
+        }
+        onLive((fin.filter(Boolean).join(' ') + ' ' + live).trim()); settle();
+      };
+      r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) { this.blocked = true; this.why = 'browser-' + e.error; end({ err: 'not_granted' }); } };
+      r.onend = () => {
+        const t = (fin.filter(Boolean).join(' ') + ' ' + live).replace(/\s+/g, ' ').trim();
+        end(t ? { text: t, alts: alts.filter(Boolean) } : { err: 'no_speech' });
+      };
+      const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!fin.length && !live) stop(); }, quietMs);
+      this.cur = stop;
+      RS.vo.hold(true); session('play-and-record');
+      try { r.start(); } catch (e) { end({ err: 'error' }); }
+    });
+  }
+};
+
+/* ---------------- comparing what he read with the text ---------------- */
+const NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const TENS = { 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety', 100: 'hundred' };
+const CONTR = { "i'm": 'i am', "it's": 'it is', "that's": 'that is', "what's": 'what is', "there's": 'there is', "here's": 'here is', "he's": 'he is', "she's": 'she is', "let's": 'let us', "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'can not', "cannot": 'can not', "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "couldn't": 'could not', "wouldn't": 'would not', "shouldn't": 'should not', "you're": 'you are', "we're": 'we are', "they're": 'they are', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will', "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "i'd": 'i would', "you'd": 'you would', "he'd": 'he would', "she'd": 'she would', "we'd": 'we would', "they'd": 'they would', "who's": 'who is', "where's": 'where is', "how's": 'how is' };
+const SAME = [
+  'to too two', 'there their', 'for four', 'by buy bye', 'right write', 'hear here', 'no know', 'new knew', 'one won', 'sea see', 'son sun',
+  'eight ate', 'blue blew', 'meet meat', 'week weak', 'flower flour', 'tail tale', 'pair pear', 'road rode', 'sail sale', 'wait weight', 'whole hole',
+  'night knight', 'hi high', 'i eye', 'be bee', 'dear deer', 'red read', 'ok okay', 'mom mum mommy', 'grey gray', 'which witch', 'wear where',
+  'bear bare', 'our hour', 'made maid', 'plain plane', 'peace piece', 'some sum', 'would wood', 'weather whether', 'through threw', 'not knot',
+  'nose knows', 'so sew', 'way weigh', 'great grate', 'steal steel', 'tide tied', 'whale wail', 'board bored', 'break brake', 'heal heel', 'mail male',
+  'pale pail', 'rain reign rein', 'seem seam', 'stake steak', 'won one', 'sara sarah', 'ryan rian', 'colour color', 'favourite favorite', 'mr mister',
+  'mrs missus', 'dr doctor', 'its it\'s', 'ball bowl', 'cent sent scent', 'flew flu', 'groan grown', 'herd heard', 'hymn him', 'lead led', 'rose rows',
+  'tow toe', 'wore war', 'hare hair', 'fair fare', 'stair stare', 'tea tee', 'roll role', 'cereal serial', 'allowed aloud', 'bean been'
+];
+const CANON = {}; SAME.forEach(g => { const ws = g.split(' '); ws.forEach(w => { CANON[w.replace(/'/g, '')] = ws[0]; }); });
+const FILL = new Set(['um', 'uh', 'er', 'erm', 'hmm', 'mm', 'ah', 'oh']);
+const numWord = n => { n = +n; if (n <= 20) return NUM[n]; if (n < 100) { const t = Math.floor(n / 10) * 10, u = n % 10; return TENS[t] + (u ? ' ' + NUM[u] : ''); } if (n === 100) return 'one hundred'; return String(n); };
+/* words of a text, lower case, contractions opened; each word knows which word of the text it came from.
+   The text is cut into words as the reader shows them (U.tokens); what he said may also hold numbers, spelled here. */
+function norm(text, heard) {
+  const out = [], src = String(text).replace(/[’‘]/g, "'");
+  const toks = heard ? (src.match(/[A-Za-z][A-Za-z']*|\d+/g) || []) : U.tokens(src).map(t => t.w);
+  toks.forEach((t, i) => {
+    let w = t.toLowerCase().replace(/^'+|'+$/g, '');
+    if (/^\d+$/.test(w)) { numWord(w).split(' ').forEach(x => out.push({ w: x, i })); return; }
+    const c = CONTR[w]; if (c) { c.split(' ').forEach(x => out.push({ w: x, i })); return; }
+    w = w.replace(/'s$/, 's').replace(/'/g, '');
+    if (!w) return;
+    out.push({ w, i });
+  });
+  return out;
+}
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const q = [i];
+    for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    p = q;
+  }
+  return p[b.length];
+}
+function same(t, h) {
+  if (t === h) return true;
+  if ((CANON[t] || t) === (CANON[h] || h)) return true;
+  if (t.length >= 6 && lev(t, h) <= (t.length >= 9 ? 2 : 1)) return true;
+  return false;
+}
+/* align the text's words with the heard words: each text word is right, wrong (with what was heard) or missed */
+function align(T, H) {
+  const n = T.length, m = H.length, INF = 1e9;
+  const D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(INF)), B = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
+  D[0][0] = 0;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const d = D[i][j]; if (d >= INF) continue;
+    const go = (a, b, c, how) => { if (d + c < D[a][b]) { D[a][b] = d + c; B[a][b] = [i, j, how]; } };
+    if (i < n && j < m) go(i + 1, j + 1, same(T[i].w, H[j].w) ? 0 : 1, 'm');
+    if (i < n && j + 1 < m && T[i].w === H[j].w + H[j + 1].w) go(i + 1, j + 2, 0, 'j2');          // "sandcastle" heard as "sand castle"
+    if (i + 1 < n && j < m && T[i].w + T[i + 1].w === H[j].w) go(i + 2, j + 1, 0, 'j1');          // "every day" heard as "everyday"
+    if (i < n) go(i + 1, j, 1, 'd');                                                                // a word he left out
+    if (j < m) go(i, j + 1, FILL.has(H[j].w) ? 0.1 : 0.6, 'x');                                     // an extra word
+  }
+  const res = T.map(() => null);
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    const b = B[i][j]; if (!b) break;
+    const [pi, pj, how] = b;
+    if (how === 'm') res[pi] = same(T[pi].w, H[pj].w) ? { st: 'ok' } : { st: 'bad', h: H[pj].w };
+    else if (how === 'j2' || how === 'j1') { for (let k = pi; k < i; k++) res[k] = { st: 'ok' }; }
+    else if (how === 'd') res[pi] = { st: 'miss' };
+    i = pi; j = pj;
+  }
+  return res;
+}
+/* target: the text he read; heard: what the recognizer wrote; alts: other guesses it offered.
+   Returns {words: [{w, st, h}] (one per word of the text), right, total, heard} */
+RS.check = (target, heard, alts) => {
+  const toks = U.tokens(target), T = norm(target, false);
+  // other guesses: each part he said, swapped for the recognizer's second and third guess for it
+  const cands = [heard];
+  if (Array.isArray(alts) && alts.length) {
+    const top = alts.map(a => (Array.isArray(a) ? a[0] : a) || '');
+    alts.forEach((a, k) => (Array.isArray(a) ? a.slice(1) : []).forEach(x => { const c = top.slice(); c[k] = x; cands.push(c.join(' ')); }));
+  }
+  // with several guesses, keep the one that agrees best with the text (the recognizer often has the right one second)
+  let best = null;
+  cands.filter((x, k, a) => x && a.indexOf(x) === k).slice(0, 10).forEach(c => {
+    const H = norm(c, true), r = align(T, H);
+    const byTok = toks.map(() => ({ st: 'ok' }));
+    T.forEach((t, k) => { const x = r[k] || { st: 'miss' }; const cur = byTok[t.i]; if (!cur) return; if (x.st !== 'ok' && cur.st === 'ok') byTok[t.i] = x; });
+    const right = byTok.filter(x => x.st === 'ok').length;
+    if (!best || right > best.right) best = { byTok, right, heard: c };
+  });
+  if (!best) best = { byTok: toks.map(() => ({ st: 'miss' })), right: 0, heard: '' };
+  return { words: toks.map((t, k) => ({ w: t.w, st: best.byTok[k].st, h: best.byTok[k].h || '' })), right: best.right, total: toks.length, heard: best.heard || heard || '' };
+};
+/* the GitHub page, for a phone where the microphone cannot be used inside the Claude app */
+RS.micHelp = () => {
+  const link = EAR.inLink();
+  const en = link ? 'The microphone works when this page is open in Safari or Chrome.' : EAR.blocked ? 'This page may not use the microphone yet.' : 'This browser cannot write what you say.';
+  const ar = link ? 'الميكروفون لا يعمل داخل تطبيق Claude على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari (آيفون وآيباد) أو Chrome، وسيكتب ما يقرؤه ويصحّحه:'
+    : EAR.blocked ? 'لم يُسمح للصفحة باستعمال الميكروفون. اسمحوا به من إعدادات المتصفح، وفي الآيفون فعّلوا «الإملاء» (الإعدادات ← عام ← لوحة المفاتيح)، ثم افتحوا الصفحة من جديد.'
+      : 'هذا المتصفح لا يكتب الكلام. افتحوا هذه الصفحة في Safari (آيفون وآيباد) أو Chrome.';
+  return { en, ar, link };
+};
+})();
+
+</script>
+<script>
+/* js/app.js */
+/* Read with Sara & Ryan — screens and interaction. */
+(function () {
+'use strict';
+const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai, VO = RS.vo, EAR = RS.ear;
 const esc = U.esc;
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const ico = id => '<svg class="i"><use href="#i-' + id + '"/></svg>';
-const ava = who => '<svg class="av" aria-hidden="true"><use href="#av-' + (who === 'me' ? 'brian' : who) + '"/></svg>';
-const NAME = { sara: 'Sara', brian: 'Brian' };
+const ava = who => '<svg class="av" aria-hidden="true"><use href="#av-' + (who === 'me' ? 'ryan' : who) + '"/></svg>';
+const NAME = { sara: 'Sara', ryan: 'Ryan' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const secById = id => RS.secrets.find(s => s.id === id);
 const storiesAll = () => RS.stories.concat(P.gen || []);
@@ -1713,7 +2216,7 @@ const bestOf = runs => (runs || []).reduce((m, r) => Math.max(m, r.c || r.w || 0
 /* ---------- toast, sound, stars ---------- */
 let toastT;
 RS.toast = msg => { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3400); };
-const canSpeak = () => { const m = SP.mode(); return m === 'claude' || m === 'web'; };
+const canSpeak = () => SP.can();
 RS.pulseSound = () => { const s = $('#soundSlot'); s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); setTimeout(() => s.classList.remove('pulse'), 4200); };
 function speak(lines, cb, opts) {
   if (S.mute) { RS.toast('Sound is off. Tap the speaker at the top to turn it on.'); if (cb && cb.onDone) cb.onDone('muted'); return; }
@@ -1731,7 +2234,7 @@ function celebrate(title, sub, n, who) {
   $('#ceN').hidden = !n; $('#ceN b').textContent = '+' + n;
   $('#cele').hidden = false; $('#ceOk').focus();
   if (n) addStars(n); else { RS.markDay(); RS.save(); }
-  if (canSpeak() && !S.mute) setTimeout(() => say(title, who || (Math.random() < 0.5 ? 'sara' : 'brian')), 120);
+  if (canSpeak() && !S.mute) setTimeout(() => say(title, who || (Math.random() < 0.5 ? 'sara' : 'ryan')), 120);
 }
 $('#ceOk').addEventListener('click', () => { $('#cele').hidden = true; });
 
@@ -1764,22 +2267,33 @@ function hideCtl() { $('#ctl').hidden = true; document.body.classList.remove('ct
 /* ---------- sound button & settings ---------- */
 function soundUI() {
   const m = SP.mode();
-  $('#muteBtn').hidden = SP.owned || m === 'off' || m === 'none';
+  $('#muteBtn').hidden = !VO.idx && (SP.owned || m === 'off' || m === 'none');
   $('#muteBtn').innerHTML = ico(S.mute ? 'mute' : 'sound');
   $('#muteBtn').setAttribute('aria-label', S.mute ? 'Turn sound on' : 'Turn sound off');
-  $('#sndHint').hidden = !(SP.owned && !SP.soundOn && m === 'claude');
+  $('#sndHint').hidden = !(SP.owned && !SP.soundOn && m === 'claude' && !VO.done());
   if (cur === 'home') homeSetup();
 }
 $('#muteBtn').addEventListener('click', () => { S.mute = !S.mute; RS.saveS(); if (S.mute) SP.stop(); soundUI(); RS.toast(S.mute ? 'Sound off.' : 'Sound on.'); });
 
-const SAMPLE = { sara: 'Hi! I am Sara. Let\'s read together!', brian: 'Hello! I am Brian. Reading is fun!' };
+const SAMPLE = RS.ui.sample, T_ = RS.ui.t;
 function voicePicker(el, onPick) {
+  if (VO.idx) {
+    el.innerHTML = '<div class="vrow">' + ava('sara') + '<div><b>Sara</b><div class="vchips"><button data-az="sara">' + ico('play') + 'Listen</button></div></div></div>' +
+      '<div class="vrow">' + ava('ryan') + '<div><b>Ryan</b><div class="vchips"><button data-az="ryan">' + ico('play') + 'Listen</button></div></div></div>' +
+      '<p class="mute" style="font-size:15px">' + (VO.done() ? 'Sara and Ryan are recorded voices. Texts you type are read word by word in Sara\'s voice.' : 'Some lines are not recorded yet. They use the voice below.') + '</p><div id="vFall"></div>';
+    el.onclick = e => { const b = e.target.closest('[data-az]'); if (b) say(SAMPLE[b.dataset.az], b.dataset.az); };
+    if (!VO.done()) fallPicker($('#vFall', el), onPick);
+    return;
+  }
+  fallPicker(el, onPick);
+}
+function fallPicker(el, onPick) {
   const m = SP.mode();
   if (m === 'off') { el.innerHTML = '<p class="mute">Reading aloud is turned off for this page. You can turn it on again from the page\'s Permissions menu.</p>'; return; }
   if (m === 'none') { el.innerHTML = '<p class="mute">This browser cannot read aloud.</p>'; return; }
   let h = '';
   if (SP.t && SP.hasWeb) h += '<div class="vchips" style="margin-bottom:6px"><button data-eng="claude" class="' + (m === 'claude' ? 'on' : '') + '">Claude voices</button><button data-eng="web" class="' + (m === 'web' ? 'on' : '') + '">Phone voices</button></div>';
-  ['sara', 'brian'].forEach(who => {
+  ['sara', 'ryan'].forEach(who => {
     h += '<div class="vrow">' + ava(who) + '<div><b>' + NAME[who] + '</b><div class="vchips">';
     if (m === 'claude') h += SP.cvoices.map(v => '<button data-cv="' + who + '|' + esc(v) + '" class="' + (SP.cvoice(who) === v ? 'on' : '') + '">' + esc(cap(v)) + '</button>').join('');
     else {
@@ -1793,8 +2307,10 @@ function voicePicker(el, onPick) {
   el.innerHTML = h;
   el.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.eng) { S.engine = b.dataset.eng; RS.saveS(); SP.stop(); voicePicker(el, onPick); return; }
-    if (b.dataset.cv) { const [who, v] = b.dataset.cv.split('|'); S.cv[who] = v; RS.saveS(); voicePicker(el, onPick); say(SAMPLE[who], who); if (onPick) onPick(); return; }
+    if (b.dataset.az) return;
+    e.stopPropagation();
+    if (b.dataset.eng) { S.engine = b.dataset.eng; RS.saveS(); SP.stop(); fallPicker(el, onPick); return; }
+    if (b.dataset.cv) { const [who, v] = b.dataset.cv.split('|'); S.cv[who] = v; RS.saveS(); fallPicker(el, onPick); say(SAMPLE[who], who); if (onPick) onPick(); return; }
     if (b.dataset.test) say(SAMPLE[b.dataset.test], b.dataset.test);
   };
   el.onchange = e => { const s = e.target.closest('select[data-wv]'); if (!s) return; S.wv[s.dataset.wv] = s.value; RS.saveS(); say(SAMPLE[s.dataset.wv], s.dataset.wv); if (onPick) onPick(); };
@@ -1812,7 +2328,7 @@ function openSettings() {
     '<div class="setrow"><h3>Progress</h3><button class="btn ghost" id="rst">Start again from zero</button><div id="rstC" style="margin-top:8px"></div></div>',
   m => {
     voicePicker($('#vPick', m));
-    $('#sRate', m).onclick = e => { const b = e.target.closest('[data-rate]'); if (!b) return; SP.setRate(+b.dataset.rate); $$('#sRate button', m).forEach(x => x.classList.toggle('on', x === b)); say('This is my reading speed.', 'sara'); };
+    $('#sRate', m).onclick = e => { const b = e.target.closest('[data-rate]'); if (!b) return; SP.setRate(+b.dataset.rate); $$('#sRate button', m).forEach(x => x.classList.toggle('on', x === b)); say(RS.ui.speed, 'sara'); };
     $('#sSize', m).onclick = e => { const b = e.target.closest('[data-size]'); if (!b) return; S.size = +b.dataset.size; RS.saveS(); $$('#sSize button', m).forEach(x => x.classList.toggle('on', x === b)); if (active) active.redraw(); };
     $('#sAr', m).onclick = e => { const b = e.target.closest('[data-ar]'); if (!b) return; S.ar = b.dataset.ar === '1'; RS.saveS(); $$('#sAr button', m).forEach(x => x.classList.toggle('on', x === b)); };
     $('#rst', m).onclick = () => {
@@ -1848,6 +2364,8 @@ function openWord(raw, ctx) {
   renderMeaning(info);
   const an = PH.analyze(raw);
   $('#shNotes').innerHTML = an.notes.map(n => '<div class="c-' + n.cat + '"><i></i><span style="flex:1">' + esc(n.t) + '</span>' + (n.sec && secById(n.sec) ? '<a href="#secrets" data-learn="' + n.sec + '">Learn</a>' : '') + '</div>').join('');
+  $('#shMicR').textContent = ''; $('#shMicR').className = 'sh-mic';
+  $('#shMic').classList.remove('on'); $('#shMic').innerHTML = ico('mic') + 'Say it';
   $('#sheet').hidden = false;
   $('#shHear').focus({ preventScroll: true });
   say(raw, ctx.who || 'sara', { lang: ctx.lang });
@@ -1855,13 +2373,13 @@ function openWord(raw, ctx) {
 function renderMeaning(info) {
   const box = $('#shMean');
   if (info && info.d) {
-    box.innerHTML = '<div class="sh-mean"><b>' + esc(info.w) + '</b>: ' + esc(info.d) + (info.x ? '<div class="ex"><button class="ibtn" data-shx aria-label="Hear the example" style="background:var(--panel2);border-radius:50%">' + ico('sound') + '</button><span>' + esc(info.x) + '</span></div>' : '') +
+    box.innerHTML = '<div class="sh-mean"><button class="ibtn" data-shd aria-label="Hear the meaning" style="float:right;margin-left:8px">' + ico('sound') + '</button><b>' + esc(info.w) + '</b>: ' + esc(info.d) + (info.x ? '<div class="ex"><button class="ibtn" data-shx aria-label="Hear the example" style="background:var(--panel2);border-radius:50%">' + ico('sound') + '</button><span>' + esc(info.x) + '</span></div>' : '') +
       (S.ar && info.ar ? '<div class="ar" lang="ar" style="margin-top:6px">' + esc(info.ar) + '</div>' : '') + '</div>';
   } else if (AI.ok()) {
     box.innerHTML = '<button class="btn" id="shAsk" style="margin-top:10px">' + ico('spark') + 'What does it mean?</button>';
   } else box.innerHTML = '';
 }
-function closeSheet() { $('#sheet').hidden = true; sheetCtx = null; }
+function closeSheet() { if (EAR.on) EAR.stop(); $('#sheet').hidden = true; sheetCtx = null; }
 $('#shX').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', async e => {
   if (e.target.id === 'sheet') { closeSheet(); return; }
@@ -1872,6 +2390,23 @@ $('#sheet').addEventListener('click', async e => {
   else if (b.id === 'shAdd') { const w = P.words[c.lw] || (P.words[c.lw] = { box: 0, seen: 0 }); w.add = w.add ? 0 : 1; RS.save(); b.innerHTML = ico(w.add ? 'check' : 'plus') + (w.add ? 'In my words' : 'My words'); }
   else if (b.dataset.shc != null) { const i = +b.dataset.shc; const s = (c.info.s && c.info.s[i]) || c.cur[i]; say(s, c.ctx.who || 'sara'); }
   else if (b.dataset.shx != null) say(c.info.x, c.ctx.who || 'sara');
+  else if (b.dataset.shd != null) say(c.info.d, 'sara');
+  else if (b.id === 'shMic') {
+    if (EAR.on) { EAR.stop(); return; }
+    const out = $('#shMicR');
+    const p = micListen(c.raw, { word: true, onLive: t => { out.className = 'sh-mic'; out.textContent = t ? '“' + t + '”' : ''; } });
+    if (!EAR.on) return;
+    b.classList.add('on'); b.innerHTML = ico('stop') + 'Done'; out.className = 'sh-mic'; out.textContent = 'Listening… say the word.';
+    p.then(r => {
+      if (sheetCtx !== c) return;
+      b.classList.remove('on'); b.innerHTML = ico('mic') + 'Say it';
+      if (!r) { out.textContent = ''; return; }
+      const ok = r.right === r.total;
+      out.className = 'sh-mic ' + (ok ? 'ok' : 'bad');
+      out.textContent = ok ? 'Yes! You read “' + c.raw + '” right.' : 'I heard “' + (r.heard || '…') + '”. Listen, then try again.';
+      if (!ok) say(c.raw, 'sara');
+    });
+  }
   else if (b.dataset.learn) { e.preventDefault(); const id = b.dataset.learn; closeSheet(); goTo('secrets', () => openSecret(id)); }
   else if (b.id === 'shAsk') askMeaning(c);
 });
@@ -1895,6 +2430,48 @@ document.addEventListener('keydown', e => {
   else if (!$('#modal').hidden) { e.preventDefault(); closeModal(); }
   else if (!$('#cele').hidden) { e.preventDefault(); $('#cele').hidden = true; }
 });
+
+/* ---------- microphone (shared): he reads, the page writes what it heard and checks it ---------- */
+function micHelp() {
+  const h = RS.micHelp();
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">The microphone</h2><p>' + esc(h.en) + '</p>' +
+    '<p class="ar" lang="ar" dir="rtl" style="font-size:17px">' + esc(h.ar) + '</p>' +
+    (h.link ? '<p class="helpbox" dir="ltr"><a href="' + RS.GH + '" target="_blank" rel="noopener">' + esc(RS.GH) + '</a></p>' : '') +
+    '<div class="row c"><button class="btn pri" data-mx>OK</button></div>');
+}
+/* Listen once, then check what he said against target. o.word: a single word; o.onLive(text) as he speaks.
+   Resolves the check ({words, right, total, heard}) or null. */
+function micListen(target, o) {
+  o = o || {};
+  if (!EAR.can()) { micHelp(); return Promise.resolve(null); }
+  return EAR.listen(t => { if (o.onLive) o.onLive(t); }, { word: o.word }).then(r => {
+    if (r.err) {
+      if (r.err === 'not_granted' || r.err === 'unavailable') micHelp();
+      else if (r.err === 'no_speech') RS.toast('I did not hear you. Tap the microphone, then read a little louder.');
+      return null;
+    }
+    return RS.check(target, r.text, r.alts);
+  });
+}
+/* say the words he read wrong (at most four), in Sara's voice; onWord(i) as each one starts */
+function sayFixes(res, onWord) {
+  const bad = res.words.map((w, i) => ({ w, i })).filter(x => x.w.st !== 'ok').slice(0, 4);
+  if (!bad.length) return;
+  speak(bad.map(x => ({ text: x.w.w, who: 'sara', lang: 'en' })), { onLine: j => { if (onWord) onWord(bad[j].i); }, onDone: () => { if (onWord) onWord(-1); } }, { gap: 650 });
+}
+function micSummary(res) {
+  const bad = res.total - res.right;
+  if (!res.total) return { t: '', good: true };
+  if (!bad) return { t: 'Perfect! Every word was right.', good: true };
+  if (res.right / res.total >= 0.8) return { t: res.right + ' of ' + res.total + ' words right! Listen to the red word' + (bad > 1 ? 's' : '') + '.', good: true };
+  return { t: res.right + ' of ' + res.total + ' words. Listen, then read it again.', good: false };
+}
+function resBox(res) {
+  const sm = micSummary(res);
+  return '<div class="mres-box"><b style="color:var(' + (sm.good ? '--good' : '--bad') + ')">' + esc(sm.t) + '</b><div class="chips">' +
+    res.words.map(w => '<span class="' + (w.st === 'ok' ? '' : w.st) + '"' + (w.st !== 'ok' ? ' data-fix="' + esc(w.w) + '"' : '') + '>' + esc(w.w) + '</span>').join('') + '</div>' +
+    '<p class="heard">I heard: <b>' + esc(res.heard || '…') + '</b></p></div>';
+}
 
 /* ---------- quiz (shared) ---------- */
 function runQuiz(box, items, kind, onEnd) {
@@ -1921,8 +2498,15 @@ function runQuiz(box, items, kind, onEnd) {
       $$('.qopt', box).forEach(x => { x.disabled = true; });
       setTimeout(() => { st.i++; if (st.i < n) draw(); else finish(); }, 900);
     } else {
-      b.classList.add('no'); b.disabled = true; st.miss = true; msg.textContent = U.pick(RS.retry); msg.style.color = 'var(--ink)';
-      if (it.say) setTimeout(() => say(it.say, 'sara'), 500);
+      b.classList.add('no'); b.disabled = true; st.miss = true; msg.style.color = 'var(--ink)';
+      if (kind === 'listen') {
+        // she asked for this on 18 Dec 2026: hear the word he chose, then the word he heard, and tell them apart
+        msg.innerHTML = 'You chose <b>' + esc(b.dataset.o) + '</b>. Listen to it, then to the word again.';
+        setTimeout(() => speak([{ text: b.dataset.o, who: 'sara', lang: 'en' }, { text: it.say, who: 'sara', lang: 'en' }], {}, { gap: 900 }), 300);
+      } else {
+        msg.textContent = U.pick(RS.retry);
+        if (it.say) setTimeout(() => say(it.say, 'sara'), 500);
+      }
     }
   };
   function finish() { const score = st.res.filter(Boolean).length; onEnd(score, n, () => { st.i = 0; st.res = []; draw(); }); }
@@ -1942,10 +2526,10 @@ function planDrill() {
 }
 function homeSetup() {
   const box = $('#voiceSetup');
-  if (S.setup || !canSpeak()) { box.hidden = true; return; }
+  if (S.setup || VO.done() || !canSpeak()) { box.hidden = true; return; }
   box.hidden = false; voicePicker($('#setupPick'));
 }
-$('#setupDone').addEventListener('click', () => { S.setup = true; RS.saveS(); $('#voiceSetup').hidden = true; say('Great! Let\'s read!', 'sara'); });
+$('#setupDone').addEventListener('click', () => { S.setup = true; RS.saveS(); $('#voiceSetup').hidden = true; say(RS.ui.ready, 'sara'); });
 R_.home = function () {
   updateStars();
   $('#stDays').textContent = RS.streak();
@@ -1956,7 +2540,7 @@ R_.home = function () {
   const st = currentStory(), md = suggestMode(st), dr = planDrill();
   const items = [
     { k: 'secret', ic: '<span style="font-size:' + (sec.big.length > 4 ? 15 : 20) + 'px">' + esc(sec.big.split(' ')[0].replace('|', '·')) + '</span>', bg: 'var(--c-' + sec.cat + ')', t: 'Learn a secret: ' + sec.t, d: sec.sound, go: () => goTo('secrets', () => openSecret(sec.id)) },
-    { k: 'story', ic: '<svg style="width:40px;height:40px"><use href="#av-brian"/></svg>', bg: st.c, t: 'Read: ' + st.t, d: MODES.find(m => m.id === md).t + ', then the timer', go: () => goTo('read', () => { readTab('stories'); openStory(st.id, md); }) },
+    { k: 'story', ic: '<svg style="width:40px;height:40px"><use href="#av-ryan"/></svg>', bg: st.c, t: 'Read: ' + st.t, d: MODES.find(m => m.id === md).t + ', then the timer', go: () => goTo('read', () => { readTab('stories'); openStory(st.id, md); }) },
     { k: 'sent', ic: '<svg class="i" style="width:30px;height:30px"><use href="#i-train"/></svg>', bg: 'var(--r-who)', t: 'Build 3 sentences', d: 'Put the train cars in order', go: () => goTo('sentences') },
     { k: 'speed', ic: '<svg class="i" style="width:30px;height:30px"><use href="#i-timer"/></svg>', bg: 'var(--blue)', t: 'Speed challenge', d: dr.t, go: () => goTo('read', () => { readTab('speed'); openDrill(dr.id); }) }
   ];
@@ -1992,11 +2576,13 @@ function openSecret(id) {
   openSec = id; $('#secHead').hidden = true; $('#secList').hidden = true; $('#secDetail').hidden = false;
   renderSecret(s); window.scrollTo(0, 0);
 }
-function closeSecret() { openSec = null; SP.stop(); $('#secHead').hidden = false; $('#secList').hidden = false; $('#secDetail').hidden = true; secList(); }
+function closeSecret() { openSec = null; SP.stop(); if (EAR.on) EAR.stop(); $('#secHead').hidden = false; $('#secList').hidden = false; $('#secDetail').hidden = true; secList(); }
+let secMic = false;
 const TAGF = { y: v => v === 'y' ? 'says y' : 'says ' + v, oo: v => v + ' oo', ed: v => 'says ' + v };
 function magicMark(w) { return U.mark(w.replace(/([aeiou])([^aeiou])e$/, '{$1}$2{e}'), 'c-magic'); }
 function renderSecret(s) {
-  const idx = RS.secrets.indexOf(s), who = idx % 2 ? 'brian' : 'sara', next = RS.secrets[idx + 1];
+  const idx = RS.secrets.indexOf(s), who = RS.tx.teller(idx), next = RS.secrets[idx + 1];
+  VO.prefetch(['sec-' + s.g]);
   let h = '<button class="backb" data-back>' + ico('back') + 'All secrets</button>' +
     '<div class="shead c-' + s.cat + '"><div class="sb" style="font-size:' + (s.big.length > 8 ? 26 : s.big.length > 4 ? 32 : 40) + 'px">' + esc(s.big.replace(/\|/g, '·')) + '</div><div><h1>' + esc(s.t) + '</h1><p>' + esc(s.sound) + '</p>' + (P.sec[s.id] ? '<p style="color:var(--good);font-weight:700">' + ico('check') + ' Learned</p>' : '') + '</div></div>' +
     '<div class="says">' + ava(who) + '<div class="bub">' + esc(s.rule) + '<div><button class="btn pri sm" data-say>' + ico('sound') + 'Listen to ' + NAME[who] + '</button></div></div></div>' +
@@ -2006,10 +2592,11 @@ function renderSecret(s) {
   const seen = P.seen[s.id] || {};
   if (!s.type || s.type === 'heart') {
     if (s.pairs) h += '<div class="sec-h"><h3>Add the magic e</h3><small>Tap to hear both words</small></div><div class="pairs">' + s.pairs.map(([a, b]) => '<button class="wbtn" data-pair="' + a + '|' + b + '"><span>' + esc(a) + '</span><span class="arw">→</span><span>' + magicMark(b) + '</span></button>').join('') + '</div>';
-    h += '<div class="sec-h"><h3>' + (s.type === 'heart' ? 'Learn them by heart' : 'Read it, then tap to check') + '</h3><small>Say it out loud first!</small></div><div class="wgrid c-' + s.cat + '">' +
+    h += '<div class="sec-h"><h3>' + (s.type === 'heart' ? 'Learn them by heart' : 'Read it, then tap to check') + '</h3><small>' + (secMic ? 'Tap a word, then read it to the microphone.' : 'Say it out loud first!') + '</small></div>' +
+      '<div class="micbar"><button class="tg' + (secMic ? ' on' : '') + '" data-mm aria-pressed="' + secMic + '">' + ico('mic') + (secMic ? ' Microphone on' : ' Read to the microphone') + '</button></div><div class="wgrid c-' + s.cat + '">' +
       s.words.map(w => { const p = U.plain(w), t = s.tags && s.tags[p.toLowerCase()]; return '<button class="wbtn' + (seen[p] ? ' read' : '') + '" data-w="' + esc(p) + '"><span>' + U.mark(w, '') + '</span>' + (t ? '<small>' + esc((TAGF[s.id] || (v => v))(t)) + '</small>' : '') + '</button>'; }).join('') + '</div>';
     if (s.type === 'heart') h += '<div class="row" style="margin-top:12px"><button class="btn" data-drill="' + s.id + '">' + ico('timer') + 'Speed drill with these words</button></div>';
-    if (s.sent) h += '<div class="sec-h"><h3>Read the sentences</h3></div>' + s.sent.map((x, i) => '<div class="sline c-' + s.cat + '"><span>' + U.mark(x, '') + '</span><button class="ibtn" data-sent="' + i + '" aria-label="Hear the sentence">' + ico('sound') + '</button></div>').join('');
+    if (s.sent) h += '<div class="sec-h"><h3>Read the sentences</h3><small>Read it, then tap the microphone or listen</small></div>' + s.sent.map((x, i) => '<div class="sline c-' + s.cat + '"><span style="flex:1">' + U.mark(x, '') + '</span><button class="ibtn mic" data-msent="' + i + '" aria-label="Read it to the microphone">' + ico('mic') + '</button><button class="ibtn" data-sent="' + i + '" aria-label="Hear the sentence">' + ico('sound') + '</button></div><div data-mres="' + i + '"></div>').join('');
   } else if (s.type === 'chunks' || s.type === 'plan') {
     if (s.steps) h += '<ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>';
     h += '<div class="sec-h"><h3>Chunk it, then blend it</h3><small>Tap each chunk</small></div>' + s.items.map((it, i) => '<div class="citem"><div><div class="chunkrow" style="justify-content:flex-start">' + it.c.map((c, j) => '<button class="chk" data-ch="' + i + '|' + j + '">' + esc(c) + '</button>').join('') + '</div><div class="whole" data-whole="' + i + '" style="opacity:.25">' + esc(it.w) + '</div></div><button class="btn pri sm" data-clap="' + i + '">' + ico('play') + 'Blend</button></div>').join('');
@@ -2030,23 +2617,49 @@ function renderSecret(s) {
   else items = U.shuffle(s.mq).slice(0, 4).map(q => ({ show: s.type === 'compound' ? q.q : '', q: s.type === 'compound' ? 'Which two words make it?' : q.q, a: q.a, opts: U.shuffle([q.a].concat(q.o)) }));
   runQuiz($('#quizBox', body), items, qk, (score, n, again) => {
     const ok = score >= n - 1, box = $('#quizBox', body);
-    if (ok && !P.sec[s.id]) { P.sec[s.id] = 1; planDone('secret'); RS.save(); celebrate('Secret learned!', s.t + ': ' + score + ' of ' + n + ' right the first time.', 3, who); }
-    else if (ok) { planDone('secret'); celebrate('Great practice!', score + ' of ' + n + ' right the first time.', 0, who); }
+    if (ok && !P.sec[s.id]) { P.sec[s.id] = 1; planDone('secret'); RS.save(); celebrate(T_.secret, s.t + ': ' + score + ' of ' + n + ' right the first time.', 3, who); }
+    else if (ok) { planDone('secret'); celebrate(T_.practice, score + ' of ' + n + ' right the first time.', 0, who); }
     box.innerHTML = '<p class="qmsg" style="font-size:19px">' + (ok ? 'You know this secret! ' + score + ' of ' + n + '.' : 'Good practice! You got ' + score + ' of ' + n + '. Try again to learn this secret.') + '</p><div class="row c"><button class="btn" data-again>' + ico('redo') + 'Try again</button>' + (next ? '<button class="btn pri" data-next="' + next.id + '">Next secret' + ico('next') + '</button>' : '') + '</div>';
     $('[data-again]', box).onclick = ev => { ev.stopPropagation(); renderSecret(s); $('#quizBox').scrollIntoView({ block: 'center' }); };
   });
+  const seenW = w => { (P.seen[s.id] || (P.seen[s.id] = {}))[w] = 1; RS.save(); };
   body.onclick = e => {
+    const fx = e.target.closest('[data-fix]'); if (fx) { say(fx.dataset.fix, 'sara'); return; }
     const b = e.target.closest('button'); if (!b || b.closest('#quizBox') && !b.dataset.next) return;
     const d = b.dataset;
     if (d.back != null) closeSecret();
     else if (d.next) openSecret(d.next);
     else if (d.say != null) say(s.say, who);
-    else if (d.w) { say(d.w, who); b.classList.add('read'); (P.seen[s.id] || (P.seen[s.id] = {}))[d.w] = 1; RS.save(); }
-    else if (d.pair) { const [a, c] = d.pair.split('|'); say(a + '. ' + c + '.', who); }
+    else if (d.mm != null) { if (EAR.on) EAR.stop(); secMic = !secMic; if (secMic && !EAR.can()) { secMic = false; micHelp(); } renderSecret(s); }
+    else if (d.w && secMic) {
+      if (EAR.on) { EAR.stop(); return; }
+      $$('.wbtn .mh', body).forEach(x => { if (x.closest('.wbtn') === b) x.remove(); });
+      b.classList.remove('m-ok', 'm-bad');
+      const pr = micListen(d.w, { word: true });
+      if (!EAR.on) return;
+      b.classList.add('m-on');
+      pr.then(r => {
+        b.classList.remove('m-on'); if (!r) return;
+        const ok = r.right === r.total;
+        b.classList.add(ok ? 'm-ok' : 'm-bad');
+        if (ok) { b.classList.add('read'); seenW(d.w); }
+        else { b.insertAdjacentHTML('beforeend', '<small class="mh">I heard: ' + esc(r.heard || '…') + '</small>'); say(d.w, 'sara'); }
+      });
+    }
+    else if (d.w) { say(d.w, who); b.classList.add('read'); seenW(d.w); }
+    else if (d.msent != null) {
+      if (EAR.on) { EAR.stop(); return; }
+      const i = +d.msent, txt = U.plain(s.sent[i]), out = $('[data-mres="' + i + '"]', body);
+      const pr = micListen(txt, { onLive: t => { out.innerHTML = '<p class="heard live">' + (t ? '<b>' + esc(t) + '</b>' : 'Listening… read the sentence.') + '</p>'; } });
+      if (!EAR.on) return;
+      b.classList.add('on'); out.innerHTML = '<p class="heard live">Listening… read the sentence.</p>';
+      pr.then(r => { b.classList.remove('on'); if (!r) { out.innerHTML = ''; return; } out.innerHTML = resBox(r); sayFixes(r); });
+    }
+    else if (d.pair) { const [a, c] = d.pair.split('|'); say(RS.tx.pair(a, c), who); }
     else if (d.sent != null) say(U.plain(s.sent[+d.sent]), who);
     else if (d.ch) { const [i, j] = d.ch.split('|').map(Number), it = s.items[i]; say((it.s || it.c)[j], who); }
-    else if (d.clap != null) { const it = s.items[+d.clap]; say((it.s || it.c).join('. ') + '. ' + it.w + '!', who); const w = $('[data-whole="' + d.clap + '"]', body); if (w) w.style.opacity = 1; }
-    else if (d.join != null) { const [a, c] = s.pairs[+d.join]; $('[data-jw="' + d.join + '"]', body).textContent = a + c; say(a + '. ' + c + '. ' + a + c + '!', who); }
+    else if (d.clap != null) { const it = s.items[+d.clap]; say(RS.tx.clap(it), who); const w = $('[data-whole="' + d.clap + '"]', body); if (w) w.style.opacity = 1; }
+    else if (d.join != null) { const [a, c] = s.pairs[+d.join]; $('[data-jw="' + d.join + '"]', body).textContent = a + c; say(RS.tx.join(a, c), who); }
     else if (d.pw) say(d.pw, who);
     else if (d.drill) goTo('read', () => { readTab('speed'); openDrill(d.drill); });
   };
@@ -2054,10 +2667,10 @@ function renderSecret(s) {
 
 /* ---------- READER (stories and my text) ---------- */
 function Reader(host, cfg) {
-  const R = { mode: cfg.mode || 'listen', role: 'brian', active: false, playing: false, paused: false, phase: '', i: 0, t0: 0, tick: null, run: null };
+  const R = { mode: cfg.mode || 'listen', role: 'ryan', active: false, playing: false, paused: false, phase: '', i: 0, t0: 0, tick: null, run: null, mres: null, live: '', listening: false, mline: {} };
   const L = cfg.lines.map(x => {
     if (x[0] === 'scene') return { scene: true, text: x[1] };
-    const raw = x[1], text = raw.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    const raw = x[1], text = U.lineText(raw);
     return { who: x[0], raw, text, words: U.tokens(text), lang: cfg.lang };
   });
   const SPK = L.map((l, i) => l.scene ? -1 : i).filter(i => i >= 0);
@@ -2088,8 +2701,8 @@ function Reader(host, cfg) {
   }
   const INFO = {
     listen: 'Listen and follow the words with your finger. Tap a face to start from that line.',
-    echo: 'Sara or Brian reads one line. Then you read the same line, the same way.',
-    turns: cfg.kind === 'story' ? 'Choose who you are. Sara or Brian reads the other lines. You read yours!' : 'Sara reads one line. You read the next line. Take turns!',
+    echo: 'Sara or Ryan reads one line. Then you read the same line, the same way.',
+    turns: cfg.kind === 'story' ? 'Choose who you are. Sara or Ryan reads the other lines. You read yours!' : 'Sara reads one line. You read the next line. Take turns!',
     solo: 'Read each line by yourself. Tap Check if you need help.',
     timer: 'Read everything out loud. Try to beat your best time! Then a grown-up can tap any word you missed.'
   };
@@ -2107,7 +2720,36 @@ function Reader(host, cfg) {
   function clearAll() { $$('.rl.cur,.rl.you', host).forEach(e => e.classList.remove('cur', 'you')); clearW(); R.prompt = ''; }
   function focusLine(i, cls) { $$('.rl', host).forEach(e => { e.classList.remove('cur', 'you'); }); const el = lineEl(i); if (el) { el.classList.add(cls); const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 170) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } clearW(); }
   function hw(i, k) { clearW(); const el = $('.rl[data-i="' + i + '"] .w[data-k="' + k + '"]', host); if (el) el.classList.add('hw'); }
-  function you(i, text) { R.prompt = text || 'Your turn! Read it out loud.'; focusLine(i, 'you'); }
+  function you(i, text) { R.prompt = text || 'Your turn! Read it out loud.'; R.mres = null; R.live = ''; focusLine(i, 'you'); }
+  /* the microphone's marks on a line: green underline for a right word, red for a wrong or missed one */
+  function clearMarks(i) {
+    $$('.rl[data-i="' + i + '"] .w', host).forEach(e => e.classList.remove('mk-ok', 'mk-bad', 'mk-miss'));
+    const hd = $('.rl[data-i="' + i + '"] .heard', host); if (hd) hd.remove();
+  }
+  function showMarks(i, res) {
+    clearMarks(i);
+    const ws = $$('.rl[data-i="' + i + '"] .w', host);
+    res.words.forEach((w, k) => { if (ws[k]) ws[k].classList.add('mk-' + w.st); });
+    const tx = $('.rl[data-i="' + i + '"] .tx', host);
+    if (tx) tx.insertAdjacentHTML('afterend', '<p class="heard">I heard: <b>' + esc(res.heard || '…') + '</b></p>');
+  }
+  function micLine() {
+    const li = SPK[R.i]; if (li == null || !R.active) return;
+    clearMarks(li); R.mres = null; R.live = '';
+    const pr = micListen(L[li].text, { onLive: t => { R.live = t; const el = $('#ctl .live'); if (el) el.textContent = t ? '“' + t + '”' : 'Listening… read the line.'; } });
+    if (!EAR.on) return;
+    R.listening = true; ctl();
+    pr.then(res => {
+      R.listening = false;
+      if (!R.active || SPK[R.i] !== li) { ctl(); return; }
+      if (!res) { ctl(); return; }
+      showMarks(li, res);
+      R.mline[li] = { right: res.right, total: res.total };
+      R.mres = micSummary(res); ctl();
+      if (res.right === res.total) setTimeout(() => { if (R.active && SPK[R.i] === li && R.mres && !EAR.on) { R.i++; step(); } }, 1400);
+      else sayFixes(res, k => { if (k < 0) clearW(); else hw(li, k); });
+    });
+  }
   const okEnd = r => ['completed', 'none', 'muted', 'error', 'unavailable', 'upstream_error', 'rate_limited'].includes(r);
   function playFrom(start) {
     const idx = SPK.filter(i => i >= start); if (!idx.length) return;
@@ -2124,7 +2766,7 @@ function Reader(host, cfg) {
     const li = SPK[R.i];
     if (R.mode === 'solo') { R.phase = 'you'; you(li, 'Read this line. Tap Check if you need help.'); ctl(); return; }
     if (R.mode === 'turns' && mine(li)) { R.phase = 'you'; you(li, 'Your line! Read it out loud.'); ctl(); return; }
-    R.phase = 'listen'; R.prompt = ''; focusLine(li, 'cur'); ctl();
+    R.phase = 'listen'; R.prompt = ''; R.mres = null; focusLine(li, 'cur'); ctl();
     speak([L[li]], {
       onWord: (j, k) => hw(li, k),
       onDone: r => {
@@ -2150,8 +2792,8 @@ function Reader(host, cfg) {
     R.run = { d: U.today(), s: Math.round(secs), w: wpm, c: wpm, a: 100, e: 0 };
     runs.push(R.run); if (runs.length > 30) runs.shift();
     R.prev = prev; R.phase = 'review'; ctl(); result();
-    let n = 1, t = 'Great reading!', sub = 'You read ' + total + ' words in ' + U.fmtTime(secs) + '.';
-    if (prev && wpm > prev) { n = 3; t = 'New best!'; sub = (wpm - prev) + ' more words a minute than before. You are getting faster!'; cfg.store.pb = (cfg.store.pb || 0) + 1; }
+    let n = 1, t = T_.great, sub = 'You read ' + total + ' words in ' + U.fmtTime(secs) + '.';
+    if (prev && wpm > prev) { n = 3; t = T_.best; sub = (wpm - prev) + ' more words a minute than before. You are getting faster!'; cfg.store.pb = (cfg.store.pb || 0) + 1; }
     else if (prev) sub = 'Your best is ' + prev + ' words a minute. Read it again and you will get faster!';
     RS.save(); planDone(cfg.kind === 'story' ? 'story' : 'my');
     celebrate(t, sub, n);
@@ -2174,7 +2816,9 @@ function Reader(host, cfg) {
     const prog = cfg.prog; if (!prog) return;
     const first = !prog[m]; prog[m] = 1; RS.save(); planDone(cfg.kind === 'story' ? 'story' : 'my');
     const pts = { listen: 1, echo: 2, turns: 2, solo: 2 }[m] || 1;
-    const msg = { listen: 'You listened to the whole story.', echo: 'You read every line after ' + (cfg.kind === 'story' ? 'Sara and Brian' : 'Sara') + '.', turns: 'You read your part. Like a real actor!', solo: 'You read it all by yourself!' }[m];
+    let msg = { listen: 'You listened to the whole story.', echo: 'You read every line after ' + (cfg.kind === 'story' ? 'Sara and Ryan' : 'Sara') + '.', turns: 'You read your part. Like a real actor!', solo: 'You read it all by yourself!' }[m];
+    const ml = Object.values(R.mline); R.mline = {};
+    if (ml.length) { const a = ml.reduce((n, x) => n + x.right, 0), b = ml.reduce((n, x) => n + x.total, 0); msg += ' The microphone heard ' + a + ' of ' + b + ' words right.'; }
     const nx = { listen: 'echo', echo: 'turns', turns: 'solo', solo: 'timer' }[m];
     celebrate(U.pick(RS.cheer), msg + (nx ? ' Next: ' + MODES.find(x => x.id === nx).t + '.' : ''), first ? pts : 0);
     if (nx) { R.mode = nx; R.phase = ''; draw(); }
@@ -2189,10 +2833,13 @@ function Reader(host, cfg) {
       h += '<button class="btn' + (S.rate < 0.85 ? ' yel' : '') + '" data-c="speed" aria-pressed="' + (S.rate < 0.85) + '">' + ico('slow') + 'Slow</button>';
     } else if (m === 'echo' || m === 'turns' || m === 'solo') {
       if (!R.active) {
-        if (m === 'turns' && cfg.kind === 'story') h += '<div class="vchips"><button data-c="role-sara" class="' + (R.role === 'sara' ? 'on' : '') + '">I am Sara</button><button data-c="role-brian" class="' + (R.role === 'brian' ? 'on' : '') + '">I am Brian</button></div>';
+        if (m === 'turns' && cfg.kind === 'story') h += '<div class="vchips"><button data-c="role-sara" class="' + (R.role === 'sara' ? 'on' : '') + '">I am Sara</button><button data-c="role-ryan" class="' + (R.role === 'ryan' ? 'on' : '') + '">I am Ryan</button></div>';
         h += '<button class="btn pri big" data-c="start">' + ico('play') + 'Start</button>';
       } else if (R.phase === 'listen') h = '<span class="mute" style="font-weight:600">Listen…</span><button class="btn big" data-c="stop">' + ico('stop') + 'Stop</button>';
-      else h = (R.prompt ? '<p class="say">' + esc(R.prompt) + '</p>' : '') + '<button class="btn big" data-c="help">' + ico('sound') + (m === 'echo' ? 'Hear again' : m === 'solo' ? 'Check' : 'Help me') + '</button><button class="btn pri big" data-c="next">' + ico('check') + (m === 'echo' ? 'I read it' : m === 'solo' ? 'Next line' : 'Done') + '</button><button class="btn" data-c="stop" aria-label="Stop">' + ico('stop') + '</button>';
+      else if (R.listening) h = '<p class="live">' + esc(R.live ? '“' + R.live + '”' : 'Listening… read the line.') + '</p><button class="btn mic big on" data-c="mic">' + ico('stop') + 'I finished</button>';
+      else h = (R.mres ? '<p class="mres ' + (R.mres.good ? 'good' : 'try') + '">' + esc(R.mres.t) + '</p>' : R.prompt ? '<p class="say">' + esc(R.prompt) + '</p>' : '') +
+        '<button class="btn mic big" data-c="mic">' + ico('mic') + (R.mres ? 'Read again' : 'Read to me') + '</button>' +
+        '<button class="btn" data-c="help">' + ico('sound') + (m === 'echo' ? 'Hear again' : m === 'solo' ? 'Check' : 'Help me') + '</button><button class="btn pri" data-c="next">' + ico('check') + (m === 'echo' ? 'I read it' : m === 'solo' ? 'Next line' : 'Done') + '</button><button class="btn" data-c="stop" aria-label="Stop">' + ico('stop') + '</button>';
     } else if (m === 'timer') {
       h = R.phase === 'run' ? '<span class="tm" id="tmv">0:00</span><button class="btn pri big" data-c="tstop">' + ico('stop') + 'I finished</button>' :
         '<button class="btn pri big" data-c="tstart">' + ico('timer') + (R.phase === 'review' ? 'Read it again' : 'Start the timer') + '</button>' + (bestOf(cfg.store.runs) ? '<span class="mute" style="font-weight:600">Best: ' + bestOf(cfg.store.runs) + ' words a minute</span>' : '');
@@ -2203,10 +2850,11 @@ function Reader(host, cfg) {
     if (a === 'play') { if (!canSpeak()) { RS.toast('Sound is not available here.'); return; } playFrom(SPK[0]); }
     else if (a === 'pause') { SP.pause(); R.paused = true; ctl(); }
     else if (a === 'resume') { SP.resume(); R.paused = false; ctl(); }
-    else if (a === 'stop') { R.active = false; R.playing = false; SP.stop(); clearAll(); ctl(); }
+    else if (a === 'stop') { if (EAR.on) EAR.stop(); R.active = false; R.playing = false; R.listening = false; SP.stop(); clearAll(); ctl(); }
+    else if (a === 'mic') { if (EAR.on) { EAR.stop(); return; } micLine(); }
     else if (a === 'speed') { SP.setRate(S.rate < 0.85 ? 0.9 : 0.75); ctl(); if (R.playing) RS.toast('The new speed starts with the next line.'); }
     else if (a === 'start') { SP.stop(); R.active = true; R.i = 0; step(); }
-    else if (a === 'next') { R.i++; step(); }
+    else if (a === 'next') { if (EAR.on) EAR.stop(); R.i++; step(); }
     else if (a === 'help') { const li = SPK[R.i]; speak([L[li]], { onWord: (j, k) => hw(li, k), onDone: () => clearW() }, { lang: cfg.lang }); }
     else if (a.startsWith('role-')) { R.role = a.slice(5); draw(); }
     else if (a === 'tstart') startTimer();
@@ -2215,7 +2863,7 @@ function Reader(host, cfg) {
   host.onclick = e => {
     const t = e.target;
     const mb = t.closest('[data-m]');
-    if (mb) { SP.stop(); R.active = false; R.playing = false; clearInterval(R.tick); R.mode = mb.dataset.m; R.phase = ''; R.run = null; clearAll(); draw(); return; }
+    if (mb) { if (EAR.on) EAR.stop(); SP.stop(); R.active = false; R.playing = false; R.listening = false; clearInterval(R.tick); R.mode = mb.dataset.m; R.phase = ''; R.run = null; R.mline = {}; clearAll(); draw(); return; }
     const tg = t.closest('[data-tg]');
     if (tg) {
       const k = tg.dataset.tg;
@@ -2242,7 +2890,7 @@ function Reader(host, cfg) {
   const api = {
     ctl: onCtl,
     redraw: () => { SP.stop(); R.active = false; R.playing = false; draw(); },
-    destroy: () => { clearInterval(R.tick); R.active = false; R.playing = false; if (active === api) { active = null; hideCtl(); } }
+    destroy: () => { if (EAR.on) EAR.stop(); clearInterval(R.tick); R.active = false; R.playing = false; R.listening = false; if (active === api) { active = null; hideCtl(); } }
   };
   if (active && active !== api) active.destroy();
   active = api; draw();
@@ -2262,7 +2910,7 @@ function readTab(t) {
 $('#rdSeg').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (b) readTab(b.dataset.rt); });
 function storyCard(st) {
   const p = P.st[st.id] || {}, best = bestOf(p.runs);
-  return '<button class="stc" data-story="' + esc(st.id) + '" style="--sc:' + esc(st.c || '#6b4fd8') + '"><div class="cv"><span class="lv">Level ' + st.lv + '</span>' + ava('sara') + ava('brian') + '</div><div class="bd"><b>' + esc(st.t) + '</b><p>' + esc(st.blurb || '') + '</p><div class="marks">' +
+  return '<button class="stc" data-story="' + esc(st.id) + '" style="--sc:' + esc(st.c || '#6b4fd8') + '"><div class="cv"><span class="lv">Level ' + st.lv + '</span>' + ava('sara') + ava('ryan') + '</div><div class="bd"><b>' + esc(st.t) + '</b><p>' + esc(st.blurb || '') + '</p><div class="marks">' +
     MODES.slice(0, 4).map(m => '<span class="' + (p[m.id] ? 'on' : '') + '">' + m.t + '</span>').join('') + '<span class="' + (p.q != null ? 'on' : '') + '">Questions</span>' + (best ? '<span class="on">' + best + ' wpm</span>' : '') + '</div></div></button>';
 }
 const LVTXT = { 1: 'very short sentences (3 to 6 words), present simple, very common words', 2: 'short sentences (4 to 8 words), present simple and present continuous, a few new words', 3: 'sentences of 5 to 10 words, past simple, and, but, so, because', 4: 'sentences of 6 to 14 words, past simple, harder words, because, when, if' };
@@ -2272,7 +2920,7 @@ function storyList() {
   if (P.gen.length) h += '<h2 style="margin-top:26px">My new stories</h2><div class="stlist">' + P.gen.map(storyCard).join('') + '</div>';
   if (AI.ok()) {
     const opts = RS.secrets.filter(s => !s.type && s.words).map(s => '<option value="' + s.id + '">' + esc(s.t) + ' (' + esc(s.sound) + ')</option>').join('');
-    h += '<div class="gen card" style="margin-top:24px"><b>' + ico('spark') + 'Make a new story</b><p class="mute" style="margin:4px 0 0">Claude writes a new Sara and Brian story for you.</p>' +
+    h += '<div class="gen card" style="margin-top:24px"><b>' + ico('spark') + 'Make a new story</b><p class="mute" style="margin:4px 0 0">Claude writes a new Sara and Ryan story for you.</p>' +
       '<div class="field"><label for="gLv">Level</label><select id="gLv">' + [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (n === 2 ? ' selected' : '') + '>Level ' + n + '</option>').join('') + '</select></div>' +
       '<div class="field"><label for="gSec">Practice this secret</label><select id="gSec">' + opts + '</select></div>' +
       '<div class="field"><label for="gTop">Topic (you can leave it empty)</label><input id="gTop" maxlength="60" placeholder="for example: football, the zoo, camping"></div>' +
@@ -2288,7 +2936,7 @@ $('#rdStoriesIn').addEventListener('click', e => {
 });
 function cleanStory(r) {
   if (!r || !Array.isArray(r.lines)) return null;
-  const lines = r.lines.filter(l => l && (l.who === 'sara' || l.who === 'brian') && typeof l.text === 'string' && l.text.trim()).slice(0, 20).map(l => [l.who, l.text.trim().slice(0, 300)]);
+  const lines = r.lines.filter(l => l && (l.who === 'sara' || l.who === 'ryan') && typeof l.text === 'string' && l.text.trim()).slice(0, 20).map(l => [l.who, l.text.trim().slice(0, 300)]);
   if (lines.length < 4) return null;
   const words = (Array.isArray(r.words) ? r.words : []).filter(w => w && typeof w.w === 'string' && typeof w.d === 'string').slice(0, 10).map(w => ({ w: w.w.trim().toLowerCase().slice(0, 30), d: w.d.slice(0, 120), x: String(w.x || '').slice(0, 140), p: String(w.p || '').slice(0, 8) }));
   const qs = (Array.isArray(r.qs) ? r.qs : []).filter(q => q && typeof q.q === 'string' && typeof q.a === 'string' && Array.isArray(q.o)).slice(0, 4).map(q => ({ q: q.q.slice(0, 160), a: q.a.slice(0, 120), o: q.o.filter(x => typeof x === 'string').slice(0, 3).map(x => x.slice(0, 120)) }));
@@ -2297,12 +2945,12 @@ function cleanStory(r) {
 async function genStory() {
   const lv = +$('#gLv').value, sec = secById($('#gSec').value), topic = $('#gTop').value.trim().slice(0, 60);
   const ex = sec.words.slice(0, 6).map(U.plain).join(', ');
-  const prompt = 'Write a short reading dialogue for a 9-year-old boy who is learning English.\nThe two speakers are friends: Sara (a girl) and Brian (a boy). They take turns.\nLevel ' + lv + ' of 4: ' + LVTXT[lv] + '.\nTopic: ' + (topic || 'a fun everyday topic for children') + '.\n' +
-    'Use many words with this spelling pattern: ' + sec.t + ' (' + sec.sound + '). Examples: ' + ex + '.\nRules: 10 to 14 lines. Simple, correct, natural English. Kind and positive. Only these people: Sara, Brian, Mom, Dad, the teacher.\n' +
+  const prompt = 'Write a short reading dialogue for a 9-year-old boy who is learning English.\nThe two speakers are friends: Sara (a girl) and Ryan (a boy). They take turns.\nLevel ' + lv + ' of 4: ' + LVTXT[lv] + '.\nTopic: ' + (topic || 'a fun everyday topic for children') + '.\n' +
+    'Use many words with this spelling pattern: ' + sec.t + ' (' + sec.sound + '). Examples: ' + ex + '.\nRules: 10 to 14 lines. Simple, correct, natural English. Kind and positive. Only these people: Sara, Ryan, Mom, Dad, the teacher.\n' +
     'Inside longer lines, mark 1 or 2 natural phrase breaks with " | ".\nChoose 5 to 8 harder words from the story and explain each in very simple English (at most 10 words).\nWrite 3 multiple-choice questions about the story, each with one correct answer and two wrong answers.\n' +
-    'Reply with only JSON in this shape:\n{"title":"...","lines":[{"who":"sara","text":"..."},{"who":"brian","text":"..."}],"words":[{"w":"word as written in the story","d":"simple meaning","x":"short example sentence","p":"one emoji"}],"qs":[{"q":"question","a":"correct answer","o":["wrong answer","wrong answer"]}]}';
+    'Reply with only JSON in this shape:\n{"title":"...","lines":[{"who":"sara","text":"..."},{"who":"ryan","text":"..."}],"words":[{"w":"word as written in the story","d":"simple meaning","x":"short example sentence","p":"one emoji"}],"qs":[{"q":"question","a":"correct answer","o":["wrong answer","wrong answer"]}]}';
   const msg = $('#gMsg'), go = $('#gGo'), stop = $('#gStop');
-  go.disabled = true; stop.hidden = false; msg.textContent = 'Sara and Brian are writing a new story… this can take up to a minute.';
+  go.disabled = true; stop.hidden = false; msg.textContent = 'Sara and Ryan are writing a new story… this can take up to a minute.';
   genCtl = new AbortController();
   try {
     const r = cleanStory(await AI.json(prompt, { signal: genCtl.signal, cache: false }));
@@ -2316,7 +2964,7 @@ async function genStory() {
 }
 function openStory(id, mode) {
   const st = storyById(id); if (!st) return;
-  stopAll(); openStoryId = id;
+  stopAll(); openStoryId = id; VO.prefetch(['st-' + id]);
   $('#rdHead').hidden = true; $('#rdStories').hidden = true; $('#rdSpeed').hidden = true; $('#rdWords').hidden = true; $('#storyView').hidden = false;
   const words = {}; (st.words || []).forEach(w => { words[w.w.toLowerCase()] = w; (w.f || []).forEach(f => { words[f] = w; }); });
   const p = stp(id);
@@ -2359,7 +3007,7 @@ function storyQs(st, p) {
       if (st.qs.every((_, k) => res[k] === 0 || res[k] === 1)) {
         const score = res.filter(x => x === 1).length, first = p.q == null;
         p.q = Math.max(p.q || 0, score); RS.save(); planDone('story');
-        celebrate(score === st.qs.length ? 'All correct!' : 'Well done!', 'You answered ' + score + ' of ' + st.qs.length + ' on the first try.', first ? (score === st.qs.length ? 2 : 1) : 0);
+        celebrate(score === st.qs.length ? T_.allok : T_.well, 'You answered ' + score + ' of ' + st.qs.length + ' on the first try.', first ? (score === st.qs.length ? 2 : 1) : 0);
       }
     } else { b.classList.add('no'); b.disabled = true; res[i] = 'miss'; RS.toast(U.pick(RS.retry)); }
   };
@@ -2389,7 +3037,7 @@ $('#rdSpeedIn').addEventListener('click', e => {
   const dm = e.target.closest('[data-dm]'); if (dm && !DR.run) { DR.mode = dm.dataset.dm; drawDrill(); return; }
   const sp = e.target.closest('[data-dsp]'); if (sp && !DR.run) { DR.speed = +sp.dataset.dsp; drawDrill(); return; }
   if (e.target.closest('#drStart')) { startDrill(); return; }
-  if (e.target.closest('#drHear') && DR.i >= 0) { say(DR.items[DR.i], 'brian'); return; }
+  if (e.target.closest('#drHear') && DR.i >= 0) { say(DR.items[DR.i], 'ryan'); return; }
   if (e.target.closest('#drStop')) { clearTimeout(DR.flash); clearInterval(DR.tick); DR.run = false; drawDrill(); return; }
   if (e.target.closest('#drCard') && DR.run && DR.mode === 'tap') nextCard();
 });
@@ -2427,14 +3075,14 @@ function endDrill() {
   if (DR.mode === 'tap' && raw < DR.items.length * 0.35) { drawDrill(); RS.toast('Too fast! Say every card out loud before you tap it.'); return; }
   const secs = Math.max(1, Math.round(raw)), rec = P.drills[DR.d.id] || (P.drills[DR.d.id] = { n: 0 });
   const prev = rec.best; rec.n = (rec.n || 0) + 1; planDone('speed');
-  let t = 'Done!', sub, n = rec.n === 1 ? 1 : 0;
+  let t = T_.done, sub, n = rec.n === 1 ? 1 : 0;
   if (DR.mode === 'tap') {
-    if (!prev || secs < prev) { if (prev) { t = 'New best!'; n = 2; sub = (prev - secs) + ' seconds faster than before!'; } else sub = 'Your time: ' + U.fmtTime(secs) + '. Next time, try to be faster!'; rec.best = secs; }
+    if (!prev || secs < prev) { if (prev) { t = T_.best; n = 2; sub = (prev - secs) + ' seconds faster than before!'; } else sub = 'Your time: ' + U.fmtTime(secs) + '. Next time, try to be faster!'; rec.best = secs; }
     else sub = 'Your time: ' + U.fmtTime(secs) + '. Your best: ' + U.fmtTime(prev) + '. Try again!';
   } else sub = DR.speed > 1200 ? 'Great! Now try a faster speed.' : 'Wow! You read at the fastest speed!';
   RS.save(); drawDrill();
   $('#drRes').innerHTML = '<div class="res"><p class="msg">' + esc(sub) + '</p><div class="row c"><button class="btn pri" id="drStart">' + ico('redo') + 'Again</button></div></div>';
-  celebrate(t, sub, n, 'brian');
+  celebrate(t, sub, n, 'ryan');
 }
 
 /* ---------- my words (flash cards) ---------- */
@@ -2457,7 +3105,7 @@ function drawCard() {
   if (!w) { box.innerHTML = '<div class="fc"><div class="fw">All done!</div><p class="mute">You practiced ' + WQ.list.length + ' words.</p><button class="btn pri" id="fcAgain">' + ico('redo') + 'Practice again</button></div>'; return; }
   const cc = w.ch && w.ch.join('') === w.w.toLowerCase() ? w.ch : null;
   box.innerHTML = '<p class="mute" style="text-align:center">' + (WQ.i + 1) + ' of ' + WQ.list.length + '</p><div class="fc">' +
-    '<div class="fw">' + PH.wordHTML(w.w, { colors: true, chunks: true, curChunks: cc }) + '</div><button class="btn" id="fcHear">' + ico('sound') + 'Hear it</button>' +
+    '<div class="fw">' + PH.wordHTML(w.w, { colors: true, chunks: true, curChunks: cc }) + '</div><div class="row c"><button class="btn mic" id="fcMic">' + ico('mic') + 'Read it</button><button class="btn" id="fcHear">' + ico('sound') + 'Hear it</button></div><p class="sh-mic" id="fcMicR" aria-live="polite"></p>' +
     (WQ.flip ? '<div class="pic">' + esc(w.p || '') + '</div><div class="def">' + esc(w.d || 'Ask a grown-up what it means.') + '</div>' + (w.x ? '<div class="ex">' + esc(w.x) + '</div>' : '') + (S.ar && w.ar ? '<div class="ar" lang="ar">' + esc(w.ar) + '</div>' : '') +
       '<div class="row c"><button class="btn" id="fcNo">' + ico('redo') + 'Practice again</button><button class="btn pri" id="fcYes">' + ico('check') + 'I knew it</button></div>'
       : '<p class="mute">Read it. What does it mean?</p><button class="btn pri" id="fcFlip">Show the meaning</button>') + '</div>';
@@ -2467,7 +3115,24 @@ $('#rdWordsIn').addEventListener('click', e => {
   if (e.target.closest('#fcAgain')) { wordsTab(); return; }
   if (!w) return; const k = w.w.toLowerCase(), rec = P.words[k] || (P.words[k] = { box: 0, seen: 0 });
   if (e.target.closest('#fcHear')) say(w.w, 'sara');
-  else if (e.target.closest('#fcFlip')) { WQ.flip = true; drawCard(); if (w.x) say(w.x, 'brian'); }
+  else if (e.target.closest('#fcMic')) {
+    if (EAR.on) { EAR.stop(); return; }
+    const b = $('#fcMic'), out = $('#fcMicR'), card = WQ.i;
+    const pr = micListen(w.w, { word: true, onLive: t => { out.className = 'sh-mic'; out.textContent = t ? '“' + t + '”' : ''; } });
+    if (!EAR.on) return;
+    b.classList.add('on'); b.innerHTML = ico('stop') + 'Done'; out.textContent = 'Listening… read the word.';
+    pr.then(r => {
+      if (!WQ || WQ.i !== card || !$('#fcMic')) return;
+      const b2 = $('#fcMic'), o2 = $('#fcMicR');
+      b2.classList.remove('on'); b2.innerHTML = ico('mic') + 'Read it';
+      if (!r) { o2.textContent = ''; return; }
+      const ok = r.right === r.total;
+      o2.className = 'sh-mic ' + (ok ? 'ok' : 'bad');
+      o2.textContent = ok ? 'Yes! That is right.' : 'I heard “' + (r.heard || '…') + '”. Listen, then try again.';
+      if (!ok) say(w.w, 'sara');
+    });
+  }
+  else if (e.target.closest('#fcFlip')) { if (EAR.on) EAR.stop(); WQ.flip = true; drawCard(); if (w.x) say(w.x, 'ryan'); }
   else if (e.target.closest('#fcYes')) { const before = rec.box || 0; rec.box = Math.min(3, before + 1); rec.seen++; if (before < 2 && rec.box >= 2) addStars(1); RS.save(); WQ.i++; WQ.flip = false; drawCard(); }
   else if (e.target.closest('#fcNo')) { rec.box = 0; rec.seen++; RS.save(); WQ.i++; WQ.flip = false; drawCard(); }
 });
@@ -2479,12 +3144,12 @@ let bFilter = 'all', bIdx = 0, bPlaced = [], bPool = [], bColor = true, bCur = n
 const bList = () => BITEMS.filter(b => bFilter === 'all' || b.story === bFilter);
 function firstOpen() { const L = bList(); const k = L.findIndex(b => !P.bld[b.id]); return k < 0 ? 0 : k; }
 R_.sentences = function () {
-  const demo = [['Brian', 'who'], ['plays', 'does'], ['football', 'what'], ['in the park', 'where'], ['after school', 'when']];
+  const demo = [['Ryan', 'who'], ['plays', 'does'], ['football', 'what'], ['in the park', 'where'], ['after school', 'when']];
   $('#trainDemo').innerHTML = demo.map(([t, r]) => '<div class="car r-' + r + '"><b>' + ROLE[r].t + '</b><span>' + esc(t) + '</span></div>').join('');
   bIdx = Math.max(0, Math.min(bIdx, bList().length - 1));
   drawBuild(); drawTips();
 };
-$('#trainPlay').addEventListener('click', () => say('Brian plays football in the park after school.', 'brian'));
+$('#trainPlay').addEventListener('click', () => say(RS.ui.train, 'ryan'));
 function loadItem() {
   const it = bList()[bIdx]; if (!it) return;
   const parts = it.p.map((p, k) => ({ t: p[0], r: p[1], k }));
@@ -2515,8 +3180,8 @@ $('#bld').addEventListener('click', e => {
   const inb = t.closest('[data-in]'); if (inb) { const k = +inb.dataset.in; if (!bPlaced.some(p => p.k === k)) { bPlaced.push(bPool.find(p => p.k === k)); drawBuild(); } return; }
   const out = t.closest('[data-out]'); if (out) { bPlaced.splice(+out.dataset.out, 1); drawBuild(); return; }
   if (t.closest('#bCol')) { bColor = !bColor; drawBuild(); return; }
-  const sentence = it.p.map(p => p[0]).join(' ') + it.e;
-  if (t.closest('#bHear')) { say(sentence, bIdx % 2 ? 'brian' : 'sara'); return; }
+  const sentence = it.p.map(p => p[0]).join(' ') + it.e, bWho = RS.tx.builder(BITEMS.indexOf(it));
+  if (t.closest('#bHear')) { say(sentence, bWho); return; }
   if (t.closest('#bReset')) { bPlaced = []; drawBuild(); return; }
   if (t.closest('#bNext')) { bIdx = (bIdx + 1) % L.length; loadItem(); drawBuild(); return; }
   if (t.closest('#bCheck')) {
@@ -2525,7 +3190,7 @@ $('#bld').addEventListener('click', e => {
     const j = bPlaced.findIndex((p, k) => p.t !== it.p[k][0]);
     if (j < 0) {
       $('#bSlots').classList.add('ok'); msg.textContent = U.pick(RS.cheer); msg.style.color = 'var(--good)';
-      say(sentence, bIdx % 2 ? 'brian' : 'sara');
+      say(sentence, bWho);
       if (!P.bld[it.id]) { P.bld[it.id] = 1; addStars(1); const p = RS.plan(); p.sb = (p.sb || 0) + 1; if (p.sb >= 3) planDone('sent'); RS.save(); }
       $('#bNext').classList.remove('ghost'); $('#bNext').classList.add('pri'); $('#bCheck').classList.remove('pri');
     } else {
@@ -2553,26 +3218,13 @@ $('#tips').addEventListener('click', e => {
   const b = e.target.closest('[data-wo]'); if (!b) return;
   const box = b.closest('.which'), tp = RS.tips.find(x => x.id === box.dataset.tip), k = +box.dataset.k;
   if (b.dataset.wo === tp.q[k][0]) {
-    b.classList.add('ok'); say(tp.q[k][0], 'brian');
+    b.classList.add('ok'); say(tp.q[k][0], 'ryan');
     setTimeout(() => { whichDraw(tp, k + 1); if (k + 1 >= tp.q.length && !P.tips[tp.id]) { P.tips[tp.id] = 1; addStars(1); RS.toast('Sentence secret learned! +1 star'); } }, 900);
   } else { b.classList.add('no'); RS.toast(U.pick(RS.retry)); }
 });
 
 /* ---------- MY TEXT ---------- */
-const EXAMPLE = 'Today is a sunny day. Tom and his little sister go to the beach. They bring a red ball, a big towel and some sandwiches.\nTom swims in the cool water. His sister builds a sandcastle near the waves. After lunch, they look for shells. Tom finds a white shell with pink spots. "This is my treasure!" he says. They walk home slowly. What a wonderful day!';
-function splitText(t) {
-  const out = [];
-  t.replace(/\r/g, '').split(/\n+/).forEach(par => {
-    par = par.replace(/\s+/g, ' ').trim(); if (!par) return;
-    const re = /[^.!?]+[.!?]+["'”’)\]]*|[^.!?]+$/g; let m, first = true;
-    while ((m = re.exec(par))) {
-      const s = m[0].trim(); if (!s) continue;
-      if (!first && /^[a-z]/.test(s) && out.length) out[out.length - 1] += ' ' + s; else out.push(s);
-      first = false;
-    }
-  });
-  return out.slice(0, 60);
-}
+const EXAMPLE = RS.EXAMPLE, splitText = U.splitText;
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function trickyWords(lines) {
   const seen = new Map();
@@ -2613,7 +3265,8 @@ function makeMy(quiet) {
   const tw = trickyWords(lines);
   $('#myOut').hidden = false;
   $('#myOutIn').innerHTML = (tw.length ? '<h2>Warm up: tricky words</h2><p class="mute">Read these first. Tap a word to see its secret.</p><div class="warm">' + tw.map(w => '<button class="wchip" data-tw="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>' : '') + '<div id="myRdr"></div>';
-  Reader($('#myRdr'), { kind: 'my', lines: lines.map(s => ['sara', s.replace(/,\s+/g, ', | ')]), words: {}, lang: null, mode: 'listen', prog: store, store });
+  Reader($('#myRdr'), { kind: 'my', lines: lines.map(s => ['sara', RS.tx.myLine(s)]), words: {}, lang: null, mode: 'listen', prog: store, store });
+  if (text === EXAMPLE) VO.prefetch(['my']);
   R_['my-text'].shown = true;
   if (!quiet) $('#myOut').scrollIntoView({ block: 'start', behavior: 'smooth' });
   $('#myRecent').innerHTML = (P.texts || []).length ? '<span class="mute" style="font-weight:600">Recent:</span>' + P.texts.map((x, i) => '<button class="btn sm" data-rec="' + i + '">' + esc(x.t) + '</button>').join('') : '';
@@ -2642,7 +3295,7 @@ function onAI() { if (cur === 'my-text') $('#myPhotoL').hidden = !(AI.ok() && AI
 function start() {
   SP.on(ev => { if (ev === 'engine' || ev === 'sound') soundUI(); if (ev === 'voices' && cur === 'home') homeSetup(); if (ev === 'ai') onAI(); });
   SP.init($('#soundSlot'));
-  AI.init();
+  AI.init(); EAR.init();
   updateStars(); soundUI();
   show((location.hash || '').slice(1) || 'home');
 }

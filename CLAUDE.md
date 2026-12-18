@@ -362,6 +362,10 @@ Web Audio unlocked by that first tap is what lets a line play later from a game 
 - Azure's free tier: 500,000 characters a month (about 10,000 vowelled lines) and about 20 requests a
   minute; the script waits when told to slow down. When the month's quota runs out, Azure refuses until
   the next month and nothing is charged.
+- If a limit stops the work part way (Azure's monthly quota, or any other limit that lifts later), she asked on 18 Dec 2026
+  for a timer and then to carry on («اذا انتهى الحد ضع مؤقت ثم أكمل»): finish what does not need it, schedule a message to
+  this session for when the limit lifts (`send_later`; for the monthly quota, the first day of next month), and resume
+  then. The per-minute limit needs no timer: the voice scripts wait it out by themselves.
 - Some sessions have no `AZURE_SPEECH_KEY` but list `qatarcentral.tts.speech.microsoft.com` as a connected
   service whose proxy adds the key itself: there, give the scripts any stand-in value, e.g.
   `AZURE_SPEECH_KEY=dummy python3 tools/wecan-voices.py --record` (this is how 18 Dec 2026 was recorded).

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار We Can! 3 الورقي</title>
+<meta name="claude:search" content="A printable English paper test of fifty questions on units one to six of the We Can! 3 textbook, with an answer key on its own pages. The first part has picture, grammar, sound, true-or-false and matching questions to circle; the second part asks for writing: missing letters, clock times, word forms, word order and short answers. White A4 exam sheets on an indigo ground, with buttons to switch between the questions and the answer key and to print. Also called a worksheet, an exam paper or a final review test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#2f2b7d;--ink:#1d1b3a;--acc:#4338ca;--soft:#eceefe;--rule:#d9dbef;--mute:#4a4d70}
+*{box-sizing:border-box;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Readex Pro","Geeza Pro",system-ui,sans-serif;overflow-x:clip}
+[lang=en]{font-family:Andika,"Readex Pro",system-ui,sans-serif}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.1}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--ground);color:#fff;box-shadow:0 2px 12px #0004}
+.bar h1{flex:1 1 220px;margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#ffffff22}
+.tabs button,.btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;font:700 16px "Readex Pro",system-ui,sans-serif;cursor:pointer}
+.tabs button{background:transparent;color:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ground)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;background:#ff8a3d;color:#1d1b3a}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff77}
+
+main{display:grid;justify-items:center;gap:22px;padding:14px 16px 48px}
+.sheet{width:100%;max-width:210mm;padding:clamp(16px,5vw,46px);border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 14px 34px #0008}
+body.k .test,body:not(.k) .key{display:none}
+
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;border:2.5px solid var(--acc);border-radius:18px}
+.robo{width:62px;display:grid;justify-items:center;font-size:13px;font-weight:700;color:var(--acc)}
+.robo svg{width:58px;height:auto}
+.top h2{margin:0;font:700 clamp(26px,5vw,36px)/1.05 Andika,sans-serif}
+.top p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.score{display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--mute)}
+.score b{position:relative;display:grid;place-items:end center;width:84px;height:84px;padding-bottom:9px;border:2.5px solid var(--acc);border-radius:50%;font:700 22px Andika,sans-serif;color:var(--acc)}
+.score b::before{content:"";position:absolute;left:10px;right:10px;top:50%;border-top:2px solid var(--acc)}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 18px;margin:16px 2px 6px}
+.fields p{display:flex;align-items:flex-end;gap:6px;margin:0;font-weight:700;white-space:nowrap}
+.fields small{font-weight:500;color:var(--mute)}
+.fields i{flex:1;height:1.5em;border-bottom:1.5px dashed #6b6f93}
+.note{margin:12px 0 0;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:15px;text-align:right}
+
+.part{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:22px 0 4px;padding:8px 14px;border-radius:12px;background:var(--acc);color:#fff;font:700 19px/1.3 Andika,"Readex Pro",sans-serif}
+.part span[dir=rtl]{font-family:"Readex Pro",sans-serif;font-size:17px}
+h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:20px 0 12px;padding-bottom:7px;border-bottom:1.5px solid var(--rule);font-size:17px;line-height:1.35}
+h3 .L{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--acc);font:700 18px Andika,sans-serif}
+h3 [lang=en]{font-weight:700}
+h3 .ar{flex:1 1 230px;font-size:15px;font-weight:500;color:var(--mute);text-align:right}
+h3 em{flex:none;padding:0 10px;border:1.5px solid #c9cbe6;border-radius:999px;font:700 14px Andika,sans-serif;font-style:normal;color:var(--mute)}
+
+.n{display:inline-grid;place-items:center;flex:none;min-width:30px;height:30px;padding:0 4px;border:2px solid var(--acc);border-radius:999px;color:var(--acc);font:700 15px Andika,sans-serif}
+ol,ul{list-style:none;margin:0;padding:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.five{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.card{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 12px 12px;border:1.5px solid var(--rule);border-radius:16px;break-inside:avoid}
+.card .n{position:absolute;top:8px;left:8px}
+.card .emo{font-size:52px;margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:2px;width:100%}
+.o{display:flex;align-items:baseline;gap:8px;font:16px/1.45 Andika,sans-serif}
+.o i{flex:none;width:1.1em;font-style:normal;font-weight:700;color:var(--acc)}
+.q{display:flex;align-items:flex-start;gap:10px;break-inside:avoid}
+.q>div{flex:1}
+.q p{margin:2px 0 6px;font:16px/1.5 Andika,sans-serif}
+.mcq{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px 26px}
+.mcq .opts{flex-direction:row;flex-wrap:wrap;gap:2px 22px}
+.gl{display:inline-block;width:62px;margin:0 3px;border-bottom:1.5px solid var(--ink);vertical-align:-2px}
+
+.read{margin-bottom:12px;padding:12px 18px;border:1.5px solid var(--rule);border-radius:16px;background:#f7f7fd;break-inside:avoid}
+.read h4{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;font:700 19px Andika,sans-serif}
+.read h4 .emo{font-size:28px}
+.read p{margin:0 0 5px;font:16px/1.6 Andika,sans-serif}
+.tf .q,.pair .q{align-items:center;padding:6px 0;border-bottom:1px dashed var(--rule)}
+.tf .q p,.pair .q p{flex:1;margin:0}
+.box{flex:none;width:42px;height:36px;border:2px solid var(--ink);border-radius:9px}
+.match{break-inside:avoid;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px}
+.ans li{display:flex;gap:10px;margin-bottom:7px;padding:6px 12px;border:1.5px solid var(--rule);border-radius:12px;font:16px Andika,sans-serif}
+.ans i{font-style:normal;font-weight:700;color:var(--acc)}
+
+.lbox{break-after:avoid;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px;padding:8px;border:2px dashed var(--acc);border-radius:14px}
+.lbox span{padding:2px 14px;border-radius:9px;background:var(--soft);font:700 20px Andika,sans-serif}
+.word{display:flex;align-items:flex-end;gap:1px;font:700 23px Andika,sans-serif}
+.word u{display:inline-block;width:22px;height:30px;margin:0 2px;border-bottom:2.5px solid var(--ink)}
+.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 30px}
+.cw{display:flex;align-items:flex-start;gap:10px;break-inside:avoid}
+.cw>div{flex:1;display:grid;justify-items:center}
+.clk{width:136px;height:136px}
+.ln{display:block;width:100%;height:42px;border-bottom:1.5px solid #8a8fb5}
+.lines{display:grid;gap:14px}
+.blank{display:inline-block;width:130px;margin:0 4px;border-bottom:1.5px solid var(--ink);vertical-align:-3px}
+.base{font-weight:700;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:2px 13px;border:1.5px solid #9aa0c3;border-radius:999px;font:16px Andika,sans-serif}
+.end{margin:26px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);text-align:center;font-weight:500}
+
+.key h2{margin:0;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.key .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 16px;border:2.5px solid var(--acc);border-radius:18px}
+.key .head p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tot{display:flex;flex-wrap:wrap;gap:8px}
+.tot span{display:grid;justify-items:center;min-width:84px;padding:6px 10px;border:1.5px solid var(--rule);border-radius:12px;font-size:13px;color:var(--mute)}
+.tot b{font:700 18px Andika,sans-serif;color:var(--ink)}
+.key h4{display:flex;align-items:center;gap:8px;margin:8px 0 5px;font-size:16px}
+.key h4 .L{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);color:var(--acc);font:700 15px Andika,sans-serif}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px}
+.kg li,.kl li{break-inside:avoid;display:flex;align-items:baseline;gap:8px;padding:4px 9px;border-radius:9px;background:#f4f5fc}
+.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 10px}
+.kg .n,.kl .n{min-width:28px;height:28px;font-size:14px;align-self:center}
+.kg span,.kl span{font:16px/1.4 Andika,sans-serif}
+.key small{display:block;color:var(--mute);font-size:13px}
+.key h4 small,.key h3 small{display:inline;font-weight:500}
+td small{display:inline!important;margin-right:6px}
+.kg span b{font-size:18px;margin-left:4px}
+.rules{margin:0;padding-right:20px;list-style:disc;columns:2 280px;column-gap:32px}
+.rules li{margin:0 0 5px;font-size:15px;break-inside:avoid}
+.bands{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.bands li{display:flex;align-items:baseline;gap:6px;padding:3px 12px;border:1.5px solid var(--rule);border-radius:999px;font-size:14px}
+.bands b{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right}
+th{color:var(--mute);font-weight:500}
+
+@page{size:A4;margin:12mm 12mm 15mm}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  main{display:block;padding:0}
+  .sheet{max-width:none;padding:0;border-radius:0;box-shadow:none}
+  .part,h3,.key h4{break-after:avoid}
+}
+@media(max-width:560px){
+  .top{grid-template-columns:minmax(0,1fr) auto}
+  .robo{display:none}
+  .fields{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>اختبار <bdi>We Can! 3</bdi> الورقي</h1>
+  <div class="tabs" role="group" aria-label="ما يظهر">
+    <button id="tabT" type="button" aria-pressed="true">الأسئلة</button>
+    <button id="tabK" type="button" aria-pressed="false">ورقة الإجابة</button>
+  </div>
+  <div class="acts">
+    <button id="print" class="btn" type="button" hidden>اطبع</button>
+    <a id="pdf" class="btn line" href="https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-paper-test/test.pdf" target="_blank" rel="noopener">ملف PDF للطباعة</a>
+  </div>
+</header>
+
+<main>
+  <article class="sheet test" lang="en" dir="ltr">
+    <div class="top">
+      <div class="robo" lang="ar" dir="rtl">
+        <svg viewBox="0 0 100 112" aria-hidden="true">
+<line x1="50" y1="9" x2="50" y2="22" stroke="#5b4bdb" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ff8a3d"/>
+<rect x="12" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/><rect x="79" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/>
+<rect x="17" y="20" width="66" height="52" rx="20" fill="#d7ecff" stroke="#5b4bdb" stroke-width="3"/>
+<rect x="25" y="29" width="50" height="34" rx="13" fill="#23214a"/>
+<ellipse cx="39" cy="43" rx="5" ry="6" fill="#7df9ff"/><ellipse cx="61" cy="43" rx="5" ry="6" fill="#7df9ff"/><circle cx="40.5" cy="41" r="1.8" fill="#fff"/><circle cx="62.5" cy="41" r="1.8" fill="#fff"/>
+<circle cx="31" cy="54" r="3" fill="#ff7aa8" opacity=".7"/><circle cx="69" cy="54" r="3" fill="#ff7aa8" opacity=".7"/>
+<rect x="43" y="53" width="14" height="5" rx="2.5" fill="#7df9ff"/>
+<path d="M30 80 16 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/><path d="M70 80 84 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="14" cy="96" r="6" fill="#5b4bdb"/><circle cx="86" cy="96" r="6" fill="#5b4bdb"/>
+<rect x="27" y="74" width="46" height="32" rx="13" fill="#7c6cf2" stroke="#5b4bdb" stroke-width="3"/>
+<path d="M50 96l-7-7a4.5 4.5 0 0 1 7-5.5a4.5 4.5 0 0 1 7 5.5z" fill="#ffc93c"/>
+        </svg>
+        بالتوفيق!
+      </div>
+      <div>
+        <h2>English Test</h2>
+        <p>We Can! 3 · Units 1–6 · 50 questions</p>
+        <p lang="ar" dir="rtl">اختبار اللغة الإنجليزية: الوحدات من 1 إلى 6</p>
+      </div>
+      <div class="score">Score · الدرجة<b>50</b></div>
+    </div>
+    <div class="fields">
+      <p>Name <small lang="ar">الاسم</small><i></i></p>
+      <p>Class <small lang="ar">الصف</small><i></i></p>
+      <p>Date <small lang="ar">التاريخ</small><i></i></p>
+    </div>
+    <p class="note" lang="ar" dir="rtl">خمسون سؤالًا، ولكل سؤال درجة. في الجزء الأول ضع دائرة حول الإجابة الصحيحة، وفي الجزء الثاني اكتب بخط واضح.</p>
+    <div id="p1"></div>
+  </article>
+
+  <article class="sheet test p2" lang="en" dir="ltr">
+    <div id="p2"></div>
+    <p class="end" lang="ar" dir="rtl">انتهت الأسئلة. راجع إجاباتك قبل أن تسلّم الورقة. <span lang="en" dir="ltr">Well done!</span></p>
+  </article>
+
+  <article class="sheet key">
+    <div class="head">
+      <div>
+        <h2>ورقة الإجابة</h2>
+        <p>للتصحيح · <span lang="en" dir="ltr">Answer Key · We Can! 3 · Units 1–6</span></p>
+      </div>
+      <div class="tot">
+        <span>الجزء الأول<b>…… / 30</b></span>
+        <span>الجزء الثاني<b>…… / 20</b></span>
+        <span>المجموع<b>…… / 50</b></span>
+      </div>
+    </div>
+    <ul class="bands">
+      <li><b lang="en" dir="ltr">45–50</b>ممتاز</li>
+      <li><b lang="en" dir="ltr">40–44</b>جيد جدًا</li>
+      <li><b lang="en" dir="ltr">35–39</b>جيد</li>
+      <li><b lang="en" dir="ltr">30–34</b>مقبول</li>
+      <li><b>أقل من 30</b>يحتاج إلى مراجعة</li>
+    </ul>
+    <h3>طريقة التصحيح</h3>
+    <ul class="rules">
+      <li>لكل سؤال درجة واحدة، والمجموع 50.</li>
+      <li>الأسئلة 1 إلى 30: الإجابة صحيحة أو خطأ.</li>
+      <li>الأسئلة 31 إلى 40: الكلمة المطلوبة كاملة وصحيحة. في 36 و37 تكفي <span lang="en" dir="ltr">Seven o’clock</span> دون <span lang="en" dir="ltr">It’s</span>.</li>
+      <li>الأسئلة 41 إلى 50: الجملة الكاملة الصحيحة درجة. الإجابة بكلمة أو كلمتين، أو خطأ إملائي صغير: نصف درجة.</li>
+      <li>في الأسئلة 47 إلى 50 تُقبل أي جملة صحيحة عن نفسه، والأمثلة هنا للاسترشاد.</li>
+    </ul>
+    <div id="k1"></div>
+    <div id="k2"></div>
+    <h3>الأسئلة حسب الوحدة <small>ابدؤوا المراجعة في «روبو يشرح» بالوحدة التي فيها أخطاء أكثر.</small></h3>
+    <table>
+      <thead><tr><th colspan="2">الوحدة</th><th>أرقام الأسئلة</th><th>درجته</th></tr></thead>
+      <tbody id="units"></tbody>
+    </table>
+  </article>
+</main>
+
+<script>
+{
+const UNITS = {1: ['It’s Nice to Meet You!', 'سعيد بلقائك'], 2: ['Sea Animals', 'حيوانات البحر'], 3: ['Sports and Activities', 'الرياضات والأنشطة'],
+  4: ['Chores', 'الأعمال المنزلية'], 5: ['Yesterday and Today', 'أمس واليوم'], 6: ['Jobs', 'المهن']};
+
+// u: the unit a question comes from; a: the right answer (an option's index, a letter team, a word or a sentence)
+const PARTS = [
+  {en: 'Part One · Objective questions', ar: 'الجزء الأول: الأسئلة الموضوعية', marks: 30, secs: [
+    {L: 'A', k: 'pic', en: 'Look and circle.', ar: 'انظر إلى الصورة، وضع دائرة حول الكلمة الصحيحة.', short: 'انظر واختر', q: [
+      {u: 1, p: '🧥', o: ['dress', 'coat', 'shirt'], a: 1},
+      {u: 2, p: '🦭', o: ['seal', 'shark', 'whale'], a: 0},
+      {u: 2, p: '🐙', o: ['crab', 'jellyfish', 'octopus'], a: 2},
+      {u: 3, p: '🤿', o: ['scuba diving', 'sky diving', 'horse riding'], a: 0},
+      {u: 4, p: '🗑️', o: ['feed the fish', 'set the table', 'take out the trash'], a: 2},
+      {u: 5, p: '🛁', o: ['go to bed', 'take a bath', 'eat lunch'], a: 1},
+      {u: 6, p: '👨‍🚒', o: ['firefighter', 'cook', 'teacher'], a: 0},
+      {u: 6, p: '👨‍✈️', o: ['astronaut', 'doctor', 'pilot'], a: 2},
+    ]},
+    {L: 'B', k: 'mcq', en: 'Circle the correct answer.', ar: 'ضع دائرة حول الإجابة الصحيحة.', short: 'القواعد', q: [
+      {u: 1, s: 'This is my sister. ___ name is Sara.', o: ['His', 'Her', 'Their'], a: 1},
+      {u: 1, s: 'Is this your hat? Yes, it’s ___.', o: ['mine', 'my', 'me'], a: 0},
+      {u: 2, s: 'A whale is ___ than a dolphin.', o: ['big', 'bigger', 'the biggest'], a: 1},
+      {u: 2, s: 'I think sharks are the ___ sea animals.', o: ['scary', 'scarier', 'scariest'], a: 2},
+      {u: 3, s: '___ he like tennis? Yes, he does.', o: ['Do', 'Does', 'Is'], a: 1},
+      {u: 3, s: 'Sky diving is ___ dangerous than golf.', o: ['more', 'most', 'the most'], a: 0},
+      {u: 4, s: 'He ___ the dishes every day.', o: ['wash', 'washes', 'washing'], a: 1},
+      {u: 6, s: '___ does he work? In a hospital.', o: ['Who', 'Where', 'What'], a: 1},
+    ]},
+    {L: 'C', k: 'mcq', en: 'Sounds. Circle the correct word.', ar: 'الأصوات: ضع دائرة حول الكلمة الصحيحة.', short: 'الأصوات', q: [
+      {u: 2, s: 'Which word has the same sound as “boat”?', o: ['cow', 'coat', 'cat'], a: 1},
+      {u: 3, s: 'Which word has the same sound as “toy”?', o: ['boy', 'pie', 'day'], a: 0},
+      {u: 6, s: 'Which word has a silent letter?', o: ['lion', 'light', 'lemon'], a: 1},
+      {u: 4, s: 'Which word has the same sound as “car”?', o: ['fork', 'turtle', 'farm'], a: 2},
+    ]},
+    {L: 'D', k: 'match', en: 'Match. Write the letter.', ar: 'صِل كل سؤال بجوابه: اكتب حرف الجواب في المربع. هناك جواب زائد.', short: 'التوصيل',
+      ans: ['He’s a doctor.', 'I went to the market.', 'They’re Steve’s.', 'I live in Jeddah.', 'She’s watching TV.', 'No, I don’t.'], q: [
+      {u: 1, s: 'Where do you live?', a: 3},
+      {u: 3, s: 'Do you like golf?', a: 5},
+      {u: 4, s: 'What is she doing now?', a: 4},
+      {u: 5, s: 'What did you do yesterday?', a: 1},
+      {u: 6, s: 'What does your dad do?', a: 0},
+    ]},
+    {L: 'E', k: 'tf', en: 'Read, then write ✓ or ✗', ar: 'اقرأ النص، ثم ضع ✓ للجملة الصحيحة و✗ للجملة الخطأ.', short: 'صح أو خطأ',
+      title: 'Meet Fahad', pic: '👦🏽', text: [
+        'Hello! My name is Fahad. I’m nine years old, and I live in Abha. I have two sisters and one brother. My brother’s name is Saad. He’s eleven years old.',
+        'I love the sea. I think dolphins are cute, but I don’t think sharks are cute. They’re scary!',
+        'I like football, and I want to try scuba diving. I think it’s exciting.',
+        'I’m a good helper at home. I always feed the fish, and I sometimes wash the dishes.',
+        'Yesterday, I got up at six o’clock. I ate lunch at one thirty, and I went to bed at nine o’clock.',
+        'When I grow up, I want to be a pilot.'], q: [
+      {u: 1, s: 'Fahad is nine years old.', a: true, why: 'nine years old'},
+      {u: 1, s: 'Fahad has two brothers.', a: false, why: 'two sisters and one brother'},
+      {u: 2, s: 'Fahad thinks sharks are cute.', a: false, why: 'don’t think sharks are cute'},
+      {u: 4, s: 'Fahad always feeds the fish.', a: true, why: 'always feed the fish'},
+      {u: 5, s: 'Yesterday, Fahad went to bed at ten o’clock.', a: false, why: 'at nine o’clock'},
+    ]},
+  ]},
+  {en: 'Part Two · Written questions', ar: 'الجزء الثاني: الأسئلة المقالية', marks: 20, secs: [
+    {L: 'F', k: 'letters', en: 'Write the missing letters.', ar: 'اكتب الحرفين الناقصين في كل كلمة، واختر من الصندوق.', short: 'الحروف الناقصة',
+      box: ['ee', 'ou', 'oi', 'ir', 'ng', 'ck'], q: [
+      {u: 1, p: '🧀', w: 'ch__se', a: 'ee', word: 'cheese'},
+      {u: 2, p: '🏠', w: 'h__se', a: 'ou', word: 'house'},
+      {u: 3, p: '🪙', w: 'c__n', a: 'oi', word: 'coin'},
+      {u: 4, p: '🐦', w: 'b__d', a: 'ir', word: 'bird'},
+      {u: 5, p: '💍', w: 'ri__', a: 'ng', word: 'ring'},
+    ]},
+    {L: 'G', k: 'clock', en: 'Look at the clock. Write the time.', ar: 'انظر إلى الساعة، واكتب الوقت بالإنجليزية.', short: 'الوقت', q: [
+      {u: 5, h: 7, m: 0, a: 'It’s seven o’clock.'},
+      {u: 5, h: 4, m: 30, a: 'It’s four thirty.', alt: 'It’s half past four.'},
+    ]},
+    {L: 'H', k: 'verb', en: 'Write the correct form of the word.', ar: 'اكتب الكلمة التي بين القوسين بالشكل الصحيح.', short: 'شكل الكلمة', q: [
+      {u: 5, s: ['Yesterday, I', 'lunch at one o’clock.'], b: 'eat', a: 'ate'},
+      {u: 4, s: ['She', 'shopping every Saturday.'], b: 'go', a: 'goes'},
+      {u: 2, s: ['I think seals are', 'than sharks.'], b: 'cute', a: 'cuter'},
+    ]},
+    {L: 'I', k: 'order', en: 'Put the words in order.', ar: 'رتّب الكلمات لتصنع جملة صحيحة، ثم اكتبها على السطر.', short: 'ترتيب الجملة', q: [
+      {u: 1, w: ['names', 'Judy and Rose', 'Their', 'are'], a: 'Their names are Judy and Rose.'},
+      {u: 2, w: ['as', 'big', 'It’s', 'a whale', 'as'], a: 'It’s as big as a whale.'},
+      {u: 3, w: ['to try', 'sky diving', 'He', 'wants'], a: 'He wants to try sky diving.'},
+      {u: 4, w: ['the laundry', 'folds', 'He', 'sometimes'], a: 'He sometimes folds the laundry.'},
+    ]},
+    {L: 'J', k: 'answer', en: 'Read “Meet Fahad” again. Answer.', ar: 'ارجع إلى نص Meet Fahad، وأجب بجملة كاملة.', short: 'أسئلة النص', q: [
+      {u: 5, s: 'What time did Fahad get up yesterday?', a: 'He got up at six o’clock.'},
+      {u: 6, s: 'What does Fahad want to be?', a: 'He wants to be a pilot.'},
+    ]},
+    {L: 'K', k: 'answer', en: 'Write about you.', ar: 'اكتب عن نفسك: أجب عن كل سؤال بجملة كاملة.', short: 'اكتب عن نفسك', self: true, q: [
+      {u: 1, s: 'How old are you?', a: 'I’m nine years old.'},
+      {u: 3, s: 'What sport do you like?', a: 'I like football.'},
+      {u: 5, s: 'What time do you usually get up?', a: 'I usually get up at six o’clock.'},
+      {u: 6, s: 'What do you want to be when you grow up?', a: 'When I grow up, I want to be a doctor.'},
+    ]},
+  ]},
+];
+
+const LET = 'abcdef';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const ALL = [];
+PARTS.forEach(P => P.secs.forEach(S => S.q.forEach(q => { ALL.push(q); q.n = ALL.length; })));
+
+function clock(h, m) {
+  const P = (deg, len) => { const a = deg * Math.PI / 180; return [(50 + len * Math.sin(a)).toFixed(2), (50 - len * Math.cos(a)).toFixed(2)]; };
+  let s = '';
+  for (let i = 0; i < 60; i++) {
+    const [x1, y1] = P(i * 6, i % 5 ? 44 : 40.5), [x2, y2] = P(i * 6, 46.5);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 5 ? '#b9bdd6' : '#1d1b3a'}" stroke-width="${i % 5 ? .8 : 2}"/>`;
+  }
+  for (let i = 1; i <= 12; i++) {
+    const [x, y] = P(i * 30, 33.5);
+    s += `<text x="${x}" y="${(+y + 4.3).toFixed(2)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1b3a" font-family="Andika, sans-serif">${i}</text>`;
+  }
+  const [hx, hy] = P(((h % 12) + m / 60) * 30, 18), [mx, my] = P(m * 6, 26.5);
+  return `<svg class="clk" viewBox="0 0 100 100" direction="ltr" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#4338ca" stroke-width="3"/>${s}` +
+    `<line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#1d1b3a" stroke-width="5.5" stroke-linecap="round"/>` +
+    `<line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#c2185b" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.6" fill="#1d1b3a"/></svg>`;
+}
+
+const num = q => `<b class="n">${q.n}</b>`;
+const gaps = s => esc(s).replace('___', '<span class="gl"></span>');
+const opts = q => `<span class="opts">${q.o.map((o, i) => `<span class="o"><i>${LET[i]}</i>${esc(o)}</span>`).join('')}</span>`;
+const line = '<span class="ln"></span>';
+const TEST = {
+  pic: S => `<div class="cards">${S.q.map(q => `<div class="card">${num(q)}<span class="emo">${q.p}</span>${opts(q)}</div>`).join('')}</div>`,
+  mcq: S => `<ol class="mcq">${S.q.map(q => `<li class="q">${num(q)}<div><p>${gaps(q.s)}</p>${opts(q)}</div></li>`).join('')}</ol>`,
+  tf: S => `<div class="read"><h4><span class="emo">${S.pic}</span>${esc(S.title)}</h4>${S.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>` +
+    `<ol class="tf">${S.q.map(q => `<li class="q">${num(q)}<p>${esc(q.s)}</p><span class="box"></span></li>`).join('')}</ol>`,
+  match: S => `<div class="match"><ol class="pair">${S.q.map(q => `<li class="q">${num(q)}<p>${esc(q.s)}</p><span class="box"></span></li>`).join('')}</ol>` +
+    `<ul class="ans">${S.ans.map((a, i) => `<li><i>${LET[i]}</i>${esc(a)}</li>`).join('')}</ul></div>`,
+  letters: S => `<p class="lbox">${S.box.map(b => `<span>${b}</span>`).join('')}</p>` +
+    `<div class="cards five">${S.q.map(q => `<div class="card">${num(q)}<span class="emo">${q.p}</span><span class="word">${esc(q.w).replace('__', '<u></u><u></u>')}</span></div>`).join('')}</div>`,
+  clock: S => `<div class="clocks">${S.q.map(q => `<div class="cw">${num(q)}<div>${clock(q.h, q.m)}${line}</div></div>`).join('')}</div>`,
+  verb: S => `<ol class="lines">${S.q.map(q => `<li class="q">${num(q)}<p>${esc(q.s[0])} <span class="blank"></span> <span class="base">(${esc(q.b)})</span> ${esc(q.s[1])}</p></li>`).join('')}</ol>`,
+  order: S => `<ol class="lines">${S.q.map(q => `<li class="q">${num(q)}<div><p class="chips">${q.w.map(w => `<span>${esc(w)}</span>`).join('')}</p>${line}</div></li>`).join('')}</ol>`,
+  answer: S => `<ol class="lines">${S.q.map(q => `<li class="q">${num(q)}<div><p>${esc(q.s)}</p>${line}</div></li>`).join('')}</ol>`,
+};
+const head = S => `<h3><b class="L">${S.L}</b><span>${esc(S.en)}</span><span class="ar" lang="ar" dir="rtl">${esc(S.ar)}</span><em>${S.q.length} ${S.q.length > 1 ? 'marks' : 'mark'}</em></h3>`;
+const part = P => `<h2 class="part"><span>${esc(P.en)}</span><span lang="ar" dir="rtl">${esc(P.ar)}</span><span>${P.marks} marks</span></h2>` +
+  P.secs.map(S => `<section>${head(S)}${TEST[S.k](S)}</section>`).join('');
+document.getElementById('p1').innerHTML = part(PARTS[0]);
+document.getElementById('p2').innerHTML = part(PARTS[1]);
+
+const KEY = {
+  pic: (q) => `${LET[q.a]}) ${esc(q.o[q.a])}`,
+  mcq: (q) => `${LET[q.a]}) ${esc(q.o[q.a])}`,
+  tf: (q) => `<b>${q.a ? '✓' : '✗'}</b><small>“${esc(q.why)}”</small>`,
+  match: (q) => `<b>${LET[q.a]}</b>`,
+  letters: (q) => `${q.a} → ${q.word}`,
+  clock: (q) => esc(q.a) + (q.alt ? `<small>or: ${esc(q.alt)}</small>` : ''),
+  verb: (q) => esc(q.a),
+  order: (q) => esc(q.a),
+  answer: (q) => esc(q.a),
+};
+const ksec = (S, cls) => `<h4><b class="L">${S.L}</b>${esc(S.short)}${S.self ? '<small>أمثلة، وتُقبل أي جملة صحيحة عن نفسه</small>' : ''}</h4><ol class="${cls}">` +
+  S.q.map(q => `<li>${num(q)}<span lang="en" dir="ltr">${KEY[S.k](q, S)}</span></li>`).join('') + '</ol>';
+const kpart = P => `<h3>${esc(P.ar)} (${P.marks} درجة)</h3>` + P.secs.map(S => ksec(S, ['clock', 'order', 'answer'].includes(S.k) ? 'kl' : 'kg')).join('');
+document.getElementById('k1').innerHTML = kpart(PARTS[0]);
+document.getElementById('k2').innerHTML = kpart(PARTS[1]);
+document.getElementById('units').innerHTML = Object.keys(UNITS).map(u => {
+  const ns = ALL.filter(q => q.u === +u).map(q => q.n);
+  return `<tr><td><b class="n">${u}</b></td><td>${UNITS[u][1]} <small lang="en" dir="ltr">${esc(UNITS[u][0])}</small></td><td lang="en" dir="ltr">${ns.join(', ')}</td><td>…… / ${ns.length}</td></tr>`;
+}).join('');
+
+const PDF = 'https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-paper-test/';
+const tabT = document.getElementById('tabT'), tabK = document.getElementById('tabK');
+const pr = document.getElementById('print'), pdf = document.getElementById('pdf');
+function show() {
+  const k = location.hash === '#answers';
+  document.body.classList.toggle('k', k);
+  tabT.setAttribute('aria-pressed', String(!k));
+  tabK.setAttribute('aria-pressed', String(k));
+  pdf.href = PDF + (k ? 'answers.pdf' : 'test.pdf');
+}
+tabT.addEventListener('click', () => { location.hash = 'questions'; scrollTo(0, 0); });
+tabK.addEventListener('click', () => { location.hash = 'answers'; scrollTo(0, 0); });
+addEventListener('hashchange', show);
+// the play link's frame ignores window.print, so only the GitHub copy (or a local file) shows the button
+pr.hidden = !(location.protocol === 'file:' || /github\.io$/.test(location.hostname));
+pr.addEventListener('click', () => window.print());
+show();
+}
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 // Checks the question bank of «اختبار We Can! 3» (src/wecantest/bank.js) and lists the English clips it needs.
 //   - every question: a unit 1-6, a skill, a question, four different choices, an Arabic reason, a known text or picture
 //   - pictures: emoji from 2021 or earlier (Emoji 13.1), drawings that exist in src/wecan/art.js, clocks and cards that parse
-//   - listening: each line must have Ollie's clip ollie/voices/<sha1(text)[:12]>.mp3; the missing ones are written to
-//     we-can-3-test-en-lines.json, to record with: python3 tools/english-voices.py we-can-3-test-en-lines.json --out ollie/voices
+//   - listening: each line must have Ana's clip ana/voices/<sha1(text)[:12]>.mp3 (en-US-AnaNeural, since 18 Dec 2026);
+//     the missing ones are written to we-can-3-test-en-lines.json, to record with:
+//     python3 tools/english-voices.py we-can-3-test-en-lines.json --out ana/voices
 //   - a test of 20 can be drawn from every single unit
 // usage: node tools/wecan-test-check.js
 const fs = require('fs');
@@ -67,9 +68,9 @@ for (const u of Object.keys(UNITS)) {
   if (usable < 20) errors.push(`unit ${u}: only ${usable} questions can go in one test of 20`);
 }
 
-const missing = [...say].filter(([t, id]) => !fs.existsSync(path.join(ROOT, 'ollie/voices', id + '.mp3'))).map(([t]) => t);
+const missing = [...say].filter(([t, id]) => !fs.existsSync(path.join(ROOT, 'ana/voices', id + '.mp3'))).map(([t]) => t);
 const out = path.join(ROOT, 'we-can-3-test-en-lines.json');
-if (missing.length) fs.writeFileSync(out, JSON.stringify({ voice: 'en-US-AvaNeural', lines: missing }, null, 1) + '\n');
+if (missing.length) fs.writeFileSync(out, JSON.stringify({ voice: 'en-US-AnaNeural', lufs: -16.0, lines: missing }, null, 1) + '\n');
 else if (fs.existsSync(out)) fs.unlinkSync(out);
 
 const table = {};
@@ -77,6 +78,6 @@ for (const b of BANK) { table[b.u] = table[b.u] || {}; table[b.u][b.k] = (table[
 console.log('questions:', BANK.length, 'texts:', Object.keys(TEXTS).length, 'listening lines:', say.size);
 for (const u of Object.keys(table)) console.log(`  unit ${u}: ` + Object.entries(table[u]).map(([k, n]) => `${k} ${n}`).join(', '));
 console.log('clips:', say.size - missing.length, 'recorded,', missing.length, 'to record' + (missing.length ? ' (we-can-3-test-en-lines.json)' : ''));
-console.log('clip files:', [...say.values()].map(id => `ollie/voices/${id}.mp3`).join(' '));
+console.log('clip files:', [...say.values()].map(id => `ana/voices/${id}.mp3`).join(' '));
 if (errors.length) { console.log('ERRORS:\n  ' + errors.join('\n  ')); process.exit(1); }
 console.log('OK');

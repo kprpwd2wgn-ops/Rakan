@@ -3,9 +3,9 @@
    and lettered أ ب ج د. A countdown runs while the page is open, answers can change until the test is handed in, and
    the result shows the mark, the units and skills, every question corrected with its reason, and a round to practise
    the mistakes. Progress is kept in this browser under KEY.
-   Voices: a listening question plays Ollie's clip ollie/voices/<sha1 of the line, 12 letters>.mp3, and nothing else is
-   spoken (Hamed's remarks were taken out on 17 Dec 2026, when she asked for no spoken instructions). Never the device's
-   own voice. */
+   Voices: a listening question plays Ana's clip ana/voices/<sha1 of the line, 12 letters>.mp3 (en-US-AnaNeural, the
+   English voice she chose on 18 Dec 2026; the same clips as روبو يشرح), and nothing else is spoken (Hamed's remarks
+   were taken out on 17 Dec 2026, when she asked for no spoken instructions). Never the device's own voice. */
 const KEY = 'rakan-wecan3-test-v1';
 const N = 20;
 const LET = ['أ', 'ب', 'ج', 'د'];
@@ -61,7 +61,7 @@ function sha1(str) {
   }
   return [h0, h1, h2, h3, h4].map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
 }
-const clipUrl = text => 'ollie/voices/' + sha1(text).slice(0, 12) + '.mp3';
+const clipUrl = text => 'ana/voices/' + sha1(text).slice(0, 12) + '.mp3';
 
 /* ---------- voices (Web Audio, so they play on iPhone and iPad after the first tap) ---------- */
 const VO = {

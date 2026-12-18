@@ -6,12 +6,12 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   # comment
   @unit N | English title | Arabic title | emoji | colour
   @lesson kind | English title | Arabic title | book pages
-  > Arabic                                   Robo explains (Hamed): a rule, a meaning, how letters sound, a tip; never a
+  > Arabic                                   Robo explains: a rule, a meaning, how letters sound, a tip; never a
                                              page pointer, an announcement, an instruction or praise (she asked)
   t English | Arabic                         a title card
-  w English | Arabic | picture | Arabic      a word card: Ollie says it, Hamed its meaning, Ollie again, then a tip
-  s [Who] English | Arabic | Arabic          a sentence: Ollie says it, Hamed its meaning, then a note
-  you English | English hint | Arabic        your turn: Ollie asks, Hamed says what it means, the child answers out loud
+  w English | Arabic | picture | Arabic      a word card: Ollie says it, Robo its meaning, Ollie again, then a tip
+  s [Who] English | Arabic | Arabic          a sentence: Ollie says it, Robo its meaning, then a note
+  you English | English hint | Arabic        your turn: Ollie asks, Robo says what it means, the child answers out loud
   tab Arabic title / r English | Arabic / end           a table, each row said in English then Arabic
   chant English title | Arabic title / l English | Arabic / end   a chant: line by line, then read along
   snd letters | Arabic | word word ...        a letter team: how it sounds, then its words
@@ -27,7 +27,8 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   qa English | right | wrong | wrong          pick the right reply
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
-letter by letter. Everything else in an Arabic line is said by Hamed, in pieces between the English parts.
+letter by letter. Everything else in an Arabic line is said by Robo, in pieces between the English parts.
+Robo's voice is Brian (en-US-BrianMultilingualNeural, told to speak Saudi Arabic), Ollie's is Ana (en-US-AnaNeural).
 """
 import json
 import os

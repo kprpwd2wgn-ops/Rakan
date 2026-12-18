@@ -2,7 +2,7 @@
    Each lesson is cut into short parts (L.parts, made by src/wecan/content.py). A part is played in the player, then
    comes one of seven short games made from the words, sentences and sounds just learned, then a gift with a sticker
    for the album. The games say only recorded lines: the lesson's own English words and sentences (Ollie) and
-   Hamed's CORE lines. The games room plays the same games with any unit's words. */
+   the praise of pack-core. The games room plays the same games with any unit's words. */
 
 const hasPic = p => !!p && (p.startsWith('svg:') || isPic(p));
 const SENT_OK = /^[A-Za-z0-9',.?!\- ]+$/;

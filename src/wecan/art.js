@@ -1,4 +1,4 @@
-/* Drawings: Robo the robot teacher (Hamed's Arabic voice), Ollie the bird (Ollie's English voice),
+/* Drawings: Robo the robot teacher (Brian's Arabic voice), Ollie the bird (Ana's English voice),
    the people in the book's talks, and pictures for words that have no emoji. */
 const ROBO = cls => `<svg class="robo ${cls || ''}" viewBox="0 0 100 112" aria-hidden="true">
 <line x1="50" y1="9" x2="50" y2="22" stroke="#5b4bdb" stroke-width="4" stroke-linecap="round"/><circle class="ant" cx="50" cy="8" r="6" fill="#ff8a3d"/>

@@ -1,5 +1,6 @@
 /* روبو يشرح We Can! 3 — the program. The lessons are in BOOK (from src/wecan/content/*.txt).
-   Robo explains in Arabic (Hamed's recorded voice), Ollie says the English (Ollie's recorded voice, en-US-AvaNeural).
+   Robo explains in Arabic (Brian's recorded voice, en-US-BrianMultilingualNeural speaking Saudi Arabic), Ollie says the
+   English (Ana's recorded voice, en-US-AnaNeural): the two voices she chose on 18 Dec 2026.
    Every clip is in we-can-3-explain/voices/pack-*.mp3; packs.json says where. No device voice, no music. */
 'use strict';
 const app = document.getElementById('app');
@@ -12,7 +13,7 @@ const HAR = /[\u064B-\u0652\u0670]/g, plain = s => String(s).replace(HAR, '');
 const AR_LETTER = /[\u0621-\u064A]/;
 
 /*CORE-START*/
-// texts shown on screen; since 17 Dec 2026 Hamed says only translations and explanations, none of these
+// texts shown on screen; since 17 Dec 2026 Robo says only translations and explanations, none of these
 const CORE = {
   "qp": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الصُّورَةَ الصَّحِيحَةَ.",
   "qm": "مَا مَعْنَى هَذِهِ الْكَلِمَةِ؟",
@@ -60,11 +61,17 @@ const VO = {
     if (!this.ctx) return this.ready = Promise.resolve();
     if (this.ctx.state === 'suspended') this.ctx.resume();
     if (location.protocol === 'file:') return this.ready = Promise.resolve();
-    return this.ready = fetch(this.dir + '/packs.json').then(r => r.json()).then(j => { this.idx = j; this.pack('core'); }).catch(e => console.warn('voices not loaded', e));
+    // packs.json is asked for afresh each time, and each pack's address carries ?v=<hash of its bytes>, so a phone
+    // never plays a pack it kept from before a re-recording against a newer packs.json
+    return this.ready = fetch(this.dir + '/packs.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { this.idx = j; this.pack('core'); }).catch(e => console.warn('voices not loaded', e));
   },
   pack(name) {
     if (!this.idx || !this.idx.packs[name]) return Promise.resolve(null);
-    return this.packs[name] || (this.packs[name] = fetch(this.dir + '/' + this.idx.packs[name]).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+    // a pack is MP3 (every pack starts with an ID3 tag or a frame); anything else, such as a page sent in its place, is refused
+    const mp3 = ab => { const b = new Uint8Array(ab, 0, Math.min(3, ab.byteLength)); return b.length === 3 && ((b[0] === 73 && b[1] === 68 && b[2] === 51) || (b[0] === 255 && (b[1] & 224) === 224)); };
+    const url = this.dir + '/' + this.idx.packs[name], get = u => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && mp3(ab) ? ab : null).catch(() => null);
+    // a host that will not serve an address with ?v= gets the plain address
+    return this.packs[name] || (this.packs[name] = get(url).then(ab => ab || (url.includes('?') ? get(url.split('?')[0]) : null)));
   },
   has(k) { return !!(this.idx && this.idx.c[k]); },
   clip(k) {

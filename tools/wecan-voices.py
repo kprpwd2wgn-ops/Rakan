@@ -3,17 +3,22 @@
 ones with Azure, and packs every clip into we-can-3-explain/voices/ (pack-*.mp3 and packs.json).
 
 What the page says (src/wecan/content.py, plus the PRAISE and EN_UI blocks of src/wecan/app.js; CORE there holds texts
-only shown on screen, since on 17 Dec 2026 she asked that Hamed say only translations and explanations):
-  English (Ollie's voice, en-US-AvaNeural)  ollie/voices/<sha1(text)[:12]>.mp3, shared with the other games;
+only shown on screen, since on 17 Dec 2026 she asked that Robo say only translations and explanations).
+Since 18 Dec 2026 the voices are the two she chose from every Azure voice: Ana for Ollie's English, Brian for Robo's
+Arabic (Brian is a multilingual voice, told to speak Saudi Arabic with <lang xml:lang="ar-SA">):
+  English (Ollie, en-US-AnaNeural)          ana/voices/<sha1(text)[:12]>.mp3, shared with the We Can! 3 test;
                                             <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
-  spelled (Ava, letter by letter)           we-can-3-explain/sp/<sha1('spell:'+text)[:12]>.mp3
-  Arabic (Hamed, ar-SA-HamedNeural)         we-can-3-explain/ar/<sha1(text)[:12]>.mp3, or word-falcon/arw/ when
-                                            Word Falcon already has that exact vowelled text
+  spelled (Ana, letter by letter)           ana/spell/<sha1('spell:'+text)[:12]>.mp3
+  Arabic (Robo, en-US-BrianMultilingualNeural in ar-SA)   brian/voices/<sha1(text)[:12]>.mp3
+Until then they were Ava (ollie/voices/, we-can-3-explain/sp/) and Hamed (we-can-3-explain/ar/, word-falcon/arw/);
+we-can-3-explain/ar/ and sp/, used by nothing else, were removed then (they are in the git history), while ollie/voices/
+and word-falcon/arw/ stay for the other games.
 Lines are recorded in batches like tools/english-voices.py (one request for up to 24 lines, cut at long pauses).
 
 The packs: pack-core (Ollie's praise, True and False), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
 words the unit challenge may spell), pack-z<N> (slow copies of unit N).
-packs.json maps 'e'|'r'|'p'|'z' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length].
+packs.json maps 'e'|'r'|'p'|'z' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length]; each pack's
+address carries ?v=<hash of its bytes>, so a phone never mixes a new packs.json with an old pack it kept.
 
 usage: python3 tools/wecan-voices.py            (report what is missing, pack what exists)
        python3 tools/wecan-voices.py --record   (record the missing lines first; needs the Azure key setup of game-voices.py)
@@ -36,9 +41,9 @@ ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 gv = ev.gv
 
-EN_DIR, SP_DIR, AR_DIR, ARW_DIR = ROOT / 'ollie/voices', ROOT / 'we-can-3-explain/sp', ROOT / 'we-can-3-explain/ar', ROOT / 'word-falcon/arw'
+EN_DIR, SP_DIR, AR_DIR = ROOT / 'ana/voices', ROOT / 'ana/spell', ROOT / 'brian/voices'
 OUT = ROOT / 'we-can-3-explain/voices'
-EN_VOICE, AR_VOICE = 'en-US-AvaNeural', 'ar-SA-HamedNeural'
+EN_VOICE, AR_VOICE, AR_LANG = 'en-US-AnaNeural', 'en-US-BrianMultilingualNeural', 'ar-SA'
 
 
 def sha(text):
@@ -75,10 +80,7 @@ def clip_path(kind, text):
         return EN_DIR / f'{sha(text)}-slow.mp3'
     if kind == 'p':
         return SP_DIR / f'{sha("spell:" + text)}.mp3'
-    own = AR_DIR / f'{sha(text)}.mp3'
-    if not own.exists() and (ARW_DIR / f'{sha(text)}.mp3').exists():
-        return ARW_DIR / f'{sha(text)}.mp3'
-    return own
+    return AR_DIR / f'{sha(text)}.mp3'
 
 
 def collect():
@@ -135,9 +137,11 @@ def collect():
 
 def speak(key, region, voice, items):
     """One Azure request for several lines; items are (kind, text), 'p' spelled letter by letter."""
-    lang = '-'.join(voice.split('-')[:2])
+    lang = AR_LANG if voice == AR_VOICE else '-'.join(voice.split('-')[:2])
     say = lambda k, t: f'<say-as interpret-as="characters">{escape(t)}</say-as>' if k == 'p' else escape(t)
     body = f'<break time="{ev.GAP_MS}ms"/>'.join(say(k, t) for k, t in items)
+    if voice == AR_VOICE:   # a multilingual voice: say which language, or it guesses from the text
+        body = f"<lang xml:lang='{AR_LANG}'>{body}</lang>"
     ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{voice}'>"
             f"<break time='300ms'/>{body}</voice></speak>")
     return gv.azure(key, region, 'v1', ssml.encode())
@@ -214,7 +218,8 @@ def pack(lines):
             old.unlink()
     for name, buf in packs.items():
         (OUT / f'pack-{name}.mp3').write_bytes(bytes(buf))
-    (OUT / 'packs.json').write_text(json.dumps({'packs': {n: f'pack-{n}.mp3' for n in sorted(packs)}, 'c': index, 'done': not missing},
+    ver = {n: hashlib.sha1(bytes(packs[n])).hexdigest()[:8] for n in packs}
+    (OUT / 'packs.json').write_text(json.dumps({'packs': {n: f'pack-{n}.mp3?v={ver[n]}' for n in sorted(packs)}, 'c': index, 'done': not missing},
                                                ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return packs, missing
 

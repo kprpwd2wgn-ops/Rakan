@@ -70,7 +70,7 @@ const ok = (c, m) => { if (!c) fail(m); };
   }
   // nothing is said but the listening clips (no spoken instructions since 17 Dec 2026)
   const sounds = asked.filter(u => /\.(mp3|json)(\?|$)/.test(u));
-  ok(sounds.every(u => /\/ollie\/voices\/[0-9a-f]{12}\.mp3/.test(u)), 'only listening clips are loaded: ' + sounds.join(' '));
+  ok(sounds.every(u => /\/ana\/voices\/[0-9a-f]{12}\.mp3/.test(u)), 'only listening clips are loaded: ' + sounds.join(' '));
   // a picture zooms
   const pi = await page.evaluate(() => ST.cur.qs.findIndex(q => QB[q.id].pic));
   if (pi >= 0) { await page.click(`#q${pi} .qpic`); await page.waitForTimeout(300); ok(await page.locator('#dlg .zbig').isVisible(), 'a picture opens big'); await shot('zoom'); await clickDlg('إغلاق'); }

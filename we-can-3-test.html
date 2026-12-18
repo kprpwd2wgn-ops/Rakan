@@ -239,7 +239,7 @@ textarea#ctext{width:100%;height:180px;border:1.5px solid #dfe3ee;border-radius:
      pic  a picture (optional): an emoji, svg:name (a drawing in src/wecan/art.js), clock:H:MM (a drawn clock),
           card:TEXT (a card with a number or a time on it); several parts are joined with |
      t    a reading text from TEXTS, shown above the question (one question per text in a test)
-     say  listening: the English line Ollie says when 🔊 is tapped (its clip is ana/voices/<sha1 of the text>.mp3)
+     say  listening: the English line Ollie says when 🔊 is tapped (its clip is sara/voices/<sha1 of the text>.mp3)
      o    the four choices, the RIGHT ONE FIRST (they are shuffled on the screen); "pic:🐭" is a picture choice
      x    why, in Arabic, shown with the corrections; English in it is written ‹like this›
 */
@@ -543,7 +543,7 @@ const BANK = [
   { u: 6, k: 'l', say: 'nine hundred', q: 'Listen and choose the number you hear.', o: ['900', '90', '19', '9000'], x: 'سمعت ‹nine hundred› = 900.' },
 ];
 
-/* Drawings: Robo the robot teacher (Brian's Arabic voice), Ollie the bird (Ana's English voice),
+/* Drawings: Robo the robot teacher (Brian's Arabic voice), Ollie the bird (Sara's English voice),
    the people in the book's talks, and pictures for words that have no emoji. */
 const ROBO = cls => `<svg class="robo ${cls || ''}" viewBox="0 0 100 112" aria-hidden="true">
 <line x1="50" y1="9" x2="50" y2="22" stroke="#5b4bdb" stroke-width="4" stroke-linecap="round"/><circle class="ant" cx="50" cy="8" r="6" fill="#ff8a3d"/>
@@ -597,7 +597,7 @@ function pic(p) {
    and lettered أ ب ج د. A countdown runs while the page is open, answers can change until the test is handed in, and
    the result shows the mark, the units and skills, every question corrected with its reason, and a round to practise
    the mistakes. Progress is kept in this browser under KEY.
-   Voices: a listening question plays Ana's clip ana/voices/<sha1 of the line, 12 letters>.mp3 (en-US-AnaNeural, the
+   Voices: a listening question plays Sara's clip sara/voices/<sha1 of the line, 12 letters>.mp3 (en-US-SaraNeural, the
    English voice she chose on 18 Dec 2026; the same clips as روبو يشرح), and nothing else is spoken (Hamed's remarks
    were taken out on 17 Dec 2026, when she asked for no spoken instructions). Never the device's own voice. */
 const KEY = 'rakan-wecan3-test-v1';
@@ -655,7 +655,7 @@ function sha1(str) {
   }
   return [h0, h1, h2, h3, h4].map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
 }
-const clipUrl = text => 'ana/voices/' + sha1(text).slice(0, 12) + '.mp3';
+const clipUrl = text => 'sara/voices/' + sha1(text).slice(0, 12) + '.mp3';
 
 /* ---------- voices (Web Audio, so they play on iPhone and iPad after the first tap) ---------- */
 const VO = {

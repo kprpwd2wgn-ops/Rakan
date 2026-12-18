@@ -9,7 +9,7 @@
      pic  a picture (optional): an emoji, svg:name (a drawing in src/wecan/art.js), clock:H:MM (a drawn clock),
           card:TEXT (a card with a number or a time on it); several parts are joined with |
      t    a reading text from TEXTS, shown above the question (one question per text in a test)
-     say  listening: the English line Ollie says when 🔊 is tapped (its clip is ana/voices/<sha1 of the text>.mp3)
+     say  listening: the English line Ollie says when 🔊 is tapped (its clip is sara/voices/<sha1 of the text>.mp3)
      o    the four choices, the RIGHT ONE FIRST (they are shuffled on the screen); "pic:🐭" is a picture choice
      x    why, in Arabic, shown with the corrections; English in it is written ‹like this›
 */

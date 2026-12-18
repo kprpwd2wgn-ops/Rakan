@@ -1,6 +1,6 @@
 /* روبو يشرح We Can! 3 — the program. The lessons are in BOOK (from src/wecan/content/*.txt).
    Robo explains in Arabic (Brian's recorded voice, en-US-BrianMultilingualNeural speaking Saudi Arabic), Ollie says the
-   English (Ana's recorded voice, en-US-AnaNeural): the two voices she chose on 18 Dec 2026.
+   English (Sara's recorded voice, en-US-SaraNeural): the voices she chose on 18 Dec 2026.
    Every clip is in we-can-3-explain/voices/pack-*.mp3; packs.json says where. No device voice, no music. */
 'use strict';
 const app = document.getElementById('app');

@@ -28,7 +28,7 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
 letter by letter. Everything else in an Arabic line is said by Robo, in pieces between the English parts.
-Robo's voice is Brian (en-US-BrianMultilingualNeural, told to speak Saudi Arabic), Ollie's is Ana (en-US-AnaNeural).
+Robo's voice is Brian (en-US-BrianMultilingualNeural, told to speak Saudi Arabic), Ollie's is Sara (en-US-SaraNeural).
 """
 import json
 import os

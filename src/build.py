@@ -187,7 +187,7 @@ def build_wecan():
     print('built we-can-3-explain.html',len(html),content.stats(book))
 # ---- اختبار We Can! 3: python3 src/build.py wecantest  ->  we-can-3-test.html ----
 # The questions are src/wecantest/bank.js (checked by node tools/wecan-test-check.js); the page is page.html with style.css
-# and app.js, and the drawings of src/wecan/art.js. It speaks only its listening questions, in Ana's clips (ana/voices/).
+# and app.js, and the drawings of src/wecan/art.js. It speaks only its listening questions, in Sara's clips (sara/voices/).
 def build_wecantest():
     S=os.path.join(R,'wecantest'); rd=lambda f,d=S:open(os.path.join(d,f),encoding='utf-8').read()
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*BANK*/',rd('bank.js')).replace('/*ART*/',rd('art.js',os.path.join(R,'wecan'))).replace('/*APP*/',rd('app.js'))

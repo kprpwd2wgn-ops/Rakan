@@ -4,15 +4,17 @@ ones with Azure, and packs every clip into we-can-3-explain/voices/ (pack-*.mp3 
 
 What the page says (src/wecan/content.py, plus the PRAISE and EN_UI blocks of src/wecan/app.js; CORE there holds texts
 only shown on screen, since on 17 Dec 2026 she asked that Robo say only translations and explanations).
-Since 18 Dec 2026 the voices are the two she chose from every Azure voice: Ana for Ollie's English, Brian for Robo's
-Arabic (Brian is a multilingual voice, told to speak Saudi Arabic with <lang xml:lang="ar-SA">):
-  English (Ollie, en-US-AnaNeural)          ana/voices/<sha1(text)[:12]>.mp3, shared with the We Can! 3 test;
+The voices are the ones she chose from every Azure voice on 18 Dec 2026: Brian for Robo's Arabic (a multilingual
+voice, told to speak Saudi Arabic with <lang xml:lang="ar-SA">) and, for Ollie's English, Ana that morning, then Sara:
+  English (Ollie, en-US-SaraNeural)         sara/voices/<sha1(text)[:12]>.mp3, shared with the We Can! 3 test;
                                             <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
-  spelled (Ana, letter by letter)           ana/spell/<sha1('spell:'+text)[:12]>.mp3
+  spelled (Sara, letter by letter)          sara/spell/<sha1('spell:'+text)[:12]>.mp3
   Arabic (Robo, en-US-BrianMultilingualNeural in ar-SA)   brian/voices/<sha1(text)[:12]>.mp3
-Until then they were Ava (ollie/voices/, we-can-3-explain/sp/) and Hamed (we-can-3-explain/ar/, word-falcon/arw/);
-we-can-3-explain/ar/ and sp/, used by nothing else, were removed then (they are in the git history), while ollie/voices/
-and word-falcon/arw/ stay for the other games.
+Before that they were Ava (ollie/voices/, we-can-3-explain/sp/) and Hamed (we-can-3-explain/ar/, word-falcon/arw/).
+Clips nothing else uses were removed at each change (we-can-3-explain/ar/ and sp/, then Ana's ana/; all are in the git
+history), while ollie/voices/ and word-falcon/arw/ stay for the other games. To change a voice: set it below with a
+new folder, record with --record (only the missing lines, so the whole book in the new voice), then point the test's
+clipUrl and tools/wecan-test-check.js at the new English folder.
 Lines are recorded in batches like tools/english-voices.py (one request for up to 24 lines, cut at long pauses).
 
 The packs: pack-core (Ollie's praise, True and False), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
@@ -41,9 +43,9 @@ ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 gv = ev.gv
 
-EN_DIR, SP_DIR, AR_DIR = ROOT / 'ana/voices', ROOT / 'ana/spell', ROOT / 'brian/voices'
+EN_DIR, SP_DIR, AR_DIR = ROOT / 'sara/voices', ROOT / 'sara/spell', ROOT / 'brian/voices'
 OUT = ROOT / 'we-can-3-explain/voices'
-EN_VOICE, AR_VOICE, AR_LANG = 'en-US-AnaNeural', 'en-US-BrianMultilingualNeural', 'ar-SA'
+EN_VOICE, AR_VOICE, AR_LANG = 'en-US-SaraNeural', 'en-US-BrianMultilingualNeural', 'ar-SA'
 
 
 def sha(text):

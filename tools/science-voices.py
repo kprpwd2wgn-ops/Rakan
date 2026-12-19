@@ -12,7 +12,7 @@ asked exactly as tools/wecan-voices.py asks him, levelled to -14.5 LUFS.
 Only the packs are kept in git (the site is near GitHub Pages' 1 GB). Single clips live in .voice-cache/science/ (not in
 git); in a new session the tool first takes each clip back out of the packs (packs.json says where), so only lines whose
 text changed are recorded again. Lines are recorded in batches like tools/english-voices.py (one request for up to
-BATCH lines, cut at long pauses; a batch that does not cut into the right number of pieces is halved), each clip trimmed
+BATCH lines and BATCH_CHARS characters, cut at long pauses; a batch that does not cut into the right number of pieces is halved), each clip trimmed
 to EDGE seconds of silence at each end (the We Can! 3 clips kept up to 0.8 s at the ends of a batch). Afterwards every
 clip's length is compared with its text: a clip much longer or shorter than its words need (two lines run together, a
 line cut short) is recorded again on its own.
@@ -32,6 +32,7 @@ import math
 import re
 import statistics
 import sys
+import time
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -50,6 +51,7 @@ CACHE = ROOT / '.voice-cache/science'
 TARGET_LUFS = -14.5
 EDGE = 0.05          # seconds of silence kept at each end of a clip
 KBPS = 48
+BATCH, BATCH_CHARS = 10, 900   # the lines are long: a request of 24 (2,300 characters) stalled for over a minute on 19 Dec 2026
 
 
 def sha(text):
@@ -148,8 +150,26 @@ def save(pcm, dest):
             '-b:a', f'{KBPS}k', str(dest)], trimmed)
 
 
+def ask(key, region, texts):
+    """Azure's audio for these lines, or None when it stops answering three times (a stalled stream)."""
+    for attempt in range(3):
+        try:
+            return gv.azure(key, region, 'v1', ssml(texts).encode())
+        except (TimeoutError, ConnectionError, OSError) as e:
+            print(f'  Azure stopped answering ({e.__class__.__name__}), asking again', flush=True)
+            time.sleep(10 * (attempt + 1))
+    return None
+
+
 def record(key, region, texts, log):
-    pcm = gv.azure(key, region, 'v1', ssml(texts).encode())
+    pcm = ask(key, region, texts)
+    if pcm is None:
+        if len(texts) == 1:
+            sys.exit('Azure does not answer for: ' + content.plain(texts[0])[:80] + '\nFinished clips are kept; run again later.')
+        mid = len(texts) // 2
+        record(key, region, texts[:mid], log)
+        record(key, region, texts[mid:], log)
+        return
     parts = split(pcm, len(texts))
     if parts:
         for t, p in zip(texts, parts):
@@ -198,8 +218,14 @@ def record_missing(lines):
         if done[0] % 50 < n or done[0] == len(todo):
             print(f'  {done[0]}/{len(todo)}', flush=True)
 
-    for i in range(0, len(todo), ev.BATCH):
-        record(key, region, todo[i:i + ev.BATCH], log)
+    batch = []
+    for t in todo:   # at most BATCH lines and about BATCH_CHARS characters a request
+        if batch and (len(batch) == BATCH or sum(map(len, batch)) + len(t) > BATCH_CHARS):
+            record(key, region, batch, log)
+            batch = []
+        batch.append(t)
+    if batch:
+        record(key, region, batch, log)
     # a clip far too long or too short for its words is recorded again, alone
     odd = [t for t in odd_clips(texts) if t in set(todo)]
     if odd:

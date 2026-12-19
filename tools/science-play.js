@@ -96,6 +96,8 @@ function fnv36(text) { let h = 2166136261; for (const ch of text) { h ^= ch.code
         await page.waitForTimeout(40);
         if (await page.evaluate(() => document.getElementById('ta').hidden)) errors.push(`${label}: the think card did not show its answer`);
       }
+      // let the scene say everything it says before going on
+      await page.waitForFunction(() => SC.name !== 'player' || P.ran === P.tok, null, { timeout: 15000, polling: 30 }).catch(() => errors.push(`${label}: a ${st.k} scene never finished`));
       await page.evaluate(() => step(1));
     }
     errors.push(`${label}: still in the player after 600 steps`);

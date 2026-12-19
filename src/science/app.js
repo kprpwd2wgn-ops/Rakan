@@ -310,6 +310,7 @@ async function show() {
   const fn = RUN[s.k === 'q' ? 'q' + s.t : s.k];
   const res = fn ? await fn(st, s, tok) : true;
   if (tok !== P.tok || SC.name !== 'player') return;
+  P.ran = tok;                          // the scene has said all it says (tools/science-play.js waits for this)
   if (res === 'wait') return;           // the scene moves on by itself (a button)
   if (P.auto) { await wait(s.k === 'q' ? 1300 : 650); if (tok === P.tok && SC.name === 'player') step(1); }
 }

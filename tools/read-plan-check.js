@@ -2,7 +2,9 @@
 // (every step of every day: the secret, the word cards, the story day's tasks, the sentences or the sentence secret, the
 // speed challenge, then the end of the day), a reload in the middle of a step, the next story, a secret failed twice that
 // comes back, a skipped story step that repeats its day, the parents' log, and what comes after the six stories: a story
-// Claude writes (with a stand-in Claude), or the six again where there is no Claude. Speech is a stand-in that ends at
+// Claude writes (with a stand-in Claude), or the six again where there is no Claude. Also the certificate after the show
+// day, the journey map (its stations, the pin walking on, a finished station opening its certificate) and the Arabic of a
+// word, hidden until the word is tapped (word cards, the word sheet, a secret's words). Speech is a stand-in that ends at
 // once, and the reading timer is moved on by hand.
 // usage: python3 src/build.py read && node tools/read-plan-check.js
 const os = require('os'), path = require('path');
@@ -116,6 +118,15 @@ const STUB = () => {
     }
   }
   const stepName = () => pg.textContent('#goName');
+  // the journey map: each station's kind, the stones done, the one glowing today, where the pin stands and the saved spot
+  const jm = () => ev(() => {
+    const me = document.querySelector('#jme'), r = me && me.getBoundingClientRect(), t = document.querySelector('#jmap .today');
+    const at = [...document.querySelectorAll('#jmap [data-j], #jmap .jstart')].map(b => { const q = b.getBoundingClientRect(); return { j: b.dataset.j || 'start', x: q.left + q.width / 2 }; });
+    const near = r ? at.reduce((m, a) => Math.abs(a.x - (r.left + r.width / 2)) < Math.abs(m.x - (r.left + r.width / 2)) ? a : m, { x: 1e9 }).j : '';
+    return { st: [...document.querySelectorAll('#jmap .jst')].map(b => (b.className.match(/k-\w+/) || [''])[0]), ok: document.querySelectorAll('#jmap .jstone.ok').length,
+      today: t ? t.dataset.j : '', pin: near, jm: RS.P.go.jm, medals: document.querySelectorAll('#jmap .jmd').length };
+  });
+  const ARAB = /[\u0600-\u06FF]/;
 
   // ================= day 1: a new profile =================
   await day(1);
@@ -123,20 +134,41 @@ const STUB = () => {
   ok(g && g.sid === 'ball' && g.sd === 1, 'a new profile starts with "A New Ball", day 1 of 5: ' + JSON.stringify(g && { sid: g.sid, sd: g.sd }));
   ok(/Day 1 of 5/.test(await pg.textContent('#goHead')) && /Start today's practice/.test(await pg.textContent('#startToday')), 'home shows day 1 and the start button');
   ok((await pg.$$('#planList .pl')).length === 5, 'five steps on the home page');
+  let J = await jm();
+  ok(J.st.join(',') === 'k-now,k-soon,k-soon,k-soon,k-soon,k-soon,k-more' && J.ok === 0 && J.today === 's1' && J.pin === 'start' && J.jm === 0 && J.medals === 0,
+    'journey map, day 1: this story now, five to come, the first stone glows: ' + JSON.stringify(J));
+  await pg.locator('#jmap').scrollIntoViewIfNeeded(); await shot('01b-journey-start'); await ev(() => window.scrollTo(0, 0));
   await shot('01-home');
   await pg.click('#startToday'); await pg.waitForTimeout(400);
   ok(await pg.isVisible('#gobar') && !(await pg.isVisible('.tabs')) && /Step 1 of 5/.test(await stepName()), 'the session bar replaces the tabs: ' + await stepName());
   ok(/Skip/.test(await pg.textContent('#goNext')), 'before the step is done, the bar offers only Skip');
   ok(!(await pg.isVisible('#secBody [data-back]')), 'no way back to the secrets list during the step');
+  ok((await pg.$$('#secBody .wa')).length === 0, 'secret: no Arabic on the words before a tap');
+  const sw = await pg.$('#secBody [data-w]'); await sw.click(); await pg.waitForTimeout(100);
+  const swa = await sw.evaluate(b => { const a = b.querySelector('.wa'); return a ? b.dataset.w + ' = ' + a.textContent : ''; });
+  ok(ARAB.test(swa) && (await pg.$$('#secBody .wa')).length === 1, 'secret: a tapped word shows its Arabic: ' + swa);
+  await shot('01c-secret-arabic');
   await doSecret(true);
   await shot('02-secret-done');
   await closeCele(/Next: Word cards/, 'day 1 secret');
   ok(/Step 2 of 5/.test(await stepName()) && await pg.isVisible('#fcBox'), 'step 2 opens: the word cards');
-  const nw = await doWords();
+  ok(await pg.$eval('#fcAr', e => e.hidden) && await pg.isVisible('#fcArH'), 'word card: the Arabic is hidden, with "Tap the word to see it in Arabic."');
+  await pg.click('#fcBox [data-fcw]'); await pg.waitForTimeout(100);
+  const fca = (await pg.textContent('#fcAr')).trim();
+  ok(await pg.isVisible('#fcAr') && ARAB.test(fca) && !(await pg.$('#fcArH')), 'word card: tapping the word shows its Arabic: ' + (await pg.textContent('#fcBox .fw')).trim() + ' = ' + fca);
+  await shot('02b-card-arabic');
+  await pg.click('#fcFlip'); await pg.click('#fcYes'); await pg.waitForTimeout(80);
+  ok(await pg.$eval('#fcAr', e => e.hidden) && await pg.isVisible('#fcArH'), 'the next card hides its Arabic again');
+  const nw = 1 + await doWords();
   ok(nw === 6, 'day 1 word cards are the story\'s 6 words: ' + nw);
   await closeCele(/Next: Story/, 'word cards');
   ok(/Day 1 of 5/.test(await pg.textContent('.gotag')) && (await pg.$$eval('.gotasks button', b => b.map(x => x.textContent))).join('|') === '1. Listen|2. Echo', 'story day 1: Listen, then Echo');
   ok(!(await pg.isVisible('#sqw')), 'questions are hidden on day 1');
+  await ev(() => [...document.querySelectorAll('.rlines .w')].find(w => /^ball\b/i.test(w.textContent.trim())).click()); await pg.waitForTimeout(150);
+  const sha = (await pg.textContent('#shAr')).trim();
+  ok(await pg.isVisible('#sheet') && await pg.isVisible('#shAr') && ARAB.test(sha), 'story: a tapped word opens its sheet with the Arabic: ball = ' + sha);
+  await shot('02c-sheet-arabic');
+  await pg.click('#shX'); await pg.waitForTimeout(100);
   await pg.click('#ctl [data-c=play]');
   await closeCele(/Yay/, 'after Listen');
   ok(/Echo/.test(await pg.textContent('.gotasks button.on')), 'Echo is next');
@@ -153,7 +185,12 @@ const STUB = () => {
   ok(/All done for today/.test(await pg.textContent('#ceT')) && /Tomorrow: day 2 of 5, Take turns/.test(await pg.textContent('#ceP')), 'end of day 1: ' + (await pg.textContent('#ceP')));
   ok(await ev(() => window.__said.flat().some(s => /All done for today!/.test(s))), '"All done for today!" is said');
   await shot('03-day-done');
+  J = await jm();
+  ok(J.pin === 'start' && J.jm === 1, 'while the celebration is up the pin waits at the start (the new spot is saved): ' + JSON.stringify(J));
   await closeCele(/Yay/, 'end of day');
+  await pg.waitForTimeout(1900);
+  J = await jm();
+  ok(J.ok === 1 && J.today === '' && J.jm === 1 && J.pin === 's1', 'journey map after day 1: one stone done, the pin walked to it: ' + JSON.stringify(J));
   ok(/All done for today/.test(await pg.textContent('#startToday')) && await pg.isVisible('.godone') && await pg.isVisible('.tabs') && !(await pg.isVisible('#gobar')), 'home: done for today, tabs back');
   ok((await pg.$$('#planList .pl.done')).length === 5, 'all five steps marked done');
   await shot('04-home-done');
@@ -191,8 +228,13 @@ const STUB = () => {
   // ================= day 3: read alone, the same secret again =================
   await day(3); g = await go();
   ok(g.sd === 3 && g.sec === sec2, 'day 3: the secret he missed comes back (' + g.sec + ')');
+  J = await jm();
+  ok(J.ok === 2 && J.today === 's3' && J.pin === 's2', 'journey map, day 3: two stones done, the third glows: ' + JSON.stringify(J));
+  await ev(() => { RS.S.ar = true; RS.saveS(); });
   await pg.click('#startToday'); await pg.waitForTimeout(400);
   await doSecret(true); await closeCele(/Next: Word cards/);
+  ok(await pg.isVisible('#fcAr') && !(await pg.$('#fcArH')), 'Arabic hints on: the word card shows the Arabic at once');
+  await ev(() => { RS.S.ar = false; RS.saveS(); });
   await doWords(); await closeCele(/Next: Story/);
   ok((await pg.$$eval('.gotasks button', b => b.map(x => x.textContent))).join('|') === '1. You read|2. Timer', 'story day 3: You read, then Timer');
   ok(await pg.$eval('.gotasks [data-gt="1"]', b => b.disabled), 'the timer waits until he has read it alone');
@@ -241,16 +283,43 @@ const STUB = () => {
   const s0 = await ev(() => RS.P.stars);
   await pg.click('#ctl [data-c=clap3]'); await pg.waitForTimeout(200);
   ok(/What a show/.test(await pg.textContent('#ceT')) && (await ev(() => RS.P.stars)) - s0 >= 3, 'three stars: "What a show!"');
-  await closeCele(/Next: Sentences/, 'after the show');
+  await ev(() => { window.__said = []; });
+  await closeCele(/See my certificate/, 'after the show');
+  ok(await waitFor(() => !document.querySelector('#cert').hidden), 'the certificate opens');
+  const C = await ev(() => JSON.parse(JSON.stringify(RS.P.certs)));
+  ok(C.length === 1 && C[0].sid === 'ball' && C[0].show === 3 && C[0].d === '2027-01-05' && C[0].wpm > 0, 'the certificate is kept: ' + JSON.stringify(C[0]));
+  const ctt = (await pg.textContent('#ctPaper')).replace(/\s+/g, ' ');
+  ok(/“A New Ball”/.test(ctt) && /5 January 2027/.test(ctt) && /Certificate 1/.test(ctt) && /words a minute/.test(ctt) && (await pg.$$('#ctPaper .ct-stars svg.on')).length === 3 && (await pg.$$('#ctPaper .ct-days span')).length === 5,
+    'it shows the story, the five days, three stars, the speed, the date and its number: ' + ctt.slice(0, 160));
+  await pg.waitForTimeout(500);
+  ok(await ev(() => window.__said.flat().includes('sara:Here is your certificate!')), 'Sara says "Here is your certificate!"');
+  ok(/Next: Sentences/.test(await pg.textContent('#ctOk')), 'its button leads on: ' + (await pg.textContent('#ctOk')).trim());
+  await pg.waitForTimeout(800); await shot('06b-certificate');
+  await pg.click('#ctOk'); await pg.waitForTimeout(400);
+  ok(await pg.$eval('#cert', e => e.hidden) && /Step 4 of 5/.test(await stepName()), 'then the next step opens: ' + await stepName());
   ok(/Sentence 1 of 1/.test(await pg.textContent('#bld')) && await doSent() === 'build', 'day 5: the last sentence');
   await closeCele(/Next: Speed/); await doSpeed(); await closeCele(/Next: Reading secret/);
   await doSecret(true); await closeCele(/Next: Word cards/); await doWords(); await closeCele(/Finish/);
-  ok(/You finished “A New Ball”! Tomorrow: a new story, “Lunch at School”/.test(await pg.textContent('#ceP')), 'end of the story: ' + await pg.textContent('#ceP'));
+  ok(/You finished “A New Ball”! Its certificate is on your journey map\. Tomorrow: a new story, “Lunch at School”/.test(await pg.textContent('#ceP')), 'end of the story: ' + await pg.textContent('#ceP'));
   await closeCele(/Yay/);
+  await pg.waitForTimeout(1900);
+  J = await jm();
+  ok(J.st.join(',') === 'k-done,k-soon,k-soon,k-soon,k-soon,k-soon,k-more' && J.ok === 4 && J.medals === 1 && J.pin === 't0' && J.jm === 5 && J.today === '',
+    'journey map after the story: its station is done, with a medal, and the pin stands on it: ' + JSON.stringify(J));
+  await pg.locator('#jmap').scrollIntoViewIfNeeded(); await shot('06c-journey-station');
+  await pg.click('#jmap .jst.k-done'); await pg.waitForTimeout(300);
+  ok(!(await pg.$eval('#cert', e => e.hidden)) && /Close/.test(await pg.textContent('#ctOk')) && /A New Ball/.test(await pg.textContent('#ctPaper')), 'tapping the station opens its certificate, with Close');
+  await pg.click('#ctOk'); await pg.waitForTimeout(300);
+  ok(await pg.$eval('#cert', e => e.hidden) && !(await pg.isVisible('#gobar')) && await pg.isVisible('#v-home'), 'Close goes back to the home page');
+  // the same day again: one certificate only
+  await day(5);
+  ok((await ev(() => RS.P.certs.length)) === 1, 'opened again the same day: still one certificate');
 
   // ================= day 6: the next story; leaving half way =================
   await day(6); g = await go();
   ok(g.sid === 'lunch' && g.sd === 1, 'day 6: "Lunch at School", day 1');
+  J = await jm();
+  ok(J.st.join(',') === 'k-done,k-now,k-soon,k-soon,k-soon,k-soon,k-more' && J.pin === 't0' && J.today === 's6', 'journey map, day 6: the next station is now, its first stone glows: ' + JSON.stringify(J));
   const lw = await ev(() => RS.stories.find(s => s.id === 'lunch').words.map(w => w.w.toLowerCase()));
   ok(JSON.stringify(g.words.slice().sort()) === JSON.stringify(lw.slice().sort()), 'its word cards are its own words (' + g.words.length + ')');
   await pg.click('#startToday'); await pg.waitForTimeout(400);
@@ -274,6 +343,7 @@ const STUB = () => {
   await pg.goto(FILE + '#parents'); await pg.waitForTimeout(500);
   const log = await pg.textContent('#goLog');
   ok(/Lunch at School/.test(log) && (await pg.$$('#goLog li')).length === 5 && /٥ من ٥ خطوات/.test(log), 'parents\' log: ' + log.replace(/\s+/g, ' ').slice(0, 120));
+  ok(/الشهادات: ١\./.test(log), 'the parents\' log counts the certificates');
   await pg.locator('#goLog').scrollIntoViewIfNeeded(); await shot('07-parents');
 
   // ================= after the six stories =================

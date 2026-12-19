@@ -150,6 +150,40 @@ body.ctl-on .view{padding-bottom:190px}
 .godone{text-align:center;border:3px solid var(--good);margin-bottom:26px}
 .godone b{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fh);font-size:22px;color:var(--good);margin-bottom:6px}
 .godone p{margin:0 0 6px}
+/* my reading journey: one stone a day, and each story a station with its certificate */
+.jm-sub{margin:-4px 0 10px;font-size:15px}
+.jmap{overflow-x:auto;overflow-y:hidden;background:var(--panel);border-radius:22px;margin-bottom:26px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.jm-in{position:relative}
+.jm-in>svg{position:absolute;left:0;top:0;overflow:visible}
+.jr-base,.jr-gone{fill:none;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.jr-base{stroke:var(--panel2)}
+.jr-gone{stroke:#ffc93c;transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.3,1)}
+.jr-dots{fill:none;stroke:var(--bg);stroke-width:3;stroke-dasharray:1 11;stroke-linecap:round;opacity:.85}
+.jstone{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border-radius:50%;border:3px solid var(--bg);background:var(--panel2);color:var(--mute);font-family:var(--fh);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.14);z-index:1}
+.jstone svg.i{width:18px;height:18px;stroke-width:3}
+.jstone.ok{background:#ffc93c;color:#1b1b1b}
+.jstone.today{background:var(--blue);color:#fff;animation:jring 1.4s ease-in-out infinite}
+@keyframes jring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 0%,transparent)}}
+.jstart{background:var(--bg);color:var(--ink)}
+.jstart svg{width:20px;height:20px}
+.jsl{position:absolute;width:60px;margin:20px 0 0 -30px;text-align:center;font-size:12px;font-weight:700;color:var(--mute)}
+.jst{position:absolute;width:128px;margin:-36px 0 0 -64px;padding:0;border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1}
+.jc{position:relative;width:72px;height:72px;border-radius:50%;background:var(--c);border:4px solid var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.jc svg.av{width:54px;height:54px}
+.jst b{display:block;font-family:var(--fh);font-weight:600;font-size:15px;line-height:1.15;margin-top:5px;max-height:2.3em;overflow:hidden}
+.jst small{display:block;font-size:12px;font-weight:600;color:var(--mute);line-height:1.3}
+.k-now .jc{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent),0 4px 0 rgba(0,0,0,.16)}
+.jst.today .jc{animation:jring 1.4s ease-in-out infinite}
+.k-done small{color:#a87700}
+.k-soon .jc{filter:grayscale(.75);opacity:.5}.k-soon b,.k-soon small{opacity:.6}
+.k-more .jc,.k-make .jc{background:var(--bg);border:3px dashed var(--line)}
+.jq{font-family:var(--fh);font-size:34px;font-weight:700;color:var(--mute)}
+.k-make .jc svg.i{width:34px;height:34px;color:#8343c4}
+.jmd{position:absolute;right:-8px;bottom:-6px;width:32px;height:32px;border-radius:50%;background:#f6c443;border:3px solid var(--bg);color:#fff;display:flex;align-items:center;justify-content:center}
+.jmd svg.i{width:17px;height:17px}
+.jme{position:absolute;left:0;top:0;width:44px;height:52px;pointer-events:none;z-index:3;transition:transform 1.1s cubic-bezier(.45,.05,.3,1)}
+.jme svg{width:44px;height:52px;display:block;animation:jbob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes jbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
 <section class="view" id="v-home" aria-labelledby="hTitle">
   <div class="hero">
@@ -205,6 +239,9 @@ body.ctl-on .view{padding-bottom:190px}
     <div id="goHead"></div>
     <div class="plan" id="planList"></div>
     <div id="goEnd"></div>
+    <h2>My reading journey</h2>
+    <p class="mute jm-sub">One stone a day. On day 5 you reach the story and get its certificate!</p>
+    <div class="jmap" id="jmap" role="group" aria-label="My reading journey"></div>
     <h2>My badges</h2>
     <div class="badges" id="badges"></div>
     <div class="card pcard">
@@ -466,6 +503,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
           </ol>
           <p>لا ينتقل البرنامج إلى اليوم التالي من القصة إلا في يوم جديد، وبعد أن يُنهي خطوة القصة. إذا لم يُنهها يُعاد اليوم نفسه غدًا.</p>
           <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي رابط GitHub تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
+          <p>بعد يوم العرض تظهر له <b>شهادة</b> باسم القصة، فيها نجوم العرض التي أعطيتموه، وأسرع قراءة له بالكلمات في الدقيقة. وفي الصفحة الرئيسية <b>خريطة الرحلة</b> (<bdi>My reading journey</bdi>): كل يوم حجر يتقدّم إليه، وكل قصة محطة يصلها في يومها الخامس. إذا ضغط على محطة أنهاها تُفتح شهادتها من جديد.</p>
         </div>
         <div class="card"><h3>سجل التمرين</h3><div id="goLog"></div></div>
         <div class="card"><h3>عندما يخطئ</h3>
@@ -484,6 +522,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
         </div>
         <div class="card"><h3>الإعدادات</h3>
           <p>من زر الإعدادات أعلى الصفحة: صوت سارا ورايان، سرعة القراءة، حجم الخط، والتلميح العربي (مطفأ في الأصل حتى يبقى كل شيء بالإنجليزي).</p>
+          <p>ترجمة الكلمات بالعربي مخفية، وتظهر عندما يضغط على الكلمة نفسها: في بطاقات الكلمات، وفي كلمات الأسرار، وفي نافذة الكلمة التي تُفتح من القصص. وإذا شغّلتم التلميح العربي تظهر الترجمة في بطاقات الكلمات من البداية.</p>
         </div>
       </div>
     </div>
@@ -591,11 +630,50 @@ body.go-on #rdHead,body.go-on #storyIn .nextrow,body.go-on [data-dback],body.go-
 .sh-mic.ok{color:var(--good)}
 .sh-mic.bad{color:var(--bad)}
 .helpbox a{word-break:break-all;font-weight:700}
+
+/* Arabic meaning: hidden until he taps the word */
+.artr{font-family:var(--fa);direction:rtl;display:inline-block;font-size:21px;font-weight:700;line-height:1.5;background:color-mix(in srgb,var(--hl) 45%,var(--bg));color:var(--ink);border-radius:12px;padding:2px 14px;animation:arin .25s ease-out}
+@keyframes arin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.taphint{font-size:14px;color:var(--mute);margin:0}
+.fc .fw.tapw{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--ink) 35%,transparent);text-decoration-thickness:2px;text-underline-offset:9px;border-radius:10px}
+.pairs .wbtn{flex-wrap:wrap}
+.wbtn .wa,.whole .wa{display:block;flex-basis:100%;font-family:var(--fa);direction:rtl;font-size:15px;font-weight:700;line-height:1.4;margin-top:4px;background:color-mix(in srgb,var(--hl) 45%,var(--bg));border-radius:8px;padding:0 8px;color:var(--ink);animation:arin .25s ease-out}
+.whole .wa{display:table;margin:4px 0 0}
+.sh-ar{margin:-4px 0 10px}
+
+/* the certificate for a story read in its five days */
+.cert{position:fixed;inset:0;z-index:55;background:rgba(10,14,35,.62);display:flex;justify-content:center;align-items:flex-start;padding:34px 14px 18px;overflow:auto}
+.ct-in{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.ct-paper{position:relative;width:100%;background:#fffaf0;color:#2b2112;border:6px solid #e7b928;border-radius:22px;padding:28px 16px 16px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.ct-paper::before{content:"";position:absolute;inset:6px;border:2px dashed #ecc95a;border-radius:14px;pointer-events:none}
+.ct-rib{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#e8473a;color:#fff;font-family:var(--fh);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding:6px 24px;border-radius:12px;box-shadow:0 4px 0 #b8322a;white-space:nowrap}
+.ct-medal{display:block;width:76px;height:92px;margin:2px auto 4px}
+.ct-to{font-family:var(--fh);font-size:24px;font-weight:700;color:#c0392b;margin:0 0 6px;line-height:1.15}
+.ct-what{font-size:16px;margin:0;color:#5a4a2c}
+.ct-title{font-family:var(--fh);font-size:27px;line-height:1.15;margin:4px 0;color:#1a3cc2}
+.ct-days{display:flex;justify-content:center;gap:4px;margin:14px 0 10px}
+.ct-days span{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;font-size:12px;font-weight:700;color:#5a4a2c;line-height:1.1}
+.ct-days i{width:30px;height:30px;border-radius:50%;background:#0f8a55;color:#fff;display:flex;align-items:center;justify-content:center}
+.ct-days i svg{width:17px;height:17px;stroke-width:3}
+.ct-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ct-stats div{background:#fff0c2;border-radius:14px;padding:6px 12px;min-width:86px}
+.ct-stats b{display:flex;justify-content:center;font-family:var(--fh);font-size:22px;line-height:1.25;color:#2b2112}
+.ct-stats small{display:block;font-size:12px;font-weight:600;color:#6b5a38}
+.ct-stars svg{width:22px;height:22px;color:#dcd2b8}.ct-stars svg.on{color:#f5b301}
+.ct-sign{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;border-top:2px dashed #ecc95a;padding-top:12px}
+.ct-sign>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ct-sign svg.av{width:46px;height:46px}
+.ct-sign em{font-family:var(--fh);font-style:normal;font-weight:600;font-size:15px;color:#2b2112}
+.ct-date b{display:block;font-size:14px;color:#2b2112}.ct-date small{display:block;font-size:12px;color:#6b5a38}
+.ct-conf{position:fixed;inset:0;z-index:56;pointer-events:none;overflow:hidden}
+.ct-conf i{position:absolute;top:-18px;width:10px;height:16px;border-radius:3px;animation:ctfall 2.4s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes ctfall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
 </style>
 <div class="sheet" id="sheet" hidden>
   <div class="sh-in" role="dialog" aria-modal="true" aria-labelledby="shWord">
     <button class="ibtn sh-x" id="shX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="sh-top"><span class="pic" id="shPic"></span><h2 class="sh-word" id="shWord"></h2></div>
+    <div class="artr sh-ar" id="shAr" lang="ar" hidden></div>
     <div class="row">
       <button class="btn pri" id="shHear"><svg class="i"><use href="#i-sound"/></svg>Hear it</button>
       <button class="btn" id="shSlow"><svg class="i"><use href="#i-slow"/></svg>Slowly</button>
@@ -615,9 +693,15 @@ body.go-on #rdHead,body.go-on #storyIn .nextrow,body.go-on [data-dback],body.go-
   <div><span class="plus" id="ceN"><svg><use href="#i-star"/></svg><b>+1</b></span></div>
   <button class="btn pri big" id="ceOk">Yay!</button>
 </div></div>
+<div class="cert" id="cert" hidden><div class="ct-in" role="dialog" aria-modal="true" aria-labelledby="ctT">
+  <div class="ct-paper" id="ctPaper"></div>
+  <button class="btn big yel" id="ctOk">Next</button>
+</div></div>
+<div class="ct-conf" id="ctConf" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="js/content.js"></script>
+<script src="js/arwords.js"></script>
 <script src="js/stories.js"></script>
 <script src="js/voices.js"></script>
 <script src="js/engine.js"></script>

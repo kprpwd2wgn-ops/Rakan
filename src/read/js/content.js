@@ -409,7 +409,7 @@ RS.ui = {
   speed: 'This is my reading speed.',
   ready: 'Great! Let\'s read!',
   train: 'Ryan plays football in the park after school.',
-  t: { secret: 'Secret learned!', practice: 'Great practice!', allok: 'All correct!', well: 'Well done!', best: 'New best!', great: 'Great reading!', done: 'Done!', day: 'All done for today!', show: 'What a show!' }
+  t: { secret: 'Secret learned!', practice: 'Great practice!', allok: 'All correct!', well: 'Well done!', best: 'New best!', great: 'Great reading!', done: 'Done!', day: 'All done for today!', show: 'What a show!', cert: 'Here is your certificate!' }
 };
 RS.cheer = ['Great job!', 'You did it!', 'Awesome reading!', 'Super!', 'Wow, well done!', 'Nice and smooth!', 'That was perfect!', 'You are a star!', 'Fantastic!', 'Keep going!'];
 RS.retry = ['Almost! Try again.', 'Good try! Look again.', 'So close! One more time.', 'Try again. You can do it!'];

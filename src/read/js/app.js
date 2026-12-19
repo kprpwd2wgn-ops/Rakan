@@ -50,7 +50,7 @@ function stopAll() { SP.stop(); if (active) active.destroy(); stopDrill(); hideC
 function show(v) {
   if (!VIEWS.includes(v)) v = 'home';
   const changed = v !== cur;
-  if (changed) { stopAll(); if (cur === 'read') closeStory(true); }
+  if (changed) { certClose(false); stopAll(); if (cur === 'read') closeStory(true); }
   cur = v;
   VIEWS.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
   $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === v || (v === 'parents' && a.dataset.tab === 'home')));
@@ -129,7 +129,7 @@ function openSettings() {
     '<div class="setrow"><h3>Voices</h3><div id="vPick"></div></div>' +
     '<div class="setrow"><h3>Reading speed</h3><div class="vchips" id="sRate">' + speeds.map(([t, r]) => '<button data-rate="' + r + '" class="' + (Math.abs(S.rate - r) < 0.01 ? 'on' : '') + '">' + t + '</button>').join('') + '</div></div>' +
     '<div class="setrow"><h3>Text size</h3><div class="vchips" id="sSize">' + [1, 2, 3, 4].map(n => '<button data-size="' + n + '" class="' + (S.size === n ? 'on' : '') + '" style="font-size:' + (13 + n * 3) + 'px">Aa</button>').join('') + '</div></div>' +
-    '<div class="setrow"><h3>Arabic hints</h3><p class="mute">Small Arabic hints for the hardest words. Off is best, so English is explained in English.</p><div class="vchips" id="sAr"><button data-ar="0" class="' + (!S.ar ? 'on' : '') + '">Off</button><button data-ar="1" class="' + (S.ar ? 'on' : '') + '">On</button></div></div>' +
+    '<div class="setrow"><h3>Arabic hints</h3><p class="mute">Tap any word to see it in Arabic. On: the word cards show the Arabic at once, and each secret has an Arabic note.</p><div class="vchips" id="sAr"><button data-ar="0" class="' + (!S.ar ? 'on' : '') + '">Off</button><button data-ar="1" class="' + (S.ar ? 'on' : '') + '">On</button></div></div>' +
     '<div class="setrow"><h3>Progress</h3><button class="btn ghost" id="rst">Start again from zero</button><div id="rstC" style="margin-top:8px"></div></div>',
   m => {
     voicePicker($('#vPick', m));
@@ -139,7 +139,7 @@ function openSettings() {
     $('#rst', m).onclick = () => {
       $('#rstC', m).innerHTML = '<p>All stars, scores and saved texts will be deleted. Are you sure?</p><div class="row"><button class="btn" id="rstNo">Keep my progress</button><button class="btn pri" id="rstYes" style="background:var(--bad)">Delete everything</button></div>';
       $('#rstNo', m).onclick = () => { $('#rstC', m).innerHTML = ''; };
-      $('#rstYes', m).onclick = () => { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {} }); RS.save(); closeModal(); updateStars(); goLeave(); show(cur); RS.toast('Progress deleted.'); };
+      $('#rstYes', m).onclick = () => { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {}, certs: [] }); RS.save(); closeModal(); updateStars(); goLeave(); show(cur); RS.toast('Progress deleted.'); };
     };
   });
 }
@@ -149,6 +149,13 @@ $('#setBtn').addEventListener('click', openSettings);
 function wordInfo(lw) {
   for (const st of storiesAll()) for (const w of (st.words || [])) { if (w.w.toLowerCase() === lw || (w.f || []).includes(lw)) return w; }
   return P.dict[lw] || null;
+}
+/* a word's Arabic, shown only when he taps the word: the story's own, then one Claude explained, then the word list */
+function arOf(raw) {
+  const lw = U.clean(raw); if (!lw) return '';
+  const w = wordInfo(lw); if (w && w.ar) return w.ar;
+  const A = RS.arw || {}, base = lw.replace(/'s$/, '');
+  return A[lw] || A[base] || (base.length > 3 && base.endsWith('s') ? A[base.slice(0, -1)] || (base.endsWith('es') ? A[base.slice(0, -2)] : '') : '') || '';
 }
 let sheetCtx = null;
 function openWord(raw, ctx) {
@@ -176,10 +183,11 @@ function openWord(raw, ctx) {
   say(raw, ctx.who || 'sara', { lang: ctx.lang });
 }
 function renderMeaning(info) {
-  const box = $('#shMean');
+  const box = $('#shMean'), c = sheetCtx, a = c ? (info && info.ar) || arOf(c.raw) : '';
+  $('#shAr').textContent = a; $('#shAr').hidden = !a;
   if (info && info.d) {
     box.innerHTML = '<div class="sh-mean"><button class="ibtn" data-shd aria-label="Hear the meaning" style="float:right;margin-left:8px">' + ico('sound') + '</button><b>' + esc(info.w) + '</b>: ' + esc(info.d) + (info.x ? '<div class="ex"><button class="ibtn" data-shx aria-label="Hear the example" style="background:var(--panel2);border-radius:50%">' + ico('sound') + '</button><span>' + esc(info.x) + '</span></div>' : '') +
-      (S.ar && info.ar ? '<div class="ar" lang="ar" style="margin-top:6px">' + esc(info.ar) + '</div>' : '') + '</div>';
+      '</div>';
   } else if (AI.ok()) {
     box.innerHTML = '<button class="btn" id="shAsk" style="margin-top:10px">' + ico('spark') + 'What does it mean?</button>';
   } else box.innerHTML = '';
@@ -233,6 +241,7 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#sheet').hidden) { e.preventDefault(); closeSheet(); }
   else if (!$('#modal').hidden) { e.preventDefault(); closeModal(); }
+  else if (!$('#cert').hidden) { e.preventDefault(); certClose(false); }
   else if (!$('#cele').hidden) { e.preventDefault(); celeClose(false); }
 });
 
@@ -407,7 +416,7 @@ function goDay() {
   const t = U.today();
   if (g.d !== t) {
     if (g.d && g.done && g.done.story === 1) { if (g.sd >= 5) goNextStory(g); else g.sd++; }
-    g.d = t; g.done = {}; g.s0 = P.stars; g.tries = 0; g.bt = []; g.tk = null;
+    g.d = t; g.done = {}; g.s0 = P.stars; g.tries = 0; g.bt = []; g.tk = null; g.show = 0;
     goResolve(g);
     g.sec = goPickSecret(g); g.tip = goPickTip(g); g.drill = (planDrill() || {}).id; g.words = goPickWords(goStory(), g.sd);
     RS.save();
@@ -465,11 +474,14 @@ function goStepDone(k, o) {
   o = o || {};
   const first = g.done[k] !== 1;
   if (first) { g.done[k] = 1; if (k === 'secret' && g.secRv) g.rv = (g.rv || 0) + 1; RS.save(); }
+  // the fifth day of a story: its certificate
+  const cert = k === 'story' && g.sd >= 5 ? certAdd(g) : null;
   if (!goIs(k)) return;
   goBar();
   const i = goSteps().findIndex(s => s.k === k);
   if ($('#cele').hidden) celebrate(o.title || U.pick(RS.cheer), o.sub || 'Step ' + (i + 1) + ' of 5 is done!', first ? 1 : 0);
   else if (o.sub) $('#ceP').textContent += ' ' + o.sub;
+  if (cert && cert.fresh) { $('#ceOk').innerHTML = ico('star') + 'See my certificate'; celeAfter = () => certOpen(cert.c, true); return; }
   const nx = goNextStep();
   $('#ceOk').innerHTML = nx ? 'Next: ' + esc(nx.short) + ico('next') : ico('check') + 'Finish';
   celeAfter = goNext;
@@ -491,7 +503,7 @@ function goFinish() {
   const g = P.go, steps = goSteps(), k = steps.filter(s => g.done[s.k] === 1).length, first = g.fin !== g.d, st = goStory();
   goLeave(); goTo('home');
   let sub = 'You did ' + (k === steps.length ? 'all ' + k + ' steps' : k + ' of ' + steps.length + ' steps') + ' today.';
-  if (g.done.story === 1 && g.sd >= 5 && st) sub += ' You finished “' + st.t + '”!';
+  if (g.done.story === 1 && g.sd >= 5 && st) sub += ' You finished “' + st.t + '”! Its certificate is on your journey map.';
   celebrate(T_.day, sub + ' ' + goTomorrow(g), first ? 3 : 0);
   if (first) {
     g.fin = g.d; g.n = (g.n || 0) + 1;
@@ -507,13 +519,146 @@ function goStoryOpen() {
   if (!g.sid) { if (AI.ok()) { goMaker(); return; } goOldStory(g); RS.save(); }
   const st = goStory(), D = DAYS[g.sd - 1];
   if (!g.tk || g.tk.sid !== g.sid || g.tk.sd !== g.sd) { g.tk = { sid: g.sid, sd: g.sd, done: [] }; RS.save(); }
-  openStory(st.id, null, { day: g.sd, dayT: D.t, plain: !!D.plain, tasks: D.tasks.filter(t => t.m !== 'q' || (st.qs && st.qs.length)), tdone: g.tk.done, onEnd: () => goStepDone('story') });
+  openStory(st.id, null, { day: g.sd, dayT: D.t, plain: !!D.plain, tasks: D.tasks.filter(t => t.m !== 'q' || (st.qs && st.qs.length)), tdone: g.tk.done, onEnd: r => { if (r && r.show) g.show = r.show; goStepDone('story'); } });
 }
 function goWords() {
   const map = new Map(deck().map(w => [w.w.toLowerCase(), w]));
   const list = (P.go.words || []).map(k => map.get(k)).filter(Boolean);
   if (!list.length) { readTab('words'); goStepDone('words'); return; }
   readTab('words', list);
+}
+/* ---------- certificates: one for every story he reads in its five days ---------- */
+const fmtDate = s => { const [y, m, d] = String(s || '').split('-').map(Number), t = new Date(y, (m || 1) - 1, d || 1); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+/* made once, when the fifth day's story step is done: { c, fresh } */
+function certAdd(g) {
+  const st = goStory(); if (!st) return null;
+  const L = P.certs || (P.certs = []), id = st.id + '@' + g.d, had = L.find(c => c.id === id);
+  if (had) return { c: had, fresh: false };
+  const c = { id, sid: st.id, t: st.t, lv: st.lv || 1, col: st.c || '#6b4fd8', d: g.d, show: g.show || 0, wpm: bestOf(stp(st.id).runs) };
+  L.push(c); RS.save();
+  return { c, fresh: true };
+}
+const MEDAL = '<svg class="ct-medal" viewBox="0 0 80 96" aria-hidden="true"><path d="M24 52L13 90l15-7 8 13 7-38z" fill="#e8473a"/><path d="M56 52l11 38-15-7-8 13-7-38z" fill="#2350f5"/>' +
+  '<circle cx="40" cy="38" r="31" fill="#f6c443" stroke="#d99a13" stroke-width="4"/><circle cx="40" cy="38" r="23" fill="none" stroke="#fff6d5" stroke-width="2.5" stroke-dasharray="3 4"/>' +
+  '<svg x="24" y="22" width="32" height="32" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#fff"/></svg></svg>';
+function certHTML(c) {
+  const n = P.certs.indexOf(c) + 1, st = [];
+  if (c.show) st.push('<div><b class="ct-stars">' + [1, 2, 3].map(k => '<svg class="' + (k <= c.show ? 'on' : '') + '"><use href="#i-star"/></svg>').join('') + '</b><small>the show</small></div>');
+  if (c.wpm) st.push('<div><b>' + c.wpm + '</b><small>words a minute</small></div>');
+  st.push('<div><b>' + c.lv + '</b><small>level</small></div>');
+  return '<div class="ct-rib"><span>Certificate</span></div>' + MEDAL +
+    '<p class="ct-to">Well done, reading star!</p><p class="ct-what">You read the story</p><h2 class="ct-title" id="ctT">“' + esc(c.t) + '”</h2><p class="ct-what">for five days, like a real reader.</p>' +
+    '<div class="ct-days">' + DAYS.map(D => '<span><i>' + ico('check') + '</i>' + D.tag + '</span>').join('') + '</div>' +
+    '<div class="ct-stats">' + st.join('') + '</div>' +
+    '<div class="ct-sign"><div>' + ava('sara') + '<em>Sara</em></div><div class="ct-date"><b>' + esc(fmtDate(c.d)) + '</b><small>Certificate ' + n + '</small></div><div>' + ava('ryan') + '<em>Ryan</em></div></div>';
+}
+/* flow: just earned in today's practice, so its button opens the next step */
+let certAfter = null;
+function certOpen(c, flow) {
+  if (!c) return;
+  $('#ctPaper').innerHTML = certHTML(c);
+  const nx = flow ? goNextStep() : null, b = $('#ctOk');
+  b.className = 'btn big ' + (flow ? 'yel' : 'pri');
+  b.innerHTML = !flow ? ico('check') + 'Close' : nx ? 'Next: ' + esc(nx.short) + ico('next') : ico('check') + 'Finish';
+  certAfter = flow ? goNext : null;
+  $('#cert').hidden = false; $('#cert').scrollTop = 0; b.focus({ preventScroll: true });
+  if (flow) { confetti(); if (canSpeak() && !S.mute) setTimeout(() => say(T_.cert, 'sara'), 250); }
+}
+function certClose(run) {
+  if ($('#cert').hidden) return;
+  $('#cert').hidden = true; $('#ctConf').innerHTML = '';
+  const f = certAfter; certAfter = null; if (run && f) f();
+}
+$('#ctOk').addEventListener('click', () => certClose(true));
+$('#cert').addEventListener('click', e => { if (e.target.id === 'cert') certClose(false); });
+function confetti() {
+  const box = $('#ctConf'), cols = ['#ffe14d', '#ff6f59', '#2350f5', '#10a085', '#8b5cf6', '#ff8a2b'];
+  box.innerHTML = Array.from({ length: 36 }, (_, i) => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random() * 0.7).toFixed(2) + 's;animation-duration:' + (1.8 + Math.random() * 1.2).toFixed(2) + 's"></i>').join('');
+  setTimeout(() => { if ($('#cert').hidden) box.innerHTML = ''; }, 3600);
+}
+
+/* ---------- the reading journey: one stone a day, and each story a station with its certificate ----------
+   Points: Start, then per story four stones (days 1-4) and its station (day 5, the show). He stands on the
+   point of the days done; the next one glows when today's story step is still to do. */
+const PIN = '<svg viewBox="0 0 44 52" aria-hidden="true"><path d="M22 50S5 31.5 5 19.5a17 17 0 0 1 34 0C39 31.5 22 50 22 50z" fill="#ffe14d" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="19.5" r="10.5" fill="#fff"/>' +
+  '<svg x="12.5" y="10" width="19" height="19" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#e8473a"/></svg></svg>';
+const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M7.6 4.4h11l-2.6 3.6 2.6 3.6h-11z" fill="#e8473a"/></svg>';
+function journey() {
+  const g = P.go, st = goStory();
+  let fin = g.sd >= 5 && g.done.story === 1;
+  if (fin && !certAdd(g)) fin = false;
+  const L = P.certs, did = Math.min(5, g.sd - 1 + (g.done.story === 1 ? 1 : 0));
+  const trips = L.map((c, i) => ({ k: 'done', c, t: c.t, lv: c.lv, col: c.col, again: L.slice(0, i).some(x => x.sid === c.sid), did: 5 }));
+  if (!fin) trips.push(g.sid ? { k: 'now', t: st ? st.t : 'A new story', lv: st ? st.lv : 1, col: st ? st.c : '#6b4fd8', again: !!st && L.some(x => x.sid === st.id), did } : { k: 'make', t: 'A new story', did });
+  const cur = trips.length - 1, here = cur * 5 + (fin ? 5 : did);
+  if (g.sid) {
+    const i = RS.stories.findIndex(s => s.id === g.sid);
+    if (!g.past && i >= 0) RS.stories.slice(i + 1).forEach(s => trips.push({ k: 'soon', t: s.t, lv: s.lv, col: s.c, did: 0 }));
+    trips.push({ k: 'more', t: 'More stories', did: 0 });
+  }
+  return { trips, here, today: !fin && g.done.story !== 1 ? here + 1 : -1 };
+}
+function drawJourney() {
+  const box = $('#jmap'); if (!box) return;
+  const g = P.go, J = journey(), pts = [], Y = 104, A = 30, r1 = v => Math.round(v * 10) / 10;
+  let x = 46;
+  pts.push({ k: 'start', x, y: Y });
+  J.trips.forEach((tr, j) => {
+    for (let d = 1; d <= 4; d++) { x += d === 1 ? 66 : 46; pts.push({ k: 'stone', j, d, x, y: Y + A * Math.sin(Math.PI * d / 5) * (j % 2 ? -1 : 1), ok: d <= tr.did }); }
+    x += 66; pts.push({ k: 'st', j, tr, x, y: Y });
+  });
+  const W = x + 86, H = 214;
+  // the road: a smooth line through every point, and how far along it each point is
+  let d = 'M' + pts[0].x + ' ' + pts[0].y, tot = 0; const at = [0];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const ax = p1.x + (p2.x - p0.x) / 6, ay = p1.y + (p2.y - p0.y) / 6, bx = p2.x - (p3.x - p1.x) / 6, by = p2.y - (p3.y - p1.y) / 6;
+    d += ' C' + [ax, ay, bx, by, p2.x, p2.y].map(r1).join(' ');
+    let px = p1.x, py = p1.y;
+    for (let k = 1; k <= 16; k++) {
+      const t = k / 16, u = 1 - t, qx = u * u * u * p1.x + 3 * u * u * t * ax + 3 * u * t * t * bx + t * t * t * p2.x, qy = u * u * u * p1.y + 3 * u * u * t * ay + 3 * u * t * t * by + t * t * t * p2.y;
+      tot += Math.hypot(qx - px, qy - py); px = qx; py = qy;
+    }
+    at.push(tot);
+  }
+  const here = Math.min(J.here, pts.length - 1), from = typeof g.jm === 'number' && g.jm >= 0 && g.jm < here ? g.jm : here;
+  const pinAt = i => 'translate(' + r1(pts[i].x - 22) + 'px,' + r1(pts[i].y - (pts[i].k === 'st' ? 40 : 17) - 50) + 'px)';
+  let h = '<div class="jm-in" style="width:' + W + 'px;height:' + H + 'px"><svg width="' + W + '" height="' + H + '" aria-hidden="true"><path class="jr-base" d="' + d + '"/>' +
+    '<path class="jr-gone" id="jrGone" d="' + d + '" pathLength="' + r1(tot) + '" style="stroke-dasharray:' + r1(tot) + ' ' + r1(tot) + ';stroke-dashoffset:' + r1(tot - at[from]) + '"/><path class="jr-dots" d="' + d + '"/></svg>';
+  pts.forEach((p, i) => {
+    const pos = 'left:' + r1(p.x) + 'px;top:' + r1(p.y) + 'px', tod = i === J.today ? ' today' : '';
+    if (p.k === 'start') h += '<span class="jstone jstart" style="' + pos + '">' + FLAG + '</span><span class="jsl" style="' + pos + '">Start</span>';
+    else if (p.k === 'stone') h += '<button class="jstone' + (p.ok ? ' ok' : '') + tod + '" style="' + pos + '" data-j="s' + i + '" aria-label="Day ' + p.d + ' of 5: ' + esc(DAYS[p.d - 1].t) + (p.ok ? ', done' : '') + '">' + (p.ok ? ico('check') : p.d) + '</button>';
+    else {
+      const tr = p.tr, inner = tr.k === 'more' ? '<span class="jq">?</span>' : tr.k === 'make' ? ico('spark') : '<svg class="av"><use href="#av-' + (p.j % 2 ? 'ryan' : 'sara') + '"/></svg>';
+      const sub = tr.k === 'done' ? (tr.again ? 'Again · ' : '') + 'Certificate' : tr.k === 'now' ? 'Level ' + tr.lv + (tr.again ? ' · again' : '') : tr.k === 'soon' ? 'Level ' + tr.lv : tr.k === 'make' ? 'Claude writes it' : 'Keep going!';
+      h += '<button class="jst k-' + tr.k + tod + '" style="' + pos + ';--c:' + esc(tr.col || '#6b4fd8') + '" data-j="t' + p.j + '" aria-label="' + esc(tr.t + ': ' + sub) + '"><span class="jc">' + inner +
+        (tr.k === 'done' ? '<span class="jmd">' + ico('star') + '</span>' : '') + '</span><b>' + esc(tr.t) + '</b><small>' + esc(sub) + '</small></button>';
+    }
+  });
+  box.innerHTML = h + '<div class="jme" id="jme" style="transform:' + pinAt(from) + '">' + PIN + '</div></div>';
+  box.onclick = e => {
+    const b = e.target.closest('[data-j]'); if (!b) return;
+    const v = b.dataset.j, n = +v.slice(1);
+    if (v[0] === 's') { const p = pts[n]; RS.toast('Day ' + p.d + ' of 5: ' + DAYS[p.d - 1].t + (p.ok ? '. Done!' : '.')); return; }
+    const tr = J.trips[n];
+    if (tr.k === 'done') certOpen(tr.c, false);
+    else if (tr.k === 'now') RS.toast('Read “' + tr.t + '” for five days to get its certificate!');
+    else if (tr.k === 'soon') RS.toast('Coming soon: “' + tr.t + '”.');
+    else if (tr.k === 'make') RS.toast('Claude will write a new story for you!');
+    else RS.toast('More stories are waiting for you!');
+  };
+  // show where he stands; if he went forward since he last looked, walk the pin there once nothing covers the map
+  const mid = i => Math.max(0, pts[i].x - box.clientWidth / 2), me = $('#jme', box), gone = $('#jrGone', box), t0 = Date.now();
+  box.scrollLeft = mid(from);
+  const walk = () => {
+    if (!me.isConnected) return;
+    if ((!$('#cele').hidden || !$('#cert').hidden) && Date.now() - t0 < 600000) { setTimeout(walk, 250); return; }
+    me.style.transform = pinAt(here); gone.style.strokeDashoffset = r1(tot - at[here]);
+    box.scrollTo({ left: mid(here), behavior: 'smooth' });
+  };
+  if (from !== here) setTimeout(walk, 500);
+  if (g.jm !== here) { g.jm = here; RS.save(); }
 }
 R_.home = function () {
   goLeave();
@@ -533,6 +678,7 @@ R_.home = function () {
   $('#planList').innerHTML = steps.map((x, i) => { const d = g.done[x.k]; return '<button class="pl' + (d === 1 ? ' done' : d ? ' skip' : '') + '" data-pl="' + i + '"><span class="ic" style="background:' + x.bg + '">' + x.ic + '</span><span><b>' + (i + 1) + '. ' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span><span class="st">' + (d === 1 ? ico('check') + 'Done' : d ? 'Skipped' : (nx === x ? 'Start' : '') + ico('next')) + '</span></button>'; }).join('');
   $('#planList').onclick = e => { const p = e.target.closest('[data-pl]'); if (p) goStart(steps[+p.dataset.pl].k); };
   $('#goEnd').innerHTML = fin ? '<div class="card godone"><b>' + ico('check') + 'All done for today!</b><p>' + esc(goTomorrow(g)) + '</p><p class="mute">You can still read and play: use the buttons at the bottom.</p></div>' : '';
+  drawJourney();
   const learned = Object.keys(P.sec).length, runsAll = Object.values(P.st).flatMap(s => s.runs || []);
   const pbs = Object.values(P.st).reduce((m, s) => m + (s.pb || 0), 0);
   const known = Object.values(P.words).filter(w => w.box >= 2).length;
@@ -551,7 +697,7 @@ R_.parents = function () {
   const fd = s => { const [y, m, d] = s.split('-').map(Number); try { return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return s; } };
   const stars = n => n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتان' : ar(n) + (n >= 3 && n <= 10 ? ' نجوم' : ' نجمة');
   const hs = (g.hist || []).slice(-14).reverse();
-  el.innerHTML = '<p>الآن: ' + (st ? 'قصة <bdi dir="ltr">' + esc(st.t) + '</bdi>' : 'قصة جديدة يكتبها Claude') + '، اليوم ' + ar(g.sd) + ' من ٥. الأيام المكتملة: ' + ar(g.n || 0) + '.</p>' +
+  el.innerHTML = '<p>الآن: ' + (st ? 'قصة <bdi dir="ltr">' + esc(st.t) + '</bdi>' : 'قصة جديدة يكتبها Claude') + '، اليوم ' + ar(g.sd) + ' من ٥. الأيام المكتملة: ' + ar(g.n || 0) + '. الشهادات: ' + ar((P.certs || []).length) + '.</p>' +
     (hs.length ? '<ul>' + hs.map(x => { const s = storyById(x.s); return '<li>' + esc(fd(x.d)) + ': <bdi dir="ltr">' + esc(s ? s.t : '…') + '</bdi>، يوم ' + ar(x.sd) + ' من ٥، ' + ar(x.k) + ' من ٥ خطوات، ' + stars(x.st) + '</li>'; }).join('') + '</ul>' : '<p class="mute">لم يُكمل يومًا بعد.</p>');
 };
 
@@ -625,6 +771,7 @@ function renderSecret(s) {
     $('[data-again]', box).onclick = ev => { ev.stopPropagation(); renderSecret(s); $('#quizBox').scrollIntoView({ block: 'center' }); };
   });
   const seenW = w => { (P.seen[s.id] || (P.seen[s.id] = {}))[w] = 1; RS.save(); };
+  const arTag = (el, ws) => { if (!el || el.querySelector('.wa')) return; const a = ws.map(arOf).filter(Boolean).join(' · '); if (a) el.insertAdjacentHTML('beforeend', '<span class="wa" lang="ar">' + esc(a) + '</span>'); };
   body.onclick = e => {
     const fx = e.target.closest('[data-fix]'); if (fx) { say(fx.dataset.fix, 'sara'); return; }
     const b = e.target.closest('button'); if (!b || b.closest('#quizBox') && !b.dataset.next) return;
@@ -648,7 +795,7 @@ function renderSecret(s) {
         else { b.insertAdjacentHTML('beforeend', '<small class="mh">I heard: ' + esc(r.heard || '…') + '</small>'); say(d.w, 'sara'); }
       });
     }
-    else if (d.w) { say(d.w, who); b.classList.add('read'); seenW(d.w); }
+    else if (d.w) { say(d.w, who); b.classList.add('read'); seenW(d.w); arTag(b, [d.w]); }
     else if (d.msent != null) {
       if (EAR.on) { EAR.stop(); return; }
       const i = +d.msent, txt = U.plain(s.sent[i]), out = $('[data-mres="' + i + '"]', body);
@@ -657,12 +804,12 @@ function renderSecret(s) {
       b.classList.add('on'); out.innerHTML = '<p class="heard live">Listening… read the sentence.</p>';
       pr.then(r => { b.classList.remove('on'); if (!r) { out.innerHTML = ''; return; } out.innerHTML = resBox(r); sayFixes(r); });
     }
-    else if (d.pair) { const [a, c] = d.pair.split('|'); say(RS.tx.pair(a, c), who); }
+    else if (d.pair) { const [a, c] = d.pair.split('|'); say(RS.tx.pair(a, c), who); arTag(b, [a, c]); }
     else if (d.sent != null) say(U.plain(s.sent[+d.sent]), who);
     else if (d.ch) { const [i, j] = d.ch.split('|').map(Number), it = s.items[i]; say((it.s || it.c)[j], who); }
-    else if (d.clap != null) { const it = s.items[+d.clap]; say(RS.tx.clap(it), who); const w = $('[data-whole="' + d.clap + '"]', body); if (w) w.style.opacity = 1; }
-    else if (d.join != null) { const [a, c] = s.pairs[+d.join]; $('[data-jw="' + d.join + '"]', body).textContent = a + c; say(RS.tx.join(a, c), who); }
-    else if (d.pw) say(d.pw, who);
+    else if (d.clap != null) { const it = s.items[+d.clap]; say(RS.tx.clap(it), who); const w = $('[data-whole="' + d.clap + '"]', body); if (w) { w.style.opacity = 1; arTag(w, [it.w]); } }
+    else if (d.join != null) { const [a, c] = s.pairs[+d.join]; $('[data-jw="' + d.join + '"]', body).textContent = a + c; say(RS.tx.join(a, c), who); arTag($('.whole', b.closest('.citem')), [a + c]); }
+    else if (d.pw) { say(d.pw, who); arTag($('.whole', b.closest('.citem')), [d.pw]); }
     else if (d.drill) goTo('read', () => { readTab('speed'); openDrill(d.drill); });
   };
 }
@@ -902,7 +1049,7 @@ function Reader(host, cfg) {
     else if (a.startsWith('clap')) {
       const n = +a.slice(4); R.phase = ''; taskDone(); ctl();
       celebrate(T_.show, ['', 'Good reading!', 'Great reading!', 'Amazing! You read like a real actor!'][n] + ' You finished “' + cfg.title + '”.', n);
-      if (cfg.onEnd) cfg.onEnd();
+      if (cfg.onEnd) cfg.onEnd({ show: n });
     }
   }
   host.onclick = e => {
@@ -1199,15 +1346,16 @@ function wordsTab(list) {
   $('#rdWordsIn').innerHTML = '<p class="mute">' + known + ' known · ' + (all.length - known) + ' still learning. Words from the stories, and words you added.</p><div id="fcBox"></div>';
   drawCard();
 }
-function cardDone() { WQ.i++; WQ.flip = false; drawCard(); if (WQ.go && WQ.i >= WQ.list.length && goIs('words')) goStepDone('words'); }
+function cardDone() { WQ.i++; WQ.flip = false; WQ.ar = false; drawCard(); if (WQ.go && WQ.i >= WQ.list.length && goIs('words')) goStepDone('words'); }
 function drawCard() {
   const box = $('#fcBox'); if (!box) return;
   const w = WQ.list[WQ.i];
   if (!w) { box.innerHTML = '<div class="fc"><div class="fw">All done!</div><p class="mute">You practiced ' + WQ.list.length + ' words.</p><button class="btn pri" id="fcAgain">' + ico('redo') + 'Practice again</button></div>'; return; }
-  const cc = w.ch && w.ch.join('') === w.w.toLowerCase() ? w.ch : null;
+  const cc = w.ch && w.ch.join('') === w.w.toLowerCase() ? w.ch : null, ar = arOf(w.w), arOn = WQ.ar || S.ar;
   box.innerHTML = '<p class="mute" style="text-align:center">' + (WQ.i + 1) + ' of ' + WQ.list.length + '</p><div class="fc">' +
-    '<div class="fw">' + PH.wordHTML(w.w, { colors: true, chunks: true, curChunks: cc }) + '</div><div class="row c"><button class="btn mic" id="fcMic">' + ico('mic') + 'Read it</button><button class="btn" id="fcHear">' + ico('sound') + 'Hear it</button></div><p class="sh-mic" id="fcMicR" aria-live="polite"></p>' +
-    (WQ.flip ? '<div class="pic">' + esc(w.p || '') + '</div><div class="def">' + esc(w.d || 'Ask a grown-up what it means.') + '</div>' + (w.x ? '<div class="ex">' + esc(w.x) + '</div>' : '') + (S.ar && w.ar ? '<div class="ar" lang="ar">' + esc(w.ar) + '</div>' : '') +
+    '<div class="fw' + (ar ? ' tapw" data-fcw role="button" tabindex="0" aria-label="' + esc(w.w) + ': tap to see it in Arabic' : '') + '">' + PH.wordHTML(w.w, { colors: true, chunks: true, curChunks: cc }) + '</div>' +
+    (ar ? '<div class="artr" id="fcAr" lang="ar"' + (arOn ? '' : ' hidden') + '>' + esc(ar) + '</div>' + (arOn ? '' : '<p class="taphint" id="fcArH">Tap the word to see it in Arabic.</p>') : '') + '<div class="row c"><button class="btn mic" id="fcMic">' + ico('mic') + 'Read it</button><button class="btn" id="fcHear">' + ico('sound') + 'Hear it</button></div><p class="sh-mic" id="fcMicR" aria-live="polite"></p>' +
+    (WQ.flip ? '<div class="pic">' + esc(w.p || '') + '</div><div class="def">' + esc(w.d || 'Ask a grown-up what it means.') + '</div>' + (w.x ? '<div class="ex">' + esc(w.x) + '</div>' : '') +
       '<div class="row c"><button class="btn" id="fcNo">' + ico('redo') + 'Practice again</button><button class="btn pri" id="fcYes">' + ico('check') + 'I knew it</button></div>'
       : '<p class="mute">Read it. What does it mean?</p><button class="btn pri" id="fcFlip">Show the meaning</button>') + '</div>';
 }
@@ -1216,6 +1364,7 @@ $('#rdWordsIn').addEventListener('click', e => {
   if (e.target.closest('#fcAgain')) { wordsTab(WQ.go ? WQ.list : null); return; }
   if (!w) return; const k = w.w.toLowerCase(), rec = P.words[k] || (P.words[k] = { box: 0, seen: 0 });
   if (e.target.closest('#fcHear')) say(w.w, 'sara');
+  else if (e.target.closest('[data-fcw]')) { WQ.ar = true; const a = $('#fcAr'), hn = $('#fcArH'); if (a) a.hidden = false; if (hn) hn.remove(); }
   else if (e.target.closest('#fcMic')) {
     if (EAR.on) { EAR.stop(); return; }
     const b = $('#fcMic'), out = $('#fcMicR'), card = WQ.i;
@@ -1237,6 +1386,7 @@ $('#rdWordsIn').addEventListener('click', e => {
   else if (e.target.closest('#fcYes')) { const before = rec.box || 0; rec.box = Math.min(3, before + 1); rec.seen++; if (before < 2 && rec.box >= 2) addStars(1); RS.save(); cardDone(); }
   else if (e.target.closest('#fcNo')) { rec.box = 0; rec.seen++; RS.save(); cardDone(); }
 });
+$('#rdWordsIn').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-fcw]')) { e.preventDefault(); e.target.click(); } });
 
 /* ---------- SENTENCES ---------- */
 function sayThen(text, who, fn) {

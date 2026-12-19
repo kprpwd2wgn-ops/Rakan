@@ -204,7 +204,7 @@ def build_read():
         assert '</script' not in js.lower(), m.group(1)
         return '<script>\n/* '+m.group(1)+' */\n'+js+'\n</script>'
     html,n=re.subn(r'<script src="(js/[a-z]+\.js)"></script>',inline,html)
-    assert n==6,n
+    assert n==7,n
     open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
     print('built read-with-sara-brian.html',len(html))
 for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build(n)

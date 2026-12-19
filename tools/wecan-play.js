@@ -1,9 +1,10 @@
 // Plays روبو يشرح We Can! 3 (we-can-3-explain.html) through in headless Chromium: every station of every lesson
-// (its scenes, answering each question right, or wrong with --wrong), the game after it (played by a bot that taps
-// what a child would), the gift and its sticker, and each unit challenge; then the lesson map, the album, the games
-// room (every game on a unit), the memory game, the word book, the poems, the rules and the sounds pages, then the
-// mistakes review (a lesson answered wrong first, two review rounds a day apart) and the parents' report.
-// Timers run 20 times faster. Saves one screenshot of each kind of scene and game.
+// (its scenes, answering each question right, or wrong with --wrong; each your-turn card answered into a pretend
+// microphone, `EAR.fake`, with a right answer made from its pattern, or a wrong one, and each chant read into it, all
+// of it or half), the gift and its sticker, and each unit challenge; then the lesson map, the album, the word book,
+// the poems, the rules and the sounds pages, a your-turn card where no microphone works, then the mistakes review (a
+// lesson answered wrong first, two review rounds a day apart) and the parents' report. The games were taken out on
+// 19 Dec 2026. Timers run 20 times faster. Saves one screenshot of each kind of scene.
 // usage: node tools/wecan-play.js [unit numbers...] [--shots <dir>] [--wrong]
 const path = require('path');
 const fs = require('fs');
@@ -30,8 +31,7 @@ const { chromium } = require('playwright');
   const units = await page.evaluate(() => UNITS.map(u => ({ n: u.n, lessons: u.lessons.map(L => ({ id: L.id, parts: L.parts ? L.parts.length : 0 })) })));
   const seen = new Set();
   const shot = async name => { if (shots && !seen.has(name)) { seen.add(name); await page.waitForTimeout(250); await page.screenshot({ path: path.join(shots, `${name}.png`) }); } };
-  let scenes = 0, questions = 0, games = 0, parts = 0;
-  const gameStats = {};
+  let scenes = 0, questions = 0, parts = 0, mics = 0, reads = 0;
 
   // play the scenes on screen until the player is left; mode says how to answer: 'right', 'wrong', or 'first-wrong'
   // (wrong, then right when the question comes back)
@@ -72,9 +72,30 @@ const { chromium } = require('playwright');
         }
         await page.waitForTimeout(80);
         await page.evaluate(() => step(1));
-      } else if (st.k === 'you') {
-        await page.click('#said');
-        await page.waitForTimeout(150);
+      } else if (st.k === 'you' || st.k === 'cha') {
+        // the pretend microphone hears a right answer made from the card's pattern (or the whole chant), or a wrong one
+        const bad = mode === 'wrong' || (mode === 'first-wrong' && !st.re);
+        if (st.k === 'cha') {
+          for (let k = 0; k < 80 && !(await page.evaluate(() => { const c = document.getElementById('cend'); return !!c && !c.hidden; })); k++) await page.waitForTimeout(40);
+        }
+        const said = await page.evaluate(bad => {
+          const s = P.scenes[P.i];
+          if (s.k === 'cha') { const ls = CHANTS[s.c].lines.map(l => l[0]); return (bad ? ls.slice(0, Math.ceil(ls.length / 2)) : ls).join(' '); }
+          const ps = answerPieces(answerAlts(s)[0]);
+          const ws = ps.map(p => p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0]).filter(Boolean);
+          return ws.slice(bad ? (ws.length >= 7 ? 2 : 1) : 0).join(' ');
+        }, bad);
+        await page.evaluate(t => { EAR.fake = () => t; }, said);
+        if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }
+        await page.click('#mic');
+        let res = null;
+        for (let k = 0; k < 60 && !res; k++) { await page.waitForTimeout(30); res = await page.evaluate(() => { const f = document.querySelector('.fixbox'); return f && !f.hidden ? { cls: f.className, txt: f.textContent, rd: document.querySelectorAll('.kw.rd').length } : null; }); }
+        if (st.k === 'cha') reads++; else mics++;
+        await shot(st.k + (bad ? '-fix' : '-ok'));
+        if (!res) errors.push(`${label}: the ${st.k} card showed no result for «${said}»`);
+        else if (res.cls.includes(bad ? 'no' : 'ok') === false) errors.push(`${label}: «${said}» was taken as ${res.cls} (${res.txt})`);
+        else if (st.k === 'cha' && !res.rd) errors.push(`${label}: no chant word marked as read`);
+        await page.waitForTimeout(120);
         const still = await page.evaluate(i => SC.name === 'player' && P.i === i, st.i);
         if (still) await page.evaluate(() => step(1));
       } else {
@@ -85,74 +106,8 @@ const { chromium } = require('playwright');
     return 'player';
   }
 
-  // the game after a part: a bot taps what a child would (one wrong tap a round with --wrong)
-  async function playGame(label, bad) {
-    const kind = await page.evaluate(() => SC.arg.free != null ? SC.arg.kind : SC.arg.L.parts[SC.arg.si].g);
-    let shotDone = false;
-    for (let guard = 0; guard < 900; guard++) {
-      await page.waitForTimeout(40);
-      const r = await page.evaluate(bad => {
-        if (SC.name !== 'game') return { left: SC.name };
-        const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
-        const click = el => { el.click(); return true; };
-        const b1 = q('#gstart'); if (b1) return { did: click(b1) && 'start' };
-        const b2 = q('#gnext') || q('#gagain'); if (b2) return { over: true };
-        window.__slip = window.__slip || new Set();
-        const once = key => { if (!bad || window.__slip.has(key)) return false; window.__slip.add(key); return true; };
-        // balloons, the hidden picture, what did you hear, fish
-        const rnd = (q('.gdots i.cur') ? qa('.gdots i').indexOf(q('.gdots i.cur')) : 0) + ':' + (q('.mys .mp, .hear .hopt, .sky .bal') || {}).innerHTML;
-        for (const [sel, wsel] of [['.bal[data-ok="1"]:not(.pop)', '.bal[data-ok="0"]:not(.fall)'], ['.mys ~ .opts .opt[data-ok="1"]:not(:disabled):not(.ok)', '.mys ~ .opts .opt[data-ok="0"]:not(:disabled)'],
-          ['.hopt[data-ok="1"]:not(.ok)', '.hopt[data-ok="0"]:not(:disabled)'], ['.fish[data-ok="1"]:not(.caught)', '.fish[data-ok="0"]:not(.gone)']]) {
-          const right = q(sel);
-          if (!right) continue;
-          const w = q(wsel);
-          if (w && once(sel + rnd)) return { did: click(w) && 'wrong' };
-          return { did: click(right) && 'right' };
-        }
-        // the rocket: the button that tells the truth
-        const yes = q('#ryes');
-        if (yes) { const card = q('#rcard').innerHTML; const good = q('.rbtns [data-ok="1"]'), badB = q('.rbtns [data-ok="0"]'); if (once('rk' + card)) return { did: click(badB) && 'wrong' }; return { did: click(good) && 'right' }; }
-        // the train: the next word, or another one first
-        const tiles = qa('.trn ~ .tiles .tile:not(.used)');
-        if (tiles.length) {
-          const k = qa('.wag.on').length, want = tiles.reduce((a, t) => +t.dataset.i < +a.dataset.i ? t : a);
-          const w = tiles.find(t => t.textContent !== want.textContent);
-          if (w && once('tr' + q('.trn').innerHTML.length + ':' + k)) return { did: click(w) && 'wrong' };
-          return { did: click(want) && 'right' };
-        }
-        // memory: a wrong pair once, then each pair
-        const cards = qa('.mem .mc');
-        if (cards.length) {
-          const open = cards.filter(c => c.classList.contains('open') && !c.classList.contains('done'));
-          if (open.length >= 2) return { did: 'wait' };
-          const closed = cards.filter(c => !c.classList.contains('open'));
-          if (!closed.length) return { did: 'wait' };
-          if (open.length === 1) {
-            const mate = closed.find(c => c.dataset.i === open[0].dataset.i), other = closed.find(c => c.dataset.i !== open[0].dataset.i);
-            if (other && once('mem')) return { did: click(other) && 'wrong' };
-            return { did: mate ? click(mate) && 'right' : 'wait' };
-          }
-          return { did: click(closed[0]) && 'flip' };
-        }
-        return { did: 'wait' };
-      }, bad);
-      if (r.left) return { kind, left: r.left };
-      if (!shotDone && r.did && r.did !== 'start' && r.did !== 'wait') { shotDone = true; await shot('game-' + kind); }
-      if (r.over) {
-        await shot('gameover');
-        const res = await page.evaluate(() => (document.querySelector('.gbig') || {}).textContent || '');
-        gameStats[kind] = (gameStats[kind] || 0) + 1;
-        await page.evaluate(() => { const b = document.getElementById('gnext'); if (b) b.click(); });   // it goes on by itself too
-        await page.waitForTimeout(80);
-        return { kind, res, left: await page.evaluate(() => SC.name) };
-      }
-    }
-    errors.push(`${label}: game ${kind} did not end`);
-    return { kind, left: 'game' };
-  }
-
   async function openGift(label) {
-    if ((await page.evaluate(() => SC.name)) !== 'reward') { errors.push(`${label}: no gift after the game`); return; }
+    if ((await page.evaluate(() => SC.name)) !== 'reward') { errors.push(`${label}: no gift after the station`); return; }
     await page.evaluate(() => { const g = document.getElementById('gift'); if (g && !g.hidden) g.click(); });   // it opens by itself after a while
     await page.waitForTimeout(150);
     await shot('reward');
@@ -160,7 +115,7 @@ const { chromium } = require('playwright');
     if (!ok) errors.push(`${label}: the gift did not open`);
   }
 
-  // a lesson: each part in turn (scenes, game, gift), or the unit challenge
+  // a lesson: each part in turn (scenes, gift), or the unit challenge
   async function playLesson(id, mode) {
     const L = await page.evaluate(id => ({ parts: LESSON[id].parts ? LESSON[id].parts.length : 0, kind: LESSON[id].kind }), id);
     if (!L.parts) {
@@ -176,11 +131,7 @@ const { chromium } = require('playwright');
       parts++;
       await page.evaluate(([id, si]) => go('player', { L: LESSON[id], si }), [id, si]);
       const at = await playOn(`${id} part ${si + 1}`, mode);
-      if (at === 'game') {
-        games++;
-        const g = await playGame(`${id} part ${si + 1}`, mode !== 'right');
-        if (g.left !== 'reward') errors.push(`${id} part ${si + 1}: after the ${g.kind} game came ${g.left}`);
-      } else if (at !== 'reward') errors.push(`${id} part ${si + 1}: after the scenes came ${at}`);
+      if (at !== 'reward') errors.push(`${id} part ${si + 1}: after the scenes came ${at}`);
       await openGift(`${id} part ${si + 1}`);
     }
     const last = await page.evaluate(() => { const b = document.getElementById('rend'); if (b) b.click(); return !!b; });
@@ -196,7 +147,7 @@ const { chromium } = require('playwright');
     if (only.length && !only.includes(u.n)) continue;
     for (const L of u.lessons) await playLesson(L.id, wrong ? 'wrong' : 'right');
   }
-  // the map of a finished lesson, the album and the games room
+  // the map of a finished lesson and the album
   const firstL = units.find(u => !only.length || only.includes(u.n)).lessons[0].id;
   await page.evaluate(id => go('map', LESSON[id]), firstL); await page.waitForTimeout(300);
   const mapOk = await page.evaluate(() => ({ rows: document.querySelectorAll('.mrow').length, path: (document.querySelector('#mpath path') || { getAttribute: () => '' }).getAttribute('d').length }));
@@ -206,27 +157,28 @@ const { chromium } = require('playwright');
   const alb = await page.evaluate(() => ({ got: document.querySelectorAll('.astk:not(.off)').length, all: document.querySelectorAll('.astk').length }));
   if (!only.length && alb.got !== alb.all) errors.push(`album: ${alb.got} of ${alb.all} stickers after every lesson`);
   if (!alb.got) errors.push('album: no stickers');
+  const golds = await page.evaluate(() => document.querySelectorAll('.astk.gold').length);
+  if (!wrong && !golds) errors.push('album: no gold sticker after a run with every answer right');
   await page.click('.astk:not(.off)'); await page.waitForTimeout(150);
   if (shots) await page.screenshot({ path: path.join(shots, 'album.png'), fullPage: true });
-  await page.evaluate(() => go('games')); await page.waitForTimeout(200);
-  if (shots) await page.screenshot({ path: path.join(shots, 'games-room.png') });
-  for (const [kind, un] of [['balloon', 2], ['mystery', 3], ['memory', 4], ['rocket', 5], ['train', 6], ['hear', 1], ['fish', 2]]) {
-    await page.evaluate(([kind, un]) => { ROOM_U = un; go('games', null, false); go('game', { free: un, kind }); }, [kind, un]);
-    await page.waitForTimeout(100);
-    const g = await playGame(`room ${kind} unit ${un}`, false);
-    if (g.left !== 'game' || !/من/.test(g.res || '')) errors.push(`room ${kind}: ${JSON.stringify(g)}`);
-    await shot('room-over');
-  }
-  // the library pages and the memory game
-  for (const [name, arg] of [['home'], ['words', 1], ['chants'], ['rules'], ['sounds'], ['memory', 1]]) {
-    await page.evaluate(([n, a]) => go(n, n === 'memory' ? UNITS.find(u => u.n === a) : a), [name, arg]);
+  // the library pages; no games, games room or memory game any more
+  for (const [name, arg] of [['home'], ['words', 1], ['chants'], ['rules'], ['sounds']]) {
+    await page.evaluate(([n, a]) => go(n, a), [name, arg]);
     await page.waitForTimeout(250);
-    if (name === 'memory') {
-      const n = await page.$$eval('.mc', x => x.length);
-      for (let k = 0; k < n; k++) { await page.click(`.mc[data-k="${k}"]`).catch(() => {}); await page.waitForTimeout(80); }
-    }
     if (shots) await page.screenshot({ path: path.join(shots, `lib-${name}.png`) });
   }
+  const left = await page.evaluate(() => { go('home', null, false); const h = document.getElementById('app').innerHTML; go('unit', UNITS[1], false); return h + document.getElementById('app').innerHTML; });
+  if (/ساحة الألعاب|لعبة الذاكرة|data-go="games"/.test(left)) errors.push('a games button is still on the home or unit screen');
+  // a your-turn card where no microphone works: a note with the GitHub link (on the play link) and a button to go on
+  await page.evaluate(() => { EAR.fake = null; const L = LESSON.u1l1, i = L.scenes.findIndex(x => x.k === 'you'), si = L.parts.findIndex(p => p.a <= i && i < p.b); go('player', { L, si }); P.i = i - L.parts[si].a; show(); });
+  await page.waitForTimeout(150);
+  await page.click('#mic'); await page.waitForTimeout(150);
+  const nomic = await page.evaluate(() => ({ note: !!document.querySelector('.nomic'), btn: !!document.getElementById('mskip'), i: P.i }));
+  if (!nomic.note || !nomic.btn) errors.push(`no microphone: ${JSON.stringify(nomic)}`);
+  await shot('you-nomic');
+  if (nomic.btn) { await page.click('#mskip'); await page.waitForTimeout(100); if ((await page.evaluate(() => P.i)) === nomic.i) errors.push('no microphone: «التالي» did not go on'); }
+  const selfCheck = await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => /قلتها|قرأتها/.test(b.textContent)).length);
+  if (selfCheck) errors.push('a «قلتها» or «قرأتها» button is still there');
   // open one chant, one rule and one sound
   await page.evaluate(() => go('reader', CHANTS[0])); await page.waitForTimeout(200);
   await page.click('#rall'); await page.waitForTimeout(400);
@@ -278,7 +230,7 @@ const { chromium } = require('playwright');
   if (!said.n) errors.push('Robo said nothing at all');
   if (said.bad.length) errors.push('Robo said an instruction: ' + said.bad.join(' | '));
   await browser.close();
-  console.log(`${parts} stations, ${scenes} scenes, ${questions} questions, ${games} games ${JSON.stringify(gameStats)}; review: ${missed} mistakes, ${round} a round, ${after.learned} learned, ${after.left} left`);
+  console.log(`${parts} stations, ${scenes} scenes, ${questions} questions, ${mics} answers and ${reads} chants by microphone; review: ${missed} mistakes, ${round} a round, ${after.learned} learned, ${after.left} left`);
   if (errors.length) { console.log('ERRORS:\n' + [...new Set(errors)].map(e => '  ' + e).join('\n')); process.exit(1); }
   console.log('OK: no errors');
 })();

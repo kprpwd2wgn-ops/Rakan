@@ -185,7 +185,7 @@ function toast(msg) { const t = document.getElementById('toast'); t.textContent 
 
 /* ---------- progress, kept in this browser ---------- */
 const KEY = 'rakan-wecan3-explain-v1';
-const DEF = () => ({ ls: {}, mem: {}, set: { sfx: true, auto: true, slow: false }, hello: false, miss: {}, won: [], learned: 0, days: {}, tot: { ok: 0, no: 0 } });
+const DEF = () => ({ ls: {}, set: { sfx: true, auto: true, slow: false }, hello: false, miss: {}, won: [], learned: 0, days: {}, tot: { ok: 0, no: 0 }, mic: { ok: 0, no: 0 }, fix: [] });
 let ST = (() => { try { const r = localStorage.getItem(KEY); if (r) { const o = Object.assign(DEF(), JSON.parse(r)); o.set = Object.assign(DEF().set, o.set); return o; } } catch (e) {} return DEF(); })();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
 const lsOf = id => ST.ls[id] || (ST.ls[id] = { s: 0, d: false, at: 0 });
@@ -221,7 +221,7 @@ function go(name, arg, push = true) {
   if (push && SC.name && SC.name !== 'splash') nav.push(SC);
   SC = { name, arg };
   window.scrollTo(0, 0);
-  ({ splash, home, unit, map: lessonMap, player, game: gameScreen, reward, album, games: gamesRoom, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, memory, end: endScreen, report: reportPage })[name](arg);
+  ({ splash, home, unit, map: lessonMap, player, reward, album, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, end: endScreen, report: reportPage })[name](arg);
 }
 function back() { VO.stop(); const s = nav.pop(); if (s) go(s.name, s.arg, false); else go('home', null, false); }
 const topBar = (title, sub) => `<div class="top"><button class="icon-btn" data-act="back" aria-label="رجوع">➡️</button><h2>${title}${sub ? `<small>${sub}</small>` : ''}</h2><span class="starcount">⭐ ${num(totalStars())}</span></div>`;
@@ -239,7 +239,7 @@ function splash() {
     <p>كل كلمة، وكل حرف، وكل قاعدة، وكل قصيدة في كتابك… بطريقة ممتعة!</p>
     <button class="big-btn" id="start">ابدأ ▶</button>
     <div class="nomusic">🔊 أصوات حقيقية بلا موسيقى</div></div>`;
-  document.getElementById('start').onclick = () => { UNMUTE.go(); VO.start(); FX.init(); sfx('pop'); go('home'); if (!ST.hello) { ST.hello = true; save(); } };
+  document.getElementById('start').onclick = () => { UNMUTE.go(); VO.start(); EAR.init(); FX.init(); sfx('pop'); go('home'); if (!ST.hello) { ST.hello = true; save(); } };
 }
 
 function home() {
@@ -255,8 +255,7 @@ function home() {
   const rev = all ? `<button class="revcard${due ? '' : ' wait'}" id="rev"><span class="ue">🔁</span><span class="ut"><b>مراجعة أخطائي</b><small>${due ? 'جاهزة الآن: ' + qCount(due) : 'تعود غدًا: ' + qCount(all)}</small></span><span class="us">${due ? '▶' : '⏳'}</span></button>` : '';
   app.innerHTML = `<div class="hero">${ROBO()}<div><h1>روبو يشرح <span class="en" style="white-space:nowrap">We Can! 3</span></h1><p>الجزء الأول: ٦ وحدات، والأصوات، وكتاب النشاط</p></div><span class="starcount" style="margin-inline-start:auto;color:var(--ink)">⭐ ${num(totalStars())}</span></div>
     ${rev}
-    <div class="funrow">
-      <button class="fun f1" data-go="games"><span>🎮</span><b>ساحة الألعاب<small>٧ ألعاب بكلمات كتابك</small></b></button>
+    <div class="funrow one">
       <button class="fun f2" data-go="album"><span>🎖️</span><b>ملصقاتي<small>${num(stickerCount())} من ${num(UNITS.reduce((a, u) => a + u.lessons.reduce((b, L) => b + (L.parts ? L.parts.length : 0), 0), 0))}</small></b></button>
     </div>
     <div class="units">${units}</div>
@@ -287,17 +286,15 @@ function unit(u) {
     return `<button class="lesson" data-l="${L.id}"><span class="li">${KIND_ICON[L.kind] || '📘'}</span>
       <span class="lt"><div class="len">${esc(L.en)}</div><div class="lar">${seg(L.a)}</div><div class="lp">${pages(L.page)}</div>${prog}</span>${starRow(s.s)}</button>`;
   }).join('');
-  const hasPics = unitWords(u).filter(w => isPic(w.p)).length >= 6;
   app.innerHTML = topBar(u.n ? '<span class="en">Unit ' + u.n + '</span>' : 'مفتاح الكتاب') + `
     <div class="ubanner" style="background:${u.color}"><span class="ue">${u.icon}</span><div><div class="uen">${esc(u.en)}</div><div class="uar">${seg(u.a)}</div></div></div>
     ${rows}
     <div class="extras">
-      ${hasPics ? `<button data-x="mem"><span>🃏</span>لعبة الذاكرة</button>` : ''}
       <button data-x="words"><span>🖼️</span>كلمات الوحدة</button>
       <button data-x="chants"><span>📜</span>قصائدها</button>
     </div>`;
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sfx('tap'); const L = LESSON[b.dataset.l]; go(L.parts ? 'map' : 'player', L); });
-  app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sfx('tap'); const x = b.dataset.x; if (x === 'mem') go('memory', u); else if (x === 'words') go('words', u.n); else go('chants', u.n); });
+  app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sfx('tap'); const x = b.dataset.x; if (x === 'words') go('words', u.n); else go('chants', u.n); });
   const next = u.lessons.find(L => !lsOf(L.id).d);
   if (VO.idx && next) VO.pack(next.kind === 'quiz' ? 'u' + u.n + 'q' : next.id);
 }
@@ -309,7 +306,7 @@ function player(arg) {
   const L = arg.L || arg, si = arg.L ? arg.si : null, part = si != null ? L.parts[si] : null;
   const review = L.kind === 'review';
   const scenes = part ? L.scenes.slice(part.a, part.b) : L.kind === 'quiz' ? challenge(L.u) : L.scenes;
-  P = { L, si, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review, streak: 0 };
+  P = { L, si, scenes, i: 0, tok: 0, ans: {}, mic: {}, auto: ST.set.auto, review, streak: 0 };
   tick.at = 0;
   app.innerHTML = `<div class="player">
     <div class="ptop"><button class="icon-btn" data-act="back" aria-label="خروج">✖️</button><div class="prog" id="prog"><i></i></div><span class="starcount" id="pscore">✔ ${num(0)}</span></div>
@@ -358,13 +355,13 @@ function finish() {
   const L = P.L, first = P.scenes.map((s, i) => [s, i]).filter(([s]) => s.k === 'q' && !s.re);   // second tries do not count
   const qs = first.length, ok = first.filter(([, i]) => P.ans[i]).length;
   tick();
-  if (P.si != null) {   // a part: keep its answers (the better of two tries), then its game, then its sticker
+  if (P.si != null) {   // a part: keep its answers (the better of two tries), then its sticker: gold when every answer was right
     const sv = lsOf(L.id); sv.p = sv.p || {};
     const r = sv.p[P.si] || (sv.p[P.si] = {});
     if (!r.t || r.qs == null || (qs && ok / qs >= (r.ok || 0) / (r.qs || 1))) { r.ok = ok; r.qs = qs; }
-    r.t = Date.now(); save();
-    const g = { L, si: P.si, ok, qs };
-    return L.parts[P.si].g ? go('game', g, false) : go('reward', Object.assign(g, { score: 0, max: 0 }), false);
+    const mics = Object.values(P.mic), gold = (qs > 0 || mics.length > 0) && ok === qs && mics.every(m => m.ok);
+    r.pg = gold ? 1 : 0; r.t = Date.now(); save();
+    return go('reward', { L, si: P.si, ok, qs, gold }, false);
   }
   if (P.review) { save(); return go('end', { L, stars: 0, ok, qs, review: true }, false); }
   const r = qs ? ok / qs : 1, stars = r >= .85 ? 3 : r >= .6 ? 2 : 1;
@@ -442,12 +439,27 @@ const RUN = {
     el.onclick = () => VO.say(EK(s.e, el));
     return VO.say([EK(s.e, el), 250, R(s.a), s.x ? [300, R(s.x)] : []]);
   },
-  async you(st, s, tok) {
+  async you(st, s, tok) {   // he answers into the microphone; the page shows the right sentence, with what was missing in colour
     st.innerHTML = `<div class="card you"><div class="duo" style="margin:0">${OLLIE()}</div><div class="q" data-k>${kwords(s.e)}</div><div class="hint">${esc(s.h)}</div>
-      <div class="mean" style="font-size:20px">${seg(s.a)}</div><div class="mic">🗣️</div><br><button class="go-btn" id="said">✔ قلتها</button></div>`;
-    const el = st.querySelector('[data-k]');
+      <div class="mean" style="font-size:20px">${seg(s.a)}</div><div class="micbox"></div></div>`;
+    const el = st.querySelector('[data-k]'), at = P.i;
     el.onclick = () => VO.say(EK(s.e, el));
-    st.querySelector('#said').onclick = () => { sfx('ok'); burstAt(st.querySelector('#said')); VO.say(E(pick(PRAISE))).then(() => { if (live(tok)) step(1); }); };
+    micBox(st, tok, {
+      lab: 'اضغط 🎤 وأجب بجملة كاملة',
+      check: text => {
+        const r = checkAnswer(s, text);
+        r.html = r.ok ? `<b>✔ إجابة صحيحة!</b><div class="fixs en">${r.html}</div>`
+          : `<b>✘ الأصح أن تقول:</b><div class="fixs en">${r.html}</div><small class="legend">الملوّن بالبرتقالي نقص من جملتك أو تغيّر</small>`;
+        if (!r.ok && r.clip && VO.has('e' + fnv(r.clip))) r.say = [300, E(r.clip)];
+        return r;
+      },
+      done(ok, r, first) {
+        const m = P.mic[at] || (P.mic[at] = { ok: false, n: 0 }); m.n++; if (ok) m.ok = true;
+        if (first && !P.scenes[at].re) ST.mic[ok ? 'ok' : 'no']++;
+        if (!ok) ST.fix = (ST.fix || []).concat([{ q: s.e, said: r.said, fix: r.fix, t: Date.now() }]).slice(-30);
+        tick(); save();
+      },
+    });
     VO.say([EK(s.e, el), 250, R(s.a)]);
     return 'wait';
   },
@@ -477,7 +489,7 @@ const RUN = {
   async cha(st, s, tok) {
     const c = CHANTS[s.c];
     st.innerHTML = `<div class="card poem"><span class="tag">📜 نقرؤها كلها</span><h3>${esc(c.e)}</h3><div class="plines">${c.lines.map(l => `<div data-k>${kwords(l[0])}</div>`).join('')}</div>
-      <div id="cend" hidden><div class="mean" style="font-size:20px;margin-top:8px">🗣️ دورك! اقرأها أنت</div><button class="go-btn" id="cread">✔ قرأتها</button> <button class="small-btn" id="cagain">🔁 مرة أخرى</button></div></div>`;
+      <div id="cend" hidden><div class="mean" style="font-size:20px;margin-top:8px">🗣️ دورك! اقرأها أنت</div><div class="micbox"></div><button class="small-btn" id="cagain">🔁 اسمعها مرة أخرى</button></div></div>`;
     const ls = [...st.querySelectorAll('.plines div')];
     const along = () => {
       const list = [];
@@ -486,8 +498,17 @@ const RUN = {
       return VO.say(list);
     };
     ls.forEach((el, i) => el.onclick = () => VO.say(EK(c.lines[i][0], el)));
-    st.querySelector('#cread').onclick = () => { sfx('ok'); burstAt(st.querySelector('#cread')); VO.say(E(pick(PRAISE))).then(() => { if (live(tok)) step(1); }); };
-    st.querySelector('#cagain').onclick = () => along();
+    const at = P.i, kws = [...st.querySelectorAll('.plines .kw')];
+    micBox(st, tok, {
+      lab: 'اضغط 🎤 واقرأ القصيدة كلها', long: true,
+      check: text => {
+        const r = readCheck(c.lines.map(l => l[0]), text), ok = r.all > 0 && r.got / r.all >= .8;
+        kws.forEach((k, i) => { k.classList.remove('rd', 'ms'); if (r.read[i] !== null) k.classList.add(r.read[i] ? 'rd' : 'ms'); });
+        return { ok, html: `<b>${ok ? '✔ قراءة رائعة!' : '✘ حاول مرة ثانية'}</b> قرأتَ ${num(r.got)} من ${num(r.all)} كلمة${ok ? '' : '<small class="legend">الكلمات الحمراء لم أسمعها، اسمعها ثم اقرأها</small>'}` };
+      },
+      done(ok) { const m = P.mic[at] || (P.mic[at] = { ok: false, n: 0 }); m.n++; if (ok) m.ok = true; tick(); save(); },
+    });
+    st.querySelector('#cagain').onclick = () => { kws.forEach(k => k.classList.remove('rd', 'ms')); along(); };
     const done = await along();
     if (done && live(tok)) st.querySelector('#cend').hidden = false;
     return 'wait';
@@ -748,33 +769,6 @@ function libScene(k, s) {
 }
 let libTok = 0;
 
-/* ---------- memory game ---------- */
-function memory(u) {
-  const ws = [], seenP = new Set();
-  for (const w of mix(unitWords(u).filter(w => isPic(w.p)))) { if (seenP.has(w.p)) continue; seenP.add(w.p); ws.push(w); if (ws.length === 6) break; }
-  const cards = mix(ws.flatMap((w, i) => [{ i, t: 'p' }, { i, t: 'w' }]));
-  let open = [], found = 0, moves = 0, lock = false;
-  app.innerHTML = topBar('لعبة الذاكرة', '<span class="en">Unit ' + u.n + '</span>') + `<div class="memhead"><span>🔁 المحاولات: <b id="mv">${num(0)}</b></span><span>✔ <b id="fd">${num(0)}</b> / ${num(ws.length)}</span></div>
-    <div class="mem">${cards.map((c, k) => `<button class="mc" data-k="${k}"><span class="b">❓</span><span class="f ${c.t === 'w' ? 't' : ''}">${c.t === 'w' ? esc(ws[c.i].e) : pic(ws[c.i].p)}</span></button>`).join('')}</div>`;
-  const els = [...app.querySelectorAll('.mc')];
-  els.forEach((el, k) => el.onclick = async () => {
-    if (lock || el.classList.contains('open')) return;
-    el.classList.add('open'); sfx('flip'); open.push(k);
-    if (cards[k].t === 'w') VO.say(E(ws[cards[k].i].e));
-    if (open.length < 2) return;
-    moves++; document.getElementById('mv').textContent = num(moves);
-    const [a, b] = open; open = [];
-    if (cards[a].i === cards[b].i) {
-      found++; document.getElementById('fd').textContent = num(found);
-      setTimeout(() => { els[a].classList.add('done'); els[b].classList.add('done'); sfx('ok'); burstAt(els[b]); VO.say([E(ws[cards[a].i].e), 150, R(ws[cards[a].i].a)]); }, 350);
-      if (found === ws.length) {
-        const best = ST.mem[u.n]; if (!best || moves < best) { ST.mem[u.n] = moves; save(); }
-        setTimeout(() => { FX.confetti(); sfx('win'); toast(`🏆 فزت في ${num(moves)} محاولة`); }, 1400);
-      }
-    } else { lock = true; setTimeout(() => { els[a].classList.remove('open'); els[b].classList.remove('open'); lock = false; }, 1000); }
-  });
-}
-
 /* ---------- mistakes that come back until they are learned, and the parents' report ---------- */
 // Arabic counts: سؤال واحد، سؤالان، ٣ أسئلة، ١١ سؤالًا (and the same for minutes and days)
 const count3 = (one, two, few, many) => n => n === 1 ? one : n === 2 ? two : num(n) + ' ' + (n <= 10 ? few : many);
@@ -854,6 +848,7 @@ function repData() {
     gold: all.reduce((a, L) => a + (L.parts ? L.parts.filter((_, i) => partRec(L, i) && partRec(L, i).gold).length : 0), 0),
     today: mins(dayKey()), wk: week.reduce((a, w) => a + mins(w.k), 0), wdays: week.filter(w => mins(w.k) >= 1).length,
     acc: tot ? Math.round(100 * ST.tot.ok / tot) : null, tot,
+    mic: ST.mic.ok + ST.mic.no, micAcc: ST.mic.ok + ST.mic.no ? Math.round(100 * ST.mic.ok / (ST.mic.ok + ST.mic.no)) : null, fix: (ST.fix || []).slice().reverse(),
     focus: Object.values(ST.miss).sort((a, b) => b.n - a.n || b.t - a.t),
     units: UNITS.map(u => ({ u, d: u.lessons.filter(L => lsOf(L.id).d).length, n: u.lessons.length, s: u.lessons.reduce((a, L) => a + lsOf(L.id).s, 0) })),
   };
@@ -871,6 +866,7 @@ function reportText() {
   L.push(`🚩 المحطات: ${num(stickerCount())} من ${num(D.parts)} · 🎖️ ملصقات ذهبية: ${num(D.gold)}`);
   L.push(`⏱️ اليوم: ${mCount(D.today)} · آخر ٧ أيام: ${mCount(D.wk)} في ${dCount(D.wdays)}`);
   if (D.acc != null) L.push(`🎯 الإجابات الصحيحة من أول مرة: ${num(D.acc)}٪ (من ${qCount(D.tot)})`);
+  if (D.micAcc != null) L.push(`🎤 إجاباته بالمايك صحيحة من أول مرة: ${num(D.micAcc)}٪ (من ${qCount(D.mic)})`);
   L.push(`📍 آخر درس: ${lastLine(D)}`);
   if (D.next) L.push(`➡️ التالي: ${iso(lname(D.next))}`);
   if (D.focus.length) {
@@ -879,6 +875,10 @@ function reportText() {
     if (D.focus.length > 15) L.push(`… و${num(D.focus.length - 15)} أخرى`);
   } else L.push('🔁 لا أخطاء تنتظر المراجعة الآن.');
   if (ST.learned) L.push(`🏆 أتقنها بعد المراجعة: ${num(ST.learned)}`);
+  if (D.fix.length) {
+    L.push(`🎤 جمل صحّحها له المايك (آخر ${num(Math.min(8, D.fix.length))}):`);
+    D.fix.slice(0, 8).forEach(f => L.push(`• قال: ${iso(f.said)} ← الأصح: ${iso(f.fix)}`));
+  }
   return L.join('\n');
 }
 function reportPage() {
@@ -896,7 +896,9 @@ function reportPage() {
       ${kpi(D.acc == null ? '—' : num(D.acc) + '٪', 'صحيحة من أول مرة')}
       ${kpi(num(ST.learned), 'أتقنها بعد المراجعة')}
       ${kpi(`${num(stickerCount())} من ${num(D.parts)}`, 'المحطات المنتهية')}
-      ${kpi('✨ ' + num(D.gold), 'ملصقات ذهبية (لعب بلا خطأ)')}
+      ${kpi('✨ ' + num(D.gold), 'ملصقات ذهبية (بلا أي خطأ)')}
+      ${kpi(D.micAcc == null ? '—' : num(D.micAcc) + '٪', 'إجابات المايك الصحيحة من أول مرة')}
+      ${kpi(num(D.fix.length), 'جمل صحّحها له المايك')}
     </div>
     <div class="box"><h3>📍 أين وصل</h3>
       <div class="rr"><span class="nm">آخر درس أنهاه<small class="lt">${lastLine(D, true)}</small></span></div>
@@ -906,6 +908,7 @@ function reportPage() {
     <div class="box"><h3>🔁 تحتاج تركيزًا${D.focus.length ? ` (${qCount(D.focus.length)})` : ''}</h3>${focus || '<div class="rr">لا أخطاء تنتظر المراجعة الآن 🎉</div>'}${D.focus.length > 20 ? `<div class="rr">و${num(D.focus.length - 20)} أخرى</div>` : ''}
       <p class="hint">كل سؤال يخطئ فيه يعود إليه في «مراجعة أخطائي»، ويخرج من القائمة بعد أن يجيب عنه صحيحًا في يومين.</p></div>
     ${won ? `<div class="box"><h3>🏆 أتقنها بعد المراجعة</h3>${won}</div>` : ''}
+    <div class="box"><h3>🎤 جمل صحّحها له المايك</h3>${D.fix.slice(0, 10).map(f => `<div class="rr"><span class="nm"><small>${esc(f.q)}</small>قال: <b class="en">${esc(f.said)}</b><small class="lt">الأصح: <b class="en">${esc(f.fix)}</b></small></span><span class="tag">${dshort(f.t)}</span></div>`).join('') || '<div class="rr">لا جمل بعد. في بطاقات «دورك» يجيب بالمايك، ويرى الجملة الصحيحة إن نقص منها شيء.</div>'}</div>
     <div class="box"><h3>⏱️ دقائق التعلّم في آخر ٧ أيام</h3>${D.week.map(w => `<div class="rr"><span class="dn">${DAYS[w.d.getDay()]}</span><span class="nm"><div class="bar"><i style="width:${Math.round(100 * w.m / maxm)}%"></i></div></span><span class="tag">${mCount(w.m)}</span></div>`).join('')}</div>
     <button class="big-btn" id="rcopy" style="width:100%">📋 انسخ التقرير لإرساله</button>
     <textarea id="rtext" readonly hidden aria-label="نص التقرير"></textarea>

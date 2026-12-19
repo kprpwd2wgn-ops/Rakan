@@ -182,7 +182,7 @@ def build_wecan():
     sys.path.insert(0,S); import content
     book=content.load()
     data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
-    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*GAMES*/',rd('games.js'))
+    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*MIC*/',rd('mic.js')).replace('/*STATIONS*/',rd('stations.js'))
     open(os.path.join(O,'we-can-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built we-can-3-explain.html',len(html),content.stats(book))
 # ---- اختبار We Can! 3: python3 src/build.py wecantest  ->  we-can-3-test.html ----

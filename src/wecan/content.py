@@ -11,7 +11,9 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   t English | Arabic                         a title card
   w English | Arabic | picture | Arabic      a word card: Ollie says it, Robo its meaning, Ollie again, then a tip
   s [Who] English | Arabic | Arabic          a sentence: Ollie says it, Robo its meaning, then a note
-  you English | English hint | Arabic        your turn: Ollie asks, Robo says what it means, the child answers out loud
+  you English | English hint | Arabic | answer pattern
+                                             your turn: Ollie asks, Robo says what it means, the child answers into the
+                                             microphone and the page corrects him (see the answer patterns below)
   tab Arabic title / r English | Arabic / end           a table, each row said in English then Arabic
   chant English title | Arabic title / l English | Arabic / end   a chant: line by line, then read along
   snd letters | Arabic | word word ...        a letter team: how it sounds, then its words
@@ -25,6 +27,11 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   ql w[or]d | wrong, wrong                    pick the missing letters
   qt English | T or F | Arabic                true or false, then why
   qa English | right | wrong | wrong          pick the right reply
+
+An answer pattern (or, without one, the hint) says what a right answer looks like: alternatives split by « / »;
+in each, ____ is the child's own words (one to five), * any words, (words) may be left out, and a/an is either
+word. «My name's ____. / I'm ____.» takes «My name is Ali»; «I'm Ali years» is shown «My name's Ali.» corrected.
+An alternative with no ____ or * («Yes, I can.») is a whole sentence: Ollie says it when the answer needs it.
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
 letter by letter. Everything else in an Arabic line is said by Robo, in pieces between the English parts.
@@ -128,8 +135,9 @@ def parse_file(path, book):
                 e, a, x = split(rest, 2, 3)
                 S.append(clean({'k': 's', 'e': e, 'a': a, 'who': who, 'x': x}))
             elif tag == 'you':
-                e, h, a = split(rest, 3)
-                S.append({'k': 'you', 'e': e, 'h': h, 'a': a})
+                e, h, a, c = split(rest, 3, 4)
+                S.append(clean({'k': 'you', 'e': e, 'h': h, 'a': a, 'c': c}))
+                answer_check(S[-1])
             elif tag == 'tab':
                 block = {'k': 'tab', 'a': rest, 'rows': []}
             elif tag == 'chant':
@@ -152,6 +160,69 @@ def parse_file(path, book):
             raise SystemExit(f'{os.path.relpath(path)}:{no}: {e}\n  {line}')
     if block is not None:
         raise SystemExit(f'{os.path.relpath(path)}: a {block["k"]} block has no end')
+
+
+# ---------- your-turn answers: what the microphone checks (the same rules as ANSWER in app.js) ----------
+PIECE = re.compile(r'\(([^)]*)\)([.,!?]*)|(\S+)')
+
+
+def answer_pieces(alt):
+    """[(kind, core, end mark)]: kind 'w' a word (a/an: either), 'opt' words that may be left out, 'slot' his own words
+    (____), 'star' any words (*)."""
+    out = []
+    for m in PIECE.finditer(alt):
+        if m.group(1) is not None:
+            out.append(('opt', m.group(1).strip(), m.group(2)))
+            continue
+        raw = m.group(3)
+        core = raw.rstrip('.,!?;:')
+        tail = raw[len(core):]
+        out.append(('slot', '', tail) if re.fullmatch('_+', core) else ('star', '', tail) if core == '*' else ('w', core, tail))
+    return out
+
+
+def render(ps, shown):
+    """The sentence from its pieces, each shown as given (None: left out, its end mark goes to the piece before)."""
+    out = []
+    for (kind, core, tail), t in zip(ps, shown):
+        if not t:
+            if tail and out:
+                out[-1] += tail
+            continue
+        out.append(t + tail)
+    text = ' '.join(out)
+    return text[:1].upper() + text[1:]
+
+
+def answer_alts(s):
+    return [a.strip() for a in (s.get('c') or s['h']).split(' / ') if a.strip()]
+
+
+def fixed_answers(s):
+    """The model answers of a your-turn card that are whole sentences (no ____ or *), with and without each part
+    that may be left out: Ollie says the one that fits when the child's answer is corrected, so each is recorded."""
+    out = []
+    for alt in answer_alts(s):
+        ps = answer_pieces(alt)
+        if any(k in ('slot', 'star') for k, _, _ in ps):
+            continue
+        opts = [i for i, p in enumerate(ps) if p[0] == 'opt']
+        for mask in range(1 << len(opts)):
+            out.append(render(ps, [(core if mask >> opts.index(i) & 1 else None) if k == 'opt' else core.split('/')[0]
+                                   for i, (k, core, tail) in enumerate(ps)]))
+    return out
+
+
+def answer_check(s):
+    for alt in answer_alts(s):
+        if alt.count('(') != alt.count(')'):
+            raise Bad(f'answer pattern «{alt}»: unmatched brackets')
+        ps = answer_pieces(alt)
+        if not any(k == 'w' for k, _, _ in ps):
+            raise Bad(f'answer pattern «{alt}» has no word of its own to check')
+        for k, core, _ in ps:
+            if k == 'w' and ('/' in core) and any(not re.fullmatch(r"[A-Za-z']+", x) for x in core.split('/')):
+                raise Bad(f'answer pattern «{alt}»: a/b takes single words')
 
 
 def clean(d):
@@ -447,6 +518,7 @@ def spoken(book):
                         ar(s['x'])
                 elif k == 'you':
                     out['e'].add(s['e'])
+                    out['e'].update(fixed_answers(s))
                     ar(s['a'])
                 elif k == 'tab':
                     ar(s['a'])

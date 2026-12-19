@@ -35,8 +35,8 @@ qg He's [a] pilot. | an, am
 qa What does your dad do? | He's a pilot. | His name is Omar. | He's ten.
 qa What's your dad's name? | My dad's name is Omar. | He's a pilot. | She's a nurse.
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What does your dad do? | He's a ____. | مَاذَا يَعْمَلُ أَبُوكَ؟
-you What does your mom do? | She's a ____. | مَاذَا تَعْمَلُ أُمُّكَ؟
+you What does your dad do? | He's a ____. | مَاذَا يَعْمَلُ أَبُوكَ؟ | He's a/an ____.
+you What does your mom do? | She's a ____. | مَاذَا تَعْمَلُ أُمُّكَ؟ | She's a/an ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s [A] What's your dad's name? | مَا اسْمُ أَبِيكَ؟ | ‹dad's› تَعْنِي: لِلْأَبِ.
 s [B] My dad's name is Omar. | اِسْمُ أَبِي عُمَرُ.
@@ -138,7 +138,7 @@ act When I grow up, I want to be a doctor! | تَخَيَّلْ أَنَّكَ �
 act When I grow up, I want to be a baker! | تَخَيَّلْ أَنَّكَ تَعْجِنُ الْخُبْزَ! | 🥐
 qg When I grow up, I want to be a [baker]. | bread, bake
 qg When I [grow] up, I want to be a writer. | go, glow
-you What do you want to be when you grow up? | When I grow up, I want to be a ____. | مَاذَا تُرِيدُ أَنْ تَكُونَ عِنْدَمَا تَكْبَرُ؟
+you What do you want to be when you grow up? | When I grow up, I want to be a ____. | مَاذَا تُرِيدُ أَنْ تَكُونَ عِنْدَمَا تَكْبَرُ؟ | (When I grow up,) I want to be a/an ____.
 s When I grow up, I want to be a computer programmer. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ مُبَرْمِجَ حَاسُوبٍ.
 s When I grow up, I want to be an engineer. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ مُهَنْدِسًا.
 s When I grow up, I want to be a businessman. | عِنْدَمَا أَكْبَرُ، أُرِيدُ أَنْ أَكُونَ رَجُلَ أَعْمَالٍ.

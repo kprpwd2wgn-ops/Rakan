@@ -49,8 +49,8 @@ qg Yesterday, I [got] up at eight o'clock. | get, gets
 qg I usually [go] to bed at nine thirty. | went, goes
 qo What time did you get up yesterday?
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What time do you get up in the morning? | I usually get up at ____. | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟
-you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | فِي أَيِّ سَاعَةٍ نِمْتَ أَمْسِ؟
+you What time do you get up in the morning? | I usually get up at ____. | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟ | I (usually) get up at ____.
+you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | فِي أَيِّ سَاعَةٍ نِمْتَ أَمْسِ؟ | (Yesterday,) I went to bed at ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s [Teacher] I usually go to bed at nine thirty. | عَادَةً أَنَامُ فِي التَّاسِعَةِ وَالنِّصْفِ.
 s [Teacher] Yesterday, I went to bed at ten o'clock. | أَمْسِ نِمْتُ فِي السَّاعَةِ الْعَاشِرَةِ.
@@ -158,7 +158,7 @@ w past | بَعْدَ | ⏩
 w to | قَبْلَ، إِلَّا | ⏪
 > ‹past› تَعْنِي: بَعْدَ، ‹to› تَعْنِي: قَبْلَ، أَوْ إِلَّا.
 act At a quarter past seven, I jump out of bed! | قُلْهَا، وَاقْفِزْ! | 🤸
-you What do you do at half past twelve? | At half past twelve, I eat lunch. | مَاذَا تَفْعَلُ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفِ؟
+you What do you do at half past twelve? | At half past twelve, I eat lunch. | مَاذَا تَفْعَلُ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفِ؟ | (At half past twelve,) I ____.
 w sit with friends | يَجْلِسُ مَعَ أَصْدِقَائِهِ | 🧑‍🤝‍🧑
 w ride a bike | يَرْكَبُ الدَّرَّاجَةَ | 🚲
 ql An [a]pple is a fruit. | e, o

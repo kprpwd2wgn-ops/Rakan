@@ -168,7 +168,7 @@ w jogging | الْجَرْيُ الْخَفِيفُ | 🏃
 w roller skating | التَّزَلُّجُ بِالْعَجَلَاتِ | 🛼
 w running | الرَّكْضُ | 🏃‍♂️
 w Really? | حَقًّا؟ | 😮
-you What's the most exciting sport for you? | Football is the most exciting. | مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟
+you What's the most exciting sport for you? | Football is the most exciting. | مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟ | ____ is the most exciting (sport).
 s Sky diving: an airplane. | الْقَفْزُ بِالْمِظَلَّةِ: طَائِرَةٌ.
 s Horse riding: a saddle and riding boots. | رُكُوبُ الْخَيْلِ: سَرْجٌ وَحِذَاءُ الْفُرُوسِيَّةِ.
 s Basketball: a ball and a basketball stand. | كُرَةُ السَّلَّةِ: كُرَةٌ وَحَامِلُ السَّلَّةِ.

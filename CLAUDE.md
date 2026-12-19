@@ -1,5 +1,9 @@
 # Family game workshop
 
+**Work in progress: read `HANDOFF.md` first** when asked to continue, and keep it up to date after every step
+(she asked on 19 Dec 2026 for everything to be saved so another account can carry on). `tools/autosave.sh`, run in
+the background, pushes a snapshot of the working folder every minute to the branch `claude/friendly-gauss-rd7qct`.
+
 This repo holds small browser games made with Claude. An adult (the son's mother) does the typing;
 her 9-year-old son comes up with the ideas. Replies get read out or shown to him.
 

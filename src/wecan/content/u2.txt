@@ -42,14 +42,14 @@ qa What do you think about it? | I think it's cute. | It's a seahorse. | They're
 qg What [are] those? They're sharks. | is, am
 qg I don't [think] they're scary. | thinks, thinking
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What's that? It's a shark. What do you think about it? | I think it's scary. | مَا ذَلِكَ؟ إِنَّهُ قِرْشٌ. مَا رَأْيُكَ فِيهِ؟
-you What are those? They're dolphins. What do you think about them? | I think they're fast. | مَا تِلْكَ؟ إِنَّهَا دَلَافِينُ. مَا رَأْيُكَ فِيهَا؟
+you What's that? It's a shark. What do you think about it? | I think it's scary. | مَا ذَلِكَ؟ إِنَّهُ قِرْشٌ. مَا رَأْيُكَ فِيهِ؟ | I think it's ____.
+you What are those? They're dolphins. What do you think about them? | I think they're fast. | مَا تِلْكَ؟ إِنَّهَا دَلَافِينُ. مَا رَأْيُكَ فِيهَا؟ | I think they're ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s I think a seahorse is cute. | أَظُنُّ أَنَّ حِصَانَ الْبَحْرِ لَطِيفٌ.
 s I think sharks are scary. | أَظُنُّ أَنَّ أَسْمَاكَ الْقِرْشِ مُخِيفَةٌ.
 s I don't think whales are fast. | لَا أَظُنُّ أَنَّ الْحِيتَانَ سَرِيعَةٌ.
 > لَاحِظْ: ‹a seahorse is› لِلْوَاحِدِ، ‹sharks are› لِلْكَثِيرِ.
-you Tell me what you think about a sea animal. | I think a whale is big. | قُلْ لِي رَأْيَكَ فِي حَيَوَانٍ بَحْرِيٍّ.
+you Tell me what you think about a sea animal. | I think a whale is big. | قُلْ لِي رَأْيَكَ فِي حَيَوَانٍ بَحْرِيٍّ. | I think ____ is/are ____.
 w kangaroo | كَنْغَرٌ | 🦘
 qt Kangaroos can jump two meters. | T | الْكَنْغَرُ يَقْفِزُ بِرِجْلَيْهِ الْقَوِيَّتَيْنِ أَكْثَرَ مِنْ مِتْرَيْنِ!
 qt Rabbits drink water. | T | كُلُّ الْحَيَوَانَاتِ تَحْتَاجُ إِلَى الْمَاءِ.
@@ -113,7 +113,7 @@ qa It's like an octopus. But it has ten legs. It can change color. | It's a squi
 qa It has five arms. It can't swim. It looks like a star. | It's a starfish. | It's a seahorse. | It's a shark.
 qa It has a hard shell. It has two big claws. It can pinch. | It's a crab. | It's a starfish. | It's a dolphin.
 > لَاحِظْ: نَقُولُ ‹a shark›، لَكِنْ ‹an octopus›، لِأَنَّ ‹octopus› تَبْدَأُ بِصَوْتٍ مِثْلِ الْأَلِفِ.
-you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | أَعْطِنِي ثَلَاثَةَ تَلْمِيحَاتٍ عَنْ حَيَوَانٍ بَحْرِيٍّ.
+you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | أَعْطِنِي ثَلَاثَةَ تَلْمِيحَاتٍ عَنْ حَيَوَانٍ بَحْرِيٍّ. | It's ____. * It's a/an ____.
 qt Turtles have hard shells. | T | لِلسُّلَحْفَاةِ قِشْرَةٌ صُلْبَةٌ تَحْمِيهَا.
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: مِثْلُ شَيْءٍ مَا | 14-15
@@ -174,7 +174,7 @@ s It is very quiet and as slow as a snail. | إِنَّهَا هَادِئَةٌ
 qa It is smaller than a cat and as gray as an elephant. | It's a mouse. | It's a polar bear. | It's a horse.
 s It is smaller than a cat and as gray as an elephant. | إِنَّهُ أَصْغَرُ مِنَ الْقِطَّةِ، وَرَمَادِيٌّ كَالْفِيلِ. | إِنَّهُ الْفَأْرُ!
 > لَاحِظْ: ‹smaller than› مِثْلُ ‹faster than›: مُقَارَنَةٌ بَيْنَ اثْنَيْنِ.
-you Make your own sentence about an animal. | It is as big as a whale. | قُلْ جُمْلَةً مِنْ عِنْدِكَ عَنْ حَيَوَانٍ.
+you Make your own sentence about an animal. | It is as big as a whale. | قُلْ جُمْلَةً مِنْ عِنْدِكَ عَنْ حَيَوَانٍ. | ____ is/are as ____ as ____.
 s As big as an elephant. | كَبِيرٌ كَالْفِيلِ.
 s As slow as a turtle. | بَطِيءٌ كَالسُّلَحْفَاةِ.
 s As noisy as a parrot. | مُزْعِجٌ كَالْبَبَّغَاءِ.

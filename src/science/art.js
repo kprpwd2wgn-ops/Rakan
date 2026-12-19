@@ -40,8 +40,8 @@ const ART = {
 <path d="M24 52C22 34 36 24 58 22c0 22-12 34-34 30z" fill="#4caf50"/><path d="M24 52 52 27M34 43l-2-8M41 37l-1-8M44 34l6 1M38 40l7 1" stroke="#2e7d32" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M24 52v9" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/><path d="M10 59c-3-4-4-6-4-8a4 4 0 0 1 8 0c0 2-1 4-4 8z" fill="#4fb8ff"/><path d="M15 56h6" stroke="#4fb8ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
 <g fill="none" stroke="#4fb8ff" stroke-width="1.8"><circle cx="54" cy="12" r="3"/><circle cx="60" cy="6" r="2.2"/><circle cx="46" cy="9" r="2"/></g></svg>`,
-  seed: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="26" ry="19" fill="#b5713b"/><ellipse cx="32" cy="34" rx="22" ry="15.5" fill="#f6dca6"/><path d="M14 36c0-9 7-15 15-16" stroke="#e2bf7c" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M33 46c-5-2-7-8-4-13" stroke="#7cb342" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M29 33c-1-6 3-10 9-10-1 5-4 9-9 10z" fill="#8bc34a"/><path d="M30 33c-5-2-7-6-5-10 4 1 6 5 5 10z" fill="#9ccc65"/></svg>`,
+  seed: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="27" ry="20" fill="#b5713b"/><ellipse cx="32" cy="34" rx="23" ry="16.5" fill="#f6dca6"/><path d="M13 37c0-10 7-16 16-17" stroke="#e2bf7c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M35 49c-8-3-11-11-5-18" stroke="#7cb342" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M30 31c-2-8 4-13 13-13-1 7-6 12-13 13z" fill="#8bc34a"/><path d="M31 31c-8-2-11-8-8-14 7 1 10 8 8 14z" fill="#9ccc65"/></svg>`,
   flower: `<svg viewBox="0 0 64 64"><path d="M32 63V44" stroke="#43a047" stroke-width="4" stroke-linecap="round"/><path d="M32 55c-6-6-14-5-16-1 5 4 11 4 16 1z" fill="#66bb6a"/>
 <path d="M32 46C14 46 6 28 12 14c9 5 16 16 20 32z" fill="#f8bbd0" stroke="#f06292" stroke-width="1.5"/><path d="M32 46C50 46 58 28 52 14c-9 5-16 16-20 32z" fill="#f8bbd0" stroke="#f06292" stroke-width="1.5"/>
 <path d="M30 42 21 23M34 42 43 23" stroke="#ffb300" stroke-width="1.8"/><ellipse cx="21" cy="20" rx="3" ry="4" fill="#ff9800"/><ellipse cx="43" cy="20" rx="3" ry="4" fill="#ff9800"/>
@@ -80,7 +80,7 @@ ${ARW(32, 46, 32, 39)}
 ${ARW(32, 24, 32, 17)}
 <path d="M21 9l-6-3 1.5 6.5z" fill="#1e88e5"/><ellipse cx="29" cy="9.5" rx="9" ry="6" fill="#42a5f5"/><circle cx="38" cy="6" r="4.5" fill="#42a5f5"/><circle cx="39.5" cy="5.2" r="1.1" fill="#111"/><path d="M42.2 6l4.6 1.2-4.6 1.4z" fill="#ff9800"/><path d="M23 8.5c3 5 8 6 11 3-3-1-6-3-11-3z" fill="#1e88e5"/></svg>`,
   web: `<svg viewBox="0 0 64 64">${ARW(27, 50, 15, 41)}${ARW(32, 48, 32, 41)}${ARW(37, 50, 49, 41)}${ARW(29, 28, 19, 16)}${ARW(14, 29, 42, 14)}${ARW(52, 29, 49, 16)}${ARW(48, 30, 22, 15)}
-${EMO(32, 56, '🌾', 13)}${EMO(10, 35, '🐇')}${EMO(32, 35, '🐛')}${EMO(54, 35, '🐁')}${EMO(14, 9, '🐦')}${EMO(49, 9, '🦊')}</svg>`,
+${EMO(32, 57, '🌾', 15)}${EMO(9, 35, '🐇', 14)}${EMO(32, 35, '🐛', 14)}${EMO(55, 35, '🐁', 14)}${EMO(14, 8, '🐦', 14)}${EMO(50, 8, '🦊', 14)}</svg>`,
   algae: `<svg viewBox="0 0 64 64"><rect x="1" y="6" width="62" height="56" rx="14" fill="#b3e5fc"/><path d="M3 14c10-3 19 3 29 0s20-3 29 0" stroke="#4fc3f7" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M1 54h62c0 4-4 8-8 8H9c-4 0-8-4-8-8z" fill="#d7c39a"/>
 <g fill="none" stroke-linecap="round" stroke-width="4"><path d="M18 56c-6-10 6-18 0-28s4-12 2-14" stroke="#558b2f"/><path d="M34 56c5-9-5-16 1-26s-3-12 0-14" stroke="#689f38"/><path d="M48 56c-4-8 5-14 0-22" stroke="#7cb342"/></g>

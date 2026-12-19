@@ -207,4 +207,19 @@ def build_read():
     assert n==7,n
     open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
     print('built read-with-sara-brian.html',len(html))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build(n)
+# ---- روبو يشرح العلوم: python3 src/build.py science  ->  science-3-explain.html ----
+# The lessons are src/science/content/*.txt (read and checked by src/science/content.py); the page is page.html with
+# style.css, art.js, app.js and stations.js. Its voices: tools/science-voices.py (Brian, packed per lesson).
+def build_science():
+    import importlib.util
+    S=os.path.join(R,'science'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    spec=importlib.util.spec_from_file_location('science_content',os.path.join(S,'content.py'))
+    content=importlib.util.module_from_spec(spec); spec.loader.exec_module(content)   # not «import content»: wecan has one too
+    book=content.load()
+    data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
+    for k in ('/*CSS*/','/*DATA*/','/*ART*/','/*APP*/','/*STATIONS*/'): assert k in rd('page.html'),k
+    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*STATIONS*/',rd('stations.js'))
+    assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
+    open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
+    print('built science-3-explain.html',len(html),content.stats(book))
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build(n)

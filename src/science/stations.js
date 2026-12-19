@@ -27,9 +27,9 @@ const stickerHTML = s => pic(s);
 // what a sticker stands for: the term, fact or step its picture came from (shown, and said again when it is opened)
 function stickerLine(L, p) {
   for (const s of L.scenes) {
-    if (s.k === 'w' && s.p === p.s) return { h: `<b>${seg(s.e)}</b> · ${seg(s.a)}`, say: [R(s.e), 200, R(s.a)] };
-    if (s.k === 'f' && s.p === p.s) return { h: seg(s.a), say: [R(s.a)] };
-    if ((s.k === 'seq' || s.k === 'exp') && s.rows) { const r = s.rows.find(x => x.p === p.s); if (r) return { h: seg(r.x), say: [R(r.x)] }; }
+    if (s.k === 'w' && s.p === p.s) return { h: `<b>${seg(s.e)}</b> · ${seg(s.a)}`, t: plain(s.e) + ': ' + plain(s.a), say: [R(s.e), 200, R(s.a)] };
+    if (s.k === 'f' && s.p === p.s) return { h: seg(s.a), t: plain(s.a), say: [R(s.a)] };
+    if ((s.k === 'seq' || s.k === 'exp') && s.rows) { const r = s.rows.find(x => x.p === p.s); if (r) return { h: seg(r.x), t: plain(r.x), say: [R(r.x)] }; }
   }
   return null;
 }
@@ -132,13 +132,13 @@ function album() {
   const got = all.filter(x => partGot(x.L, x.i)), golds = got.filter(x => partRec(x.L, x.i).gold).length;
   app.innerHTML = topBar('🎖️ ملصقاتي', 'كل محطة تنهيها تعطيك ملصقًا') + `<div class="alb">
     <div class="acount"><b>${num(got.length)}</b> من ${num(all.length)} ملصقًا${golds ? ` · ✨ ${num(golds)} ذهبي` : ''}<div class="bar"><i style="width:${Math.round(100 * got.length / all.length)}%"></i></div></div>
-    ${UNITS.map(u => { const xs = all.filter(x => x.u === u); return `<h3><span class="ab" style="background:${u.color}">${u.icon}</span>${esc(uname(u))} · ${seg(u.a)}<small>${num(xs.filter(x => partGot(x.L, x.i)).length)} / ${num(xs.length)}</small></h3>
+    ${UNITS.map(u => { const xs = all.filter(x => x.u === u); return `<h3><span class="ab" style="background:${u.color}">${u.icon}</span>${esc(ufull(u))}<small>${num(xs.filter(x => partGot(x.L, x.i)).length)} / ${num(xs.length)}</small></h3>
       <div class="agrid">${xs.map(x => partGot(x.L, x.i) ? `<button class="astk${partRec(x.L, x.i).gold ? ' gold' : ''}" data-k="${all.indexOf(x)}">${stickerHTML(x.p.s)}</button>` : '<span class="astk off">?</span>').join('')}</div>`; }).join('')}
   </div>`;
   app.querySelectorAll('.astk[data-k]').forEach(b => b.onclick = () => {
     const x = all[+b.dataset.k], w = stickerLine(x.L, x.p);
     b.classList.remove('yay'); void b.offsetWidth; b.classList.add('yay'); burstAt(b);
     if (VO.idx) VO.pack(x.L.id);
-    if (w) { toast(plain(w.h.replace(/<[^>]+>/g, ''))); VO.say(w.say); } else sfx('pop');
+    if (w) { toast(w.t); VO.say(w.say); } else sfx('pop');
   });
 }

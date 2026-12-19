@@ -377,3 +377,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .fun b{font-size:18px;font-weight:800;line-height:1.25}
 .fun small{display:block;font-size:13px;font-weight:700;opacity:.92}
 .retag{display:inline-block;margin:0 auto 8px;padding:4px 14px;border-radius:999px;background:#fff1e6;color:#e8590c;font-weight:800;font-size:15px}
+/* «what does this term mean» in the chapter challenge */
+.qterm{display:flex;align-items:center;justify-content:center;gap:12px;font-size:30px;font-weight:800;color:var(--pud);margin:6px 0 12px}
+.qterm .qtp{font-size:44px;line-height:1}
+.qterm .qtp svg{width:58px;height:58px}

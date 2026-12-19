@@ -167,7 +167,9 @@ function tick() {
 /* ---------- the book ---------- */
 const UNITS = BOOK.units, TERMS = BOOK.terms;
 const ORD = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
-const uname = u => u.n ? 'الفصل ' + ORD[u.n] : 'قبل الوحدة الأولى';
+const uname = u => u.n ? 'الفصل ' + ORD[u.n] : 'أعمل كالعلماء';
+// the chapter and its title, once (the start unit's name is its title)
+const ufull = u => u.n ? uname(u) + ': ' + plain(u.a) : plain(u.a);
 UNITS.forEach(u => {
   u.lessons.forEach(L => { L.u = u; });
   if (u.n > 0) u.lessons.push({ id: `u${u.n}q`, kind: 'quiz', a: CORE.chTitle, page: '', u, scenes: [] });
@@ -739,7 +741,7 @@ function reportPage() {
       <div class="rr"><span class="nm">آخر درس أنهاه<small class="lt">${lastLine(D, true)}</small></span></div>
       ${D.next ? `<div class="rr"><span class="nm">الدرس التالي<small class="lt"><b>${esc(lname(D.next))}</b></small></span></div>` : '<div class="rr">أنهى كل الدروس! 🏆</div>'}
     </div>
-    <div class="box"><h3>📚 الفصول</h3>${D.units.map(x => `<div class="rr"><span class="nm">${x.u.icon} <b>${esc(uname(x.u))}</b>: ${seg(x.u.a)}<div class="bar"><i style="width:${Math.round(100 * x.d / x.n)}%"></i></div></span><span class="tag">${num(x.d)} من ${num(x.n)}</span><span class="tag">⭐ ${num(x.s)}</span></div>`).join('')}</div>
+    <div class="box"><h3>📚 الفصول</h3>${D.units.map(x => `<div class="rr"><span class="nm">${x.u.icon} <b>${esc(ufull(x.u))}</b><div class="bar"><i style="width:${Math.round(100 * x.d / x.n)}%"></i></div></span><span class="tag">${num(x.d)} من ${num(x.n)}</span><span class="tag">⭐ ${num(x.s)}</span></div>`).join('')}</div>
     <div class="box"><h3>🔁 تحتاج تركيزًا${D.focus.length ? ` (${qCount(D.focus.length)})` : ''}</h3>${focus || '<div class="rr">لا أخطاء تنتظر المراجعة الآن 🎉</div>'}${D.focus.length > 20 ? `<div class="rr">و${num(D.focus.length - 20)} أخرى</div>` : ''}
       <p class="hint">كل سؤال يخطئ فيه يعود إليه في «مراجعة أخطائي»، ويخرج من القائمة بعد أن يجيب عنه صحيحًا في يومين.</p></div>
     ${won ? `<div class="box"><h3>🏆 أتقنها بعد المراجعة</h3>${won}</div>` : ''}

@@ -418,7 +418,7 @@ def plan_parts(book):
             S, parts = L['scenes'], []
             for a, z in split_parts(S):
                 kind, t = part_title(S, a, z)
-                ok = lambda p: has_pic(p) and not p.startswith('svg:') and p not in used and p not in NOT_STICKER
+                ok = lambda p: has_pic(p) and not p.startswith(('svg:', 'sm:', 'md:')) and p not in used and p not in NOT_STICKER
                 st = next((p for s in S[a:z] for p in pics_of(s) if ok(p)), None) or next((p for s in S for p in pics_of(s) if ok(p)), None)
                 if st is None:
                     st = next((c for c in theme if c not in used), None) or '⭐'

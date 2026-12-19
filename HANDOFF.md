@@ -1,6 +1,6 @@
 # ملف الاستكمال — كل ما وصلنا إليه
 
-**آخر تحديث:** ١٩ ديسمبر ٢٠٢٦، الساعة ٢:٢٥ ظهرًا بتوقيت الرياض
+**آخر تحديث:** ١٩ ديسمبر ٢٠٢٦، الساعة ٢:٤٠ ظهرًا بتوقيت الرياض
 
 ## إذا انتهى حسابك وأردتِ الإكمال من حساب آخر
 
@@ -15,8 +15,8 @@
 
 | العمل | الحالة |
 |---|---|
-| روبو يشرح We Can! 3: حذف الألعاب، ووضع المايك مكان زر «قلتها» ليجيب الطفل بصوته ويصحح له البرنامج | ✅ مكتوب ومجرّب في الكود · ⏳ بقي: تسجيل ١٣ جملة قصيرة بصوت سارا، ثم التجربة الكاملة، ثم التحديث على الرابطين |
-| روبو يشرح العلوم (الصف الثالث، الفصل الأول) | ✅ دروس «أعمل كالعلماء» والفصول من ١ إلى ٥ مكتوبة ومراجَعة · ⏳ بقي: الفصل ٦ «موارد الأرض»، وبناء البرنامج، وتسجيل صوت براين، والنشر |
+| روبو يشرح We Can! 3: حذف الألعاب، ووضع المايك مكان زر «قلتها» ليجيب الطفل بصوته ويصحح له البرنامج | ✅ تمّ: سُجّلت الجمل بصوت سارا، وجُرّبت الوحدات كلها، وحُدّث الرابطان |
+| روبو يشرح العلوم (الصف الثالث، الفصل الأول) | ✅ دروس «أعمل كالعلماء» والفصول الستة كلها مكتوبة ومراجَعة (٢١ درسًا، ٢٠٦ أسئلة) · ⏳ بقي: بناء البرنامج، وتسجيل صوت براين، والنشر |
 | اختبار العلوم التفاعلي | ⏳ لم يبدأ بعد |
 | اختبار العلوم الورقي (٥٠ سؤالًا) مع ورقة الإجابة | ⏳ لم يبدأ بعد |
 
@@ -39,8 +39,9 @@ touches the real index or branch). Real, finished work is committed and pushed t
 Her words: «في روبو يشرح الانجليزي اريد منك ان تحذف الالعاب وتضيف المايك», then (when told of a speaking round in place
 of the games, which she did not want) «اريد بدل كلمه قلتها مايك يجيب الطفل ويصحح له».
 
-Done, in `src/wecan/` (committed to `main`; the built `we-can-3-explain.html` on `main` is still the OLD one with games
-until the steps below are done):
+DONE on 19 Dec 2026 14:40 (Riyadh): built, every unit played through by `tools/wecan-play.js` with no errors, the 13
+answers recorded in Sara (7 were new; their batch silence trimmed), the play link updated with `dictation` declared, the
+`CLAUDE.md` row rewritten. What it is, in `src/wecan/`:
 - `mic.js` (new): `EAR` turns speech into text (browser `SpeechRecognition` on GitHub Pages: Safari on iPad/iPhone,
   Chrome; the platform's `dictation` capability on the play link, Chrome on a computer only); `spoken()` normalises
   words (numbers and times to words, contractions opened, homophones); `checkAnswer(scene, text)` fits his answer to
@@ -60,7 +61,7 @@ until the steps below are done):
 - `content.py`: `fixed_answers()` adds the 13 whole-sentence model answers («Yes, I can.», «No, I don't.», …) to
   the spoken lines, so Ollie (Sara) says the corrected sentence when it is one of them. They are NOT recorded yet.
 
-Left to do, in order:
+What was left then (all done now; kept for the record):
 1. Update `tools/wecan-play.js`: it still plays the 7 games, the games room and the memory game (all gone). New
    flow: station → reward. Answer `you` cards through `EAR.fake = () => '<answer>'` (a right answer built from the
    pattern; with `--wrong` a wrong one) and check `.fixbox.ok` / `.fixbox.no`; read `cha` chants through `EAR.fake`
@@ -87,12 +88,15 @@ interactive test and a paper test, with Brian's Arabic voice (`en-US-BrianMultil
 `<lang xml:lang='ar-SA'>`). Then «حط لك مؤقت واكمل»: keep going without waiting for her.
 
 Done: `src/science/content.py` (line format at its top, checker, station planner) and the lessons
-`src/science/content/u0.txt` … `u5.txt` — أعمل كالعلماء, then chapters 1–5:
+`src/science/content/u0.txt` … `u6.txt` — أعمل كالعلماء, then chapters 1–6 (chapter 6 written 19 Dec 14:30:
+التربة, الأحافير والوقود الأحفوري, أعمل كالعلماء ومراجعة الفصل السادس; drawings it needs: soil, soils, amber, mold,
+cast, pump, coal, solar, wind). With chapter 6: 21 lessons, 615 scenes, 206 questions, 62 terms, 95 stations,
+827 spoken lines, about 78,800 characters. Chapters 1–5 alone were:
 1 التعرف على المخلوقات الحية, 2 المخلوقات الحية تنمو وتتغير, 3 المخلوقات الحية في النظام البيئي,
 4 التغيرات في النظام البيئي, 5 الأرض تتغير. `python3 src/science/content.py` checks them: 18 lessons, 484
 scenes, 157 questions, 51 terms, 75 stations, 629 spoken lines, about 57,500 characters, no problems.
 
-Left to do:
+Left to do (step 1 is DONE):
 1. `src/science/content/u6.txt`: chapter 6 «موارد الأرض» (الوحدة الثالثة · الفصل السادس, colour `#e09a00`), book
    pages 156–182: L1 التربة (156–163: minerals, rock bits, humus الدبال, ants and earthworms, topsoil/subsoil/bedrock,
    colours: dark = humus, red = iron, white = limestone; sandy/silt/clay/loam (طفلية); natural resource; protecting
@@ -146,3 +150,5 @@ on its own pages from the same data list. PDFs with
 ### Log (newest last)
 - 19 Dec 2026 14:25 (Riyadh): Task A written and its answer checker tested; all work committed to `main` (the built
   We Can! 3 page left at its old version until tested); this file and the autosave started.
+- 19 Dec 2026 14:40 (Riyadh): Task A finished and its play link updated (see Task A). Science chapter 6 written
+  (`u6.txt`), so every lesson of the science explainer is written; next: the science page (Task B step 2).

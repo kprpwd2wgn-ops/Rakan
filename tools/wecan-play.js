@@ -4,7 +4,7 @@
 // of it or half), the gift and its sticker, and each unit challenge; then the lesson map, the album, the word book,
 // the poems, the rules and the sounds pages, a your-turn card where no microphone works, then the mistakes review (a
 // lesson answered wrong first, two review rounds a day apart) and the parents' report. The games were taken out on
-// 19 Dec 2026. Timers run 20 times faster. Saves one screenshot of each kind of scene.
+// 19 Dec 2026, and the book key (unit 0) the same day. Timers run 20 times faster. Saves one screenshot of each kind of scene.
 // usage: node tools/wecan-play.js [unit numbers...] [--shots <dir>] [--wrong]
 const path = require('path');
 const fs = require('fs');
@@ -225,6 +225,10 @@ const { chromium } = require('playwright');
   await page.evaluate(() => { ST.ls = { u1l1: { s: 2, d: true, at: 0, t: Date.now() }, u1l2: { s: 0, d: false, at: 30 } }; migrate(); });
   const mig = await page.evaluate(() => ({ a: partsGot(LESSON.u1l1), an: LESSON.u1l1.parts.length, b: partsGot(LESSON.u1l2), bn: LESSON.u1l2.parts.filter(p => p.b < 30).length }));
   if (mig.a !== mig.an || mig.b !== mig.bn) errors.push(`old progress: ${JSON.stringify(mig)}`);
+  // the book key (unit 0) was taken out on 19 Dec 2026: it is not in the page, and an old mistake from it leaves the list
+  await page.evaluate(() => { ST.miss = { 'p|Listen': { q: { k: 'q', t: 'p', e: 'Listen', no: ['Read', 'Write'] }, un: 0, from: 'u0l1', n: 1, r: 0, due: 0, t: Date.now() } }; migrate(); });
+  const key = await page.evaluate(() => ({ u0: UNITS.some(u => u.n === 0), left: Object.keys(ST.miss).length, txt: document.body.innerHTML.includes('مفتاح الكتاب') }));
+  if (key.u0 || key.left) errors.push(`book key: ${JSON.stringify(key)}`);
   const said = await page.evaluate(() => { const shown = new Set(Object.values(CORE).flatMap(t => pieces(t).filter(x => x.k === 'r').map(x => x.t)));
     return { n: SAID.length, bad: [...new Set(SAID.filter(t => shown.has(t) || /الْمَحَطَّةُ|اِضْغَطْ/.test(t)))] }; });
   if (!said.n) errors.push('Robo said nothing at all');

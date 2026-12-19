@@ -20,6 +20,8 @@ function migrate() {
     // a lesson cut into fewer stations since (Robo's extra lines taken out): all of them won, so it is done
     if (!sv.d && L.parts.length && L.parts.every((_, i) => partGot(L, i))) lessonDone(L);
   }));
+  // the book key (unit 0) was taken out on 19 Dec 2026: its questions leave the mistakes list
+  Object.keys(ST.miss).forEach(k => { const m = ST.miss[k]; if (m.un === 0 || /^u0/.test(m.from || '')) delete ST.miss[k]; });
   save();
 }
 const PART_ICON = { words: '🖼️', talk: '💬', sent: '📝', rule: '🧠', chant: '📜', sound: '🔤', you: '🗣️', act: '🎭', advice: '💡', quiz: '🎯' };

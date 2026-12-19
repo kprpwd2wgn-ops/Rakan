@@ -134,7 +134,18 @@ def collect():
     for pack, kind, text in list(out):
         if kind == 'e' and re.search(r'\s', text):
             add('z' + re.match(r'u(\d+)', pack).group(1) if pack.startswith('u') else 'zcore', 'z', text)
+    # the book key's words, in no pack (see BOOK_KEY_WORDS)
+    for w in BOOK_KEY_WORDS:
+        add(None, 'e', w)
     return out
+
+
+# The book key (مفتاح الكتاب, unit 0) was taken out of the page on 19 Dec 2026 at her request («احذف منه مفتاح الكتاب ليس له
+# داعي»). The page no longer says its words, but tools/read-voices.py takes the single words of We Can! 3 from collect() so
+# that «اقرأ مع سارا ورايان» can read his book's lines word by word in «My text», and these 13 were found only in the book
+# key. They stay listed, with no pack: never recorded, packed or counted here.
+BOOK_KEY_WORDS = ['chant', 'check', 'complete', 'copy', 'exercise', 'match', 'mime', 'partner', 'quiz', 'repeat', 'unit',
+                  'unscramble', 'workbook']
 
 
 def speak(key, region, voice, items):
@@ -169,6 +180,8 @@ def record(key, region, voice, items, log):
 def record_missing(lines):
     todo = {'en': [], 'ar': []}
     for pack, kind, text in lines:
+        if pack is None:
+            continue
         if kind in ('e', 'p') and not clip_path(kind, text).exists():
             todo['en'].append((kind, text))
         elif kind == 'r' and not clip_path(kind, text).exists():
@@ -195,7 +208,7 @@ def record_missing(lines):
     # slow copies, made from the recorded clips
     made = 0
     for pack, kind, text in lines:
-        if kind == 'z':
+        if kind == 'z' and pack:
             src, dest = clip_path('e', text), clip_path('z', text)
             if src.exists() and not dest.exists():
                 ev.run(['-y', '-i', str(src), '-af', 'atempo=0.75', '-codec:a', 'libmp3lame', '-b:a', '48k', str(dest)])
@@ -206,6 +219,8 @@ def record_missing(lines):
 def pack(lines):
     packs, index, missing = {}, {}, []
     for name, kind, text in lines:
+        if name is None:
+            continue
         path = clip_path(kind, text)
         if not path.exists():
             missing.append((kind, text))
@@ -229,7 +244,9 @@ def pack(lines):
 def main():
     lines = collect()
     kinds = {}
-    for _, k, t in lines:
+    for pk, k, t in lines:
+        if pk is None:
+            continue
         kinds.setdefault(k, [0, 0])
         kinds[k][0] += 1
         kinds[k][1] += 0 if clip_path(k, t).exists() else 1

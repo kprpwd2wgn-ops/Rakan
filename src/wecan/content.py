@@ -42,7 +42,8 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ['u0', 'u1', 'u2', 'u3', 'u4', 'u5', 'u6']
+# the book key (u0, «مفتاح الكتاب») was taken out on 19 Dec 2026 at her request: «احذف منه مفتاح الكتاب ليس له داعي»
+ORDER = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6']
 SEG = re.compile(r'‹(#?)([^›]+)›')
 ARABIC = re.compile('[\u0621-\u064a]')
 HARAKAT = re.compile('[\u064b-\u0652\u0670]')

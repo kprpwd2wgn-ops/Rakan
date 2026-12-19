@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read with Sara &amp; Ryan</title>
+<meta name="claude:search" content="An English reading practice app for a child, with two friendly characters, Sara and Ryan, who read dialogue stories aloud. The child learns phonics reading secrets, reads along, takes turns, builds colour-coded sentences, beats his own reading time, and pastes his own school text to read. Bright cobalt and highlighter-yellow design with simple cartoon faces; like a phonics trainer, a read-along book and a fluency timer in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#151a30;--mute:#5b627a;--panel:#f2f4ff;--panel2:#e4e9ff;--line:#dbe1f6;--blue:#2350f5;--blue2:#1a3cc2;--sara:#e8473a;--ryan:#2350f5;--hl:#ffe14d;--good:#0f8a55;--bad:#d23b3b;
+--c-two:#2f62f0;--c-team:#d93a40;--c-magic:#8343c4;--c-bossy:#d96a00;--c-soft:#0b8f7e;--c-silent:#8f98ab;--c-end:#8a6500;--c-heart:#d1306b;--c-vowel:#2f62f0;--c-big:#2350f5;
+--r-who:#ff8a2b;--r-does:#e8445a;--r-what:#10a085;--r-where:#2f7bef;--r-when:#8b5cf6;--r-how:#d39b00;--r-link:#8a93a6;--fs:22px;--fh:"Fredoka",system-ui,sans-serif;--fb:"Lexend",system-ui,sans-serif;--fa:"Tajawal","SF Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--ryan:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
+--c-two:#86a4ff;--c-team:#ff8086;--c-magic:#c49bff;--c-bossy:#ffa04d;--c-soft:#4fd8c4;--c-silent:#7c86a6;--c-end:#e8c04a;--c-heart:#ff79a8;--c-vowel:#86a4ff;--c-big:#86a4ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1331;--ink:#eef1ff;--mute:#a7afd3;--panel:#161e47;--panel2:#212b5e;--line:#2b3670;--blue:#5b7cff;--blue2:#2a43b8;--sara:#ff7d6c;--ryan:#7a96ff;--good:#3fd68f;--bad:#ff7a7a;
+--c-two:#86a4ff;--c-team:#ff8086;--c-magic:#c49bff;--c-bossy:#ffa04d;--c-soft:#4fd8c4;--c-silent:#7c86a6;--c-end:#e8c04a;--c-heart:#ff79a8;--c-vowel:#86a4ff;--c-big:#86a4ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+[hidden]{display:none!important}
+.ar{font-family:var(--fa);direction:rtl;text-align:right;font-size:17px;line-height:1.7}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:14px;background:var(--panel2);font-weight:600;font-size:16px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff}.btn.yel{background:var(--hl);color:#1b1b1b}.btn.ghost{background:transparent;border:2px solid var(--line)}.btn.sm{min-height:40px;padding:6px 12px;font-size:15px;border-radius:12px}
+.btn.big{min-height:56px;font-size:18px;padding:12px 24px;border-radius:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.mute{color:var(--mute)}
+.card{background:var(--panel);border-radius:20px;padding:16px}
+.band{padding:22px max(16px,4vw)}.wrap{max-width:860px;margin:0 auto}
+.view{display:none;padding-bottom:110px}.view.on{display:block}
+body.ctl-on .view{padding-bottom:190px}
+.mk{font-weight:700}.mk.c-two,.c-two .mk{color:var(--c-two)}.mk.c-team,.c-team .mk{color:var(--c-team)}.mk.c-magic,.c-magic .mk{color:var(--c-magic)}.mk.c-bossy,.c-bossy .mk{color:var(--c-bossy)}
+.mk.c-soft,.c-soft .mk{color:var(--c-soft)}.mk.c-end,.c-end .mk{color:var(--c-end)}.mk.c-heart,.c-heart .mk{color:var(--c-heart)}.mk.c-vowel,.c-vowel .mk{color:var(--c-vowel)}
+.c-silent .mk,.mk.c-silent{color:var(--c-silent);opacity:.6}
+.ph{font-weight:600;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.ph.c-two{color:var(--c-two)}.ph.c-team{color:var(--c-team)}.ph.c-magic{color:var(--c-magic)}.ph.c-bossy{color:var(--c-bossy)}.ph.c-soft{color:var(--c-soft)}.ph.c-end{color:var(--c-end)}.ph.c-heart{color:var(--c-heart);text-decoration-style:dotted}
+.ph.quiet,.ph.c-silent{color:var(--c-silent);opacity:.55;text-decoration:none;font-weight:400}
+.cd{font-style:normal;color:var(--mute);margin:0 1px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1.6 6-1.6 9 0V20c-3-1.6-6-1.6-9 0zM21 5.5c-3-1.6-6-1.6-9 0V20c3-1.6 6-1.6 9 0z"/></symbol>
+ <symbol id="i-train" viewBox="0 0 24 24"><rect x="1.5" y="7" width="6" height="8" rx="1.6"/><rect x="9" y="7" width="6" height="8" rx="1.6"/><rect x="16.5" y="7" width="6" height="8" rx="1.6"/><path d="M4.5 19h.01M12 19h.01M19.5 19h.01" stroke-width="3.4"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.5 3v4.5H19M9 12h7M9 16h7"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/><circle cx="12" cy="12" r="6.4"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5v14M16.5 5v14" stroke-width="3.6"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 7"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-slow" viewBox="0 0 24 24"><path d="M3.5 15.5c0-4.2 3.6-7.5 8-7.5s8 3.3 8 7.5z"/><path d="M19.5 14H22M6.5 15.5v3M16.5 15.5v3M9.5 9l1.2 6.5M14 9l-1.2 6.5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3.5L9.5 4.5h5l2 3H20V19H4z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 2.5h5"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="av-sara" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff6f59"/><ellipse cx="31.5" cy="15" rx="4.2" ry="6.4" fill="#3b2314" transform="rotate(22 31.5 15)"/><circle cx="20" cy="19.5" r="12.4" fill="#3b2314"/><circle cx="20" cy="22.5" r="10" fill="#edb990"/><path d="M10 21Q11 9.6 20 10q9-.4 10 11-4.6-6-10-5.6Q14.6 15 10 21z" fill="#3b2314"/><circle cx="16.4" cy="23" r="1.4" fill="#1d1d1d"/><circle cx="23.6" cy="23" r="1.4" fill="#1d1d1d"/><circle cx="14.4" cy="26.4" r="1.6" fill="#f28c7a" opacity=".75"/><circle cx="25.6" cy="26.4" r="1.6" fill="#f28c7a" opacity=".75"/><path d="M16.8 27q3.2 2.8 6.4 0" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="av-ryan" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#2350f5"/><circle cx="9.8" cy="23" r="2.4" fill="#c68a5e"/><circle cx="30.2" cy="23" r="2.4" fill="#c68a5e"/><circle cx="20" cy="22.5" r="10" fill="#c68a5e"/><path d="M10 21.5Q8.6 9.4 20 9.4t10 12.1q-1.6-6.2-7.4-6Q15.6 13.4 10 21.5z" fill="#1f1a17"/><circle cx="16.4" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="23.6" cy="23" r="3.1" fill="none" stroke="#1d1d1d" stroke-width="1.2"/><path d="M19.5 23h1" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="16.4" cy="23.2" r="1.1" fill="#1d1d1d"/><circle cx="23.6" cy="23.2" r="1.1" fill="#1d1d1d"/><path d="M16.8 27.6q3.2 2.6 6.4 0" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;height:58px;padding:0 10px 0 12px;background:var(--blue2);color:#fff;--claude-color:#fff;--claude-background:transparent;--claude-height:40px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;padding:4px;font-family:var(--fh);font-weight:600;font-size:19px;margin-right:auto}
+.brand .duo{display:flex}.brand .duo svg{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px var(--blue2)}.brand .duo svg+svg{margin-left:-9px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:700;font-size:15px}
+.pill svg{width:17px;height:17px;color:var(--hl)}
+.slot{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%}
+.slot.pulse{animation:ring 1s ease-out 4}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,225,77,.95)}100%{box-shadow:0 0 0 18px rgba(255,225,77,0)}}
+.snd-hint .ar{display:block;font-size:15px;font-weight:500;text-align:center;margin-top:2px}
+.ibtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:transparent;color:inherit;flex:none}
+.ibtn:hover{background:rgba(255,255,255,.12)}
+.snd-hint{position:sticky;top:58px;z-index:29;margin:0;padding:8px 14px;background:var(--hl);color:#1b1b1b;font-weight:600;font-size:15px;text-align:center}
+@media (max-width:420px){.brand .bt{display:none}}
+</style>
+<claude-header class="top">
+  <button class="brand" id="brandBtn" aria-label="Home"><span class="duo"><svg><use href="#av-sara"/></svg><svg><use href="#av-ryan"/></svg></span><span class="bt">Sara &amp; Ryan</span></button>
+  <span class="pill" id="hStars" title="Stars"><svg><use href="#i-star"/></svg><b>0</b></span>
+  <div class="slot" id="soundSlot"><button class="ibtn" id="muteBtn" aria-label="Turn sound off"><svg class="i"><use href="#i-sound"/></svg></button></div>
+  <button class="ibtn" id="setBtn" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+</claude-header>
+<p class="snd-hint" id="sndHint" hidden>Tap the round sound button at the top, next to the star, to hear Sara and Ryan.<span class="ar" lang="ar">اضغط زر الصوت الدائري في الأعلى بجانب النجمة ليعمل صوت سارا ورايان.</span></p>
+
+<main>
+<!-- ================= HOME ================= -->
+<style>
+.hero{background:var(--blue2);color:#fff;padding:18px max(16px,4vw) 26px;position:relative;overflow:hidden}
+.hero-in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.hero h1{color:#fff;margin-bottom:.25em}.hero p{color:#dfe6ff;font-size:17px;max-width:36ch}
+.hero-art{width:100%;height:auto;display:block}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px;max-width:440px}
+.hstats div{background:rgba(255,255,255,.12);border-radius:16px;padding:8px 12px}
+.hstats b{display:block;font-family:var(--fh);font-size:28px;line-height:1.1;color:#fff}.hstats span{display:block;font-size:13px;line-height:1.25;color:#dfe6ff}
+@media (max-width:700px){.hero-in{grid-template-columns:1fr}.hero-art{order:-1;max-width:420px;margin:0 auto -6px}}
+.plan{display:grid;gap:10px;margin-bottom:26px}
+.pl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-radius:18px;padding:12px 14px;border:0;text-align:left;width:100%}
+.pl .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:20px;color:#fff}
+.pl b{display:block;font-size:17px}.pl small{display:block;color:var(--mute);font-size:14px}
+.pl .st{font-weight:700;color:var(--blue);display:flex;align-items:center;gap:2px}.pl.done .st{color:var(--good)}
+.pl.done{opacity:.8}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-bottom:26px}
+.bdg{text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+.bdg .md{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--mute)}
+.bdg .md svg{width:30px;height:30px}
+.bdg.on{color:var(--ink)}.bdg.on .md{background:var(--hl);color:#1b1b1b;box-shadow:0 0 0 4px color-mix(in srgb,var(--hl) 35%,transparent)}
+.setup{border:3px solid var(--hl);margin-bottom:22px}
+.vrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}
+.vrow svg.av{width:44px;height:44px}
+.vchips{display:flex;gap:6px;flex-wrap:wrap}
+.vchips button{min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.vchips button.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.vchips select{min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 10px;max-width:100%}
+.pcard{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* today's practice: the story of the week on the home page, and the bar that leads through the five steps */
+.btn.good{background:var(--good);color:#fff}
+.goday{background:var(--panel);border-radius:20px;padding:14px;margin-bottom:12px}
+.gd-top{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.gd-cv{width:52px;height:52px;border-radius:16px;background:var(--sc);display:flex;align-items:center;justify-content:center}
+.gd-cv svg.av{width:42px;height:42px}
+.gd-top small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.gd-top b{display:block;font-family:var(--fh);font-size:21px;font-weight:600;line-height:1.15}
+.gd-n{font-family:var(--fh);font-weight:700;font-size:17px;background:var(--hl);color:#1b1b1b;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.gd-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.gd-days span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15}
+.gd-days i{width:32px;height:32px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--fh);font-size:16px}
+.gd-days i svg{width:18px;height:18px;stroke-width:3}
+.gd-days .ok{color:var(--good)}.gd-days .ok i{background:var(--good);color:#fff}
+.gd-days .now{color:var(--ink)}.gd-days .now i{background:var(--blue);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent)}
+.gd-d{margin:10px 0 0;font-weight:600}
+.pl.skip{opacity:.8}.pl.skip .st{color:var(--mute)}
+.godone{text-align:center;border:3px solid var(--good);margin-bottom:26px}
+.godone b{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fh);font-size:22px;color:var(--good);margin-bottom:6px}
+.godone p{margin:0 0 6px}
+/* my reading journey: one stone a day, and each story a station with its certificate */
+.jm-sub{margin:-4px 0 10px;font-size:15px}
+.jmap{overflow-x:auto;overflow-y:hidden;background:var(--panel);border-radius:22px;margin-bottom:26px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.jm-in{position:relative}
+.jm-in>svg{position:absolute;left:0;top:0;overflow:visible}
+.jr-base,.jr-gone{fill:none;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.jr-base{stroke:var(--panel2)}
+.jr-gone{stroke:#ffc93c;transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.3,1)}
+.jr-dots{fill:none;stroke:var(--bg);stroke-width:3;stroke-dasharray:1 11;stroke-linecap:round;opacity:.85}
+.jstone{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border-radius:50%;border:3px solid var(--bg);background:var(--panel2);color:var(--mute);font-family:var(--fh);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.14);z-index:1}
+.jstone svg.i{width:18px;height:18px;stroke-width:3}
+.jstone.ok{background:#ffc93c;color:#1b1b1b}
+.jstone.today{background:var(--blue);color:#fff;animation:jring 1.4s ease-in-out infinite}
+@keyframes jring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 0%,transparent)}}
+.jstart{background:var(--bg);color:var(--ink)}
+.jstart svg{width:20px;height:20px}
+.jsl{position:absolute;width:60px;margin:20px 0 0 -30px;text-align:center;font-size:12px;font-weight:700;color:var(--mute)}
+.jst{position:absolute;width:128px;margin:-36px 0 0 -64px;padding:0;border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1}
+.jc{position:relative;width:72px;height:72px;border-radius:50%;background:var(--c);border:4px solid var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.jc svg.av{width:54px;height:54px}
+.jst b{display:block;font-family:var(--fh);font-weight:600;font-size:15px;line-height:1.15;margin-top:5px;max-height:2.3em;overflow:hidden}
+.jst small{display:block;font-size:12px;font-weight:600;color:var(--mute);line-height:1.3}
+.k-now .jc{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent),0 4px 0 rgba(0,0,0,.16)}
+.jst.today .jc{animation:jring 1.4s ease-in-out infinite}
+.k-done small{color:#a87700}
+.k-soon .jc{filter:grayscale(.75);opacity:.5}.k-soon b,.k-soon small{opacity:.6}
+.k-more .jc,.k-make .jc{background:var(--bg);border:3px dashed var(--line)}
+.jq{font-family:var(--fh);font-size:34px;font-weight:700;color:var(--mute)}
+.k-make .jc svg.i{width:34px;height:34px;color:#8343c4}
+.jmd{position:absolute;right:-8px;bottom:-6px;width:32px;height:32px;border-radius:50%;background:#f6c443;border:3px solid var(--bg);color:#fff;display:flex;align-items:center;justify-content:center}
+.jmd svg.i{width:17px;height:17px}
+.jme{position:absolute;left:0;top:0;width:44px;height:52px;pointer-events:none;z-index:3;transition:transform 1.1s cubic-bezier(.45,.05,.3,1)}
+.jme svg{width:44px;height:52px;display:block;animation:jbob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes jbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style>
+<section class="view" id="v-home" aria-labelledby="hTitle">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <h1 id="hTitle">Let's read together!</h1>
+        <p>Learn the reading secrets, read stories with Sara and Ryan, and get faster every day.</p>
+        <div class="hstats">
+          <div><b id="stStars">0</b><span>stars</span></div>
+          <div><b id="stDays">0</b><span>days in a row</span></div>
+          <div><b id="stBest">–</b><span>best words a minute</span></div>
+        </div>
+        <button class="btn big yel" id="startToday"><svg class="i"><use href="#i-play"/></svg>Start today's practice</button>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 262" role="img" aria-label="Sara and Ryan reading a big book together">
+        <circle cx="200" cy="142" r="130" fill="#fff" opacity=".07"/><circle cx="200" cy="142" r="92" fill="#fff" opacity=".07"/>
+        <g transform="rotate(-8 53 63)"><rect x="22" y="40" width="62" height="46" rx="12" fill="#ffe14d"/><text x="53" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#1b1b1b">sh</text></g>
+        <g transform="rotate(7 346 54)"><rect x="314" y="31" width="64" height="46" rx="12" fill="#fff"/><text x="346" y="63" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#2350f5">ee</text></g>
+        <g transform="rotate(-3 201 27)"><rect x="165" y="6" width="72" height="42" rx="12" fill="#ff806f"/><text x="201" y="36" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="25" fill="#fff">a_e</text></g>
+        <path d="M78 216Q80 160 135 156q55 4 57 60z" fill="#ff6f59"/>
+        <ellipse cx="177" cy="97" rx="13" ry="21" fill="#3b2314" transform="rotate(22 177 97)"/>
+        <circle cx="135" cy="112" r="44" fill="#3b2314"/>
+        <circle cx="135" cy="119" r="36" fill="#edb990"/>
+        <path d="M99 114q2-37 36-37t36 37q-15-20-36-18-21-2-36 18z" fill="#3b2314"/>
+        <circle cx="122" cy="121" r="4.4" fill="#1d1d1d"/><circle cx="148" cy="121" r="4.4" fill="#1d1d1d"/><circle cx="123.6" cy="119.4" r="1.4" fill="#fff"/><circle cx="149.6" cy="119.4" r="1.4" fill="#fff"/>
+        <circle cx="113" cy="133" r="5.4" fill="#f28c7a" opacity=".6"/><circle cx="157" cy="133" r="5.4" fill="#f28c7a" opacity=".6"/>
+        <path d="M124 136q11 10 22 0" stroke="#1d1d1d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M208 216q2-56 57-60 55 4 57 60z" fill="#ffc93c"/>
+        <circle cx="229" cy="123" r="6.5" fill="#c68a5e"/><circle cx="301" cy="123" r="6.5" fill="#c68a5e"/>
+        <circle cx="265" cy="119" r="36" fill="#c68a5e"/>
+        <path d="M229 116q-3-38 36-39 39 1 36 39-5-23-25-22-28-6-47 22z" fill="#1f1a17"/>
+        <circle cx="252" cy="121" r="10" fill="none" stroke="#1d1d1d" stroke-width="3"/><circle cx="278" cy="121" r="10" fill="none" stroke="#1d1d1d" stroke-width="3"/><path d="M262 121h6" stroke="#1d1d1d" stroke-width="3"/>
+        <circle cx="252" cy="122" r="3.6" fill="#1d1d1d"/><circle cx="278" cy="122" r="3.6" fill="#1d1d1d"/>
+        <path d="M254 137q11 10 22 0" stroke="#1d1d1d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M50 198q75-25 150-3 75-22 150 3v56q-75-22-150 3-75-25-150-3z" fill="#0f2a99"/>
+        <path d="M60 192q70-22 140-2v58q-70-20-140 0z" fill="#fff"/>
+        <path d="M340 192q-70-22-140-2v58q70-20 140 0z" fill="#eef1ff"/>
+        <path d="M78 204q50-14 104-2M78 220q50-14 104-2M78 236q36-10 70-4" stroke="#c9d2f5" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M100 219q24-7 50-3" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+        <path d="M218 202q54-12 104 2M218 218q54-12 104 2M218 234q40-10 80-2" stroke="#c9d2f5" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="193" r="11" fill="#edb990"/><circle cx="304" cy="193" r="11" fill="#c68a5e"/>
+      </svg>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="card setup" id="voiceSetup" hidden>
+      <h2>Choose the voices</h2>
+      <p class="mute">Tap a voice to hear it. Pick one for Sara and one for Ryan.</p>
+      <div id="setupPick"></div>
+      <button class="btn pri" id="setupDone"><svg class="i"><use href="#i-check"/></svg>These voices are good</button>
+    </div>
+    <h2>Today's plan</h2>
+    <div id="goHead"></div>
+    <div class="plan" id="planList"></div>
+    <div id="goEnd"></div>
+    <h2>My reading journey</h2>
+    <p class="mute jm-sub">One stone a day. On day 5 you reach the story and get its certificate!</p>
+    <div class="jmap" id="jmap" role="group" aria-label="My reading journey"></div>
+    <h2>My badges</h2>
+    <div class="badges" id="badges"></div>
+    <div class="card pcard">
+      <div class="ar" lang="ar"><b>للوالدين:</b> كيف تستخدم البرنامج كل يوم، وكيف تصحّح بلطف دون أن تكسر ثقته.</div>
+      <a class="btn" href="#parents" lang="ar"><span class="ar" style="font-size:16px">دليل الوالدين</span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= SECRETS ================= -->
+<style>
+.head h1{margin-bottom:.15em}
+.prog{display:flex;align-items:center;gap:12px;margin-top:12px}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .4s}
+.prog span{font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+.sgrp{margin-bottom:26px}.sgrp p{color:var(--mute);margin-bottom:10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.scard{position:relative;text-align:left;border:0;background:var(--panel);border-radius:18px;padding:14px 14px 12px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.scard .sb{font-family:var(--fh);font-weight:700;font-size:30px;line-height:1;color:var(--c,var(--blue))}
+.scard .sk{font-size:15px;color:var(--mute)}
+.scard .tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center}
+.scard .tick svg{width:16px;height:16px;stroke-width:3}
+.c-two{--c:var(--c-two)}.c-team{--c:var(--c-team)}.c-magic{--c:var(--c-magic)}.c-bossy{--c:var(--c-bossy)}.c-soft{--c:var(--c-soft)}.c-silent{--c:var(--c-silent)}.c-end{--c:var(--c-end)}.c-heart{--c:var(--c-heart)}.c-vowel{--c:var(--c-vowel)}.c-big{--c:var(--c-big)}
+.backb{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--blue);font-weight:600;font-size:16px;padding:8px 0;min-height:44px;text-decoration:none}
+.shead{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
+.shead .sb{min-width:96px;height:96px;padding:0 12px;border-radius:24px;background:var(--c);color:#fff;font-family:var(--fh);font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+.shead h1{margin:0}.shead p{margin:4px 0 0;color:var(--mute);font-size:17px}
+.says{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px}
+.says svg.av{width:48px;height:48px}
+.says .bub{background:var(--panel);border-radius:4px 20px 20px 20px;padding:14px 16px;font-size:18px}
+.says .bub .btn{margin-top:10px}
+.note{border-radius:16px;padding:12px 14px;margin:10px 0;font-size:16px}
+.note.tip{background:color-mix(in srgb,var(--hl) 32%,var(--bg))}.note.watch{background:color-mix(in srgb,var(--sara) 14%,var(--bg))}
+.note b{margin-right:4px}
+.sec-h{margin:22px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.sec-h h3{margin:0}.sec-h small{color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.wbtn{position:relative;border:2px solid var(--line);background:var(--bg);border-radius:16px;min-height:64px;padding:8px 6px;font-size:24px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.wbtn small{font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
+.wbtn.read{border-color:var(--good)}.wbtn.read::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pairs .wbtn{flex-direction:row;gap:8px;font-size:22px}.pairs .arw{color:var(--mute);font-size:18px}
+.sline{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:21px}
+.sline .ibtn{background:var(--blue);color:#fff;border-radius:50%;width:44px;height:44px}
+.sline span{flex:1}
+.quiz{background:var(--panel);border-radius:20px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--panel2)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--hl)}.dots i.now{box-shadow:0 0 0 3px var(--blue)}
+.qword{font-family:var(--fh);font-size:40px;font-weight:600;text-align:center;margin:6px 0 12px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.qopt{min-height:62px;border:2px solid var(--line);background:var(--bg);border-radius:16px;font-size:22px;font-weight:600;padding:8px}
+.qopt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--bg))}
+.qopt.no{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qmsg{min-height:28px;text-align:center;font-weight:600;margin-top:10px}
+.chunkrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.chk{min-width:56px;min-height:54px;border-radius:14px;border:0;font-family:var(--fh);font-size:26px;font-weight:600;color:#fff;background:var(--blue);padding:4px 12px}
+.chk:nth-child(even){background:var(--sara)}
+.citem{background:var(--panel);border-radius:18px;padding:12px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.citem>div:first-child{flex:1 1 220px}
+.citem .whole{font-size:24px;font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:10px 12px;font-size:17px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:19px}
+.nextrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+</style>
+<section class="view" id="v-secrets" aria-labelledby="secTitle">
+  <div class="band head" id="secHead"><div class="wrap">
+    <h1 id="secTitle">Reading secrets</h1>
+    <p class="mute">Letters are a code. Learn the secrets, and you can read almost any word!</p>
+    <div class="prog"><div class="bar"><i id="secBar"></i></div><span id="secCount">0 learned</span></div>
+  </div></div>
+  <div class="band" id="secList" style="padding-top:4px"><div class="wrap" id="secGroups"></div></div>
+  <div class="band" id="secDetail" hidden><div class="wrap" id="secBody"></div></div>
+</section>
+
+<!-- ================= READ ================= -->
+<style>
+.seg{display:inline-flex;background:var(--panel2);border-radius:14px;padding:4px;gap:2px;margin-top:12px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:40px;padding:6px 14px;border-radius:11px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.stc{border:0;text-align:left;background:var(--panel);border-radius:20px;overflow:hidden;padding:0;display:flex;flex-direction:column}
+.stc .cv{height:84px;background:var(--sc);position:relative;display:flex;align-items:flex-end;padding:10px 14px;color:#fff}
+.stc .cv svg{position:absolute;right:12px;top:12px;width:44px;height:44px}.stc .cv svg+svg{right:44px}
+.stc .lv{background:rgba(0,0,0,.22);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.stc .bd{padding:12px 14px 14px}.stc .bd b{font-family:var(--fh);font-size:21px;font-weight:600;display:block}.stc .bd p{margin:4px 0 8px;color:var(--mute);font-size:15px}
+.marks{display:flex;gap:5px;flex-wrap:wrap}.marks span{font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 8px;background:var(--panel2);color:var(--mute)}.marks span.on{background:var(--good);color:#fff}
+.gen{border:3px dashed var(--line);background:none;border-radius:20px;padding:16px;text-align:left}
+.gen b{font-family:var(--fh);font-size:20px;display:flex;align-items:center;gap:8px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:600;font-size:15px}
+.field select,.field input,textarea{min-height:46px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;width:100%}
+textarea{min-height:140px;line-height:1.5;resize:vertical}
+.drills{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.drc{border:0;background:var(--panel);border-radius:18px;padding:14px;text-align:left;min-height:92px}
+.drc b{display:block;font-size:17px}.drc small{color:var(--mute)}
+.flash{background:var(--panel);border-radius:24px;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:var(--fb);font-weight:600;font-size:clamp(30px,8vw,54px);line-height:1.2;border:0;width:100%;color:var(--ink)}
+.bigtime{font-family:var(--fh);font-size:46px;font-weight:700;text-align:center}
+.runs{display:grid;gap:6px;margin:12px 0}
+.run{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.run .rb{height:16px;border-radius:99px;background:var(--panel2);overflow:hidden}.run .rb i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.run.best .rb i{background:var(--hl)}.run b{text-align:right}
+.fc{background:var(--panel);border-radius:24px;padding:22px 16px;text-align:center;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.fc .fw{font-size:44px;font-weight:600;line-height:1.1}.fc .pic{font-size:54px;line-height:1}
+.fc .def{font-size:19px}.fc .ex{color:var(--mute);font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}
+</style>
+<section class="view" id="v-read" aria-labelledby="rdTitle">
+  <div class="band head" id="rdHead"><div class="wrap">
+    <h1 id="rdTitle">Read with Sara &amp; Ryan</h1>
+    <div class="seg" id="rdSeg" role="tablist" aria-label="Read sections">
+      <button role="tab" data-rt="stories" class="on">Stories</button><button role="tab" data-rt="speed">Speed</button><button role="tab" data-rt="words">My words</button>
+    </div>
+  </div></div>
+  <div class="band" id="rdStories" style="padding-top:4px"><div class="wrap" id="rdStoriesIn"></div></div>
+  <div class="band" id="rdSpeed" style="padding-top:4px" hidden><div class="wrap" id="rdSpeedIn"></div></div>
+  <div class="band" id="rdWords" style="padding-top:4px" hidden><div class="wrap" id="rdWordsIn"></div></div>
+  <div class="band" id="storyView" hidden><div class="wrap" id="storyIn"></div></div>
+</section>
+
+<!-- ================= READER (shared) ================= -->
+<style>
+.warm{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.wchip{border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:46px;padding:6px 12px;font-size:19px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.wchip .pic{font-size:20px}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:2px 0 6px;max-width:560px}
+.modes button{position:relative;border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:46px;padding:4px 2px;font-weight:600;font-size:14px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
+.modes button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modes button .ok{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--good)}
+.minfo{font-size:15px;color:var(--mute);margin:4px 0 8px}
+.tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px;padding-bottom:2px}
+.tg{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:40px;padding:4px 12px;font-weight:600;font-size:14px;color:var(--mute)}
+.tg.on{border-color:var(--ink);color:var(--ink)}
+.rlines{display:grid;gap:4px}
+.rl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 10px 10px 8px;border-radius:18px;transition:background .2s}
+.rl .ava{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%}
+.rl .ava svg{width:44px;height:44px;display:block}
+.rl .nm{font-size:13px;font-weight:700;letter-spacing:.02em}.rl.who-sara .nm{color:var(--sara)}.rl.who-ryan .nm{color:var(--ryan)}.rl.who-me .nm{color:var(--good)}
+.rl .tx{margin:0;font-size:var(--fs);line-height:1.62;word-break:normal;overflow-wrap:break-word}
+.rl.cur{background:var(--panel2)}
+.rl.you{background:color-mix(in srgb,var(--good) 14%,var(--bg));box-shadow:inset 0 0 0 3px var(--good)}
+.rl.done .tx{opacity:.75}
+.w{border-radius:7px;padding:0 1px;cursor:pointer}
+.w.hard{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl) 70%,transparent) 62%)}
+.w.hw{background:var(--hl);color:#1b1b1b}.w.hw .ph{color:#1b1b1b}
+.w.err{background:color-mix(in srgb,var(--bad) 22%,var(--bg));box-shadow:0 0 0 2px var(--bad)}
+.pb{display:none}.phr .pb{display:inline;color:var(--mute);font-weight:700;padding:0 .22em}
+.scene{text-align:center;font-weight:700;color:var(--mute);padding:8px;font-size:15px}
+.rlines.s1{--fs:19px}.rlines.s2{--fs:22px}.rlines.s3{--fs:26px}.rlines.s4{--fs:31px}
+#ctl{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:26;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+#ctl .btn{min-height:48px}#ctl .btn.big{min-height:52px;padding:10px 16px;font-size:17px}
+#ctl .say{flex-basis:100%;text-align:center;font-weight:700;color:var(--good);font-size:16px;margin:-2px 0 0}
+#ctl .tg.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#ctl .tm{font-family:var(--fh);font-size:28px;font-weight:700;min-width:84px;text-align:center}
+.res{background:var(--panel);border-radius:22px;padding:16px;margin:14px 0}
+.res .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:8px 0 6px}
+.res .big3 b{display:block;font-family:var(--fh);font-size:32px;line-height:1.1}.res .big3 span{font-size:13px;color:var(--mute)}
+.res .msg{font-weight:700;font-size:18px;text-align:center;margin:6px 0}
+.qs{display:grid;gap:12px;margin-top:10px}
+.qq{background:var(--panel);border-radius:18px;padding:14px}
+.qq p{font-weight:600;font-size:18px;margin-bottom:8px}
+.qq .opts{display:grid;gap:6px}
+.qq .opts button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:48px;padding:8px 12px;font-size:17px}
+.qq .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}
+.qq .opts button.no{border-color:var(--bad);opacity:.7}
+</style>
+<div id="ctl" hidden></div>
+
+<!-- ================= SENTENCES ================= -->
+<style>
+.train{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin:12px 0 6px}
+.car{border-radius:14px;padding:8px 12px;background:var(--rc);color:#fff;min-width:86px}
+.car b{display:block;font-family:var(--fh);font-size:18px;line-height:1.1}.car span{font-size:15px}
+.r-who{--rc:var(--r-who)}.r-does{--rc:var(--r-does)}.r-what{--rc:var(--r-what)}.r-where{--rc:var(--r-where)}.r-when{--rc:var(--r-when)}.r-how{--rc:var(--r-how)}.r-link{--rc:var(--r-link)}
+.bld{background:var(--panel);border-radius:22px;padding:16px;margin:16px 0}
+.slots{min-height:76px;border-radius:16px;border:3px dashed var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg)}
+.slots.ok{border-style:solid;border-color:var(--good)}
+.slots .ghost{border-radius:12px;min-width:60px;height:46px;background:color-mix(in srgb,var(--rc) 18%,var(--bg));border:2px dashed var(--rc);color:var(--rc);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bc{border:3px solid var(--rc,var(--line));background:var(--bg);border-radius:14px;min-height:50px;padding:6px 14px;font-size:21px;font-weight:600}
+.bld.plain .bc{border-color:var(--line)}
+.bc.wrong{animation:shake .35s;border-color:var(--bad)}
+.bc.used{visibility:hidden}
+.tipc{background:var(--panel);border-radius:20px;padding:16px;margin-bottom:12px}
+.tipc .ex{display:grid;gap:6px;margin:8px 0}
+.tipc .ex div{display:flex;gap:8px;align-items:center;font-size:18px}
+.tipc .ex .y{color:var(--good);font-weight:700}.tipc .ex .n{color:var(--bad);font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
+.which{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:8px}
+.which button{border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:50px;padding:8px 12px;font-size:17px;text-align:left}
+.which button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}.which button.no{border-color:var(--bad)}
+</style>
+<section class="view" id="v-sentences" aria-labelledby="snTitle">
+  <div class="band head" id="snHead"><div class="wrap">
+    <h1 id="snTitle">Sentence builder</h1>
+    <p class="mute">A sentence is like a train. Put the cars in the right order!</p>
+    <div class="train" id="trainDemo"></div>
+    <button class="btn sm" id="trainPlay"><svg class="i"><use href="#i-play"/></svg>Listen</button>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="bld" id="bld"></div>
+    <div id="tipsSec">
+      <h2 style="margin-top:28px">Sentence secrets</h2>
+      <p class="mute">Little rules that make your English correct.</p>
+      <div id="tips"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= MY TEXT ================= -->
+<section class="view" id="v-my-text" aria-labelledby="myTitle">
+  <div class="band head"><div class="wrap">
+    <h1 id="myTitle">Read my text</h1>
+    <p class="mute">Paste a few lines from your school book. Sara will help you read them, word by word.</p>
+    <div class="field"><label for="myIn">Your English text</label><textarea id="myIn" placeholder="Type or paste English here…" maxlength="3000"></textarea></div>
+    <div class="row">
+      <button class="btn pri" id="myGo"><svg class="i"><use href="#i-book"/></svg>Make it readable</button>
+      <button class="btn" id="myEx">Try an example</button>
+      <label class="btn" id="myPhotoL" hidden><svg class="i"><use href="#i-camera"/></svg>Photo of a page<input type="file" id="myPhoto" accept="image/*" hidden></label>
+      <button class="btn ghost" id="myClear">Clear</button>
+    </div>
+    <p class="mute" id="myMsg" style="margin-top:10px"></p>
+    <div class="row" id="myRecent" style="margin-top:6px"></div>
+  </div></div>
+  <div class="band" id="myOut" hidden style="padding-top:0"><div class="wrap" id="myOutIn"></div></div>
+</section>
+
+<!-- ================= PARENTS ================= -->
+<style>
+.pg{display:grid;gap:12px}
+.pg .card h3{font-family:var(--fa);font-weight:700;font-size:20px}
+.pg ol,.pg ul{margin:0;padding-inline-start:22px}.pg li{margin:4px 0}.pg ol{list-style-type:arabic-indic}
+</style>
+<section class="view" id="v-parents" aria-labelledby="pTitle">
+  <div class="band"><div class="wrap">
+    <a class="backb" href="#home"><svg class="i"><use href="#i-back"/></svg>Home</a>
+    <div class="ar" lang="ar">
+      <h1 id="pTitle" style="font-family:var(--fa);font-weight:700">دليل الوالدين</h1>
+      <p>البرنامج بالإنجليزي حتى يتعوّد ابنك أن يفهم الإنجليزي بالإنجليزي. هذه الصفحة فقط بالعربي لك.</p>
+      <div class="pg">
+        <div class="card"><h3>تمرين اليوم: ٥ خطوات في نحو ٢٠ دقيقة</h3>
+          <p>يضغط <bdi dir="ltr">Start today's practice</bdi> في الصفحة الأولى، فيمشي معه البرنامج خطوة خطوة، وبعد كل خطوة يضغط <bdi dir="ltr">Next</bdi>. بعد الخطوة الخامسة يظهر «انتهى تمرين اليوم» ويقف، وفي اليوم التالي تكون خطته جاهزة.</p>
+          <ol>
+            <li><b>سرّ قراءة</b> (٤ دقائق): يسمع القاعدة، ويقرأ الكلمات، ثم اختبار قصير. إذا لم ينجح فيه مرتين يرجع السرّ نفسه غدًا.</li>
+            <li><b>بطاقات الكلمات</b> (دقيقتان): كلمات القصة الصعبة. في أول يوم من القصة يتعرّف عليها قبل أن يقرأها.</li>
+            <li><b>القصة</b> (٧ دقائق): بطريقة اليوم (في البطاقة التالية).</li>
+            <li><b>الجمل</b> (٣ دقائق): يرتّب جمل القصة بالألوان، أو يتعلّم سرًّا من أسرار الجملة.</li>
+            <li><b>تحدّي السرعة</b> (دقيقتان): ليختم يومه بشيء ممتع.</li>
+          </ol>
+          <p>زر <bdi dir="ltr">Skip</bdi> للضرورة فقط، مثل عدم وجود صوت. وأزرار أسفل الصفحة تبقى للقراءة واللعب الحر بعد انتهاء التمرين.</p>
+        </div>
+        <div class="card"><h3>القصة الواحدة في ٥ أيام</h3>
+          <p>تكرار القصة نفسها هو ما يصنع السرعة والثقة: كل يوم يقرؤها بطريقة جديدة، ويرى بنفسه أنه صار أسرع. الدقة أولًا ثم السرعة، وقارنه بنفسه فقط.</p>
+          <ol>
+            <li><b>يستمع ويردّد</b>: <bdi>Listen</bdi> ثم <bdi>Echo</bdi>.</li>
+            <li><b>بالتناوب</b>: يقرأ دور رايان، ثم دور سارا.</li>
+            <li><b>وحده</b>: <bdi>You read</bdi>، ثم المؤقّت أول مرة.</li>
+            <li><b>سباق الوقت</b>: بلا ألوان مثل كتاب عادي، مرتين ليغلب وقته، ثم ٣ أسئلة فهم.</li>
+            <li><b>يوم العرض</b>: يقرأ القصة لأمه أو لأبيه كأنه ممثل، بدور سارا أو رايان، ثم تعطونه نجمة إلى ثلاث نجوم.</li>
+          </ol>
+          <p>لا ينتقل البرنامج إلى اليوم التالي من القصة إلا في يوم جديد، وبعد أن يُنهي خطوة القصة. إذا لم يُنهها يُعاد اليوم نفسه غدًا.</p>
+          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي رابط GitHub تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
+          <p>بعد يوم العرض تظهر له <b>شهادة</b> باسم القصة، فيها نجوم العرض التي أعطيتموه، وأسرع قراءة له بالكلمات في الدقيقة. وفي الصفحة الرئيسية <b>خريطة الرحلة</b> (<bdi>My reading journey</bdi>): كل يوم حجر يتقدّم إليه، وكل قصة محطة يصلها في يومها الخامس. إذا ضغط على محطة أنهاها تُفتح شهادتها من جديد.</p>
+        </div>
+        <div class="card"><h3>سجل التمرين</h3><div id="goLog"></div></div>
+        <div class="card"><h3>عندما يخطئ</h3>
+          <ul>
+            <li>انتظر ٣–٥ ثوانٍ قبل أن تساعده، ليحاول بنفسه.</li>
+            <li>لا تقل «خطأ». قل: <span dir="ltr">Try again</span>، أو أشر إلى الجزء الصعب، أو اضغط الكلمة ليرى السرّ ويسمعها.</li>
+            <li>امدح الجهد بشيء محدد: <span dir="ltr">You read that long word in chunks!</span></li>
+          </ul>
+        </div>
+        <div class="card"><h3>الميكروفون: يقرأ ويصحّح له</h3>
+          <p>اضغط زر الميكروفون الأخضر <bdi dir="ltr">Read to me</bdi> ثم يقرأ السطر بصوته. البرنامج يكتب ما سمعه، ويلوّن كل كلمة: خط أخضر للصحيحة، وأحمر للخطأ أو الناقصة، ثم تنطق سارا الكلمات الخطأ. يوجد في القصص (<bdi>Echo</bdi> و<bdi>Turns</bdi> و<bdi>You read</bdi>)، وفي كلمات الأسرار وجملها، وعند الضغط على أي كلمة (<bdi dir="ltr">Say it</bdi>)، وفي بطاقات الكلمات.</p>
+          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a dir="ltr" href="https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html" target="_blank" rel="noopener" style="word-break:break-all">kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html</a></p>
+        </div>
+        <div class="card"><h3>كتابه المدرسي</h3>
+          <p>افتح <b dir="ltr">My text</b> والصق السطور (أو صوّر الصفحة إن ظهر زر الصورة). ابدأ بكلمات الإحماء، ثم القراءة. في المؤقّت، اضغط على الكلمات التي أخطأ فيها لتظهر نسبة الدقة: ٩٥٪ فأكثر تعني أن النص مناسب له.</p>
+        </div>
+        <div class="card"><h3>الإعدادات</h3>
+          <p>من زر الإعدادات أعلى الصفحة: صوت سارا ورايان، سرعة القراءة، حجم الخط، والتلميح العربي (مطفأ في الأصل حتى يبقى كل شيء بالإنجليزي).</p>
+          <p>ترجمة الكلمات بالعربي مخفية، وتظهر عندما يضغط على الكلمة نفسها: في بطاقات الكلمات، وفي كلمات الأسرار، وفي نافذة الكلمة التي تُفتح من القصص. وإذا شغّلتم التلميح العربي تظهر الترجمة في بطاقات الكلمات من البداية.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<!-- ================= TABS ================= -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:28;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600}
+.tabs a svg{width:25px;height:25px}
+.tabs a.on{color:var(--blue)}
+</style>
+<!-- today's practice: in place of the tabs while he follows the day's five steps -->
+<style>
+.gobar{position:fixed;left:0;right:0;bottom:0;z-index:28;background:var(--blue2);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:64px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+body.go-on .tabs{display:none}
+.gobar .ibtn{color:#fff}
+.gb-mid{display:grid;gap:4px;justify-items:start;min-width:0}
+.gb-mid b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gb-dots{display:flex;gap:5px}
+.gb-dots i{width:24px;height:8px;border-radius:99px;background:rgba(255,255,255,.25)}
+.gb-dots i.ok{background:var(--hl)}.gb-dots i.sk{background:rgba(255,255,255,.5)}.gb-dots i.now{background:#fff}
+.gb-next{min-height:48px}
+.gb-next.skip{background:transparent;color:#dfe6ff;border:2px solid rgba(255,255,255,.35);font-size:15px;padding:6px 14px}
+.gb-next.go{background:var(--hl);color:#1b1b1b;animation:gopulse 1.4s ease-in-out infinite}
+@keyframes gopulse{0%,100%{box-shadow:0 0 0 0 rgba(255,225,77,.75)}50%{box-shadow:0 0 0 10px rgba(255,225,77,0)}}
+body.go-on #rdHead,body.go-on #storyIn .nextrow,body.go-on [data-dback],body.go-on #secBody [data-back],body.go-on #secBody [data-next],body.go-on #secBody [data-drill],body.go-on [data-learn]{display:none!important}
+.gotag{display:inline-block;background:var(--hl);color:#1b1b1b;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin:6px 0 8px}
+.modes.gotasks{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.modes.gotasks button:disabled{opacity:.45;cursor:default}
+</style>
+<nav class="gobar" id="gobar" hidden aria-label="Today's practice">
+  <button class="ibtn" id="goX" aria-label="Stop for now"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="gb-mid"><div class="gb-dots" id="goDots"></div><b id="goName"></b></div>
+  <button class="btn gb-next" id="goNext">Skip</button>
+</nav>
+<nav class="tabs" aria-label="Main">
+  <a href="#home" data-tab="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="#secrets" data-tab="secrets"><svg class="i"><use href="#i-key"/></svg>Secrets</a>
+  <a href="#read" data-tab="read"><svg class="i"><use href="#i-book"/></svg>Read</a>
+  <a href="#sentences" data-tab="sentences"><svg class="i"><use href="#i-train"/></svg>Sentences</a>
+  <a href="#my-text" data-tab="my-text"><svg class="i"><use href="#i-text"/></svg>My text</a>
+</nav>
+
+<!-- ================= WORD SHEET, MODAL, CELEBRATION, TOAST ================= -->
+<style>
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,14,35,.42);display:flex;align-items:flex-end;justify-content:center}
+.sh-in{background:var(--bg);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;position:relative;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh-x{position:absolute;top:10px;right:10px;color:var(--ink)}
+.sh-top{display:flex;align-items:center;gap:12px;margin:4px 40px 10px 0}
+.sh-top .pic{font-size:48px;line-height:1}
+.sh-word{font-family:var(--fb);font-size:44px;font-weight:600;margin:0;line-height:1.15}
+.sh-chunks{margin:8px 0 4px}
+.sh-mean{background:var(--panel);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:18px}
+.sh-mean .ex{color:var(--mute);font-size:17px;margin-top:6px;display:flex;gap:8px;align-items:center}
+.sh-notes{display:grid;gap:6px;margin-top:8px}
+.sh-notes div{display:flex;gap:10px;align-items:flex-start;font-size:16px;background:var(--panel);border-radius:12px;padding:9px 12px}
+.sh-notes i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--c)}
+.sh-notes a{color:var(--blue);font-weight:600;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:45;background:rgba(10,14,35,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.m-in{background:var(--bg);border-radius:24px;padding:20px;width:100%;max-width:560px;max-height:88vh;overflow:auto;position:relative}
+.m-in h2{margin-right:40px}
+.setrow{padding:14px 0;border-top:1px solid var(--line)}
+.setrow:first-of-type{border-top:0}
+.setrow h3{margin-bottom:6px}
+.cele{position:fixed;inset:0;z-index:50;background:rgba(10,14,35,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.ce-in{background:var(--bg);border-radius:28px;padding:26px 22px;text-align:center;max-width:380px;width:100%;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ce-in .st{width:96px;height:96px;color:var(--hl);margin:0 auto 6px;filter:drop-shadow(0 4px 0 #e0b800)}
+.ce-in h2{font-size:32px}.ce-in .plus{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:20px;background:var(--panel2);border-radius:99px;padding:6px 14px;margin:6px 0 16px}
+.ce-in .plus svg{width:20px;height:20px;color:#e0b800}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;background:#14182b;color:#fff;border-radius:14px;padding:10px 16px;font-weight:600;font-size:15px;max-width:min(92vw,520px);text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+
+/* microphone: he reads, the page writes what it heard and marks each word */
+.btn.mic{background:var(--good);color:#fff;border-color:transparent}
+.btn.mic.on{background:var(--bad);animation:micp 1.1s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 55%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bad) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.btn.mic.on{animation:none}}
+.ibtn.mic,.sline .ibtn.mic{background:var(--good)}
+.ibtn.mic.on,.sline .ibtn.mic.on{background:var(--bad);animation:micp 1.1s ease-in-out infinite}
+.w.mk-ok{box-shadow:inset 0 -4px 0 var(--good)}
+.w.mk-bad,.w.mk-miss{background:color-mix(in srgb,var(--bad) 18%,var(--bg));box-shadow:0 0 0 2px var(--bad);border-radius:6px;cursor:pointer}
+.w.mk-miss{opacity:.8;text-decoration:underline wavy var(--bad)}
+.heard{font-size:16px;color:var(--mute);margin:6px 0 0;line-height:1.4}
+.heard b{color:var(--ink);font-weight:600}
+.heard.live b{color:var(--blue)}
+#ctl .mres{flex-basis:100%;text-align:center;font-weight:700;font-size:16px;margin:-2px 0 0}
+#ctl .mres.good{color:var(--good)}
+#ctl .mres.try{color:var(--bad)}
+#ctl .live{flex-basis:100%;text-align:center;font-size:15px;color:var(--mute);margin:-4px 0 0;max-height:3.2em;overflow:hidden}
+.wbtn.m-ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.wbtn.m-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.wbtn.m-on{border-color:var(--bad);animation:micp 1.1s ease-in-out infinite}
+.wbtn .mh{font-size:13px;font-weight:600;color:var(--bad);margin-top:2px}
+.micbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.micbar .tg.on{background:var(--good);color:#fff;border-color:var(--good)}
+.mres-box{background:var(--panel);border-radius:14px;padding:10px 12px;margin:-2px 0 10px;font-size:17px}
+.mres-box .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.mres-box .chips span{padding:2px 8px;border-radius:8px;border:2px solid var(--good);font-weight:600}
+.mres-box .chips span.bad,.mres-box .chips span.miss{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg));cursor:pointer}
+.sh-mic{margin-top:10px;font-size:17px;font-weight:600;min-height:1.4em}
+.sh-mic.ok{color:var(--good)}
+.sh-mic.bad{color:var(--bad)}
+.helpbox a{word-break:break-all;font-weight:700}
+
+/* Arabic meaning: hidden until he taps the word */
+.artr{font-family:var(--fa);direction:rtl;display:inline-block;font-size:21px;font-weight:700;line-height:1.5;background:color-mix(in srgb,var(--hl) 45%,var(--bg));color:var(--ink);border-radius:12px;padding:2px 14px;animation:arin .25s ease-out}
+@keyframes arin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.taphint{font-size:14px;color:var(--mute);margin:0}
+.fc .fw.tapw{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--ink) 35%,transparent);text-decoration-thickness:2px;text-underline-offset:9px;border-radius:10px}
+.pairs .wbtn{flex-wrap:wrap}
+.wbtn .wa,.whole .wa{display:block;flex-basis:100%;font-family:var(--fa);direction:rtl;font-size:15px;font-weight:700;line-height:1.4;margin-top:4px;background:color-mix(in srgb,var(--hl) 45%,var(--bg));border-radius:8px;padding:0 8px;color:var(--ink);animation:arin .25s ease-out}
+.whole .wa{display:table;margin:4px 0 0}
+.sh-ar{margin:-4px 0 10px}
+
+/* the certificate for a story read in its five days */
+.cert{position:fixed;inset:0;z-index:55;background:rgba(10,14,35,.62);display:flex;justify-content:center;align-items:flex-start;padding:34px 14px 18px;overflow:auto}
+.ct-in{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.ct-paper{position:relative;width:100%;background:#fffaf0;color:#2b2112;border:6px solid #e7b928;border-radius:22px;padding:28px 16px 16px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.ct-paper::before{content:"";position:absolute;inset:6px;border:2px dashed #ecc95a;border-radius:14px;pointer-events:none}
+.ct-rib{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#e8473a;color:#fff;font-family:var(--fh);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding:6px 24px;border-radius:12px;box-shadow:0 4px 0 #b8322a;white-space:nowrap}
+.ct-medal{display:block;width:76px;height:92px;margin:2px auto 4px}
+.ct-to{font-family:var(--fh);font-size:24px;font-weight:700;color:#c0392b;margin:0 0 6px;line-height:1.15}
+.ct-what{font-size:16px;margin:0;color:#5a4a2c}
+.ct-title{font-family:var(--fh);font-size:27px;line-height:1.15;margin:4px 0;color:#1a3cc2}
+.ct-days{display:flex;justify-content:center;gap:4px;margin:14px 0 10px}
+.ct-days span{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;font-size:12px;font-weight:700;color:#5a4a2c;line-height:1.1}
+.ct-days i{width:30px;height:30px;border-radius:50%;background:#0f8a55;color:#fff;display:flex;align-items:center;justify-content:center}
+.ct-days i svg{width:17px;height:17px;stroke-width:3}
+.ct-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ct-stats div{background:#fff0c2;border-radius:14px;padding:6px 12px;min-width:86px}
+.ct-stats b{display:flex;justify-content:center;font-family:var(--fh);font-size:22px;line-height:1.25;color:#2b2112}
+.ct-stats small{display:block;font-size:12px;font-weight:600;color:#6b5a38}
+.ct-stars svg{width:22px;height:22px;color:#dcd2b8}.ct-stars svg.on{color:#f5b301}
+.ct-sign{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;border-top:2px dashed #ecc95a;padding-top:12px}
+.ct-sign>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ct-sign svg.av{width:46px;height:46px}
+.ct-sign em{font-family:var(--fh);font-style:normal;font-weight:600;font-size:15px;color:#2b2112}
+.ct-date b{display:block;font-size:14px;color:#2b2112}.ct-date small{display:block;font-size:12px;color:#6b5a38}
+.ct-conf{position:fixed;inset:0;z-index:56;pointer-events:none;overflow:hidden}
+.ct-conf i{position:absolute;top:-18px;width:10px;height:16px;border-radius:3px;animation:ctfall 2.4s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes ctfall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
+</style>
+<div class="sheet" id="sheet" hidden>
+  <div class="sh-in" role="dialog" aria-modal="true" aria-labelledby="shWord">
+    <button class="ibtn sh-x" id="shX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="sh-top"><span class="pic" id="shPic"></span><h2 class="sh-word" id="shWord"></h2></div>
+    <div class="artr sh-ar" id="shAr" lang="ar" hidden></div>
+    <div class="row">
+      <button class="btn pri" id="shHear"><svg class="i"><use href="#i-sound"/></svg>Hear it</button>
+      <button class="btn" id="shSlow"><svg class="i"><use href="#i-slow"/></svg>Slowly</button>
+      <button class="btn mic" id="shMic"><svg class="i"><use href="#i-mic"/></svg>Say it</button>
+      <button class="btn ghost" id="shAdd"><svg class="i"><use href="#i-plus"/></svg>My words</button>
+    </div>
+    <div class="sh-mic" id="shMicR" aria-live="polite"></div>
+    <div class="sh-chunks" id="shChunks"></div>
+    <div id="shMean"></div>
+    <div class="sh-notes" id="shNotes"></div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden><div class="m-in" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="mIn"></div></div>
+<div class="cele" id="cele" hidden><div class="ce-in" role="dialog" aria-modal="true" aria-labelledby="ceT">
+  <svg class="st"><use href="#i-star"/></svg>
+  <h2 id="ceT">Great job!</h2><p id="ceP" class="mute"></p>
+  <div><span class="plus" id="ceN"><svg><use href="#i-star"/></svg><b>+1</b></span></div>
+  <button class="btn pri big" id="ceOk">Yay!</button>
+</div></div>
+<div class="cert" id="cert" hidden><div class="ct-in" role="dialog" aria-modal="true" aria-labelledby="ctT">
+  <div class="ct-paper" id="ctPaper"></div>
+  <button class="btn big yel" id="ctOk">Next</button>
+</div></div>
+<div class="ct-conf" id="ctConf" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/content.js"></script>
+<script src="js/arwords.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/voices.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/mic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

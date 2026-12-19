@@ -1,0 +1,415 @@
+/* Read with Sara & Ryan — learning content.
+   Words use {braces} to mark the letters that the secret is about. */
+window.RS = window.RS || {};
+
+RS.groups = [
+  { id: 'start',  t: 'Start here',            d: 'The short vowel sounds' },
+  { id: 'two',    t: 'Two letters, one sound', d: 'sh, ch, th, wh, ph, ck, ng, qu' },
+  { id: 'magic',  t: 'Magic e',               d: 'The quiet e at the end' },
+  { id: 'team',   t: 'Vowel teams',           d: 'Two vowels, one sound' },
+  { id: 'bossy',  t: 'Bossy R',               d: 'r changes the vowel' },
+  { id: 'change', t: 'Letters that change',   d: 'Soft c, soft g, quiet letters' },
+  { id: 'end',    t: 'Word endings',          d: '-ed, -tion, -ture, -le' },
+  { id: 'big',    t: 'Big words',             d: 'Chunks, start and end parts' },
+  { id: 'heart',  t: 'Heart words',           d: 'Tricky words to learn by heart' }
+];
+
+RS.secrets = [
+/* ---------- Start here ---------- */
+{ id: 'short', g: 'start', cat: 'vowel', big: 'a e i o u', key: 'c{a}t',
+  t: 'Short vowels', sound: 'a in cat · e in bed · i in sit · o in hot · u in cup',
+  rule: 'Every word has a vowel: a, e, i, o or u. In a small word like cat, the vowel makes a short, quick sound.',
+  say: 'Every word has a vowel: A, E, I, O, or U. In a small word like cat, the vowel makes a short, quick sound. Listen: cat. bed. sit. hot. cup.',
+  tip: 'Listen carefully: e and i sound close. pen, pin. bed, bid. And o and u: cot, cut.',
+  ar: 'a قريبة من الفتحة، i من الكسرة، u من الضمة القصيرة.',
+  words: ['c{a}t', 'm{a}p', 'b{e}d', 'r{e}d', 's{i}t', 'p{i}g', 'h{o}t', 'd{o}g', 'c{u}p', 's{u}n'],
+  sent: ['The c{a}t s{a}t on a r{e}d m{a}t.', 'A b{u}g is on the b{i}g p{o}t.'],
+  quiz: [['bed', 'bad', 'bid'], ['pin', 'pen', 'pan'], ['hut', 'hot', 'hat'], ['cup', 'cap', 'cop'], ['sit', 'set', 'sat']] },
+
+/* ---------- Two letters, one sound ---------- */
+{ id: 'sh', g: 'two', cat: 'two', big: 'sh', key: '{sh}ip', t: 'sh', sound: 'sh as in ship',
+  rule: 'S and H together make one new sound, the sound we make when we say "Shh, be quiet!"',
+  say: 'S and H together make one new sound. It is the sound we make when we tell someone to be quiet. You hear it in ship, shop, fish, and brush.',
+  ar: 'sh = ش',
+  words: ['{sh}ip', '{sh}op', '{sh}ell', '{sh}eep', 'fi{sh}', 'di{sh}', 'bru{sh}', 'wi{sh}'],
+  sent: ['{Sh}e has a fi{sh} in a {sh}ell.', 'I wa{sh} the di{sh} with a bru{sh}.'],
+  quiz: [['ship', 'chip', 'sip'], ['shop', 'chop', 'stop'], ['fish', 'fist', 'fix'], ['shell', 'sell', 'spell']] },
+
+{ id: 'ch', g: 'two', cat: 'two', big: 'ch', key: '{ch}ip', t: 'ch and tch', sound: 'ch as in chip',
+  rule: 'C and H together say ch, like a train: choo-choo! Right after a short vowel we often write tch: catch, kitchen.',
+  say: 'C and H together make one new sound, like a train going choo choo. You hear it in chip, chin, lunch, and teacher. Right after a short vowel, we often write T, C, H, like in catch and kitchen.',
+  watch: 'In a few words, ch says k: school, Christmas, stomach.',
+  ar: 'ch = تش',
+  words: ['{ch}ip', '{ch}in', '{ch}eese', 'lun{ch}', 'mu{ch}', 'tea{ch}er', 'ca{tch}', 'ki{tch}en'],
+  sent: ['I have {ch}eese and {ch}ips for lun{ch}.', 'Can you ca{tch} the {ch}icken?'],
+  quiz: [['chip', 'ship', 'tip'], ['chin', 'shin', 'thin'], ['catch', 'cash', 'cat'], ['much', 'mush', 'mug']] },
+
+{ id: 'th', g: 'two', cat: 'two', big: 'th', key: '{th}ink', t: 'th', sound: 'th as in think and this',
+  rule: 'T and H together: put your tongue between your teeth and blow. Sometimes it is soft (think). Sometimes it buzzes (this).',
+  say: 'T and H together make one new sound. Put your tongue between your teeth. Sometimes it is soft, like in think, three, and bath. Sometimes it buzzes, like in this, that, and mother.',
+  tip: 'Show your tongue! Say think, not sink. Say this, not zis.',
+  ar: 'th الخفيفة = ث (think)، والثقيلة = ذ (this).',
+  words: ['{th}ink', '{th}ree', 'ba{th}', 'ma{th}', '{th}is', '{th}at', 'mo{th}er', 'wi{th}'],
+  sent: ['{Th}is is my bro{th}er.', 'I {th}ink {th}ere are {th}ree cats.'],
+  quiz: [['think', 'sink', 'pink'], ['three', 'tree', 'free'], ['bath', 'bat', 'bash'], ['that', 'hat', 'fat']] },
+
+{ id: 'wh', g: 'two', cat: 'two', big: 'wh', key: '{wh}at', t: 'wh', sound: 'wh says w',
+  rule: 'W and H together usually say w. Many question words start with wh: what, when, where, why.',
+  say: 'W and H together usually say the W sound. Many question words start with W, H: what, when, where, which, and why.',
+  watch: 'In who, whose and whole, wh says h.',
+  ar: 'wh = و',
+  words: ['{wh}at', '{wh}en', '{wh}ere', '{wh}y', '{wh}ich', '{wh}ite', '{wh}ale', '{wh}eel'],
+  sent: ['{Wh}at is that {wh}ite thing?', '{Wh}en can we see the {wh}ale?'],
+  quiz: [['what', 'hat', 'wait'], ['when', 'hen', 'then'], ['white', 'write', 'bite'], ['whale', 'wall', 'tale']] },
+
+{ id: 'ph', g: 'two', cat: 'two', big: 'ph', key: '{ph}one', t: 'ph', sound: 'ph says f',
+  rule: 'P and H together say f, like in phone.',
+  say: 'P and H together say the F sound. You hear it in phone, photo, dolphin, and elephant.',
+  ar: 'ph = ف',
+  words: ['{ph}one', '{ph}oto', 'dol{ph}in', 'ele{ph}ant', 'al{ph}abet', 'gra{ph}'],
+  sent: ['Take a {ph}oto of the ele{ph}ant.', 'The dol{ph}in is on my {ph}one.'],
+  quiz: [['phone', 'bone', 'pony'], ['photo', 'potato', 'foot'], ['graph', 'grape', 'grass'], ['dolphin', 'doll', 'donkey']] },
+
+{ id: 'ck', g: 'two', cat: 'two', big: 'ck', key: 'du{ck}', t: 'ck', sound: 'ck says k',
+  rule: 'C and K together say one k sound. We see ck right after a short vowel: back, duck, clock.',
+  say: 'C and K together say one K sound. We see C, K right after a short vowel, like in back, duck, clock, and sock.',
+  words: ['ba{ck}', 'du{ck}', 'clo{ck}', 'so{ck}', 'bla{ck}', 'sti{ck}', 'ro{ck}et', 'chi{ck}en'],
+  sent: ['The du{ck} is bla{ck}.', 'Put the so{ck} by the clo{ck}.'],
+  quiz: [['duck', 'dug', 'dock'], ['clock', 'clap', 'click'], ['sock', 'sack', 'suck'], ['black', 'block', 'back']] },
+
+{ id: 'ng', g: 'two', cat: 'two', big: 'ng nk', key: 'ki{ng}', t: 'ng and nk', sound: 'ng as in king · nk as in pink',
+  rule: 'N and G together make a humming sound in your nose: king, long. N and K together: pink, think.',
+  say: 'N and G together make a humming sound in your nose, like in king, long, and ring. N and K together sound like in pink, think, and bank.',
+  words: ['ki{ng}', 'lo{ng}', 'ri{ng}', 'swi{ng}', 'pi{nk}', 'thi{nk}', 'ba{nk}', 'dri{nk}'],
+  sent: ['The ki{ng} has a lo{ng} stri{ng}.', 'I thi{nk} I will dri{nk} pi{nk} milk.'],
+  quiz: [['king', 'kick', 'kid'], ['long', 'log', 'lot'], ['bank', 'bang', 'back'], ['wing', 'wink', 'win']] },
+
+{ id: 'qu', g: 'two', cat: 'two', big: 'qu x', key: '{qu}een', t: 'qu and x', sound: 'qu says kw · x says ks',
+  rule: 'Q almost always has a friend: U. Together they say kw: queen, quick. X at the end says ks: box, six.',
+  say: 'The letter Q almost always comes with U. Together they sound like in queen, quick, and quiet. The letter X at the end of a word sounds like in box, fox, and six.',
+  words: ['{qu}een', '{qu}ick', '{qu}iet', '{qu}estion', 'bo{x}', 'fo{x}', 'si{x}', 'ta{x}i'],
+  sent: ['The {qu}een is very {qu}iet.', 'Si{x} fo{x}es sat in a bo{x}.'],
+  quiz: [['queen', 'green', 'keen'], ['quick', 'kick', 'lick'], ['box', 'boss', 'bog'], ['six', 'sick', 'sit']] },
+
+/* ---------- Magic e ---------- */
+{ id: 'magic', g: 'magic', cat: 'magic', big: 'a_e i_e o_e u_e', key: 'c{a}k{e}', t: 'Magic e', sound: 'the vowel says its name',
+  rule: 'When a word ends in e, the e is quiet. But it is magic: it makes the vowel say its name! cap becomes cape. kit becomes kite.',
+  say: 'When a word ends in E, you do not hear the E. But it is magic! It makes the other vowel say its name. Listen: cap, cape. kit, kite. hop, hope. cub, cube.',
+  watch: 'Heart words break this rule: have, give, live, come, some, love, done.',
+  pairs: [['cap', 'cape'], ['kit', 'kite'], ['hop', 'hope'], ['cub', 'cube'], ['pin', 'pine'], ['not', 'note'], ['tap', 'tape'], ['tub', 'tube']],
+  words: ['c{a}k{e}', 'g{a}m{e}', 'b{i}k{e}', 't{i}m{e}', 'h{o}m{e}', 'n{o}s{e}', 'c{u}t{e}', 'th{e}s{e}'],
+  sent: ['I r{o}d{e} my b{i}k{e} h{o}m{e}.', 'We m{a}d{e} a c{a}k{e} at n{i}n{e}.'],
+  quiz: [['cape', 'cap', 'cup'], ['kite', 'kit', 'cat'], ['hope', 'hop', 'hip'], ['cube', 'cub', 'cab'], ['note', 'not', 'nut']] },
+
+/* ---------- Vowel teams ---------- */
+{ id: 'ai', g: 'team', cat: 'team', big: 'ai ay', key: 'r{ai}n', t: 'ai and ay', sound: 'says the name of A',
+  rule: 'A and I together say the name of A: rain. At the end of a word we write ay: day, play.',
+  say: 'A and I together say the name of the letter A, like in rain, train, and wait. At the end of a word, we write A, Y, like in day, play, and stay.',
+  words: ['r{ai}n', 'tr{ai}n', 'w{ai}t', 'p{ai}nt', 'd{ay}', 'pl{ay}', 'st{ay}', 's{ay}'],
+  sent: ['We w{ai}t for the tr{ai}n in the r{ai}n.', 'Can I pl{ay} tod{ay}?'],
+  quiz: [['rain', 'ran', 'run'], ['wait', 'wet', 'what'], ['play', 'plan', 'plum'], ['paint', 'pant', 'point']] },
+
+{ id: 'ee', g: 'team', cat: 'team', big: 'ee ea', key: 'tr{ee}', t: 'ee and ea', sound: 'says the name of E',
+  rule: 'E and E together say the name of E: tree. E and A often say it too: eat, sea.',
+  say: 'Two E\'s together say the name of the letter E, like in tree, see, and sleep. E and A often say it too, like in eat, sea, and teacher.',
+  watch: 'Sometimes ea says a short e: bread, head, ready.',
+  words: ['tr{ee}', 's{ee}', 'gr{ee}n', 'sl{ee}p', '{ea}t', 's{ea}', 'r{ea}d', 't{ea}cher'],
+  sent: ['I s{ee} thr{ee} gr{ee}n tr{ee}s.', 'We {ea}t by the s{ea}.'],
+  quiz: [['sleep', 'slip', 'slap'], ['seat', 'sit', 'set'], ['green', 'grin', 'grain'], ['feet', 'fit', 'fat']] },
+
+{ id: 'oa', g: 'team', cat: 'team', big: 'oa ow', key: 'b{oa}t', t: 'oa and ow', sound: 'says the name of O',
+  rule: 'O and A together say the name of O: boat. O and W can say it too: snow, slow.',
+  say: 'O and A together say the name of the letter O, like in boat, coat, and road. O and W can say it too, like in snow, slow, and yellow.',
+  watch: 'ow has a second sound: cow, now. If one sound does not make a real word, try the other!',
+  words: ['b{oa}t', 'c{oa}t', 'r{oa}d', 's{oa}p', 'sn{ow}', 'sl{ow}', 'yell{ow}', 'wind{ow}'],
+  sent: ['The b{oa}t is sl{ow}.', 'My c{oa}t is yell{ow}.'],
+  quiz: [['boat', 'bat', 'but'], ['road', 'rod', 'red'], ['snow', 'snap', 'sun'], ['coat', 'cot', 'cut']] },
+
+{ id: 'igh', g: 'team', cat: 'team', big: 'igh', key: 'n{igh}t', t: 'igh', sound: 'says the name of I',
+  rule: 'I, G and H together say the name of I. The g and the h are quiet: night, light.',
+  say: 'When you see I, G, H, it says the name of the letter I. The G and the H are quiet. Listen: night, light, high, and right.',
+  words: ['n{igh}t', 'l{igh}t', 'h{igh}', 'r{igh}t', 'br{igh}t', 'fl{igh}t', 'f{igh}t', 's{igh}t'],
+  sent: ['The l{igh}t is br{igh}t at n{igh}t.', 'Turn r{igh}t at the h{igh} wall.'],
+  quiz: [['night', 'nut', 'net'], ['light', 'lit', 'lot'], ['right', 'rat', 'rot'], ['high', 'hop', 'hat']] },
+
+{ id: 'y', g: 'team', cat: 'team', big: 'y', key: 'm{y}', t: 'Y has three jobs', sound: 'yes · my · happy',
+  rule: 'At the start, y says y: yes. At the end of a short word, y says the name of I: my, fly. At the end of a longer word, y says the name of E: happy, baby.',
+  say: 'The letter Y has three jobs. At the start of a word, it says Y, like in yes and yellow. At the end of a short word, it says the name of I, like in my, fly, and sky. At the end of a longer word, it says the name of E, like in happy, baby, and funny.',
+  words: ['{y}es', '{y}ellow', 'm{y}', 'fl{y}', 'sk{y}', 'happ{y}', 'bab{y}', 'funn{y}'],
+  tags: { yes: 'y', yellow: 'y', my: 'I', fly: 'I', sky: 'I', happy: 'E', baby: 'E', funny: 'E' },
+  sent: ['M{y} bab{y} sister is happ{y}.', 'Wh{y} is the sk{y} so sunn{y}?'],
+  quiz: [['cry', 'cream', 'crow'], ['funny', 'fun', 'fan'], ['sky', 'ski', 'skip'], ['candy', 'candle', 'can']] },
+
+{ id: 'oo', g: 'team', cat: 'team', big: 'oo', key: 'm{oo}n', t: 'oo has two sounds', sound: 'moon · book',
+  rule: 'O and O can make a long sound (moon) or a short sound (book). Try one. If it is not a real word, try the other.',
+  say: 'Two O\'s can make a long sound, like in moon, food, and school. They can also make a short sound, like in book, look, and good. If one sound does not make a real word, try the other!',
+  words: ['m{oo}n', 'f{oo}d', 'sp{oo}n', 'z{oo}', 'b{oo}k', 'l{oo}k', 'g{oo}d', 'f{oo}t'],
+  tags: { moon: 'long', food: 'long', spoon: 'long', zoo: 'long', book: 'short', look: 'short', good: 'short', foot: 'short' },
+  sent: ['L{oo}k at the m{oo}n!', 'I t{oo}k a g{oo}d b{oo}k to the z{oo}.'],
+  quiz: [['moon', 'man', 'men'], ['book', 'back', 'bike'], ['food', 'fed', 'fad'], ['cook', 'cake', 'kick']] },
+
+{ id: 'ou', g: 'team', cat: 'team', big: 'ou ow', key: 'h{ou}se', t: 'ou and ow', sound: 'ow! as in house and cow',
+  rule: 'O and U together make the sound you say when you get hurt: ow! house, out. O and W can say it too: cow, now.',
+  say: 'O and U together make the sound you make when you get hurt: ow! You hear it in out, house, and mouth. O and W can say it too, like in cow, now, and brown.',
+  watch: 'ow can also say the name of O, as in snow. And in you and soup, ou says oo.',
+  words: ['{ou}t', 'h{ou}se', 'm{ou}th', 'cl{ou}d', 'c{ow}', 'n{ow}', 'd{ow}n', 'br{ow}n'],
+  sent: ['The br{ow}n c{ow} is {ou}t of the h{ou}se.', 'Sit d{ow}n n{ow}.'],
+  quiz: [['out', 'oat', 'at'], ['cow', 'car', 'key'], ['house', 'horse', 'hose'], ['down', 'done', 'dawn']] },
+
+{ id: 'oi', g: 'team', cat: 'team', big: 'oi oy', key: 'c{oi}n', t: 'oi and oy', sound: 'oy as in coin and boy',
+  rule: 'O and I together say oy: coin, oil. At the end of a word we write oy: boy, toy.',
+  say: 'O and I together say oy, like in coin, oil, and point. At the end of a word, we write O, Y, like in boy, toy, and enjoy.',
+  words: ['c{oi}n', '{oi}l', 'p{oi}nt', 'v{oi}ce', 'b{oy}', 't{oy}', 'enj{oy}', '{oy}ster'],
+  sent: ['The b{oy} has a t{oy} c{oi}n.', 'I enj{oy} your v{oi}ce.'],
+  quiz: [['coin', 'cone', 'can'], ['boy', 'bay', 'bee'], ['toy', 'tie', 'tea'], ['oil', 'owl', 'all']] },
+
+{ id: 'aw', g: 'team', cat: 'team', big: 'aw au al', key: 's{aw}', t: 'aw, au and al', sound: 'aw as in saw, ball',
+  rule: 'A and W say aw: saw, draw. A and U say it too: August. A and L can say it: ball, tall, talk.',
+  say: 'A and W together say aw, like in saw, draw, and paw. A and U can say it too, like in August. And A and L can say it, like in ball, tall, and talk.',
+  watch: 'In talk and walk, the l is quiet.',
+  words: ['s{aw}', 'dr{aw}', 'p{aw}', 'str{aw}', '{Au}gust', 's{au}ce', 'b{al}l', 't{al}k'],
+  sent: ['I s{aw} a cat\'s p{aw}.', 'We t{al}k and dr{aw} in {Au}gust.'],
+  quiz: [['saw', 'sea', 'sun'], ['draw', 'drew', 'dry'], ['ball', 'bell', 'bull'], ['talk', 'tack', 'tick']] },
+
+{ id: 'ew', g: 'team', cat: 'team', big: 'ew ue', key: 'n{ew}', t: 'ew and ue', sound: 'oo as in new and blue',
+  rule: 'E and W say oo: new, grew. U and E say it too: blue, true.',
+  say: 'E and W together say oo, like in new, grew, and chew. U and E can say it too, like in blue, true, and glue.',
+  words: ['n{ew}', 'gr{ew}', 'ch{ew}', 'dr{ew}', 'f{ew}', 'bl{ue}', 'tr{ue}', 'gl{ue}'],
+  sent: ['I dr{ew} a bl{ue} bird.', 'Is it tr{ue} that it gr{ew}?'],
+  quiz: [['new', 'now', 'no'], ['blue', 'blow', 'bell'], ['chew', 'chair', 'cheese'], ['glue', 'glow', 'gull']] },
+
+/* ---------- Bossy R ---------- */
+{ id: 'ar', g: 'bossy', cat: 'bossy', big: 'ar', key: 'c{ar}', t: 'ar', sound: 'ar as in car',
+  rule: 'When r comes after a, the r is bossy! It changes the sound: car, star, park.',
+  say: 'When R comes after A, the R is bossy. It changes the sound of the A. Listen: car, star, park, and farm.',
+  watch: 'After w, ar sounds like or: warm, war.',
+  words: ['c{ar}', 'st{ar}', 'p{ar}k', 'f{ar}m', 'sh{ar}k', 'g{ar}den', '{ar}m', 'd{ar}k'],
+  sent: ['The st{ar}s are out. It is d{ar}k.', 'We play in the p{ar}k.'],
+  quiz: [['car', 'cat', 'cap'], ['park', 'pack', 'pick'], ['farm', 'fame', 'fan'], ['star', 'stay', 'stop']] },
+
+{ id: 'or', g: 'bossy', cat: 'bossy', big: 'or ore', key: 'f{or}k', t: 'or', sound: 'or as in fork',
+  rule: 'Bossy r after o says or: fork, horse. ore says it too: more, store.',
+  say: 'When R comes after O, they say or, like in fork, horse, corn, and morning. O, R, E says it too, like in more and store.',
+  watch: 'After w, or often says er: word, work, world.',
+  words: ['f{or}k', 'h{or}se', 'c{or}n', 'st{or}m', 'sh{or}t', 'm{or}ning', 'm{ore}', 'st{ore}'],
+  sent: ['The h{or}se ate c{or}n this m{or}ning.', 'I need a f{or}k from the st{ore}.'],
+  quiz: [['fork', 'fox', 'fog'], ['short', 'shot', 'shut'], ['corn', 'can', 'cone'], ['storm', 'stem', 'stop']] },
+
+{ id: 'er', g: 'bossy', cat: 'bossy', big: 'er ir ur', key: 'b{ir}d', t: 'er, ir and ur', sound: 'three spellings, one sound',
+  rule: 'Here is a big secret: er, ir and ur all make the same sound! her, bird, turn.',
+  say: 'Here is a big secret. E R, I R, and U R all make the same sound! Listen: her, sister, bird, girl, turn, and purple.',
+  words: ['h{er}', 'sist{er}', 'wat{er}', 'b{ir}d', 'g{ir}l', 'f{ir}st', 't{ur}n', 'p{ur}ple'],
+  sent: ['H{er} sist{er} saw a b{ir}d.', 'It is your t{ur}n f{ir}st.'],
+  quiz: [['bird', 'bed', 'bad'], ['turn', 'tan', 'ten'], ['girl', 'gill', 'goal'], ['her', 'hair', 'hear']] },
+
+{ id: 'air', g: 'bossy', cat: 'bossy', big: 'air are ear', key: 'ch{air}', t: 'air, are and ear', sound: 'chair · care · hear',
+  rule: 'air and are both say air: chair, care. ear usually says ear: hear, near.',
+  say: 'A I R and A R E both say air, like in chair, hair, care, and share. E A R usually says ear, like in hear, near, and year.',
+  watch: 'Sometimes ear says air: bear, pear, wear. And sometimes er: learn, earth.',
+  words: ['ch{air}', 'h{air}', 'f{air}', 'c{are}', 'sh{are}', 'sc{are}', 'h{ear}', 'n{ear}'],
+  sent: ['Please sh{are} your ch{air}.', 'I can h{ear} a bird n{ear} the tree.'],
+  quiz: [['chair', 'cheer', 'chain'], ['hear', 'hair', 'her'], ['share', 'shore', 'shirt'], ['near', 'new', 'nor']] },
+
+/* ---------- Letters that change ---------- */
+{ id: 'softc', g: 'change', cat: 'soft', big: 'ce ci cy', key: '{c}ity', t: 'Soft c', sound: 'c says s before e, i, y',
+  rule: 'C usually says k: cat, cup. But when e, i or y comes after c, it says s: city, face, ice.',
+  say: 'The letter C usually says K, like in cat and cup. But when E, I, or Y comes after C, it says S, like in city, face, ice, and fancy.',
+  words: ['{c}ity', 'fa{c}e', 'i{c}e', 'ri{c}e', 'pen{c}il', 'pla{c}e', '{c}ircle', 'fan{c}y'],
+  sent: ['I like ri{c}e and jui{c}e.', 'Draw a fa{c}e with a pen{c}il.'],
+  quiz: [['city', 'kitty', 'cat'], ['rice', 'rack', 'rock'], ['face', 'fake', 'fact'], ['place', 'plate', 'plane']] },
+
+{ id: 'softg', g: 'change', cat: 'soft', big: 'ge gi gy dge', key: '{g}iant', t: 'Soft g', sound: 'g can say j',
+  rule: 'G usually says g: go. When e, i or y comes after g, it often says j: giant, page, gym. Right after a short vowel we write dge: bridge.',
+  say: 'The letter G usually says G, like in go and game. When E, I, or Y comes after G, it often says J, like in giant, page, and gym. Right after a short vowel, we write D, G, E, like in bridge and badge.',
+  watch: 'Not always! get, girl, give and gift keep the g sound.',
+  ar: 'soft g = ج',
+  words: ['{g}iant', 'pa{g}e', '{g}ym', 'oran{g}e', 'lar{g}e', 'hu{g}e', 'bri{dge}', 'ba{dge}'],
+  sent: ['The {g}iant has a hu{g}e oran{g}e.', 'Walk on the bri{dge}.'],
+  quiz: [['page', 'pig', 'peg'], ['giant', 'gate', 'goat'], ['huge', 'hug', 'hog'], ['bridge', 'brick', 'bring']] },
+
+{ id: 'silent', g: 'change', cat: 'silent', big: 'kn wr mb', key: '{k}nee', t: 'Quiet letters', sound: 'you see them, you don\'t say them',
+  rule: 'Some letters are quiet! In kn, the k is quiet: knee. In wr, the w is quiet: write. In mb, the b is quiet: lamb.',
+  say: 'Some letters are quiet. You see them, but you do not say them! In K N, the K is quiet: knee, knife, know. In W R, the W is quiet: write, wrong. In M B, the B is quiet: lamb, climb, thumb.',
+  watch: 'More quiet letters: the t in listen, the h in hour, the g in sign.',
+  words: ['{k}nee', '{k}nife', '{k}now', '{w}rite', '{w}rong', 'lam{b}', 'clim{b}', 'thum{b}'],
+  sent: ['I {k}now how to {w}rite.', 'The lam{b} can clim{b}.'],
+  quiz: [['knee', 'key', 'neck'], ['write', 'white', 'wait'], ['climb', 'clip', 'clam'], ['know', 'now', 'new']] },
+
+{ id: 'wild', g: 'change', cat: 'team', big: 'ind ild old', key: 'k{i}nd', t: 'Wild old words', sound: 'i and o say their names',
+  rule: 'Before nd or ld, i often says its name: kind, child. Before ld, o says its name: old, cold. Most and post do it too!',
+  say: 'Here is a funny secret. Before N D or L D, the letter I often says its name, like in kind, find, child, and wild. Before L D, the letter O says its name, like in old, cold, and gold.',
+  watch: 'Not always: build and the wind outside are different.',
+  words: ['k{i}nd', 'f{i}nd', 'ch{i}ld', 'w{i}ld', '{o}ld', 'c{o}ld', 'g{o}ld', 'm{o}st'],
+  sent: ['The k{i}nd ch{i}ld found an {o}ld g{o}ld coin.', 'M{o}st days in winter are c{o}ld.'],
+  quiz: [['kind', 'kid', 'kit'], ['child', 'chill', 'chin'], ['cold', 'cod', 'cot'], ['find', 'fin', 'fit']] },
+
+/* ---------- Word endings ---------- */
+{ id: 'ed', g: 'end', cat: 'end', big: '-ed', key: 'jump{ed}', t: '-ed has three sounds', sound: 't · d · id',
+  rule: '-ed means it already happened. It can sound like t (jumped), d (played) or id (wanted). After t or d, it says id.',
+  say: 'When we add E D, it means it already happened. E D has three sounds! It sounds like T in jumped and looked. It sounds like D in played and opened. After T or D, it says I D, like in wanted and needed.',
+  tip: 'Don\'t forget the ending! Say jumped, not jump.',
+  words: ['jump{ed}', 'look{ed}', 'help{ed}', 'play{ed}', 'open{ed}', 'call{ed}', 'want{ed}', 'need{ed}'],
+  tags: { jumped: 't', looked: 't', helped: 't', played: 'd', opened: 'd', called: 'd', wanted: 'id', needed: 'id' },
+  sent: ['I jump{ed} and play{ed} in the park.', 'She want{ed} to help, so she help{ed}.'],
+  quiz: [['jumped', 'jumping', 'jump'], ['wanted', 'want', 'wants'], ['played', 'plays', 'playing'], ['looked', 'look', 'looking']] },
+
+{ id: 'tion', g: 'end', cat: 'end', big: '-tion -ture', key: 'sta{tion}', t: '-tion and -ture', sound: 'shun · cher',
+  rule: 'At the end of a big word, tion says shun (station) and ture says cher (picture).',
+  say: 'At the end of a big word, T I O N says shun, like in station, action, and vacation. T U R E says cher, like in picture, nature, and future.',
+  words: ['sta{tion}', 'ac{tion}', 'vaca{tion}', 'na{tion}', 'pic{ture}', 'na{ture}', 'fu{ture}', 'adven{ture}'],
+  sent: ['We took a pic{ture} at the sta{tion}.', 'I love na{ture} on vaca{tion}.'],
+  quiz: [['station', 'stay', 'stand'], ['picture', 'pitch', 'pick'], ['action', 'act', 'actor'], ['nature', 'name', 'native']] },
+
+{ id: 'le', g: 'end', cat: 'end', big: '-le', key: 'ta{ble}', t: '-le at the end', sound: 'the last chunk says ul',
+  rule: 'When a word ends with a consonant and le, the last chunk says ul: ta-ble, lit-tle, ap-ple.',
+  say: 'When a word ends with a consonant and L E, the last chunk says ul. Listen: table, little, apple, and purple.',
+  words: ['ta{ble}', 'lit{tle}', 'ap{ple}', 'pur{ple}', 'can{dle}', 'bub{ble}', 'tur{tle}', 'mid{dle}'],
+  sent: ['A lit{tle} tur{tle} is on the ta{ble}.', 'Blow a pur{ple} bub{ble}.'],
+  quiz: [['table', 'tab', 'tablet'], ['apple', 'app', 'ape'], ['candle', 'candy', 'can'], ['little', 'lit', 'lid']] },
+
+/* ---------- Big words ---------- */
+{ id: 'chunks', g: 'big', cat: 'big', type: 'chunks', big: 'rab|bit', key: 'rabbit', t: 'Clap the chunks', sound: 'each chunk has one vowel sound',
+  rule: 'Big words are made of small chunks. Each chunk has one vowel sound. Clap it: rab-bit (2 claps), fan-tas-tic (3 claps).',
+  say: 'Big words are made of small chunks. Each chunk has one vowel sound. Clap with me: rab. bit. rabbit. pick. nick. picnic. fan. tass. tick. fantastic!',
+  tip: 'Two consonants in the middle? Split between them: rab-bit, win-ter, nap-kin.',
+  items: [
+    { w: 'rabbit', c: ['rab', 'bit'] }, { w: 'picnic', c: ['pic', 'nic'], s: ['pick', 'nick'] },
+    { w: 'magnet', c: ['mag', 'net'] }, { w: 'napkin', c: ['nap', 'kin'] },
+    { w: 'sunset', c: ['sun', 'set'] }, { w: 'winter', c: ['win', 'ter'], s: ['win', 'tur'] },
+    { w: 'fantastic', c: ['fan', 'tas', 'tic'], s: ['fan', 'tass', 'tick'] },
+    { w: 'hamburger', c: ['ham', 'bur', 'ger'], s: ['ham', 'burr', 'gur'] }],
+  count: [['picnic', 2], ['fantastic', 3], ['cat', 1], ['elephant', 3], ['butterfly', 3], ['watermelon', 4], ['happy', 2]] },
+
+{ id: 'compound', g: 'big', cat: 'big', type: 'compound', big: 'foot+ball', key: 'football', t: 'Word + word', sound: 'two small words make one big word',
+  rule: 'Some big words are just two small words stuck together: foot + ball = football.',
+  say: 'Some big words are just two small words stuck together! Foot. ball. football. Sun. flower. sunflower. Rain. bow. rainbow.',
+  pairs: [['foot', 'ball'], ['sun', 'flower'], ['rain', 'bow'], ['birth', 'day'], ['class', 'room'], ['home', 'work'], ['play', 'ground'], ['tooth', 'brush'], ['snow', 'man'], ['butter', 'fly']],
+  mq: [{ q: 'bedroom', a: 'bed + room', o: ['be + droom', 'bedr + oom'] },
+       { q: 'cupcake', a: 'cup + cake', o: ['cu + pcake', 'cupc + ake'] },
+       { q: 'sunshine', a: 'sun + shine', o: ['suns + hine', 'su + nshine'] },
+       { q: 'rainbow', a: 'rain + bow', o: ['ra + inbow', 'rai + nbow'] },
+       { q: 'football', a: 'foot + ball', o: ['fo + otball', 'footb + all'] }] },
+
+{ id: 'prefix', g: 'big', cat: 'big', type: 'prefix', big: 'un- re- dis-', key: 'unhappy', t: 'Start chunks', sound: 'a small start that changes the meaning',
+  rule: 'A small chunk at the start can change the meaning. un means not: unhappy. re means again: replay. dis means not: dislike.',
+  say: 'A small chunk at the start of a word can change its meaning. U N means not: unhappy means not happy. R E means again: replay means play again. D I S means not: dislike means not like.',
+  items: [{ p: 'un', b: 'happy', m: 'not happy' }, { p: 'un', b: 'kind', m: 'not kind' }, { p: 'un', b: 'lock', m: 'open the lock' },
+          { p: 'un', b: 'pack', m: 'take things out of a bag' }, { p: 're', b: 'play', m: 'play again' }, { p: 're', b: 'read', m: 'read again' },
+          { p: 're', b: 'write', m: 'write again' }, { p: 'dis', b: 'like', m: 'not like' }],
+  mq: [{ q: 'unkind means…', a: 'not kind', o: ['very kind', 'kind again'] },
+       { q: 'retell means…', a: 'tell again', o: ['not tell', 'tell a lot'] },
+       { q: 'unsafe means…', a: 'not safe', o: ['very safe', 'safe again'] },
+       { q: 'redo means…', a: 'do again', o: ['not do', 'do slowly'] },
+       { q: 'dislike means…', a: 'not like', o: ['like a lot', 'like again'] }] },
+
+{ id: 'suffix', g: 'big', cat: 'big', type: 'suffix', big: '-ful -less -ly', key: 'helpful', t: 'End chunks', sound: 'a small end that changes the word',
+  rule: 'A chunk at the end changes a word too. ful means full of. less means without. ly means in that way. er means more. est means the most.',
+  say: 'A small chunk at the end changes a word too. F U L means full of: helpful. L E S S means without: careless. L Y means in that way: slowly. E R means more: taller. E S T means the most: tallest.',
+  items: [{ w: 'helpful', b: 'help', s: 'ful', m: 'full of help' }, { w: 'careless', b: 'care', s: 'less', m: 'without care' },
+          { w: 'slowly', b: 'slow', s: 'ly', m: 'in a slow way' }, { w: 'kindness', b: 'kind', s: 'ness', m: 'being kind' },
+          { w: 'taller', b: 'tall', s: 'er', m: 'more tall: Ryan is taller than Sara' }, { w: 'tallest', b: 'tall', s: 'est', m: 'the most tall: Dad is the tallest' },
+          { w: 'teacher', b: 'teach', s: 'er', m: 'a person who teaches' }, { w: 'jumping', b: 'jump', s: 'ing', m: 'doing it now' }],
+  mq: [{ q: 'careful means…', a: 'full of care', o: ['without care', 'not care'] },
+       { q: 'helpless means…', a: 'without help', o: ['full of help', 'help again'] },
+       { q: 'quickly means…', a: 'in a quick way', o: ['not quick', 'very slow'] },
+       { q: 'a farmer is…', a: 'a person who works on a farm', o: ['a big farm', 'a farm animal'] },
+       { q: 'the biggest is…', a: 'bigger than all the others', o: ['a little big', 'not big'] }] },
+
+{ id: 'plan', g: 'big', cat: 'big', type: 'plan', big: 'fan·tas·tic', key: 'fantastic', t: 'Big word plan', sound: 'six steps for any long word',
+  rule: 'Stuck on a long word? Don\'t guess! Use the plan.',
+  say: 'Stuck on a long word? Do not guess! Look for a part you know. Find the vowels. Split the word into chunks. Say each chunk. Then blend them together, fast. Does it make sense?',
+  steps: ['Look for a part you know.', 'Find the vowels. Each chunk has one vowel sound.', 'Split the word into chunks.', 'Say each chunk.', 'Blend the chunks together, fast!', 'Ask: does it make sense?'],
+  items: [
+    { w: 'fantastic', c: ['fan', 'tas', 'tic'], s: ['fan', 'tass', 'tick'] }, { w: 'remember', c: ['re', 'mem', 'ber'], s: ['rih', 'mem', 'bur'] },
+    { w: 'adventure', c: ['ad', 'ven', 'ture'], s: ['add', 'ven', 'cher'] }, { w: 'wonderful', c: ['won', 'der', 'ful'], s: ['wun', 'dur', 'full'] },
+    { w: 'butterfly', c: ['but', 'ter', 'fly'], s: ['but', 'tur', 'fly'] }, { w: 'dinosaur', c: ['di', 'no', 'saur'], s: ['die', 'nuh', 'sore'] },
+    { w: 'grasshopper', c: ['grass', 'hop', 'per'], s: ['grass', 'hop', 'pur'] }, { w: 'invitation', c: ['in', 'vi', 'ta', 'tion'], s: ['in', 'vih', 'tay', 'shun'] }],
+  count: [['remember', 3], ['invitation', 4], ['jump', 1], ['sandwich', 2], ['dinosaur', 3], ['computer', 3]] },
+
+/* ---------- Heart words ---------- */
+{ id: 'h1', g: 'heart', cat: 'heart', type: 'heart', big: 'said was of', key: 's{ai}d', t: 'Heart words 1', sound: 'learn the tricky part by heart',
+  rule: 'Heart words don\'t follow the secrets. The tricky part is marked. Learn them by heart, then read them fast!',
+  say: 'Heart words do not follow the secrets. Learn them by heart! the. a. to. do. you. of. said. was. they. are.',
+  words: ['th{e}', '{a}', 't{o}', 'd{o}', 'y{ou}', '{o}f', 's{ai}d', 'w{a}s', 'th{ey}', '{are}'],
+  quiz: [['said', 'sad', 'sand'], ['was', 'saw', 'has'], ['they', 'then', 'the'], ['of', 'off', 'for'], ['you', 'your', 'yes']] },
+{ id: 'h2', g: 'heart', cat: 'heart', type: 'heart', big: 'were where there', key: 'wh{ere}', t: 'Heart words 2', sound: 'learn the tricky part by heart',
+  rule: 'More heart words. Look at the tricky part, say the word, then read it fast!',
+  say: 'More heart words: were. where. there. here. what. who. one. two. once. eye.',
+  words: ['w{ere}', 'wh{ere}', 'th{ere}', 'h{ere}', 'wh{a}t', 'wh{o}', '{o}ne', 'tw{o}', '{o}nce', '{eye}'],
+  quiz: [['were', 'where', 'we'], ['there', 'three', 'these'], ['who', 'how', 'why'], ['once', 'one', 'on'], ['what', 'want', 'wait']] },
+{ id: 'h3', g: 'heart', cat: 'heart', type: 'heart', big: 'come could', key: 'c{oul}d', t: 'Heart words 3', sound: 'learn the tricky part by heart',
+  rule: 'In come, some, done and love, o says u. In could, would and should, the l is quiet.',
+  say: 'More heart words: come. some. done. love. have. give. live. could. would. should.',
+  words: ['c{o}me', 's{o}me', 'd{o}ne', 'l{o}ve', 'h{a}ve', 'g{i}ve', 'l{i}ve', 'c{oul}d', 'w{oul}d', 'sh{oul}d'],
+  quiz: [['come', 'came', 'comb'], ['some', 'same', 'soon'], ['could', 'cold', 'cloud'], ['would', 'wild', 'world'], ['give', 'gave', 'five']] },
+{ id: 'h4', g: 'heart', cat: 'heart', type: 'heart', big: 'people friend', key: 'fr{ie}nd', t: 'Heart words 4', sound: 'learn the tricky part by heart',
+  rule: 'Longer heart words. Read them again and again until they are easy.',
+  say: 'More heart words: people. because. friend. school. again. laugh. enough. does. many. any.',
+  words: ['p{eo}ple', 'beca{u}se', 'fr{ie}nd', 's{ch}ool', 'ag{ai}n', 'la{ugh}', 'eno{ugh}', 'd{oe}s', 'm{a}ny', '{a}ny'],
+  quiz: [['people', 'pebble', 'purple'], ['because', 'become', 'begin'], ['friend', 'fried', 'fire'], ['again', 'agree', 'gain'], ['laugh', 'lunch', 'light']] },
+{ id: 'h5', g: 'heart', cat: 'heart', type: 'heart', big: 'eight great', key: '{eigh}t', t: 'Heart words 5', sound: 'learn the tricky part by heart',
+  rule: 'The last set! ough is very tricky: through, thought, enough all sound different.',
+  say: 'The last heart words: busy. pretty. sure. eight. great. break. through. thought. buy. women.',
+  words: ['b{u}sy', 'pr{e}tty', '{s}ure', '{eigh}t', 'gr{ea}t', 'br{ea}k', 'thr{ough}', 'th{ough}t', 'b{uy}', 'w{o}men'],
+  quiz: [['busy', 'bossy', 'bus'], ['great', 'green', 'greet'], ['eight', 'height', 'night'], ['through', 'though', 'tough'], ['buy', 'boy', 'bay']] }
+];
+
+/* Sentence secrets: grammar in simple English. r = right, x = wrong */
+RS.tips = [
+  { id: 'is', t: 'Don\'t forget is, am, are', d: 'Before a describing word or a place, English needs is, am or are.',
+    ok: 'Sara is happy.', no: 'Sara happy.',
+    q: [['The cat is black.', 'The cat black.'], ['I am ready.', 'I ready.'], ['They are at school.', 'They at school.']] },
+  { id: 'adj', t: 'Describing words come first', d: 'The color or size word comes before the thing.',
+    ok: 'a red ball', no: 'a ball red',
+    q: [['a big house', 'a house big'], ['my new shoes', 'my shoes new'], ['a little blue bird', 'a bird little blue']] },
+  { id: 's', t: 'He, she, it: add s', d: 'When one person or thing does it now, add s to the action word.',
+    ok: 'Ryan plays football.', no: 'Ryan play football.',
+    q: [['She likes cats.', 'She like cats.'], ['It runs fast.', 'It run fast.'], ['My dad drives a car.', 'My dad drive a car.']] },
+  { id: 'order', t: 'WHO comes first', d: 'Start with WHO. Then DOES, then WHAT, then WHERE, then WHEN.',
+    ok: 'I eat lunch at school.', no: 'Eat I lunch at school.',
+    q: [['Sara reads a book at night.', 'A book reads Sara at night.'], ['We go to school every day.', 'We every day go to school.'], ['Ryan kicked the ball.', 'Kicked Ryan the ball.']] },
+  { id: 'qs', t: 'Questions start with a helper', d: 'Put do, does, is, are or can first. After does, the action word has no s.',
+    ok: 'Do you like milk?', no: 'Like you milk?',
+    q: [['Does he have a pet?', 'Does he has a pet?'], ['Where do you live?', 'Where you live?'], ['Is your sister here?', 'Is here your sister?']] },
+  { id: 'an', t: 'a or an?', d: 'Use an before a vowel sound: an apple, an egg. Use a before other sounds: a cat.',
+    ok: 'an apple', no: 'a apple',
+    q: [['a banana', 'an banana'], ['an orange', 'a orange'], ['an egg', 'a egg']] },
+  { id: 'join', t: 'Join ideas: and, but, because', d: 'and adds more. but shows a change. because tells why.',
+    ok: 'I was tired, but I finished.', no: 'I was tired, because I finished.',
+    q: [['I wore a coat because it was cold.', 'I wore a coat but it was cold.'], ['I have a cat and a dog.', 'I have a cat but a dog.'], ['It is sunny, but it is cold.', 'It is sunny, because it is cold.']] },
+  { id: 'past', t: 'Already happened? Use the past', d: 'For things that already happened, use the past: played, went, saw.',
+    ok: 'Yesterday I played football.', no: 'Yesterday I play football.',
+    q: [['Last night we went to the park.', 'Last night we go to the park.'], ['Two days ago I saw a bird.', 'Two days ago I see a bird.'], ['Yesterday she cooked rice.', 'Yesterday she cook rice.']] }
+];
+
+/* The sentence train */
+RS.roles = [
+  { id: 'who', t: 'Who?', d: 'who or what does it' },
+  { id: 'does', t: 'Does?', d: 'the action, or is / am / are' },
+  { id: 'what', t: 'What?', d: 'the thing' },
+  { id: 'where', t: 'Where?', d: 'the place' },
+  { id: 'when', t: 'When?', d: 'the time' },
+  { id: 'how', t: 'How?', d: 'describing words' },
+  { id: 'link', t: 'Join', d: 'and, but, because' }
+];
+
+/* Speed drills: phrases to read fast */
+RS.phraseSets = [
+  { id: 'p1', t: 'Easy phrases', items: ['a big dog', 'in the box', 'I can see it', 'look at me', 'it is red', 'on the bed', 'I like it', 'come with me', 'go to bed', 'a little cat', 'we can run', 'my mom and dad'] },
+  { id: 'p2', t: 'Every day', items: ['in the park', 'after school', 'every day', 'I want to play', 'Let\'s go home.', 'Where is my bag?', 'Can I have one?', 'I don\'t know.', 'It is my turn.', 'Thank you very much.', 'under the table', 'What is your name?'] },
+  { id: 'p3', t: 'At school', items: ['Open your book.', 'Read the first line.', 'Raise your hand.', 'Write your name.', 'Listen to the teacher.', 'Look at the board.', 'Close the door, please.', 'Work with a friend.', 'Can you help me?', 'I finished my work.', 'May I go out?', 'Let\'s read together.'] },
+  { id: 'p4', t: 'Longer lines', items: ['We are going to the beach.', 'She was happy because it was sunny.', 'He found his ball under the bed.', 'They played football after lunch.', 'I can read big words now.', 'The little bird is in the tree.', 'My brother likes to draw pictures.', 'We had pizza for dinner.', 'It was cold, so I wore my coat.', 'Sara and Ryan are best friends.', 'I always try my best.', 'Reading every day makes me faster.'] }
+];
+
+/* the example text of «My text» (its sentences are recorded too) */
+RS.EXAMPLE = 'Today is a sunny day. Tom and his little sister go to the beach. They bring a red ball, a big towel and some sandwiches.\nTom swims in the cool water. His sister builds a sandcastle near the waves. After lunch, they look for shells. Tom finds a white shell with pink spots. "This is my treasure!" he says. They walk home slowly. What a wonderful day!';
+/* lines the page says outside the lessons (all recorded; keep app.js using these) */
+RS.ui = {
+  sample: { sara: 'Hi! I am Sara. Let\'s read together!', ryan: 'Hello! I am Ryan. Reading is fun!' },
+  speed: 'This is my reading speed.',
+  ready: 'Great! Let\'s read!',
+  train: 'Ryan plays football in the park after school.',
+  t: { secret: 'Secret learned!', practice: 'Great practice!', allok: 'All correct!', well: 'Well done!', best: 'New best!', great: 'Great reading!', done: 'Done!', day: 'All done for today!', show: 'What a show!', cert: 'Here is your certificate!' }
+};
+RS.cheer = ['Great job!', 'You did it!', 'Awesome reading!', 'Super!', 'Wow, well done!', 'Nice and smooth!', 'That was perfect!', 'You are a star!', 'Fantastic!', 'Keep going!'];
+RS.retry = ['Almost! Try again.', 'Good try! Look again.', 'So close! One more time.', 'Try again. You can do it!'];

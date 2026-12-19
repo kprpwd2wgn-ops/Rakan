@@ -193,4 +193,18 @@ def build_wecantest():
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*BANK*/',rd('bank.js')).replace('/*ART*/',rd('art.js',os.path.join(R,'wecan'))).replace('/*APP*/',rd('app.js'))
     open(os.path.join(O,'we-can-3-test.html'),'w',encoding='utf-8').write(html)
     print('built we-can-3-test.html',len(html))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build(n)
+# ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
+# The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
+# Its voices: tools/read-voices.py (the lines come from src/read/lines.js).
+def build_read():
+    import re
+    S=os.path.join(R,'read'); html=open(os.path.join(S,'page.html'),encoding='utf-8').read()
+    def inline(m):
+        js=open(os.path.join(S,m.group(1)),encoding='utf-8').read()
+        assert '</script' not in js.lower(), m.group(1)
+        return '<script>\n/* '+m.group(1)+' */\n'+js+'\n</script>'
+    html,n=re.subn(r'<script src="(js/[a-z]+\.js)"></script>',inline,html)
+    assert n==7,n
+    open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
+    print('built read-with-sara-brian.html',len(html))
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build(n)

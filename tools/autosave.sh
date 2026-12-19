@@ -21,7 +21,8 @@ while true; do
       parents=()
       [ -n "$prev" ] && parents+=(-p "$prev")
       if [ -z "$prev" ] || ! git merge-base --is-ancestor "$head" "$prev" 2>/dev/null; then parents+=(-p "$head"); fi
-      msg="Autosave $(TZ=Asia/Riyadh date '+%Y-%m-%d %H:%M:%S') (Riyadh)
+      # the message is in Arabic: she reads these on GitHub (19 Dec 2026)
+      msg="حفظ تلقائي: $(TZ=Asia/Riyadh date '+%Y-%m-%d %H:%M:%S') بتوقيت الرياض
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FLvcavXg6EASHw6ruUhGJy"

@@ -87,7 +87,7 @@ const { chromium } = require('playwright');
         }, bad);
         await page.evaluate(t => { EAR.fake = () => t; }, said);
         if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }
-        await page.click('#mic');
+        await page.$eval('#mic', b => b.click());   // it pulses, so it is never still enough for a normal click
         let res = null;
         for (let k = 0; k < 60 && !res; k++) { await page.waitForTimeout(30); res = await page.evaluate(() => { const f = document.querySelector('.fixbox'); return f && !f.hidden ? { cls: f.className, txt: f.textContent, rd: document.querySelectorAll('.kw.rd').length } : null; }); }
         if (st.k === 'cha') reads++; else mics++;
@@ -172,7 +172,7 @@ const { chromium } = require('playwright');
   // a your-turn card where no microphone works: a note with the GitHub link (on the play link) and a button to go on
   await page.evaluate(() => { EAR.fake = null; const L = LESSON.u1l1, i = L.scenes.findIndex(x => x.k === 'you'), si = L.parts.findIndex(p => p.a <= i && i < p.b); go('player', { L, si }); P.i = i - L.parts[si].a; show(); });
   await page.waitForTimeout(150);
-  await page.click('#mic'); await page.waitForTimeout(150);
+  await page.$eval('#mic', b => b.click());   // it pulses, so it is never still enough for a normal click await page.waitForTimeout(150);
   const nomic = await page.evaluate(() => ({ note: !!document.querySelector('.nomic'), btn: !!document.getElementById('mskip'), i: P.i }));
   if (!nomic.note || !nomic.btn) errors.push(`no microphone: ${JSON.stringify(nomic)}`);
   await shot('you-nomic');

@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار العلوم</title>
+<meta name="claude:search" content="A school-style Arabic science test for children on the grade 3 science book, first term: twenty multiple-choice and true-or-false questions on living things, plants, life cycles, food chains, adaptation, ecosystems, earthquakes, volcanoes, weathering, soil, fossils and energy, with labelled diagrams, data tables, a countdown timer and a progress bar, then a score with every answer corrected and explained, and a round to practise the mistakes. Clean exam-platform look with white question cards. Also a science quiz, exam practice and revision for primary school.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اختبار العلوم">
+<link rel="apple-touch-icon" sizes="180x180" href="https://kprpwd2wgn-ops.github.io/Rakan/science-3-test-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://kprpwd2wgn-ops.github.io/Rakan/science-3-test-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f4fa;--ink:#1f2433;--mut:#6b7280;--line:#e4e7f1;--pri:#0f766e;--pri2:#0369a1;--blue:#155e75;--ok:#16a34a;--okbg:#dcfce7;--no:#dc2626;--nobg:#fee2e2;
+  --ar:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ar)}
+body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px 40px}
+h1,h2,h3{font-weight:700}
+
+/* home */
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f766e,#0369a1);color:#fff;border-radius:0 0 28px 28px;margin:0 -12px 16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(15,118,110,.25)}
+.hero h1{margin:0;font-size:26px;line-height:1.3}
+.hero p{margin:4px 0 0;opacity:.92;font-size:15px;line-height:1.6}
+.cast{display:flex;align-items:flex-end;gap:2px;flex:none}
+.cast .robo{width:84px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,40,90,.04)}
+.box h2{margin:0 0 12px;font-size:18px}
+.start{display:flex;flex-direction:column;gap:10px;text-align:center}
+.start .sub{margin:2px 0 0;color:var(--mut);font-size:15px;line-height:1.7}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;text-align:right;border:1.5px solid #dfe3ee;background:#fff;border-radius:14px;padding:9px 10px;font-weight:500;font-size:15px;line-height:1.35}
+.chip b{flex:none;width:28px;height:28px;border-radius:9px;background:#f1f3f8;display:grid;place-items:center;font-size:15px}
+.chip .ck{margin-inline-start:auto;width:22px;height:22px;border-radius:7px;border:2px solid #cbd2e1;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.chip.on{background:#ecfdf8;border-color:var(--pri)}
+.chip.on b{background:var(--pri);color:#fff}
+.chip.on .ck{background:var(--pri);border-color:var(--pri)}
+.row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}
+.link{border:0;background:none;color:var(--pri);font-weight:700;padding:6px 4px;font-size:15px}
+.seg{display:flex;background:#f1f3f8;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:600;color:#4b5563;font-size:15px}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.set{display:flex;align-items:center;gap:10px;margin-top:12px}
+.set>span{flex:0 0 44%;font-size:15px;font-weight:500}
+.set .seg{flex:1}
+ul.rules{margin:0;padding-inline-start:20px;line-height:1.95;font-size:15.5px}
+.hist .h{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.hist .h:first-of-type{border-top:0}
+.hist .h .d{flex:0 0 38%;color:var(--mut)}
+.hist .h .bb{flex:1;height:9px;background:#eef0f6;border-radius:9px;overflow:hidden}
+.hist .h .bb i{display:block;height:100%;border-radius:9px}
+.hist .h .s{flex:none;font-weight:700;min-width:54px;text-align:left;direction:ltr}
+.empty{color:var(--mut);font-size:15px;margin:0}
+
+/* buttons */
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:700;font-size:17px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 18px rgba(15,118,110,.25);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 8px 18px rgba(22,163,74,.25)}
+.btn.w{background:#fff;color:var(--pri);border:1.5px solid #99e2d4;box-shadow:none}
+.btn.big{width:100%;font-size:19px;padding:16px}
+.xbtn{border:1.5px solid #dfe3ee;background:#fff;border-radius:12px;padding:7px 14px;font-weight:600;font-size:14.5px;color:#4b5563;flex:none}
+
+/* exam */
+.ebar{display:flex;align-items:center;gap:10px;padding:14px 2px 10px}
+.ebar .et{flex:1;min-width:0}
+.ebar .et b{display:block;font-size:17px}
+.ebar .et small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.status{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;margin:0 -12px 16px;box-shadow:0 8px 20px rgba(30,40,90,.07)}
+.st1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.done{font-weight:700;font-size:17px}
+.timer{display:flex;align-items:center;gap:6px;background:#111827;color:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;direction:ltr;flex:none}
+.timer.up{background:#374151}
+.timer.warn{background:#b45309}
+.timer.crit{background:#b91c1c;animation:pulse 1s infinite alternate}
+.bar{height:8px;border-radius:8px;background:#e8e9f3;overflow:hidden;margin:9px 0 7px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri2),var(--pri));border-radius:8px;transition:width .3s}
+.st2{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.st2 b{color:var(--ink)}
+.dots{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dots::-webkit-scrollbar{display:none}
+.dot{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1.5px solid #dfe3ee;background:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;padding:0;color:#4b5563}
+.dot.a{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.no{background:var(--no);border-color:var(--no);color:#fff}
+
+.qc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 18px 16px;margin:0 0 16px;box-shadow:0 4px 14px rgba(30,40,90,.05);scroll-margin-top:190px}
+.qc::before{content:'';position:absolute;top:16px;bottom:16px;right:-1px;width:4px;border-radius:4px;background:var(--pri2)}
+.qc.a::before,.qc.ok::before{background:var(--ok)}
+.qc.no::before{background:var(--no)}
+.qc.skip::before{background:#9ca3af}
+.qc.flash{animation:flash 1s}
+@keyframes flash{30%{box-shadow:0 0 0 4px rgba(15,118,110,.35)}}
+.qh{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.qn{flex:none;min-width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center;padding:0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px 8px;align-items:center;padding-top:4px}
+.tag{font-size:13.5px;padding:4px 12px;border-radius:999px;background:#e8edf7;color:#1e3a8a;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:#15803d}
+.tag.no{background:var(--nobg);color:#b91c1c}
+.tag.wait{background:#f1f3f8;color:#6b7280}
+.tag.pt{background:transparent;color:#6b7280;padding-inline:2px;font-weight:500}
+.tag.u{background:#fef3c7;color:#92400e}
+.rl{font-size:14px;font-weight:600;color:#155e75;margin:0 0 6px}
+.qt{font-size:19px;font-weight:700;line-height:1.75;margin:4px 2px 14px}
+.pics{display:flex;justify-content:flex-start;margin:0 0 14px}
+.qpic{position:relative;border:0;background:linear-gradient(135deg,#d9f99d,#a7f3d0);border-radius:18px;padding:9px;cursor:zoom-in}
+.qpic .in{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:12px;min-width:150px;min-height:128px;padding:10px 16px}
+.qpic .zoom{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:10px;background:rgba(17,24,39,.72);color:#fff;display:grid;place-items:center;font-size:15px}
+.emo{font-size:72px;line-height:1.1}
+.emo.sm{font-size:42px}.emo.md{font-size:56px}
+.art svg{width:118px;height:118px;display:block}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid #dfe3ee;border-radius:16px;padding:12px 14px;min-height:58px;text-align:right;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt .L{flex:none;width:36px;height:36px;border-radius:10px;background:#f1f3f8;color:#374151;font-weight:700;display:grid;place-items:center;font-size:17px;font-family:var(--ar)}
+.opt .v{flex:1;font-size:17px;font-weight:600;text-align:right;line-height:1.55}
+.opt .mk{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;font-family:var(--ar)}
+.opt.sel{border:2px solid #134e4a;padding:11.5px 13.5px;background:linear-gradient(90deg,#fff,#e6fbf6);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.opt.sel .L{background:var(--pri);color:#fff}
+.opts.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.pg .opt{position:relative;flex-direction:column;justify-content:center;min-height:128px;padding:16px 10px}
+.opts.pg .opt .L{position:absolute;top:8px;right:8px;width:30px;height:30px;font-size:15px}
+.opts.pg .opt .v{text-align:center;display:flex;justify-content:center}
+.opts.pg .opt .v .emo{font-size:62px}
+.opts.pg .opt .v .art svg{width:84px;height:84px}
+.opts.pg .opt .mk{position:absolute;bottom:6px;left:6px}
+.opt.right{border:2px solid var(--ok);padding:11.5px 13.5px;background:#f0fdf4}
+.opt.right .L{background:var(--ok);color:#fff}
+.opt.right .mk{background:var(--okbg);color:#15803d}
+.opt.wrong{border:2px solid var(--no);padding:11.5px 13.5px;background:#fef2f2}
+.opt.wrong .L{background:var(--no);color:#fff}
+.opt.wrong .mk{background:var(--nobg);color:#b91c1c}
+.opts.done .opt{cursor:default}
+.why{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.8}
+.why b.t{color:#92400e}
+
+.submit{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;margin-top:6px}
+.note{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:10px 12px;text-align:right;font-size:15px;line-height:1.7;margin-bottom:12px}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
+.miss:empty{display:none}
+.miss .dot{border-color:#fdba74;color:#c2410c}
+.allok{color:#15803d;font-weight:600;margin:0 0 12px}
+
+/* results */
+.score{text-align:center}
+.ring{width:168px;height:168px;margin:4px auto 8px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:44px;direction:ltr}
+.ring .n small{font-size:22px;color:var(--mut);margin-top:12px}
+.grade{font-size:24px;font-weight:700}
+.kp{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.kp span{background:#f1f3f8;border-radius:999px;padding:6px 12px;font-size:14px}
+.said{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px}
+.said .robo{width:56px;flex:none}
+.said p{margin:0;background:#e6fbf6;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.7;text-align:right}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.acts .btn{font-size:16px;padding:13px 8px}
+.acts .btn.full{grid-column:1/-1}
+.rows .r{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:15px}
+.rows .r .nm{flex:0 0 48%;line-height:1.4}
+.rows .r .bb{flex:1;height:10px;background:#eef0f6;border-radius:10px;overflow:hidden}
+.rows .r .bb i{display:block;height:100%;border-radius:10px}
+.rows .r .sc{flex:none;font-weight:700;direction:ltr;min-width:38px;text-align:left}
+.fl{margin:-2px 0 14px}
+textarea#ctext{width:100%;height:180px;border:1.5px solid #dfe3ee;border-radius:14px;padding:10px;font:inherit;font-size:14px;margin-top:10px}
+.pend{text-align:center}
+.pend .big{font-size:46px}
+.pend p{font-size:17px;line-height:1.7;margin:6px 0 14px}
+.ptop{display:flex;align-items:center;gap:12px}
+.ptop .robo{width:60px;flex:none}
+.ptop p{margin:0;font-size:15.5px;line-height:1.7}
+
+/* dialog, toast, effects */
+#dlg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+#dlg[hidden]{display:none}
+.dl{background:#fff;border-radius:24px;max-width:430px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:pop .22s ease-out;max-height:90vh;overflow:auto}
+.dl .ic{font-size:46px;line-height:1.2}
+.dl h3{margin:6px 0 8px;font-size:21px}
+.dl p{margin:0 0 16px;color:#4b5563;line-height:1.75;font-size:16px}
+.dl .bs{display:flex;gap:10px}
+.dl .bs .btn{flex:1;font-size:16.5px;padding:13px 8px}
+.zbig{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.zbig .emo{font-size:150px}
+.zbig .art svg{width:250px;height:250px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;border-radius:14px;padding:11px 18px;z-index:60;font-weight:600;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pop .2s ease-out;max-width:90vw;text-align:center}
+#toast[hidden]{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{to{transform:scale(1.05)}}
+.robo .mouth{transform-origin:50px 56px}
+.robo .eyes{animation:blink 4s infinite;transform-origin:50px 44px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.robo .ant{animation:glow 1.6s infinite alternate}
+@keyframes glow{from{fill:#ff8a3d}to{fill:#ffd35a}}
+
+@media (min-width:700px){
+  .qt{font-size:21px}
+  .opt .v{font-size:18.5px}
+  .chips{grid-template-columns:1fr 1fr 1fr}
+  .hero h1{font-size:30px}
+  .acts{grid-template-columns:repeat(4,1fr)}
+  .acts .btn.full{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* science: «صواب أو خطأ», tables, pictures in steps */
+.opts.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+/* on a phone the «✓ الإجابة الصحيحة» label goes under the word when the half is too narrow */
+.opts.tf .opt{min-height:62px;flex-wrap:wrap;row-gap:6px}
+.opts.tf .opt .v{font-size:19px;font-weight:700}
+.tbw{overflow-x:auto;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+.tb{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid #b6d9d3;border-radius:14px;overflow:hidden;font-size:15.5px;line-height:1.5}
+.tb caption{caption-side:top;text-align:right;font-weight:700;color:#155e75;padding:0 2px 7px;font-size:15px;line-height:1.6}
+.tb th{background:#d9f3ee;color:#134e4a;font-weight:700;padding:8px 10px;text-align:right}
+.tb td{padding:8px 10px;border-top:1px solid #e2ece9;text-align:right}
+.tb tbody tr:nth-child(even) td{background:#f6fbfa}
+.qpic .in.seq{gap:3px;flex-wrap:nowrap;padding:10px 8px;max-width:100%}
+/* a life cycle stays on one row on a phone: smaller steps */
+@media (max-width:440px){.in.seq .emo{font-size:36px}.in.seq .art svg{width:50px;height:50px}.in.seq .qbox{width:46px;height:46px;font-size:26px}.in.seq .arw{font-size:18px}}
+.in.seq .emo{font-size:44px}
+.in.seq .art svg{width:62px;height:62px}
+.arw{font-size:22px;color:#64748b;line-height:1}
+.qbox{display:inline-grid;place-items:center;width:58px;height:58px;border:3px dashed #f59e0b;border-radius:14px;font-size:32px;font-weight:700;color:#b45309;background:#fffbeb;flex:none}
+.zbig.seq{gap:6px}
+.zbig.seq .emo{font-size:64px}
+.zbig.seq .art svg{width:92px;height:92px}
+.zbig .qbox{width:84px;height:84px;font-size:44px}
+.chip b{font-size:15px}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dlg" hidden></div>
+<div id="toast" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* اختبار العلوم. Built by `python3 src/build.py sciencetest` from src/sciencetest/ (bank.js, app.js, style.css, page.html,
+   art.js) and the drawings of src/science/art.js. Change the files there, not this page. */
+/* The questions of «اختبار العلوم» (science-3-test.html): the grade 3 science book, first term («أعمل كالعلماء» and
+   chapters 1-6), written like the questions of the book's own test pages and a school's online test: a question in
+   Arabic, four choices or «صواب / خطأ», one mark each. Many are the book's own test questions; the rest come from the
+   facts of the lessons in src/science/content/. Built into the page by `python3 src/build.py sciencetest`; checked by
+   `node tools/science-test-check.js`. Nothing here is spoken.
+
+   One question per entry:
+     u    the part of the book: 0 «أعمل كالعلماء», 1-6 the chapters
+     k    skill: m terms, f facts, p pictures and diagrams, s scientists' skills (experiments, tables), t thinking
+     q    the question
+     pic  a picture (optional): an emoji, svg:name (a drawing in src/science/art.js or src/sciencetest/art.js),
+          sm:emoji or md:emoji (a smaller one), > an arrow to the next step, ? a missing step; parts joined with |
+     tb   a table from TABLES, shown above the question
+     g    a group: a test has one question at most from a group (and from a table)
+     o    the four choices, the RIGHT ONE FIRST (they are shuffled on the screen); "pic:🐛" is a picture choice
+     tf   in place of o: a statement that is true (1) or false (0); the choices are «صواب» and «خطأ», in that order
+     x    why, shown with the corrections
+   Numbers are written in Arabic-Indic digits, as in the book. */
+const UNITS = {
+  0: { ar: 'أعمل كالعلماء', s: 'أعمل كالعلماء', e: '🔬' },
+  1: { ar: 'التعرف على المخلوقات الحية', s: 'المخلوقات الحية', e: '🌱' },
+  2: { ar: 'المخلوقات الحية تنمو وتتغير', s: 'النمو والتغير', e: '🐣' },
+  3: { ar: 'المخلوقات الحية في النظام البيئي', s: 'النظام البيئي', e: '🦅' },
+  4: { ar: 'التغيرات في النظام البيئي', s: 'تغيرات النظام البيئي', e: '♻️' },
+  5: { ar: 'الأرض تتغير', s: 'الأرض تتغير', e: '🌋' },
+  6: { ar: 'موارد الأرض', s: 'موارد الأرض', e: '🌍' },
+};
+const SKILLS = { m: 'المصطلحات العلمية', f: 'المعلومات العلمية', p: 'الصور والأشكال', s: 'مهارات العلماء والتجارب', t: 'التفكير والتطبيق' };
+
+const TABLES = {
+  plants: { title: 'نتائج تجربة: أربعة نباتات متشابهة بعد أسبوعين', head: ['النبات', 'المكان', 'السقي', 'ماذا حدث له؟'],
+    rows: [['١', 'في الضوء', 'يُسقى', 'نما ١٢ سم، وأوراقه خضراء'], ['٢', 'في الضوء', 'لا يُسقى', 'ذبل'], ['٣', 'في الظلام', 'يُسقى', 'نما قليلًا، وأوراقه صفراء'], ['٤', 'في الظلام', 'لا يُسقى', 'ذبل']] },
+  birds: { title: 'عدد الطيور في إحدى البحيرات', head: ['الفصل', 'عدد الطيور'], rows: [['الصيف', '٧٠٠'], ['الشتاء', '٦٠']] },
+  grass: { title: 'المخلوقات الحية في الأراضي العشبية', head: ['المخلوق الحي', 'يحصل على الطاقة من'], rows: [['العشب', 'الشمس'], ['فأر الحقل', 'العشب'], ['الثعبان', 'فأر الحقل'], ['النسر', 'الثعبان']] },
+  leopards: { title: 'أعداد النمر العربي في البرية (تقريبًا)', head: ['المكان', 'العدد'], rows: [['صحراء النقب', '١٨'], ['جبال شبه الجزيرة العربية', '١٠٠']] },
+  farms: { title: 'مزرعتان لهما المساحة نفسها', head: ['المزرعة', 'المساحة', 'عدد الأبقار'], rows: [['الأولى', '١٠٠٠ متر مربع', '٦٠٠'], ['الثانية', '١٠٠٠ متر مربع', '٣٠٠']] },
+  quakes: { title: 'عدد الزلازل في مناطق من المملكة في إحدى السنوات', head: ['المنطقة', 'عدد الزلازل'],
+    rows: [['خليج العقبة', '٥'], ['شمال البحر الأحمر ووسطه', '٣'], ['جنوب البحر الأحمر وجازان', '٥٦'], ['وسط المملكة', '١٢']] },
+  soiltime: { title: 'الزمن الذي استغرقته أنواع من التربة لتجف', head: ['نوع التربة', 'الزمن بالدقائق'], rows: [['الرملية', '٢٠'], ['الغرينية', '٣٠'], ['الطفلية', '٤٠'], ['الطينية', '٦٠']] },
+  energy: { title: 'متى بدأ الإنسان يولّد الكهرباء من موارد الطاقة المتجددة؟', head: ['المورد', 'السنة'],
+    rows: [['طاقة المياه', '١٨٨٢م'], ['طاقة الرياح', '١٨٩٠م'], ['طاقة جوف الأرض', '١٩٠٤م'], ['الطاقة الشمسية', '١٩٤١م'], ['الوقود الحيوي', '١٩٨٥م']] },
+};
+
+const BANK = [
+  // ---------- أعمل كالعلماء ----------
+  { u: 0, k: 'm', q: 'خطوات يتبعها العلماء لدراسة العالم من حولهم، والحصول على إجابات عن أسئلتهم، تسمى:', o: ['الطريقة العلمية', 'مهارة التصميم', 'تعليمات السلامة', 'التصنيف'], x: 'الطريقة العلمية خطوات مرتبة يتبعها العلماء ليجيبوا عن أسئلتهم.' },
+  { u: 0, k: 'm', q: 'إجابة متوقعة عن سؤال، يمكن اختبارها بتجربة، تسمى:', o: ['الفرضية', 'البيانات', 'الملاحظة', 'الأداة'], x: 'الفرضية إجابة متوقعة نختبرها بالتجربة.' },
+  { u: 0, k: 'm', q: 'المعلومات التي نجمعها من الملاحظة والتجربة تسمى:', o: ['البيانات', 'الفرضية', 'السؤال', 'التصميم'], x: 'البيانات هي المعلومات التي نجمعها من الملاحظة والتجربة.' },
+  { u: 0, k: 'f', q: 'ما أول خطوة في الطريقة العلمية؟', o: ['ألاحظ', 'أستنتج', 'أحلل البيانات', 'أشارك النتائج'], x: 'أبدأ بالملاحظة، ثم أسأل، ثم أكوّن فرضية، ثم أضع خطة وأجرب، ثم أحلل، ثم أستنتج وأشارك.' },
+  { u: 0, k: 'f', q: 'بعد أن أطرح سؤالًا عمّا لاحظته، ماذا أفعل؟', o: ['أكوّن فرضية', 'أشارك النتائج', 'أحلل البيانات', 'أستنتج'], x: 'بعد السؤال أتوقع إجابة، أي أكوّن فرضية، ثم أضع خطة لاختبارها.' },
+  { u: 0, k: 'f', q: 'في أي خطوة أسأل: هل تؤيد النتائج فرضيتي أم لا؟', o: ['أحلل البيانات', 'أكوّن فرضية', 'أشارك النتائج', 'أضع خطة'], x: 'عندما أحلل البيانات أعرف هل تؤيد النتائج الفرضية أم لا.' },
+  { u: 0, k: 'f', q: 'ما الخطوة التي تأتي بعد «أكوّن فرضية»؟', o: ['أضع خطة', 'ألاحظ', 'أسأل', 'أشارك النتائج'], x: 'بعد الفرضية أضع خطة لاختبارها، ثم أتبع الخطة فأجري التجربة.' },
+  { u: 0, k: 'f', q: 'العلماء جميعهم يتبعون الطريقة العلمية، ولكنهم:', o: ['قد لا يستخدمون خطواتها كلها في كل مرة', 'يبدؤون دائمًا بالاستنتاج قبل الملاحظة', 'لا يطرحون أسئلة عما يلاحظونه أبدًا', 'لا يجمعون البيانات، ولا يسجلونها'], x: 'العلماء يتبعون الطريقة العلمية، لكنهم قد لا يستخدمون خطواتها كلها في كل مرة.' },
+  { u: 0, k: 's', q: 'لاحظ الباحث عبد الله أن طيور الخرشنة تضع بيوضها على الشاطئ في حر شديد. ماذا سأل؟', pic: '🐦|🥚', g: 'tern', o: ['كيف تحمي الطيور بيوضها من الحرارة العالية؟', 'ماذا تأكل الطيور على شاطئ الخليج العربي؟', 'لماذا يكون لون بيض الطيور أبيض دائمًا؟', 'كم عدد الطيور التي تعيش في الخليج العربي؟'], x: 'لاحظ الحر الشديد، فسأل: كيف تحمي الطيور بيوضها من الحرارة حتى تفقس؟' },
+  { u: 0, k: 's', q: 'ماذا وجد الباحث عبد الله عندما حلّل بيانات بحثه عن طائر الخرشنة؟', pic: '🐦|🥚', g: 'tern', o: ['الطائر يظلّل بيوضه ويحتضنها طوال اليوم', 'الطائر يترك بيوضه في الشمس طوال اليوم', 'الطائر يدفن بيوضه في الرمل الحار', 'الطائر ينقل بيوضه إلى البحر ليبردها'], x: 'وجد أن الطائر يظلل بيوضه ويحتضنها طوال اليوم، ففقست البيوض كلها.' },
+  { u: 0, k: 't', q: 'لماذا يكرر علماء آخرون التجربة نفسها؟', o: ['ليتأكدوا أن النتائج صحيحة', 'ليغيّروا السؤال', 'لأن التجربة الأولى ممتعة', 'ليجدوا نتائج مختلفة دائمًا'], x: 'التجربة الجيدة تعطي النتائج نفسها إذا أُعيدت؛ فالتكرار يؤكد صحة النتائج.' },
+  { u: 0, k: 's', q: 'أين أنظّم البيانات التي أجمعها؛ لأبحث فيها عن أنماط تجيب عن سؤالي؟', o: ['في جدول أو رسم بياني', 'في تعليمات السلامة', 'في فرضية جديدة', 'في خطوات التصميم'], x: 'أنظم البيانات في جدول أو رسم بياني أو صور، ثم أبحث فيها عن أنماط.' },
+  { u: 0, k: 't', q: 'ماذا أفعل إذا كانت نتائج تجربتي غير واضحة؟', o: ['أعيد التفكير في السؤال والخطة، ثم أجرب من جديد', 'أكتب النتيجة التي توقعتها قبل أن أبدأ التجربة', 'أترك التجربة، وأبدأ تجربة أخرى مختلفة', 'أنقل نتائج زميلي، وأكتبها في دفتري'], x: 'أعيد التفكير في السؤال وفي الخطة، ثم أجرب من جديد.' },
+  { u: 0, k: 'm', q: 'أستعمل حواسي لأتعرف الأشياء والأحداث وخصائصها. ما هذه المهارة؟', o: ['ألاحظ', 'أصنّف', 'أقيس', 'أتواصل'], x: 'الملاحظة استعمال الحواس لتعرّف الأشياء وخصائصها.' },
+  { u: 0, k: 'm', q: 'أضع الأشياء المتشابهة في مجموعات. ما هذه المهارة؟', o: ['أصنّف', 'أتوقع', 'أستنتج', 'أقيس'], x: 'التصنيف وضع الأشياء المتشابهة في مجموعات.' },
+  { u: 0, k: 'm', q: 'أشارك الآخرين في المعلومات. ما هذه المهارة؟', o: ['أتواصل', 'أصنّف', 'ألاحظ', 'أعمل نموذجًا'], x: 'التواصل مشاركة الآخرين في المعلومات بالحديث أو الكتابة أو الرسم.' },
+  { u: 0, k: 'm', q: 'أصنع شيئًا يمثّل مظهر الأشياء، أو حدثًا ما. ما هذه المهارة؟', o: ['أعمل نموذجًا', 'أستخدم الأرقام', 'أتواصل', 'أصنّف'], x: 'عمل النموذج صنع شيء يمثّل مظهر الأشياء أو حدثًا ما.' },
+  { u: 0, k: 'm', q: 'أكوّن فكرة مبنية على حقائق أو ملاحظات. ما هذه المهارة؟', o: ['أستنتج', 'أقيس', 'أصنّف', 'ألاحظ'], x: 'الاستنتاج تكوين فكرة مبنية على حقائق أو ملاحظات.' },
+  { u: 0, k: 'm', q: 'أحدد الأشياء التي تتغير، والأشياء التي تبقى كما هي في التجربة. ما هذه المهارة؟', o: ['أستخدم المتغيرات', 'أفسّر البيانات', 'أتواصل', 'أعمل نموذجًا'], x: 'استخدام المتغيرات تحديد ما يتغير وما يبقى كما هو في التجربة.' },
+  { u: 0, k: 'p', q: 'أي أداة تقيس درجة الحرارة؟', o: ['pic:🌡️', 'pic:📏', 'pic:⏱️', 'pic:🔍'], x: 'ميزان الحرارة 🌡️ يقيس درجة الحرارة، والمسطرة 📏 تقيس الطول، والساعة ⏱️ تقيس الزمن، والعدسة 🔍 تكبّر الأشياء.' },
+  { u: 0, k: 'p', q: 'أي أداة أستعملها لأقيس طول نبتة؟', o: ['pic:📏', 'pic:🌡️', 'pic:⏱️', 'pic:🔍'], x: 'المسطرة 📏 تقيس الطول.' },
+  { u: 0, k: 'p', q: 'ماذا تفعل الأداة التي في الصورة؟', pic: '🔍', o: ['تجعل الأشياء الصغيرة تبدو كبيرة', 'تقيس درجة حرارة الماء والهواء', 'تقيس الزمن بالثواني والدقائق', 'تقيس طول الأشياء بالسنتيمتر'], x: 'العدسة المكبرة 🔍 تجعل الأشياء الصغيرة تبدو كبيرة.' },
+  { u: 0, k: 'p', q: 'ماذا تقيس الأداة التي في الصورة؟', pic: '⏱️', o: ['الزمن', 'الطول', 'درجة الحرارة', 'الكتلة'], x: 'الساعة ⏱️ تقيس الزمن.' },
+  { u: 0, k: 'f', q: 'ما أول خطوة في مهارة التصميم؟', o: ['أحدد المشكلة', 'أصنع النموذج', 'أحسّن التصميم', 'أرسم تصميمي'], x: 'أحدد المشكلة، ثم أفكر في حلول، ثم أختار وأرسم، ثم أصنع وأجرب، ثم أحسّن.' },
+  { u: 0, k: 't', q: 'صنع سعيد نموذجًا وجرّبه فلم ينجح. ماذا يفعل؟', o: ['يحسّن التصميم، ثم يجربه من جديد', 'يترك الفكرة نهائيًّا، ويبحث عن غيرها', 'يرمي النموذج، ولا يحاول مرة أخرى', 'يقول للناس إن التصميم ناجح'], x: 'في مهارة التصميم: إذا لم ينجح التصميم أحسّنه، ثم أجربه.' },
+  { u: 0, k: 't', q: 'سقط مسمار صغير من دراجة جاسم في مكان ضيق. ماذا فعل جاسم؟', pic: '🚲', o: ['فكّر في حلول، ثم أخرجه بعصا مسطحة', 'ترك المسمار، وركب الدراجة بدونه', 'كسر جزءًا من الدراجة ليصل إليه', 'اشترى دراجة جديدة بدلًا منها'], x: 'فكّر جاسم في حلول، واختار الحل الذي يناسب ما لديه من أدوات.' },
+  { u: 0, k: 's', q: 'ماذا ألبس عند التعامل مع السوائل في التجربة؟', o: ['النظارة الواقية', 'القبعة', 'الساعة', 'الحذاء الرياضي'], x: 'ألبس النظارة الواقية عند التعامل مع السوائل.' },
+  { u: 0, k: 's', q: 'انكسر كوب زجاجي في أثناء التجربة. ماذا أفعل؟', o: ['أخبر معلمي', 'أجمع الزجاج بيدي', 'أخفي الزجاج', 'أكمل التجربة'], x: 'أخبر معلمي عن أي حادث يقع، مثل كسر الزجاج.' },
+  { u: 0, k: 's', q: 'لماذا لا ألمس الأدوات الساخنة؟', o: ['حتى لا أتعرض للحروق', 'حتى لا تتسخ من يدي', 'لأنها ثقيلة وكبيرة الحجم', 'لأنها غالية الثمن'], x: 'لا ألمس الأدوات الساخنة؛ حتى لا أتعرض للحروق.' },
+  { u: 0, k: 's', q: 'لماذا لا ألمس الحيوانات أو النباتات في التجربة دون إذن معلمي؟', o: ['لأن بعضها قد يؤذيني', 'لأنها صغيرة', 'لأنها لا تتحرك', 'لأنها تحب الوحدة'], x: 'لا ألمس الحيوانات أو النباتات دون إذن معلمي؛ لأن بعضها قد يؤذيني.' },
+  { u: 0, k: 's', q: 'يجوز أن آكل وأشرب في أثناء التجربة.', tf: 0, x: 'لا آكل ولا أشرب في أثناء التجربة.' },
+  { u: 0, k: 's', q: 'أغسل يدي بالماء والصابون قبل كل نشاط وبعده.', tf: 1, x: 'أغسل يدي بالماء والصابون قبل كل نشاط وبعده.' },
+  { u: 0, k: 's', q: 'في الرحلة الميدانية يمكنني أن أذهب وحدي.', tf: 0, x: 'في الرحلات الميدانية لا أذهب وحدي، بل أرافق معلمي أو أحد والديّ.' },
+  { u: 0, k: 's', q: 'بعد التجربة أعيد الأدوات إلى أماكنها، وأحافظ على نظافة المكان.', tf: 1, x: 'بعد التجربة أعيد الأدوات إلى أماكنها، وأحافظ على نظافة المكان وترتيبه.' },
+
+  // ---------- الفصل الأول: التعرف على المخلوقات الحية ----------
+  { u: 1, k: 'p', q: 'في حوض السمك نباتات ورمل وصخور. أي مما يأتي يعد من المخلوقات الحية؟', pic: '🐠|🌿|🪨', o: ['النبات', 'الرمل', 'الصخرة', 'ضوء الشمس'], x: 'النبات مخلوق حي ينمو ويتكاثر، أما الرمل والصخرة وضوء الشمس فأشياء غير حية.' },
+  { u: 1, k: 'f', q: 'أي العبارات الآتية تصف ما تحتاج إليه الحيوانات؟', o: ['المكان، الماء، الغذاء، الأكسجين', 'المكان، التربة، الماء، الرياح', 'الغذاء، الأكسجين، التربة، الأمطار', 'الغذاء، الماء، ثاني أكسيد الكربون، المكان'], x: 'تحتاج الحيوانات إلى الغذاء والماء والأكسجين والمكان.' },
+  { u: 1, k: 'f', q: 'ما الذي يحتاج إليه جميع المخلوقات الحية؟', o: ['الماء', 'النار', 'الصخور', 'الرمال'], x: 'الماء يدخل في تركيب أجسام المخلوقات الحية جميعها: ﴿وجعلنا من الماء كل شيء حي﴾.' },
+  { u: 1, k: 'f', q: 'فيمَ تتشابه الحيوانات والنباتات؟', o: ['كلاهما من المخلوقات الحية', 'كلاهما يصنع غذاءه بنفسه', 'كلاهما ينتقل من مكان إلى آخر', 'كلاهما له أوراق خضراء'], x: 'الحيوانات والنباتات مخلوقات حية: تنمو، وتستجيب، وتتكاثر.' },
+  { u: 1, k: 'f', q: 'ما الذي يميّز المخلوقات الحية من الأشياء غير الحية؟', o: ['تنمو وتستجيب وتتكاثر', 'لها ألوان كثيرة', 'حجمها كبير', 'تبقى كما هي دائمًا'], x: 'الأشياء غير الحية لا تنمو، ولا تستجيب، ولا تتكاثر، ولا تحتاج إلى غذاء.' },
+  { u: 1, k: 'm', q: 'قدرة المخلوق الحي على التفاعل مع ما يحيط به تسمى:', o: ['الاستجابة', 'التكاثر', 'النمو', 'التنفس'], x: 'الاستجابة قدرة المخلوق الحي على التفاعل مع ما يحيط به.' },
+  { u: 1, k: 'm', q: 'أن ينتج المخلوق الحي أفرادًا من نوعه يسمى:', o: ['التكاثر', 'الاستجابة', 'التنفس', 'النمو'], x: 'التكاثر أن ينتج المخلوق الحي أفرادًا من نوعه، مثل شجرة الليمون بالبذور، والسحلية بالبيوض.' },
+  { u: 1, k: 'f', q: 'يهرب الأرنب عندما يرى الثعلب. هذا مثال على:', pic: '🐇|🦊', o: ['الاستجابة', 'التكاثر', 'النمو', 'البناء الضوئي'], x: 'الأرنب يتفاعل مع ما حوله فيهرب، وهذه استجابة.' },
+  { u: 1, k: 'f', q: 'يميل نبات دوّار الشمس في اتجاه الشمس. هذا مثال على:', pic: '🌻', o: ['الاستجابة', 'التكاثر', 'التنفس', 'التغذي'], x: 'النبات يستجيب للضوء؛ فيميل في اتجاه الشمس.' },
+  { u: 1, k: 'p', q: 'أي هذه مخلوق حي؟', o: ['pic:🐜', 'pic:🪨', 'pic:💧', 'pic:🧸'], x: 'النملة 🐜 مخلوق حي، أما الصخرة والماء واللعبة فأشياء غير حية.' },
+  { u: 1, k: 'p', q: 'أي هذه شيء غير حي؟', o: ['pic:🪨', 'pic:🐌', 'pic:🌳', 'pic:🐝'], x: 'الصخرة 🪨 لا تنمو ولا تتكاثر ولا تحتاج إلى غذاء، فهي شيء غير حي.' },
+  { u: 1, k: 'f', q: 'الأشياء غير الحية تنمو وتتكاثر.', tf: 0, x: 'الأشياء غير الحية لا تنمو، ولا تستجيب، ولا تتكاثر.' },
+  { u: 1, k: 't', q: 'صنعت في يوم بارد كرات ثلج كبرت شيئًا فشيئًا. هل كرات الثلج مخلوقات حية؟', o: ['لا؛ فهي لا تتغذى ولا تتنفس ولا تتكاثر', 'نعم؛ لأنها كبرت شيئًا فشيئًا مثل النبات', 'نعم؛ لأنها تتحرك عندما ندحرجها', 'نعم؛ لأنها تذوب وتتغير مع الوقت'], x: 'كبرت كرات الثلج لأننا أضفنا إليها الثلج، وهي لا تتغذى ولا تتنفس ولا تتكاثر.' },
+  { u: 1, k: 't', q: 'هل اللعبة مخلوق حي؟', pic: '🧸', o: ['لا؛ فهي لا تنمو ولا تتغذى ولا تتكاثر', 'نعم؛ لأنها تشبه الحيوان في شكله', 'نعم؛ لأننا نحبها ونلعب بها كل يوم', 'نعم؛ لأنها ناعمة ولها عينان وأذنان'], x: 'اللعبة شيء غير حي؛ فهي لا تنمو، ولا تتكاثر، ولا تحتاج إلى غذاء.' },
+  { u: 1, k: 'f', q: 'لماذا تحتاج المخلوقات الحية إلى الغذاء؟', o: ['يعطيها الطاقة لتعيش وتنمو', 'يحميها من البرد والمطر', 'يغيّر لونها لتتخفى', 'يساعدها على النوم طويلًا'], x: 'الغذاء يعطي المخلوقات الحية الطاقة لتعيش وتنمو.' },
+  { u: 1, k: 'f', q: 'ماذا تأخذ المخلوقات الحية من الهواء لتتنفس؟', o: ['الأكسجين', 'ثاني أكسيد الكربون', 'الدخان', 'الغبار'], x: 'تأخذ المخلوقات الحية من الهواء الأكسجين لتتنفس.' },
+  { u: 1, k: 'f', q: 'ماذا تأخذ النباتات من الهواء لتصنع غذاءها؟', o: ['ثاني أكسيد الكربون', 'غاز الأكسجين', 'الدخان الأسود', 'حبيبات الغبار الصغيرة'], x: 'تأخذ النباتات من الهواء ثاني أكسيد الكربون لتصنع غذاءها.' },
+  { u: 1, k: 'f', q: 'كيف تحصل النباتات على الماء؟', o: ['تمتصه من التربة بجذورها', 'تأخذه من الهواء بأوراقها', 'تصنعه في ساقها', 'تشربه بأزهارها'], x: 'النباتات تمتص الماء من التربة بجذورها.' },
+  { u: 1, k: 'f', q: 'الحوت يتنفس بالخياشيم مثل الأسماك.', pic: '🐋', tf: 0, x: 'الحوت يتنفس بالرئتين، فيصعد إلى سطح الماء؛ ليأخذ الأكسجين من الهواء.' },
+  { u: 1, k: 'm', q: 'المكان الذي يعيش فيه المخلوق الحي، وما يحيط به من مخلوقات حية وأشياء غير حية، يسمى:', o: ['البيئة', 'الخلية', 'التراكيب', 'الفرضية'], x: 'البيئة: المكان الذي يعيش فيه المخلوق الحي وما يحيط به.' },
+  { u: 1, k: 't', q: 'ماذا يمكن أن يحدث لحيوان يعيش في بيئة مزدحمة؟', o: ['قد لا يجد ما يكفيه من الغذاء والمكان', 'يجد غذاءً أكثر؛ لأن الحيوانات تتشارك فيه', 'يكبر أسرع؛ لأن حوله حيوانات كثيرة', 'لا يحتاج إلى الماء ولا إلى المكان'], x: 'في البيئة المزدحمة قد لا يجد الحيوان ما يكفيه من الغذاء والماء والمكان، فيصعب عليه العيش.' },
+  { u: 1, k: 'm', q: 'وحدة البناء في أجسام جميع المخلوقات الحية هي:', o: ['الخلايا', 'الأوراق', 'العظام', 'البذور'], x: 'تُبنى أجسام المخلوقات الحية من خلايا صغيرة، كما يُبنى البيت من قوالب الطوب.' },
+  { u: 1, k: 'f', q: 'ما الأداة المناسبة لرؤية الخلايا؟', o: ['المجهر', 'العدسة المكبرة', 'المسطرة', 'ميزان الحرارة'], x: 'الخلايا صغيرة جدًّا لا تراها العين، والمجهر أنسب أداة لرؤيتها.' },
+  { u: 1, k: 'p', q: 'نظرت إلى قطعة رقيقة من البصل بالمجهر. ماذا أرى في الصورة؟', pic: 'svg:cells', o: ['خلايا', 'بذور', 'حبوب لقاح', 'حبيبات رمل'], x: 'أرى خلايا صغيرة جدًّا بعضها بجانب بعض.' },
+  { u: 1, k: 'f', q: 'جسم النملة الصغيرة يتكون من خلية واحدة فقط.', tf: 0, x: 'جميع المخلوقات الحية تتكون من ملايين الخلايا، صغيرة كانت كالنملة، أو كبيرة كالفيل.' },
+  { u: 1, k: 'm', q: 'الأجزاء الرئيسة لمخلوق حي أو شيء ما تسمى:', o: ['التراكيب', 'البيانات', 'الموارد', 'الفرضيات'], x: 'التراكيب: الأجزاء الرئيسة لمخلوق حي أو شيء ما.' },
+  { u: 1, k: 'f', q: 'ما الأجزاء الرئيسة الثلاثة لمعظم النباتات؟', o: ['الجذور والساق والأوراق', 'الأزهار والثمار والبذور', 'الجذور والثمار والأشواك', 'الساق والأزهار والبذور'], x: 'لمعظم النباتات ثلاثة أجزاء رئيسة: الجذور، والساق، والأوراق.' },
+  { u: 1, k: 'm', q: 'تركيب يثبّت النبات في التربة، ويمتص الماء والأملاح المعدنية:', o: ['الجذر', 'الساق', 'الورقة', 'الزهرة'], x: 'الجذر يثبّت النبات في التربة، ويمتص الماء والأملاح المعدنية الذائبة فيه.' },
+  { u: 1, k: 'm', q: 'أي أجزاء النبات يشكّل قوام النبات، ويحمل بعض أجزائه، وينقل الماء والغذاء بين الجذور والأوراق؟', o: ['الساق', 'الجذر', 'الورقة', 'الزهرة'], x: 'الساق تشكّل قوام النبات، وتنقل الماء والغذاء بين الجذور والأوراق.' },
+  { u: 1, k: 'm', q: 'أي جزء من النبات يقوم بتصنيع الغذاء؟', o: ['الورقة', 'الجذر', 'الساق', 'الزهرة'], x: 'الورقة تركيب في النبات يصنع الغذاء.' },
+  { u: 1, k: 'p', q: 'في الصورة، أي رقم يشير إلى الجزء الذي يصنع الغذاء؟', pic: 'svg:plantlab', g: 'plantlab', o: ['٢', '١', '٣', '٤'], x: 'الرقم ٢ يشير إلى الورقة، وهي تصنع الغذاء. ١ الزهرة، ٣ الساق، ٤ الجذور.' },
+  { u: 1, k: 'p', q: 'في الصورة، ما الجزء الذي يشير إليه الرقم ٤؟', pic: 'svg:plantlab', g: 'plantlab', o: ['الجذور', 'الساق', 'الورقة', 'الزهرة'], x: 'الرقم ٤ يشير إلى الجذور تحت التربة.' },
+  { u: 1, k: 'p', q: 'في الصورة، أي رقم يشير إلى الجزء الذي يساعد النبات على التكاثر؟', pic: 'svg:plantlab', g: 'plantlab', o: ['١', '٢', '٣', '٤'], x: 'الرقم ١ يشير إلى الزهرة، والأزهار والثمار تساعد النبات على التكاثر.' },
+  { u: 1, k: 'p', q: 'في الصورة، ما وظيفة الجزء رقم ٣؟', pic: 'svg:plantlab', g: 'plantlab', o: ['يحمل النبات، وينقل الماء إلى الأوراق', 'يصنع الغذاء من ضوء الشمس', 'يثبّت النبات في التربة، ويمتص الماء', 'يكوّن البذور التي تنمو منها نباتات'], x: 'الرقم ٣ يشير إلى الساق، وهي تحمل النبات وتنقل الماء والأملاح إلى الأوراق.' },
+  { u: 1, k: 'm', q: 'عناصر غذائية لازمة للنباتات، وتكون ذائبة في الماء:', o: ['الأملاح المعدنية', 'الصخور الصغيرة', 'غاز الأكسجين', 'حبيبات الرمل'], x: 'الأملاح المعدنية عناصر غذائية لازمة للنباتات، تمتصها الجذور ذائبة في الماء.' },
+  { u: 1, k: 'f', q: 'أي نبات له جذر وتدي، أي جذر كبير واحد يتعمق في التربة؟', o: ['الجزر', 'البصل', 'القمح', 'الشعير'], x: 'الجزر والفجل لهما جذر وتدي، أما البصل والقمح والشعير فجذورها ليفية.' },
+  { u: 1, k: 'f', q: 'ما نوع جذور البصل والقمح والشعير؟', o: ['جذور ليفية رفيعة كثيرة', 'جذر وتدي واحد كبير', 'جذور تخزّن الدهون', 'ليس لها جذور'], x: 'جذور البصل والقمح والشعير ليفية: جذور رفيعة كثيرة.' },
+  { u: 1, k: 'f', q: 'لماذا لا تقتلع الرياح القوية النخلة؟', pic: '🌴', o: ['لأن جذورها تمسك بالتربة بإحكام', 'لأن أوراقها إبرية لا تتحرك', 'لأن ساقها قصيرة وقريبة من الأرض', 'لأن ثمارها ثقيلة تشدها إلى الأسفل'], x: 'جذور النخلة تمسك بالتربة بإحكام، فلا تقتلعها الرياح القوية.' },
+  { u: 1, k: 'f', q: 'أي هذه النباتات ساقه طرية خضراء؟', o: ['النعناع', 'النخلة', 'شجرة الأثل', 'شجرة الطلح'], x: 'سيقان النعناع والبقدونس والكرفس طرية خضراء، أما الأشجار والنخيل فسيقانها خشبية صلبة.' },
+  { u: 1, k: 's', q: 'وضعت ساق كرفس في كأس ماء ملوّن يومًا كاملًا. ماذا ألاحظ؟', pic: '🥬', o: ['يصعد الماء الملوّن في الساق إلى الأوراق', 'يبقى الماء في الكأس كما هو، ولا يتغير الكرفس', 'يصير الماء في الكأس بلا لون، والساق كما هي', 'تخرج من الساق جذور ملونة في يوم واحد'], x: 'يصعد الماء الملون في الساق حتى يصل إلى الأوراق؛ فالساق تنقل الماء.' },
+  { u: 1, k: 'm', q: 'عملية يصنع فيها النبات غذاءه من الماء وثاني أكسيد الكربون، عند وجود ضوء الشمس:', o: ['البناء الضوئي', 'التلقيح بالحشرات', 'الإنبات', 'امتصاص الأملاح'], x: 'البناء الضوئي: يصنع النبات غذاءه من الماء وثاني أكسيد الكربون بوجود ضوء الشمس.' },
+  { u: 1, k: 'p', q: 'ماذا تسمى العملية التي في الصورة؟', pic: 'svg:photo', o: ['البناء الضوئي', 'التنفس', 'تحلل الأوراق', 'تكاثر النبات'], x: 'الورقة تأخذ ضوء الشمس والماء وثاني أكسيد الكربون لتصنع الغذاء: هذا البناء الضوئي.' },
+  { u: 1, k: 'f', q: 'ما الغذاء الذي يصنعه النبات في أوراقه، وهو مصدر طاقته؟', o: ['السكر', 'الملح', 'الماء', 'الأكسجين'], x: 'يصنع النبات السكر، وهو غذاؤه ومصدر طاقته، ويطلق الأكسجين.' },
+  { u: 1, k: 'f', q: 'ماذا يطلق النبات في الهواء وهو يصنع غذاءه؟', o: ['غاز الأكسجين', 'غاز ثاني أكسيد الكربون', 'الدخان', 'الغبار'], x: 'يطلق النبات غاز الأكسجين، وهو غاز مهم لحياة الإنسان والحيوان.' },
+  { u: 1, k: 't', q: 'كيف يتغير الهواء إذا قلّ عدد النباتات؟', o: ['يقل فيه الأكسجين، ويزداد ثاني أكسيد الكربون', 'يزداد فيه الأكسجين، ويقل ثاني أكسيد الكربون', 'يقل فيه الأكسجين وثاني أكسيد الكربون معًا', 'يزداد فيه الأكسجين وثاني أكسيد الكربون معًا'], x: 'النباتات تأخذ ثاني أكسيد الكربون وتطلق الأكسجين؛ فإذا قلّت قلّ الأكسجين وزاد ثاني أكسيد الكربون.' },
+  { u: 1, k: 'p', q: 'كيف يحصل هذا الطائر على غذائه؟', pic: '🐦|🐛', o: ['يتغذى على مخلوقات حية أخرى', 'يصنع غذاءه بنفسه', 'يمتص غذاءه من التربة', 'يأخذ غذاءه من ضوء الشمس'], x: 'الحيوانات، ومنها الطيور، تتغذى على مخلوقات حية أخرى، أما النباتات فتصنع غذاءها.' },
+  { u: 1, k: 'f', q: 'الأوراق كلها عريضة ومسطحة.', tf: 0, x: 'للأوراق أشكال مختلفة؛ فمنها الإبري كأوراق شجر الأثل، ومنها العريض المسطح.' },
+  { u: 1, k: 'f', q: 'النباتات تصنع غذاءها بنفسها من طاقة الشمس.', tf: 1, x: 'النباتات تصنع غذاءها بنفسها، ولا تتغذى على مخلوقات أخرى كما تفعل الحيوانات.' },
+  { u: 1, k: 't', q: 'ماذا يحدث للنبات إذا تلفت بعض جذوره؟', o: ['لا يأخذ ما يكفيه من الماء والأملاح فيضعف', 'ينمو أسرع وأطول؛ لأن جذوره أصبحت أخف', 'تكثر أزهاره وثماره، وتصبح أوراقه أكبر', 'يصنع غذاءً أكثر في أوراقه الخضراء'], x: 'الجذور تمتص الماء والأملاح؛ فإذا تلفت ضعف النبات، وقد يذبل ويموت.' },
+  { u: 1, k: 's', q: 'أي نبات نما أفضل في هذه التجربة؟', tb: 'plants', o: ['النبات ١', 'النبات ٢', 'النبات ٣', 'النبات ٤'], x: 'النبات ١ حصل على الضوء والماء معًا، فنما أكثر وأوراقه خضراء.' },
+  { u: 1, k: 's', q: 'ماذا تبيّن نتائج هذه التجربة؟', tb: 'plants', o: ['النبات يحتاج إلى الضوء والماء معًا لينمو جيدًا', 'النبات ينمو جيدًا في الظلام إذا سُقي بالماء', 'النبات لا يحتاج إلى الماء إذا كان في الضوء', 'النبات يحتاج إلى الماء فقط، ولا يحتاج إلى الضوء'], x: 'النبات الذي حصل على الضوء والماء معًا نما أفضل من غيره.' },
+  { u: 1, k: 't', q: 'أردت أن أزرع نباتات في حديقة منزلي. ماذا أوفّر لها؟', o: ['الماء والضوء والهواء والتربة', 'الظلام الدائم والماء المالح', 'الرمل والصخور والحصى فقط', 'الثلج والهواء البارد فقط'], x: 'أوفر للنباتات الماء وضوء الشمس والهواء، وتربة جيدة في مكان مناسب.' },
+  { u: 1, k: 't', q: 'اشترى زميلك مشروبًا للطاقة. بماذا تنصحه؟', o: ['أن يتركه، ويشرب الماء بدلًا منه', 'أن يشرب منه كل يوم ليصبح نشيطًا', 'أن يشتري علبتين، ويشرب واحدة صباحًا', 'أن يخلطه بالعصير ليصبح أطيب'], x: 'مشروبات الطاقة تضر صحة الأطفال، والغذاء المتوازن والماء أفضل.' },
+  { u: 1, k: 'f', q: 'لماذا لا ألمس نباتًا لا أعرفه؟', o: ['لأن بعض النباتات ضارة بصحة الإنسان', 'لأن النباتات تهرب', 'لأن النباتات ليست حية', 'لأن النباتات لا تحتاج إلى الماء'], x: 'هناك بعض النباتات الضارة بصحة الإنسان، فلا ألمس نباتًا لا أعرفه.' },
+
+  // ---------- الفصل الثاني: المخلوقات الحية تنمو وتتغير ----------
+  { u: 2, k: 'm', q: 'تركيب يمكن أن ينبت لينمو ويصير نباتًا جديدًا:', o: ['البذرة', 'الثمرة', 'الزهرة', 'الورقة'], x: 'البذرة تركيب يمكن أن ينبت لينمو ويصير نباتًا جديدًا.' },
+  { u: 2, k: 'p', q: 'ما الجنين في البذرة؟', pic: 'svg:seed', o: ['جزء صغير ينمو ليصبح نباتًا جديدًا', 'الغلاف الصلب الذي يحمي البذرة من الخارج', 'الغذاء المخزون الذي يتغذى عليه النبات الصغير', 'جذر النبات الكبير الذي يمتص الماء'], x: 'الجنين جزء صغير في البذرة، يتغذى على الغذاء المخزون فيها لينمو.' },
+  { u: 2, k: 'p', q: 'في الصورة، ما وظيفة الغلاف الصلب؟', pic: 'svg:seedlab', g: 'seedlab', o: ['يحمي الجنين وغذاءه', 'ينمو ليصبح نباتًا جديدًا', 'يتغذى عليه الجنين', 'يصنع الغذاء من ضوء الشمس'], x: 'الغلاف الصلب يحمي الجنين وغذاءه.' },
+  { u: 2, k: 'p', q: 'في الصورة، ما فائدة الغذاء المخزون؟', pic: 'svg:seedlab', g: 'seedlab', o: ['يتغذى عليه الجنين لينمو', 'يحمي البذرة من الحيوانات', 'يمتص الماء من التربة', 'يجذب النحل'], x: 'الغذاء المخزون يتغذى عليه الجنين لينمو.' },
+  { u: 2, k: 'p', q: 'في الصورة، أي جزء من البذرة ينمو ليصبح نباتًا جديدًا؟', pic: 'svg:seedlab', g: 'seedlab', o: ['الجنين', 'الغلاف الصلب', 'الغذاء المخزون', 'لا شيء منها'], x: 'الجنين ينمو ليصبح نباتًا جديدًا.' },
+  { u: 2, k: 'f', q: 'ما الذي تحتاج إليه البذرة لتنبت؟', o: ['الماء والغذاء ودرجة حرارة مناسبة', 'الملح والرمل والظلام الدائم', 'البرودة الشديدة، والثلج فوق التربة', 'الأزهار والثمار وحبوب اللقاح'], x: 'تحتاج البذرة إلى الماء والغذاء ودرجة حرارة مناسبة لتنبت.' },
+  { u: 2, k: 'f', q: 'ماذا يحدث أولًا عندما تمتص البذرة الماء في التربة؟', o: ['تنتفخ، ويتكسر غلافها، فيخرج الجذر', 'تظهر الأزهار الملونة على البذرة', 'تتكون الثمار، ثم تسقط على الأرض', 'تنمو الأوراق، وتصنع الغذاء من ضوء الشمس'], x: 'تمتص البذرة الماء حتى تنتفخ، ويتكسر الغلاف، ويبدأ الجذر في النمو إلى أسفل.' },
+  { u: 2, k: 'f', q: 'يمكن للبذرة أن تتوقف عن الإنبات أشهرًا أو سنوات حتى تتحسن الظروف.', tf: 1, x: 'يمكن للبذرة أن تتوقف عن الإنبات عدة أشهر أو سنوات، إلى أن تتحسن الظروف.' },
+  { u: 2, k: 's', q: 'وضعت بذورًا في كيس فيه منشفة رطبة، وبذورًا في كيس فيه منشفة جافة. أين تنبت البذور؟', o: ['في الكيس الرطب', 'في الكيس الجاف', 'في الكيسين معًا', 'لا تنبت في أي منهما'], x: 'البذور تحتاج إلى الماء لتنبت؛ فتنبت في الكيس الرطب فقط.' },
+  { u: 2, k: 's', q: 'وضعت بذور بازلاء في الثلاجة، وبذورًا أخرى في مكان دافئ. ماذا أختبر؟', pic: '🧊', o: ['هل تؤثر البرودة في إنبات البذور؟', 'هل تحتاج البذور إلى الملح؟', 'هل تأكل الحيوانات البذور؟', 'هل للبذور ألوان مختلفة؟'], x: 'المتغير هنا درجة الحرارة؛ فأختبر هل تؤثر البرودة في إنبات البذور.' },
+  { u: 2, k: 's', q: 'أي هذه فرضية يمكن اختبارها؟', o: ['إذا لم يحصل النبات على الضوء فلن ينمو', 'النباتات الخضراء جميلة جدًّا في الربيع', 'أحب الأزهار الحمراء أكثر من الصفراء', 'النباتات مخلوقات رائعة، وأحبها كثيرًا'], x: 'الفرضية الجيدة يمكن اختبارها بتجربة: أضع نباتًا في الظلام وآخر في الشمس، ثم ألاحظ.' },
+  { u: 2, k: 'm', q: 'تركيب أو جزء من النبات يكوّن البذور والثمار أحيانًا:', o: ['الزهرة', 'الجذر', 'الساق', 'الورقة'], x: 'الزهرة تكوّن البذور، والثمار أحيانًا.' },
+  { u: 2, k: 'f', q: 'ماذا ينتج الجزء الذكري في الزهرة؟', pic: 'svg:flower', o: ['حبوب اللقاح', 'البويضات', 'الثمار والبذور', 'الأوراق الخضراء'], x: 'الجزء الذكري ينتج حبوب اللقاح، والجزء الأنثوي ينتج البويضات.' },
+  { u: 2, k: 'f', q: 'ماذا ينتج الجزء الأنثوي في الزهرة؟', pic: 'svg:flower', o: ['البويضات', 'حبوب اللقاح', 'الرحيق', 'الجذور'], x: 'الجزء الأنثوي ينتج البويضات، والجزء الذكري ينتج حبوب اللقاح.' },
+  { u: 2, k: 'm', q: 'انتقال حبوب اللقاح من الأجزاء الذكرية في النبات إلى الأجزاء الأنثوية لتكوين البذور يسمى:', o: ['التلقيح', 'الإنبات', 'التحول', 'البناء الضوئي'], x: 'التلقيح انتقال حبوب اللقاح من الأجزاء الذكرية إلى الأنثوية لتكوين البذور.' },
+  { u: 2, k: 'f', q: 'ما الذي ينقل حبوب اللقاح من زهرة إلى أخرى؟', o: ['الرياح والحشرات مثل النحل', 'الجذور والساق والأوراق', 'التربة والصخور الصغيرة', 'الثمار الناضجة عندما تسقط'], x: 'تنتقل حبوب اللقاح من زهرة لأخرى عن طريق الرياح أو الحشرات، ومنها النحل.' },
+  { u: 2, k: 't', q: 'ما أهمية جمال الزهرة ورائحتها الزكية للنبات؟', pic: '🌸|🐝', o: ['تجذب الحشرات، فتنقل حبوب اللقاح', 'تحمي النبات من البرد في الليل', 'تمتص الماء والأملاح من التربة', 'تصنع الغذاء للنبات من ضوء الشمس'], x: 'تجذب الحشرات كالنحل، فتنقل حبوب اللقاح من زهرة إلى أخرى، فتتكون البذور.' },
+  { u: 2, k: 't', q: 'إذا قلّ عدد النحل في مزرعة، فإن أشجارها:', pic: '🐝', o: ['تنتج قليلًا من الثمار', 'تنتج ثمارًا أكثر', 'تكبر أوراقها', 'تقوى جذورها'], x: 'النحل ينقل حبوب اللقاح؛ فإذا قلّ قلّ التلقيح، فتقل البذور والثمار.' },
+  { u: 2, k: 'm', q: 'أي جزء من النبات يحمل البذور داخله؟', o: ['الثمرة', 'الورقة', 'الجذر', 'الساق'], x: 'الثمرة تحمل البذور داخلها، وتتكون حولها.' },
+  { u: 2, k: 'f', q: 'الطماطم ثمرة؛ لأنها تحتوي على البذور.', pic: '🍅', tf: 1, x: 'تحتوي الطماطم على البذور؛ لذا فهي ثمرة.' },
+  { u: 2, k: 'f', q: 'كيف تصل بذور الجوز إلى التربة؟', o: ['تدفنها السناجب', 'تحملها الرياح بعيدًا', 'تتعلق بالأشواك', 'ينقلها النحل'], x: 'بذور الجوز تدفنها السناجب في التربة.' },
+  { u: 2, k: 'f', q: 'كيف تنتقل البذور ذات الأشواك إلى مكان جديد؟', o: ['تتعلق بفرو الحيوان', 'تدفنها السناجب', 'ينقلها النحل', 'تبقى في مكانها دائمًا'], x: 'البذور ذات الأشواك تتعلق بفرو الحيوان، فتنتقل معه إلى مكان جديد.' },
+  { u: 2, k: 'f', q: 'ماذا يحدث للبذور عندما تأكل الحيوانات الثمار؟', o: ['تخرج مع فضلاتها إلى التربة، فتنبت', 'تختفي تمامًا في معدة الحيوان', 'تتحول إلى أزهار داخل جسم الحيوان', 'تبقى في أجسامها دائمًا ولا تخرج'], x: 'تمر البذور في أجسام الحيوانات، وتخرج مع فضلاتها إلى التربة حيث تنمو.' },
+  { u: 2, k: 'm', q: 'المراحل التي يمر بها المخلوق الحي في حياته تسمى:', o: ['دورة الحياة', 'السلسلة الغذائية', 'التكيف', 'التلقيح'], x: 'دورة الحياة: المراحل التي يمر بها المخلوق الحي في حياته.' },
+  { u: 2, k: 't', q: 'في دورة حياة شجرة الخوخ، ماذا يحدث بعد التلقيح؟', pic: 'svg:peach', o: ['تتكون الثمار حول البذور', 'تنبت البذرة في التربة', 'تنمو شجرة صغيرة', 'تتكون الأزهار'], x: 'بعد التلقيح تتكون البذور، ثم تتكون الثمار حولها، ثم تسقط الثمار الناضجة.' },
+  { u: 2, k: 't', q: 'سقطت رمانة ناضجة على الأرض. كيف يساعد ذلك شجرة الرمان على التكاثر؟', o: ['تنبت بذورها في التربة، فتنمو شجرة جديدة', 'تصبح الشجرة أطول وأقوى من قبل', 'تتحول الرمانة إلى زهرة جديدة على الأرض', 'تحمي جذور الشجرة من الرياح القوية'], x: 'تتحلل الرمانة، وتبقى بذورها في التربة، فتنبت منها أشجار رمان جديدة.' },
+  { u: 2, k: 't', q: 'كيف تستفيد النباتات الجديدة من النباتات الميتة؟', o: ['يتحلل، فيضيف غذاءً إلى التربة', 'يغطيها، فيحميها من ضوء الشمس', 'يعطيها أوراقه الخضراء لتصنع بها الغذاء', 'يمتص الماء من التربة بدلًا منها'], x: 'النبات الميت يتفكك ويصير جزءًا من التربة، فيضيف إليها غذاءً.' },
+  { u: 2, k: 'm', q: 'سلسلة من التغيرات يمر بها المخلوق الحي في أثناء نموه:', o: ['التحول', 'التكاثر', 'الاستجابة', 'الهجرة'], x: 'التحول سلسلة من التغيرات في أثناء النمو، كما في الضفدع وبعض الحشرات.' },
+  { u: 2, k: 'p', q: 'ما المرحلة الناقصة في دورة حياة الضفدع؟', pic: 'svg:frogeggs|>|?|>|svg:froglet|>|🐸', g: 'frog', o: ['أبو ذنيبة', 'اليرقة', 'العذراء', 'الحيوان المولود'], x: 'دورة حياة الضفدع: البيضة، ثم أبو ذنيبة، ثم الضفدع الصغير، ثم الضفدع المكتمل النمو.' },
+  { u: 2, k: 'p', q: 'أي صورة تبيّن مرحلة أبي ذنيبة؟', g: 'frog', o: ['pic:svg:tadpole', 'pic:svg:frogeggs', 'pic:svg:froglet', 'pic:🐸'], x: 'أبو ذنيبة يفقس من البيضة، ويسبح في الماء بذيله، ويتنفس بالخياشيم.' },
+  { u: 2, k: 'f', q: 'كيف يتنفس أبو ذنيبة؟', pic: 'svg:tadpole', g: 'frog', o: ['بالخياشيم كالأسماك', 'بالرئتين كالإنسان', 'بأوراق خضراء', 'بجلده فقط فوق اليابسة'], x: 'يسبح أبو ذنيبة ويتنفس بالخياشيم كالأسماك، ثم تتكون له الرئتان.' },
+  { u: 2, k: 'f', q: 'أين تضع أنثى الضفدع بيوضها؟', o: ['في الماء', 'على أرض جافة', 'في عش على شجرة', 'في رمل الشاطئ'], x: 'تضع أنثى الضفدع بيوضها في الماء.' },
+  { u: 2, k: 'm', q: 'ثاني مرحلة من مراحل النمو عند بعض الحشرات، تخرج عندما تفقس البيضة:', o: ['اليرقة', 'العذراء', 'الحشرة المكتملة', 'أبو ذنيبة'], x: 'اليرقة تخرج عندما تفقس بيضة الحشرة، وهي ثاني مرحلة.' },
+  { u: 2, k: 'm', q: 'تُغلَّف بعض الحشرات بقشرة صلبة في مرحلة:', o: ['العذراء', 'اليرقة', 'البيضة', 'الحشرة المكتملة'], x: 'في مرحلة العذراء تكون اليرقة محاطة بقشرة صلبة.' },
+  { u: 2, k: 'p', q: 'ما المرحلتان الناقصتان في دورة حياة الفراشة؟', pic: '🥚|>|?|>|?|>|🦋', g: 'bfly', o: ['اليرقة ثم العذراء', 'العذراء ثم اليرقة', 'أبو ذنيبة ثم الضفدع الصغير', 'البذرة ثم النبتة'], x: 'مراحل دورة حياة الفراشة: البيضة، فاليرقة، فالعذراء، فالفراشة.' },
+  { u: 2, k: 'p', q: 'ما المرحلة التي في الصورة من دورة حياة الحشرة؟', pic: 'svg:pupa', g: 'bfly', o: ['العذراء', 'اليرقة', 'البيضة', 'الحشرة المكتملة'], x: 'في مرحلة العذراء تكون الحشرة محاطة بقشرة صلبة، وبعدها تنمو أجنحتها.' },
+  { u: 2, k: 'f', q: 'ما الترتيب الصحيح لمراحل دورة حياة الخنفساء؟', o: ['البيضة، ثم اليرقة، ثم العذراء، ثم الخنفساء', 'اليرقة، ثم البيضة، ثم العذراء، ثم الخنفساء', 'البيضة، ثم العذراء، ثم اليرقة، ثم الخنفساء', 'العذراء، ثم اليرقة، ثم البيضة، ثم الخنفساء'], x: 'تبدأ الخنفساء حياتها من البيضة، ثم اليرقة، ثم العذراء، ثم الخنفساء المكتملة النمو.' },
+  { u: 2, k: 's', q: 'راقبت يرقة كل يوم، وقست طولها. ماذا يحدث لها مع الوقت؟', pic: '🐛', o: ['تكبر، ثم تصير عذراء، ثم فراشة', 'تصغر يومًا بعد يوم حتى تختفي', 'تكبر، ثم تصير شرغوفًا، ثم ضفدعًا', 'تبقى يرقة طوال حياتها، ولا تتغير'], x: 'تكبر اليرقة، ثم تصير عذراء، ثم تخرج منها فراشة.' },
+  { u: 2, k: 't', q: 'قارن بين دورة حياة الفراشة ودورة حياة الدجاجة:', o: ['كلتاهما تبدأ بالبيضة، والفراشة وحدها تمر بالتحول', 'كلتاهما تبدأ بالبيضة، وكلتاهما تمر بمرحلة العذراء', 'كلتاهما تبدأ بالبيضة، والدجاجة وحدها تمر بالتحول', 'كلتاهما تبدأ بالولادة، ولا تمر أي منهما بالتحول'], x: 'كلتاهما تبدأ بالبيضة، ولكن الفراشة تمر بالتحول، أما الكتكوت فيشبه أبويه عندما يفقس.' },
+  { u: 2, k: 'f', q: 'تتصف صغار السلاحف والدجاج بأنها:', pic: '🐢|🐣', o: ['تبدأ حياتها بالبيضة', 'تولد من بطون أمهاتها', 'تمر بمرحلة أبي ذنيبة', 'تتنفس بالخياشيم'], x: 'الزواحف والطيور تتكاثر بالبيوض، فصغارها تبدأ حياتها بالبيضة.' },
+  { u: 2, k: 'f', q: 'ما الصفة المشتركة بين الطيور والزواحف والأسماك؟', o: ['أول مرحلة في دورة حياتها هي البيضة', 'تمر جميعها بالتحول، مثل الفراشة', 'تلد صغارها وترضعها الحليب', 'تعتني جميعها بصغارها حتى تكبر'], x: 'تتشابه الزواحف والأسماك والطيور في أنها تتكاثر بالبيوض.' },
+  { u: 2, k: 'f', q: 'أين تضع الزواحف بيوضها؟', o: ['على أرض جافة', 'في الماء', 'في أعشاش على الأشجار', 'لا تضع بيوضًا'], x: 'الزواحف تضع بيوضها على أرض جافة، والأسماك في الماء، والطيور في أعشاش.' },
+  { u: 2, k: 'f', q: 'ماذا تفعل صغار السلاحف البحرية بعد أن تفقس على الشاطئ؟', pic: '🐢', o: ['تزحف بسرعة نحو ماء البحر', 'تبقى في العش حتى تكبر', 'تطير إلى الأشجار', 'تحفر جحرًا في الرمل وتعيش فيه'], x: 'تفقس السلاحف الصغيرة على الشاطئ، ثم تزحف بسرعة نحو ماء البحر.' },
+  { u: 2, k: 'f', q: 'الزواحف والأسماك تعتني بصغارها.', tf: 0, x: 'معظم الزواحف والأسماك لا تعتني بصغارها؛ لأن الصغار يمكنها البحث عن غذائها بنفسها.' },
+  { u: 2, k: 'f', q: 'يمر فرخ العصفور بمرحلة التحول.', tf: 0, x: 'الطيور لا تمر بمرحلة التحول؛ فالفرخ يشبه أبويه عندما يفقس.' },
+  { u: 2, k: 'f', q: 'ماذا تفعل معظم الطيور لصغارها؟', pic: '🐦', o: ['تعتني بها حتى تستطيع الطيران', 'تتركها وحدها بعد أن تفقس مباشرة', 'تدفنها في الرمل حتى تكبر', 'تلقيها في الماء لتتعلم السباحة'], x: 'معظم الطيور تعتني بصغارها حتى تصبح قادرة على الطيران، وتجد غذاءها بنفسها.' },
+  { u: 2, k: 't', q: 'تضع السلحفاة البحرية نحو ١٠٠ بيضة، ويلد الفهد صغارًا قليلة. لماذا تضع السلحفاة بيوضًا كثيرة؟', pic: '🐢|🐆', o: ['لأنها لا تعتني بصغارها، فيهلك كثير منها', 'لأن صغارها كبيرة الحجم وقوية جدًّا', 'لأنها ترقد على بيوضها حتى تفقس كلها', 'لأنها تعيش على اليابسة دائمًا'], x: 'الفهد يعتني بصغاره القليلة، أما السلحفاة فلا تعتني بصغارها، فيهلك كثير منها؛ لذا تضع بيوضًا كثيرة.' },
+  { u: 2, k: 'f', q: 'كيف تتكاثر الثدييات، مثل الجمل والأغنام؟', o: ['تلد صغارها، وتعتني بها وتطعمها', 'تضع بيوضها في الماء، وتتركها', 'تمر صغارها بمرحلة العذراء', 'تتكاثر بالبذور والأزهار'], x: 'تلد الثدييات صغارها، والصغار تشبه آباءها منذ ولادتها، وتعتني بها وتطعمها.' },
+  { u: 2, k: 't', q: 'ماذا يفعل الجمل الصغير أولًا: يتكاثر، أم يتعلم الاعتماد على نفسه؟', pic: 'sm:🐪|🐪', o: ['يتعلم الاعتماد على نفسه أولًا', 'يتكاثر أولًا، ثم يتعلم', 'يفعلهما معًا في يوم ولادته', 'لا يفعل أيًّا منهما طوال حياته'], x: 'يتعلم الجمل الصغير الاعتماد على نفسه أولًا، ثم يكبر ويصبح قادرًا على التكاثر.' },
+  { u: 2, k: 'f', q: 'يمر الإنسان بمرحلة التحول.', tf: 0, x: 'الإنسان يولد وهو يشبه أبويه، ثم ينمو ويكبر دون أن يتغير شكله تغيرًا كبيرًا.' },
+  { u: 2, k: 'f', q: 'ما الصفات التي يحتاج إليها مدرّب الحيوانات؟', pic: '🦅|🐎', o: ['الهدوء والصبر، ومعرفة سلوك الحيوانات', 'السرعة والغضب والصوت العالي', 'الخوف من الحيوانات والابتعاد عنها', 'قلة الصبر، والعجلة في كل شيء'], x: 'مدرب الحيوانات هادئ صبور، يتمتع بصحة جيدة، ويعرف سلوك الحيوانات.' },
+  // ---------- الفصل الثالث: المخلوقات الحية في النظام البيئي ----------
+  { u: 3, k: 'm', q: 'مجموعة المخلوقات الحية والأشياء غير الحية التي تتشارك في بيئة معينة، ويوجد بينها تفاعل:', o: ['النظام البيئي', 'الموطن', 'السلسلة الغذائية', 'التكيف'], x: 'النظام البيئي مخلوقات حية وأشياء غير حية تتفاعل في بيئة معينة.' },
+  { u: 3, k: 'm', q: 'مكان يعيش فيه المخلوق الحي، ويجد فيه حاجاته الأساسية:', o: ['الموطن', 'الشبكة الغذائية', 'المحلل', 'المنتج'], x: 'الموطن مكان يعيش فيه المخلوق الحي، ويجد فيه حاجاته؛ فالماء موطن الأسماك.' },
+  { u: 3, k: 'f', q: 'أي مما يأتي من الأشياء غير الحية في النظام البيئي؟', o: ['التربة', 'النبات', 'الضفدع', 'الطائر'], x: 'التربة وضوء الشمس والماء أشياء غير حية في النظام البيئي.' },
+  { u: 3, k: 'f', q: 'النظام البيئي يكون دائمًا كبيرًا مثل الصحراء أو المحيط.', tf: 0, x: 'قد يكون النظام البيئي صغيرًا كما في جذع شجرة أو بركة، أو كبيرًا كالصحراء والمحيط.' },
+  { u: 3, k: 'p', q: 'لماذا تخرج السلاحف من ماء البركة إلى الشمس؟', pic: 'svg:pond', o: ['لتدفئ نفسها', 'لتصطاد الطيور', 'لتصنع غذاءها', 'لتهرب من البرد في الماء دائمًا'], x: 'في نظام البركة البيئي تخرج السلاحف من الماء لتدفئ نفسها في الشمس.' },
+  { u: 3, k: 't', q: 'كيف يمكن أن يتغير النظام البيئي إذا أصبح فجأة أكثر برودة؟', o: ['قد تموت نباتات، فيقل غذاء الحيوانات', 'تزداد النباتات كلها، فيكثر الغذاء', 'لا يتغير شيء؛ لأن المخلوقات تحب البرد', 'تصبح الحيوانات منتجات تصنع غذاءها'], x: 'قد تموت بعض النباتات، فلا تجد الحيوانات غذاءها، فيموت بعضها أو ينتقل.' },
+  { u: 3, k: 'm', q: 'ترتيب المخلوقات الحية التي يعتمد كل منها على الآخر في غذائه:', o: ['السلسلة الغذائية', 'دورة الحياة', 'الهجرة', 'النظام البيئي'], x: 'السلسلة الغذائية ترتيب مخلوقات يتغذى بعضها على بعض، وبها تنتقل الطاقة.' },
+  { u: 3, k: 'm', q: 'المخلوقات الحية التي تصنع غذاءها بنفسها تسمى:', o: ['المنتجات', 'المحللات', 'المستهلكات', 'المفترسات'], x: 'المنتجات، مثل النباتات والطحالب، تصنع غذاءها من ضوء الشمس.' },
+  { u: 3, k: 'm', q: 'مخلوق حي يتغذى على مخلوقات حية أخرى:', o: ['المستهلك', 'المنتج', 'المحلل', 'الموطن'], x: 'المستهلك يتغذى على مخلوقات حية أخرى، والحيوانات كلها مستهلكات.' },
+  { u: 3, k: 'm', q: 'مخلوقات حية تحلل بقايا النباتات والحيوانات وأجسامها بعد موتها:', o: ['المحللات', 'المنتجات', 'المستهلكات', 'آكلات الأعشاب'], x: 'المحللات، ومنها بعض البكتيريا والديدان، تحلل البقايا وتضيف إلى التربة أملاحًا معدنية.' },
+  { u: 3, k: 'f', q: 'ما دور النباتات الخضراء في النظام البيئي؟', o: ['تصنع الغذاء', 'تحلل بقايا المخلوقات', 'تتغذى على الحيوانات', 'تستهلك الغذاء فقط'], x: 'النباتات الخضراء منتجات تصنع الغذاء، فهي أول السلسلة الغذائية.' },
+  { u: 3, k: 'f', q: 'جميع الحيوانات من المستهلكات.', tf: 1, x: 'الحيوانات لا تصنع غذاءها، بل تتغذى على مخلوقات أخرى؛ فهي كلها مستهلكات.' },
+  { u: 3, k: 'p', q: 'أي هذه من المحللات؟', o: ['pic:🪱', 'pic:🦅', 'pic:🌿', 'pic:🐇'], x: 'ديدان الأرض 🪱 من المحللات.' },
+  { u: 3, k: 'p', q: 'في السلسلة الغذائية في الصورة، أي مخلوق هو المنتج؟', pic: 'svg:chain', g: 'chain', o: ['النبات', 'اليرقة', 'الطائر', 'لا يوجد منتج'], x: 'النبات يصنع غذاءه بنفسه، فهو المنتج وأول السلسلة.' },
+  { u: 3, k: 'p', q: 'في السلسلة الغذائية في الصورة، ماذا يأكل الطائر؟', pic: 'svg:chain', g: 'chain', o: ['اليرقة', 'النبات', 'التربة', 'لا يأكل شيئًا'], x: 'السهم يبين من يُؤكل ومن يأكل: النبات تأكله اليرقة، واليرقة يأكلها الطائر.' },
+  { u: 3, k: 't', q: 'في السلسلة: الأعشاب ← الجراد ← العصافير ← القطة. ماذا يحدث للجراد إذا اختفت العصافير؟', g: 'landchain', o: ['يزداد عدده', 'يقل عدده', 'يختفي تمامًا', 'يصبح من المنتجات'], x: 'يزداد عدد الجراد؛ لأن العصافير التي تأكله اختفت.' },
+  { u: 3, k: 't', q: 'في السلسلة: الأعشاب ← الجراد ← العصافير ← القطة. ماذا يحدث للقطة إذا اختفت العصافير؟', g: 'landchain', o: ['لا تجد العصافير لتأكلها', 'يزداد غذاؤها', 'تصبح من المنتجات', 'يزداد عددها كثيرًا'], x: 'القطة تأكل العصافير؛ فإذا اختفت لم تجد غذاءها، فتبحث عن غذاء آخر.' },
+  { u: 3, k: 't', q: 'ماذا يحدث لجسم القط عندما يموت؟', o: ['تحلله المحللات في التربة', 'يبقى كما هو دائمًا لا يتغير', 'يتحول إلى نبات أخضر صغير', 'يتبخر في الهواء مثل الماء'], x: 'تحلله المحللات، فيصير جزءًا من التربة، ويضيف إليها أملاحًا معدنية.' },
+  { u: 3, k: 's', q: 'وضعت قطع تفاح في كيس مغلق، في مكان دافئ ومظلم أسبوعًا. لماذا تعفنت؟', pic: '🍎', o: ['لأن محللات صغيرة جدًّا تتغذى عليها', 'لأن ضوء الشمس دخل إلى الكيس فأحرقها', 'لأن البرد الشديد أصابها في الكيس', 'لأن الهواء خرج منها، فصغرت وجفت'], x: 'تتعفن قطع التفاح وتتحلل؛ لأن محللات صغيرة جدًّا تتغذى عليها.' },
+  { u: 3, k: 'm', q: 'عدد من السلاسل الغذائية المتشابكة يسمى:', o: ['الشبكة الغذائية', 'السلسلة الغذائية', 'النظام البيئي', 'الموطن'], x: 'الشبكة الغذائية عدد من السلاسل الغذائية المتشابكة.' },
+  { u: 3, k: 'p', q: 'في الشبكة الغذائية في الصورة، ماذا يأكل الثعلب؟', pic: 'svg:web', g: 'web', o: ['الأرنب والفأر', 'العشب فقط', 'اليرقة والطائر', 'الطائر فقط'], x: 'السهمان من الأرنب والفأر يتجهان إلى الثعلب؛ فهو يأكلهما.' },
+  { u: 3, k: 'p', q: 'في الشبكة الغذائية في الصورة، أي مخلوق هو المنتج؟', pic: 'svg:web', g: 'web', o: ['العشب', 'الأرنب', 'الثعلب', 'الطائر'], x: 'العشب يصنع غذاءه بنفسه، فهو المنتج، والحيوانات كلها مستهلكات.' },
+  { u: 3, k: 'p', q: 'في الشبكة الغذائية في الصورة، أي حيوان يأكله الثعلب والطائر كلاهما؟', pic: 'svg:web', g: 'web', o: ['الفأر', 'الأرنب', 'اليرقة', 'العشب'], x: 'يتجه سهم من الفأر إلى الثعلب، وسهم آخر إلى الطائر.' },
+  { u: 3, k: 'f', q: 'في البركة: الطحالب ← سمكة صغيرة ← سمكة كبيرة ← مالك الحزين. ما المنتج في هذه السلسلة؟', pic: 'svg:heron', o: ['الطحالب', 'السمكة الصغيرة', 'السمكة الكبيرة', 'مالك الحزين'], x: 'الطحالب تصنع غذاءها من ضوء الشمس، فهي المنتج.' },
+  { u: 3, k: 't', q: 'كيف يمكن لمالك الحزين أن يعيش إذا اختفت الضفادع من البركة؟', pic: 'svg:heron', o: ['يأكل غذاءً آخر في الشبكة، مثل الأسماك', 'يصنع غذاءه بنفسه من ضوء الشمس والماء', 'يأكل الصخور والرمل في قاع البركة', 'لا يحتاج إلى غذاء؛ لأنه يشرب ماء البركة'], x: 'معظم الحيوانات تتغذى على أنواع كثيرة؛ فيأكل مالك الحزين الأسماك والحشرات.' },
+  { u: 3, k: 'm', q: 'الحيوانات التي تعتمد في غذائها على النباتات بشكل رئيس تسمى:', o: ['آكلات الأعشاب', 'آكلات اللحوم', 'الحيوانات القارتة', 'المحللات'], x: 'آكلات الأعشاب تعتمد على النباتات، مثل الجراد.' },
+  { u: 3, k: 'p', q: 'أي هذه الحيوانات من آكلات اللحوم؟', o: ['pic:🦅', 'pic:🦗', 'pic:🐇', 'pic:🐄'], x: 'النسر 🦅 يأكل الحيوانات، أما الجراد والأرنب والبقرة فآكلات أعشاب.' },
+  { u: 3, k: 'm', q: 'الحيوان الذي يأكل الحيوانات والنباتات معًا، مثل السلحفاة، يسمى:', o: ['قارتًا', 'آكل أعشاب', 'آكل لحوم', 'منتجًا'], x: 'الحيوانات القارتة تأكل حيوانات ونباتات، مثل السلحفاة.' },
+  { u: 3, k: 'f', q: 'الإنسان قارت، أي مزدوج التغذية؛ فهو يأكل اللحوم والنباتات.', tf: 1, x: 'الإنسان يأكل اللحوم والنباتات؛ فهو قارت.' },
+  { u: 3, k: 'm', q: 'الحيوان الذي يصطاد حيوانات أخرى ويأكلها يسمى:', o: ['مفترسًا', 'فريسة', 'منتجًا', 'محللًا'], x: 'المفترس يصطاد حيوانات أخرى ويأكلها، والحيوان الذي يُصطاد يسمى فريسة.' },
+  { u: 3, k: 's', q: 'من أين يحصل الثعبان على الطاقة؟', tb: 'grass', o: ['من فأر الحقل', 'من العشب الأخضر', 'من النسر', 'من التربة والصخور'], x: 'في الجدول: يحصل الثعبان على الطاقة من فأر الحقل.' },
+  { u: 3, k: 's', q: 'أي مخلوق في الجدول هو المنتج؟', tb: 'grass', o: ['العشب', 'فأر الحقل', 'الثعبان', 'النسر'], x: 'العشب يحصل على الطاقة من الشمس، ويصنع غذاءه بنفسه؛ فهو المنتج.' },
+  { u: 3, k: 's', q: 'ما آخر مخلوق في هذه السلسلة الغذائية؟', tb: 'grass', o: ['النسر', 'العشب', 'فأر الحقل', 'الثعبان'], x: 'السلسلة: العشب، ثم فأر الحقل، ثم الثعبان، ثم النسر.' },
+  { u: 3, k: 'm', q: 'تركيب أو سلوك يمكّن المخلوق الحي من البقاء حيًّا في البيئة:', o: ['التكيف', 'التنافس', 'التلوث', 'التحول'], x: 'التكيف تركيب أو سلوك يساعد المخلوق الحي على البقاء في بيئته.' },
+  { u: 3, k: 'f', q: 'ما فائدة خف الجمل؟', pic: '🐪', g: 'camel', o: ['يسير به فوق الرمال دون أن يغوص فيها', 'يخزن فيه الدهون والماء للرحلة', 'يمسك به النباتات الشوكية ليأكلها', 'يركل به أعداءه ليحمي نفسه منهم'], x: 'خف الجمل يساعده على السير فوق الرمال دون أن يغوص فيها، أو يشعر بحرارتها.' },
+  { u: 3, k: 'f', q: 'ماذا يخزن الجمل في سنامه؟', pic: '🐪', g: 'camel', o: ['الدهون', 'الماء', 'الرمل', 'الهواء'], x: 'يخزن الجمل في سنامه الدهون؛ لتساعده على البقاء فترة طويلة من دون غذاء.' },
+  { u: 3, k: 'f', q: 'ما فائدة شفة الجمل المشقوقة؟', pic: '🐪', g: 'camel', o: ['تساعده على أكل النباتات الشوكية', 'تساعده على السير فوق الرمال', 'تخزّن الماء', 'تحميه من البرد'], x: 'شفة الجمل المشقوقة تساعده على أكل النباتات الشوكية.' },
+  { u: 3, k: 'f', q: 'ما فائدة المخالب الحادة للذئب والأسد؟', pic: '🦁', o: ['تمكّنهما من الصيد', 'تساعدهما على السباحة', 'تحميهما من البرد', 'تساعدهما على مضغ الأعشاب'], x: 'للذئب والأسد مخالب حادة تمكنهما من الصيد.' },
+  { u: 3, k: 'p', q: 'ما فائدة الأشواك التي تغطي جسم القنفذ؟', pic: '🦔', o: ['تحميه من أعدائه المفترسين', 'تساعده على السباحة في الماء', 'تخزن له الماء والغذاء', 'تساعده على الحفر في الصخور'], x: 'يغطي جسم القنفذ أشواك حادة؛ ليحمي نفسه من أعدائه.' },
+  { u: 3, k: 'f', q: 'الحصان له أضراس تمكّنه من:', pic: '🐎', o: ['مضغ الطعام', 'صيد الحيوانات', 'التخفي', 'الطيران'], x: 'للحصان أضراس تمكنه من مضغ الطعام.' },
+  { u: 3, k: 'm', q: 'يتخذ الثعبان لون البيئة التي يعيش فيها. ماذا يسمى هذا التكيف؟', pic: '🐍', o: ['التخفي', 'الهجرة', 'النشاط الليلي', 'التلقيح'], x: 'التخفي تكيف يندمج به المخلوق الحي في البيئة، فيتخفى من أعدائه.' },
+  { u: 3, k: 't', q: 'كيف تساعد ألوان أجسام بعض المخلوقات الحية على حمايتها؟', o: ['تخفيها، فيصعب على أعدائها رؤيتها', 'تجعلها أسرع في الهرب من أعدائها', 'تجذب أعداءها إليها من بعيد', 'تساعدها على صنع غذائها من الضوء'], x: 'الألوان تساعدها على التخفي والاندماج في بيئتها.' },
+  { u: 3, k: 's', q: 'وزعت دوائر صفراء وبنية على ورقة صفراء، فجمع زميلي الدوائر البنية أكثر. لماذا؟', o: ['لأن الصفراء متخفية في الورقة الصفراء', 'لأن الدوائر البنية أصغر وأخف من الصفراء', 'لأن الدوائر الصفراء أثقل، فيصعب رفعها', 'لأن زميلي يحب اللون البني أكثر من الأصفر'], x: 'الدوائر الصفراء متخفية في الورقة الصفراء؛ وكذلك يحمي التخفي الحيوان من أعدائه.' },
+  { u: 3, k: 'p', q: 'ما التكيف الذي يساعد الصبار على العيش في الصحراء؟', pic: '🌵', o: ['ساق سميكة مغطاة بطبقة شمعية', 'أوراق كبيرة رقيقة', 'جذور قصيرة في مكان واحد', 'أزهار كبيرة كثيرة'], x: 'ساق الصبار السميكة تخزن الماء، وطبقتها الشمعية تمنع تبخره.' },
+  { u: 3, k: 'f', q: 'أي مما يأتي لا يدل على تكيفات النباتات الصحراوية؟', o: ['الأوراق الكبيرة الرقيقة', 'الساق السميكة التي تخزّن الماء', 'الجذور الطويلة العميقة', 'الأشواك'], x: 'نباتات الصحراء أوراقها صغيرة أو أشواك تفقد قليلًا من الماء، لا كبيرة رقيقة.' },
+  { u: 3, k: 'f', q: 'لماذا تمتد جذور الصبار قريبة من سطح الأرض على مساحة كبيرة؟', pic: '🌵', o: ['لتمتص أكبر كمية ممكنة من ماء المطر', 'لتخزن الدهون والغذاء تحت الرمل', 'لتصنع الغذاء بمساعدة ضوء الشمس', 'لتجذب الحشرات التي تنقل حبوب اللقاح'], x: 'جذور الصبار سطحية ممتدة؛ لتمتص أكبر كمية ممكنة من ماء المطر.' },
+  { u: 3, k: 'f', q: 'لماذا تنمو جذور شجرة الطلح عميقًا تحت الأرض؟', o: ['لتصل إلى الماء', 'لتختبئ من الشمس', 'لتصنع الغذاء', 'لتجذب النحل'], x: 'جذور الطلح طويلة تنمو عميقًا تحت الأرض، حيث يمكن العثور على الماء.' },
+  { u: 3, k: 's', q: 'لففت منشفة مبللة بورق مشمع، وتركت منشفة مبللة أخرى مكشوفة في الشمس. ماذا ألاحظ آخر اليوم؟', o: ['تبقى الملفوفة رطبة، وتجف المكشوفة', 'تجف المنشفتان', 'تبقى المنشفتان رطبتين', 'تجف الملفوفة، وتبقى المكشوفة رطبة'], x: 'الورق المشمع يمثل الطبقة الشمعية التي تحفظ الماء في نباتات الصحراء.' },
+  { u: 3, k: 'm', q: 'سلوك ينام فيه المخلوق الحي في النهار، وينشط ليلًا عندما يصبح الجو باردًا:', o: ['النشاط الليلي', 'البيات الشتوي', 'الهجرة', 'التخفي'], x: 'كثير من حيوانات الصحراء، ومنها الثعابين والذئاب، نشاطها ليلي.' },
+  { u: 3, k: 'p', q: 'أي هذه الحيوانات ينشط ليلًا بحثًا عن الغذاء؟', o: ['pic:🦇', 'pic:🐝', 'pic:🦋', 'pic:🐔'], x: 'الخفاش 🦇 ينشط ليلًا بحثًا عن الغذاء.' },
+  { u: 3, k: 'f', q: 'كيف تساعد الآذان الكبيرة الأرنب البري في الصحراء؟', pic: '🐇', o: ['تساعد على بقاء جسمه باردًا', 'تساعده على الطيران فوق الرمال', 'تخزن له الماء والدهون', 'تساعده على السباحة في الواحات'], x: 'عندما يتدفق دمه الحار في أذنيه الكبيرتين يفقد جزءًا من حرارته.' },
+  { u: 3, k: 'f', q: 'كيف يفيد اللون الفاتح الحيوانات الصحراوية؟', o: ['يمنع امتصاص كمية كبيرة من الحرارة', 'يجعلها أثقل وزنًا وأبطأ حركة', 'يساعدها على السباحة في الواحات', 'يجذب أعداءها إليها من بعيد'], x: 'اللون الفاتح يمنع الحيوان من امتصاص كمية كبيرة من الحرارة.' },
+  { u: 3, k: 't', q: 'ما التكيفات التي تساعد الضب على العيش في الصحراء؟', pic: '🦎', o: ['لونه كلون الرمال، ويحتمي في جحر', 'له زعانف قوية يسبح بها في الماء', 'له فرو أبيض كثيف يحميه من البرد', 'له جناحان يطير بهما ليلًا'], x: 'لون الضب يشبه لون الرمال فيتخفى، ويحفر جحرًا يحتمي فيه من الحرارة.' },
+  { u: 3, k: 't', q: 'هل يستطيع الجمل أن يعيش بسهولة في المناطق الباردة جدًّا؟', pic: '🐪', o: ['لا؛ فتكيفاته تناسب الصحراء الحارة الجافة', 'نعم؛ فسنامه الكبير يدفئه في البرد', 'نعم؛ فهو يحب البرد ويحتمله بسهولة', 'نعم؛ فخفه العريض يمشي على الثلج'], x: 'تكيفات الجمل تناسب الصحراء الحارة الجافة، ولا تناسب البرد الشديد.' },
+  { u: 3, k: 'f', q: 'لماذا لبعض الأعشاب البحرية أكياس هوائية؟', pic: 'svg:algae', o: ['لتطفو قرب السطح، فيصلها ضوء الشمس', 'لتغوص إلى القاع المظلم، وتختبئ فيه', 'لتخيف الأسماك التي تقترب منها', 'لتخزن فيها الملح والماء العذب'], x: 'الأكياس الهوائية تساعدها على الطفو، فتحصل على ضوء الشمس وتصنع غذاءها.' },
+  { u: 3, k: 'f', q: 'بماذا يتحرك الدلفين في الماء؟', pic: '🐬', o: ['بالزعانف والذيل', 'بالأرجل والأصابع', 'بالأجنحة والريش', 'بالمخالب والأظافر'], x: 'معظم الحيوانات البحرية، ومنها الدلفين، تتحرك بالزعانف والذيل.' },
+  { u: 3, k: 'm', q: 'انتقال المخلوق الحي من بيئة إلى أخرى يتوافر فيها ما يحتاج إليه ليعيش:', o: ['الهجرة', 'التخفي', 'التحول', 'النشاط الليلي'], x: 'الهجرة انتقال إلى بيئة أدفأ أو فيها غذاء أكثر، كما تفعل الحيتان والطيور.' },
+  { u: 3, k: 's', q: 'ماذا تستنتج من الجدول؟', tb: 'birds', o: ['تهاجر أعداد كبيرة من الطيور في فصل الشتاء', 'تأتي أعداد كبيرة من الطيور في فصل الشتاء', 'لا تهاجر الطيور أبدًا، فعددها لا يتغير', 'عدد الطيور في الصيف والشتاء متساوٍ'], x: 'كان عدد الطيور ٧٠٠ في الصيف، ثم صار ٦٠ في الشتاء؛ فقد هاجر كثير منها.' },
+  { u: 3, k: 'f', q: 'لماذا تبعث بعض حيوانات الأعماق ضوءًا من بقع على أجسامها؟', pic: 'svg:glowfish', o: ['لتجذب الحيوانات التي تتغذى عليها', 'لتدفئ نفسها في الماء البارد', 'لتصنع غذاءها من الضوء كالنباتات', 'لتنام بهدوء في الظلام'], x: 'الضوء يجذب إليها الحيوانات التي تتغذى عليها.' },
+  { u: 3, k: 's', q: 'غطّيت إصبعي بطبقة من الكريم، فبقيت في الماء المثلج مدة أطول. ماذا يبيّن ذلك؟', pic: '🦭', o: ['الدهون تحفظ دفء الجسم، كدهون الفقمة', 'الدهون تبرد الجسم، فلا يشعر بالحرارة', 'الماء المثلج يصبح دافئًا إذا لمسه الكريم', 'الكريم يذيب الثلج، فيختفي البرد'], x: 'الدهون تحفظ الدفء؛ ولذلك تحمي طبقة الدهون تحت جلد الفقمة جسمها من البرد.' },
+  { u: 3, k: 't', q: 'لماذا لا توجد التكيفات نفسها لجميع الحيوانات؟', o: ['لأن الحيوانات تعيش في بيئات مختلفة', 'لأن الحيوانات كلها متشابهة', 'لأنها لا تحتاج إلى غذاء', 'لأنها تعيش كلها في الماء'], x: 'لكل بيئة ما يناسبها من التكيفات.' },
+  { u: 3, k: 't', q: 'نُقلت سمكة تعيش في مياه عذبة إلى مياه مالحة. ماذا يحدث لها؟', o: ['قد تموت؛ لأن تكيفاتها تناسب المياه العذبة', 'تكبر بسرعة؛ لأن الماء المالح فيه غذاء أكثر', 'تتحول إلى ضفدع، وتخرج لتعيش على اليابسة', 'تعيش أفضل من قبل؛ لأن البحر أوسع من النهر'], x: 'تكيفات السمكة تناسب المياه العذبة، ولا تناسب المياه المالحة.' },
+  { u: 3, k: 't', q: 'نُقل نبات يعيش في القطب الشمالي إلى الصحراء. ماذا يحدث له؟', o: ['قد يذبل ويموت؛ لأن تكيفاته تناسب البرد', 'ينمو أسرع؛ لأن الشمس في الصحراء قوية', 'تكثر أزهاره؛ لأن الحرارة تساعده على التكاثر', 'يتحول إلى صبار؛ ليخزن الماء في ساقه'], x: 'تكيفاته تناسب البرد، ولا تساعده على تحمل الحرارة وقلة الماء.' },
+
+  // ---------- الفصل الرابع: التغيرات في النظام البيئي ----------
+  { u: 4, k: 'f', q: 'كيف يغيّر العنكبوت بيئته؟', pic: '🕷️|🕸️', o: ['ينسج شباكه ليصطاد الحشرات', 'يبني عشًّا لصغاره', 'يحفر نفقًا في الصخر', 'يزرع البذور'], x: 'المخلوقات الحية تغير بيئاتها لتلبي حاجاتها؛ فالعنكبوت ينسج شباكه ليصطاد الحشرات.' },
+  { u: 4, k: 'f', q: 'ماذا تفعل البكتيريا والفطريات بأوراق الأشجار الميتة؟', pic: '🍄|🍂', o: ['تحللها إلى أملاح تضاف إلى التربة', 'تصنع منها الغذاء بالبناء الضوئي', 'تحولها إلى صخور صلبة مع الوقت', 'تحميها من التحلل، فتبقى كما هي'], x: 'تحولها إلى أملاح معدنية، فتشكل سمادًا يستعمله النبات في نموه.' },
+  { u: 4, k: 's', q: 'وضعت ديدان الأرض في وعاء فيه تربة وأوراق أشجار. ماذا ألاحظ بعد أيام؟', pic: '🪱', o: ['تختفي الأوراق، وتظهر أنفاق في التربة', 'تتحول الديدان إلى فراشات ملونة تطير', 'تزداد الأوراق، وتصبح خضراء من جديد', 'لا يتغير شيء في التربة ولا في الأوراق'], x: 'الديدان تغير بيئتها: تتغذى على الأوراق، وتحفر أنفاقًا في التربة.' },
+  { u: 4, k: 'm', q: 'مصادر مختلفة تساعد المخلوقات الحية على البقاء حية، مثل الغذاء والماء والمأوى:', o: ['الموارد', 'الكوارث', 'الملوثات', 'النفايات'], x: 'الموارد: الغذاء، والماء، والهواء، والمكان، وضوء الشمس، والمأوى.' },
+  { u: 4, k: 'm', q: 'استخدام أكثر من مخلوق حي للمورد نفسه في الوقت نفسه:', o: ['التنافس', 'التدوير', 'التلوث', 'الترشيد'], x: 'بعض الموارد محدودة؛ لذلك تتنافس المخلوقات الحية للحصول عليها.' },
+  { u: 4, k: 'f', q: 'على أي شيء تتنافس النباتات؟', o: ['الماء والضوء والمكان', 'اللحوم والعظام', 'الأعشاش والجحور والكهوف', 'الفرو والريش'], x: 'تتنافس النباتات على الماء والضوء والمكان، والحيوانات على الغذاء والماء.' },
+  { u: 4, k: 't', q: 'لماذا تموت بعض النباتات الصغيرة تحت الأشجار الكبيرة؟', o: ['لأن الأشجار تحجب عنها الضوء', 'لأن الأشجار تعطيها ماءً كثيرًا', 'لأن الحيوانات تحميها', 'لأن التربة تحتها حارة'], x: 'تمنع الأشجار وصول الضوء إلى النباتات الصغيرة؛ فتموت إذا حُجب عنها الضوء.' },
+  { u: 4, k: 't', q: 'كيف تتغير الغابة إذا سقطت شجرة كبيرة؟', o: ['يصل الضوء إلى النباتات الصغيرة فتنمو', 'تموت كل النباتات الصغيرة تحتها', 'تتوقف المحللات عن عملها في الغابة', 'لا يتغير شيء؛ لأن الغابة كبيرة'], x: 'يصل الضوء إلى النباتات الصغيرة، وتفقد بعض الحيوانات مأواها، وتحلل المحللات الشجرة.' },
+  { u: 4, k: 't', q: 'أي الحيوانات الآتية لا يتنافس مع الزرافة على الغذاء؟', pic: '🦒', o: ['الأسد', 'الحمار الوحشي', 'وحيد القرن', 'الفيل'], x: 'الأسد من آكلات اللحوم، أما الزرافة والحمار الوحشي ووحيد القرن والفيل فتأكل النباتات.' },
+  { u: 4, k: 's', q: 'في أي مزرعة تعيش الأبقار أفضل؟', tb: 'farms', o: ['الثانية؛ لأن التنافس على الغذاء فيها أقل', 'الأولى؛ لأن الأبقار فيها أكثر، فتلعب معًا', 'المزرعتان متساويتان؛ لأن مساحتهما واحدة', 'الأولى؛ لأن مساحتها أكبر من مساحة الثانية'], x: 'للمزرعتين المساحة نفسها، وفي الثانية أبقار أقل، فيقل التنافس على الغذاء والمكان.' },
+  { u: 4, k: 'm', q: 'دخول أشياء ضارة في الماء أو الهواء أو التربة يسمى:', o: ['التلوث', 'التدوير', 'التنافس', 'الترسيب'], x: 'التلوث دخول أشياء ضارة في الماء أو الهواء أو التربة.' },
+  { u: 4, k: 'f', q: 'إلقاء النفايات على الشواطئ:', pic: '🗑️', o: ['شكل من أشكال تلوث التربة', 'طريقة لحماية البيئة', 'إعادة استخدام', 'ترشيد'], x: 'إلقاء النفايات على الشواطئ شكل من أشكال تلوث التربة.' },
+  { u: 4, k: 'f', q: 'ماذا يحدث عندما يقطع الإنسان أشجار الغابات؟', pic: '🪓', o: ['تنجرف التربة، وتفقد الحيوانات مواطنها', 'يزداد الأكسجين في الهواء، ويصبح أنقى', 'تكثر الحيوانات؛ لأن المكان يتسع', 'تقل الفيضانات وانجراف التربة'], x: 'قطع الأشجار يزيل مواطن المخلوقات الحية، ويسبب انجراف التربة والفيضانات.' },
+  { u: 4, k: 't', q: 'ماذا يحدث إذا تلوثت مياه الأنهار؟', o: ['قد تموت المخلوقات التي تعيش فيها', 'تزداد الأسماك؛ لأنها تتغذى على النفايات', 'يصبح الماء أنظف وأصفى من قبل', 'تنمو النباتات حوله أسرع وأطول'], x: 'التلوث يضر المخلوقات الحية التي تعيش في الأنهار، وقد يقتلها.' },
+  { u: 4, k: 's', q: 'وضعت بيضة مسلوقة في كأس من الخل يومًا. ماذا حدث لقشرتها؟', pic: '🥚', o: ['صارت طرية وضعيفة', 'صارت أقسى وأسمك', 'صار لونها أسود', 'لم يتغير فيها شيء'], x: 'الخل يمثل التلوث؛ وكذلك يضعف التلوث بيوض الحيوانات التي تعيش قرب الأماكن الملوثة.' },
+  { u: 4, k: 't', q: 'كيف يتأثر الإنسان بالتلوث؟', pic: '🏭', o: ['يتنفس هواءً ملوثًا ويشرب ماءً ملوثًا، فيمرض', 'يصبح أقوى؛ لأن جسمه يتعود على الدخان والغبار', 'لا يتأثر؛ لأن التلوث يضر الحيوانات فقط', 'يتأثر فقط إذا كان يعيش في الصحراء'], x: 'الهواء والماء الملوثان يسببان الأمراض.' },
+  { u: 4, k: 'f', q: 'أحضر الإنسان نباتًا جديدًا إلى بيئة فنما بسرعة كبيرة. ماذا يحدث؟', pic: '🌴', o: ['ينافس نباتاتها على الغذاء والماء', 'يحمي نباتاتها من الحيوانات', 'يقلل التلوث فيها', 'يصبح من المحللات'], x: 'النبات الجديد ينافس نباتات البيئة، كالنبات الذي يتسلق نخيل الدوم في وادي بيش بجازان.' },
+  { u: 4, k: 't', q: 'أُحضر حيوان إلى بيئة جديدة لا يوجد فيها حيوان يأكله. ماذا يحدث؟', o: ['يتكاثر بسرعة، ويستهلك كثيرًا من مواردها', 'يقل عدده شيئًا فشيئًا حتى ينقرض', 'يتوقف عن التكاثر؛ لأنه لا يخاف من شيء', 'يتحول إلى آكل أعشاب ليجد غذاءه'], x: 'لا يوجد فيها من يأكله، فيتكاثر بسرعة كبيرة، ويستهلك كمية كبيرة من مواردها.' },
+  { u: 4, k: 'f', q: 'أي مما يأتي لا يسبب ضررًا للبيئة؟', o: ['زراعة الأشجار', 'قطع الأشجار', 'إلقاء النفايات على الشاطئ', 'دخان المصانع'], x: 'زراعة الأشجار تغيير مفيد للبيئة، أما الباقي فيضرها.' },
+  { u: 4, k: 'm', q: 'استهلاك أقل كمية من الشيء يسمى:', o: ['الترشيد', 'التدوير', 'إعادة الاستخدام', 'التنافس'], x: 'الترشيد استهلاك أقل كمية من الشيء.' },
+  { u: 4, k: 'm', q: 'صنع منتجات جديدة من مواد قديمة يسمى:', o: ['التدوير', 'الترشيد', 'إعادة الاستخدام', 'التلوث'], x: 'التدوير صنع منتجات جديدة من مواد قديمة.' },
+  { u: 4, k: 'm', q: 'استخدام الشيء أكثر من مرة يسمى:', o: ['إعادة الاستخدام', 'التدوير', 'الترشيد', 'التخلص من النفايات'], x: 'إعادة الاستخدام: استخدام الشيء أكثر من مرة.' },
+  { u: 4, k: 'p', q: 'يوضع هذا الرمز على بعض المنتجات. إلى ماذا يرمز؟', pic: '♻️', o: ['التدوير', 'الترشيد', 'التلوث', 'الطاقة الشمسية'], x: 'الرمز ♻️ يدل على التدوير.' },
+  { u: 4, k: 't', q: 'أغلق صنبور الماء عند الانتهاء من الشرب. أي طريقة لحماية البيئة أتّبع؟', pic: '🚰', o: ['الترشيد', 'التدوير', 'إعادة الاستخدام', 'التشجير'], x: 'الترشيد استهلاك أقل كمية من الماء.' },
+  { u: 4, k: 't', q: 'استعملت علبة عصير فارغة لأزرع فيها نبتة. أي طريقة أتّبع؟', o: ['إعادة الاستخدام', 'التدوير', 'الترشيد', 'التخلص من النفايات'], x: 'استعملت العلبة مرة أخرى؛ وهذه إعادة الاستخدام.' },
+  { u: 4, k: 't', q: 'كيف يحمي تدوير الورق بيئتي؟', o: ['نقطع أشجارًا أقل، وتقل النفايات', 'نقطع أشجارًا أكثر لنصنع ورقًا جديدًا', 'يزداد التلوث، وتكثر النفايات', 'نرمي الورق القديم في البحر بعيدًا'], x: 'تدوير الورق يقلل قطع الأشجار، ويقلل النفايات.' },
+  { u: 4, k: 'f', q: 'باتباع الترشيد والتدوير وإعادة الاستخدام:', o: ['تقل النفايات، ويقل التلوث', 'تزيد النفايات في المدن', 'يزيد التلوث في الهواء والماء', 'تنقرض الحيوانات في المحميات'], x: 'باتباع الطرق الثلاث تقل النفايات، ويقل التلوث.' },
+  { u: 4, k: 'f', q: 'ما فائدة التشجير، أي زراعة الأشجار؟', pic: '🌲', o: ['تنقية الهواء، وحفظ التربة', 'زيادة التلوث في هواء المدن', 'انجراف التربة مع مياه الأمطار', 'تقليل الأكسجين في الهواء'], x: 'الأشجار تنقي الجو، وتزود الحيوانات بالمأوى، وتحافظ جذورها على التربة.' },
+  { u: 4, k: 'm', q: 'كارثة طبيعية تنتج عن الأمطار الغزيرة والعواصف، فيغطي الماء الأرض:', o: ['الفيضان', 'الجفاف', 'الزلزال', 'البركان'], x: 'الفيضان يحدث عندما يغطي الماء الأرض، فتنجرف التربة والنباتات.' },
+  { u: 4, k: 'f', q: 'ماذا يفعل الفيضان بالبيئة؟', pic: '🌊', o: ['يجرف التربة والنباتات ومواطن الحيوانات', 'يجفف البحيرات والأنهار، فتعطش الحيوانات', 'يزيد عدد الأشجار، فتكثر مواطن الحيوانات', 'يمنع نزول المطر مدة طويلة'], x: 'الفيضان يجرف التربة والنباتات، وتفقد الحيوانات مواطنها.' },
+  { u: 4, k: 'm', q: 'ما سبب الجفاف؟', pic: '🥀', o: ['عدم هطول الأمطار فترة طويلة', 'هطول الأمطار الغزيرة أيامًا متتالية', 'حدوث الزلازل في باطن الأرض', 'كثرة النباتات والأشجار الخضراء'], x: 'الجفاف يحدث عند انحباس الأمطار فترة طويلة، فتجف الأنهار والتربة.' },
+  { u: 4, k: 'f', q: 'كيف يمكن أن يؤدي الجفاف إلى الحرائق؟', pic: '🔥', o: ['النباتات الجافة تشتعل بسهولة', 'يكثر المطر، فتنمو أعشاب جديدة', 'تبرد الأرض، فتتشقق الصخور', 'تتحلل الأوراق الخضراء بسرعة'], x: 'إذا تعرضت الأجزاء الجافة من الغابة لصاعقة اشتعلت.' },
+  { u: 4, k: 'f', q: 'الحرائق الطبيعية ضارة دائمًا، ولا تنمو بعدها أي نباتات.', tf: 0, x: 'الحرائق الطبيعية قد تساعد بعض النباتات؛ فيمكن لنباتات جديدة أن تنمو بعد الحريق.' },
+  { u: 4, k: 'p', q: 'ظهرت بقع سوداء على أوراق الورد. ماذا يدل ذلك؟', pic: '🌹', o: ['أن الورد مصاب بمرض', 'أن الورد يحتاج إلى ظل', 'أن الورد يصنع غذاءً أكثر', 'أن الورد سيتكاثر'], x: 'البقع السوداء على أوراق الورد دليل على إصابتها بالمرض، الذي تسببه البكتيريا والفطريات.' },
+  { u: 4, k: 's', q: 'سقيت ثلاثة نباتات متشابهة بكميات مختلفة من الماء. أي نبات ضعف؟', o: ['الذي أخذ ماءً كثيرًا جدًّا كل يوم', 'الذي أخذ قليلًا من الماء كل يوم', 'لم يضعف أي منها', 'ضعفت كلها بالقدر نفسه'], x: 'النبات الذي يأخذ ماءً كثيرًا جدًّا يضعف؛ فالفيضان يضر بعض النباتات.' },
+  { u: 4, k: 'f', q: 'كيف تستجيب الحمر الوحشية والفيلة للجفاف؟', pic: '🦓|🐘', o: ['تهاجر بحثًا عن الماء والأعشاب', 'تدفن نفسها في الطين حتى ينزل المطر', 'تصنع غذاءها بنفسها من ضوء الشمس', 'تنام في أعشاش عالية فوق الأشجار'], x: 'تهاجر الحمر الوحشية والفيلة إلى بيئات جديدة بحثًا عن الماء والأعشاب.' },
+  { u: 4, k: 'f', q: 'كيف تستجيب بعض الضفادع والأسماك للجفاف؟', o: ['تدفن نفسها في الطين، وتنام طويلًا', 'تطير إلى بحيرات بعيدة فيها ماء', 'تبني أعشاشًا عالية فوق الأشجار', 'تأكل أكثر من قبل، وتسبح أسرع'], x: 'تدفن نفسها في الطين، ولا تأكل، وتخرج عندما تصبح بيئاتها رطبة.' },
+  { u: 4, k: 't', q: 'لماذا تتعرض النباتات للموت في الجفاف؟', o: ['لأنها لا تستطيع الانتقال بحثًا عن الماء', 'لأن الجفاف يزيد الماء في التربة', 'لأنها تهاجر إلى أماكن بعيدة فتتعب', 'لأن جذورها تصبح أطول من اللازم'], x: 'الحيوانات قد تهاجر، أما النباتات فلا تستطيع الانتقال.' },
+  { u: 4, k: 't', q: 'في شبكة غذائية تأكل فيها الثعابين الأرانب، ماذا يحدث إذا اختفت الأرانب؟', pic: '🐍|🐇', o: ['يقل غذاء الثعابين', 'يزداد غذاء الثعابين', 'تصبح الثعابين منتجات', 'لا يتغير شيء'], x: 'الأرانب غذاء الثعابين؛ فإذا اختفت قلّ غذاؤها.' },
+  { u: 4, k: 't', q: 'في شبكة فيها أعشاب وجراد وجرذ وثعبان وعقاب، ماذا يحدث إذا اختفى الجرذ؟', o: ['يقل غذاء الثعبان، فيقل غذاء العقاب أيضًا', 'يزداد عدد الثعابين؛ لأن غذاءها يزداد', 'يزداد غذاء العقاب، فيكثر عدده', 'تختفي الأعشاب والجراد من الشبكة كلها'], x: 'الثعبان يأكل الجرذ، والعقاب يأكل الثعبان؛ فالتغير في مخلوق يؤثر في غيره.' },
+  { u: 4, k: 'm', q: 'المخلوقات الحية التي قلّ عدد أفرادها، فأصبحت قريبة من الانقراض:', o: ['المخلوقات المهددة بالانقراض', 'المخلوقات المنقرضة تمامًا', 'المخلوقات المتكيفة مع بيئتها', 'المحللات'], x: 'المخلوقات المهددة بالانقراض قلّ عدد أفرادها كثيرًا.' },
+  { u: 4, k: 'f', q: 'متى يصبح المخلوق الحي مهددًا بالانقراض؟', o: ['عندما يقل عدد أفراده كثيرًا', 'عندما يكثر عدد أفراده في كل مكان', 'عندما يعيش في محمية تمنع صيده', 'عندما يجد غذاءً كثيرًا وماءً وفيرًا'], x: 'يكون المخلوق مهددًا بالانقراض عندما يقلّ عدد أفراد نوعه كثيرًا.' },
+  { u: 4, k: 't', q: 'متى يتعرض المخلوق الحي للانقراض؟', o: ['عندما تتغير بيئته، ولا يستطيع التكيف', 'عندما يكثر غذاؤه ويزداد عدد صغاره', 'عندما يهاجر إلى مكان فيه غذاء أفضل', 'عندما يتكاثر بسرعة في بيئته'], x: 'عندما لا تستطيع المخلوقات الحية الهجرة أو التكيف فإنها تتعرض للانقراض.' },
+  { u: 4, k: 'p', q: 'هذا طائر الحبارى. لماذا هو مهدد بالانقراض؟', pic: 'svg:houbara', g: 'houbara', o: ['بسبب الصيد الجائر وتدهور بيئته', 'لأنه كثير العدد في كل مكان', 'لأنه يعيش في المحميات الآمنة', 'لأنه يجد غذاءً كثيرًا'], x: 'الحبارى وغزال الريم مهددان بالانقراض بسبب الصيد الجائر، وتدهور بيئتهما بالرعي الجائر.' },
+  { u: 4, k: 't', q: 'طائر الحبارى معرض للانقراض. كيف ننقذه؟', pic: 'svg:houbara', g: 'houbara', o: ['نمنع صيده، ونحمي مواطنه في المحميات', 'نصطاده أكثر لنربيه في البيوت', 'نقطع النباتات في مواطنه ليراه الناس', 'نزيد رعي الأغنام في مواطنه'], x: 'نمنع صيده، ونحمي مواطنه في المحميات، ونقلل الرعي الجائر.' },
+  { u: 4, k: 'f', q: 'أين تُحمى الحبارى وغزال الريم في المملكة؟', pic: 'svg:gazelle', o: ['في محمية الملك سلمان الملكية', 'في حدائق المنازل والمدارس', 'قرب المصانع والطرق السريعة', 'في الأسواق وسط المدن الكبيرة'], x: 'تحمى هذه الحيوانات في محمية الملك سلمان بن عبد العزيز الملكية.' },
+  { u: 4, k: 's', q: 'كم عدد النمور العربية في المكانين معًا؟', tb: 'leopards', o: ['١١٨', '٨٢', '١٠٨', '١٨٠'], x: '١٨ + ١٠٠ = ١١٨ نمرًا تقريبًا.' },
+  { u: 4, k: 's', q: 'النمر العربي مهدد بالانقراض. ما الدليل على ذلك من الجدول؟', tb: 'leopards', o: ['عدد أفراده قليل جدًّا', 'يعيش في الصحراء والجبال', 'عدده يزداد كثيرًا', 'يعيش في مكانين'], x: 'يكون المخلوق مهددًا بالانقراض عندما يصبح عدد أفراده قليلًا جدًّا.' },
+  { u: 4, k: 'p', q: 'ما التكيف الذي يساعد هذا الثعلب على العيش في القطب الشمالي المغطى بالثلج؟', pic: '🦊|❄️', o: ['الفرو الأبيض الذي يغطي جسمه', 'أذناه الكبيرتان جدًّا', 'الأشواك على ظهره', 'زعانفه'], x: 'الفرو الأبيض يدفئه، ويخفيه في الثلج الأبيض.' },
+  { u: 4, k: 't', q: 'حدث حريق في غابة. ماذا يحدث لطائر كان يعيش فيها؟', o: ['يفقد موطنه وغذاءه، فيهاجر إلى مكان آخر', 'يجد غذاءً أكثر بعد الحريق، فيبقى فيها', 'يصبح من المحللات، ويتغذى على الرماد', 'لا يتأثر؛ لأن الطيور لا تحتاج إلى الأشجار'], x: 'يفقد موطنه وغذاءه، فيهاجر إلى مكان آخر، وقد يعود بعد أن تنمو النباتات من جديد.' },
+
+  // ---------- الفصل الخامس: الأرض تتغير ----------
+  { u: 5, k: 'm', q: 'الطبقة الخارجية من الأرض تسمى:', o: ['القشرة', 'الستار', 'اللب', 'الصهارة'], x: 'القشرة الأرضية الطبقة الخارجية التي نعيش عليها.' },
+  { u: 5, k: 'f', q: 'تتكون الأرض من ثلاث طبقات، هي:', o: ['القشرة والستار واللب', 'القشرة والصهارة واللابة', 'التربة والرمل والصخور', 'الجبال والبحار والصحارى'], x: 'طبقات الأرض: القشرة في الخارج، ثم الستار تحتها، ثم اللب في المركز.' },
+  { u: 5, k: 'p', q: 'في الصورة، ما الطبقة رقم ١؟', pic: 'svg:earthlab', g: 'earth', o: ['القشرة', 'الستار', 'اللب', 'الصهارة'], x: 'الرقم ١ القشرة الخارجية، و٢ الستار، و٣ اللب في مركز الأرض.' },
+  { u: 5, k: 'p', q: 'في الصورة، ما الطبقة رقم ٣؟', pic: 'svg:earthlab', g: 'earth', o: ['اللب', 'القشرة', 'الستار', 'البركان'], x: 'الرقم ٣ اللب، وهو مركز الأرض.' },
+  { u: 5, k: 'p', q: 'في الصورة، ما الطبقة رقم ٢؟', pic: 'svg:earthlab', g: 'earth', o: ['الستار', 'القشرة', 'اللب', 'التربة'], x: 'الرقم ٢ الستار، وهو الطبقة التي تحت القشرة.' },
+  { u: 5, k: 'm', q: 'حركة فجائية لصخور القشرة الأرضية، تتكسر فيها الصخور وتهتز الأرض:', o: ['الزلزال', 'البركان', 'التجوية', 'التعرية'], x: 'الزلزال حركة فجائية لصخور القشرة الأرضية.' },
+  { u: 5, k: 'f', q: 'ما سبب حدوث الزلازل؟', pic: 'svg:plates', o: ['انزلاق صفائح القشرة الأرضية وتكسّر صخورها', 'هبوب رياح قوية جدًّا على الجبال', 'سقوط أمطار غزيرة مدة طويلة', 'نمو جذور الأشجار الكبيرة في الصخور تحت الأرض'], x: 'تنزلق الصفائح بعضها فوق بعض، فتتكسر أطراف الصخور، وتهتز الأرض.' },
+  { u: 5, k: 'f', q: 'تحدث الزلازل في:', o: ['القشرة الأرضية', 'لب الأرض', 'الهواء فوق الجبال', 'السحب الممطرة'], x: 'الزلزال حركة فجائية لصخور القشرة الأرضية.' },
+  { u: 5, k: 'f', q: 'صفائح القشرة الأرضية لا تتحرك أبدًا.', tf: 0, x: 'تتكون القشرة من صفائح صخرية ضخمة، يبدو أنها لا تتحرك، ولكنها في الحقيقة تتحرك.' },
+  { u: 5, k: 'f', q: 'ماذا يمكن أن تسبب الزلازل القوية؟', pic: '🏚️', o: ['تشقق الطرق، وانهيار المباني', 'زيادة خصوبة التربة في الحقول', 'نمو الأشجار والنباتات بسرعة', 'سقوط المطر والثلج على المدن'], x: 'الزلازل القوية تشقق الطرق، وتهدم الأبنية والجسور.' },
+  { u: 5, k: 'f', q: 'كل الزلازل قوية نشعر بها.', tf: 0, x: 'بعض الزلازل ضعيف لا نشعر به، وبعضها قوي يهدم الأبنية.' },
+  { u: 5, k: 's', q: 'حركت وعاءً فيه رمل وقطع خشبية بقوة، فسقطت القطع وتغير شكل الرمل. ماذا يمثّل هذا النموذج؟', o: ['الزلزال', 'البركان', 'التجوية', 'الترسيب'], x: 'الحركة الفجائية تغير سطح الأرض بسرعة، كما يفعل الزلزال.' },
+  { u: 5, k: 's', q: 'أي منطقة حدث فيها أكبر عدد من الزلازل؟', tb: 'quakes', o: ['جنوب البحر الأحمر وجازان', 'خليج العقبة', 'وسط المملكة', 'شمال البحر الأحمر ووسطه'], x: 'حدث في جنوب البحر الأحمر وجازان ٥٦ زلزالًا، وهو أكبر عدد في الجدول.' },
+  { u: 5, k: 's', q: 'أي منطقة حدث فيها أقل عدد من الزلازل؟', tb: 'quakes', o: ['شمال البحر الأحمر ووسطه', 'خليج العقبة', 'وسط المملكة', 'جنوب البحر الأحمر وجازان'], x: 'حدث في شمال البحر الأحمر ووسطه ٣ زلازل فقط.' },
+  { u: 5, k: 's', q: 'كم زلزالًا حدث في خليج العقبة ووسط المملكة معًا؟', tb: 'quakes', o: ['١٧', '٧', '١٥', '٦١'], x: '٥ + ١٢ = ١٧ زلزالًا.' },
+  { u: 5, k: 'm', q: 'الصخور المنصهرة في باطن الأرض تسمى:', o: ['الصهارة', 'اللابة', 'الرماد', 'الرسوبيات'], x: 'الصهارة صخور منصهرة في الستار والقشرة، فإذا وصلت إلى السطح سميت اللابة.' },
+  { u: 5, k: 'm', q: 'فتحة في القشرة الأرضية تندفع منها الصهارة:', o: ['البركان', 'الزلزال', 'الكهف', 'الوادي'], x: 'البركان فتحة في القشرة الأرضية تندفع منها الصهارة.' },
+  { u: 5, k: 'm', q: 'الصهارة التي تندفع من البركان وتصل إلى سطح الأرض تسمى:', o: ['اللابة', 'الرسوبيات', 'الدبال', 'الخث'], x: 'اللابة هي الصهارة التي تصل إلى سطح الأرض.' },
+  { u: 5, k: 'p', q: 'إلى ماذا يشير السهم في الصورة؟', pic: 'svg:volclab', o: ['اللابة', 'الصهارة في باطن الأرض', 'الرماد', 'الثلج'], x: 'السهم يشير إلى اللابة: الصهارة التي خرجت من البركان وتسيل على سطح الأرض.' },
+  { u: 5, k: 'f', q: 'ماذا يصاحب تدفق اللابة من البركان؟', pic: '🌋', o: ['خروج قطع من الصخور والغازات والرماد', 'سقوط الثلج والبرد على قمة الجبل', 'نمو النباتات والأشجار حوله بسرعة', 'هبوب رياح باردة تطفئ اللابة'], x: 'يصاحب تدفق اللابة خروج قطع من الصخور والغازات والرماد.' },
+  { u: 5, k: 'f', q: 'كيف يتكون الجبل البركاني؟', o: ['تتصلب اللابة طبقة فوق طبقة', 'تنقل الرياح الرمل، فيتجمع فوق بعضه', 'تنمو الأشجار بعضها فوق بعض', 'تتجمع الثلوج فوقه، ثم تتجمد صخورًا'], x: 'تتدفق اللابة، ثم تتصلب، لتكوّن جبلًا بركانيًّا يكبر شيئًا فشيئًا.' },
+  { u: 5, k: 'f', q: 'كم بركانًا غير نشط في المملكة العربية السعودية؟', o: ['أكثر من ٤٠٠ بركان', 'بركان واحد', 'عشرة براكين', 'لا يوجد فيها براكين'], x: 'في المملكة أكثر من ٤٠٠ بركان غير نشط، منها بركان جبل القدر في حرة خيبر.' },
+  { u: 5, k: 'f', q: 'جميع البراكين نشطة دائمًا.', tf: 0, x: 'ليست جميع البراكين نشطة دائمًا؛ ففي المملكة أكثر من ٤٠٠ بركان غير نشط.' },
+  { u: 5, k: 's', q: 'في نموذج البركان، يخرج معجون الأسنان من ثقب في الورق. ماذا يمثّل المعجون؟', o: ['الصهارة', 'الماء', 'الرياح', 'التربة'], x: 'يخرج المعجون من الثقب كما تخرج الصهارة من فتحة البركان.' },
+  { u: 5, k: 't', q: 'فيمَ تتشابه الزلازل والبراكين؟', o: ['كلاهما يحدث فجأة، ويغير سطح الأرض بسرعة', 'كلاهما يحدث ببطء شديد، مثل التعرية', 'كلاهما يحدث في الهواء فوق الجبال', 'كلاهما يحدث بسبب الأمطار الغزيرة'], x: 'كلاهما يحدث فجأة، ويغير سطح الأرض بسرعة، وقد يسبب أضرارًا كبيرة.' },
+  { u: 5, k: 'f', q: 'أي العمليات الآتية سريعة؟', o: ['انفجار البراكين', 'التجوية', 'التعرية', 'تكوّن التربة'], x: 'البراكين والزلازل تغير الأرض فجأة، أما التجوية والتعرية وتكوّن التربة فبطيئة.' },
+  { u: 5, k: 'f', q: 'كيف يتجنب سكان منطقة عسير انزلاق التربة؟', pic: '⛰️', o: ['ينحتون السفوح مدرجات، ويزرعون النباتات', 'يقطعون الأشجار عن السفوح كلها', 'يزيلون الجدران والحجارة من الجبال', 'يتركون التربة بلا نباتات ولا جدران'], x: 'ينحتون السفوح على شكل مدرجات، ويزرعون النباتات، ويبنون الجدران.' },
+  { u: 5, k: 'm', q: 'تفتت الصخور إلى أجزاء أصغر يسمى:', o: ['التجوية', 'التعرية', 'الترسيب', 'الزلزال'], x: 'التجوية تفتت الصخور إلى أجزاء أصغر، وتحدث ببطء شديد.' },
+  { u: 5, k: 'm', q: 'أي العمليات الآتية بطيئة؟', o: ['التجوية', 'الفيضان', 'البركان', 'الزلزال'], x: 'التجوية تحدث ببطء شديد، وقد تحتاج إلى ملايين السنين.' },
+  { u: 5, k: 'f', q: 'أي مما يأتي عمليات بطيئة يصعب ملاحظتها؟', o: ['التجوية، التعرية، الترسيب', 'الزلزال، البركان، الفيضان', 'الحريق، الزلزال، البركان', 'البركان، الفيضان، الحريق'], x: 'التجوية والتعرية والترسيب تعمل ببطء شديد.' },
+  { u: 5, k: 'f', q: 'أي مما يأتي يسبب التجوية؟', o: ['تجمّد الماء في شقوق الصخور', 'تكوّن الفحم تحت الأرض', 'تلقيح الأزهار بالنحل', 'هجرة الطيور في الشتاء'], x: 'من أسباب التجوية: المياه الجارية، والرياح، وتغير درجة الحرارة، والمخلوقات الحية.' },
+  { u: 5, k: 'f', q: 'كيف يفتت الماء المتجمد الصخور؟', pic: '🧊|🪨', o: ['يتجمد في شقوق الصخور فيوسّعها', 'يذيب الصخور كما يذوب السكر', 'يحمل الصخور إلى البحر', 'يجعل الصخور تنمو وتكبر'], x: 'يتجمد الماء في الشقوق فيوسعها، ومع تكرار التجمد والانصهار تتفتت الصخور.' },
+  { u: 5, k: 'f', q: 'كيف تفتت الرياح الصخور؟', pic: '💨|🪨', o: ['تحمل حبيبات الرمل، فتحك بها الصخور', 'تدفئ الصخور حتى تذوب وتسيل', 'تبرّد الصخور فتصير أقوى وأصلب', 'تصهر الصخور كما تفعل البراكين'], x: 'الرياح تحمل حبيبات الرمل، فتحك بها الصخور وتفتتها.' },
+  { u: 5, k: 'p', q: 'نمت شجرة في شق صخرة، فقسمتها جزأين. هذا مثال على:', pic: '🌱|🪨', o: ['التجوية بفعل المخلوقات الحية', 'التعرية بفعل المياه الجارية', 'الزلزال في القشرة الأرضية', 'الترسيب في قاع النهر'], x: 'تنمو النباتات في شقوق الصخر فتفككه؛ وهذه تجوية بفعل المخلوقات الحية.' },
+  { u: 5, k: 's', q: 'رججت قطع صخر في الماء مددًا مختلفة. ماذا لاحظت؟', o: ['كلما طال الرج صارت الصخور أنعم وأصغر', 'لم تتغير الصخور أبدًا مهما طال الرج', 'كلما طال الرج صارت الصخور أكبر وأخشن', 'كلما طال الرج صار الماء أصفى وأنظف'], x: 'كلما طال الرج صارت الصخور أنعم وأصغر، وعكر الماء بفتاتها.' },
+  { u: 5, k: 't', q: 'لماذا تتسع الشقوق في الصخور في الأجواء الباردة؟', o: ['لأن الماء يتجمد في الشقوق فيوسعها', 'لأن الصخور تنمو وتكبر في البرد', 'لأن الشمس تصهرها في النهار', 'لأن الرياح تتوقف، فتنكمش الصخور'], x: 'الماء يتجمد في الشقوق فيوسعها، ومع تكرار التجمد والانصهار تتسع أكثر.' },
+  { u: 5, k: 't', q: 'كيف يسهم الإنسان في حدوث التجوية؟', o: ['يكسر الصخور عند بناء الطرق والمباني', 'يبني جدرانًا تحمي الصخور من الرياح', 'يغطي الصخور بالقماش ليحميها من المطر', 'ينظف الجبال من النفايات كل يوم'], x: 'يكسر الإنسان الصخور عند البناء، ويلوث الهواء فيتكون المطر الحمضي.' },
+  { u: 5, k: 'm', q: 'نقل الفتات الصخري الناتج عن عملية التجوية يسمى:', o: ['التعرية', 'التجوية', 'الترسيب', 'الانفجار'], x: 'التعرية نقل الفتات الصخري إلى أماكن أخرى.' },
+  { u: 5, k: 'm', q: 'عملية تجميع لفتات الصخور في أماكن مختلفة تسمى:', o: ['الترسيب', 'التعرية', 'التجوية', 'التلقيح'], x: 'الترسيب تجميع فتات الصخور في أماكن مختلفة.' },
+  { u: 5, k: 'p', q: 'رججت وعاءً فيه رمل وطين وحصى وماء، ثم تركته حتى صفا. أي مادة ترسبت في الأسفل؟', pic: 'svg:jar', o: ['الحصى', 'الرمل', 'الطين', 'الماء'], x: 'تترسب المواد في طبقات: الحصى الثقيل في الأسفل، ثم الرمل، ثم الطين في الأعلى.' },
+  { u: 5, k: 'f', q: 'كيف تتكون الكثبان الرملية في الصحراء؟', pic: '🏜️', o: ['تنقل الرياح حبيبات الرمل، فتترسب', 'تنفجر البراكين، فتخرج منها الرمال', 'تتجمد المياه في الليل، فتصير رملًا', 'تنمو النباتات، فترفع الرمال'], x: 'تنقل الرياح الحبيبات الصغيرة، فتترسب مشكلة الكثبان الرملية.' },
+  { u: 5, k: 'f', q: 'تعمل قوة الجاذبية على:', o: ['نقل الأجزاء الصغيرة إلى أسفل الجبال', 'رفع الصخور إلى قمم الجبال', 'تكوين الصهارة في باطن الأرض', 'تجميد الماء في شقوق الصخور'], x: 'تعمل الجاذبية على نقل الأجزاء الصغيرة إلى أسفل الجبال.' },
+  { u: 5, k: 't', q: 'متى تحدث عملية التعرية بسرعة؟', o: ['عندما تهب رياح قوية، أو تجري سيول سريعة', 'عندما يكون الجو هادئًا بلا رياح ولا مطر', 'عندما تكثر النباتات وتغطي التربة', 'عندما يتوقف المطر أشهرًا طويلة'], x: 'الرياح القوية والسيول السريعة، وقلة النباتات التي تمسك التربة، تسرّع التعرية.' },
+  { u: 5, k: 't', q: 'ماذا يحدث لفتات الصخور في النهر عندما تقل سرعة الماء؟', pic: '🌊', o: ['يترسب في قاع النهر', 'يطير في الهواء', 'يتحول إلى صهارة', 'يذوب تمامًا'], x: 'الماء البطيء لا يستطيع حمل الفتات، فيترسب في قاع النهر.' },
+  { u: 5, k: 'f', q: 'ما الذي يتكون من الغازات التي تنطلق من السيارات والمصانع، فيتساقط مع الأمطار ويفتت الصخور؟', pic: '🏭|🌧️', o: ['الحمض', 'الملح', 'السكر', 'الدبال'], x: 'تتصاعد الغازات إلى الهواء، فينتج عنها حمض يتساقط مع الأمطار، ويفتت الصخور.' },
+  { u: 5, k: 'f', q: 'تجوية الصخور قد تحتاج إلى ملايين السنين.', tf: 1, x: 'أثبتت الهيئة الملكية لمحافظة العلا أن تفتت الصخور قد يستغرق ملايين السنين.' },
+  { u: 5, k: 't', q: 'كيف تعمل التجوية والتعرية معًا على تغيير سطح الأرض؟', o: ['تفتت التجوية الصخور، وتنقل التعرية فتاتها', 'تبني التجوية الجبال، وتهدمها التعرية', 'كلتاهما تصهر الصخور', 'كلتاهما تحدث فجأة'], x: 'تفتت التجوية الصخور، ثم تنقل التعرية فتاتها، فيترسب في أماكن أخرى.' },
+
+  // ---------- الفصل السادس: موارد الأرض ----------
+  { u: 6, k: 'm', q: 'مخلوط من المعادن وفتات الصخور، ويحتوي أيضًا على ماء وهواء ومخلوقات حية:', o: ['التربة', 'الصهارة', 'الخث', 'العنبر'], x: 'التربة مخلوط من المعادن وفتات الصخور، وفيها ماء وهواء ومخلوقات حية.' },
+  { u: 6, k: 'm', q: 'بقايا نباتات وحيوانات متحللة في التربة تسمى:', o: ['الدبال', 'الرمل', 'الحصى', 'اللابة'], x: 'الدبال بقايا نباتات وحيوانات متحللة، ويزيد من خصوبة التربة.' },
+  { u: 6, k: 'f', q: 'ما فائدة الدبال للتربة؟', o: ['يزيد خصوبتها', 'يجعلها صخرية', 'يمنع الماء عنها', 'يقتل النباتات'], x: 'الدبال يزيد خصوبة التربة، فتنمو فيها النباتات جيدًا.' },
+  { u: 6, k: 'f', q: 'كيف تفيد ديدان الأرض والنمل التربة؟', pic: '🪱|🐜', o: ['تفتتها، فيدخل إليها الهواء والماء', 'تجعلها صلبة كالصخر، فلا تنجرف', 'تمنع الماء والهواء من دخولها', 'تأكل حبيباتها كلها، فتختفي التربة'], x: 'تفتت هذه الحيوانات التربة، مما يسمح للهواء والماء بالدخول إليها.' },
+  { u: 6, k: 'f', q: 'كيف تحمي جذور النباتات التربة؟', o: ['تثبّت التربة في مكانها، فتقل تعريتها', 'تفتت التربة حتى تحملها الرياح بعيدًا', 'تحولها إلى رمل ناعم يجرفه الماء', 'تمتص كل مائها، فتجففها تمامًا'], x: 'الجذور تثبت التربة في مكانها، وتقلل من تعريتها.' },
+  { u: 6, k: 'f', q: 'بماذا يبدأ تكوّن التربة؟', o: ['بالتجوية التي تفتت الصخور', 'بانفجار البراكين', 'بسقوط الثلج', 'بنمو الأشجار الكبيرة'], x: 'يبدأ تكون التربة بالتجوية، ثم يختلط الفتات بالمخلوقات المتحللة، فتتكون الطبقات.' },
+  { u: 6, k: 'f', q: 'تحتاج التربة إلى زمن طويل لتتكون؛ فقد يستغرق تكوّن سنتيمتر واحد منها أكثر من ألف سنة.', tf: 1, x: 'ولهذا يحاول الناس منع تعرية التربة، والمحافظة عليها.' },
+  { u: 6, k: 'f', q: 'أي طبقة من طبقات التربة فيها معظم المعادن والدبال؟', o: ['الطبقة السطحية', 'الطبقة تحت السطحية', 'الطبقة الصخرية', 'الطبقات كلها بالقدر نفسه'], x: 'الطبقة السطحية داكنة اللون، وفيها معظم المعادن والدبال.' },
+  { u: 6, k: 'p', q: 'في الصورة، ما الطبقة رقم ٣؟', pic: 'svg:soillab', g: 'soillab', o: ['الطبقة الصخرية', 'الطبقة السطحية', 'الطبقة تحت السطحية', 'طبقة الدبال'], x: 'الرقم ٣ الطبقة الصخرية، وتقع أسفل الطبقتين.' },
+  { u: 6, k: 'p', q: 'في الصورة، ماذا تحتوي الطبقة رقم ١؟', pic: 'svg:soillab', g: 'soillab', o: ['معظم المعادن والدبال', 'الصخور الكبيرة فقط', 'الصهارة', 'الماء فقط'], x: 'الرقم ١ الطبقة السطحية الداكنة، وفيها معظم المعادن والدبال.' },
+  { u: 6, k: 'p', q: 'في الصورة، الطبقة رقم ٢ لونها أفتح من الطبقة ١؛ لأن فيها:', pic: 'svg:soillab', g: 'soillab', o: ['دبالًا أقل', 'دبالًا أكثر', 'صهارة', 'ماءً مالحًا'], x: 'الطبقة تحت السطحية لونها أفتح، وفيها كميات أقل من الدبال.' },
+  { u: 6, k: 'f', q: 'لون التربة البني الغامق أو الأسود يدل على أنها:', o: ['غنية بالدبال', 'أصلها صخور جيرية', 'فيها نسبة عالية من الحديد', 'جافة جدًّا'], x: 'التربة الداكنة غنية بالدبال، فهي أفضل للزراعة.' },
+  { u: 6, k: 'f', q: 'أي تربة أنسب للزراعة؟', pic: 'svg:soils', o: ['تربة ذات لون أسود', 'تربة بيضاء', 'تربة صخرية', 'تربة بلا دبال'], x: 'التربة السوداء أو البنية الغامقة غنية بالدبال، فتنمو فيها النباتات جيدًا.' },
+  { u: 6, k: 'f', q: 'ما سبب اللون الأبيض لبعض أنواع التربة؟', o: ['أن أصلها صخور جيرية', 'أنها غنية بالدبال', 'أنها تحتوي على الحديد', 'أنها مبللة'], x: 'التربة البيضاء أصلها صخور جيرية.' },
+  { u: 6, k: 'f', q: 'التربة الحمراء:', o: ['تحتوي على نسب عالية من الحديد', 'غنية جدًّا بالدبال وبقايا النباتات', 'أصلها صخور جيرية بيضاء', 'تتكون من الثلج المتجمد في الجبال'], x: 'التربة الحمراء تحتوي على نسب عالية من الحديد.' },
+  { u: 6, k: 'm', q: 'يصف حجم حبيبات التربة، والقطع الصخرية المكونة لها:', o: ['نسيج التربة', 'لون التربة', 'خصوبة التربة', 'طبقات التربة'], x: 'نسيج التربة يصف حجم حبيباتها والقطع الصخرية المكونة لها.' },
+  { u: 6, k: 's', q: 'تتفحص فاطمة نسيج التربة بالعدسة المكبرة. ماذا تلاحظ؟', pic: '🔍', o: ['حجم حبيباتها', 'رائحتها', 'وزن الوعاء', 'لون السماء'], x: 'نسيج التربة هو حجم حبيباتها؛ فأصنف التربة من حجم حبيباتها.' },
+  { u: 6, k: 'f', q: 'أي تربة حبيباتها أصغر الحبيبات؟', o: ['التربة الطينية', 'التربة الرملية', 'التربة الغرينية', 'التربة الطفلية'], x: 'حبيبات الطينية أصغر من الغرينية، والغرينية أصغر من الرملية.' },
+  { u: 6, k: 'f', q: 'التربة الطفلية:', o: ['مزيج من الرمل والغرين والطين', 'تربة كلها حصى وصخور كبيرة', 'تربة لا تحتفظ بأي قطرة من الماء', 'تربة بيضاء من الملح فقط'], x: 'التربة الطفلية مزيج من حبيبات الأنواع الثلاثة.' },
+  { u: 6, k: 't', q: 'لماذا تحتفظ التربة الطينية بالماء مدة أطول؟', o: ['لأن حبيباتها صغيرة متقاربة', 'لأن حبيباتها كبيرة متباعدة', 'لأنها حارة وجافة دائمًا', 'لأن لونها أبيض كالملح'], x: 'كلما صغرت الحبيبات تقاربت، فبقي الماء بينها مدة أطول.' },
+  { u: 6, k: 'f', q: 'التربة الرملية تحتفظ بالكثير من الماء.', tf: 0, x: 'التربة الرملية تحتفظ بالقليل من الماء، والطينية تحتفظ بالكثير منه.' },
+  { u: 6, k: 't', q: 'لماذا ينمو كثير من النباتات جيدًا في التربة الطفلية؟', o: ['لأنها ليست رطبة جدًّا، ولا جافة جدًّا', 'لأنها جافة دائمًا، ولا تحتفظ بالماء', 'لأنها صخرية، فيها حصى كبير كثير', 'لأنها مالحة جدًّا، والملح يغذي النبات'], x: 'التربة الطفلية ليست رطبة جدًّا، ولا جافة جدًّا.' },
+  { u: 6, k: 't', q: 'ينمو الصبار جيدًا في الصحراء. ما نوع التربة المناسب لنموه؟', pic: '🌵', o: ['التربة الرملية', 'التربة الطينية', 'التربة الطفلية', 'التربة الغرينية'], x: 'الصبار لا يحتاج إلى ماء كثير، والتربة الرملية لا تحتفظ بالكثير من الماء.' },
+  { u: 6, k: 't', q: 'لاحظت نباتًا لا ينمو جيدًا. ما الحل المناسب؟', o: ['أضيف الدبال والسماد إلى تربته', 'أنقله إلى مكان مظلم بعيد عن الشمس', 'أسقيه ماءً مالحًا كل يوم', 'أقطع جذوره ليصبح أخف'], x: 'قد تكون التربة فقيرة بالدبال؛ فأضيف إليها الدبال والسماد.' },
+  { u: 6, k: 's', q: 'أي تربة جفت أسرع؟', tb: 'soiltime', o: ['الرملية', 'الغرينية', 'الطفلية', 'الطينية'], x: 'جفت التربة الرملية في ٢٠ دقيقة، وهو أقل زمن في الجدول.' },
+  { u: 6, k: 's', q: 'أي تربة احتفظت بالماء أطول مدة؟', tb: 'soiltime', o: ['الطينية', 'الرملية', 'الغرينية', 'الطفلية'], x: 'استغرقت التربة الطينية ٦٠ دقيقة لتجف، وهو أطول زمن.' },
+  { u: 6, k: 's', q: 'كم دقيقة زادت التربة الطينية على التربة الرملية حتى جفت؟', tb: 'soiltime', o: ['٤٠', '٢٠', '٣٠', '٨٠'], x: '٦٠ − ٢٠ = ٤٠ دقيقة.' },
+  { u: 6, k: 's', q: 'صببت ماءً على تربة رملية، وعلى تربة مضغوطة. من أيهما ينزل ماء أكثر؟', o: ['التربة الرملية', 'التربة المضغوطة', 'ينزل الماء نفسه منهما', 'لا ينزل ماء من أي منهما'], x: 'ينزل ماء أكثر من التربة الرملية؛ فالتربة المضغوطة تحتفظ بالماء أكثر.' },
+  { u: 6, k: 's', q: 'في تجربة لمعرفة أي تربة تحتفظ بالماء أكثر، ما الشيء الوحيد الذي أغيّره؟', o: ['نوع التربة', 'كمية الماء', 'حجم الكأس', 'زمن الانتظار'], x: 'أغير متغيرًا واحدًا فقط هو نوع التربة، وأبقي الباقي كما هو.' },
+  { u: 6, k: 's', q: 'لماذا أغيّر متغيرًا واحدًا فقط في التجربة؟', o: ['حتى أعرف سبب تغيّر النتائج', 'لأن التجربة تصبح أسرع', 'حتى لا أحتاج إلى أدوات', 'لأن النتائج لا تتغير أبدًا'], x: 'إذا غيرت شيئًا واحدًا عرفت أنه سبب تغير النتائج.' },
+  { u: 6, k: 'm', q: 'مادة موجودة على الأرض، ضرورية ومفيدة للإنسان والمخلوقات الحية:', o: ['المورد الطبيعي', 'النفايات المنزلية', 'الأحفورة', 'التلوث'], x: 'المورد الطبيعي مادة موجودة على الأرض، ضرورية ومفيدة، مثل التربة والماء.' },
+  { u: 6, k: 'f', q: 'مما ينمو في التربة، ونصنع منه الملابس:', o: ['القطن', 'الخشب', 'النفط', 'الحديد'], x: 'نصنع الملابس من القطن، والأثاث من الخشب، والأدوية من بعض الأعشاب.' },
+  { u: 6, k: 'f', q: 'كيف نحافظ على سلامة التربة؟', o: ['نزرعها، ونحافظ على نظافتها', 'نقطع النباتات منها كلها', 'نرمي النفايات عليها لتغطيها', 'نتركها مكشوفة للرياح والسيول'], x: 'نحافظ على التربة بزراعتها، والمحافظة على نظافتها، وإضافة الأسمدة إليها.' },
+  { u: 6, k: 't', q: 'لماذا يحاول الناس منع تعرية التربة؟', o: ['لأنها تحتاج إلى آلاف السنين لتتكون', 'لأنها تتكون من جديد في يوم واحد', 'لأنها لا تفيد النباتات ولا الحيوانات', 'لأنها تلوث الهواء إذا بقيت مكانها'], x: 'التربة تحتاج إلى زمن طويل لتتكون، ومن دونها لا تنمو النباتات.' },
+  { u: 6, k: 'm', q: 'بقايا أو آثار مخلوقات حية عاشت في الماضي البعيد:', o: ['الأحفورة', 'الدبال', 'الوقود', 'الصهارة'], x: 'الأحفورة بقايا أو آثار مخلوقات حية عاشت في الماضي البعيد.' },
+  { u: 6, k: 'p', q: 'حُفظت هذه الذبابة كما هي ملايين السنين. في أي مادة حُفظت؟', pic: 'svg:amber', o: ['العنبر', 'الزجاج', 'الملح', 'الرمل'], x: 'العنبر صمغ يسيل من الأشجار، ثم يتصلب، فيحفظ ما التصق به.' },
+  { u: 6, k: 'm', q: 'آثار تتركها المخلوقات الحية في مواد لينة مثل الطين، ثم تتصلب:', pic: '👣', o: ['الطبعات', 'القوالب', 'النماذج', 'الرسوبيات'], x: 'الطبعات آثار في مواد لينة تتصلب مع الزمن، وتصير صخورًا.' },
+  { u: 6, k: 'p', q: 'تجويف فارغ في الصخر، له شكل محدد، كالذي في الصورة:', pic: 'svg:mold', g: 'mold', o: ['القالب', 'النموذج', 'الطبعة', 'العنبر'], x: 'القالب تجويف يتكون عندما يزيل الماء صدفة مدفونة، تاركًا مكانها فراغًا بشكلها.' },
+  { u: 6, k: 'p', q: 'أحفورة لها شكل القالب نفسه، تتكون عندما تتجمع المعادن في الفراغ ثم تتصلب:', pic: 'svg:cast', g: 'mold', o: ['النموذج', 'القالب', 'الطبعة', 'العنبر'], x: 'النموذج يتكون عندما تتجمع المعادن الذائبة داخل القالب، ثم تتصلب.' },
+  { u: 6, k: 'f', q: 'كيف حُفظ جسم الماموث كاملًا؟', pic: '🦣', o: ['في الجليد', 'في العنبر', 'في الرمل', 'في البركان'], x: 'حُفظ جسم الماموث كما هو في الجليد.' },
+  { u: 6, k: 'f', q: 'عاش البشر في زمن الديناصورات.', pic: '🦖', tf: 0, x: 'لم يكن هناك بشر عندما انقرضت الديناصورات.' },
+  { u: 6, k: 't', q: 'أي الأحفورتين لها فرصة أكبر لتتشكل؟', o: ['أحفورة صدفة؛ لأن الصدفة صلبة', 'أحفورة دودة؛ لأن جسمها الطري يتحلل ببطء', 'الاثنتان لهما الفرصة نفسها؛ لأنهما مخلوقان', 'لا تتشكل منهما أحافير؛ لأنهما صغيرتان'], x: 'الصدفة صلبة تبقى مدة طويلة، أما جسم الدودة فطري يتحلل بسرعة.' },
+  { u: 6, k: 't', q: 'وُجدت أحافير أسماك في الصحراء. ماذا يدل ذلك؟', pic: '🐟|🏜️', o: ['كانت هذه المنطقة مغمورة بالمياه في الماضي', 'الأسماك تستطيع أن تعيش في الرمال الجافة', 'كانت المنطقة بركانًا كبيرًا في الماضي', 'الأسماك كانت تمشي على اليابسة قديمًا'], x: 'وجود أحافير كائنات بحرية في الصحراء دليل على أن المنطقة كانت بحرًا.' },
+  { u: 6, k: 't', q: 'وُجدت أحفورة جذع شجرة عملاقة في منطقة صحراوية. ماذا يدل ذلك؟', pic: '🪵', o: ['كان المناخ قبل آلاف السنين ممطرًا', 'كانت المنطقة بحرًا', 'الأشجار تنمو بلا ماء', 'كانت المنطقة مغطاة بالجليد'], x: 'الأشجار العملاقة تحتاج إلى ماء كثير؛ فالمناخ كان ممطرًا.' },
+  { u: 6, k: 'f', q: 'بماذا يستفيد العلماء من الأحافير؟', o: ['معرفة عمر الأرض، وكيف تغيرت بيئتها', 'معرفة حالة الطقس في الأسبوع القادم', 'صنع الملابس والأدوات من عظامها', 'زراعة النباتات القديمة في الحدائق'], x: 'استفاد العلماء من الأحافير في تقدير عمر الأرض بملايين السنين، ومعرفة تغيراتها.' },
+  { u: 6, k: 'm', q: 'مادة يتم حرقها للحصول على الطاقة:', pic: '🔥', o: ['الوقود', 'الدبال', 'الأحفورة', 'التربة'], x: 'الوقود يُحرق للتدفئة، وتسيير السيارات والطائرات، وتوليد الكهرباء.' },
+  { u: 6, k: 'f', q: 'أنواع الوقود الأحفوري ثلاثة، هي:', o: ['الفحم الحجري، والنفط، والغاز الطبيعي', 'الشمس، والرياح، والمياه الجارية', 'الخشب، والقطن، والأعشاب الجافة', 'الحديد، والذهب، والنحاس الأحمر'], x: 'الوقود الأحفوري: الفحم الحجري، والنفط، والغاز الطبيعي.' },
+  { u: 6, k: 'm', q: 'أي مما يأتي وقود أحفوري؟', o: ['النفط', 'الرياح', 'الكهرباء', 'المياه الجوفية'], x: 'النفط وقود أحفوري تكوّن من بقايا مخلوقات حية قديمة.' },
+  { u: 6, k: 'f', q: 'لماذا سُمّي الوقود الأحفوري بهذا الاسم؟', o: ['لأنه تكوّن من بقايا مخلوقات حية قديمة', 'لأنه يُستخرج من قاع البحر بالحفر العميق', 'لأنه مورد متجدد، يتكون من جديد كل يوم', 'لأن لونه أسود مثل لون الصخور القديمة'], x: 'تكوّن من بقايا نباتات وحيوانات عاشت قبل ملايين السنين.' },
+  { u: 6, k: 'f', q: 'من أين يتكون الفحم الحجري؟', pic: 'svg:coal', o: ['من نباتات قديمة دُفنت ملايين السنين', 'من الرمل الذي تنقله الرياح', 'من اللابة التي بردت بعد ثوران البركان', 'من الثلج الذي تجمد في الجبال ملايين السنين'], x: 'النباتات الميتة كوّنت الخث، ودُفن تحت الرسوبيات، فتحول ببطء إلى الفحم الحجري.' },
+  { u: 6, k: 'm', q: 'المورد الذي يمكن تعويضه، أو استعماله مرة أخرى بسهولة:', o: ['المورد المتجدد', 'المورد غير المتجدد', 'الوقود الأحفوري', 'الأحفورة'], x: 'المورد المتجدد يمكن تعويضه بسهولة، مثل النباتات والحيوانات والماء والهواء.' },
+  { u: 6, k: 'f', q: 'النباتات والحيوانات موارد:', o: ['متجددة', 'غير متجددة', 'أحفورية', 'لا يمكن تعويضها'], x: 'تنمو نباتات جديدة، وتولد حيوانات جديدة؛ فهي موارد متجددة.' },
+  { u: 6, k: 'f', q: 'أي مما يأتي مورد متجدد؟', o: ['الماء', 'النفط', 'الفحم الحجري', 'الغاز الطبيعي'], x: 'الماء مورد متجدد يجلبه المطر والثلج، أما الوقود الأحفوري فغير متجدد.' },
+  { u: 6, k: 'p', q: 'أي صورة تبيّن موردًا غير متجدد؟', o: ['pic:svg:pump', 'pic:svg:solar', 'pic:svg:wind', 'pic:🌳'], x: 'مضخة النفط تستخرج النفط، وهو مورد غير متجدد، أما الشمس والرياح والأشجار فمتجددة.' },
+  { u: 6, k: 'p', q: 'أي صورة تبيّن موردًا متجددًا للطاقة؟', o: ['pic:svg:wind', 'pic:svg:pump', 'pic:svg:coal', 'pic:🛢️'], x: 'الرياح لا تنفد، فهي مورد متجدد، أما النفط والفحم فغير متجددة.' },
+  { u: 6, k: 't', q: 'لماذا يجب ألّا نسرف في استهلاك الوقود الأحفوري؟', o: ['لأنه مورد غير متجدد قد ينفد', 'لأنه يتجدد في الأرض كل يوم', 'لأنه لا يفيدنا في شيء أبدًا', 'لأنه يأتي من ضوء الشمس مباشرة'], x: 'الوقود الأحفوري يحتاج إلى ملايين السنين ليتكون، فإذا أسرفنا فيه نفد.' },
+  { u: 6, k: 'm', q: 'طاقة نحصل عليها من الشمس:', pic: 'svg:solar', o: ['الطاقة الشمسية', 'طاقة الرياح', 'طاقة جوف الأرض', 'الوقود الحيوي'], x: 'الطاقة الشمسية نحصل عليها من الشمس، وهي متجددة.' },
+  { u: 6, k: 'f', q: 'ما الذي يلتقط ضوء الشمس لتوليد الكهرباء؟', o: ['الخلية الكهروضوئية', 'المصباح الكهربائي', 'مضخة النفط', 'ميزان الحرارة'], x: 'الخلية الكهروضوئية تلتقط ضوء الشمس لتوليد الكهرباء.' },
+  { u: 6, k: 'f', q: 'توليد الكهرباء من بخار الماء الساخن المندفع من جوف الأرض يسمى:', o: ['طاقة جوف الأرض', 'طاقة الرياح', 'الطاقة الشمسية', 'الوقود الأحفوري'], x: 'طاقة جوف الأرض: الكهرباء من بخار الماء الساخن المندفع من جوف الأرض.' },
+  { u: 6, k: 'f', q: 'الطاقة الناتجة عن تحلل النباتات الميتة وفضلات الحيوانات تسمى:', o: ['الوقود الحيوي', 'الفحم الحجري', 'الغاز الطبيعي', 'طاقة المياه'], x: 'الوقود الحيوي ينتج الحرارة والكهرباء من تحلل النباتات الميتة وفضلات الحيوانات.' },
+  { u: 6, k: 's', q: 'أي مورد من موارد الطاقة المتجددة بدأ الإنسان يستعمله أولًا؟', tb: 'energy', o: ['طاقة المياه', 'الطاقة الشمسية', 'الوقود الحيوي', 'طاقة الرياح'], x: 'طاقة المياه سنة ١٨٨٢م، وهي أقدم سنة في الجدول.' },
+  { u: 6, k: 's', q: 'أي مورد من موارد الطاقة المتجددة بدأ الإنسان يستعمله آخرًا؟', tb: 'energy', o: ['الوقود الحيوي', 'طاقة المياه', 'طاقة الرياح', 'طاقة جوف الأرض'], x: 'الوقود الحيوي سنة ١٩٨٥م، وهي أحدث سنة في الجدول.' },
+  { u: 6, k: 't', q: 'يصنع العلماء وقودًا من نبات الذرة. هل هو مورد متجدد؟', pic: '🌽', o: ['نعم؛ لأننا نزرع الذرة من جديد كل عام', 'لا؛ لأنه يحتاج إلى ملايين السنين ليتكون', 'لا؛ لأنه يُصنع من النفط والفحم الحجري', 'لا؛ لأن الذرة لا تنمو مرة أخرى'], x: 'الذرة تُزرع من جديد كل عام، فيمكن تعويضها بسهولة.' },
+  { u: 6, k: 't', q: 'لماذا تعد الشمس والرياح والمياه الجارية موارد طاقة متجددة؟', o: ['لأنها لا تنفد، فيمكن استعمالها مرة بعد مرة', 'لأنها تحتاج إلى ملايين السنين لتتكون', 'لأنها تُستخرج من باطن الأرض', 'لأنها تلوث الهواء'], x: 'الشمس تشرق كل يوم، والرياح تهب، والمياه تجري.' },
+  { u: 6, k: 't', q: 'ما الأماكن المناسبة لتوليد الكهرباء من الرياح؟', pic: 'svg:wind', o: ['الشواطئ وقمم الجبال، حيث تهب رياح قوية', 'داخل الكهوف العميقة تحت الجبال', 'بين المباني العالية المغلقة', 'الأودية العميقة التي لا تصلها الرياح'], x: 'نختار الأماكن التي تهب فيها الرياح بقوة معظم الوقت.' },
+  { u: 6, k: 'f', q: 'أين تقع القرية الشمسية في المملكة؟', pic: 'svg:solar', o: ['في العيينة قرب مدينة الرياض', 'في جزيرة فرسان في البحر الأحمر', 'في مدينة أبها في منطقة عسير', 'في مدينة تبوك شمال المملكة'], x: 'القرية الشمسية بالعيينة القريبة من مدينة الرياض، وتسعى إلى تطوير الطاقة الشمسية.' },
+  { u: 6, k: 'f', q: 'ما الأشياء التي تُستخرج من باطن الأرض ويستفيد منها الإنسان؟', o: ['النفط والغاز والمعادن', 'الهواء النقي وضوء الشمس', 'السحب والأمطار والثلوج', 'الأزهار والثمار والأوراق'], x: 'نستخرج من باطن الأرض النفط والغاز والفحم والمعادن والمياه الجوفية.' },
+  { u: 6, k: 't', q: 'كيف أحافظ على الموارد الطبيعية في حياتي اليومية؟', o: ['أغلق الصنبور، وأطفئ الأنوار التي لا أحتاجها', 'أترك صنبور الماء مفتوحًا وأنا أنظف أسناني', 'أرمي العلب البلاستيكية في الحديقة', 'أشعل الأنوار كلها في النهار المشمس'], x: 'أرشد استهلاك الماء والكهرباء، ولا أرمي النفايات، وأزرع النباتات.' },
+];
+
+/* Drawings of «روبو يشرح العلوم»: Robo the robot teacher (Brian's recorded Arabic voice; the same Robo as in روبو يشرح We Can! 3)
+   and pictures for the terms and steps of the book that have no emoji. */
+const ROBO = cls => `<svg class="robo ${cls || ''}" viewBox="0 0 100 112" aria-hidden="true">
+<line x1="50" y1="9" x2="50" y2="22" stroke="#5b4bdb" stroke-width="4" stroke-linecap="round"/><circle class="ant" cx="50" cy="8" r="6" fill="#ff8a3d"/>
+<rect x="12" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/><rect x="79" y="36" width="9" height="18" rx="4" fill="#5b4bdb"/>
+<rect x="17" y="20" width="66" height="52" rx="20" fill="#d7ecff" stroke="#5b4bdb" stroke-width="3"/>
+<rect x="25" y="29" width="50" height="34" rx="13" fill="#23214a"/>
+<g class="eyes"><ellipse cx="39" cy="43" rx="5" ry="6" fill="#7df9ff"/><ellipse cx="61" cy="43" rx="5" ry="6" fill="#7df9ff"/><circle cx="40.5" cy="41" r="1.8" fill="#fff"/><circle cx="62.5" cy="41" r="1.8" fill="#fff"/></g>
+<circle cx="31" cy="54" r="3" fill="#ff7aa8" opacity=".7"/><circle cx="69" cy="54" r="3" fill="#ff7aa8" opacity=".7"/>
+<rect class="mouth" x="43" y="53" width="14" height="5" rx="2.5" fill="#7df9ff"/>
+<path d="M30 80 16 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/><path d="M70 80 84 94" stroke="#7c6cf2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="14" cy="96" r="6" fill="#5b4bdb"/><circle cx="86" cy="96" r="6" fill="#5b4bdb"/>
+<rect x="27" y="74" width="46" height="32" rx="13" fill="#7c6cf2" stroke="#5b4bdb" stroke-width="3"/>
+<path d="M50 96l-7-7a4.5 4.5 0 0 1 7-5.5a4.5 4.5 0 0 1 7 5.5z" fill="#ffc93c"/>
+</svg>`;
+
+// an arrow for the drawings (food chains and webs): a line and its head
+const ARW = (x1, y1, x2, y2, c = '#ff7043') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 4.4, w = .55, p = s => (x2 - h * Math.cos(a + s * w)).toFixed(1) + ' ' + (y2 - h * Math.sin(a + s * w)).toFixed(1);
+  return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(1)}L${x2} ${y2}L${p(-1)}" stroke="${c}" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
+// an emoji placed in a drawing
+const EMO = (x, y, e, s = 12) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+const BLADE = 'M32 24c-2.4-6-1.6-16 .6-21 2.2 5 2.4 15-.6 21z';
+
+// pictures for terms and steps with no emoji (64-unit boxes); no ids inside, so one may be shown many times on a page
+const ART = {
+  cells: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2f3b52"/><circle cx="32" cy="32" r="26" fill="#eaf8dc"/>
+<g fill="#d4f0b8" stroke="#7cb342" stroke-width="2" stroke-linejoin="round"><rect x="15" y="12" width="16" height="12" rx="3"/><rect x="33" y="12" width="16" height="12" rx="3"/>
+<rect x="7" y="26" width="16" height="12" rx="3"/><rect x="24" y="26" width="16" height="12" rx="3"/><rect x="41" y="26" width="16" height="12" rx="3"/>
+<rect x="15" y="40" width="16" height="12" rx="3"/><rect x="33" y="40" width="16" height="12" rx="3"/></g>
+<g fill="#8e5bd6"><circle cx="23" cy="18" r="2.6"/><circle cx="41" cy="18" r="2.6"/><circle cx="15" cy="32" r="2.6"/><circle cx="32" cy="32" r="2.6"/><circle cx="49" cy="32" r="2.6"/><circle cx="23" cy="46" r="2.6"/><circle cx="41" cy="46" r="2.6"/></g></svg>`,
+  plant: `<svg viewBox="0 0 64 64"><rect x="4" y="44" width="56" height="17" rx="5" fill="#a47551"/>
+<path d="M32 44v12M32 49l-8 7M32 49l8 7M32 46l-11 3M32 46l11 3" stroke="#f3e2c3" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M32 45V18" stroke="#43a047" stroke-width="4" stroke-linecap="round"/>
+<path d="M32 38c-11 1-18-5-19-12 9-1 16 3 19 12z" fill="#66bb6a"/><path d="M32 30c11 1 18-5 19-12-9-1-16 3-19 12z" fill="#66bb6a"/><path d="M32 38 17 27M32 30 47 19" stroke="#2e7d32" stroke-width="1.4"/>
+<g fill="#f48fb1"><circle cx="32" cy="7.5" r="4.5"/><circle cx="26.5" cy="11.5" r="4.5"/><circle cx="37.5" cy="11.5" r="4.5"/><circle cx="28.5" cy="17.5" r="4.5"/><circle cx="35.5" cy="17.5" r="4.5"/></g><circle cx="32" cy="13" r="3.6" fill="#ffd54f"/></svg>`,
+  photo: `<svg viewBox="0 0 64 64"><circle cx="12" cy="12" r="7" fill="#ffc93c"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2 2M17.8 17.8l2 2M4.2 19.8l2-2M17.8 6.2l2-2" stroke="#ffc93c" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M21 21l9 9" stroke="#ffb300" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M24 52C22 34 36 24 58 22c0 22-12 34-34 30z" fill="#4caf50"/><path d="M24 52 52 27M34 43l-2-8M41 37l-1-8M44 34l6 1M38 40l7 1" stroke="#2e7d32" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M24 52v9" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/><path d="M10 59c-3-4-4-6-4-8a4 4 0 0 1 8 0c0 2-1 4-4 8z" fill="#4fb8ff"/><path d="M15 56h6" stroke="#4fb8ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
+<g fill="none" stroke="#4fb8ff" stroke-width="1.8"><circle cx="54" cy="12" r="3"/><circle cx="60" cy="6" r="2.2"/><circle cx="46" cy="9" r="2"/></g></svg>`,
+  seed: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="27" ry="20" fill="#b5713b"/><ellipse cx="32" cy="34" rx="23" ry="16.5" fill="#f6dca6"/><path d="M13 37c0-10 7-16 16-17" stroke="#e2bf7c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M35 49c-8-3-11-11-5-18" stroke="#7cb342" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M30 31c-2-8 4-13 13-13-1 7-6 12-13 13z" fill="#8bc34a"/><path d="M31 31c-8-2-11-8-8-14 7 1 10 8 8 14z" fill="#9ccc65"/></svg>`,
+  flower: `<svg viewBox="0 0 64 64"><path d="M32 63V44" stroke="#43a047" stroke-width="4" stroke-linecap="round"/><path d="M32 55c-6-6-14-5-16-1 5 4 11 4 16 1z" fill="#66bb6a"/>
+<path d="M32 46C14 46 6 28 12 14c9 5 16 16 20 32z" fill="#f8bbd0" stroke="#f06292" stroke-width="1.5"/><path d="M32 46C50 46 58 28 52 14c-9 5-16 16-20 32z" fill="#f8bbd0" stroke="#f06292" stroke-width="1.5"/>
+<path d="M30 42 21 23M34 42 43 23" stroke="#ffb300" stroke-width="1.8"/><ellipse cx="21" cy="20" rx="3" ry="4" fill="#ff9800"/><ellipse cx="43" cy="20" rx="3" ry="4" fill="#ff9800"/>
+<path d="M32 43V19" stroke="#9ccc65" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="16.5" r="4.4" fill="#7cb342"/><ellipse cx="32" cy="42" rx="7" ry="5.5" fill="#aed581"/>
+<g fill="#ffd54f"><circle cx="15" cy="12" r="1.5"/><circle cx="49" cy="10" r="1.5"/><circle cx="25" cy="10" r="1.2"/><circle cx="40" cy="8" r="1.2"/></g></svg>`,
+  peach: `<svg viewBox="0 0 64 64"><path d="M32 13V5" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/><path d="M33 8c6-6 15-5 17-1-5 4-12 5-17 1z" fill="#66bb6a"/>
+<circle cx="32" cy="37" r="25" fill="#ff9e6b"/><path d="M12 30a22 22 0 0 0 16 28" stroke="#ff7043" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+<circle cx="32" cy="37" r="20.5" fill="#ffd9a0"/><ellipse cx="32" cy="38" rx="9" ry="12.5" fill="#a0522d"/><path d="M27 31q5 2 10 0M26 37q6 2 12 0M27 43q5 2 10 0M32 27v22" stroke="#7a3b16" stroke-width="1.4" fill="none"/></svg>`,
+  frogeggs: `<svg viewBox="0 0 64 64"><rect x="2" y="4" width="60" height="56" rx="16" fill="#d4efff"/>
+<g fill="#ffffffd9" stroke="#9fd3ef" stroke-width="1.5"><circle cx="20" cy="18" r="6"/><circle cx="32" cy="15" r="6"/><circle cx="44" cy="19" r="6"/><circle cx="14" cy="31" r="6"/><circle cx="26" cy="29" r="6"/><circle cx="38" cy="30" r="6"/><circle cx="50" cy="32" r="6"/><circle cx="20" cy="43" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="44" cy="44" r="6"/><circle cx="27" cy="53" r="5"/><circle cx="38" cy="53" r="5"/></g>
+<g fill="#26323a"><circle cx="20" cy="18" r="2.3"/><circle cx="32" cy="15" r="2.3"/><circle cx="44" cy="19" r="2.3"/><circle cx="14" cy="31" r="2.3"/><circle cx="26" cy="29" r="2.3"/><circle cx="38" cy="30" r="2.3"/><circle cx="50" cy="32" r="2.3"/><circle cx="20" cy="43" r="2.3"/><circle cx="32" cy="42" r="2.3"/><circle cx="44" cy="44" r="2.3"/><circle cx="27" cy="53" r="2"/><circle cx="38" cy="53" r="2"/></g></svg>`,
+  tadpole: `<svg viewBox="0 0 64 64"><rect x="2" y="6" width="60" height="52" rx="16" fill="#d4efff"/><path d="M30 28c9-5 15 7 28-1-6 10-17 3-28 12z" fill="#4e5d66"/>
+<ellipse cx="22" cy="33" rx="13" ry="10.5" fill="#5b6b75"/><ellipse cx="20" cy="37" rx="7" ry="3.6" fill="#8a9aa3" opacity=".6"/><circle cx="15" cy="30" r="3.4" fill="#fff"/><circle cx="14.4" cy="30.2" r="1.8" fill="#111"/>
+<path d="M11 37q3 2 6 1" stroke="#2c373d" stroke-width="1.4" fill="none" stroke-linecap="round"/><g fill="none" stroke="#9fd3ef" stroke-width="1.5"><circle cx="11" cy="17" r="2.4"/><circle cx="17" cy="13" r="1.6"/></g></svg>`,
+  froglet: `<svg viewBox="0 0 64 64"><path d="M42 42c9-1 15 3 19 11-8-2-13-5-19-6z" fill="#7cb342"/>
+<path d="M17 47c-7 1-10 7-7 11h10M43 47c5 2 6 7 3 10h-8" stroke="#689f38" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="30" cy="40" rx="17" ry="13" fill="#8bc34a"/><ellipse cx="30" cy="45" rx="10" ry="6" fill="#c5e1a5"/><circle cx="21" cy="28" r="6.5" fill="#8bc34a"/><circle cx="39" cy="28" r="6.5" fill="#8bc34a"/>
+<circle cx="21" cy="27" r="3.6" fill="#fff"/><circle cx="39" cy="27" r="3.6" fill="#fff"/><circle cx="21.6" cy="27.4" r="1.9" fill="#111"/><circle cx="39.6" cy="27.4" r="1.9" fill="#111"/>
+<path d="M23 38q7 5 14 0" stroke="#33691e" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M21 52l-3 5M38 52l3 5" stroke="#689f38" stroke-width="4" stroke-linecap="round"/></svg>`,
+  pupa: `<svg viewBox="0 0 64 64"><path d="M4 9h56" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><path d="M46 9c4-7 12-7 14-4-4 4-9 6-14 4z" fill="#66bb6a"/><path d="M32 11v6" stroke="#bdbdbd" stroke-width="2"/>
+<path d="M32 16c10 3 13 15 10 28-2 8-6 14-10 17-4-3-8-9-10-17-3-13 0-25 10-28z" fill="#9ccc65" stroke="#7cb342" stroke-width="1.5"/>
+<path d="M23 29h18M22 35h20M23 41h18M25 47h14M28 53h8" stroke="#7cb342" stroke-width="1.5" stroke-linecap="round"/><g fill="#ffd54f"><circle cx="27" cy="23" r="1.4"/><circle cx="37" cy="23" r="1.4"/><circle cx="32" cy="21" r="1.4"/></g></svg>`,
+  fisheggs: `<svg viewBox="0 0 64 64"><rect x="2" y="4" width="60" height="56" rx="16" fill="#d4efff"/><path d="M2 48c12-4 22 2 32-1s18-3 28 0v3c0 5-4 10-9 10H11c-5 0-9-5-9-10z" fill="#e8d5a3"/>
+<g fill="#ffb74d" stroke="#f57c00" stroke-width="1.2"><circle cx="18" cy="40" r="5.5"/><circle cx="29" cy="38" r="5.5"/><circle cx="40" cy="41" r="5.5"/><circle cx="23" cy="28" r="5.5"/><circle cx="35" cy="27" r="5.5"/><circle cx="46" cy="30" r="5.5"/><circle cx="51" cy="42" r="5.5"/></g>
+<g fill="#fff3e0"><circle cx="16" cy="38" r="1.5"/><circle cx="27" cy="36" r="1.5"/><circle cx="38" cy="39" r="1.5"/><circle cx="21" cy="26" r="1.5"/><circle cx="33" cy="25" r="1.5"/><circle cx="44" cy="28" r="1.5"/><circle cx="49" cy="40" r="1.5"/></g>
+<g fill="#3e2723"><circle cx="19.5" cy="41.5" r="1.3"/><circle cx="30.5" cy="39.5" r="1.3"/><circle cx="41.5" cy="42.5" r="1.3"/><circle cx="24.5" cy="29.5" r="1.3"/><circle cx="36.5" cy="28.5" r="1.3"/><circle cx="47.5" cy="31.5" r="1.3"/><circle cx="52.5" cy="43.5" r="1.3"/></g></svg>`,
+  pond: `<svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="16" fill="#e3f4ff"/><circle cx="14" cy="14" r="6" fill="#ffd54f"/>
+<path d="M1 34h62v13c0 9-7 16-16 16H17C8 63 1 56 1 47z" fill="#9ccc65"/><ellipse cx="32" cy="46" rx="27" ry="12.5" fill="#4fc3f7"/><ellipse cx="34" cy="43" rx="18" ry="5.5" fill="#81d4fa" opacity=".7"/>
+<ellipse cx="18" cy="45" rx="7" ry="3.2" fill="#43a047"/><path d="M18 45l6.5-1.6v3z" fill="#4fc3f7"/><circle cx="16" cy="43.6" r="2" fill="#f48fb1"/>
+<path d="M37 52c4-3 8-3 11 0-3 3-7 3-11 0zM37 52l-4-3v6z" fill="#ff8a65"/>
+<path d="M52 41V20M56 42V24M48 41V25" stroke="#558b2f" stroke-width="2.4" stroke-linecap="round"/><rect x="50.6" y="17" width="2.8" height="8" rx="1.4" fill="#795548"/><rect x="54.6" y="21" width="2.8" height="7" rx="1.4" fill="#795548"/>
+<path d="M28 18q3-3 6 0M36 14q3-3 6 0" stroke="#546e7a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+  chain: `<svg viewBox="0 0 64 64"><path d="M16 60c0-9 9-14 30-13-1 9-11 14-30 13z" fill="#66bb6a"/><path d="M16 60 44 48" stroke="#2e7d32" stroke-width="1.5"/>
+${ARW(32, 46, 32, 39)}
+<g fill="#8bc34a" stroke="#558b2f" stroke-width="1"><circle cx="19" cy="32" r="4"/><circle cx="25" cy="30.5" r="4"/><circle cx="31" cy="32" r="4"/><circle cx="37" cy="30.5" r="4"/></g><circle cx="43.5" cy="30" r="4.8" fill="#689f38"/><circle cx="45" cy="29" r="1.2" fill="#111"/><path d="M44 25.5l1-3M46.5 26l2-2.5" stroke="#33691e" stroke-width="1.2" stroke-linecap="round"/>
+${ARW(32, 24, 32, 17)}
+<path d="M21 9l-6-3 1.5 6.5z" fill="#1e88e5"/><ellipse cx="29" cy="9.5" rx="9" ry="6" fill="#42a5f5"/><circle cx="38" cy="6" r="4.5" fill="#42a5f5"/><circle cx="39.5" cy="5.2" r="1.1" fill="#111"/><path d="M42.2 6l4.6 1.2-4.6 1.4z" fill="#ff9800"/><path d="M23 8.5c3 5 8 6 11 3-3-1-6-3-11-3z" fill="#1e88e5"/></svg>`,
+  web: `<svg viewBox="0 0 64 64">${ARW(27, 50, 15, 41)}${ARW(32, 48, 32, 41)}${ARW(37, 50, 49, 41)}${ARW(29, 28, 19, 16)}${ARW(14, 29, 42, 14)}${ARW(52, 29, 49, 16)}${ARW(48, 30, 22, 15)}
+${EMO(32, 57, '🌾', 15)}${EMO(9, 35, '🐇', 14)}${EMO(32, 35, '🐛', 14)}${EMO(55, 35, '🐁', 14)}${EMO(14, 8, '🐦', 14)}${EMO(50, 8, '🦊', 14)}</svg>`,
+  algae: `<svg viewBox="0 0 64 64"><rect x="1" y="6" width="62" height="56" rx="14" fill="#b3e5fc"/><path d="M3 14c10-3 19 3 29 0s20-3 29 0" stroke="#4fc3f7" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1 54h62c0 4-4 8-8 8H9c-4 0-8-4-8-8z" fill="#d7c39a"/>
+<g fill="none" stroke-linecap="round" stroke-width="4"><path d="M18 56c-6-10 6-18 0-28s4-12 2-14" stroke="#558b2f"/><path d="M34 56c5-9-5-16 1-26s-3-12 0-14" stroke="#689f38"/><path d="M48 56c-4-8 5-14 0-22" stroke="#7cb342"/></g>
+<g fill="#c5e1a5" stroke="#558b2f" stroke-width="1.2"><circle cx="20" cy="16" r="3"/><circle cx="35" cy="17" r="3"/><circle cx="17" cy="31" r="2.5"/><circle cx="37" cy="32" r="2.5"/><circle cx="49" cy="36" r="2.3"/></g></svg>`,
+  heron: `<svg viewBox="0 0 64 64"><path d="M2 54c10-3 20 3 30 0s20-3 30 0v4c0 3-2 5-5 5H7c-3 0-5-2-5-5z" fill="#81d4fa"/><path d="M28 40l-3 17M33 40l2 17" stroke="#ffb74d" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M18 36l-8 5 9 1z" fill="#90a4ae"/><path d="M18 36c2-9 14-13 24-8 5 3 4 10-2 13-9 4-20 4-22-5z" fill="#b0bec5"/><path d="M22 34c6-4 14-5 19-1-5 4-13 5-19 1z" fill="#90a4ae"/>
+<path d="M39 30c6-4 4-11-1-14 4-5 10-4 11 0" stroke="#cfd8dc" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="47" cy="16" r="4.6" fill="#eceff1"/><path d="M45 12.5l-7-2" stroke="#37474f" stroke-width="1.6" stroke-linecap="round"/><circle cx="48.5" cy="15.5" r="1.1" fill="#111"/><path d="M51 15.5l11 2-11 1.6z" fill="#ffa726"/></svg>`,
+  glowfish: `<svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="16" fill="#0d1b3e"/><g fill="#fff" opacity=".35"><circle cx="9" cy="12" r="1"/><circle cx="50" cy="54" r="1"/><circle cx="14" cy="52" r="1"/></g>
+<path d="M12 37L2 28v18z" fill="#2c4580"/><path d="M10 37c4-12 18-17 30-12 8 3 12 9 12 12s-4 9-12 12c-12 5-26 0-30-12z" fill="#3d5a99"/>
+<path d="M44 38l9-2-8 6z" fill="#0d1b3e"/><path d="M46 37.6l1 2 1-2.4M49 37l1 1.8 .8-2.2" stroke="#fff" stroke-width="1" fill="none"/>
+<circle cx="40" cy="31" r="3.2" fill="#fff"/><circle cx="40.8" cy="31" r="1.6" fill="#111"/>
+<path d="M38 25c2-10 10-14 16-10" stroke="#5c7cc4" stroke-width="1.8" fill="none"/><circle cx="54" cy="15" r="8" fill="#fff59d" opacity=".25"/><circle cx="54" cy="15" r="4" fill="#fff59d"/>
+<g fill="#7df9ff"><circle cx="22" cy="35" r="1.7"/><circle cx="28" cy="41" r="1.7"/><circle cx="31" cy="33" r="1.7"/><circle cx="20" cy="42" r="1.4"/><circle cx="36" cy="43" r="1.4"/></g></svg>`,
+  houbara: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="60" rx="22" ry="3" fill="#e0c48f"/><path d="M28 44l-2 15M35 44l1 15" stroke="#c8a165" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M12 34l-8-2 7 6z" fill="#b98f52"/><path d="M12 34c3-10 16-15 28-10 7 3 8 11 3 16-7 7-25 7-31-6z" fill="#d9b77c"/><path d="M16 33c6-5 16-6 23-2-6 6-16 7-23 2z" fill="#b98f52"/><g fill="#7a5a2a"><circle cx="22" cy="33" r="1"/><circle cx="28" cy="31.4" r="1"/><circle cx="33" cy="33" r="1"/></g>
+<path d="M39 26c3-5 3-10 4-14" stroke="#efe4cf" stroke-width="7" stroke-linecap="round"/><path d="M40.6 24c1-3 1.5-6 2-9" stroke="#3b3b3b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="44" cy="10" r="4.5" fill="#d9b77c"/><path d="M42 6c-2-3-1-5 1-5" stroke="#f5f0e6" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45.5" cy="9.4" r="1.1" fill="#111"/><path d="M48 10l5 1-5 1.4z" fill="#8d6e63"/></svg>`,
+  gazelle: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="60" rx="24" ry="3" fill="#e8d5a3"/><path d="M18 40l-1 18M23 41l1 17M40 41l-1 17M45 40l2 18" stroke="#c9a06a" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M14 33l-4 5" stroke="#5d4037" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="31" cy="36" rx="17" ry="8.5" fill="#e7c89a"/><path d="M18 40c8 4 19 4 27 0" stroke="#fff7ea" stroke-width="3" fill="none"/><path d="M18 37c8 2 18 2 26 0" stroke="#b07a3e" stroke-width="1.6" fill="none"/>
+<path d="M44 32c3-6 5-11 6-16" stroke="#e7c89a" stroke-width="7" stroke-linecap="round"/><path d="M49 11l-5-4 2 6z" fill="#d7b07a"/>
+<path d="M50 11c-1-5 0-9 3-10M52.5 11c0-5 2-8 5-9" stroke="#4e342e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="53" cy="15" rx="6.5" ry="4" fill="#e7c89a" transform="rotate(20 53 15)"/><circle cx="53" cy="13.6" r="1.1" fill="#111"/><circle cx="58.5" cy="17.5" r="1" fill="#5d4037"/></svg>`,
+  layers: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#42a5f5"/><path d="M9 22c6-6 14-4 18-10 6 2 4 10-2 12-5 2-10 4-16-2zM14 44c5-3 10 0 12 5-3 4-9 4-12-5zM40 47c6-2 12 0 14-6 3 6-2 14-8 15-4 1-8-4-6-9z" fill="#66bb6a"/>
+<path d="M32 32V3a29 29 0 0 1 29 29z" fill="#8d6e63"/><path d="M32 32V6.5a25.5 25.5 0 0 1 25.5 25.5z" fill="#ff8a3d"/><path d="M32 32V17a15 15 0 0 1 15 15z" fill="#f4511e"/><path d="M32 32v-8a8 8 0 0 1 8 8z" fill="#ffd54f"/>
+<circle cx="32" cy="32" r="29" fill="none" stroke="#1565c0" stroke-width="1.5"/></svg>`,
+  plates: `<svg viewBox="0 0 64 64"><rect x="2" y="46" width="60" height="15" rx="5" fill="#ff8a3d"/><path d="M8 53c4-2 8 2 12 0s8-2 12 0 8 2 12 0 8-2 12 0" stroke="#ffcc80" stroke-width="2" fill="none"/>
+<path d="M2 28h30l-4 6 5 5-4 7H2z" fill="#a1887f"/><path d="M2 24h30v4H2z" fill="#7cb342"/>
+<path d="M35 26h27v20H36l4-7-5-5 4-6z" fill="#8d6e63"/><path d="M35 21h27v5H35z" fill="#7cb342"/>
+<path d="M6 13h13M15 9l4 4-4 4M58 13H45M49 9l-4 4 4 4" stroke="#e53935" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33 22l-3-6M35 20l2-6M31 24l-5-3" stroke="#5d4037" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  quake: `<svg viewBox="0 0 64 64"><rect x="2" y="40" width="60" height="22" rx="6" fill="#a1887f"/><path d="M2 40h60" stroke="#7cb342" stroke-width="4"/>
+<path d="M30 40l4 6-5 4 6 5-3 7" stroke="#3e2723" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<g transform="rotate(-8 22 38)"><rect x="10" y="22" width="22" height="17" fill="#ffcc80"/><path d="M8 23l13-11 13 11z" fill="#e57373"/><rect x="18" y="29" width="6" height="10" fill="#8d6e63"/><rect x="12" y="25" width="5" height="5" fill="#81d4fa"/><rect x="25" y="25" width="5" height="5" fill="#81d4fa"/></g>
+<path d="M42 16q3 3 0 6t0 6M48 14q3 3 0 6t0 6M54 16q3 3 0 6t0 6" stroke="#ff7043" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#8d6e63"><circle cx="44" cy="34" r="2"/><circle cx="50" cy="31" r="1.6"/></g></svg>`,
+  volcano: `<svg viewBox="0 0 64 64"><path d="M4 60l18-34h20l18 34z" fill="#795548"/><path d="M22 26h20l-3 6H25z" fill="#5d4037"/>
+<path d="M27 27c0 8-4 12-2 21M36 27c1 7 5 12 3 23" stroke="#ff5722" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="26" rx="10" ry="3" fill="#ff7043"/>
+<path d="M32 25c-5-6-3-13 0-17 3 4 5 11 0 17z" fill="#ff9800"/><circle cx="23" cy="15" r="2.6" fill="#ff7043"/><circle cx="41" cy="13" r="2.6" fill="#ff7043"/><circle cx="36" cy="18" r="1.8" fill="#ffb74d"/>
+<g fill="#9e9e9e" opacity=".85"><circle cx="30" cy="7" r="5"/><circle cx="37" cy="5" r="4"/><circle cx="24" cy="6" r="3.5"/></g></svg>`,
+  jar: `<svg viewBox="0 0 64 64"><rect x="14" y="5" width="36" height="7" rx="2" fill="#90a4ae"/><path d="M16 12h32v42a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#e1f5fe" stroke="#90a4ae" stroke-width="2"/>
+<path d="M17.5 18h29v36a4.5 4.5 0 0 1-4.5 4.5H22a4.5 4.5 0 0 1-4.5-4.5z" fill="#b3e5fc"/><rect x="17.5" y="35" width="29" height="6" fill="#bc8f6f"/><rect x="17.5" y="41" width="29" height="7" fill="#ffe082"/>
+<path d="M17.5 48h29v6a4.5 4.5 0 0 1-4.5 4.5H22a4.5 4.5 0 0 1-4.5-4.5z" fill="#9e9e9e"/><g fill="#616161"><circle cx="22" cy="52" r="2"/><circle cx="28" cy="54.5" r="2.4"/><circle cx="35" cy="52" r="2"/><circle cx="41" cy="54.5" r="2.2"/></g>
+<g fill="#a1887f"><circle cx="25" cy="25" r=".9"/><circle cx="36" cy="22" r=".9"/><circle cx="31" cy="29" r=".9"/><circle cx="41" cy="27" r=".9"/></g><path d="M20 20v12" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`,
+  soil: `<svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="50" rx="6" fill="#9e9e9e"/><path d="M4 18h56v28H4z" fill="#a47551"/><path d="M4 18h56v12H4z" fill="#5d4037"/><path d="M4 12h56v6H4z" fill="#7cb342"/>
+<path d="M10 12l-2-6M14 12l1-7M22 12l-1-6M30 12l2-7M38 12l-1-6M46 12l2-7M54 12l-1-6" stroke="#558b2f" stroke-width="2" stroke-linecap="round"/>
+<g fill="#757575"><path d="M10 52l6-3 5 4-3 5h-6z"/><path d="M34 50l7-2 4 5-5 4-6-2z"/><path d="M50 54l5-2 3 4-4 3z"/></g><g fill="#8d6e63"><circle cx="18" cy="38" r="1.6"/><circle cx="44" cy="40" r="1.6"/><circle cx="30" cy="42" r="1.3"/></g>
+<path d="M24 24c3-3 6 3 9 0s6 3 9 0" stroke="#f48fb1" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 18v8M14 22l-3 4M48 18v6M48 21l3 4" stroke="#d7ccc8" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  soils: `<svg viewBox="0 0 64 64"><rect x="1" y="50" width="62" height="5" rx="2.5" fill="#bcaaa4"/>
+<path d="M2 50c2-10 7-15 10-15s8 5 10 15z" fill="#ffe082"/><g fill="#f9a825"><circle cx="8" cy="46" r=".9"/><circle cx="12" cy="42" r=".9"/><circle cx="16" cy="46" r=".9"/><circle cx="11" cy="47.5" r=".9"/></g>
+<path d="M22 50c2-12 7-17 10-17s8 5 10 17z" fill="#c1693c"/><path d="M27 42c2-3 4-4 6-4" stroke="#e08a5c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M42 50c2-11 7-16 10-16s8 5 10 16z" fill="#4e342e"/><path d="M47 45l3-2M55 46l2 2M51 41l-1 2" stroke="#8bc34a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M52 34v-7" stroke="#43a047" stroke-width="2" stroke-linecap="round"/><path d="M52 29c-3-3-6-2-6 0 2 1 4 1 6 0zM52 28c3-3 6-2 6 0-2 1-4 1-6 0z" fill="#66bb6a"/></svg>`,
+  amber: `<svg viewBox="0 0 64 64"><path d="M32 4c14 0 26 12 26 28S46 60 32 60 6 46 6 30 18 4 32 4z" fill="#ffa000"/><path d="M32 9c11 0 21 10 21 23S43 55 32 55 11 44 11 31 21 9 32 9z" fill="#ffca28" opacity=".55"/>
+<ellipse cx="22" cy="18" rx="6" ry="3.4" fill="#fff8e1" opacity=".75" transform="rotate(-30 22 18)"/>
+<ellipse cx="25" cy="33" rx="6.5" ry="3.2" fill="#e3f2fd" opacity=".85" transform="rotate(-25 25 33)"/><ellipse cx="41" cy="33" rx="6.5" ry="3.2" fill="#e3f2fd" opacity=".85" transform="rotate(25 41 33)"/>
+<path d="M29 38l-5 4M29 41l-4 5M37 38l5 4M37 41l4 5" stroke="#3e2723" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="33" cy="37" rx="5" ry="7" fill="#4e342e"/><circle cx="33" cy="28" r="3.8" fill="#3e2723"/><circle cx="31.4" cy="27" r="1" fill="#e53935"/><circle cx="34.6" cy="27" r="1" fill="#e53935"/></svg>`,
+  mold: `<svg viewBox="0 0 64 64"><path d="M6 20c4-10 18-14 30-12 14 2 24 10 22 24-2 16-14 26-30 24C12 54 2 34 6 20z" fill="#a1887f"/><g fill="#8d6e63"><circle cx="12" cy="26" r="1.3"/><circle cx="52" cy="22" r="1.3"/><circle cx="50" cy="44" r="1.3"/><circle cx="16" cy="46" r="1.3"/></g>
+<path d="M32 17c-10 0-17 8-17 18 0 6 4 10 10 10h14c6 0 10-4 10-10 0-10-7-18-17-18z" fill="#5d4037"/><path d="M32 45 21 25M32 45 26.5 19.5M32 45V18M32 45l5.5-25.5M32 45l11-20" stroke="#4e342e" stroke-width="2"/>
+<path d="M17 37c-1-10 6-19 15-20" stroke="#3e2723" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+  cast: `<svg viewBox="0 0 64 64"><path d="M6 20c4-10 18-14 30-12 14 2 24 10 22 24-2 16-14 26-30 24C12 54 2 34 6 20z" fill="#a1887f"/><g fill="#8d6e63"><circle cx="12" cy="26" r="1.3"/><circle cx="52" cy="22" r="1.3"/><circle cx="50" cy="44" r="1.3"/><circle cx="16" cy="46" r="1.3"/></g>
+<path d="M32 15c-10 0-17 8-17 18 0 6 4 10 10 10h14c6 0 10-4 10-10 0-10-7-18-17-18z" fill="#e7dcd5" stroke="#8d6e63" stroke-width="1.5"/><path d="M32 43 21 23M32 43 26.5 17.5M32 43V16M32 43l5.5-25.5M32 43l11-20" stroke="#bcaaa4" stroke-width="2"/>
+<rect x="26" y="41" width="12" height="4.5" rx="2.2" fill="#d7ccc8" stroke="#8d6e63" stroke-width="1"/><path d="M20 29c1-6 5-10 10-12" stroke="#fff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/></svg>`,
+  pump: `<svg viewBox="0 0 64 64"><rect x="2" y="54" width="60" height="7" rx="3" fill="#a1887f"/><path d="M25 54l7-32 7 32" stroke="#455a64" stroke-width="3.4" fill="none" stroke-linejoin="round"/>
+<path d="M9 24V50" stroke="#607d8b" stroke-width="2"/><rect x="5" y="48" width="8" height="6" rx="1" fill="#546e7a"/>
+<circle cx="49" cy="41" r="7" fill="#546e7a"/><path d="M49 41 53 20" stroke="#455a64" stroke-width="3"/><rect x="44" y="47" width="14" height="7" rx="2" fill="#ef6c00"/>
+<path d="M11 22 54 18" stroke="#37474f" stroke-width="5" stroke-linecap="round"/><path d="M6 15c0-4 2-6 6-6l3 14c-5 0-9-4-9-8z" fill="#37474f"/><circle cx="32" cy="20" r="2.6" fill="#ffca28"/>
+<path d="M57 12c-2-3-3-4-3-6a3 3 0 0 1 6 0c0 2-1 3-3 6z" fill="#212121"/></svg>`,
+  coal: `<svg viewBox="0 0 64 64"><path d="M2 14c0-4 4-8 8-8h44c4 0 8 4 8 8v36c0 4-4 8-8 8H10c-4 0-8-4-8-8z" fill="#8d6e63"/><path d="M2 14c0-4 4-8 8-8h44c4 0 8 4 8 8v4H2z" fill="#7cb342"/>
+<path d="M2 18h60v10H2z" fill="#d7ccc8"/><path d="M2 28h60v10H2z" fill="#a1887f"/><path d="M2 38h60v9H2z" fill="#212121"/><path d="M10 41l4 1M30 43l5-1M48 41l4 2" stroke="#9e9e9e" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M40 23c3-2 6-2 8 0M44 21v5" stroke="#bcaaa4" stroke-width="1.4" fill="none" stroke-linecap="round"/><g fill="#1b1b1b"><path d="M14 54l4-3 4 2-1 4h-6z"/><path d="M40 53l5-2 3 3-2 3h-5z"/></g></svg>`,
+  solar: `<svg viewBox="0 0 64 64"><circle cx="50" cy="12" r="7" fill="#ffc93c"/><path d="M50 1v3M50 20v3M39 12h3M58 12h3M42.2 4.2l2 2M55.8 17.8l2 2M42.2 19.8l2-2M55.8 6.2l2-2" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M28 48v10M22 58h12" stroke="#607d8b" stroke-width="3" stroke-linecap="round"/><path d="M6 30h34l8 18H14z" fill="#1e3a8a" stroke="#90a4ae" stroke-width="2" stroke-linejoin="round"/>
+<path d="M17.3 30l8 18M28.7 30l8 18M8.7 36h34M11.3 42h34" stroke="#64b5f6" stroke-width="1.2"/><path d="M9 32h6" stroke="#bbdefb" stroke-width="2" stroke-linecap="round"/></svg>`,
+  wind: `<svg viewBox="0 0 64 64"><path d="M2 60c10-4 20-2 30-4s20-2 30 2v3H2z" fill="#9ccc65"/><path d="M30 26h4l2 32h-8z" fill="#eceff1" stroke="#b0bec5" stroke-width="1"/>
+<g fill="#fafafa" stroke="#b0bec5" stroke-width="1"><path d="${BLADE}"/><path d="${BLADE}" transform="rotate(120 32 24)"/><path d="${BLADE}" transform="rotate(240 32 24)"/></g><circle cx="32" cy="24" r="3" fill="#90a4ae"/>
+<path d="M3 13h10M1 19h8M5 25h9" stroke="#81d4fa" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+// a picture: an emoji (sm: or md: makes it smaller, for a young animal next to a grown one), svg:name, or a number in a badge
+function pic(p) {
+  if (!p) return '';
+  if (p.startsWith('svg:')) return ART[p.slice(4)] || '';
+  const m = /^(sm|md):(.+)$/.exec(p);
+  if (m) return `<span class="emo-${m[1]}">${esc(m[2])}</span>`;
+  if (/^[\dA-Za-z:.,+\- ]+$/.test(p)) return `<span class="numpic">${esc(p)}</span>`;
+  return esc(p);
+}
+
+/* Drawings used only by the science tests (اختبار العلوم and اختبار العلوم الورقي): labelled copies of drawings from
+   src/science/art.js, with numbers or words pointing at their parts, like the pictures of the book's test pages.
+   They are added to ART, so a question asks for them as svg:plantlab and so on. The labels are numbers, never the
+   letters أ ب ج د, which are the letters of the choices. */
+(() => {
+  const inner = name => ART[name].replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const INK = '#1f2433';
+  const line = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${INK}" stroke-width=".9" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="1.2" fill="${INK}"/>`;
+  const badge = (x, y, t) => `<circle cx="${x}" cy="${y}" r="5.2" fill="#fff" stroke="${INK}" stroke-width="1"/><text x="${x}" y="${y + .3}" font-size="7" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${INK}">${t}</text>`;
+  const word = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y + .3}" font-size="6.4" font-weight="700" text-anchor="${anchor}" dominant-baseline="central" fill="${INK}">${t}</text>`;
+  const svg = (box, body) => `<svg viewBox="${box}" direction="ltr">${body}</svg>`;
+  Object.assign(ART, {
+    // a flowering plant: ١ the flower, ٢ a leaf, ٣ the stem, ٤ the roots
+    plantlab: svg('-22 0 108 64', inner('plant') +
+      line(40, 10, 72, 7) + badge(78, 7, '١') +
+      line(47, 22, 72, 27) + badge(78, 27, '٢') +
+      line(31, 42, -8, 42) + badge(-14, 42, '٣') +
+      line(25, 55, -8, 55) + badge(-14, 55, '٤')),
+    // a seed cut open, with the words of the book: the embryo, the stored food, the hard coat
+    seedlab: svg('0 6 122 56', inner('seed') +
+      line(37, 22, 70, 14) + word(72, 14, 'جنين') +
+      line(47, 34, 70, 34) + word(72, 34, 'غذاء مخزون') +
+      line(53, 46, 70, 54) + word(72, 54, 'غلاف صلب')),
+    // the Earth cut open: ١ the crust, ٢ the mantle, ٣ the core
+    earthlab: svg('0 0 92 64', inner('layers') +
+      line(52, 12, 74, 6) + badge(80, 6, '١') +
+      line(49, 18, 74, 23) + badge(80, 23, '٢') +
+      line(37, 28, 74, 42) + badge(80, 42, '٣')),
+    // soil: ١ the top layer, ٢ the layer under it, ٣ the rock layer
+    soillab: svg('0 2 84 62', inner('soil') +
+      line(55, 24, 68, 24) + badge(75, 24, '١') +
+      line(55, 38, 68, 38) + badge(75, 38, '٢') +
+      line(55, 54, 68, 54) + badge(75, 54, '٣')),
+    // a volcano with an arrow at the lava running down its side
+    volclab: svg('0 0 76 64', inner('volcano') +
+      `<path d="M72 38H48" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><path d="M42 38l8-4.5v9z" fill="${INK}"/>`),
+  });
+})();
+
+/* اختبار العلوم: a test of the grade 3 science book (first term) that looks and works like a school's online test, made
+   from the English one (src/wecantest/app.js). Twenty questions are drawn from the chosen parts of BANK (bank.js),
+   spread over the parts and the skills, the least seen first, at most one from a group or a table, and two or three
+   «صواب أو خطأ»; they are shown in the book's order, the choices shuffled and lettered أ ب ج د. A countdown runs while the page
+   is open, answers can change until the test is handed in, and the result shows the mark, the chapters and skills,
+   every question corrected with its reason, and a round to practise the mistakes. Progress is kept in this browser
+   under KEY. Nothing is spoken (she asked for no spoken instructions); the sound effects are noise only. */
+const KEY = 'rakan-science3-test-v1';
+const N = 20;
+const MAXTF = 4;
+const LET = ['أ', 'ب', 'ج', 'د'];
+const ALL = [0, 1, 2, 3, 4, 5, 6];
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const AD = '٠١٢٣٤٥٦٧٨٩', num = n => String(n).replace(/\d/g, d => AD[d]);
+const pick = a => a[Math.random() * a.length | 0];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
+
+// «صواب أو خطأ» gets its two choices, and every question a lasting id from its content
+BANK.forEach(b => {
+  if (b.tf != null) b.o = b.tf ? ['صواب', 'خطأ'] : ['خطأ', 'صواب'];
+  b.id = fnv([b.u, b.q, b.o[0], b.tb || '', b.pic || ''].join('|'));
+});
+const QB = Object.fromEntries(BANK.map(b => [b.id, b]));
+const isTF = b => b.o.length === 2;
+// the order of the choices on the screen: «صواب» then «خطأ», or the four shuffled
+const order = b => isTF(b) ? (b.o[0] === 'صواب' ? [0, 1] : [1, 0]) : shuffle([0, 1, 2, 3]);
+const partName = u => u ? `الفصل ${num(u)}: ${UNITS[u].ar}` : UNITS[0].ar;
+const partTag = u => u ? `الفصل ${num(u)}` : UNITS[0].ar;
+
+/* ---------- saved state ---------- */
+const DEF = () => ({ set: { units: ALL.slice(), mins: 30, sound: true }, seen: {}, hist: [], cur: null, last: null });
+let ST = load();
+function load() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  s = Object.assign(DEF(), s && s.set ? s : {});
+  s.set = Object.assign(DEF().set, s.set);
+  s.set.units = (s.set.units || []).filter(u => ALL.includes(u));
+  if (!s.set.units.length) s.set.units = ALL.slice();
+  const ok = t => t && Array.isArray(t.qs) && t.qs.length && t.qs.every(q => QB[q.id] && Array.isArray(q.o) && q.o.length === QB[q.id].o.length);
+  if (!ok(s.cur)) s.cur = null;
+  if (!ok(s.last)) s.last = null;
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+
+/* ---------- sound: Web Audio, started by the first tap (iPhone and iPad) ---------- */
+const VO = {
+  ctx: null,
+  start() {
+    if (this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+};
+// the iPhone/iPad silent switch mutes Web Audio: ask for media playback and keep a silent sound playing after the first tap
+const UNMUTE = { a: null,
+  url() { const sr = 8000, n = sr, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); },
+  go() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (document.hidden) return;
+    try { if (!this.a) { const a = document.createElement('audio'); a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny'); a.loop = true; a.preload = 'auto'; a.src = this.url(); this.a = a; }
+      if (this.a.paused) { const p = this.a.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} },
+};
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ST.set.sound) UNMUTE.go(); VO.start(); if (VO.ctx && VO.ctx.state === 'suspended') VO.ctx.resume(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (UNMUTE.a) { if (document.hidden) UNMUTE.a.pause(); else if (ST.set.sound) UNMUTE.go(); }
+  if (document.hidden) save();
+});
+
+// sound effects: short bursts of filtered noise only, never notes or tunes (no music)
+const SFX = { noise: null,
+  burst(at, dur, type, freq, q, vol, to) { const c = VO.ctx;
+    if (!this.noise) { const n = c.createBuffer(1, c.sampleRate * .6 | 0, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = n; }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; f.type = type; f.frequency.setValueAtTime(freq, at); f.Q.value = q;
+    if (to) f.frequency.exponentialRampToValueAtTime(to, at + dur);
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(at, Math.random() * .3); s.stop(at + dur + .03); },
+  play(kind) { if (!ST.set.sound) return; try { const c = VO.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime + .01, B = this.burst.bind(this);
+    switch (kind) {
+      case 'tick': B(t, .03, 'highpass', 3000, 1, .3); break;
+      case 'ok': B(t, .045, 'bandpass', 1500, 1.4, .7); B(t + .08, .07, 'bandpass', 2300, 1.4, .6); break;
+      case 'no': B(t, .2, 'lowpass', 240, .7, 1.4); break;
+      case 'pop': B(t, .08, 'bandpass', 800, 1.6, 1.2); break;
+      case 'whoosh': B(t, .4, 'bandpass', 300, 1.2, .8, 2400); break;
+      case 'win': for (let k = 0; k < 16; k++) B(t + k * .05 + Math.random() * .03, .05, 'bandpass', 1200 + Math.random() * 1800, 1, .4); break;
+    } } catch (e) {} },
+};
+const sfx = k => SFX.play(k);
+
+// confetti on the canvas over the page
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX = { c: null, x: null, p: [], raf: 0,
+  init() { if (this.x) return; this.c = document.getElementById('fx'); if (!this.c) return; this.x = this.c.getContext('2d'); const rs = () => { const d = Math.min(2, window.devicePixelRatio || 1); this.c.width = innerWidth * d; this.c.height = innerHeight * d; this.x.setTransform(d, 0, 0, d, 0, 0); }; rs(); addEventListener('resize', rs); },
+  confetti() { this.init(); if (REDUCED || !this.x) return; const cols = ['#ffd95a', '#ff8a80', '#8fe3ff', '#b8f28c', '#c9a8ff', '#ffb86b'];
+    for (let i = 0; i < 120; i++) this.p.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .4, vx: (Math.random() - .5) * 160, vy: 80 + Math.random() * 160, g: 120, life: 0, max: 2.6 + Math.random(), r: 4 + Math.random() * 5, col: pick(cols), rot: Math.random() * 6, vr: (Math.random() - .5) * 8 });
+    this.run(); },
+  run() { if (this.raf) return; let last = performance.now();
+    const step = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; const x = this.x; x.clearRect(0, 0, innerWidth, innerHeight);
+      this.p = this.p.filter(q => (q.life += dt) < q.max);
+      for (const q of this.p) { q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt; x.globalAlpha = Math.max(0, Math.min(1, (1 - q.life / q.max) * 1.4)); x.fillStyle = q.col;
+        x.save(); x.translate(q.x, q.y); x.rotate(q.rot); x.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); x.restore(); }
+      x.globalAlpha = 1; if (this.p.length) this.raf = requestAnimationFrame(step); else { this.raf = 0; x.clearRect(0, 0, innerWidth, innerHeight); } };
+    this.raf = requestAnimationFrame(step); },
+};
+
+/* ---------- small helpers ---------- */
+let toastT = 0;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600); }
+function dialog({ ic, title, text, html, buttons, keep }) {
+  const d = $('#dlg');
+  d.innerHTML = `<div class="dl" role="dialog" aria-modal="true">${ic ? `<div class="ic">${ic}</div>` : ''}${title ? `<h3>${title}</h3>` : ''}${text ? `<p>${text}</p>` : ''}${html || ''}
+    <div class="bs">${buttons.map((b, i) => `<button class="btn ${b.c || ''}" data-b="${i}">${b.t}</button>`).join('')}</div></div>`;
+  d.hidden = false;
+  d.onclick = e => {
+    const bt = e.target.closest('[data-b]');
+    if (bt) { d.hidden = true; const f = buttons[+bt.dataset.b].f; if (f) f(); }
+    else if (e.target === d && !keep) d.hidden = true;
+  };
+}
+const closeDialog = () => { $('#dlg').hidden = true; };
+const two = n => String(n).padStart(2, '0');
+const clock = s => num(`${two(Math.floor(s / 60))}:${two(s % 60)}`);
+const DATE = (() => { try { return new Intl.DateTimeFormat('ar-u-ca-gregory-nu-arab', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return null; } })();
+const fdate = t => DATE ? DATE.format(new Date(t)) : num(new Date(t).toLocaleDateString());
+const qCount = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n <= 10 ? `${num(n)} أسئلة` : `${num(n)} سؤالًا`;
+function unitsLabel(us) {
+  const u = us.slice().sort((a, b) => a - b), ch = u.filter(x => x);
+  if (u.length === ALL.length) return 'كل الكتاب';
+  if (u.length === 1) return partName(u[0]);
+  const chs = ch.length === 1 ? `الفصل ${num(ch[0])}` : `الفصول ${ch.map(num).join('، ')}`;
+  return u.includes(0) ? `أعمل كالعلماء و${chs}` : chs;
+}
+
+/* ---------- pictures ---------- */
+// a picture is made of parts joined with |: an emoji, svg:name, sm:/md: a smaller emoji, > an arrow, ? a missing step
+const isSeq = p => p.split('|').includes('>');
+function picHTML(p) {
+  return p.split('|').map(part => {
+    if (part === '>') return '<span class="arw" aria-hidden="true">⬅</span>';
+    if (part === '?') return '<span class="qbox">؟</span>';
+    if (part.startsWith('svg:')) {
+      let s = ART[part.slice(4)] || '';
+      const vb = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(s);
+      // a labelled drawing, wider than tall, is drawn bigger so its numbers and words can be read
+      if (vb && +vb[3] / +vb[4] > 1.25) s = s.replace('<svg ', `<svg style="width:240px;height:${Math.round(240 * vb[4] / vb[3])}px" `);
+      return `<span class="art">${s}</span>`;
+    }
+    const m = /^(sm|md):(.+)$/.exec(part);
+    if (m) return `<span class="emo ${m[1]}">${esc(m[2])}</span>`;
+    return `<span class="emo">${esc(part)}</span>`;
+  }).join('');
+}
+function tableHTML(t) {
+  return `<div class="tbw"><table class="tb"><caption>${esc(t.title)}</caption><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- drawing a test ---------- */
+const group = b => b.g || (b.tb ? 'tb:' + b.tb : '');
+function draw(units) {
+  const us = shuffle(units.slice()), per = {}, out = [], groups = new Set();
+  // two or three «صواب أو خطأ» a test, never more than MAXTF
+  const TF = Math.min(MAXTF, 2 + (Math.random() < .5 ? 1 : 0));
+  let ntf = 0;
+  us.forEach((u, i) => { per[u] = Math.floor(N / us.length) + (i < N % us.length ? 1 : 0); });
+  const can = b => !out.includes(b) && !(group(b) && groups.has(group(b))) && !(isTF(b) && ntf >= MAXTF);
+  const take = b => { out.push(b); if (group(b)) groups.add(group(b)); if (isTF(b)) ntf++; };
+  for (const u of us) {
+    const pool = BANK.filter(b => b.u === u), kinds = {};
+    for (let n = 0; n < per[u]; n++) {
+      let best = null, bs = Infinity;
+      for (const b of pool) {
+        if (!can(b)) continue;
+        const sc = (kinds[b.k] || 0) * 10 + (ST.seen[b.id] || 0) * 4 + (isTF(b) ? (ntf < TF ? -2 : 6) : 0) + Math.random() * 3;
+        if (sc < bs) { bs = sc; best = b; }
+      }
+      if (!best) break;
+      take(best); kinds[best.k] = (kinds[best.k] || 0) + 1;
+    }
+  }
+  // a part too small to give its share: fill from the other chosen parts
+  const rest = shuffle(BANK.filter(b => units.includes(b.u))).sort((a, b) => (ST.seen[a.id] || 0) - (ST.seen[b.id] || 0));
+  for (const b of rest) { if (out.length >= N) break; if (can(b)) take(b); }
+  // in the book's order, the questions of each part mixed
+  return shuffle(out).sort((a, b) => a.u - b.u).map(b => b.id);
+}
+function newTest(ids, units) {
+  ST.cur = { qs: ids.map(id => ({ id, o: order(QB[id]) })), ans: {}, units, mins: ST.set.mins, left: ST.set.mins ? ST.set.mins * 60 : null, used: 0, at: Date.now(), w: {} };
+  save();
+  go('exam');
+}
+function grade(T) {
+  const byU = {}, byK = {}, wrong = [];
+  let score = 0;
+  T.qs.forEach((q, i) => {
+    const b = QB[q.id], a = T.ans[i], ok = a != null && q.o[a] === 0;
+    if (ok) score++; else wrong.push(i);
+    (byU[b.u] = byU[b.u] || [0, 0])[1]++; if (ok) byU[b.u][0]++;
+    (byK[b.k] = byK[b.k] || [0, 0])[1]++; if (ok) byK[b.k][0]++;
+  });
+  return { score, n: T.qs.length, byU, byK, wrong };
+}
+const BAND = {
+  full: { w: 'الدرجة الكاملة', e: '🏆', say: 'كل إجاباتك صحيحة. أنت عالم صغير!' },
+  excellent: { w: 'ممتاز', e: '🌟', say: 'نتيجة رائعة جدًّا!' },
+  verygood: { w: 'جيد جدًّا', e: '👏', say: 'أحسنت! راجع أخطاءك القليلة.' },
+  good: { w: 'جيد', e: '👍', say: 'راجع الأسئلة التي أخطأت فيها، وستتحسن نتيجتك.' },
+  low: { w: 'تحتاج إلى مراجعة', e: '💪', say: 'لا بأس، نتعلم من أخطائنا. راجع الإجابات، ثم حاول مرة أخرى.' },
+};
+const band = (s, n) => s === n ? 'full' : s / n >= .9 ? 'excellent' : s / n >= .75 ? 'verygood' : s / n >= .55 ? 'good' : 'low';
+const barColor = p => p >= .75 ? '#16a34a' : p >= .5 ? '#f59e0b' : '#ef4444';
+
+/* ---------- a question card ---------- */
+// mode: 'exam' (choose, change), 'review' (corrected), 'practice' (choose once, then corrected)
+function card(item, i, mode, chosen) {
+  const b = QB[item.id], has = chosen != null, ok = has && item.o[chosen] === 0, shown = mode === 'review' || (mode === 'practice' && has);
+  let tags = `<span class="tag">${isTF(b) ? 'صواب أو خطأ' : 'اختيار من متعدد'}</span>`;
+  if (!shown) tags += has ? '<span class="tag ok">✓ تمت الإجابة</span>' : '<span class="tag wait">🕓 بانتظار الإجابة</span>';
+  else tags += ok ? '<span class="tag ok">✓ إجابة صحيحة</span>' : has ? '<span class="tag no">✗ إجابة خاطئة</span>' : '<span class="tag wait">لم تُجب</span>';
+  tags += shown ? `<span class="tag pt">☆ الدرجة: ${num(ok ? 1 : 0)} من ${num(1)}</span>` : '<span class="tag pt">☆ درجة واحدة</span>';
+  if (mode !== 'exam') tags += `<span class="tag u">${partTag(b.u)}</span>`;
+  const pg = b.o[0].startsWith('pic:');
+  const opts = item.o.map((oi, j) => {
+    const txt = b.o[oi], v = pg ? picHTML(txt.slice(4)) : esc(txt);
+    let cls = '', mk = '';
+    if (shown) {
+      if (oi === 0) { cls = 'right'; mk = chosen === j ? '✓ إجابتك' : '✓ الإجابة الصحيحة'; }
+      else if (chosen === j) { cls = 'wrong'; mk = '✗ إجابتك'; }
+    } else if (chosen === j) cls = 'sel';
+    return `<button class="opt ${cls}" data-j="${j}" role="radio" aria-checked="${chosen === j}"><span class="L">${LET[j]}</span><span class="v">${v}</span>${mk ? `<span class="mk">${mk}</span>` : ''}</button>`;
+  }).join('');
+  const cc = shown ? (ok ? 'ok' : has ? 'no' : 'skip') : has ? 'a' : '';
+  return `<article class="qc ${cc}" id="q${i}" data-i="${i}">
+    <div class="qh"><div class="qn">${num(i + 1)}</div><div class="tags">${tags}</div></div>
+    ${b.tb ? `<div class="rl">📊 اقرأ الجدول، ثم أجب:</div>${tableHTML(TABLES[b.tb])}` : ''}
+    <div class="qt">${esc(b.q)}</div>
+    ${b.pic ? `<div class="pics"><button class="qpic" data-zoom="${i}" aria-label="تكبير الصورة"><span class="in ${isSeq(b.pic) ? 'seq' : ''}">${picHTML(b.pic)}</span><span class="zoom">🔍</span></button></div>` : ''}
+    <div class="opts ${pg ? 'pg' : ''} ${isTF(b) ? 'tf' : ''} ${shown ? 'done' : ''}" role="radiogroup">${opts}</div>
+    ${shown ? `<div class="why">💡 <b class="t">الشرح:</b> ${esc(b.x)}</div>` : ''}
+  </article>`;
+}
+// the 🔍 button of the cards in a list
+function cardTools(list, items) {
+  list.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]');
+    if (z) { const b = QB[items()[+z.dataset.zoom].id]; sfx('pop'); dialog({ html: `<div class="zbig ${isSeq(b.pic) ? 'seq' : ''}">${picHTML(b.pic)}</div>`, buttons: [{ t: 'إغلاق', c: 'w' }] }); }
+  });
+}
+
+/* ---------- screens ---------- */
+const app = $('#app');
+let screen = '';
+const TICK = { id: 0 };
+const SCREENS = { home, exam, result, practice };
+function go(name, arg) { closeDialog(); clearInterval(TICK.id); screen = name; SCREENS[name](arg); window.scrollTo(0, 0); }
+
+function home() {
+  const C = ST.cur, left = C ? C.qs.length - Object.keys(C.ans).length : 0, S = ST.set;
+  const hist = ST.hist.slice(0, 8).map(h => { const p = h.s / h.n; return `<div class="h"><span class="d">${fdate(h.d)}</span><span class="bb"><i style="width:${Math.round(p * 100)}%;background:${barColor(p)}"></i></span><span class="s">${num(h.s)}/${num(h.n)}</span></div>`; }).join('');
+  const seg = (id, vals, cur) => `<div class="seg" id="${id}">${vals.map(([v, t]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const nu = S.units.length;
+  app.innerHTML = `<div class="wrap">
+    <header class="hero"><div class="cast">${ROBO()}</div>
+      <div><h1>اختبار العلوم</h1><p>اختبار فتري تجريبي للصف الثالث، الفصل الدراسي الأول، يشبه اختبار المدرسة.</p></div></header>
+    <section class="box start">
+      ${C ? `<button class="btn big g" id="resume">▶️ أكمل اختبارك (${left ? 'بقي ' + qCount(left) : 'أجبت عن كل الأسئلة'})</button>` : ''}
+      <button class="btn big ${C ? 'w' : ''}" id="go">📝 ابدأ اختبارًا جديدًا</button>
+      <p class="sub">${num(N)} سؤالًا من ${unitsLabel(S.units)}، لكل سؤال درجة واحدة.</p>
+    </section>
+    <section class="box"><h2>📚 أجزاء الكتاب</h2>
+      <div class="chips" id="units">${ALL.map(u => `<button class="chip ${S.units.includes(u) ? 'on' : ''}" data-u="${u}"><b>${u ? num(u) : '🔬'}</b><span>${UNITS[u].s}</span><span class="ck">✓</span></button>`).join('')}</div>
+      <div class="row2"><span id="ucount">${nu === ALL.length ? 'اخترت كل الكتاب' : `اخترت ${num(nu)} من ${num(ALL.length)}`}</span><button class="link" id="all">اختر كل الكتاب</button></div>
+    </section>
+    <section class="box"><h2>⚙️ إعدادات الاختبار</h2>
+      <div class="set"><span>⏱ مدة الاختبار</span>${seg('mins', [[20, num(20) + ' د'], [30, num(30) + ' د'], [45, num(45) + ' د'], [0, 'بلا وقت']], S.mins)}</div>
+      <div class="set"><span>🔊 المؤثرات الصوتية</span>${seg('sound', [[1, 'نعم'], [0, 'لا']], S.sound ? 1 : 0)}</div>
+    </section>
+    <section class="box"><h2>📋 التعليمات</h2><ul class="rules">
+      <li>الاختبار ${num(N)} سؤالًا، ولكل سؤال درجة واحدة.</li>
+      <li>في «اختيار من متعدد» اضغط إجابة واحدة من (أ، ب، ج، د)، وفي «صواب أو خطأ» اضغط (أ) صواب أو (ب) خطأ.</li>
+      <li>اضغط على الصورة لتراها كبيرة 🔍، واقرأ الجدول جيدًا قبل أن تجيب.</li>
+      <li>يمكنك تغيير إجابتك في أي وقت قبل التسليم.</li>
+      <li>عندما تنتهي اضغط «تسليم الاختبار». إذا انتهى الوقت يُسلَّم الاختبار وحده.</li>
+      <li>بعد التسليم ترى درجتك، وتصحيح كل سؤال مع شرحه.</li></ul></section>
+    <section class="box hist"><h2>🏅 نتائجك السابقة</h2>${hist || '<p class="empty">لم تختبر بعد. ابدأ أول اختبار!</p>'}
+      ${ST.last ? '<button class="btn w big" id="lastres" style="margin-top:12px">عرض آخر نتيجة</button>' : ''}</section>
+  </div>`;
+  const begin = () => newTest(draw(ST.set.units), ST.set.units.slice());
+  $('#go').onclick = () => {
+    sfx('pop');
+    if (ST.cur) dialog({ ic: '📝', title: 'عندك اختبار لم يكتمل', text: 'إذا بدأت اختبارًا جديدًا يُحذف الاختبار الذي لم تُكمله.', buttons: [{ t: 'أكمل السابق', c: 'w', f: () => go('exam') }, { t: 'اختبار جديد', f: begin }] });
+    else begin();
+  };
+  if ($('#resume')) $('#resume').onclick = () => { sfx('pop'); go('exam'); };
+  if ($('#lastres')) $('#lastres').onclick = () => go('result');
+  $('#units').onclick = e => {
+    const c = e.target.closest('[data-u]'); if (!c) return;
+    const u = +c.dataset.u, us = ST.set.units;
+    if (us.includes(u)) { if (us.length === 1) { toast('اختر جزءًا واحدًا على الأقل'); return; } us.splice(us.indexOf(u), 1); } else us.push(u);
+    us.sort((a, b) => a - b); save(); sfx('tick'); home();
+  };
+  $('#all').onclick = () => { ST.set.units = ALL.slice(); save(); sfx('tick'); home(); };
+  const segs = { mins: v => { ST.set.mins = +v; }, sound: v => { ST.set.sound = v === '1'; if (!ST.set.sound && UNMUTE.a) UNMUTE.a.pause(); } };
+  for (const id in segs) $('#' + id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; segs[id](b.dataset.v); save(); sfx('tick'); $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); };
+}
+
+function exam() {
+  const C = ST.cur;
+  if (!C) return go('home');
+  const n = C.qs.length;
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>اختبار فتري: العلوم</b><small>الصف الثالث · ${unitsLabel(C.units)}</small></div><button class="xbtn" id="exit">خروج</button></div>
+    <div class="status">
+      <div class="st1"><div class="done" id="done"></div><div class="timer" id="timer">⏱ <span></span></div></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="st2"><span id="unans"></span><span>النقاط الكلية: <b>${num(n)}</b></span></div>
+      <div class="dots" id="dots">${C.qs.map((q, i) => `<button class="dot" data-go="${i}">${num(i + 1)}</button>`).join('')}</div>
+    </div>
+    <div id="qs">${C.qs.map((q, i) => card(q, i, 'exam', C.ans[i])).join('')}</div>
+    <section class="submit">
+      <div class="note">⚠️ <span><b>قبل الإرسال:</b> تأكد من مراجعة الأسئلة التي ما زالت بدون إجابة.</span></div>
+      <div class="miss" id="miss"></div>
+      <button class="btn big g" id="send">📤 تسليم الاختبار</button>
+    </section></div>`;
+  const list = $('#qs');
+  cardTools(list, () => ST.cur.qs);
+  list.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const cardEl = o.closest('.qc'), i = +cardEl.dataset.i, j = +o.dataset.j;
+    ST.cur.ans[i] = j; save(); sfx('tick');
+    $$('.opt', cardEl).forEach(x => { const on = +x.dataset.j === j; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+    if (!cardEl.classList.contains('a')) {
+      cardEl.classList.add('a');
+      const t = $('.tag.wait', cardEl); if (t) { t.className = 'tag ok'; t.textContent = '✓ تمت الإجابة'; }
+    }
+    status();
+  });
+  const jump = i => { const el = $('#q' + i); if (!el) return; el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+  $('#dots').onclick = e => { const d = e.target.closest('[data-go]'); if (d) jump(+d.dataset.go); };
+  $('#miss').onclick = e => { const d = e.target.closest('[data-go]'); if (d) jump(+d.dataset.go); };
+  $('#exit').onclick = () => dialog({ ic: '🚪', title: 'الخروج من الاختبار؟', text: 'نحفظ إجاباتك والوقت الباقي، ويمكنك أن تُكمل الاختبار من الصفحة الرئيسية.', buttons: [{ t: 'متابعة الاختبار', c: 'w' }, { t: 'خروج', f: () => { save(); go('home'); } }] });
+  $('#send').onclick = () => {
+    const miss = ST.cur.qs.map((q, i) => ST.cur.ans[i] == null ? i : -1).filter(i => i >= 0);
+    sfx('pop');
+    if (miss.length) {
+      dialog({ ic: '⚠️', title: 'هل تريد تسليم الاختبار؟', text: `ما زال ${qCount(miss.length)} بدون إجابة (${miss.length === 1 ? 'السؤال' : 'الأسئلة'}: ${miss.map(i => num(i + 1)).join('، ')}). السؤال الذي لا تُجيب عنه درجته صفر.`,
+        buttons: [{ t: 'رجوع للأسئلة', c: 'w', f: () => jump(miss[0]) }, { t: 'تسليم الآن', c: 'g', f: () => finish(false) }] });
+    } else {
+      dialog({ ic: '📤', title: 'تسليم الاختبار', text: 'أجبت عن كل الأسئلة. هل أنت متأكد؟ بعد التسليم لا يمكنك تغيير إجاباتك.', buttons: [{ t: 'مراجعة إجاباتي', c: 'w' }, { t: 'نعم، سلّم', c: 'g', f: () => finish(false) }] });
+    }
+  };
+  status(); timer();
+  TICK.id = setInterval(tick, 1000);
+}
+function status() {
+  const C = ST.cur, n = C.qs.length, a = Object.keys(C.ans).length;
+  $('#done').textContent = `${num(a)} من ${num(n)} أسئلة مكتملة`;
+  $('#pbar').style.width = (a / n * 100) + '%';
+  $('#unans').innerHTML = `غير مجاب: <b>${num(n - a)}</b>`;
+  $$('#dots .dot').forEach((d, i) => d.classList.toggle('a', C.ans[i] != null));
+  const miss = C.qs.map((q, i) => C.ans[i] == null ? i : -1).filter(i => i >= 0);
+  $('#miss').innerHTML = miss.map(i => `<button class="dot" data-go="${i}">${num(i + 1)}</button>`).join('');
+}
+function timer() {
+  const C = ST.cur, el = $('#timer'); if (!el || !C) return;
+  const lim = C.left != null;
+  $('span', el).textContent = clock(lim ? C.left : C.used);
+  el.classList.toggle('up', !lim);
+  el.classList.toggle('warn', lim && C.left <= 300 && C.left > 60);
+  el.classList.toggle('crit', lim && C.left <= 60);
+}
+function tick() {
+  const C = ST.cur;
+  if (!C || screen !== 'exam' || document.hidden) return;
+  C.used++;
+  if (C.left != null) {
+    C.left = Math.max(0, C.left - 1);
+    if (C.left <= 300 && C.mins * 60 > 300 && !C.w.five) { C.w.five = 1; toast(`⏰ بقيت ${num(5)} دقائق`); }
+    if (C.left <= 60 && !C.w.one) { C.w.one = 1; toast('⏰ بقيت دقيقة واحدة'); }
+    if (C.left <= 0) { timer(); finish(true); return; }
+  }
+  timer();
+  if (C.used % 5 === 0) save();
+}
+function finish(timeUp) {
+  clearInterval(TICK.id);
+  const C = ST.cur; if (!C) return;
+  const g = grade(C);
+  ST.last = { qs: C.qs, ans: C.ans, used: C.used, d: Date.now(), units: C.units, timeUp: !!timeUp };
+  C.qs.forEach(q => { ST.seen[q.id] = (ST.seen[q.id] || 0) + 1; });
+  ST.hist.unshift({ d: ST.last.d, s: g.score, n: g.n, u: C.units, t: C.used });
+  ST.hist = ST.hist.slice(0, 30);
+  ST.cur = null; save();
+  sfx('whoosh');
+  go('result', { fresh: true, timeUp });
+}
+
+function result(arg = {}) {
+  const L = ST.last;
+  if (!L) return go('home');
+  const g = grade(L), p = g.score / g.n, bd = band(g.score, g.n), R = 70, CIRC = 2 * Math.PI * R;
+  const rows = (o, name) => Object.keys(o).sort().map(k => { const [a, n] = o[k], q = a / n; return `<div class="r"><span class="nm">${name(k)}</span><span class="bb"><i style="width:${Math.round(q * 100)}%;background:${barColor(q)}"></i></span><span class="sc">${num(a)}/${num(n)}</span></div>`; }).join('');
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>نتيجة الاختبار</b><small>العلوم · ${unitsLabel(L.units)}</small></div><button class="xbtn" id="home">الرئيسية</button></div>
+    <section class="box score">
+      <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#eef0f6" stroke-width="14"/>
+        <circle id="arc" cx="80" cy="80" r="${R}" fill="none" stroke="${barColor(p)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" style="transition:stroke-dashoffset 1.2s ease-out"/></svg>
+        <div class="n">${num(g.score)}<small>/${num(g.n)}</small></div></div>
+      <div class="grade">${BAND[bd].e} ${BAND[bd].w}</div>
+      <div class="kp"><span>النسبة: <b>${num(Math.round(p * 100))}٪</b></span><span>الوقت: <b>${clock(L.used)}</b></span><span>${fdate(L.d)}</span>${L.timeUp ? '<span>⏰ انتهى الوقت</span>' : ''}</div>
+      <div class="said">${ROBO()}<p>${BAND[bd].say}</p></div>
+    </section>
+    <section class="acts">
+      ${g.wrong.length ? `<button class="btn g" id="prac">🎯 تدرّب على أخطائك (${num(g.wrong.length)})</button>` : ''}
+      <button class="btn" id="again">🔁 أعد نفس الاختبار</button>
+      <button class="btn w" id="new">📝 اختبار جديد</button>
+      <button class="btn w ${g.wrong.length ? '' : 'full'}" id="copy">📋 نسخ النتيجة</button>
+    </section>
+    <textarea id="ctext" hidden readonly></textarea>
+    <section class="box"><h2>📚 حسب أجزاء الكتاب</h2><div class="rows">${rows(g.byU, u => partName(+u))}</div></section>
+    <section class="box"><h2>🧩 حسب المهارة</h2><div class="rows">${rows(g.byK, k => SKILLS[k])}</div></section>
+    <section class="box"><h2>✅ تصحيح الإجابات</h2>
+      <div class="seg fl" id="flt"><button data-v="all" class="on">كل الأسئلة (${num(g.n)})</button><button data-v="bad">الأخطاء فقط (${num(g.wrong.length)})</button></div></section>
+    <div id="rev">${L.qs.map((q, i) => card(q, i, 'review', L.ans[i])).join('')}</div>
+  </div>`;
+  requestAnimationFrame(() => setTimeout(() => { const a = $('#arc'); if (a) a.style.strokeDashoffset = CIRC * (1 - p); }, 60));
+  cardTools($('#rev'), () => ST.last.qs);
+  $('#home').onclick = () => go('home');
+  $('#again').onclick = () => { sfx('pop'); newTest(L.qs.map(q => q.id), L.units); };
+  $('#new').onclick = () => { sfx('pop'); newTest(draw(L.units), L.units.slice()); };
+  if ($('#prac')) $('#prac').onclick = () => { sfx('pop'); go('practice'); };
+  $('#copy').onclick = () => copyText(resultText());
+  $('#flt').onclick = e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    $$('#flt button').forEach(x => x.classList.toggle('on', x === b)); sfx('tick');
+    const bad = new Set(g.wrong);
+    $$('#rev .qc').forEach(c => { c.hidden = b.dataset.v === 'bad' && !bad.has(+c.dataset.i); });
+  };
+  if (arg.fresh) {
+    setTimeout(() => { if (screen !== 'result') return; if (p >= .8) { FX.confetti(); sfx('win'); } }, arg.timeUp ? 3600 : 500);
+    if (arg.timeUp) { dialog({ ic: '⏰', title: 'انتهى الوقت', text: `سلّمنا الاختبار بالإجابات التي اخترتها. أجبت عن ${qCount(Object.keys(L.ans).length)} من ${num(g.n)}.`, buttons: [{ t: 'عرض النتيجة', c: 'g' }] }); }
+  }
+}
+function resultText() {
+  const L = ST.last, g = grade(L), p = Math.round(g.score / g.n * 100);
+  const out = ['📝 نتيجة اختبار العلوم (الصف الثالث)', `الدرجة: ${num(g.score)} من ${num(g.n)} (${num(p)}٪): ${BAND[band(g.score, g.n)].w}`, `التاريخ: ${fdate(L.d)}، الوقت: ${clock(L.used)}${L.timeUp ? ' (انتهى الوقت)' : ''}`, unitsLabel(L.units), '', 'حسب أجزاء الكتاب:'];
+  Object.keys(g.byU).sort().forEach(u => out.push(`- ${partName(+u)}: ${num(g.byU[u][0])} من ${num(g.byU[u][1])}`));
+  out.push('', 'حسب المهارة:');
+  Object.keys(g.byK).sort().forEach(k => out.push(`- ${SKILLS[k]}: ${num(g.byK[k][0])} من ${num(g.byK[k][1])}`));
+  if (g.wrong.length) {
+    out.push('', 'أسئلة تحتاج مراجعة:');
+    g.wrong.forEach(i => {
+      const q = L.qs[i], b = QB[q.id], a = L.ans[i], name = o => o.startsWith('pic:') ? 'صورة' : o;
+      out.push(`- (${num(i + 1)}) ${b.q}${b.tb ? ' [جدول: ' + TABLES[b.tb].title + ']' : ''}`);
+      out.push(`  إجابته: ${a == null ? 'لم يُجب' : name(b.o[q.o[a]])}، والصحيح: ${name(b.o[0])}`);
+    });
+  }
+  return out.join('\n');
+}
+function copyText(t) {
+  const fall = () => { const ta = $('#ctext'); ta.hidden = false; ta.value = t; ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} toast(ok ? '✅ نُسخت النتيجة' : 'انسخ النص من المربع'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('✅ نُسخت النتيجة، يمكنك لصقها في رسالة'), fall);
+    else fall();
+  } catch (e) { fall(); }
+}
+
+let PR = null;
+function practice() {
+  const L = ST.last;
+  if (!L) return go('home');
+  const g = grade(L);
+  if (!g.wrong.length) return go('result');
+  PR = { items: g.wrong.map(i => ({ id: L.qs[i].id, o: order(QB[L.qs[i].id]) })), ans: {} };
+  app.innerHTML = `<div class="wrap">
+    <div class="ebar"><div class="et"><b>🎯 تدرّب على أخطائك</b><small id="pcount"></small></div><button class="xbtn" id="back">النتيجة</button></div>
+    <section class="box ptop">${ROBO()}<p>هذه الأسئلة التي أخطأت فيها أو تركتها. اختر الإجابة، وسترى التصحيح والشرح مباشرة.</p></section>
+    <div id="pq">${PR.items.map((q, i) => card(q, i, 'practice')).join('')}</div>
+    <section class="box pend" id="pend" hidden></section>
+  </div>`;
+  const list = $('#pq');
+  cardTools(list, () => PR.items);
+  list.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const c = o.closest('.qc'), i = +c.dataset.i;
+    if (PR.ans[i] != null) return;
+    const j = +o.dataset.j; PR.ans[i] = j;
+    const ok = PR.items[i].o[j] === 0;
+    c.outerHTML = card(PR.items[i], i, 'practice', j);
+    sfx(ok ? 'ok' : 'no');
+    pstatus();
+  });
+  $('#back').onclick = () => go('result');
+  pstatus();
+}
+function pstatus() {
+  const n = PR.items.length, a = Object.keys(PR.ans).length, ok = PR.items.filter((q, i) => PR.ans[i] != null && q.o[PR.ans[i]] === 0).length;
+  $('#pcount').textContent = `أجبت عن ${num(a)} من ${num(n)}، الصحيح منها ${num(ok)}`;
+  if (a < n) return;
+  const el = $('#pend');
+  el.hidden = false;
+  el.innerHTML = `<div class="big">${ok === n ? '🏆' : '💪'}</div><p>أنهيت التدريب! أجبت إجابة صحيحة عن <b>${num(ok)}</b> من <b>${num(n)}</b>.</p>
+    <div class="acts" style="grid-template-columns:1fr 1fr"><button class="btn w" id="pres">عودة إلى النتيجة</button><button class="btn" id="pnew">📝 اختبار جديد</button></div>`;
+  $('#pres').onclick = () => go('result');
+  $('#pnew').onclick = () => { const L = ST.last; newTest(draw(L.units), L.units.slice()); };
+  setTimeout(() => { el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); if (ok === n) { FX.confetti(); sfx('win'); } }, 900);
+}
+
+/* ---------- start ---------- */
+window.addEventListener('pagehide', save);
+go('home');
+
+</script>
+</body>
+</html>

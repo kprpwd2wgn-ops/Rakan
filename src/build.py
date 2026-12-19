@@ -193,6 +193,17 @@ def build_wecantest():
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*BANK*/',rd('bank.js')).replace('/*ART*/',rd('art.js',os.path.join(R,'wecan'))).replace('/*APP*/',rd('app.js'))
     open(os.path.join(O,'we-can-3-test.html'),'w',encoding='utf-8').write(html)
     print('built we-can-3-test.html',len(html))
+# ---- اختبار العلوم: python3 src/build.py sciencetest  ->  science-3-test.html ----
+# The page is src/sciencetest/page.html with its style, its questions (bank.js), the drawings of src/science/art.js and
+# the labelled ones of src/sciencetest/art.js, and its app. Checked by tools/science-test-check.js.
+def build_sciencetest():
+    S=os.path.join(R,'sciencetest'); rd=lambda f,d=S:open(os.path.join(d,f),encoding='utf-8').read()
+    art=rd('art.js',os.path.join(R,'science'))+'\n'+rd('art.js')
+    js=rd('bank.js')+art+rd('app.js')
+    assert '</script' not in js.lower()
+    html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*BANK*/',rd('bank.js')).replace('/*ART*/',art).replace('/*APP*/',rd('app.js'))
+    open(os.path.join(O,'science-3-test.html'),'w',encoding='utf-8').write(html)
+    print('built science-3-test.html',len(html))
 # ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
 # The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
 # Its voices: tools/read-voices.py (the lines come from src/read/lines.js).
@@ -222,4 +233,4 @@ def build_science():
     assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
     open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built science-3-explain.html',len(html),content.stats(book))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build(n)

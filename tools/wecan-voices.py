@@ -9,7 +9,9 @@ voice, told to speak Saudi Arabic with <lang xml:lang="ar-SA">) and, for Ollie's
   English (Ollie, en-US-SaraNeural)         sara/voices/<sha1(text)[:12]>.mp3, shared with the We Can! 3 test;
                                             <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
   spelled (Sara, letter by letter)          sara/spell/<sha1('spell:'+text)[:12]>.mp3
-  Arabic (Robo, en-US-BrianMultilingualNeural in ar-SA)   brian/voices/<sha1(text)[:12]>.mp3
+  Arabic (Robo, en-US-BrianMultilingualNeural in ar-SA)   brian/voices/<sha1(text)[:12]>.mp3, or <sha1('g:'+text)[:12]>.mp3
+                                            for a line with a word of tools/brian_sounds.py (الإنجليزية, الجولف ...),
+                                            which Azure is given with its sound, since Brian reads ج as in «جمل»
 Before that they were Ava (ollie/voices/, we-can-3-explain/sp/) and Hamed (we-can-3-explain/ar/, word-falcon/arw/).
 Clips nothing else uses were removed at each change (we-can-3-explain/ar/ and sp/, then Ana's ana/; all are in the git
 history), while ollie/voices/ and word-falcon/arw/ stay for the other games. To change a voice: set it below with a
@@ -37,6 +39,9 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src' / 'wecan'))
 import content  # noqa: E402
+
+sys.path.insert(0, str(ROOT / 'tools'))
+import brian_sounds as bs  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('ev', Path(__file__).with_name('english-voices.py'))
 ev = importlib.util.module_from_spec(spec)
@@ -82,7 +87,7 @@ def clip_path(kind, text):
         return EN_DIR / f'{sha(text)}-slow.mp3'
     if kind == 'p':
         return SP_DIR / f'{sha("spell:" + text)}.mp3'
-    return AR_DIR / f'{sha(text)}.mp3'
+    return AR_DIR / f'{sha(bs.tag(text) + text)}.mp3'
 
 
 def collect():
@@ -151,7 +156,8 @@ BOOK_KEY_WORDS = ['chant', 'check', 'complete', 'copy', 'exercise', 'match', 'mi
 def speak(key, region, voice, items):
     """One Azure request for several lines; items are (kind, text), 'p' spelled letter by letter."""
     lang = AR_LANG if voice == AR_VOICE else '-'.join(voice.split('-')[:2])
-    say = lambda k, t: f'<say-as interpret-as="characters">{escape(t)}</say-as>' if k == 'p' else escape(t)
+    say = lambda k, t: (f'<say-as interpret-as="characters">{escape(t)}</say-as>' if k == 'p'
+                        else bs.ssml(t) if voice == AR_VOICE else escape(t))
     body = f'<break time="{ev.GAP_MS}ms"/>'.join(say(k, t) for k, t in items)
     if voice == AR_VOICE:   # a multilingual voice: say which language, or it guesses from the text
         body = f"<lang xml:lang='{AR_LANG}'>{body}</lang>"
@@ -178,6 +184,9 @@ def record(key, region, voice, items, log):
 
 
 def record_missing(lines):
+    bad = sorted({w for pack, kind, text in lines if pack and kind == 'r' for w in bs.unknown(text)})
+    if bad:   # Brian would say these with ج: give tools/brian_sounds.py their prefix or ending first
+        sys.exit('words tools/brian_sounds.py cannot read: ' + ' '.join(bad))
     todo = {'en': [], 'ar': []}
     for pack, kind, text in lines:
         if pack is None:

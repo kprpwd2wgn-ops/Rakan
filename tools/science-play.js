@@ -61,7 +61,8 @@ function fnv36(text) { let h = 2166136261; for (const ch of text) { h ^= ch.code
     const right = await page.evaluate(() => {
       const s = P.scenes[P.i], bs = [...document.querySelectorAll('.opt')], txt = b => b.textContent.trim();
       if (s.t === 't') return s.ok ? 0 : 1;
-      if (s.t === 'p') return bs.findIndex(b => b.innerHTML === pic(s.ok));
+      // a drawn picture comes back from innerHTML written the browser's way, so compare it parsed the same way
+      if (s.t === 'p') { const d = document.createElement('div'); d.innerHTML = pic(s.ok); return bs.findIndex(b => b.innerHTML === d.innerHTML); }
       let want = null;
       if (s.t === 'c') want = plain(s.ok);
       if (s.t === 'g') want = plain(s.e.match(/\[([^\]]+)\]/)[1]);

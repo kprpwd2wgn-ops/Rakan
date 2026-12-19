@@ -7,7 +7,9 @@ table rows, steps, experiments, the answers of think cards and the reason after 
 no instructions, praise or headings (her rule since 17 Dec 2026), and no Quran verse (shown only).
 One voice, the Arabic one she chose on 18 Dec 2026 for روبو يشرح We Can! 3 and asked for here too («بنفس كل شيء /
 الطريقه والصوت العربي وكل شيء»): Brian (en-US-BrianMultilingualNeural) speaking Saudi Arabic inside <lang xml:lang='ar-SA'>,
-asked exactly as tools/wecan-voices.py asks him, levelled to -14.5 LUFS.
+asked exactly as tools/wecan-voices.py asks him, levelled to -14.5 LUFS. A word of tools/brian_sounds.py (كيلوجرام ...)
+is sent with its sound, since Brian reads ج as in «جمل»; such a line's clip is named sha1('g:' + text), and packs.json
+lists its key under 'g', so a clip packed before that fix is not taken back out of the packs but recorded again.
 
 Only the packs are kept in git (the site is near GitHub Pages' 1 GB). Single clips live in .voice-cache/science/ (not in
 git); in a new session the tool first takes each clip back out of the packs (packs.json says where), so only lines whose
@@ -34,7 +36,6 @@ import statistics
 import sys
 import time
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('science_content', ROOT / 'src/science/content.py')
@@ -44,6 +45,8 @@ spec = importlib.util.spec_from_file_location('ev', Path(__file__).with_name('en
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 gv = ev.gv
+sys.path.insert(0, str(ROOT / 'tools'))
+import brian_sounds as bs  # noqa: E402
 
 VOICE, LANG = 'en-US-BrianMultilingualNeural', 'ar-SA'
 OUT = ROOT / 'science-3-explain/voices'
@@ -72,7 +75,7 @@ def fnv36(text):
 
 
 def clip(text):
-    return CACHE / f'{sha(text)}.mp3'
+    return CACHE / f'{sha(bs.tag(text) + text)}.mp3'
 
 
 def collect():
@@ -90,7 +93,7 @@ def unpack_old(lines):
     for _, text in lines:
         dest = clip(text)
         e = idx['c'].get('r' + fnv36(text))
-        if dest.exists() or not e:
+        if dest.exists() or not e or (bs.tag(text) and 'r' + fnv36(text) not in idx.get('g', [])):
             continue
         name = e[0]
         if name not in data:
@@ -105,7 +108,7 @@ def unpack_old(lines):
 
 
 def ssml(texts):
-    body = f'<break time="{ev.GAP_MS}ms"/>'.join(escape(t) for t in texts)
+    body = f'<break time="{ev.GAP_MS}ms"/>'.join(bs.ssml(t) for t in texts)
     body = f"<lang xml:lang='{LANG}'>{body}</lang>"   # a multilingual voice: say which language, or it guesses
     return (f"<speak version='1.0' xml:lang='{LANG}'><voice name='{VOICE}'>"
             f"<break time='300ms'/>{body}</voice></speak>")
@@ -205,6 +208,9 @@ def odd_clips(texts):
 
 def record_missing(lines):
     texts = list(dict.fromkeys(t for _, t in lines))
+    bad = sorted({w for t in texts for w in bs.unknown(t)})
+    if bad:   # Brian would say these with ج: give tools/brian_sounds.py their prefix or ending first
+        sys.exit('words tools/brian_sounds.py cannot read: ' + ' '.join(bad))
     todo = [t for t in texts if not clip(t).exists()]
     if not todo:
         return
@@ -258,6 +264,7 @@ def pack(lines):
         (OUT / f'pack-{name}.mp3').write_bytes(bytes(buf))
     ver = {n: hashlib.sha1(bytes(packs[n])).hexdigest()[:8] for n in packs}
     (OUT / 'packs.json').write_text(json.dumps({'packs': {n: f'pack-{n}.mp3?v={ver[n]}' for n in sorted(packs)}, 'c': index,
+                                                'g': sorted('r' + fnv36(t) for _, t in lines if bs.tag(t) and clip(t).exists()),
                                                 'done': not missing}, ensure_ascii=False, separators=(',', ':')) + '\n',
                                     encoding='utf-8')
     return packs, missing

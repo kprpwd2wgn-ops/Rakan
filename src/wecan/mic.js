@@ -254,7 +254,9 @@ function micBox(st, tok, o) {
       o.done(res.ok, res, tries === 1);
       if (res.ok) {
         sfx('ok'); burstAt(fx); react('yay');
-        VO.say([E(pick(PRAISE)), 300]).then(fine => { if (fine && live(tok)) step(1); });
+        // the right answer stays on screen at least about two seconds before the next card
+        const t0 = Date.now();
+        VO.say([E(pick(PRAISE)), 300]).then(fine => { if (fine) setTimeout(() => { if (live(tok)) step(1); }, Math.max(0, 2200 - (Date.now() - t0))); });
         $('mrow').hidden = false; $('mtry').hidden = true;
       } else {
         sfx('pop'); react('oops');

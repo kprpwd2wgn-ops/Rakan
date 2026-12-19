@@ -130,6 +130,26 @@ body.ctl-on .view{padding-bottom:190px}
 .vchips button.on{border-color:var(--blue);background:var(--blue);color:#fff}
 .vchips select{min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 10px;max-width:100%}
 .pcard{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* today's practice: the story of the week on the home page, and the bar that leads through the five steps */
+.btn.good{background:var(--good);color:#fff}
+.goday{background:var(--panel);border-radius:20px;padding:14px;margin-bottom:12px}
+.gd-top{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.gd-cv{width:52px;height:52px;border-radius:16px;background:var(--sc);display:flex;align-items:center;justify-content:center}
+.gd-cv svg.av{width:42px;height:42px}
+.gd-top small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.gd-top b{display:block;font-family:var(--fh);font-size:21px;font-weight:600;line-height:1.15}
+.gd-n{font-family:var(--fh);font-weight:700;font-size:17px;background:var(--hl);color:#1b1b1b;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.gd-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.gd-days span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15}
+.gd-days i{width:32px;height:32px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--fh);font-size:16px}
+.gd-days i svg{width:18px;height:18px;stroke-width:3}
+.gd-days .ok{color:var(--good)}.gd-days .ok i{background:var(--good);color:#fff}
+.gd-days .now{color:var(--ink)}.gd-days .now i{background:var(--blue);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent)}
+.gd-d{margin:10px 0 0;font-weight:600}
+.pl.skip{opacity:.8}.pl.skip .st{color:var(--mute)}
+.godone{text-align:center;border:3px solid var(--good);margin-bottom:26px}
+.godone b{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fh);font-size:22px;color:var(--good);margin-bottom:6px}
+.godone p{margin:0 0 6px}
 </style>
 <section class="view" id="v-home" aria-labelledby="hTitle">
   <div class="hero">
@@ -182,7 +202,9 @@ body.ctl-on .view{padding-bottom:190px}
       <button class="btn pri" id="setupDone"><svg class="i"><use href="#i-check"/></svg>These voices are good</button>
     </div>
     <h2>Today's plan</h2>
+    <div id="goHead"></div>
     <div class="plan" id="planList"></div>
+    <div id="goEnd"></div>
     <h2>My badges</h2>
     <div class="badges" id="badges"></div>
     <div class="card pcard">
@@ -375,7 +397,7 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 .which button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}.which button.no{border-color:var(--bad)}
 </style>
 <section class="view" id="v-sentences" aria-labelledby="snTitle">
-  <div class="band head"><div class="wrap">
+  <div class="band head" id="snHead"><div class="wrap">
     <h1 id="snTitle">Sentence builder</h1>
     <p class="mute">A sentence is like a train. Put the cars in the right order!</p>
     <div class="train" id="trainDemo"></div>
@@ -383,9 +405,11 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
   </div></div>
   <div class="band" style="padding-top:0"><div class="wrap">
     <div class="bld" id="bld"></div>
-    <h2 style="margin-top:28px">Sentence secrets</h2>
-    <p class="mute">Little rules that make your English correct.</p>
-    <div id="tips"></div>
+    <div id="tipsSec">
+      <h2 style="margin-top:28px">Sentence secrets</h2>
+      <p class="mute">Little rules that make your English correct.</p>
+      <div id="tips"></div>
+    </div>
   </div></div>
 </section>
 
@@ -420,18 +444,30 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
       <h1 id="pTitle" style="font-family:var(--fa);font-weight:700">دليل الوالدين</h1>
       <p>البرنامج بالإنجليزي حتى يتعوّد ابنك أن يفهم الإنجليزي بالإنجليزي. هذه الصفحة فقط بالعربي لك.</p>
       <div class="pg">
-        <div class="card"><h3>كل يوم ١٥–٢٠ دقيقة</h3>
+        <div class="card"><h3>تمرين اليوم: ٥ خطوات في نحو ٢٠ دقيقة</h3>
+          <p>يضغط <bdi dir="ltr">Start today's practice</bdi> في الصفحة الأولى، فيمشي معه البرنامج خطوة خطوة، وبعد كل خطوة يضغط <bdi dir="ltr">Next</bdi>. بعد الخطوة الخامسة يظهر «انتهى تمرين اليوم» ويقف، وفي اليوم التالي تكون خطته جاهزة.</p>
           <ol>
-            <li><b>سرّ واحد</b> (٣ دقائق): يسمع القاعدة، يقرأ الكلمات وحده ثم يضغط ليتأكد، ثم الاختبار.</li>
-            <li><b>قصة</b> (٧ دقائق): <bdi>Listen</bdi> ثم <bdi>Echo</bdi> (يردّد) ثم <bdi>Turns</bdi> (يقرأ دور رايان) ثم <bdi>You read</bdi> ثم <bdi>Timer</bdi>.</li>
-            <li><b>الجمل</b> (٣ دقائق): يرتّب ٣–٥ جمل بالألوان.</li>
-            <li><b>السرعة</b> (دقيقتان): كلمات القلب أو العبارات السريعة.</li>
+            <li><b>سرّ قراءة</b> (٤ دقائق): يسمع القاعدة، ويقرأ الكلمات، ثم اختبار قصير. إذا لم ينجح فيه مرتين يرجع السرّ نفسه غدًا.</li>
+            <li><b>بطاقات الكلمات</b> (دقيقتان): كلمات القصة الصعبة. في أول يوم من القصة يتعرّف عليها قبل أن يقرأها.</li>
+            <li><b>القصة</b> (٧ دقائق): بطريقة اليوم (في البطاقة التالية).</li>
+            <li><b>الجمل</b> (٣ دقائق): يرتّب جمل القصة بالألوان، أو يتعلّم سرًّا من أسرار الجملة.</li>
+            <li><b>تحدّي السرعة</b> (دقيقتان): ليختم يومه بشيء ممتع.</li>
           </ol>
+          <p>زر <bdi dir="ltr">Skip</bdi> للضرورة فقط، مثل عدم وجود صوت. وأزرار أسفل الصفحة تبقى للقراءة واللعب الحر بعد انتهاء التمرين.</p>
         </div>
-        <div class="card"><h3>التكرار يصنع السرعة والثقة</h3>
-          <p>اقرأ <b>نفس القصة ٣–٤ أيام</b> قبل الانتقال لغيرها. في كل مرة يرى أنه صار أسرع، وهذا يبني ثقته. الدقة أولًا ثم السرعة، وقارنه بنفسه فقط.</p>
-          <p>ألوان الأسرار تساعده في الأيام الأولى. عندما يتقن القصة أطفئ <bdi>Secret colors</bdi> ليقرأها مثل كتاب عادي.</p>
+        <div class="card"><h3>القصة الواحدة في ٥ أيام</h3>
+          <p>تكرار القصة نفسها هو ما يصنع السرعة والثقة: كل يوم يقرؤها بطريقة جديدة، ويرى بنفسه أنه صار أسرع. الدقة أولًا ثم السرعة، وقارنه بنفسه فقط.</p>
+          <ol>
+            <li><b>يستمع ويردّد</b>: <bdi>Listen</bdi> ثم <bdi>Echo</bdi>.</li>
+            <li><b>بالتناوب</b>: يقرأ دور رايان، ثم دور سارا.</li>
+            <li><b>وحده</b>: <bdi>You read</bdi>، ثم المؤقّت أول مرة.</li>
+            <li><b>سباق الوقت</b>: بلا ألوان مثل كتاب عادي، مرتين ليغلب وقته، ثم ٣ أسئلة فهم.</li>
+            <li><b>يوم العرض</b>: يقرأ القصة لأمه أو لأبيه كأنه ممثل، بدور سارا أو رايان، ثم تعطونه نجمة إلى ثلاث نجوم.</li>
+          </ol>
+          <p>لا ينتقل البرنامج إلى اليوم التالي من القصة إلا في يوم جديد، وبعد أن يُنهي خطوة القصة. إذا لم يُنهها يُعاد اليوم نفسه غدًا.</p>
+          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي رابط GitHub تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
         </div>
+        <div class="card"><h3>سجل التمرين</h3><div id="goLog"></div></div>
         <div class="card"><h3>عندما يخطئ</h3>
           <ul>
             <li>انتظر ٣–٥ ثوانٍ قبل أن تساعده، ليحاول بنفسه.</li>
@@ -462,6 +498,30 @@ textarea{min-height:140px;line-height:1.5;resize:vertical}
 .tabs a svg{width:25px;height:25px}
 .tabs a.on{color:var(--blue)}
 </style>
+<!-- today's practice: in place of the tabs while he follows the day's five steps -->
+<style>
+.gobar{position:fixed;left:0;right:0;bottom:0;z-index:28;background:var(--blue2);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:64px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+body.go-on .tabs{display:none}
+.gobar .ibtn{color:#fff}
+.gb-mid{display:grid;gap:4px;justify-items:start;min-width:0}
+.gb-mid b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gb-dots{display:flex;gap:5px}
+.gb-dots i{width:24px;height:8px;border-radius:99px;background:rgba(255,255,255,.25)}
+.gb-dots i.ok{background:var(--hl)}.gb-dots i.sk{background:rgba(255,255,255,.5)}.gb-dots i.now{background:#fff}
+.gb-next{min-height:48px}
+.gb-next.skip{background:transparent;color:#dfe6ff;border:2px solid rgba(255,255,255,.35);font-size:15px;padding:6px 14px}
+.gb-next.go{background:var(--hl);color:#1b1b1b;animation:gopulse 1.4s ease-in-out infinite}
+@keyframes gopulse{0%,100%{box-shadow:0 0 0 0 rgba(255,225,77,.75)}50%{box-shadow:0 0 0 10px rgba(255,225,77,0)}}
+body.go-on #rdHead,body.go-on #storyIn .nextrow,body.go-on [data-dback],body.go-on #secBody [data-back],body.go-on #secBody [data-next],body.go-on #secBody [data-drill],body.go-on [data-learn]{display:none!important}
+.gotag{display:inline-block;background:var(--hl);color:#1b1b1b;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin:6px 0 8px}
+.modes.gotasks{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.modes.gotasks button:disabled{opacity:.45;cursor:default}
+</style>
+<nav class="gobar" id="gobar" hidden aria-label="Today's practice">
+  <button class="ibtn" id="goX" aria-label="Stop for now"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="gb-mid"><div class="gb-dots" id="goDots"></div><b id="goName"></b></div>
+  <button class="btn gb-next" id="goNext">Skip</button>
+</nav>
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-tab="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
   <a href="#secrets" data-tab="secrets"><svg class="i"><use href="#i-key"/></svg>Secrets</a>

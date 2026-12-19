@@ -30,15 +30,18 @@ function say(text, who, opts) {
 }
 function updateStars() { $('#hStars b').textContent = P.stars; const s = $('#stStars'); if (s) s.textContent = P.stars; }
 function addStars(n) { if (!n) return; P.stars += n; RS.markDay(); RS.save(); updateStars(); }
-function planDone(k) { const p = RS.plan(); if (!p.done[k]) { p.done[k] = 1; RS.save(); } }
+/* the celebration's button says "Yay!"; in today's practice, once a step is done, it says "Next: …" and opens it */
+let celeAfter = null;
+function celeClose(run) { $('#cele').hidden = true; const f = celeAfter; celeAfter = null; $('#ceOk').textContent = 'Yay!'; if (run && f) f(); }
 function celebrate(title, sub, n, who) {
+  celeAfter = null; $('#ceOk').textContent = 'Yay!';
   $('#ceT').textContent = title; $('#ceP').textContent = sub || '';
   $('#ceN').hidden = !n; $('#ceN b').textContent = '+' + n;
   $('#cele').hidden = false; $('#ceOk').focus();
   if (n) addStars(n); else { RS.markDay(); RS.save(); }
   if (canSpeak() && !S.mute) setTimeout(() => say(title, who || (Math.random() < 0.5 ? 'sara' : 'ryan')), 120);
 }
-$('#ceOk').addEventListener('click', () => { $('#cele').hidden = true; });
+$('#ceOk').addEventListener('click', () => celeClose(true));
 
 /* ---------- router ---------- */
 const VIEWS = ['home', 'secrets', 'read', 'sentences', 'my-text', 'parents'];
@@ -136,7 +139,7 @@ function openSettings() {
     $('#rst', m).onclick = () => {
       $('#rstC', m).innerHTML = '<p>All stars, scores and saved texts will be deleted. Are you sure?</p><div class="row"><button class="btn" id="rstNo">Keep my progress</button><button class="btn pri" id="rstYes" style="background:var(--bad)">Delete everything</button></div>';
       $('#rstNo', m).onclick = () => { $('#rstC', m).innerHTML = ''; };
-      $('#rstYes', m).onclick = () => { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], plan: {}, gen: [], dict: {}, seen: {} }); RS.save(); closeModal(); updateStars(); show(cur); RS.toast('Progress deleted.'); };
+      $('#rstYes', m).onclick = () => { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {} }); RS.save(); closeModal(); updateStars(); goLeave(); show(cur); RS.toast('Progress deleted.'); };
     };
   });
 }
@@ -230,7 +233,7 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#sheet').hidden) { e.preventDefault(); closeSheet(); }
   else if (!$('#modal').hidden) { e.preventDefault(); closeModal(); }
-  else if (!$('#cele').hidden) { e.preventDefault(); $('#cele').hidden = true; }
+  else if (!$('#cele').hidden) { e.preventDefault(); celeClose(false); }
 });
 
 /* ---------- microphone (shared): he reads, the page writes what it heard and checks it ---------- */
@@ -332,23 +335,204 @@ function homeSetup() {
   box.hidden = false; voicePicker($('#setupPick'));
 }
 $('#setupDone').addEventListener('click', () => { S.setup = true; RS.saveS(); $('#voiceSetup').hidden = true; say(RS.ui.ready, 'sara'); });
+
+/* ---------- TODAY'S PRACTICE: one plan a day, step by step, then it ends ----------
+   She asked on 19 Dec 2026: «اذا دخل يمشي على خطه معينه ثم ينتهي / وفي اليوم التالي يدخل يمشي على خطه ثم ينتهي».
+   Five steps a day (about 20 minutes): a reading secret, word cards, the story, sentences, a speed challenge.
+   A story is read on five days, each day in a new way (reading the same text again and again is what builds speed and
+   confidence), and the plan moves to the next story day only on a later date and only if that day's story step was done.
+   After the six stories, Claude writes a new one on a topic he picks (on the play link); elsewhere the six come round again.
+   Saved in P.go: sid the story, sd its day (1-5), d the date of today's plan, done the steps done today (1, or 's' skipped),
+   fin the date today's practice was finished, sec/tip/drill/words what today's steps hold, tk the story tasks done today,
+   n the days finished, hist one entry per finished day, past once the six stories were read, ri the next old story
+   to read again, rv the next secret to review once all are learned, lv the level of the last story Claude wrote. */
+const DAYS = [
+  { t: 'Listen and echo', tag: 'Listen', tasks: [{ m: 'listen', t: 'Listen' }, { m: 'echo', t: 'Echo' }] },
+  { t: 'Take turns', tag: 'Turns', tasks: [{ m: 'turns', role: 'ryan', t: 'You are Ryan', info: 'You are Ryan. Sara reads her lines, and you read yours. Tap Start.' }, { m: 'turns', role: 'sara', t: 'You are Sara', info: 'Now you are Sara. Ryan reads his lines, and you read yours. Tap Start.' }] },
+  { t: 'Read alone', tag: 'Alone', tasks: [{ m: 'solo', t: 'You read' }, { m: 'timer', t: 'Timer' }] },
+  { t: 'Beat the clock', tag: 'Clock', plain: true, tasks: [{ m: 'timer', t: 'Timer', info: 'No colors today: read it like a real book. Read every word out loud, then tap I finished.' }, { m: 'timer', t: 'Beat it', info: 'Read it again. Can you beat your time?' }, { m: 'q', t: 'Questions', info: 'Answer the questions below the story.' }] },
+  { t: 'Show day', tag: 'Show', plain: true, tasks: [{ m: 'turns', show: true, t: 'Show time', info: 'Show time! Read the story to Mom or Dad, like an actor. Choose who you are, then tap Start.' }] }
+];
+const GO = { on: false, k: null };
+const goIs = k => GO.on && GO.k === k;
+const goStory = () => (P.go && P.go.sid && storyById(P.go.sid)) || null;
+const bigIco = id => '<svg class="i" style="width:30px;height:30px"><use href="#i-' + id + '"/></svg>';
+function goPickSecret(g) {
+  const s = RS.secrets.find(x => !P.sec[x.id]);
+  g.secRv = !s;
+  return (s || RS.secrets[(g.rv || 0) % RS.secrets.length]).id;
+}
+function goPickTip(g) { return (RS.tips.find(x => !P.tips[x.id]) || RS.tips[(g.n || 0) % RS.tips.length]).id; }
+/* day 1: the story's own words, before he meets them in the story; later days: the ones he does not know yet */
+function goPickWords(st, sd) {
+  const key = w => w.w.toLowerCase(), known = w => ((P.words[key(w)] || {}).box || 0) >= 2;
+  const sw = (st && st.words) || [];
+  if (sd === 1 && sw.length) return sw.filter(w => !known(w)).concat(sw.filter(known)).slice(0, 8).map(key);
+  const met = new Set(sw.map(key));
+  storiesAll().forEach(s => { const p = P.st[s.id]; if (p && (p.listen || p.echo || p.turns || p.solo || (p.runs || []).length)) (s.words || []).forEach(w => met.add(key(w))); });
+  const all = deck(), out = [], add = w => { const k = key(w); if (!out.includes(k)) out.push(k); };
+  sw.filter(w => !known(w)).forEach(add);
+  all.filter(w => (P.words[key(w)] || {}).add && !known(w)).forEach(add);
+  U.shuffle(all.filter(w => met.has(key(w)) && !known(w))).forEach(add);
+  if (out.length < 6) U.shuffle(sw).concat(U.shuffle(all.filter(w => met.has(key(w))))).forEach(add);
+  return out.slice(0, 6);
+}
+/* the story's five sentences to build: two on day 1, two on day 3, one on day 5 (tips on the other days) */
+function goBuildIds(st, sd) {
+  const b = (st && !st.gen && st.build) || [];
+  if (!b.length || sd % 2 === 0) return null;
+  const per = Math.ceil(b.length / 3), k = (sd - 1) / 2;
+  const ids = b.map((_, i) => st.id + '-' + i).slice(k * per, k * per + per);
+  return ids.length ? ids : null;
+}
+function goOldStory(g) { g.sid = RS.stories[(g.ri || 0) % RS.stories.length].id; g.ri = (g.ri || 0) + 1; g.tk = null; }
+/* a story to make: on a page where Claude cannot write, read one of the six again */
+function goResolve(g) {
+  if (g.sid && !storyById(g.sid)) { g.sid = ''; g.sd = 1; }
+  if (!g.sid && !(window.claude && typeof window.claude.use === 'function' && !AI.off)) goOldStory(g);
+}
+function goNextStory(g) {
+  const i = RS.stories.findIndex(s => s.id === g.sid);
+  if (i === RS.stories.length - 1) g.past = 1;
+  g.sd = 1; g.sid = !g.past && i >= 0 && i < RS.stories.length - 1 ? RS.stories[i + 1].id : '';
+}
+function goNextText(g) {
+  const i = RS.stories.findIndex(s => s.id === g.sid);
+  return !g.past && i >= 0 && i < RS.stories.length - 1 ? 'a new story, “' + RS.stories[i + 1].t + '”' : 'a new story';
+}
+/* today's plan: made once a day; the story day moves on only after a day whose story step was done */
+function goDay() {
+  let g = P.go;
+  if (!g || !g.sid && g.sid !== '') g = P.go = { sid: currentStory().id, sd: 1, d: '', done: {}, n: 0, hist: [] };
+  const t = U.today();
+  if (g.d !== t) {
+    if (g.d && g.done && g.done.story === 1) { if (g.sd >= 5) goNextStory(g); else g.sd++; }
+    g.d = t; g.done = {}; g.s0 = P.stars; g.tries = 0; g.bt = []; g.tk = null;
+    goResolve(g);
+    g.sec = goPickSecret(g); g.tip = goPickTip(g); g.drill = (planDrill() || {}).id; g.words = goPickWords(goStory(), g.sd);
+    RS.save();
+  } else goResolve(g);
+  return g;
+}
+function goSteps() {
+  const g = P.go, st = goStory(), D = DAYS[g.sd - 1], sec = secById(g.sec) || RS.secrets[0];
+  const ids = goBuildIds(st, g.sd), tip = RS.tips.find(x => x.id === g.tip) || RS.tips[0];
+  const dr = drillSets().find(d => d.id === g.drill) || planDrill();
+  return [
+    { k: 'secret', short: 'Reading secret', t: (g.secRv ? 'Practice a secret: ' : 'Reading secret: ') + sec.t, d: sec.sound, bg: 'var(--c-' + sec.cat + ')',
+      ic: '<span style="font-size:' + (sec.big.length > 4 ? 15 : 20) + 'px">' + esc(sec.big.split(' ')[0].replace('|', '·')) + '</span>', open: () => goTo('secrets', () => openSecret(sec.id)) },
+    { k: 'words', short: 'Word cards', t: 'Word cards', d: g.sd === 1 && st && st.words && st.words.length ? 'New words from the story' : (g.words || []).length + ' words: what do they mean?', bg: 'var(--c-magic)', ic: bigIco('spark'), open: () => readStep(goWords) },
+    { k: 'story', short: 'Story', t: st ? 'Story: ' + st.t : 'A new story', d: 'Day ' + g.sd + ' of 5: ' + D.t, bg: st ? st.c : '#6b4fd8', ic: '<svg style="width:40px;height:40px"><use href="#av-' + (g.sd % 2 ? 'sara' : 'ryan') + '"/></svg>', open: () => readStep(goStoryOpen) },
+    ids ? { k: 'sent', short: 'Sentences', t: 'Build ' + ids.length + ' sentence' + (ids.length > 1 ? 's' : ''), d: 'Sentences from the story', bg: 'var(--r-who)', ic: bigIco('train'), open: () => goTo('sentences', () => window.scrollTo(0, 0)) }
+      : { k: 'sent', short: 'Sentence secret', t: 'Sentence secret', d: tip.t, bg: 'var(--r-when)', ic: bigIco('train'), open: () => goTo('sentences', () => window.scrollTo(0, 0)) },
+    { k: 'speed', short: 'Speed challenge', t: 'Speed challenge', d: dr ? dr.t : '', bg: 'var(--blue)', ic: bigIco('timer'), open: () => readStep(() => openDrill(dr.id)) }
+  ];
+}
+function readStep(fn) { goTo('read', () => { closeStory(true); fn(); window.scrollTo(0, 0); }); }
+function goNextStep() {
+  const g = P.go, steps = goSteps(), i = steps.findIndex(s => s.k === GO.k);
+  for (let j = 1; j <= steps.length; j++) { const s = steps[(i + j + steps.length) % steps.length]; if (!g.done[s.k]) return s; }
+  return null;
+}
+function goBar() {
+  if (!GO.on) return;
+  const g = P.go, steps = goSteps(), i = steps.findIndex(s => s.k === GO.k), nx = goNextStep(), done = !!g.done[GO.k];
+  $('#gobar').hidden = false;
+  $('#goDots').innerHTML = steps.map((x, k) => '<i class="' + (g.done[x.k] === 1 ? 'ok' : g.done[x.k] ? 'sk' : k === i ? 'now' : '') + '"></i>').join('');
+  $('#goName').textContent = 'Step ' + (i + 1) + ' of 5: ' + steps[i].short;
+  const b = $('#goNext');
+  b.className = 'btn gb-next ' + (done ? 'go' : 'skip');
+  b.innerHTML = done ? (nx ? 'Next' + ico('next') : ico('check') + 'Finish') : 'Skip';
+}
+function goOpen(k) {
+  SP.stop(); if (EAR.on) EAR.stop();
+  GO.on = true; GO.k = k; document.body.classList.add('go-on'); goBar();
+  goSteps().find(x => x.k === k).open();
+}
+function goStart(k) {
+  const g = goDay(), steps = goSteps();
+  goOpen(k || (steps.find(x => !g.done[x.k]) || steps[0]).k);
+}
+function goLeave() {
+  if (!GO.on) return;
+  GO.on = false; GO.k = null; document.body.classList.remove('go-on'); $('#gobar').hidden = true;
+  if (celeAfter) { celeAfter = null; $('#ceOk').textContent = 'Yay!'; }
+}
+function goNext() { const nx = goNextStep(); if (nx) goOpen(nx.k); else goFinish(); }
+/* a step is done: the celebration (one is shown if none is up) leads on to the next step */
+function goStepDone(k, o) {
+  const g = P.go; if (!g) return;
+  o = o || {};
+  const first = g.done[k] !== 1;
+  if (first) { g.done[k] = 1; if (k === 'secret' && g.secRv) g.rv = (g.rv || 0) + 1; RS.save(); }
+  if (!goIs(k)) return;
+  goBar();
+  const i = goSteps().findIndex(s => s.k === k);
+  if ($('#cele').hidden) celebrate(o.title || U.pick(RS.cheer), o.sub || 'Step ' + (i + 1) + ' of 5 is done!', first ? 1 : 0);
+  else if (o.sub) $('#ceP').textContent += ' ' + o.sub;
+  const nx = goNextStep();
+  $('#ceOk').innerHTML = nx ? 'Next: ' + esc(nx.short) + ico('next') : ico('check') + 'Finish';
+  celeAfter = goNext;
+}
+function goSkipAsk() {
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">Skip this step?</h2><p>Ask a grown-up first.</p>' +
+    '<p class="ar" lang="ar" dir="rtl" style="font-size:16px">التخطّي للضرورة فقط، مثل عدم وجود صوت. إذا تُخطّيت خطوة القصة يُعاد نفس يوم القصة غدًا.</p>' +
+    '<div class="row c"><button class="btn pri" data-mx>Keep going</button><button class="btn ghost" id="goSkip">Skip</button></div>',
+  m => { $('#goSkip', m).onclick = () => { closeModal(); const g = P.go; if (!g.done[GO.k]) { g.done[GO.k] = 's'; RS.save(); } goNext(); }; });
+}
+$('#goX').addEventListener('click', () => { goLeave(); goTo('home'); });
+$('#goNext').addEventListener('click', () => { if (P.go.done[GO.k]) goNext(); else goSkipAsk(); });
+function goTomorrow(g) {
+  if (g.done.story !== 1) return 'Tomorrow: day ' + g.sd + ' of 5 again, ' + DAYS[g.sd - 1].t + '.';
+  if (g.sd >= 5) return 'Tomorrow: ' + goNextText(g) + '.';
+  return 'Tomorrow: day ' + (g.sd + 1) + ' of 5, ' + DAYS[g.sd].t + '.';
+}
+function goFinish() {
+  const g = P.go, steps = goSteps(), k = steps.filter(s => g.done[s.k] === 1).length, first = g.fin !== g.d, st = goStory();
+  goLeave(); goTo('home');
+  let sub = 'You did ' + (k === steps.length ? 'all ' + k + ' steps' : k + ' of ' + steps.length + ' steps') + ' today.';
+  if (g.done.story === 1 && g.sd >= 5 && st) sub += ' You finished “' + st.t + '”!';
+  celebrate(T_.day, sub + ' ' + goTomorrow(g), first ? 3 : 0);
+  if (first) {
+    g.fin = g.d; g.n = (g.n || 0) + 1;
+    (g.hist || (g.hist = [])).push({ d: g.d, s: g.sid, sd: g.sd, k, st: P.stars - (g.s0 || 0) });
+    if (g.hist.length > 120) g.hist.shift();
+    RS.save();
+  }
+}
+/* the story step: its tasks for the day, in the reader */
+function goStoryOpen() {
+  const g = P.go;
+  goResolve(g);
+  if (!g.sid) { if (AI.ok()) { goMaker(); return; } goOldStory(g); RS.save(); }
+  const st = goStory(), D = DAYS[g.sd - 1];
+  if (!g.tk || g.tk.sid !== g.sid || g.tk.sd !== g.sd) { g.tk = { sid: g.sid, sd: g.sd, done: [] }; RS.save(); }
+  openStory(st.id, null, { day: g.sd, dayT: D.t, plain: !!D.plain, tasks: D.tasks.filter(t => t.m !== 'q' || (st.qs && st.qs.length)), tdone: g.tk.done, onEnd: () => goStepDone('story') });
+}
+function goWords() {
+  const map = new Map(deck().map(w => [w.w.toLowerCase(), w]));
+  const list = (P.go.words || []).map(k => map.get(k)).filter(Boolean);
+  if (!list.length) { readTab('words'); goStepDone('words'); return; }
+  readTab('words', list);
+}
 R_.home = function () {
+  goLeave();
   updateStars();
   $('#stDays').textContent = RS.streak();
   const b = bestWpm(); $('#stBest').textContent = b || '–';
   homeSetup();
-  const p = RS.plan();
-  const sec = RS.secrets.find(s => !P.sec[s.id]) || RS.secrets[0];
-  const st = currentStory(), md = suggestMode(st), dr = planDrill();
-  const items = [
-    { k: 'secret', ic: '<span style="font-size:' + (sec.big.length > 4 ? 15 : 20) + 'px">' + esc(sec.big.split(' ')[0].replace('|', '·')) + '</span>', bg: 'var(--c-' + sec.cat + ')', t: 'Learn a secret: ' + sec.t, d: sec.sound, go: () => goTo('secrets', () => openSecret(sec.id)) },
-    { k: 'story', ic: '<svg style="width:40px;height:40px"><use href="#av-ryan"/></svg>', bg: st.c, t: 'Read: ' + st.t, d: MODES.find(m => m.id === md).t + ', then the timer', go: () => goTo('read', () => { readTab('stories'); openStory(st.id, md); }) },
-    { k: 'sent', ic: '<svg class="i" style="width:30px;height:30px"><use href="#i-train"/></svg>', bg: 'var(--r-who)', t: 'Build 3 sentences', d: 'Put the train cars in order', go: () => goTo('sentences') },
-    { k: 'speed', ic: '<svg class="i" style="width:30px;height:30px"><use href="#i-timer"/></svg>', bg: 'var(--blue)', t: 'Speed challenge', d: dr.t, go: () => goTo('read', () => { readTab('speed'); openDrill(dr.id); }) }
-  ];
-  $('#planList').innerHTML = items.map((x, i) => '<button class="pl' + (p.done[x.k] ? ' done' : '') + '" data-pl="' + i + '"><span class="ic" style="background:' + x.bg + '">' + x.ic + '</span><span><b>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span><span class="st">' + (p.done[x.k] ? ico('check') + 'Done' : 'Start' + ico('next')) + '</span></button>').join('');
-  $('#planList').onclick = e => { const b = e.target.closest('[data-pl]'); if (b) items[+b.dataset.pl].go(); };
-  $('#startToday').onclick = () => { const x = items.find(i => !p.done[i.k]) || items[1]; x.go(); };
+  const g = goDay(), st = goStory(), steps = goSteps(), fin = g.fin === g.d, nx = steps.find(x => !g.done[x.k]);
+  const started = steps.some(x => g.done[x.k]) || !!(g.tk && g.tk.done.some(Boolean));
+  const go = $('#startToday');
+  go.className = 'btn big ' + (fin ? 'good' : 'yel');
+  go.innerHTML = fin ? ico('check') + 'All done for today!' : started && nx ? ico('play') + 'Go on: ' + esc(nx.short) : ico('play') + 'Start today\'s practice';
+  go.onclick = () => { if (fin) RS.toast('All done for today! Come back tomorrow.'); else goStart(); };
+  $('#goHead').innerHTML = '<div class="goday" style="--sc:' + esc(st ? st.c : '#6b4fd8') + '"><div class="gd-top"><span class="gd-cv">' + ava(g.sd % 2 ? 'sara' : 'ryan') + '</span><div><small>' + (st ? 'Level ' + st.lv + ' story' : 'Claude writes it for you') + '</small><b>' + esc(st ? st.t : 'A new story') + '</b></div><span class="gd-n">Day ' + g.sd + ' of 5</span></div>' +
+    '<div class="gd-days">' + DAYS.map((D, i) => { const d = i + 1, c = d < g.sd || (d === g.sd && g.done.story === 1) ? 'ok' : d === g.sd ? 'now' : ''; return '<span class="' + c + '"><i>' + (c === 'ok' ? ico('check') : d) + '</i>' + D.tag + '</span>'; }).join('') + '</div>' +
+    '<p class="gd-d">Today: ' + esc(DAYS[g.sd - 1].t) + '</p></div>';
+  $('#planList').innerHTML = steps.map((x, i) => { const d = g.done[x.k]; return '<button class="pl' + (d === 1 ? ' done' : d ? ' skip' : '') + '" data-pl="' + i + '"><span class="ic" style="background:' + x.bg + '">' + x.ic + '</span><span><b>' + (i + 1) + '. ' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span><span class="st">' + (d === 1 ? ico('check') + 'Done' : d ? 'Skipped' : (nx === x ? 'Start' : '') + ico('next')) + '</span></button>'; }).join('');
+  $('#planList').onclick = e => { const p = e.target.closest('[data-pl]'); if (p) goStart(steps[+p.dataset.pl].k); };
+  $('#goEnd').innerHTML = fin ? '<div class="card godone"><b>' + ico('check') + 'All done for today!</b><p>' + esc(goTomorrow(g)) + '</p><p class="mute">You can still read and play: use the buttons at the bottom.</p></div>' : '';
   const learned = Object.keys(P.sec).length, runsAll = Object.values(P.st).flatMap(s => s.runs || []);
   const pbs = Object.values(P.st).reduce((m, s) => m + (s.pb || 0), 0);
   const known = Object.values(P.words).filter(w => w.box >= 2).length;
@@ -359,6 +543,16 @@ R_.home = function () {
     ['Word detective', known >= 20, 'spark'], ['3 days in a row', RS.streak() >= 3, 'heart'], ['7 days in a row', RS.streak() >= 7, 'heart']
   ];
   $('#badges').innerHTML = bd.map(([t, on, i]) => '<div class="bdg' + (on ? ' on' : '') + '"><div class="md">' + ico(i) + '</div>' + esc(t) + '</div>').join('');
+};
+/* the parents' page: where he is, and the days he finished */
+R_.parents = function () {
+  const g = goDay(), st = goStory(), el = $('#goLog'); if (!el) return;
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const fd = s => { const [y, m, d] = s.split('-').map(Number); try { return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return s; } };
+  const stars = n => n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتان' : ar(n) + (n >= 3 && n <= 10 ? ' نجوم' : ' نجمة');
+  const hs = (g.hist || []).slice(-14).reverse();
+  el.innerHTML = '<p>الآن: ' + (st ? 'قصة <bdi dir="ltr">' + esc(st.t) + '</bdi>' : 'قصة جديدة يكتبها Claude') + '، اليوم ' + ar(g.sd) + ' من ٥. الأيام المكتملة: ' + ar(g.n || 0) + '.</p>' +
+    (hs.length ? '<ul>' + hs.map(x => { const s = storyById(x.s); return '<li>' + esc(fd(x.d)) + ': <bdi dir="ltr">' + esc(s ? s.t : '…') + '</bdi>، يوم ' + ar(x.sd) + ' من ٥، ' + ar(x.k) + ' من ٥ خطوات، ' + stars(x.st) + '</li>'; }).join('') + '</ul>' : '<p class="mute">لم يُكمل يومًا بعد.</p>');
 };
 
 /* ---------- SECRETS ---------- */
@@ -419,9 +613,15 @@ function renderSecret(s) {
   else items = U.shuffle(s.mq).slice(0, 4).map(q => ({ show: s.type === 'compound' ? q.q : '', q: s.type === 'compound' ? 'Which two words make it?' : q.q, a: q.a, opts: U.shuffle([q.a].concat(q.o)) }));
   runQuiz($('#quizBox', body), items, qk, (score, n, again) => {
     const ok = score >= n - 1, box = $('#quizBox', body);
-    if (ok && !P.sec[s.id]) { P.sec[s.id] = 1; planDone('secret'); RS.save(); celebrate(T_.secret, s.t + ': ' + score + ' of ' + n + ' right the first time.', 3, who); }
-    else if (ok) { planDone('secret'); celebrate(T_.practice, score + ' of ' + n + ' right the first time.', 0, who); }
-    box.innerHTML = '<p class="qmsg" style="font-size:19px">' + (ok ? 'You know this secret! ' + score + ' of ' + n + '.' : 'Good practice! You got ' + score + ' of ' + n + '. Try again to learn this secret.') + '</p><div class="row c"><button class="btn" data-again>' + ico('redo') + 'Try again</button>' + (next ? '<button class="btn pri" data-next="' + next.id + '">Next secret' + ico('next') + '</button>' : '') + '</div>';
+    if (ok && !P.sec[s.id]) { P.sec[s.id] = 1; RS.save(); celebrate(T_.secret, s.t + ': ' + score + ' of ' + n + ' right the first time.', 3, who); }
+    else if (ok) celebrate(T_.practice, score + ' of ' + n + ' right the first time.', 0, who);
+    // today's practice: the step is done when he passes, or after a second try; a secret he has not learned comes back tomorrow
+    let later = false;
+    if (goIs('secret') && P.go.sec === s.id) {
+      P.go.tries = (P.go.tries || 0) + 1; RS.save();
+      if (ok || P.go.tries >= 2 || P.go.secRv) { later = !ok && !P.go.secRv; goStepDone('secret', later ? { title: T_.practice, sub: 'We will practice this secret again tomorrow.' } : null); }
+    }
+    box.innerHTML = '<p class="qmsg" style="font-size:19px">' + (ok ? 'You know this secret! ' + score + ' of ' + n + '.' : later ? 'Good practice! You got ' + score + ' of ' + n + '. We will practice this secret again tomorrow.' : 'Good practice! You got ' + score + ' of ' + n + '. Try again to learn this secret.') + '</p><div class="row c"><button class="btn" data-again>' + ico('redo') + 'Try again</button>' + (next ? '<button class="btn pri" data-next="' + next.id + '">Next secret' + ico('next') + '</button>' : '') + '</div>';
     $('[data-again]', box).onclick = ev => { ev.stopPropagation(); renderSecret(s); $('#quizBox').scrollIntoView({ block: 'center' }); };
   });
   const seenW = w => { (P.seen[s.id] || (P.seen[s.id] = {}))[w] = 1; RS.save(); };
@@ -467,9 +667,13 @@ function renderSecret(s) {
   };
 }
 
-/* ---------- READER (stories and my text) ---------- */
+/* ---------- READER (stories and my text) ----------
+   cfg.tasks (today's practice): the story day's tasks in order, each {m: mode or 'q' for the questions, t, info, role,
+   show}; cfg.tdone marks the ones done today (saved), cfg.onEnd() runs when all are done, cfg.onQ() shows the questions,
+   cfg.plain starts with the secret colors off. Without tasks, the five mode tabs are free to choose. */
 function Reader(host, cfg) {
-  const R = { mode: cfg.mode || 'listen', role: 'ryan', active: false, playing: false, paused: false, phase: '', i: 0, t0: 0, tick: null, run: null, mres: null, live: '', listening: false, mline: {} };
+  const T = cfg.tasks || null, TD = cfg.tdone || [];
+  const R = { mode: cfg.mode || 'listen', role: 'ryan', active: false, playing: false, paused: false, phase: '', i: 0, t0: 0, tick: null, run: null, mres: null, live: '', listening: false, mline: {}, colors: cfg.plain ? false : S.colors, ti: 0 };
   const L = cfg.lines.map(x => {
     if (x[0] === 'scene') return { scene: true, text: x[1] };
     const raw = x[1], text = U.lineText(raw);
@@ -478,6 +682,16 @@ function Reader(host, cfg) {
   const SPK = L.map((l, i) => l.scene ? -1 : i).filter(i => i >= 0);
   const total = SPK.reduce((n, i) => n + L[i].words.length, 0);
   const mine = li => cfg.kind === 'story' ? L[li].who === R.role : SPK.indexOf(li) % 2 === 1;
+  /* today's tasks: the first one not done yet, the one after it, and moving to one */
+  const openTask = skip => T.findIndex((_, k) => k !== skip && !TD[k]);
+  function useTask(k) {
+    const t = T[k]; R.ti = k;
+    R.mode = t.m; if (t.role) R.role = t.role;
+    R.phase = ''; R.active = false; R.playing = false; R.listening = false; R.mres = null; R.mline = {};
+    if (t.m === 'q' && cfg.onQ) cfg.onQ();
+  }
+  function taskDone() { TD[R.ti] = 1; RS.save(); }
+  if (T) { const k = openTask(-1); useTask(k < 0 ? 0 : k); }
   function lineHTML(l, li) {
     let k = 0, h = '';
     l.raw.split('|').map(x => x.trim()).filter(Boolean).forEach((ph, pi) => {
@@ -487,7 +701,7 @@ function Reader(host, cfg) {
         h += esc(ph.slice(p, t.s));
         const lw = U.clean(t.w), hard = cfg.words[lw];
         const cc = hard && hard.ch && hard.ch.join('') === lw ? hard.ch : null;
-        h += '<span class="w' + (hard ? ' hard' : '') + '" data-l="' + li + '" data-k="' + k + '">' + PH.wordHTML(t.w, { colors: S.colors, chunks: S.chunks, curChunks: cc }) + '</span>';
+        h += '<span class="w' + (hard ? ' hard' : '') + '" data-l="' + li + '" data-k="' + k + '">' + PH.wordHTML(t.w, { colors: R.colors, chunks: S.chunks, curChunks: cc }) + '</span>';
         p = t.e; k++;
       });
       h += esc(ph.slice(p));
@@ -509,10 +723,11 @@ function Reader(host, cfg) {
     timer: 'Read everything out loud. Try to beat your best time! Then a grown-up can tap any word you missed.'
   };
   function draw() {
-    const done = cfg.prog || {};
-    host.innerHTML = '<div class="modes" role="tablist" aria-label="Reading modes">' + MODES.map(m => '<button role="tab" data-m="' + m.id + '" class="' + (R.mode === m.id ? 'on' : '') + '">' + m.t + (done[m.id] || (m.id === 'timer' && (cfg.store.runs || []).length) ? '<i class="ok"></i>' : '') + '</button>').join('') + '</div>' +
-      '<p class="minfo">' + esc(INFO[R.mode]) + '</p>' +
-      '<div class="tools"><button class="tg' + (S.colors ? ' on' : '') + '" data-tg="colors">Secret colors</button><button class="tg' + (S.chunks ? ' on' : '') + '" data-tg="chunks">Chunks</button>' + (cfg.kind === 'story' ? '<button class="tg' + (S.phr ? ' on' : '') + '" data-tg="phr">Phrases</button>' : '') + '<button class="tg" data-tg="minus" aria-label="Smaller text">A−</button><button class="tg" data-tg="plus" aria-label="Bigger text">A+</button></div>' +
+    const done = cfg.prog || {}, first = T ? openTask(-1) : -1;
+    const bar = T ? '<div class="modes gotasks" style="--n:' + T.length + '" aria-label="Today\'s reading">' + T.map((t, k) => '<button data-gt="' + k + '" class="' + (k === R.ti ? 'on' : '') + '"' + (!TD[k] && k !== first && k !== R.ti ? ' disabled' : '') + '>' + (k + 1) + '. ' + esc(t.t) + (TD[k] ? '<i class="ok"></i>' : '') + '</button>').join('') + '</div>'
+      : '<div class="modes" role="tablist" aria-label="Reading modes">' + MODES.map(m => '<button role="tab" data-m="' + m.id + '" class="' + (R.mode === m.id ? 'on' : '') + '">' + m.t + (done[m.id] || (m.id === 'timer' && (cfg.store.runs || []).length) ? '<i class="ok"></i>' : '') + '</button>').join('') + '</div>';
+    host.innerHTML = bar + '<p class="minfo">' + esc((T && T[R.ti].info) || INFO[R.mode] || '') + '</p>' +
+      '<div class="tools"><button class="tg' + (R.colors ? ' on' : '') + '" data-tg="colors">Secret colors</button><button class="tg' + (S.chunks ? ' on' : '') + '" data-tg="chunks">Chunks</button>' + (cfg.kind === 'story' ? '<button class="tg' + (S.phr ? ' on' : '') + '" data-tg="phr">Phrases</button>' : '') + '<button class="tg" data-tg="minus" aria-label="Smaller text">A−</button><button class="tg" data-tg="plus" aria-label="Bigger text">A+</button></div>' +
       '<div class="rlines s' + S.size + (S.phr ? ' phr' : '') + '">' + linesHTML() + '</div><div class="rres"></div>';
     if (R.mode === 'timer' && R.phase === 'review') result();
     ctl();
@@ -597,9 +812,15 @@ function Reader(host, cfg) {
     let n = 1, t = T_.great, sub = 'You read ' + total + ' words in ' + U.fmtTime(secs) + '.';
     if (prev && wpm > prev) { n = 3; t = T_.best; sub = (wpm - prev) + ' more words a minute than before. You are getting faster!'; cfg.store.pb = (cfg.store.pb || 0) + 1; }
     else if (prev) sub = 'Your best is ' + prev + ' words a minute. Read it again and you will get faster!';
-    RS.save(); planDone(cfg.kind === 'story' ? 'story' : 'my');
+    RS.save();
     celebrate(t, sub, n);
     if (cfg.onSave) cfg.onSave();
+    if (T && T[R.ti].m === 'timer') {
+      // today's practice: a second timer task starts from here (Read it again); the questions wait for "Next" below
+      taskDone(); const nx = openTask(-1);
+      if (nx < 0) { draw(); if (cfg.onEnd) cfg.onEnd(); }
+      else { if (T[nx].m === 'timer') R.ti = nx; draw(); }
+    }
   }
   function result() {
     const r = R.run; if (!r) return;
@@ -616,11 +837,20 @@ function Reader(host, cfg) {
   }
   function complete(m) {
     const prog = cfg.prog; if (!prog) return;
-    const first = !prog[m]; prog[m] = 1; RS.save(); planDone(cfg.kind === 'story' ? 'story' : 'my');
+    const first = !prog[m]; prog[m] = 1; RS.save();
     const pts = { listen: 1, echo: 2, turns: 2, solo: 2 }[m] || 1;
     let msg = { listen: 'You listened to the whole story.', echo: 'You read every line after ' + (cfg.kind === 'story' ? 'Sara and Ryan' : 'Sara') + '.', turns: 'You read your part. Like a real actor!', solo: 'You read it all by yourself!' }[m];
     const ml = Object.values(R.mline); R.mline = {};
     if (ml.length) { const a = ml.reduce((n, x) => n + x.right, 0), b = ml.reduce((n, x) => n + x.total, 0); msg += ' The microphone heard ' + a + ' of ' + b + ' words right.'; }
+    if (T) {
+      // show day: the grown-up claps first; otherwise on to the next of today's tasks
+      if (T[R.ti].show) { R.phase = 'clap'; ctl(); return; }
+      const nx = openTask(R.ti);
+      celebrate(U.pick(RS.cheer), msg + (nx >= 0 ? ' Next: ' + T[nx].t + '.' : ''), first ? pts : 0);
+      taskDone();
+      if (nx >= 0) { useTask(nx); draw(); } else { draw(); if (cfg.onEnd) cfg.onEnd(); }
+      return;
+    }
     const nx = { listen: 'echo', echo: 'turns', turns: 'solo', solo: 'timer' }[m];
     celebrate(U.pick(RS.cheer), msg + (nx ? ' Next: ' + MODES.find(x => x.id === nx).t + '.' : ''), first ? pts : 0);
     if (nx) { R.mode = nx; R.phase = ''; draw(); }
@@ -628,14 +858,18 @@ function Reader(host, cfg) {
   function ctl() {
     if (active !== api) return;
     const c = $('#ctl'); let h = '';
-    const m = R.mode;
-    if (m === 'listen') {
+    const m = R.mode, chooser = cfg.kind === 'story' && (!T || T[R.ti].show);
+    if (R.phase === 'clap') {
+      h = '<p class="say">Grown-up: how was the show?</p>' + [1, 2, 3].map(n => '<button class="btn' + (n === 3 ? ' yel' : '') + '" data-c="clap' + n + '">' + '<svg class="i" style="color:#e0b800"><use href="#i-star"/></svg>'.repeat(n) + ['', 'Good', 'Great', 'Amazing!'][n] + '</button>').join('');
+    } else if (m === 'q') {
+      h = '<p class="say">' + (TD[R.ti] ? 'You answered the questions!' : 'Now answer the questions below the story.') + '</p><button class="btn pri big" data-c="toq">' + ico('next') + 'Questions</button>';
+    } else if (m === 'listen') {
       h = !R.playing ? '<button class="btn pri big" data-c="play">' + ico('play') + 'Listen</button>' :
         '<button class="btn big" data-c="' + (R.paused ? 'resume' : 'pause') + '">' + ico(R.paused ? 'play' : 'pause') + (R.paused ? 'Go on' : 'Pause') + '</button><button class="btn big" data-c="stop">' + ico('stop') + 'Stop</button>';
       h += '<button class="btn' + (S.rate < 0.85 ? ' yel' : '') + '" data-c="speed" aria-pressed="' + (S.rate < 0.85) + '">' + ico('slow') + 'Slow</button>';
     } else if (m === 'echo' || m === 'turns' || m === 'solo') {
       if (!R.active) {
-        if (m === 'turns' && cfg.kind === 'story') h += '<div class="vchips"><button data-c="role-sara" class="' + (R.role === 'sara' ? 'on' : '') + '">I am Sara</button><button data-c="role-ryan" class="' + (R.role === 'ryan' ? 'on' : '') + '">I am Ryan</button></div>';
+        if (m === 'turns' && chooser) h += '<div class="vchips"><button data-c="role-sara" class="' + (R.role === 'sara' ? 'on' : '') + '">I am Sara</button><button data-c="role-ryan" class="' + (R.role === 'ryan' ? 'on' : '') + '">I am Ryan</button></div>';
         h += '<button class="btn pri big" data-c="start">' + ico('play') + 'Start</button>';
       } else if (R.phase === 'listen') h = '<span class="mute" style="font-weight:600">Listen…</span><button class="btn big" data-c="stop">' + ico('stop') + 'Stop</button>';
       else if (R.listening) h = '<p class="live">' + esc(R.live ? '“' + R.live + '”' : 'Listening… read the line.') + '</p><button class="btn mic big on" data-c="mic">' + ico('stop') + 'I finished</button>';
@@ -643,8 +877,10 @@ function Reader(host, cfg) {
         '<button class="btn mic big" data-c="mic">' + ico('mic') + (R.mres ? 'Read again' : 'Read to me') + '</button>' +
         '<button class="btn" data-c="help">' + ico('sound') + (m === 'echo' ? 'Hear again' : m === 'solo' ? 'Check' : 'Help me') + '</button><button class="btn pri" data-c="next">' + ico('check') + (m === 'echo' ? 'I read it' : m === 'solo' ? 'Next line' : 'Done') + '</button><button class="btn" data-c="stop" aria-label="Stop">' + ico('stop') + '</button>';
     } else if (m === 'timer') {
+      const nx = T ? openTask(-1) : -1, again = T && R.phase === 'review' && !TD[R.ti];
       h = R.phase === 'run' ? '<span class="tm" id="tmv">0:00</span><button class="btn pri big" data-c="tstop">' + ico('stop') + 'I finished</button>' :
-        '<button class="btn pri big" data-c="tstart">' + ico('timer') + (R.phase === 'review' ? 'Read it again' : 'Start the timer') + '</button>' + (bestOf(cfg.store.runs) ? '<span class="mute" style="font-weight:600">Best: ' + bestOf(cfg.store.runs) + ' words a minute</span>' : '');
+        '<button class="btn pri big" data-c="tstart">' + ico('timer') + (again ? 'Beat your time!' : R.phase === 'review' ? 'Read it again' : 'Start the timer') + '</button>' + (bestOf(cfg.store.runs) ? '<span class="mute" style="font-weight:600">Best: ' + bestOf(cfg.store.runs) + ' words a minute</span>' : '');
+      if (R.phase === 'review' && nx >= 0 && T[nx].m === 'q') h += '<button class="btn yel big" data-c="gonext">Next: ' + esc(T[nx].t) + ico('next') + '</button>';
     }
     c.innerHTML = h; c.hidden = false; document.body.classList.add('ctl-on');
   }
@@ -661,15 +897,25 @@ function Reader(host, cfg) {
     else if (a.startsWith('role-')) { R.role = a.slice(5); draw(); }
     else if (a === 'tstart') startTimer();
     else if (a === 'tstop') stopTimer();
+    else if (a === 'gonext') { const nx = openTask(-1); if (nx >= 0) { useTask(nx); draw(); } }
+    else if (a === 'toq') { if (cfg.onQ) cfg.onQ(); }
+    else if (a.startsWith('clap')) {
+      const n = +a.slice(4); R.phase = ''; taskDone(); ctl();
+      celebrate(T_.show, ['', 'Good reading!', 'Great reading!', 'Amazing! You read like a real actor!'][n] + ' You finished “' + cfg.title + '”.', n);
+      if (cfg.onEnd) cfg.onEnd();
+    }
   }
   host.onclick = e => {
     const t = e.target;
+    const gt = t.closest('[data-gt]');
+    if (gt) { if (gt.disabled) return; if (EAR.on) EAR.stop(); SP.stop(); clearInterval(R.tick); R.run = null; useTask(+gt.dataset.gt); clearAll(); draw(); return; }
     const mb = t.closest('[data-m]');
     if (mb) { if (EAR.on) EAR.stop(); SP.stop(); R.active = false; R.playing = false; R.listening = false; clearInterval(R.tick); R.mode = mb.dataset.m; R.phase = ''; R.run = null; R.mline = {}; clearAll(); draw(); return; }
     const tg = t.closest('[data-tg]');
     if (tg) {
       const k = tg.dataset.tg;
-      if (k === 'minus') S.size = Math.max(1, S.size - 1); else if (k === 'plus') S.size = Math.min(4, S.size + 1); else S[k] = !S[k];
+      if (k === 'minus') S.size = Math.max(1, S.size - 1); else if (k === 'plus') S.size = Math.min(4, S.size + 1);
+      else if (k === 'colors') { R.colors = !R.colors; if (!cfg.plain) S.colors = R.colors; } else S[k] = !S[k];
       RS.saveS(); SP.stop(); R.active = false; R.playing = false; draw(); return;
     }
     const ew = t.closest('[data-ew]'); if (ew) { openWord(ew.dataset.ew, { lang: cfg.lang, words: cfg.words }); return; }
@@ -692,7 +938,15 @@ function Reader(host, cfg) {
   const api = {
     ctl: onCtl,
     redraw: () => { SP.stop(); R.active = false; R.playing = false; draw(); },
-    destroy: () => { if (EAR.on) EAR.stop(); clearInterval(R.tick); R.active = false; R.playing = false; R.listening = false; if (active === api) { active = null; hideCtl(); } }
+    destroy: () => { if (EAR.on) EAR.stop(); clearInterval(R.tick); R.active = false; R.playing = false; R.listening = false; if (active === api) { active = null; hideCtl(); } },
+    /* today's practice: the story's questions were all answered */
+    qDone: () => {
+      if (!T) return;
+      const k = T.findIndex(t => t.m === 'q'); if (k < 0) return;
+      TD[k] = 1; RS.save();
+      const nx = openTask(-1);
+      if (nx >= 0) { useTask(nx); draw(); } else { ctl(); if (cfg.onEnd) cfg.onEnd(); }
+    }
   };
   if (active && active !== api) active.destroy();
   active = api; draw();
@@ -703,11 +957,11 @@ $('#ctl').addEventListener('click', e => { const b = e.target.closest('[data-c]'
 /* ---------- READ tab ---------- */
 let rdTab = 'stories', openStoryId = null;
 R_.read = function () { if (openStoryId && storyById(openStoryId)) return; readTab(rdTab); };
-function readTab(t) {
+function readTab(t, list) {
   rdTab = t; stopDrill();
   $$('#rdSeg button').forEach(b => { const on = b.dataset.rt === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   $('#rdStories').hidden = t !== 'stories'; $('#rdSpeed').hidden = t !== 'speed'; $('#rdWords').hidden = t !== 'words';
-  if (t === 'stories') storyList(); else if (t === 'speed') drillList(); else wordsTab();
+  if (t === 'stories') storyList(); else if (t === 'speed') drillList(); else wordsTab(list);
 }
 $('#rdSeg').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (b) readTab(b.dataset.rt); });
 function storyCard(st) {
@@ -744,42 +998,78 @@ function cleanStory(r) {
   const qs = (Array.isArray(r.qs) ? r.qs : []).filter(q => q && typeof q.q === 'string' && typeof q.a === 'string' && Array.isArray(q.o)).slice(0, 4).map(q => ({ q: q.q.slice(0, 160), a: q.a.slice(0, 120), o: q.o.filter(x => typeof x === 'string').slice(0, 3).map(x => x.slice(0, 120)) }));
   return { t: String(r.title || 'A new story').slice(0, 60), lines, words, qs };
 }
-async function genStory() {
-  const lv = +$('#gLv').value, sec = secById($('#gSec').value), topic = $('#gTop').value.trim().slice(0, 60);
+/* Claude writes a new Sara and Ryan story; it is saved in P.gen and returned */
+async function writeStory(lv, sec, topic, signal) {
   const ex = sec.words.slice(0, 6).map(U.plain).join(', ');
   const prompt = 'Write a short reading dialogue for a 9-year-old boy who is learning English.\nThe two speakers are friends: Sara (a girl) and Ryan (a boy). They take turns.\nLevel ' + lv + ' of 4: ' + LVTXT[lv] + '.\nTopic: ' + (topic || 'a fun everyday topic for children') + '.\n' +
-    'Use many words with this spelling pattern: ' + sec.t + ' (' + sec.sound + '). Examples: ' + ex + '.\nRules: 10 to 14 lines. Simple, correct, natural English. Kind and positive. Only these people: Sara, Ryan, Mom, Dad, the teacher.\n' +
+    'Use many words with this spelling pattern: ' + sec.t + ' (' + sec.sound + '). Examples: ' + ex + '.\nRules: 10 to 14 lines. Simple, correct, natural English. Kind and positive. Only these people: Sara, Ryan, Mom, Dad, the teacher. No music, singing, dancing or magic.\n' +
     'Inside longer lines, mark 1 or 2 natural phrase breaks with " | ".\nChoose 5 to 8 harder words from the story and explain each in very simple English (at most 10 words).\nWrite 3 multiple-choice questions about the story, each with one correct answer and two wrong answers.\n' +
     'Reply with only JSON in this shape:\n{"title":"...","lines":[{"who":"sara","text":"..."},{"who":"ryan","text":"..."}],"words":[{"w":"word as written in the story","d":"simple meaning","x":"short example sentence","p":"one emoji"}],"qs":[{"q":"question","a":"correct answer","o":["wrong answer","wrong answer"]}]}';
+  const r = cleanStory(await AI.json(prompt, { signal, cache: false }));
+  if (!r) throw { code: 'invalid_json' };
+  const st = { id: 'g' + Date.now().toString(36), t: r.t, lv, c: '#6b4fd8', blurb: 'Practice: ' + sec.t + (topic ? ' · ' + topic : ''), lines: r.lines, words: r.words, qs: r.qs, build: [], gen: 1 };
+  P.gen.unshift(st); P.gen = P.gen.slice(0, 20); RS.save();
+  return st;
+}
+const nextSecretWithWords = () => RS.secrets.find(s => !P.sec[s.id] && !s.type && s.words) || U.pick(RS.secrets.filter(s => !s.type && s.words));
+async function genStory() {
+  const lv = +$('#gLv').value, sec = secById($('#gSec').value), topic = $('#gTop').value.trim().slice(0, 60);
   const msg = $('#gMsg'), go = $('#gGo'), stop = $('#gStop');
   go.disabled = true; stop.hidden = false; msg.textContent = 'Sara and Ryan are writing a new story… this can take up to a minute.';
   genCtl = new AbortController();
   try {
-    const r = cleanStory(await AI.json(prompt, { signal: genCtl.signal, cache: false }));
-    if (!r) throw { code: 'invalid_json' };
-    const st = { id: 'g' + Date.now().toString(36), t: r.t, lv, c: '#6b4fd8', blurb: 'Practice: ' + sec.t + (topic ? ' · ' + topic : ''), lines: r.lines, words: r.words, qs: r.qs, build: [], gen: 1 };
-    P.gen.unshift(st); P.gen = P.gen.slice(0, 20); RS.save();
+    const st = await writeStory(lv, sec, topic, genCtl.signal);
     openStory(st.id);
   } catch (e) {
     if ($('#gMsg')) { $('#gMsg').textContent = AI.msg(e); $('#gGo').disabled = false; $('#gStop').hidden = true; }
   } finally { genCtl = null; }
 }
-function openStory(id, mode) {
+/* today's practice, after the six stories: he picks what the new story is about, and Claude writes it */
+const TOPICS = ['football', 'space', 'animals', 'the sea', 'camping', 'robots', 'a museum', 'a train trip', 'a rainy day', 'a picnic'];
+function goMaker() {
+  const g = P.go;
+  stopAll(); openStoryId = null;
+  $('#rdHead').hidden = true; $('#rdStories').hidden = true; $('#rdSpeed').hidden = true; $('#rdWords').hidden = true; $('#storyView').hidden = false;
+  $('#storyIn').innerHTML = '<p class="gotag">Day 1 of 5: ' + esc(DAYS[0].t) + '</p><h1>A new story!</h1><p>What do you want to read about? Claude writes a new story about Sara and Ryan, just for you.</p>' +
+    '<div class="warm">' + TOPICS.map(t => '<button class="wchip" data-tp="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
+    '<div class="field"><label for="mkTop">My story is about</label><input id="mkTop" maxlength="60" placeholder="for example: football"></div>' +
+    '<div class="field"><label for="mkLv">Level</label><select id="mkLv">' + [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (n === (g.lv || 4) ? ' selected' : '') + '>Level ' + n + '</option>').join('') + '</select></div>' +
+    '<div class="row"><button class="btn pri big" id="mkGo">' + ico('spark') + 'Write my story</button></div><p class="mute" id="mkMsg" style="margin-top:8px"></p>' +
+    '<div class="row" style="margin-top:18px"><button class="btn ghost" id="mkOld">Read a story again instead</button></div>';
+  window.scrollTo(0, 0);
+}
+$('#storyIn').addEventListener('click', async e => {
+  if (openStoryId) return;
+  const tp = e.target.closest('[data-tp]'); if (tp) { $('#mkTop').value = tp.dataset.tp; return; }
+  if (e.target.closest('#mkOld')) { goOldStory(P.go); RS.save(); goStoryOpen(); return; }
+  const go = e.target.closest('#mkGo'); if (!go) return;
+  const g = P.go, lv = +$('#mkLv').value, topic = $('#mkTop').value.trim().slice(0, 60), msg = $('#mkMsg');
+  go.disabled = true; msg.textContent = 'Sara and Ryan are writing your story… this can take up to a minute.';
+  try {
+    const st = await writeStory(lv, nextSecretWithWords(), topic);
+    if (!g.sid) { g.sid = st.id; g.sd = 1; g.lv = lv; g.tk = null; RS.save(); }
+    if (goIs('story') && !openStoryId) goStoryOpen();
+  } catch (err) { if ($('#mkMsg')) { $('#mkMsg').textContent = AI.msg(err) || 'That did not work. Try again.'; $('#mkGo').disabled = false; } }
+});
+function openStory(id, mode, go) {
   const st = storyById(id); if (!st) return;
   stopAll(); openStoryId = id; VO.prefetch(['st-' + id]);
   $('#rdHead').hidden = true; $('#rdStories').hidden = true; $('#rdSpeed').hidden = true; $('#rdWords').hidden = true; $('#storyView').hidden = false;
   const words = {}; (st.words || []).forEach(w => { words[w.w.toLowerCase()] = w; (w.f || []).forEach(f => { words[f] = w; }); });
   const p = stp(id);
-  $('#storyIn').innerHTML = '<button class="backb" data-sback>' + ico('back') + 'Stories</button><h1>' + esc(st.t) + '</h1><p class="mute">Level ' + st.lv + ' · ' + st.lines.filter(l => l[0] !== 'scene').length + ' lines</p>' +
+  const qOpen = go && go.tasks.some((t, k) => t.m === 'q' && go.tdone[k]);
+  $('#storyIn').innerHTML = (go ? '<p class="gotag">Day ' + go.day + ' of 5: ' + esc(go.dayT) + '</p>' : '<button class="backb" data-sback>' + ico('back') + 'Stories</button>') + '<h1>' + esc(st.t) + '</h1><p class="mute">Level ' + st.lv + ' · ' + st.lines.filter(l => l[0] !== 'scene').length + ' lines</p>' +
     (st.words && st.words.length ? '<h3>Warm up: read these words first</h3><div class="warm">' + st.words.map(w => '<button class="wchip" data-ww="' + esc(w.w) + '"><span class="pic">' + esc(w.p || '') + '</span>' + esc(w.w) + '</button>').join('') + '</div>' : '') +
-    '<div id="rdr"></div>' + (st.qs && st.qs.length ? '<h2 style="margin-top:30px">Questions</h2><div class="qs" id="sq"></div>' : '') +
+    '<div id="rdr"></div>' + (st.qs && st.qs.length ? '<div id="sqw"' + (go && !qOpen ? ' hidden' : '') + '><h2 style="margin-top:30px">Questions</h2><div class="qs" id="sq"></div></div>' : '') +
     '<div class="nextrow">' + (st.build && st.build.length ? '<button class="btn" data-tobuild>' + ico('train') + 'Build sentences from this story</button>' : '') + (st.gen ? '<button class="btn ghost" data-del>Delete this story</button>' : '') + '</div><div id="delC"></div>';
-  Reader($('#rdr'), { kind: 'story', lines: st.lines, words, lang: 'en', mode: mode || suggestMode(st), prog: p, store: p });
-  if (st.qs && st.qs.length) storyQs(st, p);
+  const onQ = () => { const w = $('#sqw'); if (!w) return; w.hidden = false; setTimeout(() => w.scrollIntoView({ block: 'start', behavior: 'smooth' }), 150); };
+  const rd = Reader($('#rdr'), { kind: 'story', title: st.t, lines: st.lines, words, lang: 'en', mode: mode || suggestMode(st), prog: p, store: p,
+    tasks: go && go.tasks, tdone: go && go.tdone, plain: go && go.plain, onQ, onEnd: go && go.onEnd });
+  if (st.qs && st.qs.length) storyQs(st, p, go ? () => rd.qDone() : null);
   window.scrollTo(0, 0);
 }
 function closeStory(silent) {
-  if (!openStoryId) return;
+  if (!openStoryId && $('#storyView').hidden) return;
   openStoryId = null; if (active) active.destroy(); SP.stop();
   $('#storyView').hidden = true; $('#rdHead').hidden = false;
   if (!silent) readTab(rdTab);
@@ -796,7 +1086,7 @@ $('#storyIn').addEventListener('click', e => {
   if (e.target.closest('[data-delno]')) { $('#delC').innerHTML = ''; return; }
   if (e.target.closest('[data-delyes]')) { P.gen = P.gen.filter(x => x.id !== st.id); delete P.st[st.id]; RS.save(); closeStory(); }
 });
-function storyQs(st, p) {
+function storyQs(st, p, onAll) {
   const box = $('#sq'), res = [];
   box.innerHTML = st.qs.map((q, i) => '<div class="qq" data-q="' + i + '"><p>' + esc(q.q) + '</p><div class="opts">' + U.shuffle([q.a].concat(q.o)).map(o => '<button data-o="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div></div>').join('');
   box.onclick = e => {
@@ -808,8 +1098,9 @@ function storyQs(st, p) {
       res[i] = res[i] === 'miss' ? 0 : 1;
       if (st.qs.every((_, k) => res[k] === 0 || res[k] === 1)) {
         const score = res.filter(x => x === 1).length, first = p.q == null;
-        p.q = Math.max(p.q || 0, score); RS.save(); planDone('story');
+        p.q = Math.max(p.q || 0, score); RS.save();
         celebrate(score === st.qs.length ? T_.allok : T_.well, 'You answered ' + score + ' of ' + st.qs.length + ' on the first try.', first ? (score === st.qs.length ? 2 : 1) : 0);
+        if (onAll) onAll();
       }
     } else { b.classList.add('no'); b.disabled = true; res[i] = 'miss'; RS.toast(U.pick(RS.retry)); }
   };
@@ -876,7 +1167,7 @@ function endDrill() {
   const raw = (performance.now() - DR.t0) / 1000;
   if (DR.mode === 'tap' && raw < DR.items.length * 0.35) { drawDrill(); RS.toast('Too fast! Say every card out loud before you tap it.'); return; }
   const secs = Math.max(1, Math.round(raw)), rec = P.drills[DR.d.id] || (P.drills[DR.d.id] = { n: 0 });
-  const prev = rec.best; rec.n = (rec.n || 0) + 1; planDone('speed');
+  const prev = rec.best; rec.n = (rec.n || 0) + 1;
   let t = T_.done, sub, n = rec.n === 1 ? 1 : 0;
   if (DR.mode === 'tap') {
     if (!prev || secs < prev) { if (prev) { t = T_.best; n = 2; sub = (prev - secs) + ' seconds faster than before!'; } else sub = 'Your time: ' + U.fmtTime(secs) + '. Next time, try to be faster!'; rec.best = secs; }
@@ -885,6 +1176,7 @@ function endDrill() {
   RS.save(); drawDrill();
   $('#drRes').innerHTML = '<div class="res"><p class="msg">' + esc(sub) + '</p><div class="row c"><button class="btn pri" id="drStart">' + ico('redo') + 'Again</button></div></div>';
   celebrate(t, sub, n, 'ryan');
+  if (goIs('speed')) goStepDone('speed');
 }
 
 /* ---------- my words (flash cards) ---------- */
@@ -895,12 +1187,19 @@ function deck() {
   Object.keys(P.words).forEach(k => { if (P.words[k].add && !map.has(k)) map.set(k, Object.assign({ w: k }, P.dict[k] || {})); });
   return [...map.values()];
 }
-function wordsTab() {
+/* list: today's word cards (today's practice); otherwise 20 cards, the least known first */
+function wordsTab(list) {
+  if (list) {
+    WQ = { list, i: 0, flip: false, go: true };
+    $('#rdWordsIn').innerHTML = '<h2>Word cards</h2><p class="mute">Read the word out loud. What does it mean? Then turn the card.</p><div id="fcBox"></div>';
+    drawCard(); return;
+  }
   const all = deck(), known = all.filter(w => (P.words[w.w.toLowerCase()] || {}).box >= 2).length;
   WQ = { list: U.shuffle(all).sort((a, b) => ((P.words[a.w.toLowerCase()] || {}).box || 0) - ((P.words[b.w.toLowerCase()] || {}).box || 0)).slice(0, 20), i: 0, flip: false };
   $('#rdWordsIn').innerHTML = '<p class="mute">' + known + ' known · ' + (all.length - known) + ' still learning. Words from the stories, and words you added.</p><div id="fcBox"></div>';
   drawCard();
 }
+function cardDone() { WQ.i++; WQ.flip = false; drawCard(); if (WQ.go && WQ.i >= WQ.list.length && goIs('words')) goStepDone('words'); }
 function drawCard() {
   const box = $('#fcBox'); if (!box) return;
   const w = WQ.list[WQ.i];
@@ -914,7 +1213,7 @@ function drawCard() {
 }
 $('#rdWordsIn').addEventListener('click', e => {
   if (!WQ) return; const w = WQ.list[WQ.i];
-  if (e.target.closest('#fcAgain')) { wordsTab(); return; }
+  if (e.target.closest('#fcAgain')) { wordsTab(WQ.go ? WQ.list : null); return; }
   if (!w) return; const k = w.w.toLowerCase(), rec = P.words[k] || (P.words[k] = { box: 0, seen: 0 });
   if (e.target.closest('#fcHear')) say(w.w, 'sara');
   else if (e.target.closest('#fcMic')) {
@@ -935,21 +1234,35 @@ $('#rdWordsIn').addEventListener('click', e => {
     });
   }
   else if (e.target.closest('#fcFlip')) { if (EAR.on) EAR.stop(); WQ.flip = true; drawCard(); if (w.x) say(w.x, 'ryan'); }
-  else if (e.target.closest('#fcYes')) { const before = rec.box || 0; rec.box = Math.min(3, before + 1); rec.seen++; if (before < 2 && rec.box >= 2) addStars(1); RS.save(); WQ.i++; WQ.flip = false; drawCard(); }
-  else if (e.target.closest('#fcNo')) { rec.box = 0; rec.seen++; RS.save(); WQ.i++; WQ.flip = false; drawCard(); }
+  else if (e.target.closest('#fcYes')) { const before = rec.box || 0; rec.box = Math.min(3, before + 1); rec.seen++; if (before < 2 && rec.box >= 2) addStars(1); RS.save(); cardDone(); }
+  else if (e.target.closest('#fcNo')) { rec.box = 0; rec.seen++; RS.save(); cardDone(); }
 });
 
 /* ---------- SENTENCES ---------- */
+function sayThen(text, who, fn) {
+  if (!fn) { say(text, who); return; }
+  let once = false; const go = () => { if (!once) { once = true; fn(); } };
+  say(text, who, { cb: { onDone: go } }); setTimeout(go, 7000);
+}
 const ROLE = {}; RS.roles.forEach(r => { ROLE[r.id] = r; });
 const BITEMS = []; RS.stories.forEach(st => st.build.forEach((b, i) => BITEMS.push(Object.assign({ id: st.id + '-' + i, story: st.id }, b))));
 let bFilter = 'all', bIdx = 0, bPlaced = [], bPool = [], bColor = true, bCur = null;
-const bList = () => BITEMS.filter(b => bFilter === 'all' || b.story === bFilter);
+/* today's practice: the story's sentences to build today, or today's sentence secret */
+function goSent() {
+  if (!goIs('sent')) return null;
+  const ids = goBuildIds(goStory(), P.go.sd);
+  return ids ? { build: ids } : { tip: P.go.tip };
+}
+const bList = () => { const gs = goSent(); if (gs && gs.build) return BITEMS.filter(b => gs.build.includes(b.id)); return BITEMS.filter(b => bFilter === 'all' || b.story === bFilter); };
 function firstOpen() { const L = bList(); const k = L.findIndex(b => !P.bld[b.id]); return k < 0 ? 0 : k; }
 R_.sentences = function () {
   const demo = [['Ryan', 'who'], ['plays', 'does'], ['football', 'what'], ['in the park', 'where'], ['after school', 'when']];
   $('#trainDemo').innerHTML = demo.map(([t, r]) => '<div class="car r-' + r + '"><b>' + ROLE[r].t + '</b><span>' + esc(t) + '</span></div>').join('');
+  const gs = goSent();
+  $('#snHead').hidden = !!(gs && gs.tip); $('#bld').hidden = !!(gs && gs.tip); $('#tipsSec').hidden = !!(gs && gs.build);
+  if (gs && gs.build) { const k = bList().findIndex(b => !(P.go.bt || []).includes(b.id)); bIdx = k < 0 ? 0 : k; }
   bIdx = Math.max(0, Math.min(bIdx, bList().length - 1));
-  drawBuild(); drawTips();
+  drawBuild(); drawTips(gs && gs.tip);
 };
 $('#trainPlay').addEventListener('click', () => say(RS.ui.train, 'ryan'));
 function loadItem() {
@@ -961,14 +1274,14 @@ function loadItem() {
 function drawBuild() {
   const L = bList(), it = L[bIdx]; if (!it) return;
   if (bCur !== it.id) loadItem();
-  const solved = BITEMS.filter(b => P.bld[b.id]).length;
+  const solved = BITEMS.filter(b => P.bld[b.id]).length, gs = goSent(), today = gs && (P.go.bt || []).includes(it.id);
   const st = storyById(it.story), full = bPlaced.length === it.p.length;
   const placedK = new Set(bPlaced.map(p => p.k));
   const ghosts = bColor ? it.p.slice(bPlaced.length).map(p => '<span class="ghost r-' + p[1] + '">' + ROLE[p[1]].t + '</span>').join('') : '';
   $('#bld').className = 'bld' + (bColor ? '' : ' plain');
-  $('#bld').innerHTML = '<div class="row" style="justify-content:space-between"><h3 style="margin:0">Sentence ' + (bIdx + 1) + ' of ' + L.length + '</h3><span class="mute" style="font-weight:600">' + solved + ' of ' + BITEMS.length + ' built</span></div>' +
-    '<div class="row" style="margin:10px 0"><select id="bStory" aria-label="Choose a story" style="min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 10px;font-size:16px"><option value="all">All stories</option>' + RS.stories.map(s => '<option value="' + s.id + '"' + (bFilter === s.id ? ' selected' : '') + '>' + esc(s.t) + '</option>').join('') + '</select>' +
-    '<button class="tg' + (bColor ? ' on' : '') + '" id="bCol">Color help</button>' + (P.bld[it.id] ? '<span style="color:var(--good);font-weight:700">' + ico('check') + ' Built before</span>' : '') + '</div>' +
+  $('#bld').innerHTML = '<div class="row" style="justify-content:space-between"><h3 style="margin:0">Sentence ' + (bIdx + 1) + ' of ' + L.length + '</h3><span class="mute" style="font-weight:600">' + (gs ? (P.go.bt || []).filter(id => gs.build.includes(id)).length + ' of ' + L.length + ' built today' : solved + ' of ' + BITEMS.length + ' built') + '</span></div>' +
+    '<div class="row" style="margin:10px 0">' + (gs ? '' : '<select id="bStory" aria-label="Choose a story" style="min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 10px;font-size:16px"><option value="all">All stories</option>' + RS.stories.map(s => '<option value="' + s.id + '"' + (bFilter === s.id ? ' selected' : '') + '>' + esc(s.t) + '</option>').join('') + '</select>') +
+    '<button class="tg' + (bColor ? ' on' : '') + '" id="bCol">Color help</button>' + (today ? '<span style="color:var(--good);font-weight:700">' + ico('check') + ' Built today</span>' : P.bld[it.id] ? '<span style="color:var(--good);font-weight:700">' + ico('check') + ' Built before</span>' : '') + '</div>' +
     '<p class="mute" style="margin:0 0 8px">From: ' + esc(st ? st.t : '') + '. Tap the cars in the right order.</p>' +
     '<div class="slots" id="bSlots">' + bPlaced.map((p, j) => '<button class="bc r-' + p.r + '" data-out="' + j + '">' + esc(p.t) + (full && j === bPlaced.length - 1 ? esc(it.e) : '') + '</button>').join('') + ghosts + '</div>' +
     '<div class="pool" id="bPoolEl">' + bPool.map(p => '<button class="bc r-' + p.r + (placedK.has(p.k) ? ' used' : '') + '" data-in="' + p.k + '">' + esc(p.t) + '</button>').join('') + '</div>' +
@@ -992,8 +1305,11 @@ $('#bld').addEventListener('click', e => {
     const j = bPlaced.findIndex((p, k) => p.t !== it.p[k][0]);
     if (j < 0) {
       $('#bSlots').classList.add('ok'); msg.textContent = U.pick(RS.cheer); msg.style.color = 'var(--good)';
-      say(sentence, bWho);
-      if (!P.bld[it.id]) { P.bld[it.id] = 1; addStars(1); const p = RS.plan(); p.sb = (p.sb || 0) + 1; if (p.sb >= 3) planDone('sent'); RS.save(); }
+      if (!P.bld[it.id]) { P.bld[it.id] = 1; addStars(1); RS.save(); }
+      // today's practice: the step is done once each of today's sentences was built today (after the sentence is said)
+      const gs = goSent(); let fin = false;
+      if (gs && gs.build) { const g = P.go; g.bt = g.bt || []; if (!g.bt.includes(it.id)) { g.bt.push(it.id); RS.save(); } fin = gs.build.every(id => g.bt.includes(id)); }
+      sayThen(sentence, bWho, fin ? () => { if (goIs('sent')) goStepDone('sent'); } : null);
       $('#bNext').classList.remove('ghost'); $('#bNext').classList.add('pri'); $('#bCheck').classList.remove('pri');
     } else {
       const want = ROLE[it.p[j][1]];
@@ -1003,11 +1319,12 @@ $('#bld').addEventListener('click', e => {
     }
   }
 });
-function drawTips() {
-  $('#tips').innerHTML = RS.tips.map(tp => '<div class="tipc"><h3>' + (P.tips[tp.id] ? '<span style="color:var(--good)">' + ico('check') + '</span> ' : '') + esc(tp.t) + '</h3><p class="mute" style="margin:0">' + esc(tp.d) + '</p>' +
+function drawTips(only) {
+  const list = only ? RS.tips.filter(t => t.id === only) : RS.tips;
+  $('#tips').innerHTML = list.map(tp => '<div class="tipc"><h3>' + (P.tips[tp.id] ? '<span style="color:var(--good)">' + ico('check') + '</span> ' : '') + esc(tp.t) + '</h3><p class="mute" style="margin:0">' + esc(tp.d) + '</p>' +
     '<div class="ex"><div><span class="y">' + ico('check') + '</span><span>' + esc(tp.ok) + '</span><button class="ibtn" data-tsay="' + esc(tp.ok) + '" aria-label="Hear it">' + ico('sound') + '</button></div><div><span class="n" aria-label="wrong">' + ico('x') + '</span><span class="n">' + esc(tp.no) + '</span></div></div>' +
     '<b>Which is right?</b><div class="which" data-tip="' + tp.id + '"></div></div>').join('');
-  RS.tips.forEach(tp => whichDraw(tp, 0));
+  list.forEach(tp => whichDraw(tp, 0));
 }
 function whichDraw(tp, k) {
   const box = $('.which[data-tip="' + tp.id + '"]'); if (!box) return;
@@ -1020,8 +1337,11 @@ $('#tips').addEventListener('click', e => {
   const b = e.target.closest('[data-wo]'); if (!b) return;
   const box = b.closest('.which'), tp = RS.tips.find(x => x.id === box.dataset.tip), k = +box.dataset.k;
   if (b.dataset.wo === tp.q[k][0]) {
-    b.classList.add('ok'); say(tp.q[k][0], 'ryan');
-    setTimeout(() => { whichDraw(tp, k + 1); if (k + 1 >= tp.q.length && !P.tips[tp.id]) { P.tips[tp.id] = 1; addStars(1); RS.toast('Sentence secret learned! +1 star'); } }, 900);
+    b.classList.add('ok');
+    const last = k + 1 >= tp.q.length, learned = last && !P.tips[tp.id];
+    if (learned) { P.tips[tp.id] = 1; addStars(1); RS.save(); }
+    sayThen(tp.q[k][0], 'ryan', last && goIs('sent') && P.go.tip === tp.id ? () => { if (goIs('sent')) goStepDone('sent'); } : null);
+    setTimeout(() => { whichDraw(tp, k + 1); if (learned && !goIs('sent')) RS.toast('Sentence secret learned! +1 star'); }, 900);
   } else { b.classList.add('no'); RS.toast(U.pick(RS.retry)); }
 });
 

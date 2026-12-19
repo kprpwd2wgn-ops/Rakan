@@ -54,9 +54,10 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 };
-const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], plan: {}, gen: [], dict: {}, seen: {} };
+const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {} };
 RS.P = Object.assign({}, P0, LS.get('rs-p', {}));
 for (const k of Object.keys(P0)) if (RS.P[k] == null) RS.P[k] = P0[k];
+delete RS.P.plan;
 const S0 = { engine: 'auto', cv: { sara: 'airy', ryan: 'rounded' }, wv: { sara: '', ryan: '' }, rate: 0.9, size: 2, ar: false, colors: true, chunks: false, phr: false, setup: false };
 RS.S = Object.assign({}, S0, LS.get('rs-s', {}));
 // the boy was called Brian until 18 Dec 2026, when she chose Azure's Ryan voice: carry his saved voice picks over
@@ -70,7 +71,6 @@ RS.streak = () => {
   for (let i = d.length - 1; i >= 0; i--) { const x = U.dayNum(d[i]); if (x === want) { n++; want--; } else if (x === today - 1 && n === 0) { n = 1; want = x - 1; } else if (x < want) break; }
   return n;
 };
-RS.plan = () => { const t = U.today(); if (!RS.P.plan || RS.P.plan.d !== t) RS.P.plan = { d: t, done: {} }; return RS.P.plan; };
 
 /* ---------------- letter patterns ---------------- */
 const PH = RS.ph = {};

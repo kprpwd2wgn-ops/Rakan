@@ -246,4 +246,39 @@ def build_science():
     assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
     open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built science-3-explain.html',len(html),content.stats(book))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest','sciencepaper']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build(n)
+# ---- صائدو الأخطاء Typo Hunters (برنامج الإملاء): python3 src/build.py typo  ->  typo-hunters.html ----
+# Lessons and words: src/typo/content/*.txt, read and checked by src/typo/content.py. The page is page.html with style.css, the
+# scripts of src/typo/js/ and the fonts of src/typo/fonts/ (Lilita One, Lexend, Andika, all under the Open Font License), all inline.
+# Its voices (Sara and Ryan): tools/typo-voices.py. Check: node tools/typo-check.js, then node tools/typo-play.js.
+def build_typo():
+    import importlib.util, base64
+    S=os.path.join(R,'typo'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    spec=importlib.util.spec_from_file_location('typo_content',os.path.join(S,'content.py'))
+    content=importlib.util.module_from_spec(spec); spec.loader.exec_module(content)
+    book,errors=content.load(True)
+    assert not errors,'\n'.join(errors)
+    content.lines(book)                                  # gives every secret the voice of its words and sentences
+    data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
+    def front(line):                                     # sorted words share their beginnings: 3ing = the first 3 letters of the word before + ing
+        out,prev=[],''
+        for w in sorted(line.split(' ')):
+            n=0
+            while n<min(len(w),len(prev),35) and w[n]==prev[n]: n+=1
+            out.append((str(n) if n else '')+w[n:]); prev=w
+        return ' '.join(out)
+    d='\n'.join(front(l) for l in rd('dict.txt').strip().split('\n'))
+    face=lambda name,w,f:"@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"%(name,w,base64.b64encode(open(os.path.join(S,'fonts',f),'rb').read()).decode())
+    fonts='\n'.join([face('Lilita One',400,'lilita.woff2'),face('Lexend',400,'lexend-400.woff2'),face('Lexend',700,'lexend-700.woff2'),face('Andika',400,'andika-400.woff2'),face('Andika',700,'andika-700.woff2')])
+    icon=''
+    if os.path.exists(os.path.join(O,'typo-hunters-icon.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="https://kprpwd2wgn-ops.github.io/Rakan/typo-hunters-icon.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%base64.b64encode(open(os.path.join(S,'fonts','favicon.png'),'rb').read()).decode()
+    html=rd('page.html')
+    parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':data.replace('<','\\u003c'),'/*DICT*/':d,'/*NET*/':rd('hand.json').strip()}
+    for k in ('think','text','hand','voices','art','store','ui','lesson','write','games','app'): parts['/*%s*/'%k.upper()]=rd('js/%s.js'%k)
+    for k,v in parts.items():
+        assert html.count(k)==1,k
+        assert '</script' not in v.lower(),k
+    import re
+    html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
+    open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
+    print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest','sciencepaper','typo']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_typo() if n=='typo' else build(n)

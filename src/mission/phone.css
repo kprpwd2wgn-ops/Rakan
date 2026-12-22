@@ -7,7 +7,7 @@ body{background:var(--night)}
 .bar{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:46px}
 .bar h1{font-size:25px;font-weight:800;line-height:1.2}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.13);color:#fff;font-size:17px;flex:none}
-.dock{position:relative;display:flex;align-items:center;gap:14px;margin-top:8px;width:100%;text-align:start;color:#fff}
+.dock{position:relative;display:flex;align-items:center;gap:14px;margin-top:8px;width:100%;padding-inline-end:28px;text-align:start;color:#fff}
 .dock .tablet{width:104px;flex:none}
 .dock b{display:block;font-size:19px;font-weight:700;line-height:1.35}
 .dock span{display:block;font-size:15px;color:#cfd4ff;line-height:1.5}

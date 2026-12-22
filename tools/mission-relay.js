@@ -6,7 +6,7 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods
 const readBody = q => new Promise(ok => { const a = []; q.on('data', d => a.push(d)); q.on('end', () => ok(Buffer.concat(a))); });
 
 function relay(port, wire) {
-  const msgs = [], files = new Map(), subs = new Map(), lives = new Set(), timers = new Set(), log = []; let down = false, busy = 0, busyFor = [];
+  const msgs = [], files = new Map(), subs = new Map(), lives = new Set(), timers = new Set(), log = []; let down = null, busy = 0, busyFor = [];
   const vapid = crypto.createECDH('prime256v1'); vapid.generateKeys();
   const now = () => Math.floor(Date.now() / 1000);
   function publish(m, cache) {
@@ -20,7 +20,7 @@ function relay(port, wire) {
   }
   const server = http.createServer(async (q, r) => {
     const u = new URL(q.url, 'http://x'), p = u.pathname, g = k => u.searchParams.get(k), json = (c, o) => { r.writeHead(c, { ...CORS, 'Content-Type': 'application/json' }); r.end(JSON.stringify(o)); };
-    if (down) return q.socket.destroy();
+    if (down && down.some(t => p.includes(t))) return q.socket.destroy();
     if (q.method === 'OPTIONS') { r.writeHead(200, CORS); return r.end(); }
     if (p === '/v1/config') return json(200, { base_url: 'http://127.0.0.1:' + port, enable_web_push: true, web_push_public_key: vapid.getPublicKey('base64url') });
     if (p === '/v1/webpush' && q.method === 'POST') { const o = JSON.parse(await readBody(q)); const k = subs.get(o.endpoint); subs.set(o.endpoint, { id: k ? k.id : 'wps_' + rid(), ...o }); log.push({ webpush: o.topics.length }); return json(200, { success: true }); }
@@ -31,7 +31,7 @@ function relay(port, wire) {
       const l = { topics, write: m => r.write((m.event === 'message' ? '' : 'event: ' + m.event + '\n') + 'data: ' + JSON.stringify(m) + '\n\n') };
       l.write({ id: rid(), time: now(), event: 'open', topic: sse[1] }); const s = g('since'), i = msgs.findIndex(m => m.id === s);
       if (s) for (const m of (/^\d+$/.test(s) ? msgs.filter(m => m.time >= +s) : msgs.slice(i + 1))) if (topics.includes(m.topic)) l.write(m);
-      lives.add(l); const t = setInterval(() => l.write({ id: rid(), time: now(), event: 'keepalive', topic: sse[1] }), 45000); q.on('close', () => { lives.delete(l); clearInterval(t); }); return;
+      l.end = () => q.socket.destroy(); lives.add(l); const t = setInterval(() => l.write({ id: rid(), time: now(), event: 'keepalive', topic: sse[1] }), 45000); q.on('close', () => { lives.delete(l); clearInterval(t); }); return;
     }
     if (q.method === 'POST' && busy > 0 && busyFor.includes(p.slice(1))) { busy--; await readBody(q); return json(429, { code: 42901, http: 429, error: 'limit reached: too many requests' }); }
     if (q.method === 'POST' && /^\/[\w-]{1,64}$/.test(p)) {
@@ -46,7 +46,7 @@ function relay(port, wire) {
     }
     json(404, { code: 40401, http: 404 });
   });
-  return new Promise(ok => server.listen(port, '127.0.0.1', () => ok({ log, subs, setBusy(n, topics) { busy = n; busyFor = topics; }, setDown(v) { down = v; if (v) server.closeAllConnections(); }, close() { timers.forEach(clearTimeout); server.closeAllConnections(); server.close(); } })));
+  return new Promise(ok => server.listen(port, '127.0.0.1', () => ok({ log, subs, setBusy(n, topics) { busy = n; busyFor = topics; }, setDown(topics) { down = topics; if (topics) for (const l of [...lives]) if (l.topics.some(t => topics.includes(t))) l.end(); }, close() { timers.forEach(clearTimeout); server.closeAllConnections(); server.close(); } })));
 }
 
 // بدل Apple وGoogle: يعطي عنوانًا ومفتاحين لكل جهاز، ويفك التنبيه (RFC 8291) ثم يسلّمه للاختبار

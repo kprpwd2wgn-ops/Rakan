@@ -141,7 +141,7 @@ const BADGES = SV.BADGES = [
   ['s3', 'Three days', '3 days in a row', '🔥', () => SV.streak() >= 3], ['s7', 'One week', '7 days in a row', '📅', () => SV.streak() >= 7], ['s14', 'Two weeks', '14 days in a row', '⚡', () => SV.streak() >= 14], ['s30', 'One month', '30 days in a row', '🏆', () => SV.streak() >= 30],
   ['w50', '50 words', '50 words you know well', '📗', () => learned() >= 50], ['w150', '150 words', '150 words you know well', '📘', () => learned() >= 150], ['w300', '300 words', '300 words you know well', '📙', () => learned() >= 300], ['w500', '500 words', '500 words you know well', '📕', () => learned() >= 500],
   ['wr1', 'Writer', 'Save your first writing', '✏️', () => SV.d.nb.length >= 1], ['wr10', 'Author', 'Save 10 writings', '📝', () => SV.d.nb.length >= 10], ['wr25', 'Book writer', 'Save 25 writings', '📚', () => SV.d.nb.length >= 25],
-  ['fix', 'Self fixer', 'Fix 25 mistakes by yourself', '🛠️', () => Object.values(SV.d.sp).reduce((a, x) => a + x[1], 0) >= 25], ['three', 'Triple star', '3 stars on 5 signs', '🌟', () => LIST.filter(s => SV.stars(s.id) >= 3).length >= 5], ['bee', 'Bee champion', '15 words in the spelling show', '🎤', () => (SV.d.bs.bee || 0) >= 15],
+  ['fix', 'Self fixer', 'Fix 25 mistakes by yourself', '🛠️', () => Object.values(SV.d.sp).reduce((a, x) => a + x[1], 0) >= 25], ['three', 'Triple star', '3 stars on 5 signs', '🌟', () => LIST.filter(s => SV.stars(s.id) >= 3).length >= 5], ['bee', 'Show star', '15 words in the Spelling Show', '🎤', () => (SV.d.bs.bee || 0) >= 15],
   ['park', 'Park builder', 'Put 6 things in the park', '🎡', () => Object.keys(SV.d.pk).length >= 6],
 ];
 /* badges won just now */

@@ -287,10 +287,11 @@ UI.askLine = async o => {
   const seen = {}, bad = () => r.items.filter(x => x.t === 'bad');
   const record = x => { for (const i of x.items) if (i.want && /[A-Za-z]/.test(i.want)) { const d = W(i.want); if (d && !seen[d.w] && i.t !== 'miss') { seen[d.w] = 1; if (i.t === 'bad' || d.sec && SV.d.w[d.w]) SV.mark(d.w, i.t !== 'bad', i.t === 'bad' ? i.got : '', i.look && i.look.sp); } else if (!d && i.t === 'bad') { SV.today().n++; } } };
   record(r);
-  const chips = (x, tap) => `<p class="chk">${x.items.map((i, n) => {
+  const glue = l => l.reduce((s, [h, i]) => !h ? s : s + (!s || i.t === 'mark' || /^[^A-Za-z0-9]+$/.test(i.got || i.want || 'a') ? '' : ' ') + h, '');          // no space before . , ? !
+  const chips = (x, tap) => `<p class="chk">${glue(x.items.map((i, n) => [(() => {
     if (i.t === 'ok') return `<span class="c-ok">${esc(i.got || i.want)}</span>`; if (i.t === 'soft') return i.got ? `<span class="c-ok">${esc(i.got)}</span>` : '';
     if (i.t === 'miss') return `<span class="c-miss" title="a word is missing">?</span>`; if (i.t === 'extra') return `<span class="c-extra">${esc(i.got)}</span>`; if (i.t === 'mark') return `<span class="c-miss m">${i.got ? esc(i.got) : '&nbsp;'}</span>`;
-    if (i.t === 'cap') return `<span class="c-cap">${esc(i.got)}</span>`; return `<span class="c-bad">${i.look.letters.map(l => `${l.gap ? '<i class="notch"></i>' : ''}<span class="${l.bad ? 'b' : ''}">${esc(l.c || '')}</span>`).join('')}</span>`; }).join(' ')}</p>`;
+    if (i.t === 'cap') return `<span class="c-cap">${esc(i.got)}</span>`; return `<span class="c-bad">${i.look.letters.map(l => `${l.gap ? '<i class="notch"></i>' : ''}<span class="${l.bad ? 'b' : ''}">${esc(l.c || '')}</span>`).join('')}</span>`; })(), i]))}</p>`;
   const tips = x => { const t = [], add = (id, s) => { if (!t.some(y => y[0] === id)) t.push([id, s]); }; for (const i of x.items) { if (i.t === 'cap') add(i.why === 'start' ? 'c-start' : i.why === 'name' ? 'c-name' : 'nocap', i.why === 'nocap' ? 'This word does not need a capital letter.' : ''); if (i.t === 'mark') add(i.want === '?' ? 'q' : 'c-end', i.want === '?' ? 'This is a question. Which mark does it need?' : ''); if (i.t === 'miss') add('c-miss'); if (i.t === 'extra') add('c-extra'); if (i.t === 'bad') add('h-' + i.look.sp); } return t; };
   if (!r.ok) {
     SFX.no(); const t = tips(r); fb.innerHTML = chips(r) + UI.bubble('s', t.slice(0, 3).map(([id, s]) => s || UI.line(id)).join('<br>'), 'hint'); const v = t.find(x => SV.book.ui[x[0]]); if (v) L.ui(v[0]);

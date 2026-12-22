@@ -189,7 +189,7 @@ EX.train = async (F, s, words) => {
 };
 /* the hunt: every word written right at the first try brings him nearer to the Typo */
 EX.chase = async (F, s, words, need, second) => {
-  const { L, stage, z } = F, top = el(`<div class="run"><div class="run-st"><div class="run-bg">${ART.back(z)}${ART.back(z)}</div></div><div class="run-me">${ART.board('b')}</div><div class="run-ty">${EX.typoOf(s, 'sly')}</div><div class="pips">${words.map(() => '<i></i>').join('')}</div></div>`);
+  const { L, stage, z } = F, top = el(`<div class="run"><div class="run-st">${ART.strip(z)}</div><div class="run-me">${ART.board('b')}</div><div class="run-ty">${EX.typoOf(s, 'sly')}</div><div class="pips">${words.map(() => '<i></i>').join('')}</div></div>`);
   stage.parentElement.insertBefore(top, stage); stage.parentElement.classList.add('has-run'); const me = $('.run-me', top), ty = $('.run-ty', top), pips = $$('.pips i', top); let hit = 0, i = 0, gone = 0; const miss = [];
   const place = () => { const k = Math.min(1, hit / need); me.style.left = `calc(4% + ${k * 46}%)`; ty.style.left = `calc(${74 - k * 4}% - 20px)`; }; place();
   for (const w of words) {

@@ -164,7 +164,7 @@ TH.why = (word, r) => {
     case 'noapos': return [`No little mark here: ${q(w)}.`];
     case 'homo': return [`${q(r.other)} sounds the same, but it means something else. Here we need ${q(w)}.`];
   }
-  if (r.sp === 'far' && r.bad.length > 3) return [`Look at it piece by piece: ${q((word.c || [w]).join(' · '))}.`];
+  if (r.sp === 'far' && r.bad.length > 3) return [`Look at it piece by piece: ${q((word.c && word.c.length > 1 ? word.c : r.teams.map(t => t.l)).join(' · '))}.`];
   if (r.bad.length === 2 && r.bad.every(x => x.sp === 'swapper' && x.t !== 'swap' && x.t !== 'turn')) return [`You have all the letters, but not in the right order: ${q(w)}.`];
   return uniq(r.bad.map(m => why1(word, m))).slice(0, 3);
 };
@@ -187,7 +187,7 @@ function why1(word, m) {
 const esc = TH.esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ---------- wrong spellings that look right, for the games ---------- */
-const RUDE = /shit|sht|fuk|fuc|fack|dik|dic$|cok|coc$|kok$|cunt|kunt|^ass|ass$|arse|tits|titt|fag|nig|sex|seks|piss|pis$|pus|slut|hor$|hore|whor|crap|krap|damn|bich|bitch|pee$|^pee|poop|fart|turd|penis|rape|anus|kil|die$|dum|hell$|boob|nud|porn|pig|beer|wine|vodk|devil|satan|gun$/;
+const RUDE = /shit|sht|shart|cuk|kuk|cum|suk|suck|fuk|fuc|fack|dik|dic$|cok|coc$|kok$|cunt|kunt|^ass|ass$|arse|tits|titt|fag|nig|sex|seks|piss|pis$|pus|slut|hor$|hore|whor|crap|krap|damn|bich|bitch|pee$|^pee|poop|fart|turd|penis|rape|anus|kil|die$|dum|hell$|boob|nud|porn|pig|beer|wine|vodk|devil|satan|gun$/;
 const EASY = {   // the wrong spellings children really write for a team, most usual first
   same: { ph: ['f'], gh: ['f'], ck: ['k', 'c'], c: ['k', 's'], k: ['c', 'ck'], ch: ['sh', 'tch', 'c'], tch: ['ch'], sh: ['ch', 's'], dge: ['j', 'ge'], ge: ['j', 'g'], g: ['j'], j: ['g'], wh: ['w'], w: ['wh'], s: ['c', 's'], ce: ['s', 'se'], se: ['s', 'z', 'ce'],
     ee: ['ea', 'e', 'i'], ea: ['ee', 'e'], ai: ['ay', 'a', 'ae'], ay: ['ai', 'a', 'ey'], oa: ['ow', 'o', 'oe'], ow: ['oa', 'o', 'ou'], ou: ['ow', 'au'], oo: ['u', 'ou', 'o'], oi: ['oy'], oy: ['oi'], au: ['aw', 'o'], aw: ['au', 'o'], igh: ['i', 'ie'], y: ['i', 'ie', 'ee'], ie: ['ei', 'e'], ey: ['y', 'ee'],
@@ -207,7 +207,7 @@ TH.spoil = (word, max = 6) => {
     const l = t.l.toLowerCase(), last = i === teams.length - 1;
     if (t.s === '-') { add(i, '', l === 'e' && last ? 'snatch' : l === "'" ? 'shrinky' : 'hush', 2.4); return; }
     const next = i < teams.length - 1 ? teams[i + 1].l[0].toLowerCase() : '', soft = 'eiy'.includes(next) && next;
-    (EASY.same[l] || []).forEach((x, k) => { const at = (WAYS[t.s] || []).indexOf(x); if (at < 0 || at > 5 && x.length < 3 && !/^(sh|c|s|z)$/.test(x) || (x === 'j' && last) || (x === 'c' && !!soft !== (t.s === 'S')) || (x === 'ck' && i < 2) || (x === 'ph' && k === 0 && l === 'f' && i) || (l === 'j' && !soft)) return; add(i, x, x.length < l.length && sub(x, l) && !/[aeiou]/.test(l) ? 'nibbler' : 'copycat', (l === 'f' || l === 'w' ? 0.6 : 2) - 0.5 * k); });
+    (EASY.same[l] || []).forEach((x, k) => { const at = (WAYS[t.s] || []).indexOf(x); if (at < 0 || at > 5 && x.length < 3 && !/^(sh|c|s|z)$/.test(x) || (x === 'j' && last) || (x === 'c' && !!soft !== (t.s === 'S')) || (x === 'ck' && i < 2) || (x === 'ph' && k === 0 && l === 'f' && i) || (l === 'j' && !soft) || (last && /^(oa|ou|oi|ai)$/.test(x))) return; add(i, x, x.length < l.length && sub(x, l) && !/[aeiou]/.test(l) ? 'nibbler' : 'copycat', (l === 'f' || l === 'w' ? 0.6 : 2) - 0.5 * k); });
     if (/^([a-z])\1$/.test(l) && !isV(l[0])) add(i, l[0], 'twinzy', 2);
     if (l.length === 1 && !isV(l) && i > 0 && !last && isV((teams[i - 1].l.slice(-1) || '').toLowerCase()) && teams[i - 1].l.length === 1 && isV(teams[i + 1].l[0]) && 'bdglmnprt'.includes(l)) add(i, l + l, 'twinzy', 1);
     if (l.length === 1 && isV(l) && ['AH', 'EH', 'IH', 'AE', 'AA'].includes(t.s)) EASY.vow[l].forEach((x, k) => add(i, x, 'wobbler', 1.1 - 0.3 * k));
@@ -217,9 +217,18 @@ TH.spoil = (word, max = 6) => {
     if (l === 'r' && i > 0 && !last && isV(teams[i - 1].l.slice(-1))) add(i, '', 'nibbler', 0.4);
     if ((l === 'n' || l === 'l' || l === 'r') && i > 0 && !last) add(i, '', 'nibbler', 0.5);
   });
-  if (out.length < 3) for (let i = 0; i < w.length - 1; i++) {        // short words: two letters change places, or one is doubled
-    const t = { i, l: w[i] }, tries = [[w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2), 'swapper'], [w.slice(0, i + 1) + w[i] + w.slice(i + 1), 'twinzy'], [w + 'e', 'snatch']];
-    for (const [v, sp] of tries) { const x = v.toLowerCase(); if (w[i] !== "'" && w[i + 1] !== "'" && !seen.has(x) && !RUDE.test(x) && !(TH.known && TH.known(x)) && !/^(.)\1/.test(x)) { seen.add(x); out.push({ w: v, sp, s: 0.2, t }); } }
+  // what children really write: the lists of text.js (wensday, becos, nite), makeing, happyer, babys, carefull, piza
+  const real = (v, k = 0) => { const l = v.toLowerCase(); if (l === w.toLowerCase() || RUDE.test(l) || (TH.known && TH.known(l) === true)) return; const at = out.findIndex(x => x.w.toLowerCase() === l), r = TH.look(word, v); if (r.ok) return; if (at >= 0) out.splice(at, 1); seen.add(l); out.push({ w: v, sp: r.sp === 'far' ? 'copycat' : r.sp, s: 5.3 - 0.3 * k }); };
+  const low = w.toLowerCase(), cap = v => w[0] !== low[0] ? v[0].toUpperCase() + v.slice(1) : v, is = v => TH.known && TH.known(v) === true; let m;
+  ((TH.kids && TH.kids[low]) || []).slice(0, 4).forEach((v, k) => real(cap(v), k));
+  if ((m = /^(.+)ing$/.exec(low)) && !is(m[1]) && is(m[1] + 'e')) real(cap(m[1] + 'eing'));
+  if ((m = /^(.+)i(er|est|ed|es)$/.exec(low)) && is(m[1] + 'y')) real(cap(m[1] + (m[2] === 'es' ? 'ys' : 'y' + m[2])));
+  if (/ful$/.test(low)) real(w + 'l');
+  if (/[^e]ight$/.test(low)) real(w.slice(0, -4) + 'ite');
+  if ((m = /([b-df-hj-np-tv-z])\1/.exec(low))) real(w.slice(0, m.index) + w.slice(m.index + 1), 1);
+  if (out.length < 3) for (let i = 0; i < w.length - 1; i++) {        // short words: the last letter doubled, an e too many, two letters change places
+    const t = { i, l: w[i] }, tries = [[w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2), 'swapper', i ? 0.2 : 0.02], [w + w[w.length - 1], 'twinzy', /[^aeiou][aeiou][bdfglmnprt]$/.test(low) ? 0.4 : 0.01], [w.slice(0, i + 1) + w[i] + w.slice(i + 1), 'twinzy', i ? 0.1 : 0.01], [w + 'e', 'snatch', 0.3]];
+    for (const [v, sp, sc] of tries) { const x = v.toLowerCase(); if (w[i] !== "'" && w[i + 1] !== "'" && !seen.has(x) && !RUDE.test(x) && !(TH.known && TH.known(x)) && !/^(.)\1/.test(x)) { seen.add(x); out.push({ w: v, sp, s: sc, t }); } }
   }
   return out.sort((a, b) => b.s - a.s).slice(0, max).map(({ w, sp }) => ({ w, sp }));
 };

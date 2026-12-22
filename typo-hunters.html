@@ -76,6 +76,7 @@ textarea,input{font:400 1.1rem/1.5 var(--word);color:var(--ink);background:var(-
 .ask{font-size:1.5rem;text-align:center}
 .qcard{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px;flex:none}.qtext{flex:1;min-width:0}.qtext .qs{text-align:left;color:var(--ink);line-height:1.35}.qcard .slow{width:44px;height:44px}
 .pic{font-size:2.3rem;line-height:1;flex:none;display:inline-block;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif}.pic.xl{font-size:4.4rem}
+.st-in:has(>.fb:not(:empty))>.qcard{padding:6px 10px;border-radius:18px}.st-in:has(>.fb:not(:empty))>.qcard .bigsnd{width:52px;height:52px;font-size:1.05rem}
 .hole{display:inline-block;width:3.6em;border-bottom:3px dashed var(--cor);height:1em;vertical-align:baseline}
 .fb{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}.fb:empty{display:none}
 .good{display:flex;align-items:center;justify-content:center;gap:.4em;background:var(--grn);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:.25em .8em .3em;font:700 1.9rem/1.3 var(--word);animation:popin .25s;max-width:100%}.good .lt{color:#ffe98a}.good.line{font-size:1.15rem;text-align:left}.good .ic{width:1.1em;height:1.1em}
@@ -141,7 +142,7 @@ textarea,input{font:400 1.1rem/1.5 var(--word);color:var(--ink);background:var(-
 .winhead{text-align:center;display:grid;gap:6px;background:rgba(255,255,255,.86);border-radius:22px;padding:16px 20px}.winhead h1{font-size:1.8rem}
 .sheet,.page-copy{width:100%;background:var(--paper) repeating-linear-gradient(transparent 0 calc(2.3rem - 2px),#cfe0fb calc(2.3rem - 2px) 2.3rem);border:3px solid var(--ink);border-radius:16px;padding:0 16px 8px}.mytext,.page-copy p{font:400 1.32rem/2.3rem var(--word);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .sheet{max-height:34vh;overflow-y:auto}mark{background:#fff0a8;color:inherit;border-radius:6px;padding:0 .1em}mark.cur{background:#ffc3b8;outline:2.5px solid var(--cor)}mark.nil{padding:0 .3em}
-.page-copy{position:relative;padding:14px 18px 10px;background:var(--paper)}.page-copy h2{font-size:1.4rem;margin:0 46px 6px 0}.page-copy footer{color:var(--soft);font-size:.86rem;margin-top:6px;border-top:2px solid #e8dfc6;padding-top:6px}.pg-e{position:absolute;right:14px;top:10px;font-size:2rem;font-family:system-ui,sans-serif}
+.page-copy{position:relative;padding:14px 18px 10px;background:var(--paper)}.page-copy h2{font-size:1.4rem;margin:0 0 6px}.page-copy footer{color:var(--soft);font-size:.86rem;margin-top:6px;border-top:2px solid #e8dfc6;padding-top:6px}.pg-e{float:right;margin:0 0 4px 12px;font-size:2rem;line-height:1.2;font-family:system-ui,sans-serif}
 .notes{width:100%;background:#fff;border-radius:18px;padding:12px 16px;display:grid;gap:3px}.notes h3{font-size:1.1rem}.notes p,.ers p{display:flex;align-items:center;gap:.5em;font-family:var(--word);flex-wrap:wrap}.notes s,.ers s,.fx s{color:#c42b18;text-decoration-thickness:2px}.notes .ic,.ers .ic,.fx .ic{width:1em;height:1em;color:var(--soft)}
 .ai-only{display:none!important}.has-ai .ai-only{display:inline-flex!important}.ai-box{width:100%;display:grid;gap:8px}.ai-box:empty{display:none}.wait{background:#fff;border-radius:14px;padding:.6em 1em;text-align:center}.fx{background:#fff;border-radius:14px;padding:8px 14px}.fx p{display:flex;gap:.4em;align-items:center;flex-wrap:wrap;font-family:var(--word)}.fx small{color:#3a4066;font-size:.92rem}
 .ideas{display:grid;gap:12px;width:100%}.idea{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:12px 16px}.idea .pic.xl{font-size:2.9rem}.idea b{font-weight:500;font-size:1.12rem;line-height:1.35}.idea-h{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 14px}.idea-h p{flex:1;line-height:1.35;font-size:1.08rem}
@@ -335,7 +336,7 @@ TH.look = (word, wrote, opt = {}) => {
     bad.push({ sp, t: s.t, g: s.g, n: s.n, a: s.a, b: s.b, from, to, right, wrong, marked, lost: left || s.t === 'part' ? minus(low, lx) : '', more: more ? minus(lx, low) : '' });
   }
   // a letter left out next to the same letter added is one change of place: «pepole» for «people»
-  if (bad.length === 2 && bad.some(x => x.t === 'extra') && bad.some(x => x.t === 'miss' || x.t === 'quiet' || x.t === 'part') && [...la].sort().join('') === [...lw].sort().join('')) bad.forEach(x => { x.sp = 'swapper'; });
+  if (bad.length === 2 && bad.some(x => x.t === 'extra') && bad.some(x => x.t === 'miss' || x.t === 'quiet' || x.t === 'part' || (x.t === 'same' && x.lost)) && [...la].sort().join('') === [...lw].sort().join('')) bad.forEach(x => { x.sp = 'swapper'; });
   const far = la.length === 0 || r.cost > Math.max(1.9, 0.42 * teams.length) || bad.length > 3;
   const main = bad.find(x => x.marked) || bad[0];
   return { ok: false, sp: far ? 'far' : main.sp, kind: main.t, main, bad, teams, cost: r.cost, letters: letters(a, bad, w) };
@@ -380,7 +381,7 @@ function why1(word, m) {
     case 'wobbler': return `The vowel is ${q(R)}, not ${q(X)}. Say it slowly.`;
     case 'flipper': return `It is ${q(R)}, not ${q(X)}. Say it slowly and feel your mouth.`;
     case 'tailer': return `Look at the end: ${q(w.slice(word.m && word.m.length ? word.m[word.m.length - 1][0] : m.from))}.`;
-    case 'sticky': return m.t === 'extra' ? `Take out the ${q(X)}.` : m.more ? `Take out the ${q(m.more)}. We write ${q(R)}.` : `Here we write ${q(R)}.`;
+    case 'sticky': return m.t === 'dbl' && X.length > R.length ? `Only one ${q(R)} here.` : m.t === 'extra' ? `Take out the ${q(X)}.` : m.more ? `Take out the ${q(m.more)}. We write ${q(R)}.` : `Here we write ${q(R)}.`;
   }
   return `Here we write ${q(R)}.`;
 }
@@ -469,7 +470,7 @@ const forms = b => {
   const y = /[^aeiou]y$/.test(b), e = /[^aeo]e$/.test(b) || /ue$/.test(b), one = /^[^aeiou]*[aeiou][bdfgklmnprtvz]$/.test(b), st = y ? b.slice(0, -1) + 'i' : e ? b.slice(0, -1) : one ? b + b.slice(-1) : b, ing = y ? b : st;
   return [s3(b), plural(b), st + 'ed', ing + 'ing', st + 'er', st + 'est', st + 'ers', (y ? b.slice(0, -1) + 'i' : /le$/.test(b) ? b.slice(0, -2) + 'l' : b) + 'ly', b + "'s", b + 'ful', b + 'less', (y ? b.slice(0, -1) + 'i' : b) + 'ness'];
 };
-const made = w => { for (let k = 1; k <= 5 && k < w.length - 2; k++) for (const add of ['', 'e', 'y']) { const b = w.slice(0, -k) + add; if (DICT.has(b) && b.length > 2 && DICT.get(b) < 2 && forms(b).includes(w)) return true; } return false; };
+const made = w => { for (let k = 1; k <= 5 && k < w.length - 2; k++) for (const add of ['', 'e', 'y']) { const b = w.slice(0, -k) + add; if (DICT.has(b) && b.length > 2 && (DICT.get(b) < 2 || /(?:ed|ing|s)$/.test(w)) && forms(b).includes(w)) return true; } return false; };
 /* what children often write -> what they mean */
 const KID = {}; ('laf laugh,laff laugh,fone phone,sed said,sayd said,wuz was,woz was,wut what,wot what,nite night,tung tongue,musheen machine,picher picture,pikcher picture,skool school,scool school,enuf enough,nabor neighbor,naybor neighbor,teh the,hte the,becos because,becuz because,becaus because,cuz because,coz because,frend friend,freind friend,luv love,' +
   'gud good,thay they,wen when,wer were,shud should,cud could,wud would,ov of,lite light,rite right,kwik quick,kwiet quiet,ther there,thier their,haf have,alot a lot,allways always,untill until,realy really,rilly really,wierd weird,recieve receive,beleive believe,verry very,evry every,evrybody everybody,evryone everyone,sumthing something,sumtimes sometimes,' +
@@ -532,7 +533,8 @@ const RULES = [
   ['(\\b)(its)(?= (?:a|an|the|not|my|raining|snowing|time|going|been|really|so|fun|cold|hot|ok|okay|sunny|very|called)\\b)', "it's", "It is gets short: it's."],
   ["(\\b)(it's)(?= (?:name|tail|mouth|legs?|eyes?|head|food|own|house|home|teeth|wings?|ears?|nose|mother|babies|baby|nest|face|feet)\\b)", 'its', 'No little mark here. Its tail means the tail of it.'],
   ['(\\b(?:more|less|better|worse|bigger|smaller|taller|shorter|faster|slower|older|younger|stronger|longer|higher|cheaper|harder|easier|happier|nicer|hotter|colder|rather|other) )(then)\\b', 'than', 'Bigger than, better than. Then is for time.'],
-  ['(\\b(?:we|you|they|there) )(where|wear)\\b', 'were', 'They were happy. Where asks about a place.'],
+  ['(\\b(?:we|they) )(where)\\b', 'were', 'They were happy. Where asks about a place.'], ['(\\b(?:we|you|they|there) )(where|wear)(?= (?:happy|sad|tired|late|hungry|scared|ready|good|very|so|not|all|both|many|two|three|at|in|on|here|there|[a-z]+ing)\\b)', 'were', 'They were happy. Where asks about a place.'],
+  ["(\\b(?:i|we|you|they|to|will|can|always|don't) )(where|were)(?= (?:glasses|shoes|clothes|a (?:hat|coat|jacket|shirt|helmet|uniform)|my (?:hat|coat|jacket|shirt|shoes|glasses|helmet|uniform|new|blue|red))\\b)", 'wear', 'We wear clothes. There is an ear in wear.'],
   ['(\\b(?:i|we|you|they|he|she) )(new)\\b', 'knew', 'Knew comes from know, so it starts with a quiet k.'],
   ["(\\b(?:i|you|we|they|don't|didn't) )(no)(?= (?:the|that|how|him|her|it|what|where|why|who|when|your|my)\\b)", 'know', 'I know the answer. No is the opposite of yes.'],
   ['(\\b(?:to|can|will|and|you|i) )(by|bye)(?= (?:a|an|some|the|new|my|it|them|two|three|toys?|food|sweets?)\\b)', 'buy', 'We buy things in a shop.'],
@@ -554,6 +556,19 @@ const RULES = [
   ["(\\bi )(is|are)\\b", 'am', 'I am. You are. He is.'], ['(\\bi )(has)\\b', 'have', 'I have. He has.'], ["(\\b(?:he|she|it) )(don't)\\b", "doesn't", "He doesn't. I don't."],
   ['(\\b(?:he|she) )(are|am)\\b', 'is', 'He is. She is. They are.'], ['(\\b(?:we|they|you) )(is|am)\\b', 'are', 'We are. They are.'], ['(\\b(?:we|they|you) )(was)\\b', 'were', 'We were. He was.'], ['(\\b(?:we|they|you) )(has)\\b', 'have', 'They have. He has.'],
   ['(\\b(?:people|children|men|women) )(is)\\b', 'are', 'Many people, so are.'], ['(\\b(?:people|children|men|women) )(was)\\b', 'were', 'Many people, so were.'], ['(\\b(?:people|children|men|women) )(has)\\b', 'have', 'Many people, so have.'],
+  // sound-alikes: only where the words around them leave no doubt
+  ['(\\b)(beech)\\b', 'beach', 'The beach is by the sea. Both are written with ea.'], ['(\\b)(beeches)\\b', 'beaches', 'The beach is by the sea. Both are written with ea.'],
+  ['(\\b(?:the|blue|deep|red) )(see)\\b(?! (?:if|what))', 'sea', 'The sea is full of water. We see with two eyes.'], ["(\\b(?:i|we|you|they|can|to|will|could|can't|didn't|don't) )(sea)\\b", 'see', 'We see with two eyes, and with two of the letter e.'],
+  ['(\\b(?:last|next|every|one|this|a) )(weak)\\b(?! (?:point|person|student|team|boy|girl))', 'week', 'Seven days are a week. Weak is not strong.'], ['(\\b(?:feel|felt|very) )(week)\\b', 'weak', 'Weak is not strong. Seven days are a week.'],
+  ['(\\b(?:to|will|can|i|we|you|they|and) )(meat)(?= (?:my|you|him|her|the|a|them|me|at|with)\\b)', 'meet', 'We meet people. We eat meat.'], ['(\\b(?:eat|ate|eats|cook|cooked|buy|bought|eating|some) )(meet)\\b(?! (?:my|you|him|her|the|them|me|at|in|with))', 'meat', 'You can eat it, and eat is inside m-eat.'],
+  ['(\\b(?:i|we|he|she|they|you|and|sara|ryan) )(eight)(?= (?:a|an|the|some|my|lunch|dinner|breakfast|pizza|cake|rice|chicken|ice|fish|it|all)\\b)', 'ate', 'I eat today, I ate yesterday. Eight is the number.'], ['(\\b(?:at|am|is|are|have|has) )(ate)\\b', 'eight', 'Eight is the number. I ate means I had food.'],
+  ['(\\b)(hour)(?= (?:house|school|car|teacher|family|class|team|city|friends?|dog|cat|home|new|room|bags?)\\b)', 'our', 'Our house is the house of us. An hour is 60 minutes.'], ['(\\b(?:an|half an) )(our)\\b', 'hour', 'An hour is 60 minutes. The h is quiet.'], ['(\\b(?:two|three|four|five|six|seven|eight|nine|ten|many|\\d+) )(ours)\\b', 'hours', 'An hour is 60 minutes. The h is quiet.'],
+  ['(\\bthe )(son)(?= (?:shines|shone|rises|sets|is (?:hot|shining|yellow|up|bright))\\b)', 'sun', 'The sun is in the sky. A son is a boy in the family.'], ['(\\b(?:i|we|you|he|she|they|it) )(wood)\\b', 'would', 'Wood comes from trees. Would is a helper word.'],
+  ['(\\b(?:go|went|walk|walked|ran|run|look|looked|fly|flew|drive|drove|climbed) )(threw)\\b', 'through', 'We go through a door. He threw a ball.'], ['(\\b(?:i|he|she|we|they|you) )(through)(?= (?:the|a|my|it|his|her)\\b)', 'threw', 'He threw the ball. We go through a door.'],
+  ['(\\b)(peace)(?= of (?:cake|pizza|paper|bread|cheese|chocolate|candy|fruit|meat|pie|wood))', 'piece', 'There is a pie in piece: a piece of pie.'], ['(\\b(?:go|went|fly|flew|travel|traveled|come|came) by )(plain)\\b', 'plane', 'A plane flies. The quiet e helps the a.'],
+  ['(\\b(?:its|short|dog\'s|cat\'s) )(tale)\\b', 'tail', 'An animal has a tail. A tale is a story.'], ['(\\b(?:for|sweet|eat|ate|delicious|yummy) )(desert)\\b', 'dessert', 'Dessert is sweet. It has two of the letter s, because you want more.'], ['(\\b(?:in|to|across|through|from) the )(dessert)\\b', 'desert', 'The desert is hot sand, with one s. Dessert is a sweet food.'],
+  ['(\\b(?:the|hot|cold|nice|good|bad|rainy|sunny) )(whether)\\b', 'weather', 'You can eat in w-eat-her. The weather is hot or cold.'], ['(\\b)(witch)(?= (?:one|book|color|game|is|are|do|of|way|team)\\b)', 'which', 'Which asks a question, so it starts with wh.'],
+  ['(\\b(?:be|very|so|keep) )(quite)(?= ?(?:[.!?]|$|please|and))', 'quiet', 'Quiet means no noise: qui-et.'], ["(\\b(?:to|will|can|don't|didn't|not|never) )(loose)\\b", 'lose', 'To lose is not to win. It lost one o.'], ["(\\b(?:will|can|don't|didn't|to|not) )(brake)(?= (?:the|my|it|your|a)\\b)", 'break', 'Glass can break. A bike has a brake.'], ['(\\b(?:have|had|take|took|need) a )(brake)\\b', 'break', 'We rest in a break. A bike has a brake.'],
 ];
 TH.text = text => {
   text = String(text).replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
@@ -1682,6 +1697,8 @@ EX.frame = (o = {}) => {
     /* the writing window, made once and kept, so the device's keyboard stays open */
     write(mode = 'word', opt = {}) { if (this.mode !== mode) { this.writer = new UI.Writer(this.desk, { mode, ...opt }); this.mode = mode; } this.desk.classList.remove('hide'); return this.writer; },
     noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; } };
+  // a new remark or answer is always brought into view, above the keyboard
+  new MutationObserver(l => { const s = F.stage; if (l.some(m => m.target.classList && m.target.classList.contains('fb')) && s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); }).observe(F.stage, { childList: true, subtree: true });
   return F;
 };
 EX.leave = async o => { if (o && o.free) { window.APP.back(); return; } const y = await UI.ask('Leave now?', 'You can go on later from the same step.', 'Leave', 'Stay'); if (y) window.APP.home(); };

@@ -13,6 +13,8 @@ EX.frame = (o = {}) => {
     /* the writing window, made once and kept, so the device's keyboard stays open */
     write(mode = 'word', opt = {}) { if (this.mode !== mode) { this.writer = new UI.Writer(this.desk, { mode, ...opt }); this.mode = mode; } this.desk.classList.remove('hide'); return this.writer; },
     noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; } };
+  // a new remark or answer is always brought into view, above the keyboard
+  new MutationObserver(l => { const s = F.stage; if (l.some(m => m.target.classList && m.target.classList.contains('fb')) && s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); }).observe(F.stage, { childList: true, subtree: true });
   return F;
 };
 EX.leave = async o => { if (o && o.free) { window.APP.back(); return; } const y = await UI.ask('Leave now?', 'You can go on later from the same step.', 'Leave', 'Stay'); if (y) window.APP.home(); };

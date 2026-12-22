@@ -135,7 +135,7 @@ TH.look = (word, wrote, opt = {}) => {
     bad.push({ sp, t: s.t, g: s.g, n: s.n, a: s.a, b: s.b, from, to, right, wrong, marked, lost: left || s.t === 'part' ? minus(low, lx) : '', more: more ? minus(lx, low) : '' });
   }
   // a letter left out next to the same letter added is one change of place: «pepole» for «people»
-  if (bad.length === 2 && bad.some(x => x.t === 'extra') && bad.some(x => x.t === 'miss' || x.t === 'quiet' || x.t === 'part') && [...la].sort().join('') === [...lw].sort().join('')) bad.forEach(x => { x.sp = 'swapper'; });
+  if (bad.length === 2 && bad.some(x => x.t === 'extra') && bad.some(x => x.t === 'miss' || x.t === 'quiet' || x.t === 'part' || (x.t === 'same' && x.lost)) && [...la].sort().join('') === [...lw].sort().join('')) bad.forEach(x => { x.sp = 'swapper'; });
   const far = la.length === 0 || r.cost > Math.max(1.9, 0.42 * teams.length) || bad.length > 3;
   const main = bad.find(x => x.marked) || bad[0];
   return { ok: false, sp: far ? 'far' : main.sp, kind: main.t, main, bad, teams, cost: r.cost, letters: letters(a, bad, w) };
@@ -180,7 +180,7 @@ function why1(word, m) {
     case 'wobbler': return `The vowel is ${q(R)}, not ${q(X)}. Say it slowly.`;
     case 'flipper': return `It is ${q(R)}, not ${q(X)}. Say it slowly and feel your mouth.`;
     case 'tailer': return `Look at the end: ${q(w.slice(word.m && word.m.length ? word.m[word.m.length - 1][0] : m.from))}.`;
-    case 'sticky': return m.t === 'extra' ? `Take out the ${q(X)}.` : m.more ? `Take out the ${q(m.more)}. We write ${q(R)}.` : `Here we write ${q(R)}.`;
+    case 'sticky': return m.t === 'dbl' && X.length > R.length ? `Only one ${q(R)} here.` : m.t === 'extra' ? `Take out the ${q(X)}.` : m.more ? `Take out the ${q(m.more)}. We write ${q(R)}.` : `Here we write ${q(R)}.`;
   }
   return `Here we write ${q(R)}.`;
 }

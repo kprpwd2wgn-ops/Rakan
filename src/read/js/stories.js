@@ -123,7 +123,7 @@ RS.stories = [
     ['sara', 'Then what happened?'],
     ['ryan', 'I looked at each long word | and read it in chunks. | I did not stop!'],
     ['sara', 'Wow! | What did the teacher say?'],
-    ['ryan', 'She smiled and said, | Great reading, Ryan!'],
+    ['ryan', 'She smiled and said, | “Great reading, Ryan!”'],
     ['sara', 'I knew you could do it. | I am so proud of you!'],
     ['ryan', 'Thank you, Sara. | Now I feel brave | and confident.']],
   words: [
@@ -195,7 +195,7 @@ RS.stories = [
     ['sara', 'Wait! | I can see something shiny | under those rocks!'],
     ['ryan', 'It is a metal box! | Let\'s open it carefully.'],
     ['sara', 'There is a letter inside. | It is from your grandfather!'],
-    ['ryan', 'It says, | The real treasure | is the adventure | you share with a friend.'],
+    ['ryan', 'It says, | “The real treasure | is the adventure | you share with a friend.”'],
     ['sara', 'That is beautiful. | Your grandfather was very wise.'],
     ['ryan', 'Today we discovered a treasure, | and we found it together.']],
   words: [

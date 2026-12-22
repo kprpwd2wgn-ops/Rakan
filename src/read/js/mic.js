@@ -57,6 +57,16 @@ const EAR = RS.ear = {
       let r; try { r = new SR(); } catch (e) { this.blocked = true; return res(done({ err: 'unavailable' })); }
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = !o.word;
       const fin = [], alts = []; let live = '', ended = false, idle = 0;
+      /* Chrome on Android sends each longer guess as a new piece (I / I am / I am here): only the longest is kept */
+      const pieces = () => {
+        const t = [], a = [];
+        fin.forEach((x, k) => {
+          if (!x) return;
+          const low = x.toLowerCase(), was = t.length ? t[t.length - 1].toLowerCase() : null;
+          if (was !== null && (low === was || low.startsWith(was + ' '))) { t[t.length - 1] = x; a[a.length - 1] = alts[k]; } else { t.push(x); a.push(alts[k]); }
+        });
+        return { t: t.join(' '), a: a.filter(Boolean) };
+      };
       const stop = () => { try { r.stop(); } catch (e) { } };
       // iPhone: the page asks for media playback (UNMUTE); while he reads it asks for recording instead
       const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { } };
@@ -69,12 +79,13 @@ const EAR = RS.ear = {
           if (R.isFinal) { fin[i] = R[0].transcript.trim(); alts[i] = Array.from(R).map(a => a.transcript.trim()).filter(Boolean); }
           else live += R[0].transcript;
         }
-        onLive((fin.filter(Boolean).join(' ') + ' ' + live).trim()); settle();
+        const done0 = pieces().t, tail = live.trim();
+        onLive(tail.toLowerCase().startsWith(done0.toLowerCase()) ? tail : (done0 + ' ' + tail).trim()); settle();
       };
       r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) { this.blocked = true; this.why = 'browser-' + e.error; end({ err: 'not_granted' }); } };
       r.onend = () => {
-        const t = (fin.filter(Boolean).join(' ') + ' ' + live).replace(/\s+/g, ' ').trim();
-        end(t ? { text: t, alts: alts.filter(Boolean) } : { err: 'no_speech' });
+        const p = pieces(), tail = live.trim(), t = (tail && p.t && tail.toLowerCase().startsWith(p.t.toLowerCase()) ? tail : p.t + ' ' + tail).replace(/\s+/g, ' ').trim();
+        end(t ? { text: t, alts: p.a } : { err: 'no_speech' });
       };
       const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!fin.length && !live) stop(); }, quietMs);
       this.cur = stop;
@@ -87,7 +98,13 @@ const EAR = RS.ear = {
 /* ---------------- comparing what he read with the text ---------------- */
 const NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
 const TENS = { 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety', 100: 'hundred' };
-const CONTR = { "i'm": 'i am', "it's": 'it is', "that's": 'that is', "what's": 'what is', "there's": 'there is', "here's": 'here is', "he's": 'he is', "she's": 'she is', "let's": 'let us', "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'can not', "cannot": 'can not', "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "couldn't": 'could not', "wouldn't": 'would not', "shouldn't": 'should not', "you're": 'you are', "we're": 'we are', "they're": 'they are', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will', "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "i'd": 'i would', "you'd": 'you would', "he'd": 'he would', "she'd": 'she would', "we'd": 'we would', "they'd": 'they would', "who's": 'who is', "where's": 'where is', "how's": 'how is' };
+/* short forms are opened on both sides (I'm = I am); some also sound like one other word (they're, their, there) */
+const CONTR = { cannot: 'can not', gonna: 'going to', wanna: 'want to', gotta: 'got to' };
+Object.keys(RS.ph.CONTR).forEach(k => { CONTR[k] = RS.ph.CONTR[k].toLowerCase(); });
+const LIKE = {};
+('they\'re=there their|you\'re=your|it\'s=its|who\'s=whose|there\'s=theirs|here\'s=hears|where\'s=wears|let\'s=lets|i\'ll=aisle isle|he\'ll=heel heal|we\'ll=wheel will well|' +
+ 'you\'ll=yule|we\'re=were|we\'d=weed|he\'d=heed|i\'d=eyed|we\'ve=weave|what\'s=watts|aren\'t=aunt|can\'t=cant|won\'t=wont')
+  .split('|').forEach(p => { const [a, b] = p.split('='); LIKE[a] = new Set(b.split(' ')); });
 const SAME = [
   'to too two', 'there their', 'for four', 'by buy bye', 'right write', 'hear here', 'no know', 'new knew', 'one won', 'sea see', 'son sun',
   'eight ate', 'blue blew', 'meet meat', 'week weak', 'flower flour', 'tail tale', 'pair pear', 'road rode', 'sail sale', 'wait weight', 'whole hole',
@@ -95,7 +112,7 @@ const SAME = [
   'bear bare', 'our hour', 'made maid', 'plain plane', 'peace piece', 'some sum', 'would wood', 'weather whether', 'through threw', 'not knot',
   'nose knows', 'so sew', 'way weigh', 'great grate', 'steal steel', 'tide tied', 'whale wail', 'board bored', 'break brake', 'heal heel', 'mail male',
   'pale pail', 'rain reign rein', 'seem seam', 'stake steak', 'won one', 'sara sarah', 'ryan rian', 'colour color', 'favourite favorite', 'mr mister',
-  'mrs missus', 'dr doctor', 'its it\'s', 'ball bowl', 'cent sent scent', 'flew flu', 'groan grown', 'herd heard', 'hymn him', 'lead led', 'rose rows',
+  'mrs missus', 'dr doctor', 'ball bowl', 'cent sent scent', 'flew flu', 'groan grown', 'herd heard', 'hymn him', 'lead led', 'rose rows',
   'tow toe', 'wore war', 'hare hair', 'fair fare', 'stair stare', 'tea tee', 'roll role', 'cereal serial', 'allowed aloud', 'bean been'
 ];
 const CANON = {}; SAME.forEach(g => { const ws = g.split(' '); ws.forEach(w => { CANON[w.replace(/'/g, '')] = ws[0]; }); });
@@ -109,7 +126,7 @@ function norm(text, heard) {
   toks.forEach((t, i) => {
     let w = t.toLowerCase().replace(/^'+|'+$/g, '');
     if (/^\d+$/.test(w)) { numWord(w).split(' ').forEach(x => out.push({ w: x, i })); return; }
-    const c = CONTR[w]; if (c) { c.split(' ').forEach(x => out.push({ w: x, i })); return; }
+    const c = CONTR[w]; if (c) { const xs = c.split(' '); xs.forEach((x, k) => out.push({ w: x, i, c: w, k, n: xs.length })); return; }
     w = w.replace(/'s$/, 's').replace(/'/g, '');
     if (!w) return;
     out.push({ w, i });
@@ -143,6 +160,8 @@ function align(T, H) {
     if (i < n && j < m) go(i + 1, j + 1, same(T[i].w, H[j].w) ? 0 : 1, 'm');
     if (i < n && j + 1 < m && T[i].w === H[j].w + H[j + 1].w) go(i + 1, j + 2, 0, 'j2');          // "sandcastle" heard as "sand castle"
     if (i + 1 < n && j < m && T[i].w + T[i + 1].w === H[j].w) go(i + 2, j + 1, 0, 'j1');          // "every day" heard as "everyday"
+    if (i + 1 < n && j < m && T[i].c && !T[i].k && T[i].n === 2 && LIKE[T[i].c] && LIKE[T[i].c].has(H[j].w)) go(i + 2, j + 1, 0, 'j1');   // "they're" heard as "there"
+    if (i < n && j + 1 < m && H[j].c && !H[j].k && H[j].n === 2 && LIKE[H[j].c] && LIKE[H[j].c].has(T[i].w)) go(i + 1, j + 2, 0, 'j2');   // "your" heard as "you're"
     if (i < n) go(i + 1, j, 1, 'd');                                                                // a word he left out
     if (j < m) go(i, j + 1, FILL.has(H[j].w) ? 0.1 : 0.6, 'x');                                     // an extra word
   }

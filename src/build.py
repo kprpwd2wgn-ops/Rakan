@@ -228,7 +228,7 @@ def build_read():
         assert '</script' not in js.lower(), m.group(1)
         return '<script>\n/* '+m.group(1)+' */\n'+js+'\n</script>'
     html,n=re.subn(r'<script src="(js/[a-z]+\.js)"></script>',inline,html)
-    assert n==7,n
+    assert n==8,n
     open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
     print('built read-with-sara-brian.html',len(html))
 # ---- روبو يشرح العلوم: python3 src/build.py science  ->  science-3-explain.html ----

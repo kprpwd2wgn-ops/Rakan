@@ -246,4 +246,32 @@ def build_science():
     assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
     open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built science-3-explain.html',len(html),content.stats(book))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest','sciencepaper']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build(n)
+# ---- نداء المهمة: python3 src/build.py mission  ->  mission/ (index.html للجوال، ipad.html للآيباد، sw.js، والملفان app.webmanifest وipad.webmanifest) ----
+# The two pages share page.html, base.css, core.js (storage, encryption, the relay), sounds.js, ready.js, art.js and ui.js; the phone adds qr.js,
+# phone-media.js, phone.js and phone.css, the iPad adds ipad.js and ipad.css. sw.js is core.js + src/mission/sw.js with the list of files to keep.
+# Its voices: tools/mission-lines.js then tools/game-voices.py; its icons: node tools/mission-icons.js. Its test: node tools/mission-play.js.
+def build_mission():
+    import base64,hashlib
+    S=os.path.join(R,'mission'); T=os.path.join(O,'mission'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    b64=lambda f:base64.b64encode(open(os.path.join(S,'font',f),'rb').read()).decode()
+    base=rd('base.css').replace('/*FONT_AR*/',b64('arabic.woff2')).replace('/*FONT_LA*/',b64('latin.woff2')); assert 'FONT_' not in base
+    shared=['core.js','sounds.js','ready.js','art.js']
+    def page(out,manifest,desc,css,js):
+        code='\n'.join(rd(f) for f in js); assert '</script' not in code.lower(),out
+        html=rd('page.html')
+        for k,v in (('/*DESC*/',desc),('/*MANIFEST*/',manifest),('/*STYLE*/',base+rd(css)),('/*CODE*/',code)): assert html.count(k)==1,k; html=html.replace(k,v)
+        open(os.path.join(T,out),'w',encoding='utf-8').write(html); print('built mission/'+out,len(html))
+    page('index.html','app.webmanifest','أرسلي المهمة من جوالك فيرنّ آيباد طفلك.','phone.css',shared+['qr.js','ui.js','phone-media.js','phone.js'])
+    page('ipad.html','ipad.webmanifest','الآيباد يرنّ حين تبدأ المهمة.','ipad.css',shared+['ui.js','ipad.js'])
+    icons=[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any'} for n in (192,512)]+[{'src':'icon-mask.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]
+    look={'lang':'ar','dir':'rtl','display':'standalone','background_color':'#14173d','theme_color':'#14173d','icons':icons}
+    # the iPad's file has no start_url on purpose: Safari then keeps the page's own address, with the pairing code after the #
+    for f,m in (('app.webmanifest',{'name':'نداء المهمة','short_name':'نداء المهمة','id':'./','start_url':'./','scope':'./',**look}),('ipad.webmanifest',{'name':'نداء المهمة','short_name':'نداء المهمة','scope':'./',**look})):
+        open(os.path.join(T,f),'w',encoding='utf-8').write(json.dumps(m,ensure_ascii=False,indent=1))
+    keep=['index.html','ipad.html','app.webmanifest','ipad.webmanifest','icon-180.png','icon-192.png','icon-512.png']+sorted('voices/'+f for f in os.listdir(os.path.join(T,'voices')) if f.endswith('.mp3'))
+    h=hashlib.sha1()
+    for f in keep: h.update(open(os.path.join(T,f),'rb').read())
+    sw=rd('sw.js'); assert sw.count('/*HASH*/')==1 and sw.count('/*FILES*/')==1
+    sw=rd('core.js')+'\n'+sw.replace('/*HASH*/',h.hexdigest()[:10]).replace('/*FILES*/',','.join(f"'./{f}'" for f in keep))
+    open(os.path.join(T,'sw.js'),'w',encoding='utf-8').write(sw); print('built mission/sw.js',len(sw),len(keep),'files kept')
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest','sciencepaper','mission']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build(n)

@@ -41,7 +41,7 @@ r It starts at 8:30. | تَبْدَأُ السَّاعَةَ الثَّامِن�
 end
 qa What time does your school start? | It starts at 7:00. | It is a bus. | About 500.
 you Do you have a school uniform? | Yes, we do. | هَلْ عِنْدَكُمْ زِيٌّ مَدْرَسِيٌّ؟ | Yes, we do. / No, we don't. / Yes, I do. / No, I don't.
-you What time does your school start? | It starts at 7:00. | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟ | (It starts) (at) ____ (o'clock).
+you What time does your school start? | It starts at 7:00. | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟ | It starts at ____. / At ____. / ____ o'clock.
 you Does your school have a school bus? | Yes, it does. | هَلْ لِمَدْرَسَتِكَ حَافِلَةٌ؟ | Yes, it does. / No, it doesn't.
 t Let me introduce my school | أُعَرِّفُكُمْ بِمَدْرَسَتِي
 w introduce | يُعَرِّفُ بِشَيْءٍ أَوْ بِشَخْصٍ | 🙋
@@ -56,7 +56,7 @@ s Your school sounds cool! | تَبْدُو مَدْرَسَتُكَ رَائِ�
 s Wow! That's a lot of students! | يَا سَلَامُ! هَذَا عَدَدٌ كَبِيرٌ مِنَ الطُّلَّابِ! | الْكَلِمَاتُ ‹a lot of› مَعْنَاهَا الْكَثِيرُ مِنْ.
 qo Let me introduce my school.
 qg There [are] about 500 students in my school. | is, am
-you What's the name of your school? | It's a big school. | مَا اسْمُ مَدْرَسَتِكَ؟ | (The name of my school is) (It's) ____.
+you What is your school like? | It's a big school. | كَيْفَ هِيَ مَدْرَسَتُكَ؟ | It's ____. / My school is ____.
 t About my school | أَشْيَاءُ أُحِبُّهَا فِي مَدْرَسَتِي
 s Jasmine's school has a big yellow bus. | لِمَدْرَسَةِ يَاسَمِينَ حَافِلَةٌ صَفْرَاءُ كَبِيرَةٌ.
 > أَلْقَابُ الْكِبَارِ: ‹Mr.› لِلرَّجُلِ، وَنَقُولُ ‹Mrs.› لِلْمَرْأَةِ الْمُتَزَوِّجَةِ، وَنَقُولُ ‹Miss› لِغَيْرِ الْمُتَزَوِّجَةِ.
@@ -306,7 +306,7 @@ s How many students are in your class? | كَمْ طَالِبًا فِي صَف
 s Is there a library? Are there library rules? | هَلْ فِيهَا مَكْتَبَةٌ؟ وَهَلْ لِلْمَكْتَبَةِ قَوَانِينُ؟
 s Is there a large school yard? What do you do in the yard? | هَلْ فِيهَا سَاحَةٌ كَبِيرَةٌ؟ وَمَاذَا تَفْعَلُ فِي السَّاحَةِ؟
 you Is there a library in your school? | Yes, there is. | هَلْ فِي مَدْرَسَتِكَ مَكْتَبَةٌ؟ | Yes, there is. / No, there isn't.
-you How many students are in your class? | There are 30 students. | كَمْ طَالِبًا فِي صَفِّكَ؟ | (There are) (about) ____ (students) (in my class).
+you How many students are in your class? | There are 30 students. | كَمْ طَالِبًا فِي صَفِّكَ؟ | There are (about) ____ students (in my class). / There are (about) ____ (in my class). / (About) ____ students.
 s It's an animal. It's big. It gives us milk. | إِنَّهُ حَيَوَانٌ كَبِيرٌ، يُعْطِينَا الْحَلِيبَ.
 qa It's big. It gives us milk. What is it? | A cow. | A squid. | A lamb.
 s It's a room. There are many books. You go there to read or study. | إِنَّهَا غُرْفَةٌ فِيهَا كُتُبٌ كَثِيرَةٌ. تَذْهَبُ إِلَيْهَا لِتَقْرَأَ أَوْ تَدْرُسَ.

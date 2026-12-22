@@ -95,6 +95,7 @@ function reward(g) {
   const L = g.L, p = L.parts[g.si], sv = lsOf(L.id), n = L.parts.length;
   sv.p = sv.p || {};
   const r = sv.p[g.si] || (sv.p[g.si] = { ok: g.ok || 0, qs: g.qs || 0 });
+  if (!r.got && APP.won) APP.won(L, g.si);
   r.got = 1; r.t = Date.now(); if (g.gold) r.gold = 1; delete r.pg;
   const all = L.parts.every((_, i) => partGot(L, i)), res = all ? lessonDone(L) : null;
   tick(); save();
@@ -105,7 +106,7 @@ function reward(g) {
     <div class="stkbig${gold ? ' gold' : ''}" id="stk" hidden><div class="s">${stickerHTML(p.s)}</div></div>
     <div class="rword" id="rword" hidden>${w ? `<b class="en">${esc(w.e)}</b> · ${seg(w.a)}` : ''}${gold ? '<div class="rgold">✨ ملصق ذهبي ✨</div>' : ''}</div>
     <div class="btns" id="rbtns" hidden>${all ? `<button class="big-btn" id="rend">🏆 نتيجة الدرس</button>` : nx >= 0 ? `<button class="big-btn" id="rnext">المحطة التالية ⬅</button>` : ''}
-      <button class="small-btn" id="rmap">🗺️ خريطة الدرس</button></div></div></div>`;
+      <button class="small-btn" id="rmap">${nav.length && nav[nav.length - 1].name === 'window' ? '🪟 نافذة الدرس' : '🗺️ خريطة الدرس'}</button></div></div></div>`;
   let opened = false;
   const open = () => {
     if (opened || SC.name !== 'reward') return; opened = true;

@@ -146,8 +146,9 @@ function openStation(L, i) {
 }
 // Robo's explanation that leads into a table (or follows it) belongs to the rules
 const nearTab = (L, i) => [1, 2, -1].some(d => { const x = L.scenes[i + d]; return x && x.k === 'tab'; });
-// a few of a lesson's scenes, or its challenge, played on their own: no stars, back to the window
-const sub = (L, t, scenes) => ({ id: L.id, kind: 'sub', en: L.en, a: t, page: '', u: L.u, L, scenes });
+// a few of a lesson's scenes, or its challenge, played on their own: no stars, back to the window (the lesson is `of`, not
+// `L`: player() takes an argument with an L for a station of that lesson)
+const sub = (L, t, scenes) => ({ id: L.id, kind: 'sub', en: L.en, a: t, page: '', u: L.u, of: L, scenes });
 
 /* ---------- every word of a lesson ---------- */
 let AUTO = 0;
@@ -358,7 +359,7 @@ function lessonChallenge(L) {
 }
 // after a challenge or a few scenes played on their own
 function subEnd({ L, ok, qs }) {
-  const X = L.L, s = lsOf(X.id);
+  const X = L.of, s = lsOf(X.id);
   if (L.ch) { if (!s.c || ok / qs >= s.c[0] / s.c[1]) s.c = [ok, qs]; save(); }
   app.innerHTML = `<div class="stage full"><div class="card endc"><div class="duo">${ROBO('talk')}${OLLIE()}</div>
     <div class="pic" style="font-size:72px">${!L.ch ? '👏' : ok === qs ? '🏆' : ok / qs >= .7 ? '🌟' : '💪'}</div>

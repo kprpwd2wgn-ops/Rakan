@@ -240,7 +240,7 @@ snd ur | نَسْمَعُ ‹/er/›. | purple turtle burger
 snd ir | وَنَسْمَعُ هُنَا أَيْضًا ‹/er/›. | bird shirt girl
 w purple | بَنَفْسَجِيٌّ | 💜
 w turtle | سُلَحْفَاةٌ | 🐢
-w burger | بِرْجَرٌ | 🍔
+w burger | بَرْجَرٌ | 🍔
 w bird | طَائِرٌ | 🐦
 w shirt | قَمِيصٌ | 👕
 w girl | بِنْتٌ | 👧
@@ -254,7 +254,7 @@ l A horse from a farm | حِصَانٌ مِنْ مَزْرَعَةٍ
 l asked a purple bird in the park, | سَأَلَ طَائِرًا بَنَفْسَجِيًّا فِي الْحَدِيقَةِ:
 l Do you like corn? | هَلْ تُحِبُّ الذُّرَةَ؟
 l Yes, I do, answered the purple bird. | أَجَابَ الطَّائِرُ الْبَنَفْسَجِيُّ: نَعَمْ.
-l And chirp, chirp, she flew away. | ثُمَّ زَقْزَقَتْ وَطَارَتْ بَعِيدًا.
+l And chirp, chirp, she flew away. | ثُمَّ زَقْزَقَ وَطَارَ بَعِيدًا.
 end
 > فِي الْقِصَّةِ كَلِمَاتٌ كَثِيرَةٌ فِيهَا حَرْفُ ‹#r› بَعْدَ حَرْفِ عِلَّةٍ: ‹horse›، ‹farm›، ‹purple›، ‹bird›، ‹park›، ‹corn›، ‹chirp›.
 w chirp | يُزَقْزِقُ | 🐤

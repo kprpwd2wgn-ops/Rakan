@@ -184,7 +184,7 @@ l Which was against the rules. | وَهَذَا مُخَالِفٌ لِلْقَ�
 l It made the children laugh and play, | فَضَحِكَ الْأَطْفَالُ وَلَعِبُوا،
 l To see a lamb at school. | حِينَ رَأَوْا حَمَلًا فِي الْمَدْرَسَةِ.
 end
-> اللَّافِتَةُ عَلَى بَابِ الْمَدْرَسَةِ تَقُولُ: ‹No lambs!› أَيْ: مَمْنُوعٌ دُخُولُ الْحِمْلَانِ!
+> اللَّافِتَةُ عَلَى بَابِ الْمَدْرَسَةِ تَقُولُ: ‹No lambs!› أَيْ: مَمْنُوعٌ دُخُولُ الْحُمْلَانِ!
 qa What color was the lamb? | White as snow. | Brown. | Yellow as the sun.
 qa Where did the lamb go one day? | To school. | To the grocer's. | To an adventure park.
 qg Its fleece was [white] as snow. | green, black

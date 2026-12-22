@@ -54,7 +54,7 @@ s The Burj Khalifa is in Dubai. | بُرْجُ خَلِيفَةَ فِي دُب�
 s The Kingdom Tower is in Riyadh. | بُرْجُ الْمَمْلَكَةِ فِي الرِّيَاضِ.
 w tower | بُرْجٌ | 🗼
 w London | لَنْدَنُ | 🎡
-w Berlin | بِرْلِينُ | 🏛️
+w Berlin | بَرْلِينُ | 🏛️
 w Durban | دِيرْبَانُ، فِي جَنُوبِ إِفْرِيقِيَا | 🏖️
 qa Where is the Kingdom Tower? | In Riyadh. | In Paris. | In Dubai.
 qa Where is the Eiffel Tower? | In Paris. | In Cairo. | In Sydney.
@@ -303,10 +303,10 @@ r May | مَايُو: الشَّهْرُ الْخَامِسُ
 r June | يُونْيُو: الشَّهْرُ السَّادِسُ
 r July | يُولْيُو: الشَّهْرُ السَّابِعُ
 r August | أَغُسْطُسُ: الشَّهْرُ الثَّامِنُ
-r September | سِبْتَمْبِرُ: الشَّهْرُ التَّاسِعُ
+r September | سِبْتَمْبَرُ: الشَّهْرُ التَّاسِعُ
 r October | أُكْتُوبَرُ: الشَّهْرُ الْعَاشِرُ
-r November | نُوفَمْبِرُ: الشَّهْرُ الْحَادِيَ عَشَرَ
-r December | دِيسَمْبِرُ: الشَّهْرُ الثَّانِيَ عَشَرَ
+r November | نُوفَمْبَرُ: الشَّهْرُ الْحَادِيَ عَشَرَ
+r December | دِيسَمْبَرُ: الشَّهْرُ الثَّانِيَ عَشَرَ
 end
 > كَثِيرٌ مِنَ الشُّهُورِ تُشْبِهُ أَسْمَاءَهَا بِالْعَرَبِيَّةِ، فَاسْتَمِعْ وَقَارِنْ!
 qg January, February, [March]. | May, July
@@ -347,9 +347,9 @@ t Holiday Postcard | بِطَاقَةٌ مِنَ الرِّحْلَةِ
 w postcard | بِطَاقَةٌ بَرِيدِيَّةٌ | 📮 | عَلَى وَجْهِهَا صُورَةُ الْمَكَانِ، وَعَلَى ظَهْرِهَا رِسَالَةٌ قَصِيرَةٌ.
 w email | بَرِيدٌ إِلِكْتِرُونِيٌّ | 📧
 s Sunday, August 7th. From Honolulu. | الْأَحَدُ، السَّابِعُ مِنْ أَغُسْطُسَ. مِنْ هُونُولُولُو.
-s Dear Saeed, | عَزِيزِي سَعِيدٌ، | الرِّسَالَةُ تَبْدَأُ بِكَلِمَةِ ‹Dear› وَبَعْدَهَا الِاسْمُ.
+s Dear Saeed, | عَزِيزِي سَعِيدُ، | الرِّسَالَةُ تَبْدَأُ بِكَلِمَةِ ‹Dear› وَبَعْدَهَا الِاسْمُ.
 s How are you? I'm in Hawaii. | كَيْفَ حَالُكَ؟ أَنَا فِي هَاوَايْ.
-s It took six hours to fly here. | اسْتَغْرَقَتِ الرِّحْلَةُ بِالطَّائِرَةِ سِتَّ سَاعَاتٍ. | الْفِعْلُ ‹took› هُوَ الْمَاضِي مِنْ ‹take›.
+s It took six hours to fly here. | اِسْتَغْرَقَتِ الرِّحْلَةُ بِالطَّائِرَةِ سِتَّ سَاعَاتٍ. | الْفِعْلُ ‹took› هُوَ الْمَاضِي مِنْ ‹take›.
 s I'm having a great time in Honolulu. | أَقْضِي وَقْتًا رَائِعًا فِي هُونُولُولُو.
 s I'm learning to surf. It's great! | أَتَعَلَّمُ رُكُوبَ الْأَمْوَاجِ. إِنَّهُ رَائِعٌ!
 s See you soon, | أَرَاكَ قَرِيبًا،
@@ -358,7 +358,7 @@ qa Who wrote the postcard? | Billy. | Saeed. | Honolulu.
 qa What is Billy learning? | To surf. | To cook. | To ski.
 qg It [took] six hours to fly here. | takes, take
 s Dear Mark, How are you? I'm in Saudi Arabia. | عَزِيزِي مَارْك، كَيْفَ حَالُكَ؟ أَنَا فِي الْمَمْلَكَةِ الْعَرَبِيَّةِ السُّعُودِيَّةِ.
-s It took ten hours to fly here. I'm having a great time. | اسْتَغْرَقَتِ الرِّحْلَةُ عَشْرَ سَاعَاتٍ. أَقْضِي وَقْتًا رَائِعًا.
+s It took ten hours to fly here. I'm having a great time. | اِسْتَغْرَقَتِ الرِّحْلَةُ عَشْرَ سَاعَاتٍ. أَقْضِي وَقْتًا رَائِعًا.
 s I'm learning to ride. It's fantastic. | أَتَعَلَّمُ رُكُوبَ الْخَيْلِ. إِنَّهُ مُدْهِشٌ.
 s The desert is amazing! | الصَّحْرَاءُ مُذْهِلَةٌ!
 s See you soon, Omar | أَرَاكَ قَرِيبًا. عُمَرُ

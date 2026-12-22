@@ -70,7 +70,7 @@ t What is it? | مَا هُوَ؟
 s It's a store. It's usually very big. | إِنَّهُ مَتْجَرٌ، وَعَادَةً يَكُونُ كَبِيرًا جِدًّا.
 s There are many kinds of food in the store. | فِي الْمَتْجَرِ أَنْوَاعٌ كَثِيرَةٌ مِنَ الطَّعَامِ.
 qa It's usually very big. There are many kinds of food in it. What is it? | A supermarket. | A bus stop. | A post office.
-s Draw a map from your house to the nearest bus stop. | اُرْسُمْ خَرِيطَةً مِنْ بَيْتِكَ إِلَى أَقْرَبِ مَوْقِفِ حَافِلَةٍ. | نَقُولُ ‹nearest› أَيِ: الْأَقْرَبُ.
+s Draw a map from your house to the nearest bus stop. | اُرْسُمْ خَرِيطَةً مِنْ بَيْتِكَ إِلَى أَقْرَبِ مَوْقِفِ حَافِلَةٍ. | نَقُولُ ‹nearest› أَيْ: الْأَقْرَبُ.
 s There are usually a lot of children there. There are teachers there, too. | عَادَةً يَكُونُ هُنَاكَ أَطْفَالٌ كَثِيرُونَ، وَهُنَاكَ مُعَلِّمُونَ أَيْضًا.
 s The children are usually 1st to 6th graders. | الْأَطْفَالُ مِنَ الصَّفِّ الْأَوَّلِ إِلَى الصَّفِّ السَّادِسِ.
 qa There are children and teachers there. What is it? | An elementary school. | A train station. | A convenience store.
@@ -149,7 +149,7 @@ qg A bakery [sells] bread and cakes. | buys, wants
 qt A bookstore sells meat. | F | مَتْجَرُ الْكُتُبِ يَبِيعُ الْكُتُبَ، وَاللَّحْمُ نَشْتَرِيهِ مِنَ الْمَلْحَمَةِ.
 s It usually smells very good. You can get fresh bread there. | رَائِحَتُهُ عَادَةً طَيِّبَةٌ جِدًّا. تَجِدُ فِيهِ خُبْزًا طَازَجًا.
 qa It smells very good. You can get fresh bread there. What is it? | A bakery. | A flower store. | A bus stop.
-s It has drinks and some food. It always has fries and burgers. | فِيهِ مَشْرُوبَاتٌ وَطَعَامٌ، وَدَائِمًا فِيهِ بَطَاطِسُ وَبِرْجَرٌ.
+s It has drinks and some food. It always has fries and burgers. | فِيهِ مَشْرُوبَاتٌ وَطَعَامٌ، وَدَائِمًا فِيهِ بَطَاطِسُ وَبَرْجَرٌ.
 s It's a fast food restaurant. | إِنَّهُ مَطْعَمُ وَجَبَاتٍ سَرِيعَةٍ.
 w fresh | طَازَجٌ | 🍃
 qk candy
@@ -274,18 +274,18 @@ w follow | يَتْبَعُ | 👣
 t Signs in town | لَافِتَاتُ الْمَدِينَةِ
 > اللَّافِتَةُ الَّتِي تَبْدَأُ بِكَلِمَةِ ‹No› تَعْنِي: مَمْنُوعٌ.
 tab مَاذَا تَقُولُ اللَّافِتَةُ؟
-r No Parking | مَمْنُوعٌ الْوُقُوفُ
+r No Parking | الْوُقُوفُ مَمْنُوعٌ
 r Please Keep Off Grass | مِنْ فَضْلِكَ، لَا تَمْشِ عَلَى الْعُشْبِ
 r No Skateboards | مَمْنُوعٌ لَوْحُ التَّزَلُّجِ
 r No Bicycles | مَمْنُوعٌ دُخُولُ الدَّرَّاجَاتِ
-r No Shouting | مَمْنُوعٌ الصُّرَاخُ
+r No Shouting | الصُّرَاخُ مَمْنُوعٌ
 r Library | مَكْتَبَةٌ
 r Warning! Please Switch Off All Cell Phones | تَنْبِيهٌ! أَطْفِئُوا الْهَوَاتِفَ مِنْ فَضْلِكُمْ
 r Think Green. Do Not Litter. | حَافِظْ عَلَى الْبِيئَةِ. لَا تَرْمِ الْقُمَامَةَ.
-r No Eating. No Drinking. | مَمْنُوعٌ الْأَكْلُ وَالشُّرْبُ
-r No Balls | مَمْنُوعٌ اللَّعِبُ بِالْكُرَةِ
+r No Eating. No Drinking. | الْأَكْلُ وَالشُّرْبُ مَمْنُوعَانِ
+r No Balls | اللَّعِبُ بِالْكُرَةِ مَمْنُوعٌ
 end
-w No parking | مَمْنُوعٌ الْوُقُوفُ | svg:noparking
+w No parking | الْوُقُوفُ مَمْنُوعٌ | svg:noparking
 w grass | عُشْبٌ | 🌿
 w bicycles | دَرَّاجَاتٌ | 🚲
 w warning | تَنْبِيهٌ | ⚠️

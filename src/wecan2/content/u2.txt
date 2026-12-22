@@ -101,7 +101,7 @@ qp balloons | shooting star, art gallery
 qg I [went] to an art gallery. | go, goed
 qm finger | ذِرَاعٌ; سَاقٌ
 t Today and yesterday | الْيَوْمَ وَأَمْسِ
-s It's May 17th today. | الْيَوْمَ هُوَ السَّابِعَ عَشَرَ مِنْ شَهْرِ مَايُو.
+s It's May 17th today. | الْيَوْمُ هُوَ السَّابِعَ عَشَرَ مِنْ شَهْرِ مَايُو.
 s Yesterday was May 16th. | أَمْسِ كَانَ السَّادِسَ عَشَرَ مِنْ شَهْرِ مَايُو. | لِأَمْسِ نَقُولُ ‹was›، لِأَنَّهُ مَضَى.
 s It's July this month. | نَحْنُ فِي شَهْرِ يُولْيُو.
 s Last month was June. | الشَّهْرُ الْمَاضِي كَانَ يُونْيُو.
@@ -327,7 +327,7 @@ adv Enjoy your life and be happy. | اِسْتَمْتِعْ بِحَيَاتِ�
 w enjoy | يَسْتَمْتِعُ | 😄
 t A Fun Day | يَوْمٌ مُمْتِعٌ
 > كَلِمَاتٌ صَغِيرَةٌ تَأْتِي بَعْدَ الْفِعْلِ، وَتُخْبِرُنَا مَعَ مَنْ حَدَثَ الْفِعْلُ.
-tab مَنْ رَأَى هُوَ؟
+tab هُوَ رَأَى مَنْ؟
 r He saw me. | رَآنِي.
 r He saw you. | رَآكَ.
 r He saw him. | رَآهُ.
@@ -342,7 +342,7 @@ s Our father drove us there. | أَوْصَلَنَا أَبُونَا إِلَ�
 s My sister and I saw some friends from school and played with them. | رَأَيْتُ أَنَا وَأُخْتِي أَصْدِقَاءَ مِنَ الْمَدْرَسَةِ، وَلَعِبْنَا مَعَهُمْ.
 s Then we went on rides with our parents. | ثُمَّ رَكِبْنَا الْأَلْعَابَ مَعَ وَالِدَيْنَا.
 s It was great fun! | كَانَ مُمْتِعًا جِدًّا!
-s After the rides, Dad got me a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لِي أَبِي بِرْجَرًا.
+s After the rides, Dad got me a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لِي أَبِي بَرْجَرًا.
 s My sister didn't want one, so he got her an ice cream. | أُخْتِي لَمْ تُرِدْ وَاحِدًا، فَاشْتَرَى لَهَا مُثَلَّجَاتٍ.
 s We were really good, so Dad promised to take us again next week. | كُنَّا مُؤَدَّبِينَ جِدًّا، فَوَعَدَنَا أَبِي أَنْ يَأْخُذَنَا مَرَّةً أُخْرَى الْأُسْبُوعَ الْقَادِمَ.
 s I can't wait! | لَا أَسْتَطِيعُ الِانْتِظَارَ!
@@ -359,7 +359,7 @@ t Tell it about Mohammed | نَحْكِيهَا عَنْ مُحَمَّدٍ
 s Yesterday, Mohammed went to an adventure park. | أَمْسِ ذَهَبَ مُحَمَّدٌ إِلَى مَدِينَةِ الْأَلْعَابِ.
 s Their father drove them there. | أَوْصَلَهُمْ أَبُوهُمْ إِلَيْهَا.
 s Mohammed and his sister saw some friends from school. | رَأَى مُحَمَّدٌ وَأُخْتُهُ أَصْدِقَاءَ مِنَ الْمَدْرَسَةِ.
-s After the rides, his father got him a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لَهُ أَبُوهُ بِرْجَرًا.
+s After the rides, his father got him a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لَهُ أَبُوهُ بَرْجَرًا.
 s Your writing is so neat. | كِتَابَتُكَ مُرَتَّبَةٌ جِدًّا.
 qg His father got [him] a burger. | he, his
 qo Their father drove them there.

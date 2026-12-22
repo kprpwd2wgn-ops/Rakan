@@ -1,0 +1,129 @@
+# Zone 4 · Racer Road
+@zone road | Racer Road | Bossy R and noisy teams
+
+@secret ar-or | ar and or | FRAM EGGS > FARM EGGS | swapper | Argo
+r Fram eggs. I grew up near a farm, and it was not a fram. :: sign
+s Argo swaps the {a} and the {r}. He thinks it is funny. :: typo
+s {ar} says ar, as in car. Open your mouth wide. Star. Farm. Garden. :: cards f[ar]m, st[ar], g[ar]-den
+r {or} says or, as in corn. Make your mouth round. Horse. Storm. Sport. :: cards c[or]n, h[or]se, st[or]m
+s The vowel always comes first, and the {r} comes after it. Vowel, then {r}! :: vs f[ar]m / f[or]m
+sort ar: star, park, market | or: corn, horse, north
+w st[ar] | ⭐ | It shines in the sky at night. | I can see one bright star.
+w f[ar]m | 🚜 | Cows, sheep and chickens live there. | My uncle has a farm.
+w g[ar]-den | 🌻 | Flowers and trees grow there. | We have lunch in the garden.
+w p[ar]k | 🏞️ | A green place where children play. | The park is near our house.
+w m[ar]-ket | 🛒 | You buy fruit and fish there. | Mom buys fish at the market.
+w sh[ar]p | 🔪 | It can cut you. | Be careful, the knife is sharp.
+w h[or]se | 🐎 | You can ride this animal. | The horse runs very fast.
+w c[or]n | 🌽 | A yellow vegetable. Popcorn is made from it. | We eat corn at the beach.
+w st[or]m | ⛈️ | Strong wind and heavy rain. | The storm broke a big tree.
+w n[or]th | 🧭 | The opposite of south. | The birds fly north in spring.
+w sh[or]t | 📏 | Not tall and not long. | The movie was short and funny.
+w f[or]-est | 🌲 | A place with many, many trees. | The bear lives in the forest.
+w sp[or]t | 🏅 | Football is one, and tennis too. | What is your favorite sport?
+
+@secret er-ir-ur | er, ir and ur | BERD PARK > BIRD PARK | copycat | Gurgle
+s The bird park sign says berd. The birds are very angry. :: sign
+r Gurgle did it. {er}, {ir} and {ur} all sound the same, so he just picks one. :: typo
+s Your ears cannot tell you which one. So here is what to do. At the end of a word, it is almost always {er}. :: cards sis-t[er], win-t[er], ti-g[er]
+r For {ir}, remember this. The girl saw a bird. A dirty bird. A thirsty bird. :: cards g[ir]l, b[ir]d, d[ir]-ty
+s For {ur}, remember the nurse. Do not hurt the nurse! :: cards n[ur]se, h[ur]t
+sort ir: bird, girl, thirsty | ur: nurse, hurt, surprise
+w win-t[er] | ⛄ | The cold season. | It is cold in winter.
+w sis-t[er] | 👧 | A girl with the same mom and dad as you. | My sister is six years old.
+w p[er]-son | 🧑 | One of many people. | She is a very kind person. | Per plus son.
+w ti-g[er] | 🐯 | A big cat with stripes. | The tiger is a strong animal.
+w un-d[er] | ⬇️ | Not on top, but below. | The dog is under the table.
+w b[ir]d | 🐦 | It has wings and feathers. | A bird sits on our window.
+w g[ir]l | 👧 | Not a boy. | The girl has a red bag.
+w d[ir]-ty | 👕 | Not clean. | My shoes are dirty.
+w th[ir]s-ty | 🥵 | You feel this when you need water. | I am thirsty, I need water.
+w n[ur]se | 👩‍⚕️ | This person helps a doctor in a hospital. | The nurse helped me.
+w b[ur]-g[er] | 🍔 | Meat inside round bread. | I ate a burger with cheese. | Two of them: ur, then er.
+w h[ur]t | 🤕 | To feel pain. | I fell and hurt my arm.
+w c[ur]-tain | 🪟 | You close it to cover the window. | Close the curtain, please. | Is there rain at the end? No, tain!
+w s[ur]-prise | 🎁 | Something you did not know was coming. | We have a surprise for you! | There is an r on each side of the p: sur-prise.
+
+@secret ou-ow | ou and ow | FRESH FLOUERS > FRESH FLOWERS | copycat | Owchie
+r Fresh flouers. I will not buy these. :: sign
+s Owchie shouts ow, ow, ow! Then he writes it in the wrong way. :: typo
+s {ou} loves the middle of a word. House. Cloud. Mountain. :: cards h[ou]se, cl[ou]d, m[ou]n-tain
+r {ow} loves the end. Cow. Now. How. :: cards c[ow], n[ow], h[ow]
+s And before {n}, {l} or {er}, you often see {ow}. Brown, towel, flower. :: cards br[ow]n, t[ow]-el, fl[ow]-er
+sort ou: mouse, shout, ground | ow: cow, crown, shower
+w h[ou]se | 🏡 | A family lives in it. | Our house has a blue door.
+w m[ou]se | 🐭 | A small animal with a long tail. | The mouse ran under the bed.
+w cl[ou]d | ☁️ | It is white and it floats in the sky. | That cloud looks like a sheep.
+w m[ou]n-tain | 🏔️ | It is much higher than a hill. | There is snow on the mountain.
+w a-r[ou]nd | 🔄 | On every side of something. | We ran around the park.
+w sh[ou]t | 📢 | To say something very loudly. | Please do not shout in class.
+w m[ou]th | 👄 | You eat and speak with it. | Close your mouth when you eat.
+w gr[ou]nd | 🟫 | You walk on it. | The ball is on the ground.
+w c[ow] | 🐄 | This animal gives us milk. | The cow eats green grass.
+w br[ow]n | 🟤 | The color of wood and chocolate. | The brown bear is asleep.
+w fl[ow]-er | 🌼 | It grows on a plant and smells nice. | This flower smells so good.
+w t[ow]n | 🏘️ | Bigger than a village, smaller than a city. | Our town has one school.
+w cr[ow]n | 👑 | A king wears it on his head. | The king has a gold crown.
+w sh[ow]-er | 🚿 | You stand under it to get clean. | I take a shower every night.
+
+@secret igh-y | igh and y | NITE LITES > NIGHT LIGHTS | hush | Nitey
+s Nite lites! It is so dark here, I can hardly read it. :: sign
+r Nitey takes away {gh}, because it makes no sound. :: typo
+s {igh}. Three letters, one sound. The name of the letter {i}. The {g} and the {h} sleep all night. :: cards n[igh]t, l[igh]t, h[igh]
+r It comes in the middle, before {t}. Night. Light. Bright. :: big ight
+s At the end of a short word, write {y}. Sky. Fly. Cry. :: cards sk[y], fl[y], cr[y]
+sort igh: night, bright, flight | y: sky, dry, reply
+w n[igh]t | 🌃 | The time when it is dark. | The moon comes out at night.
+w l[igh]t | 💡 | It helps you see in the dark. | Turn on the light, please.
+w br[igh]t | ✨ | Full of light. | The sun is very bright today.
+w h[igh] | 🏔️ | Not low. | The kite is very high.
+w fl[igh]t | 🛫 | A trip by plane. | Our flight is at nine.
+w to-n[igh]t | 🌙 | This evening. | We will eat fish tonight.
+w sk[y] | 🌌 | It is blue, and the sun is in it. | The sky is blue and clear.
+w fl[y] | 🦅 | To move in the air with wings. | I want to fly like a bird.
+w dr[y] | 🏜️ | Not wet. | The desert is hot and dry.
+w cr[y] | 😢 | Water comes from your eyes. | The baby began to cry.
+w re-pl[y] | 💬 | To answer. | Please reply to my message.
+w sp[y] | 🕵️ | This person finds secrets. | The spy hides behind a tree.
+
+@secret oo | oo | BUK SHOP > BOOK SHOP | copycat | Looloo
+r Buk shop. Do they sell books, or bukes? :: sign
+s Looloo is playing with us. He knows that {oo} has two sounds! :: typo
+s Sound one is long. Moon. School. Spoon. :: cards m[oo]n, sch[oo]l, sp[oo]n
+r Sound two is short. Book. Foot. Good. :: cards b[oo]k, f[oo]t, g[oo]d
+s Two sounds, but we write both of them {oo}. Two eyes looking at you! :: vs m[oo]n / b[oo]k
+sort Long, as in moon: zoo, roof, balloon | Short, as in book: cook, wood, foot
+w m[oo]n | 🌙 | You see it in the sky at night. | The moon is full tonight.
+w s[ch][oo]l | 🏫 | You go there to learn. | Our school has a big garden. | The h is quiet: s-ch-ool.
+w sp[oo]n | 🥄 | You eat soup with it. | I eat soup with a spoon.
+w f[oo]d | 🍲 | What you eat. | The food smells great.
+w z[oo] | 🦓 | You can see lions and monkeys there. | We saw a lion at the zoo.
+w bal-l[oo]n | 🎈 | It is full of air, and it can pop. | The red balloon flew away. | A ball is in balloon.
+w r[oo]f | 🏠 | The top of a house. | The cat is on the roof.
+w t[oo]th | 🦷 | One of the white things in your mouth. | My tooth fell out today.
+w b[oo]k | 📖 | It has pages and you read it. | I read a book about space.
+w f[oo]t | 🦶 | It is at the end of your leg. | He kicked the ball with his foot.
+w c[oo]k | 👨‍🍳 | To make food. | My dad can cook very well.
+w g[oo]d | 👍 | Not bad. | You did a good job!
+w w[oo]d | 🪵 | It comes from trees. | The chair is made of wood.
+w c[oo]k-ie | 🍪 | A small sweet thing to eat. | Who ate the last cookie?
+
+@secret months | Months | FEBUARY SALE > FEBRUARY SALE | nibbler | Brrr
+s Febuary sale? One letter is on sale too! :: sign
+r Brrr ate it. He was cold and hungry. There is an {r} after the {b}. Feb, ru, ary. :: typo
+s Months are names, so they start with a capital letter. :: cards [M]arch, [A]pril, [M]ay
+r Four months end with {ber}. September, October, November, December. :: cards Sep-tem-[ber], Oc-to-[ber], No-vem-[ber], De-cem-[ber]
+s And two months end with {uary}. January and February. Write them once, write them always! :: cards Jan-[uary], Feb-r[uary]
+sort End with ber: September, October, December | Other months: March, June, August
+w Jan-[u]-ar-y | 📅 | Month one of the year. | January is the first month.
+w Feb-[ru]-ar-y | 📅 | The shortest month of the year. | February is a short month. | Say it funny: Feb-ru-ary. Brrr, it is cold!
+w [M]arch | 📅 | Month three of the year. | The wind is strong in March.
+w [A]-pril | 📅 | Month four of the year. | It rained a lot in April.
+w [M]ay | 📅 | A month with only three letters. | My cousin was born in May.
+w [J]une | 📅 | Month six of the year. | School ends in June.
+w [J]u-ly | 📅 | Month seven of the year. | It is very hot in July.
+w [Au]-gust | 📅 | Month eight of the year. | We go to the beach in August.
+w Sep-tem-[ber] | 📅 | Month nine of the year. | We buy new books in September.
+w Oc-to-[ber] | 📅 | Month ten of the year. | The nights are cool in October.
+w No-vem-[ber] | 📅 | Month eleven of the year. | We went camping in November.
+w De-cem-[ber] | 📅 | The last month of the year. | December is the last month.

@@ -123,7 +123,7 @@ RS.stories = [
     ['sara', 'Then what happened?'],
     ['ryan', 'I looked at each long word | and read it in chunks. | I did not stop!'],
     ['sara', 'Wow! | What did the teacher say?'],
-    ['ryan', 'She smiled and said, | Great reading, Ryan!'],
+    ['ryan', 'She smiled and said, | “Great reading, Ryan!”'],
     ['sara', 'I knew you could do it. | I am so proud of you!'],
     ['ryan', 'Thank you, Sara. | Now I feel brave | and confident.']],
   words: [
@@ -143,7 +143,7 @@ RS.stories = [
     { q: 'How did Ryan feel at the end?', a: 'brave and confident', o: ['sad and tired', 'angry'] }],
   build: [
     { m: 'w', p: [['Everyone', 'who'], ['makes', 'does'], ['mistakes', 'what']], e: '.' },
-    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Ryan', 'who'], ['practice', 'does'], ['together', 'how']], e: '.' },
+    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Ryan', 'who'], ['practice', 'does'], ['together', 'how']], e: '.', alt: [2, 1, 0, 3, 4] },
     { m: 'w', p: [['Ryan', 'who'], ['read', 'does'], ['the', 'what'], ['words', 'what'], ['in', 'how'], ['chunks', 'how']], e: '.' },
     { m: 'w', p: [['The', 'who'], ['teacher', 'who'], ['smiled', 'does'], ['at', 'what'], ['Ryan', 'what']], e: '.' },
     { m: 'w', p: [['Ryan', 'who'], ['was', 'does'], ['scared,', 'how'], ['but', 'link'], ['he', 'who'], ['did', 'does'], ['not', 'does'], ['stop', 'does']], e: '.' }] },
@@ -195,7 +195,7 @@ RS.stories = [
     ['sara', 'Wait! | I can see something shiny | under those rocks!'],
     ['ryan', 'It is a metal box! | Let\'s open it carefully.'],
     ['sara', 'There is a letter inside. | It is from your grandfather!'],
-    ['ryan', 'It says, | The real treasure | is the adventure | you share with a friend.'],
+    ['ryan', 'It says, | “The real treasure | is the adventure | you share with a friend.”'],
     ['sara', 'That is beautiful. | Your grandfather was very wise.'],
     ['ryan', 'Today we discovered a treasure, | and we found it together.']],
   words: [

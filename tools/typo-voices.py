@@ -388,6 +388,59 @@ def check(lines):
         print('words without sounds:', ' '.join(sorted(oov)))
 
 
+def times_part(group):
+    """Where each letter team of a word ends in its clip (hundredths of a second), from a forced alignment."""
+    import pocketsphinx
+    import tempfile
+    d = Path(tempfile.mkdtemp(prefix='typo')) / 'd.dict'
+    d.write_text(''.join(f"w{i} {' '.join(x for s in g for x in s)}\n" for i, (_, _, g) in enumerate(group)))
+    out = {}
+    for i, (k, path, g) in enumerate(group):
+        dec = pocketsphinx.Decoder(samprate=16000, loglevel='FATAL', lm=None, dict=str(d), bestpath=False, frate=100)
+        raw = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', path, '-af', 'volume=-5dB,adelay=200,apad=pad_dur=0.25', '-ar', '16000', '-ac', '1', '-f', 's16le', '-'], capture_output=True).stdout
+        try:
+            dec.set_align_text(f'w{i}')
+            for second in (False, True):
+                if second:
+                    dec.set_alignment()
+                dec.start_utt()
+                dec.process_raw(raw, full_utt=True)
+                dec.end_utt()
+            ph = [p for w in dec.get_alignment() if w.name.startswith('w') for p in w]
+        except Exception as e:
+            out[k] = str(e)[:60]
+            continue
+        ends = [p.start + p.duration - 20 for p in ph]
+        if len(ends) != sum(len(x) for x in g):
+            out[k] = 'phones do not match'
+            continue
+        res, at, prev = [], 0, 0
+        for x in g:
+            at += len(x)
+            prev = max(prev, ends[at - 1]) if at else 0
+            res.append(max(0, prev))
+        out[k] = [max(0, ph[0].start - 20)] + res
+    return out
+
+
+def times(book, lines):
+    """times.json: {key: [start, end of team 1, end of team 2, ...]}; a quiet letter ends where the letter before it does."""
+    import multiprocessing as mp
+    g = {w['w']: w['g'] for z in book['zones'] for s in z['secrets'] for w in s['words']}
+    jobs = []
+    for x in lines:
+        if x['kind'] == 'word' and x['t'] in g and clip(x).exists():
+            jobs.append((key_of(x), str(clip(x)), [[] if t.rsplit(':', 1)[1] == '-' else t.rsplit(':', 1)[1].split('+') for t in g[x['t']].split(' ')]))
+    t0, out = time.time(), {}
+    with mp.Pool(4) as pool:
+        for r in pool.imap_unordered(times_part, [jobs[i:i + 20] for i in range(0, len(jobs), 20)]):
+            out.update(r)
+    bad = {k: v for k, v in out.items() if isinstance(v, str)}
+    print(f'{len(out) - len(bad)} words aligned in {time.time() - t0:.0f}s; not aligned: {bad}')
+    good = {k: v for k, v in sorted(out.items()) if not isinstance(v, str)}
+    (OUT / 'times.json').write_text(json.dumps({'t': good}, separators=(',', ':')) + '\n')
+
+
 def main():
     book, _ = content.load()
     lines = content.lines(book)
@@ -405,6 +458,8 @@ def main():
         return
     if '--check' in sys.argv:
         return check(lines)
+    if '--times' in sys.argv:
+        times(book, lines)
     if '--record' in sys.argv:
         record_missing(lines)
     packs, missing = pack(lines)

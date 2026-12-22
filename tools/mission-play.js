@@ -2,33 +2,37 @@
 // usage: node tools/mission-play.js [اسم التجربة ...] [--shots <folder>]
 // PORT منفذ الصفحات (8090)، وخدمة الإيصال على PORT+1000، وخدمة التنبيهات على PORT+2000.
 // ومع خدمة ntfy حقيقية تعمل على PORT+1000: NTFY=1 node tools/mission-play.js
+// ومع خدمتنا نفسها (src/mission/relay/worker.js) في برنامج Cloudflare المحلي: WORKER=<مجلد فيه npm i miniflare> node tools/mission-play.js
+// والصفحة المنشورة نفسها مع الخدمة الحقيقية (بلا تنبيهات الويب): LIVE=1 node tools/mission-play.js ring media cancel
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
 const { relay, pushService } = require('./mission-relay.js');
-const ROOT = path.join(__dirname, '..'), PORT = +(process.env.PORT || 8090), REAL = !!process.env.NTFY, args = process.argv.slice(2);
+const ROOT = path.join(__dirname, '..'), PORT = +(process.env.PORT || 8090), LIVE = !!process.env.LIVE, OWN = process.env.WORKER, REAL = LIVE || !!OWN || !!process.env.NTFY, args = process.argv.slice(2);
 const si = args.indexOf('--shots'), SHOTS = si >= 0 ? args.splice(si, 2)[1] : ''; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const SITE = LIVE ? 'https://kprpwd2wgn-ops.github.io/Rakan/mission/' : 'http://127.0.0.1:' + PORT + '/mission/';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (Linux; Android 14; Phone) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36' };
 const IPAD = { viewport: { width: 1180, height: 820 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Tablet) AppleWebKit/537.36 Chrome/140 Safari/537.36' };
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', IPAD_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
 
-let web, rel, ps, browser, n = 0; const dev = {}, results = [], wire = [];
+let web, rel, own, ps, browser, n = 0; const dev = {}, results = [], wire = [];
 async function device(kind, opt = {}, o = {}) {
   const id = kind + (++n), ctx = await browser.newContext({ locale: 'ar', timezoneId: 'Asia/Riyadh', hasTouch: true, ...(kind === 'phone' ? PHONE : IPAD), ...opt, permissions: o.perms || ['notifications', 'microphone', 'clipboard-read', 'clipboard-write'] });
-  const sub = ps.make(id);
+  const sub = ps && ps.make(id);
   await ctx.addInitScript(({ sub, home }) => {
-    if (home) { Object.defineProperty(navigator, 'standalone', { get: () => home === 2 }); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }); } if (!self.PushManager) return;
+    if (!sub) delete self.PushManager;
+    if (home) { Object.defineProperty(navigator, 'standalone', { get: () => home === 2 }); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }); } window.__played = []; window.__noise = 0; const P = AudioBufferSourceNode.prototype, st = P.start;
+    P.start = function (...a) { if (this.buffer && !this.loop) window.__played.push(+this.buffer.duration.toFixed(2)); else window.__noise++; return st.apply(this, a); };
+    if (!self.PushManager) return;
     const S = () => ({ endpoint: sub.endpoint, toJSON: () => ({ endpoint: sub.endpoint, keys: sub.keys }), unsubscribe: async () => { localStorage.removeItem('fakesub'); return true; } });
     PushManager.prototype.subscribe = async () => { localStorage.setItem('fakesub', '1'); return S(); }; PushManager.prototype.getSubscription = async () => localStorage.getItem('fakesub') ? S() : null;
-    window.__played = []; window.__noise = 0; const P = AudioBufferSourceNode.prototype, st = P.start;
-    P.start = function (...a) { if (this.buffer && !this.loop) window.__played.push(+this.buffer.duration.toFixed(2)); else window.__noise++; return st.apply(this, a); };
   }, { sub, home: o.home || 0 });
   const d = dev[id] = { id, ctx, errors: [], got: [] }, base = await ctx.newPage(), cdp = await ctx.newCDPSession(base), regs = new Map();
   cdp.on('ServiceWorker.workerRegistrationUpdated', e => e.registrations.forEach(r => r.isDeleted ? regs.delete(r.registrationId) : regs.set(r.registrationId, r))); await cdp.send('ServiceWorker.enable');
   d.push = async text => { d.got.push(text.length); const r = [...regs.values()].find(r => r.scopeURL.includes('/mission/')); if (r) await cdp.send('ServiceWorker.deliverPushMessage', { origin: 'http://127.0.0.1:' + PORT, registrationId: r.registrationId, data: text }).catch(() => {}); };
   d.open = async url => {
     const p = d.page = await ctx.newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => d.errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') d.errors.push(m.type() + ': ' + m.text()); });
-    await p.goto('http://127.0.0.1:' + PORT + '/mission/' + url); return p;
+    await p.goto(SITE + url); return p;
   };
   d.worker = f => { const w = ctx.serviceWorkers()[0]; return w ? w.evaluate(f) : null; };
   d.notes = () => d.worker(async () => (await self.registration.getNotifications()).map(n => ({ t: n.title, b: n.body, silent: !!n.silent })));
@@ -55,7 +59,7 @@ const T = {
     ok('الجوال يعرف أن صوت الآيباد يعمل', await until(async () => /سيرنّ فورًا/.test(await text(phone, '.dock')))); ok('تنبيهات الآيباد مسجّلة', (await ipad.db('kv', 'subOn')).chans === 'a');
     const two = await device('phone'), t = await two.open(''); await t.click('[data-a=havecode]'); for (const c of code) await t.click(`[data-a=key][data-v="${c}"]`); await t.waitForSelector('#pad'); ok('جوال ثانٍ بالرمز نفسه', (await two.db('kv', 'cfg')).key.toString() === (await phone.db('kv', 'cfg')).key.toString());
     ok('الجوال الثاني يرى الآيباد', await until(async () => /مفتوح في الآيباد/.test(await text(two, '.dock'))));
-    await p.goto('http://127.0.0.1:' + PORT + '/mission/ipad.html#' + code); ok('رابط الآيباد في الجوال نفسه: يشرح ولا يخرّب', /للآيباد/.test(await p.waitForSelector('h2').then(h => h.innerText())) && (await phone.db('kv', 'cfg')).role === 'phone');
+    await p.goto(SITE + 'ipad.html#' + code); ok('رابط الآيباد في الجوال نفسه: يشرح ولا يخرّب', /للآيباد/.test(await p.waitForSelector('h2').then(h => h.innerText())) && (await phone.db('kv', 'cfg')).role === 'phone');
     const pad2 = await device('ipad'), r = await pad2.open('ipad.html'); await r.waitForSelector('.keys'); for (const c of '1234') await r.click(`[data-a=key][data-v="${c}"]`); await r.click('[data-a=key][data-v=x]'); ok('المسح في لوحة الأرقام', /كُتب 3/.test(await r.getAttribute('.code', 'aria-label'))); await pad2.shot('ipad-keys'); await r.click('[data-a=key][data-v=x]'); await r.click('[data-a=key][data-v=x]'); await r.click('[data-a=key][data-v=x]');
     for (const c of code) await r.click(`[data-a=key][data-v="${c}"]`); await r.waitForSelector('[data-a=ready]'); ok('الربط بالأرقام', (await pad2.db('kv', 'cfg')).t.a === (await ipad.db('kv', 'cfg')).t.a);
     await q.evaluate(async () => { await kv('cfg', await makeCfg('ipad', '999988887777')); }); await q.reload(); await q.waitForSelector('.idle'); ok('رابط قديم في الأيقونة لا يمحو ربطًا أحدث', (await ipad.db('kv', 'cfg')).code === '999988887777');
@@ -93,7 +97,7 @@ const T = {
   async closed(ok) {
     const { phone, ipad, p, q } = await pair(); await q.close(); await pick(p, 'food'); const ns = await until(async () => { const n = await ipad.notes(); return n.length && n; }); ok('التنبيه: العنوان والنص والصوت', ns && /بدأت المهمة الآن/.test(ns[0].t) && /الطعام جاهز/.test(ns[0].b) && !ns[0].silent); ok('الجوال: وصل وهو مغلق', await until(async () => /وصل النداء/.test(await text(phone, '.sheet h3'))));
     await ipad.worker(() => { self.__n = 0; const f = self.registration.showNotification.bind(self.registration); ServiceWorkerRegistration.prototype.showNotification = function (...a) { self.__n++; return f(...a); }; }).catch(() => {});
-    if (!REAL) { ok('تذكير بعد دقيقة (سُرّعت) لأنه لم يردّ', await until(async () => (await ipad.notes()).some(n => /ما زالت بانتظارك/.test(n.t)), 14000)); ok('التنبيهات لا تتراكم', (await ipad.notes()).length === 1); }
+    if (!REAL || OWN) { ok('تذكير بعد دقيقة (سُرّعت) لأنه لم يردّ', await until(async () => (await ipad.notes()).some(n => /ما زالت بانتظارك/.test(n.t)), 14000)); ok('التنبيهات لا تتراكم', (await ipad.notes()).length === 1); }
     await ipad.worker(async () => { const [n] = await self.registration.getNotifications(); self.dispatchEvent(new NotificationEvent('notificationclick', { notification: n })); }); await wait(300);
     const q2 = await ipad.open('ipad.html'); await q2.waitForSelector('.call'); ok('الضغط على التنبيه يفتح المهمة', /الطعام جاهز/.test(await text(ipad, '.card'))); ok('ويطلب لمسة ليسمع (نظام الآيباد)', await until(async () => /المس الشاشة لتسمع/.test(await text(ipad, '.touch')))); await ipad.shot('ipad-touch');
     const food = await q2.evaluate(async () => { const r = await fetch('voices/food.mp3'); return (await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await r.arrayBuffer())).duration; }); await q2.mouse.click(590, 60); ok('اللمسة الأولى تُسمعه المهمة', await until(() => q2.evaluate(d => __played.some(x => Math.abs(x - d) < .06), food))); ok('التنبيه أُزيل', await until(async () => (await ipad.notes()).length === 0));
@@ -163,9 +167,16 @@ const T = {
   },
 };
 
+// خدمتنا في برنامج Cloudflare المحلي، والتأجيل فيها أسرع عشر مرات (FAST)
+async function ownRelay() {
+  const { Miniflare, convertV4MiniflareOptions: opts } = require(path.join(path.resolve(OWN), 'node_modules/miniflare'));
+  const mf = new Miniflare(opts({ host: '127.0.0.1', port: PORT + 1000, modules: true, scriptPath: path.join(ROOT, 'src/mission/relay/worker.js'), compatibilityDate: '2026-12-01', durableObjects: { POSTMAN: { className: 'Postman', useSQLite: true } }, bindings: { LOCAL: '1', FAST: '10' } }));
+  await mf.ready; return mf;
+}
+
 (async () => {
   web = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r); });
-  await new Promise(ok => web.listen(PORT, '127.0.0.1', ok)); relay.fast = 10; if (!REAL) rel = await relay(PORT + 1000, wire); ps = await pushService(PORT + 2000, (id, t) => dev[id] && dev[id].push(t));
+  await new Promise(ok => web.listen(PORT, '127.0.0.1', ok)); relay.fast = 10; if (!REAL) rel = await relay(PORT + 1000, wire); if (OWN) own = await ownRelay(); if (!LIVE) ps = await pushService(PORT + 2000, (id, t) => dev[id] && dev[id].push(t));
   browser = await chromium.launch({ channel: 'chromium', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=user-gesture-required'] });
   const names = args.length ? args : Object.keys(T), queue = [...names], t0 = Date.now(); let bad = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
@@ -176,6 +187,6 @@ const T = {
       results.push([name, out]); console.log(`\n${name} (${((Date.now() - s) / 1000).toFixed(0)} ث)\n` + out.join('\n')); for (const d of ds) await d.ctx.close().catch(() => {});
     }
   }));
-  await browser.close(); ps.close(); web.closeAllConnections(); web.close(); if (rel) rel.close();
+  await browser.close(); if (ps) ps.close(); web.closeAllConnections(); web.close(); if (rel) rel.close(); if (own) await own.dispose();
   const total = results.reduce((a, r) => a + r[1].length, 0); console.log(`\n${bad ? 'FAILED: ' + bad + ' of ' : 'OK: all '}${total} checks, ${((Date.now() - t0) / 1000).toFixed(0)} s`); process.exit(bad ? 1 : 0);
 })();

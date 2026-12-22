@@ -1,0 +1,374 @@
+# Unit 5 · Hanging Out in Town · Student's Book pages 34-41, Phonics Practice 58-59, Workbook 103-110
+@unit 5 | Hanging Out in Town | نَتَجَوَّلُ فِي الْمَدِينَةِ | 🏙️ | #c2417c
+
+@lesson talk | Where's the post office? | أَيْنَ مَكْتَبُ الْبَرِيدِ؟ | 34-35 | 103-104 | 🗺️
+w post office | مَكْتَبُ الْبَرِيدِ | 🏤
+w train station | مَحَطَّةُ الْقِطَارِ | 🚉
+w bus stop | مَوْقِفُ الْحَافِلَةِ | 🚏
+w supermarket | سُوبَرْمَارْكِتْ | 🛒
+w convenience store | بَقَالَةٌ صَغِيرَةٌ | 🏪 | دُكَّانٌ قَرِيبٌ، تَجِدُ فِيهِ أَشْيَاءَ تَحْتَاجُهَا بِسُرْعَةٍ.
+w elementary school | مَدْرَسَةٌ ابْتِدَائِيَّةٌ | 🏫
+> قَبْلَ أَنْ تَسْأَلَ شَخْصًا لَا تَعْرِفُهُ، قُلْ بِأَدَبٍ: ‹Excuse me.› أَيْ: عَفْوًا، لَوْ سَمَحْتَ.
+s [A] Excuse me. Where's the post office? | لَوْ سَمَحْتَ، أَيْنَ مَكْتَبُ الْبَرِيدِ؟ | كَلِمَةُ ‹Where's› هِيَ ‹Where is› مُخْتَصَرَةً.
+s [B] It's near here. | إِنَّهُ قَرِيبٌ مِنْ هُنَا.
+s [A] Excuse me. Where's the train station? | لَوْ سَمَحْتَ، أَيْنَ مَحَطَّةُ الْقِطَارِ؟
+s [B] It's far from here. | إِنَّهَا بَعِيدَةٌ عَنْ هُنَا.
+s [A] Is it far? | هَلْ هُوَ بَعِيدٌ؟
+s [B] It's right over there. | إِنَّهُ هُنَاكَ تَمَامًا.
+s [B] It's just around the corner. | إِنَّهُ عِنْدَ الزَّاوِيَةِ الْقَرِيبَةِ.
+s [A] How long does it take? | كَمْ يَحْتَاجُ مِنَ الْوَقْتِ؟ | السُّؤَالُ ‹How long› هُنَا عَنِ الْوَقْتِ، لَا عَنِ الطُّولِ.
+s [B] It's about a 5-minute walk. | نَحْوُ خَمْسِ دَقَائِقَ مَشْيًا.
+s [B] It's only a few minutes. | بِضْعُ دَقَائِقَ فَقَطْ.
+w near | قَرِيبٌ | 📍
+w far | بَعِيدٌ | 🔭
+w corner | زَاوِيَةٌ | svg:corner
+qp post office | bus stop, supermarket
+qp train station | elementary school, post office
+qa Excuse me. Where's the bus stop? | It's just around the corner. | It's yellow. | It's 60 riyals.
+qg It's [near] here. It's only a few minutes. | far, long
+qm far | قَرِيبٌ; كَبِيرٌ
+qo Where is the train station?
+t Showing the way | نَدُلُّ عَلَى الطَّرِيقِ
+w go straight | اِمْشِ إِلَى الْأَمَامِ | ⬆️
+w keep walking | اِسْتَمِرَّ فِي الْمَشْيِ | 🚶
+w turn right | اِنْعَطِفْ يَمِينًا | ➡️ | اُكْتُبْ بِيَدِكَ الْيُمْنَى! ‹right› هِيَ الْيَدُ الَّتِي يَكْتُبُ بِهَا مُعْظَمُ النَّاسِ.
+w turn left | اِنْعَطِفْ يَسَارًا | ⬅️ | مُدَّ إِبْهَامَ يَدِكَ الْيُسْرَى وَسَبَّابَتَهَا، تَرَ شَكْلَ الْحَرْفِ ‹#L›، وَهُوَ أَوَّلُ حَرْفٍ مِنْ ‹left›.
+w signal | إِشَارَةُ الْمُرُورِ | 🚦
+tab أَيْنَ أَنْعَطِفُ؟
+r Turn right at the next signal. | اِنْعَطِفْ يَمِينًا عِنْدَ الْإِشَارَةِ التَّالِيَةِ.
+r Turn left at the next corner. | اِنْعَطِفْ يَسَارًا عِنْدَ الزَّاوِيَةِ التَّالِيَةِ.
+r Turn left at the second corner. | اِنْعَطِفْ يَسَارًا عِنْدَ الزَّاوِيَةِ الثَّانِيَةِ.
+end
+act Turn right! | قِفْ، وَاسْتَدِرْ إِلَى الْيَمِينِ! | ➡️
+act Turn left! | قِفْ، وَاسْتَدِرْ إِلَى الْيَسَارِ! | ⬅️
+act Go straight! | اِمْشِ ثَلَاثَ خُطُوَاتٍ إِلَى الْأَمَامِ! | ⬆️
+qp turn left | turn right, go straight
+qg Turn right at the next [signal]. | station, school
+tab أَيْنَ الْمَكَانُ؟
+r It's on your right. | إِنَّهُ عَلَى يَمِينِكَ.
+r It's on your left. | إِنَّهُ عَلَى يَسَارِكَ.
+r It's in front of you. | إِنَّهُ أَمَامَكَ.
+r It's behind you. | إِنَّهُ خَلْفَكَ.
+r It's opposite the bus stop. | إِنَّهُ مُقَابِلَ مَوْقِفِ الْحَافِلَةِ.
+r It's next to the school. | إِنَّهُ بِجَانِبِ الْمَدْرَسَةِ.
+end
+s [A] Excuse me. | لَوْ سَمَحْتَ.
+s [B] Yes? | نَعَمْ؟
+s [A] Where's the post office? | أَيْنَ مَكْتَبُ الْبَرِيدِ؟
+s [B] Go straight and you'll find it on your left. | اِمْشِ إِلَى الْأَمَامِ، وَسَتَجِدُهُ عَلَى يَسَارِكَ. | كَلِمَةُ ‹you'll› هِيَ ‹you will› مُخْتَصَرَةً. نَقُولُهَا لِشَيْءٍ سَيَحْدُثُ.
+s [A] Is it far from here? | هَلْ هُوَ بَعِيدٌ عَنْ هُنَا؟
+s [B] It's near. | إِنَّهُ قَرِيبٌ.
+s [A] Thank you. | شُكْرًا لَكَ.
+s [B] You're welcome. | عَلَى الرَّحْبِ وَالسَّعَةِ.
+s [B] It's only a few blocks. | بَعْدَ بِضْعَةِ شَوَارِعَ فَقَطْ. | كَلِمَةُ ‹block› مَعْنَاهَا مَجْمُوعَةُ مَبَانٍ بَيْنَ شَارِعَيْنِ.
+qa Thank you. | You're welcome. | Excuse me. | Yes, please.
+qg It's [behind] you. Look back! | in front of, on
+qm opposite | بِجَانِبِ; خَلْفَ
+you Excuse me. Where's the school? | Go straight. It's on your right. | لَوْ سَمَحْتَ، أَيْنَ الْمَدْرَسَةُ؟ | Go straight (and) (it's) (you'll) (find) (it) (on) (your) (right). / It's on your right/left. / It's near here. / It's ____.
+you Thank you. | You're welcome. | شُكْرًا لَكَ. | You're welcome.
+t What is it? | مَا هُوَ؟
+s It's a store. It's usually very big. | إِنَّهُ مَتْجَرٌ، وَعَادَةً يَكُونُ كَبِيرًا جِدًّا.
+s There are many kinds of food in the store. | فِي الْمَتْجَرِ أَنْوَاعٌ كَثِيرَةٌ مِنَ الطَّعَامِ.
+qa It's usually very big. There are many kinds of food in it. What is it? | A supermarket. | A bus stop. | A post office.
+s Draw a map from your house to the nearest bus stop. | اُرْسُمْ خَرِيطَةً مِنْ بَيْتِكَ إِلَى أَقْرَبِ مَوْقِفِ حَافِلَةٍ. | نَقُولُ ‹nearest› أَيِ: الْأَقْرَبُ.
+s There are usually a lot of children there. There are teachers there, too. | عَادَةً يَكُونُ هُنَاكَ أَطْفَالٌ كَثِيرُونَ، وَهُنَاكَ مُعَلِّمُونَ أَيْضًا.
+s The children are usually 1st to 6th graders. | الْأَطْفَالُ مِنَ الصَّفِّ الْأَوَّلِ إِلَى الصَّفِّ السَّادِسِ.
+qa There are children and teachers there. What is it? | An elementary school. | A train station. | A convenience store.
+w map | خَرِيطَةٌ | 🗺️
+qk map
+qk left
+
+@lesson grammar | I'm going to the ... | أَنَا ذَاهِبٌ إِلَى ... | 36-37 | 105-106 | 🛍️
+> حِينَ نَذْهَبُ الْآنَ إِلَى مَكَانٍ، نَقُولُ ‹going to›، ثُمَّ اسْمَ الْمَكَانِ.
+tab مَنِ الذَّاهِبُ؟
+r I'm going to the bakery. | أَنَا ذَاهِبٌ إِلَى الْمَخْبَزِ.
+r You're going to the bakery. | أَنْتَ ذَاهِبٌ إِلَى الْمَخْبَزِ.
+r He's going to the bakery. | هُوَ ذَاهِبٌ إِلَى الْمَخْبَزِ.
+r She's going to the bakery. | هِيَ ذَاهِبَةٌ إِلَى الْمَخْبَزِ.
+r We're going to the bakery. | نَحْنُ ذَاهِبُونَ إِلَى الْمَخْبَزِ.
+r They're going to the bakery. | هُمْ ذَاهِبُونَ إِلَى الْمَخْبَزِ.
+end
+> كَلِمَةُ ‹I'm› هِيَ ‹I am› مُخْتَصَرَةً، وَكَلِمَةُ ‹He's› هِيَ ‹He is› مُخْتَصَرَةً.
+w bakery | مَخْبَزٌ | 🥖
+w stationery store | مَكْتَبَةُ الْقِرْطَاسِيَّةِ | 🖇️ | تَبِيعُ الْأَقْلَامَ وَالدَّفَاتِرَ وَأَدَوَاتِ الْمَدْرَسَةِ.
+w candy store | دُكَّانُ الْحَلْوَى | 🍬
+w bookstore | مَتْجَرُ الْكُتُبِ | 📚
+w flower store | دُكَّانُ الزُّهُورِ | 💐
+w coffee shop | مَقْهًى | ☕
+w butcher shop | مَلْحَمَةٌ | 🥩
+w stapler | دَبَّاسَةٌ | svg:stapler
+w staples | دَبَابِيسُ الدَّبَّاسَةِ | svg:staples
+w pots | أُصُصُ الزَّرْعِ | 🪴
+w newspaper | صَحِيفَةٌ | 📰
+chant Going To | قَصِيدَةُ: إِلَى أَيْنَ أَنْتَ ذَاهِبٌ؟
+l I want a stapler and staples. | أُرِيدُ دَبَّاسَةً وَدَبَابِيسَ.
+l I'm going to the stationery store. | أَنَا ذَاهِبٌ إِلَى مَكْتَبَةِ الْقِرْطَاسِيَّةِ.
+l You want some candy. | أَنْتَ تُرِيدُ بَعْضَ الْحَلْوَى.
+l You're going to the candy store. | أَنْتَ ذَاهِبٌ إِلَى دُكَّانِ الْحَلْوَى.
+l Mom wants some bread and cakes. | أُمِّي تُرِيدُ خُبْزًا وَكَعْكًا.
+l She's going to the bakery. | هِيَ ذَاهِبَةٌ إِلَى الْمَخْبَزِ.
+l We want some books. | نُرِيدُ بَعْضَ الْكُتُبِ.
+l We're going to the bookstore. | نَحْنُ ذَاهِبُونَ إِلَى مَتْجَرِ الْكُتُبِ.
+l Grandma and Grandpa want some flowers and pots. | جَدَّتِي وَجَدِّي يُرِيدَانِ زُهُورًا وَأُصُصًا.
+l They're going to the flower store. | هُمَا ذَاهِبَانِ إِلَى دُكَّانِ الزُّهُورِ.
+end
+qg Mom wants some bread. She's going to the [bakery]. | bookstore, flower store
+qg We want some books. [We're] going to the bookstore. | They, I'm
+qp stapler | newspaper, pots
+qp bakery | candy store, coffee shop
+qp flower store | bookstore, butcher shop
+t Shopping Game | مَاذَا تُرِيدُ؟ وَإِلَى أَيْنَ؟
+s [A] What do you want? | مَاذَا تُرِيدُ؟
+s [B] I want a newspaper. | أُرِيدُ صَحِيفَةً.
+s [A] Where are you going? | إِلَى أَيْنَ أَنْتَ ذَاهِبٌ؟
+s [B] I'm going to the convenience store. | أَنَا ذَاهِبٌ إِلَى الْبَقَالَةِ.
+s [A] That's right! Well done. | صَحِيحٌ! أَحْسَنْتَ.
+s [B] It's fun. Let's do it again. | هَذَا مُمْتِعٌ. هَيَّا نُعِيدُهَا.
+s I want some meat. I'm going to the butcher shop. | أُرِيدُ لَحْمًا. أَنَا ذَاهِبٌ إِلَى الْمَلْحَمَةِ.
+s I want some eggs. I'm going to the supermarket. | أُرِيدُ بَيْضًا. أَنَا ذَاهِبٌ إِلَى السُّوبَرْمَارْكِتْ.
+s I want pens and pencils. I'm going to the stationery store. | أُرِيدُ أَقْلَامًا. أَنَا ذَاهِبٌ إِلَى مَكْتَبَةِ الْقِرْطَاسِيَّةِ. | كَلِمَةُ ‹pen› قَلَمُ حِبْرٍ، وَكَلِمَةُ ‹pencil› قَلَمُ رَصَاصٍ.
+s I want some magazines. I'm going to the bookstore. | أُرِيدُ بَعْضَ الْمَجَلَّاتِ. أَنَا ذَاهِبٌ إِلَى مَتْجَرِ الْكُتُبِ.
+s I want some chocolate. I'm going to the candy store. | أُرِيدُ شُوكُولَاتَةً. أَنَا ذَاهِبٌ إِلَى دُكَّانِ الْحَلْوَى.
+s I want some plants. I'm going to the flower store. | أُرِيدُ بَعْضَ النَّبَاتَاتِ. أَنَا ذَاهِبٌ إِلَى دُكَّانِ الزُّهُورِ.
+w pencils | أَقْلَامُ رَصَاصٍ | ✏️
+w chocolate | شُوكُولَاتَةٌ | 🍫
+qa I want some meat. Where am I going? | To the butcher shop. | To the bookstore. | To the bakery.
+qa I want a stapler. Where am I going? | To the stationery store. | To the flower store. | To the coffee shop.
+you You want some bread. Where are you going? | I'm going to the bakery. | تُرِيدُ خُبْزًا. إِلَى أَيْنَ أَنْتَ ذَاهِبٌ؟ | I'm going to the bakery. / To the bakery.
+you What do you want? | I want some candy. | مَاذَا تُرِيدُ؟ | I want ____.
+qo I'm going to the bookstore.
+t What does it sell? | مَاذَا يَبِيعُ كُلُّ مَتْجَرٍ؟
+s A stationery store sells staplers and staples. | مَكْتَبَةُ الْقِرْطَاسِيَّةِ تَبِيعُ الدَّبَّاسَاتِ وَالدَّبَابِيسَ. | الْفِعْلُ ‹sell› مَعْنَاهُ يَبِيعُ، وَعَكْسُهُ ‹buy› أَيْ: يَشْتَرِي.
+s A candy store sells candy. | دُكَّانُ الْحَلْوَى يَبِيعُ الْحَلْوَى.
+s A bakery sells bread and cakes. | الْمَخْبَزُ يَبِيعُ الْخُبْزَ وَالْكَعْكَ.
+s A bookstore sells books. | مَتْجَرُ الْكُتُبِ يَبِيعُ الْكُتُبَ.
+s A flower store sells flowers. | دُكَّانُ الزُّهُورِ يَبِيعُ الزُّهُورَ.
+w sell | يَبِيعُ | 💰
+w buy | يَشْتَرِي | 🛍️
+qg A bakery [sells] bread and cakes. | buys, wants
+qt A bookstore sells meat. | F | مَتْجَرُ الْكُتُبِ يَبِيعُ الْكُتُبَ، وَاللَّحْمُ نَشْتَرِيهِ مِنَ الْمَلْحَمَةِ.
+s It usually smells very good. You can get fresh bread there. | رَائِحَتُهُ عَادَةً طَيِّبَةٌ جِدًّا. تَجِدُ فِيهِ خُبْزًا طَازَجًا.
+qa It smells very good. You can get fresh bread there. What is it? | A bakery. | A flower store. | A bus stop.
+s It has drinks and some food. It always has fries and burgers. | فِيهِ مَشْرُوبَاتٌ وَطَعَامٌ، وَدَائِمًا فِيهِ بَطَاطِسُ وَبِرْجَرٌ.
+s It's a fast food restaurant. | إِنَّهُ مَطْعَمُ وَجَبَاتٍ سَرِيعَةٍ.
+w fresh | طَازَجٌ | 🍃
+qk candy
+qk bread
+
+@lesson rhythm | There Was a Little Green House | كَانَ هُنَاكَ بَيْتٌ أَخْضَرُ صَغِيرٌ | 38-39 | 107-108 | 🏡
+> كَلِمَةُ ‹there is› مَعْنَاهَا يُوجَدُ. وَفِي الْمَاضِي نَقُولُ ‹there was›، أَيْ: كَانَ هُنَاكَ.
+tab وَاحِدٌ أَوْ أَكْثَرُ، الْآنَ أَوْ فِي الْمَاضِي
+r There is a house. | يُوجَدُ بَيْتٌ.
+r There are houses. | تُوجَدُ بُيُوتٌ.
+r There was a house. | كَانَ هُنَاكَ بَيْتٌ.
+r There were houses. | كَانَتْ هُنَاكَ بُيُوتٌ.
+end
+> الْقَصِيدَةُ مِثْلُ لُعْبَةِ الْعُلَبِ: تَفْتَحُ بَيْتًا، فَتَجِدُ دَاخِلَهُ بَيْتًا أَصْغَرَ مِنْهُ!
+chant There Was a Little Green House | قَصِيدَةُ: كَانَ هُنَاكَ بَيْتٌ أَخْضَرُ صَغِيرٌ
+l There was a little green house, | كَانَ هُنَاكَ بَيْتٌ أَخْضَرُ صَغِيرٌ،
+l And in the little green house, | وَفِي الْبَيْتِ الْأَخْضَرِ الصَّغِيرِ،
+l There was a little brown house, | كَانَ هُنَاكَ بَيْتٌ بُنِّيٌّ صَغِيرٌ،
+l And in the little brown house, | وَفِي الْبَيْتِ الْبُنِّيِّ الصَّغِيرِ،
+l There was a little yellow house, | كَانَ هُنَاكَ بَيْتٌ أَصْفَرُ صَغِيرٌ،
+l And in the little yellow house, | وَفِي الْبَيْتِ الْأَصْفَرِ الصَّغِيرِ،
+l There was a little white house, | كَانَ هُنَاكَ بَيْتٌ أَبْيَضُ صَغِيرٌ،
+l And in the little white house, | وَفِي الْبَيْتِ الْأَبْيَضِ الصَّغِيرِ،
+l There was a little red heart. | كَانَ هُنَاكَ قَلْبٌ أَحْمَرُ صَغِيرٌ.
+end
+w heart | قَلْبٌ | ❤️
+w green | أَخْضَرُ | 💚
+w brown | بُنِّيٌّ | 🟤
+w yellow | أَصْفَرُ | 💛
+w white | أَبْيَضُ | 🤍
+w red | أَحْمَرُ | 🔴
+qa What was in the little white house? | A little red heart. | A little green house. | A big brown bag.
+qg There [was] a little red heart. | were, are
+qt The heart was in the white house. | T | كَانَ الْقَلْبُ الْأَحْمَرُ فِي آخِرِ بَيْتٍ، وَهُوَ الْبَيْتُ الْأَبْيَضُ.
+> وَتَسْتَطِيعُ أَنْ تَصْنَعَ قَصِيدَتَكَ: ضَعْ كَلِمَةً أُخْرَى مَكَانَ ‹house›.
+tab كَلِمَاتٌ نَضَعُهَا مَكَانَ الْبَيْتِ
+r box | عُلْبَةٌ
+r bottle | زُجَاجَةٌ
+r fish | سَمَكَةٌ
+r book | كِتَابٌ
+r doll | دُمْيَةٌ
+r letter | رِسَالَةٌ
+end
+w doll | دُمْيَةٌ | 🪆
+w letter | رِسَالَةٌ | ✉️ | هَذِهِ الْكَلِمَةُ لَهَا مَعْنَيَانِ: رِسَالَةٌ، وَحَرْفٌ مِنْ حُرُوفِ الْهِجَاءِ.
+you Make a new line for the chant. | There was a little green box. | اِصْنَعْ سَطْرًا جَدِيدًا لِلْقَصِيدَةِ. | There was a little ____. / There was a ____.
+t More colors | أَلْوَانٌ جَدِيدَةٌ
+w silver | فِضِّيٌّ | 🥈
+w gold | ذَهَبِيٌّ | 🥇
+w black | أَسْوَدُ | ⚫
+w beige | بِيجْ، لَوْنُ الرَّمْلِ | 🐫
+w dark green | أَخْضَرُ غَامِقٌ | 🌲
+w light orange | بُرْتُقَالِيٌّ فَاتِحٌ | 🧡
+w gray | رَمَادِيٌّ | 🐘
+w bright pink | وَرْدِيٌّ زَاهٍ | 🌸
+> كَلِمَةُ ‹dark› قَبْلَ اللَّوْنِ مَعْنَاهَا غَامِقٌ، وَكَلِمَةُ ‹light› قَبْلَ اللَّوْنِ مَعْنَاهَا فَاتِحٌ.
+qp silver | gold, black
+qm dark green | أَخْضَرُ فَاتِحٌ; رَمَادِيٌّ
+t A Big White House | بَيْتٌ أَبْيَضُ كَبِيرٌ
+s There was a big white house, | كَانَ هُنَاكَ بَيْتٌ أَبْيَضُ كَبِيرٌ،
+s And in the big white house, there were two floors. | وَفِي الْبَيْتِ الْأَبْيَضِ الْكَبِيرِ، كَانَ هُنَاكَ طَابِقَانِ.
+s And on the first floor, there was a living room, | وَفِي الطَّابِقِ الْأَوَّلِ، كَانَتْ هُنَاكَ غُرْفَةُ جُلُوسٍ،
+s And next to the living room, there was a kitchen. | وَبِجَانِبِ غُرْفَةِ الْجُلُوسِ، كَانَ هُنَاكَ مَطْبَخٌ.
+s And on the second floor, there were two bedrooms, | وَفِي الطَّابِقِ الثَّانِي، كَانَتْ هُنَاكَ غُرْفَتَا نَوْمٍ،
+s And in the bedrooms, there were beds. | وَفِي غُرَفِ النَّوْمِ، كَانَتْ هُنَاكَ أَسِرَّةٌ.
+w floor | طَابِقٌ، أَرْضِيَّةٌ | 🏢
+w living room | غُرْفَةُ الْجُلُوسِ | 🛋️
+w bedroom | غُرْفَةُ النَّوْمِ | 🛏️
+w kitchen | مَطْبَخٌ | 🍳
+qg There [were] two bedrooms on the second floor. | was, is
+qg On the first floor, there [was] a living room. | were, are
+qp living room | kitchen, bedroom
+you What is there in your house? | There is a living room. | مَاذَا يُوجَدُ فِي بَيْتِكَ؟ | There is a/an ____. / There are ____.
+t Near my house | بِالْقُرْبِ مِنْ بَيْتِي
+s There's a park near my house. | يُوجَدُ مُنْتَزَهٌ بِالْقُرْبِ مِنْ بَيْتِي.
+s There are many stores in my town. | فِي مَدِينَتِي مَتَاجِرُ كَثِيرَةٌ.
+s There was a park near our school when I was little. | كَانَ هُنَاكَ مُنْتَزَهٌ بِالْقُرْبِ مِنْ مَدْرَسَتِنَا حِينَ كُنْتُ صَغِيرًا.
+s There were many cars in the street last night. | كَانَتْ فِي الشَّارِعِ سَيَّارَاتٌ كَثِيرَةٌ اللَّيْلَةَ الْمَاضِيَةَ.
+w street | شَارِعٌ | 🛣️
+qg There [were] many cars in the street last night. | was, are
+s Everyone has one. We can't live without it. | كُلُّ إِنْسَانٍ عِنْدَهُ وَاحِدٌ. لَا نَسْتَطِيعُ أَنْ نَعِيشَ بِدُونِهِ.
+s It moves blood around your body. | يُحَرِّكُ الدَّمَ فِي جِسْمِكَ كُلِّهِ.
+qa It moves blood around your body. What is it? | A heart. | A hand. | A house.
+s It's an animal with big jaws and sharp teeth. It lives in water. | إِنَّهُ حَيَوَانٌ لَهُ فَكَّانِ كَبِيرَانِ وَأَسْنَانٌ حَادَّةٌ، وَيَعِيشُ فِي الْمَاءِ.
+w jaws | فَكَّانِ | 🦈
+qa It has big jaws and sharp teeth. It lives in water. What is it? | A shark. | A lamb. | A bird.
+qo There was a little red heart.
+qk heart
+qk house
+
+@lesson phonics | Phonics: u_e, ue | الْأَصْوَاتُ: ‹#u_e› ‹#ue› | 40-41 | 109-110 | 🧊
+> حَرْفُ ‹#e› الذَّكِيُّ يَقِفُ فِي آخِرِ الْكَلِمَةِ سَاكِتًا، وَيُسَاعِدُ حَرْفَ ‹#u› لِيَقُولَ اسْمَهُ.
+snd u_e | نَسْمَعُ ‹/yoo/›. | cube cute huge
+snd ue | وَالْحَرْفَانِ مَعًا فِي آخِرِ ‹barbecue› لَهُمَا الصَّوْتُ نَفْسُهُ: ‹/yoo/›. | barbecue
+snd ue | وَفِي هَذِهِ الْكَلِمَاتِ نَسْمَعُ ‹/oo/› فَقَطْ. | blue glue Tuesday
+w cube | مُكَعَّبٌ | 🧊
+w barbecue | شِوَاءٌ | 🍢
+w tissue | مِنْدِيلٌ وَرَقِيٌّ | 🧻 | هُنَا نَنْطِقُ ‹#ss› مِثْلَ ‹/sh/›.
+w Tuesday | يَوْمُ الثُّلَاثَاءِ | 🗓️
+w cute | لَطِيفٌ | 🥰
+w huge | ضَخْمٌ | 🦣
+w mosque | مَسْجِدٌ | 🕌 | هُنَا نَنْطِقُ ‹#que› مِثْلَ ‹/k/›.
+w blue | أَزْرَقُ | 💙
+w glue | صَمْغٌ | svg:glue
+w June | شَهْرُ يُونْيُو | ☀️
+ql c[u]t[e] | a, i
+ql gl[ue] | ew, oo
+ql barbec[ue] | oo, ew
+ql h[u]g[e] | o, a
+qp mosque | cube, barbecue
+qp huge | cute, glue
+s We like to have barbecues in our garden in June. | نُحِبُّ أَنْ نَشْوِيَ اللَّحْمَ فِي حَدِيقَتِنَا فِي شَهْرِ يُونْيُو.
+s My friend gave me a huge bottle of glue. | أَعْطَانِي صَدِيقِي زُجَاجَةَ صَمْغٍ ضَخْمَةً. | الْفِعْلُ ‹give› يُعْطِي، وَمَاضِيهِ ‹gave› أَعْطَى.
+w garden | حَدِيقَةٌ | 🌳
+qo My friend gave me a huge bottle of glue.
+qg We like to have barbecues in our [garden]. | tissue, cube
+s It comes in a small bottle or tube. It has a strong smell. | يَأْتِي فِي زُجَاجَةٍ صَغِيرَةٍ أَوْ أُنْبُوبٍ، وَلَهُ رَائِحَةٌ قَوِيَّةٌ.
+s You use it to fix or stick things. | تَسْتَعْمِلُهُ لِإِصْلَاحِ الْأَشْيَاءِ أَوْ لَصْقِهَا.
+qa You use it to stick things. What is it? | Glue. | A tissue. | A cube.
+adv He who shows you the right way is the same one who follows it. | مَنْ يَدُلُّكَ عَلَى الطَّرِيقِ الصَّحِيحِ هُوَ الَّذِي يَمْشِي فِيهِ. | تَعَلَّمْ مِنَ الَّذِي يَفْعَلُ الْخَيْرَ، لَا مِنَ الَّذِي يَتَكَلَّمُ عَنْهُ فَقَطْ.
+w follow | يَتْبَعُ | 👣
+t Signs in town | لَافِتَاتُ الْمَدِينَةِ
+> اللَّافِتَةُ الَّتِي تَبْدَأُ بِكَلِمَةِ ‹No› تَعْنِي: مَمْنُوعٌ.
+tab مَاذَا تَقُولُ اللَّافِتَةُ؟
+r No Parking | مَمْنُوعٌ الْوُقُوفُ
+r Please Keep Off Grass | مِنْ فَضْلِكَ، لَا تَمْشِ عَلَى الْعُشْبِ
+r No Skateboards | مَمْنُوعٌ لَوْحُ التَّزَلُّجِ
+r No Bicycles | مَمْنُوعٌ دُخُولُ الدَّرَّاجَاتِ
+r No Shouting | مَمْنُوعٌ الصُّرَاخُ
+r Library | مَكْتَبَةٌ
+r Warning! Please Switch Off All Cell Phones | تَنْبِيهٌ! أَطْفِئُوا الْهَوَاتِفَ مِنْ فَضْلِكُمْ
+r Think Green. Do Not Litter. | حَافِظْ عَلَى الْبِيئَةِ. لَا تَرْمِ الْقُمَامَةَ.
+r No Eating. No Drinking. | مَمْنُوعٌ الْأَكْلُ وَالشُّرْبُ
+r No Balls | مَمْنُوعٌ اللَّعِبُ بِالْكُرَةِ
+end
+w No parking | مَمْنُوعٌ الْوُقُوفُ | svg:noparking
+w grass | عُشْبٌ | 🌿
+w bicycles | دَرَّاجَاتٌ | 🚲
+w warning | تَنْبِيهٌ | ⚠️
+w switch off | يُطْفِئُ الْجِهَازَ | 📴
+w cell phones | هَوَاتِفُ مَحْمُولَةٌ | 📱
+w litter | يَرْمِي الْقُمَامَةَ | 🚯
+qa You see a sign: No Shouting. What should you do? | Be quiet. | Shout. | Play with a ball.
+qa You see a sign: Do Not Litter. What should you do? | Put your trash in the bin. | Walk on the grass. | Switch on your phone.
+qg Please switch [off] all cell phones. | on, up
+qg Please keep off the [grass]. | phone, library
+t More signs | لَافِتَاتٌ أُخْرَى
+w entrance | مَدْخَلٌ | 🚪
+w exit | مَخْرَجٌ | svg:exit
+w police | الشُّرْطَةُ | 🚓
+w public library | الْمَكْتَبَةُ الْعَامَّةُ | 📚
+w stop | قِفْ | 🛑
+s It's usually red and white. It means don't go! | عَادَةً تَكُونُ حَمْرَاءَ وَبَيْضَاءَ. مَعْنَاهَا: لَا تَتَحَرَّكْ!
+qa It's red and white. It means don't go! What is it? | A stop sign. | An exit sign. | A library.
+qm exit | مَدْخَلٌ; شُرْطَةٌ
+qm entrance | مَخْرَجٌ; مَكْتَبَةٌ
+you You see a sign: No Balls. What does it mean? | Don't play with balls. | تَرَى لَافِتَةً عَلَيْهَا كُرَةٌ مَمْنُوعَةٌ. مَا مَعْنَاهَا؟ | (It means) Don't play (with) (a) ball/balls/football. / No balls. / You can't play ____.
+qk blue
+qk glue
+
+@lesson practice | Consonant Blends | حَرْفَانِ مَعًا بِسُرْعَةٍ | 58-59 | | 🧱
+> هُنَا نَسْمَعُ الْحَرْفَيْنِ كِلَيْهِمَا، لَكِنْ بِسُرْعَةٍ كَبِيرَةٍ، كَأَنَّهُمَا يَتَزَحْلَقَانِ مَعًا.
+> وَانْتَبِهْ! لَا تَضَعْ بَيْنَهُمَا حَرَكَةً. قُلْ ‹black› وَلَا تَقُلْ: بِلَاكْ.
+snd bl | نَسْمَعُ ‹/bl/›. | block black blue blanket
+snd br | نَسْمَعُ ‹/br/›. | brush brick bread brown
+w block | مُكَعَّبُ بِنَاءٍ | 🧱
+w blanket | بَطَّانِيَّةٌ | svg:blanket
+w brush | فُرْشَاةٌ | 🖌️
+w brick | طُوبَةٌ | 🧱
+w bread | خُبْزٌ | 🍞
+s A brown brush is on the blue blanket. | فُرْشَاةٌ بُنِّيَّةٌ فَوْقَ الْبَطَّانِيَّةِ الزَّرْقَاءِ.
+ql [bl]ue | br, pl
+ql [br]ead | bl, pr
+snd cl | نَسْمَعُ ‹/kl/›. | clock cloud clown clap
+snd cr | نَسْمَعُ ‹/kr/›. | crab crayon crocodile cry
+w clock | سَاعَةُ حَائِطٍ | 🕰️
+w cloud | سَحَابَةٌ | ☁️
+w clown | مُهَرِّجٌ | 🤡
+w clap | يُصَفِّقُ | 👏
+w crab | سَرَطَانُ الْبَحْرِ | 🦀
+w crayon | قَلَمُ تَلْوِينٍ | 🖍️
+w crocodile | تِمْسَاحٌ | 🐊
+w cry | يَبْكِي | 😢
+s The clown claps, and the crocodile cries. | الْمُهَرِّجُ يُصَفِّقُ، وَالتِّمْسَاحُ يَبْكِي!
+ql [cl]oud | cr, gl
+ql [cr]ab | cl, br
+snd pl | نَسْمَعُ ‹/pl/›. | plant planet plate play
+snd pr | نَسْمَعُ ‹/pr/›. | present prize propeller price
+w plant | نَبَاتٌ | 🌱
+w planet | كَوْكَبٌ | 🪐
+w plate | طَبَقٌ | 🍽️
+w play | يَلْعَبُ | ⚽
+w present | هَدِيَّةٌ | 🎁
+w prize | جَائِزَةٌ | 🏆
+w propeller | مِرْوَحَةُ الطَّائِرَةِ | svg:propeller
+w price | سِعْرٌ | 🏷️
+> حَرْفُ ‹#p› لَيْسَ فِي الْعَرَبِيَّةِ! ضَعْ يَدَكَ أَمَامَ فَمِكَ: يَخْرُجُ مَعَهُ هَوَاءٌ قَوِيٌّ، وَمَعَ ‹#b› لَا يَخْرُجُ.
+ql [pl]anet | pr, bl
+ql [pr]ize | pl, br
+snd fl | نَسْمَعُ ‹/fl/›. | flag
+snd fr | نَسْمَعُ ‹/fr/›. | frog
+snd gr | نَسْمَعُ ‹/gr/›. | green
+snd sn | نَسْمَعُ ‹/sn/›. | snake
+snd spr | ثَلَاثَةُ أَحْرُفٍ مَعًا: ‹/spr/›. | spring
+snd st | نَسْمَعُ ‹/st/›. | stop
+w flag | عَلَمٌ | 🚩
+w frog | ضِفْدَعٌ | 🐸
+w green | أَخْضَرُ | 💚
+w snake | ثُعْبَانٌ | 🐍
+w spring | الرَّبِيعُ | 🌷
+w stop | قِفْ | 🛑
+s Stop! A green frog and a snake! | قِفْ! ضِفْدَعٌ أَخْضَرُ وَثُعْبَانٌ!
+ql [sn]ake | st, sm
+ql [fr]og | fl, gr
+ql [spr]ing | st, pr
+qp planet | plate, plant
+qp crocodile | crab, clown
+qp flag | frog, blanket
+qk clock
+qk bread
+qk stop
+you Say it: a crab, a clock, a planet. | A crab, a clock, a planet. | سَرَطَانُ الْبَحْرِ، سَاعَةٌ، كَوْكَبٌ. | A crab (a) clock (a) planet.

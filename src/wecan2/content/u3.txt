@@ -1,0 +1,390 @@
+# Unit 3 · My School is Cool! · Student's Book pages 18-25, Phonics Practice 54-55, Workbook 87-94
+@unit 3 | My School is Cool! | مَدْرَسَتِي رَائِعَةٌ! | 🏫 | #2f7de1
+
+@lesson talk | Tell me about your school | حَدِّثْنِي عَنْ مَدْرَسَتِكَ | 18-19 | 87-88 | 🏫
+s [A] What's the name of your school? | مَا اسْمُ مَدْرَسَتِكَ؟
+s [B] Littlerock Elementary School. | مَدْرَسَةُ لِيتِلْ رُوكْ الِابْتِدَائِيَّةُ.
+s [B] Bedrock Elementary School. | مَدْرَسَةُ بِيدْرُوكْ الِابْتِدَائِيَّةُ. | كَلِمَةُ ‹elementary› مَعْنَاهَا ابْتِدَائِيٌّ.
+s [A] How many students are there in your school? | كَمْ عَدَدُ الطُّلَّابِ فِي مَدْرَسَتِكَ؟
+s [B] About 1,000. | نَحْوُ أَلْفِ طَالِبٍ. | كَلِمَةُ ‹about› هُنَا مَعْنَاهَا تَقْرِيبًا.
+s [B] About 500. | نَحْوُ خَمْسِمِئَةِ طَالِبٍ.
+s [B] I don't know. | لَا أَعْرِفُ.
+w students | طُلَّابٌ | 🧑‍🎓
+w elementary school | مَدْرَسَةٌ ابْتِدَائِيَّةٌ | 🏫
+qa How many students are there in your school? | About 500. | Every day. | It's yellow.
+qg How [many] students are there in your school? | much, old
+t School lunch, school bus | الْغَدَاءُ وَالْحَافِلَةُ وَالزِّيُّ
+w school lunch | غَدَاءُ الْمَدْرَسَةِ | 🍱
+w school bus | حَافِلَةُ الْمَدْرَسَةِ | 🚌
+w school uniform | الزِّيُّ الْمَدْرَسِيُّ | svg:uniform
+s [A] Do you have school lunch at your school? | هَلْ عِنْدَكُمْ غَدَاءٌ فِي الْمَدْرَسَةِ؟
+s [B] Yes, we do. Every day. | نَعَمْ، كُلَّ يَوْمٍ.
+s [B] No, we don't. We bring our own. | لَا، نُحْضِرُ طَعَامَنَا مَعَنَا. | كَلِمَةُ ‹our own› مَعْنَاهَا الْخَاصُّ بِنَا.
+s [A] Does your school have a school bus? | هَلْ لِمَدْرَسَتِكَ حَافِلَةٌ؟ | الْمَدْرَسَةُ شَيْءٌ وَاحِدٌ، لِذَلِكَ بَدَأَ السُّؤَالُ بِكَلِمَةِ ‹Does›.
+s [B] Yes, it does. It has a big yellow bus. | نَعَمْ، لَهَا حَافِلَةٌ صَفْرَاءُ كَبِيرَةٌ.
+s [B] No, it doesn't. | لَا، لَيْسَ لَهَا.
+s [A] Do you have a school uniform? | هَلْ عِنْدَكُمْ زِيٌّ مَدْرَسِيٌّ؟
+s [B] Yes, we do. | نَعَمْ.
+s [B] No, we don't. | لَا.
+> مَعَ ‹you› نَبْدَأُ السُّؤَالَ بِكَلِمَةِ ‹Do›، وَمَعَ الْمَدْرَسَةِ نَبْدَأُ بِكَلِمَةِ ‹Does›.
+qg [Does] your school have a school bus? | Do, Is
+qg [Do] you have a school uniform? | Does, Are
+qp school bus | school lunch, students
+qa Does your school have a school bus? | Yes, it does. | Yes, I am. | Yes, we are.
+t What time does your school start? | مَتَى تَبْدَأُ الْمَدْرَسَةُ؟
+s [A] What time does your school start? | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟
+tab ‹It starts at›
+r It starts at 7:00. | تَبْدَأُ السَّاعَةَ السَّابِعَةَ.
+r It starts at 7:30. | تَبْدَأُ السَّاعَةَ السَّابِعَةَ وَالنِّصْفَ.
+r It starts at 8:00. | تَبْدَأُ السَّاعَةَ الثَّامِنَةَ.
+r It starts at 8:30. | تَبْدَأُ السَّاعَةَ الثَّامِنَةَ وَالنِّصْفَ.
+end
+qa What time does your school start? | It starts at 7:00. | It is a bus. | About 500.
+you Do you have a school uniform? | Yes, we do. | هَلْ عِنْدَكُمْ زِيٌّ مَدْرَسِيٌّ؟ | Yes, we do. / No, we don't. / Yes, I do. / No, I don't.
+you What time does your school start? | It starts at 7:00. | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟ | (It starts) (at) ____ (o'clock).
+you Does your school have a school bus? | Yes, it does. | هَلْ لِمَدْرَسَتِكَ حَافِلَةٌ؟ | Yes, it does. / No, it doesn't.
+t Let me introduce my school | أُعَرِّفُكُمْ بِمَدْرَسَتِي
+w introduce | يُعَرِّفُ بِشَيْءٍ أَوْ بِشَخْصٍ | 🙋
+s Hi! Let me introduce my school. | مَرْحَبًا! دَعُونِي أُعَرِّفْكُمْ بِمَدْرَسَتِي.
+s The name of my school is Bedrock Elementary School. | اِسْمُ مَدْرَسَتِي مَدْرَسَةُ بِيدْرُوكْ الِابْتِدَائِيَّةُ.
+s There are about 500 students in my school. | فِي مَدْرَسَتِي نَحْوُ خَمْسِمِئَةِ طَالِبٍ.
+s We have school lunch at our school. | عِنْدَنَا غَدَاءٌ فِي مَدْرَسَتِنَا.
+s Our school has a school bus. | لِمَدْرَسَتِنَا حَافِلَةٌ.
+s We have a school uniform. | عِنْدَنَا زِيٌّ مَدْرَسِيٌّ.
+s Our school starts at 7:30. | تَبْدَأُ مَدْرَسَتُنَا السَّاعَةَ السَّابِعَةَ وَالنِّصْفَ.
+s Your school sounds cool! | تَبْدُو مَدْرَسَتُكَ رَائِعَةً! | الْفِعْلُ ‹sounds› يَعْنِي: هَكَذَا فَهِمْتُ مِمَّا سَمِعْتُ.
+s Wow! That's a lot of students! | يَا سَلَامُ! هَذَا عَدَدٌ كَبِيرٌ مِنَ الطُّلَّابِ! | الْكَلِمَاتُ ‹a lot of› مَعْنَاهَا الْكَثِيرُ مِنْ.
+qo Let me introduce my school.
+qg There [are] about 500 students in my school. | is, am
+you What's the name of your school? | It's a big school. | مَا اسْمُ مَدْرَسَتِكَ؟ | (The name of my school is) (It's) ____.
+t About my school | أَشْيَاءُ أُحِبُّهَا فِي مَدْرَسَتِي
+s Jasmine's school has a big yellow bus. | لِمَدْرَسَةِ يَاسَمِينَ حَافِلَةٌ صَفْرَاءُ كَبِيرَةٌ.
+> أَلْقَابُ الْكِبَارِ: ‹Mr.› لِلرَّجُلِ، وَنَقُولُ ‹Mrs.› لِلْمَرْأَةِ الْمُتَزَوِّجَةِ، وَنَقُولُ ‹Miss› لِغَيْرِ الْمُتَزَوِّجَةِ.
+s My English teacher is Mr. Ali. | مُعَلِّمُ اللُّغَةِ الْإِنْجِلِيزِيَّةِ هُوَ الْأُسْتَاذُ عَلِيٌّ.
+s The best place in our school is the library. | أَفْضَلُ مَكَانٍ فِي مَدْرَسَتِنَا هُوَ الْمَكْتَبَةُ.
+s My best friend at school is Omar. | أَفْضَلُ صَدِيقٍ لِي فِي الْمَدْرَسَةِ هُوَ عُمَرُ.
+s My favorite school subject is English. | مَادَّتِي الْمُفَضَّلَةُ هِيَ اللُّغَةُ الْإِنْجِلِيزِيَّةُ.
+w the library | الْمَكْتَبَةُ | 📚
+w the classroom | غُرْفَةُ الصَّفِّ | 🪑
+w the hall | الْقَاعَةُ | 🏛️
+w the school yard | سَاحَةُ الْمَدْرَسَةِ | ⛹️
+w favorite | مُفَضَّلٌ | ❤️
+qp the library | the school yard, school bus
+qt You wear a school uniform to school. | T | الزِّيُّ الْمَدْرَسِيُّ مَلَابِسُ، مِثْلُ: السُّتْرَةِ، وَالْبِنْطَالِ، أَوِ التَّنُّورَةِ.
+t Three hints | مَنْ أَنَا؟
+s It's a type of clothing. | إِنَّهُ نَوْعٌ مِنَ الْمَلَابِسِ.
+s You wear it to school. | تَلْبَسُهُ إِلَى الْمَدْرَسَةِ.
+s Parts of it are jackets, trousers, or skirts. | أَجْزَاؤُهُ سُتَرٌ، أَوْ بَنَاطِيلُ، أَوْ تَنَانِيرُ.
+qa What is it? You wear it to school. | A school uniform. | A school bus. | A library.
+s This is a person. He or she works in a school. | إِنَّهُ شَخْصٌ يَعْمَلُ فِي الْمَدْرَسَةِ.
+s He or she teaches students. | يُعَلِّمُ الطُّلَّابَ.
+qa Who is it? He or she teaches students. | A teacher. | A student. | A waiter.
+qk school
+
+@lesson grammar | This year and last year | هَذِهِ السَّنَةَ، وَالسَّنَةَ الْمَاضِيَةَ | 20-21 | 89-90 | 📅
+> حِينَ نَسْأَلُ عَنِ الْآنَ نَقُولُ ‹do› وَ‹are›. وَحِينَ نَسْأَلُ عَنِ السَّنَةِ الْمَاضِيَةِ نَقُولُ ‹did› وَ‹were›.
+tab مِنَ الْآنَ إِلَى الْمَاضِي
+r do, did | سُؤَالُ الْآنَ، وَسُؤَالُ الْمَاضِي
+r are, were | يَكُونُونَ، كَانُوا
+r like, liked | يُحِبُّ، أَحَبَّ
+r go, went | يَذْهَبُ، ذَهَبَ
+end
+w subject | مَادَّةٌ دِرَاسِيَّةٌ | 📚
+w grade | صَفٌّ دِرَاسِيٌّ | 🎒
+w most | أَكْثَرُ شَيْءٍ | 💯
+chant Which, Present and Past | قَصِيدَةُ: أَيُّ مَادَّةٍ؟ أَيُّ صَفٍّ؟
+l Which subject do you like most this year? | أَيَّ مَادَّةٍ تُحِبُّ أَكْثَرَ هَذِهِ السَّنَةَ؟
+l This year I like math. | هَذِهِ السَّنَةَ أُحِبُّ الرِّيَاضِيَّاتِ.
+l Which subject did you like most last year? | أَيَّ مَادَّةٍ أَحْبَبْتَ أَكْثَرَ السَّنَةَ الْمَاضِيَةَ؟
+l Last year I liked PE. | السَّنَةَ الْمَاضِيَةَ أَحْبَبْتُ التَّرْبِيَةَ الْبَدَنِيَّةَ.
+l Which grade are you in this year? | فِي أَيِّ صَفٍّ أَنْتَ هَذِهِ السَّنَةَ؟
+l This year I am in the 6th grade. | هَذِهِ السَّنَةَ أَنَا فِي الصَّفِّ السَّادِسِ.
+l Which grade were you in last year? | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟
+l Last year I was in the 5th grade. | السَّنَةَ الْمَاضِيَةَ كُنْتُ فِي الصَّفِّ الْخَامِسِ.
+l Which city do you live in? | فِي أَيِّ مَدِينَةٍ تَسْكُنُ؟
+l I live in Najran. | أَسْكُنُ فِي نَجْرَانَ.
+l Which city did you and your parents go to last year? | إِلَى أَيِّ مَدِينَةٍ ذَهَبْتَ أَنْتَ وَوَالِدَاكَ السَّنَةَ الْمَاضِيَةَ؟
+l Last year we went to Riyadh. | السَّنَةَ الْمَاضِيَةَ ذَهَبْنَا إِلَى الرِّيَاضِ.
+end
+> كَلِمَةُ ‹Which› مَعْنَاهَا أَيُّ. نَسْأَلُ بِهَا حِينَ نَخْتَارُ وَاحِدًا مِنْ عِدَّةِ أَشْيَاءَ.
+qg Which subject [did] you like most last year? | do, does
+qg Which grade [are] you in this year? | were, did
+qg Last year I [was] in the 5th grade. | am, were
+qa Which subject do you like most this year? | This year I like math. | Last year I liked PE. | I live in Najran.
+t School subjects | الْمَوَادُّ الدِّرَاسِيَّةُ
+w math | الرِّيَاضِيَّاتُ | ➕
+w science | الْعُلُومُ | 🔬
+w English | اللُّغَةُ الْإِنْجِلِيزِيَّةُ | 🔤
+w PE | التَّرْبِيَةُ الْبَدَنِيَّةُ | 🏃 | حَرْفَانِ مُخْتَصَرَانِ، نَقُولُهُمَا حَرْفًا حَرْفًا.
+w social studies | الدِّرَاسَاتُ الِاجْتِمَاعِيَّةُ | 🗺️
+w language | لُغَةٌ | 💬
+w art | الرَّسْمُ وَالْفَنُّ | 🎨
+w history | التَّارِيخُ | 🏛️
+qp science | art, math
+qp PE | history, English
+qm history | الْعُلُومُ; اللُّغَةُ
+qk art
+qk math
+t Which grade? | فِي أَيِّ صَفٍّ؟
+> لِتَرْتِيبِ الصُّفُوفِ لَا نَقُولُ وَاحِدًا وَاثْنَيْنِ، بَلْ نَقُولُ: الْأَوَّلُ، الثَّانِي، الثَّالِثُ.
+tab تَرْتِيبُ الصُّفُوفِ
+r first grade | الصَّفُّ الْأَوَّلُ
+r second grade | الصَّفُّ الثَّانِي
+r third grade | الصَّفُّ الثَّالِثُ
+r fourth grade | الصَّفُّ الرَّابِعُ
+r fifth grade | الصَّفُّ الْخَامِسُ
+r sixth grade | الصَّفُّ السَّادِسُ
+end
+> الثَّلَاثَةُ الْأُولَى تَحْفَظُهَا حِفْظًا، ثُمَّ مِنَ الرَّابِعِ نَسْمَعُ فِي آخِرِ الْكَلِمَةِ صَوْتَ ‹/th/›.
+s My sister is in the second grade this year. Last year she was in the first grade. | أُخْتِي فِي الصَّفِّ الثَّانِي هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَتْ فِي الصَّفِّ الْأَوَّلِ.
+s My brother is in the third grade this year. Last year he was in the second grade. | أَخِي فِي الصَّفِّ الثَّالِثِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَ فِي الصَّفِّ الثَّانِي.
+s Aisha is in the fourth grade this year. Last year she was in the third grade. | عَائِشَةُ فِي الصَّفِّ الرَّابِعِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَتْ فِي الصَّفِّ الثَّالِثِ.
+s Ali is in the fifth grade this year. Last year he was in the fourth grade. | عَلِيٌّ فِي الصَّفِّ الْخَامِسِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَ فِي الصَّفِّ الرَّابِعِ.
+s Amal is in the sixth grade this year. Last year she was in the fifth grade. | أَمَلُ فِي الصَّفِّ السَّادِسِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَتْ فِي الصَّفِّ الْخَامِسِ.
+qg Ali is in the fifth grade this year. Last year he was in the [fourth] grade. | sixth, five
+qg Aisha is in the fourth grade this year. Last year she [was] in the third grade. | is, were
+you Which grade are you in this year? | I am in the third grade. | فِي أَيِّ صَفٍّ أَنْتَ هَذِهِ السَّنَةَ؟ | (This year) I'm in the ____ (grade) (this year). / (This year) I'm in ____ (this year).
+you Which grade were you in last year? | I was in the second grade. | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟ | (Last year) I was in the ____ (grade) (last year). / (Last year) I was in ____ (last year).
+you Which subject do you like most? | I like science. | أَيَّ مَادَّةٍ تُحِبُّ أَكْثَرَ؟ | (This year) I like ____ (most).
+t This year, last year | تَغَيَّرَ الْحَالُ!
+s This year Amal likes art. Last year she liked math. | هَذِهِ السَّنَةَ أَمَلُ تُحِبُّ الرَّسْمَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّتِ الرِّيَاضِيَّاتِ.
+s This year Hashim likes science. Last year he liked history. | هَذِهِ السَّنَةَ هَاشِمٌ يُحِبُّ الْعُلُومَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّ التَّارِيخَ.
+s My favorite subjects are PE and Arabic. | مَادَّتَايَ الْمُفَضَّلَتَانِ هُمَا التَّرْبِيَةُ الْبَدَنِيَّةُ وَاللُّغَةُ الْعَرَبِيَّةُ.
+s Our family trip was great. | رِحْلَةُ عَائِلَتِنَا كَانَتْ رَائِعَةً.
+s What subject did you like most last year? | أَيَّ مَادَّةٍ أَحْبَبْتَ أَكْثَرَ السَّنَةَ الْمَاضِيَةَ؟
+w Arabic | اللُّغَةُ الْعَرَبِيَّةُ | 📖
+w French | اللُّغَةُ الْفَرَنْسِيَّةُ | 🇫🇷
+w family trip | رِحْلَةٌ عَائِلِيَّةٌ | 🚙
+qg This year Amal [likes] art. | liked, like
+qg Last year Hashim [liked] history. | likes, like
+s It's a subject. Sometimes you draw. | إِنَّهَا مَادَّةٌ دِرَاسِيَّةٌ. أَحْيَانًا تَرْسُمُ فِيهَا.
+s Sometimes you use colored pens or crayons. | أَحْيَانًا تَسْتَعْمِلُ أَقْلَامًا مُلَوَّنَةً أَوْ أَلْوَانَ الشَّمْعِ.
+qa It's a subject. You draw and use crayons. What is it? | Art. | Math. | PE.
+s It's the name of a month. It's before October and after August. | إِنَّهُ اسْمُ شَهْرٍ. يَأْتِي قَبْلَ أُكْتُوبَرَ وَبَعْدَ أَغُسْطُسَ.
+s It's the ninth month of the year. | إِنَّهُ الشَّهْرُ التَّاسِعُ فِي السَّنَةِ.
+qa It's the ninth month of the year. What is it? | September. | October. | August.
+w before | قَبْلَ | ⏪
+w after | بَعْدَ | ⏩
+qo This year I like math.
+
+@lesson rhythm | Rana Had a Little Lamb | رَنَا وَحَمَلُهَا الصَّغِيرُ | 22-23 | 91-92 | 🐑
+w lamb | حَمَلٌ، صَغِيرُ الْخَرُوفِ | 🐑 | حَرْفُ ‹#b› فِي آخِرِهَا سَاكِتٌ. نَكْتُبُهُ وَلَا نَقُولُهُ.
+w fleece | صُوفُ الْخَرُوفِ | svg:fleece
+w white as snow | أَبْيَضُ كَالثَّلْجِ | ❄️
+w everywhere | فِي كُلِّ مَكَانٍ | 🗺️
+w follow | يَتْبَعُ | 👣
+w against the rules | مُخَالِفٌ لِلْقَوَانِينِ | 🚫
+chant Rana Had a Little Lamb | قَصِيدَةُ: كَانَ لِرَنَا حَمَلٌ صَغِيرٌ
+l Rana had a little lamb. | كَانَ لِرَنَا حَمَلٌ صَغِيرٌ.
+l Its fleece was white as snow. | صُوفُهُ أَبْيَضُ كَالثَّلْجِ.
+l Everywhere that Rana went, | وَحَيْثُمَا ذَهَبَتْ رَنَا،
+l The lamb was sure to go. | كَانَ الْحَمَلُ يَذْهَبُ مَعَهَا.
+l It followed her to school one day, | تَبِعَهَا إِلَى الْمَدْرَسَةِ يَوْمًا،
+l Which was against the rules. | وَهَذَا مُخَالِفٌ لِلْقَوَانِينِ.
+l It made the children laugh and play, | فَضَحِكَ الْأَطْفَالُ وَلَعِبُوا،
+l To see a lamb at school. | حِينَ رَأَوْا حَمَلًا فِي الْمَدْرَسَةِ.
+end
+> اللَّافِتَةُ عَلَى بَابِ الْمَدْرَسَةِ تَقُولُ: ‹No lambs!› أَيْ: مَمْنُوعٌ دُخُولُ الْحِمْلَانِ!
+qa What color was the lamb? | White as snow. | Brown. | Yellow as the sun.
+qa Where did the lamb go one day? | To school. | To the grocer's. | To an adventure park.
+qg Its fleece was [white] as snow. | green, black
+qg It [followed] her to school one day. | follows, follow
+qt Lambs can go to school every day. | F | كَانَ هَذَا مُخَالِفًا لِقَوَانِينِ الْمَدْرَسَةِ.
+act The lamb was sure to go. | اِمْشِ خَلْفَ أَحَدِ أَفْرَادِ عَائِلَتِكَ مِثْلَ الْحَمَلِ! | 🐑
+t Now, every day | نَحْكِيهَا كَأَنَّهَا الْآنَ
+tab مِنَ الْمَاضِي إِلَى الْآنَ
+r had, has | كَانَ عِنْدَهُ، عِنْدَهُ
+r was, is | كَانَ، يَكُونُ
+r went, goes | ذَهَبَ، يَذْهَبُ
+r followed, follows | تَبِعَ، يَتْبَعُ
+r made, makes | جَعَلَ، يَجْعَلُ
+end
+s Rana has a little lamb. Its fleece is white as snow. | لِرَنَا حَمَلٌ صَغِيرٌ. صُوفُهُ أَبْيَضُ كَالثَّلْجِ.
+s Everywhere that Rana goes, the lamb is sure to go. | حَيْثُمَا تَذْهَبُ رَنَا، يَذْهَبُ الْحَمَلُ مَعَهَا.
+s It follows her to school. | إِنَّهُ يَتْبَعُهَا إِلَى الْمَدْرَسَةِ.
+qg Rana [has] a little lamb now. | had, have
+qg It [makes] the children laugh every day. | made, make
+s It's an animal. It's the mother of a lamb. | إِنَّهُ حَيَوَانٌ. إِنَّهَا أُمُّ الْحَمَلِ.
+s It gives us wool. | يُعْطِينَا الصُّوفَ.
+w wool | صُوفٌ | 🧶
+qa It gives us wool. What is it? | A sheep. | A cow. | An octopus.
+t Our English Class Rules | قَوَانِينُ حِصَّةِ الْإِنْجِلِيزِيَّةِ
+> الْقَانُونُ يَبْدَأُ بِالْفِعْلِ مُبَاشَرَةً. وَإِذَا كَانَ مَمْنُوعًا، يَبْدَأُ بِكَلِمَةِ ‹Don't›.
+w rules | قَوَانِينُ | 📋
+s Don't shout; speak clearly. | لَا تَصْرُخْ، تَكَلَّمْ بِوُضُوحٍ.
+s Listen to the teacher. | اِسْتَمِعْ إِلَى الْمُعَلِّمِ.
+s Stand up when you present. | قِفْ حِينَ تَعْرِضُ عَمَلَكَ. | الْفِعْلُ ‹present› هُنَا يَعْنِي: يَعْرِضُ أَمَامَ النَّاسِ.
+s Ask for help when you have a problem. | اُطْلُبِ الْمُسَاعَدَةَ حِينَ تَكُونُ عِنْدَكَ مُشْكِلَةٌ.
+s Don't forget to do your homework. | لَا تَنْسَ أَنْ تَحُلَّ وَاجِبَكَ.
+s Use your CD when you study English. | اِسْتَعْمِلْ قُرْصَكَ الصَّوْتِيَّ حِينَ تَدْرُسُ الْإِنْجِلِيزِيَّةَ.
+s Don't make too much noise when you play games. | لَا تُصْدِرْ ضَجِيجًا كَثِيرًا حِينَ تَلْعَبُ.
+s Speak English in class! | تَكَلَّمْ بِالْإِنْجِلِيزِيَّةِ فِي الصَّفِّ!
+w shout | يَصْرُخُ | 🗣️
+w clearly | بِوُضُوحٍ | 🔊
+w homework | وَاجِبٌ مَنْزِلِيٌّ | 📝
+w problem | مُشْكِلَةٌ | 🧩
+w noise | ضَجِيجٌ | 📢
+w forget | يَنْسَى | 🤦
+qg [Don't] shout; speak clearly. | Do, Not
+qg [Stand] up when you present. | Stands, Standing
+qa You have a problem. What do you do? | Ask for help. | Shout. | Forget your homework.
+qo Listen to the teacher.
+qo Don't forget to do your homework.
+qp homework | noise, rules
+s Can I see your pictures? Very nice! | هَلْ أَسْتَطِيعُ أَنْ أَرَى صُوَرَكَ؟ جَمِيلَةٌ جِدًّا!
+s Remember to clean your room. | تَذَكَّرْ أَنْ تُنَظِّفَ غُرْفَتَكَ.
+w poster | مُلْصَقٌ | 🪧
+you Tell me one class rule. | Listen to the teacher. | قُلْ لِي قَانُونًا مِنْ قَوَانِينِ الصَّفِّ. | Listen (to) (the) teacher. / Don't ____. / Stand up (when you present). / Speak ____. / Ask for help.
+s It's an animal. It lives in the sea. It has eight legs. | إِنَّهُ حَيَوَانٌ يَعِيشُ فِي الْبَحْرِ، وَلَهُ ثَمَانِي أَرْجُلٍ.
+w octopus | أُخْطُبُوطٌ | 🐙
+qa It lives in the sea. It has eight legs. What is it? | An octopus. | A sheep. | A frog.
+qk lamb
+
+@lesson phonics | Phonics: sc, sk, sq | الْأَصْوَاتُ: ‹#sc› ‹#sk› ‹#sq› | 24-25 | 93-94 | 🧣
+> حَرْفَانِ فِي أَوَّلِ الْكَلِمَةِ نَقُولُهُمَا بِسُرْعَةٍ، كَأَنَّهُمَا صَوْتٌ وَاحِدٌ. لَا تَضَعْ أَلِفًا قَبْلَهُمَا!
+snd sc | نَسْمَعُ السِّينَ، ثُمَّ الْكَافَ: ‹/sk/›. | scarf scary scan
+snd sk | الْكِتَابَةُ مُخْتَلِفَةٌ، وَالصَّوْتُ نَفْسُهُ: ‹/sk/›. | sky skate skirt
+snd sq | وَهُنَا نُضِيفُ صَوْتَ الْوَاوِ بَعْدَهُمَا: ‹/skw/›. | square squeeze squid
+w scarf | وِشَاحٌ | 🧣
+w scary | مُخِيفٌ | 😱
+w scan | يَمْسَحُ بِالْمَاسِحِ الضَّوْئِيِّ | svg:scan
+w sky | سَمَاءٌ | 🌤️
+w skate | يَتَزَلَّجُ | ⛸️
+w skirt | تَنُّورَةٌ | svg:skirt
+w skateboard | لَوْحُ تَزَلُّجٍ بِعَجَلَاتٍ | 🛹
+w square | مُرَبَّعٌ | 🟥
+w squeeze | يَعْصِرُ | svg:squeeze
+w squid | حَبَّارٌ | 🦑
+ql [sc]arf | sk, sq
+ql [sk]ate | sc, sq
+ql [sq]uare | sc, sk
+ql [sq]uid | sk, sc
+ql [sk]y | sc, sq
+qp squid | scarf, skirt
+qp skate | sky, scan
+t What are they doing? | مَاذَا يَفْعَلُونَ؟
+s He's squeezing oranges. He's making orange juice. | إِنَّهُ يَعْصِرُ الْبُرْتُقَالَ، وَيَصْنَعُ عَصِيرَ الْبُرْتُقَالِ.
+s He's sky diving. It's a dangerous sport. | إِنَّهُ يَقْفِزُ مِنَ الطَّائِرَةِ بِالْمِظَلَّةِ. إِنَّهَا رِيَاضَةٌ خَطِيرَةٌ.
+s He likes the sea. He's scuba diving. | يُحِبُّ الْبَحْرَ. إِنَّهُ يَغُوصُ تَحْتَ الْمَاءِ.
+w sky diving | الْقَفْزُ بِالْمِظَلَّةِ | 🪂
+w scuba diving | الْغَوْصُ تَحْتَ الْمَاءِ | 🤿
+w dangerous | خَطِيرٌ | ⚠️
+s If you want to make fresh orange juice, squeeze some oranges. | إِذَا أَرَدْتَ عَصِيرَ بُرْتُقَالٍ طَازَجًا، فَاعْصِرْ بَعْضَ الْبُرْتُقَالِ. | كَلِمَةُ ‹if› مَعْنَاهَا إِذَا.
+s Your scarf is too long. You are going to step on it and fall. | وِشَاحُكَ طَوِيلٌ جِدًّا. سَتَدُوسُ عَلَيْهِ وَتَقَعُ.
+s Sharks are very scary. I never want to see a real one. | أَسْمَاكُ الْقِرْشِ مُخِيفَةٌ جِدًّا. لَا أُرِيدُ أَبَدًا أَنْ أَرَى وَاحِدَةً حَقِيقِيَّةً.
+qg He's [squeezing] oranges. | skating, scanning
+qg Your scarf is too [long]. | square, scary
+qa He likes the sea. What is he doing? | He's scuba diving. | He's sky diving. | He's squeezing oranges.
+adv What is learned in youth is carved in stone. | الْعِلْمُ فِي الصِّغَرِ كَالنَّقْشِ عَلَى الْحَجَرِ. | مَا تَتَعَلَّمُهُ وَأَنْتَ صَغِيرٌ يَبْقَى مَعَكَ طُولَ عُمْرِكَ، كَالْكِتَابَةِ الْمَحْفُورَةِ عَلَى الصَّخْرِ.
+w youth | الصِّغَرُ وَالشَّبَابُ | 🧒
+w carved | مَنْقُوشٌ | svg:carved
+w stone | حَجَرٌ | 🪨
+t My school is really cool! | مَدْرَسَتِي رَائِعَةٌ حَقًّا!
+s I live in a small town. | أَسْكُنُ فِي بَلْدَةٍ صَغِيرَةٍ.
+s I have a lot of friends and we all go to the same school. | عِنْدِي أَصْدِقَاءُ كَثِيرُونَ، وَكُلُّنَا نَذْهَبُ إِلَى الْمَدْرَسَةِ نَفْسِهَا.
+s Our school is really cool! | مَدْرَسَتُنَا رَائِعَةٌ حَقًّا!
+s There are about 20 classrooms, a library, a big yard, and an art workshop. | فِيهَا نَحْوُ عِشْرِينَ غُرْفَةَ صَفٍّ، وَمَكْتَبَةٌ، وَسَاحَةٌ كَبِيرَةٌ، وَوَرْشَةُ رَسْمٍ.
+s The principal's office and the teachers' lounge are on the ground floor. | مَكْتَبُ الْمُدِيرِ وَاسْتِرَاحَةُ الْمُعَلِّمِينَ فِي الطَّابِقِ الْأَرْضِيِّ.
+s There are smart classrooms in our school with computers, projectors, and interactive boards! | فِي مَدْرَسَتِنَا فُصُولٌ ذَكِيَّةٌ، فِيهَا حَوَاسِيبُ، وَأَجْهِزَةُ عَرْضٍ، وَسَبُّورَاتٌ تَفَاعُلِيَّةٌ!
+s We really like using our smart classroom. | نُحِبُّ كَثِيرًا أَنْ نَسْتَعْمِلَ فَصْلَنَا الذَّكِيَّ.
+w town | بَلْدَةٌ | 🏘️
+w art workshop | وَرْشَةُ رَسْمٍ | 🎨
+w principal | مُدِيرُ الْمَدْرَسَةِ | 👨‍💼
+w teachers' lounge | اِسْتِرَاحَةُ الْمُعَلِّمِينَ | 🛋️
+w ground floor | الطَّابِقُ الْأَرْضِيُّ | 🏢
+w projector | جِهَازُ الْعَرْضِ | 📽️
+w interactive board | سَبُّورَةٌ تَفَاعُلِيَّةٌ | svg:board | نَلْمَسُهَا، فَتَتَفَاعَلُ مَعَنَا مِثْلَ الْجِهَازِ اللَّوْحِيِّ.
+qp projector | principal, town
+qa Where is the principal's office? | On the ground floor. | In the library. | In the sky.
+qa What is there in a smart classroom? | Computers and projectors. | Sharks and squid. | Beds.
+qg There [are] about 20 classrooms in our school. | is, am
+qo I live in a small town.
+t Questions about your school | أَسْئِلَةٌ عَنْ مَدْرَسَتِكَ
+s Where is it? | أَيْنَ تَقَعُ؟
+s Are there many classrooms in your school? | هَلْ فِي مَدْرَسَتِكَ فُصُولٌ كَثِيرَةٌ؟
+s How many students are in your class? | كَمْ طَالِبًا فِي صَفِّكَ؟
+s Is there a library? Are there library rules? | هَلْ فِيهَا مَكْتَبَةٌ؟ وَهَلْ لِلْمَكْتَبَةِ قَوَانِينُ؟
+s Is there a large school yard? What do you do in the yard? | هَلْ فِيهَا سَاحَةٌ كَبِيرَةٌ؟ وَمَاذَا تَفْعَلُ فِي السَّاحَةِ؟
+you Is there a library in your school? | Yes, there is. | هَلْ فِي مَدْرَسَتِكَ مَكْتَبَةٌ؟ | Yes, there is. / No, there isn't.
+you How many students are in your class? | There are 30 students. | كَمْ طَالِبًا فِي صَفِّكَ؟ | (There are) (about) ____ (students) (in my class).
+s It's an animal. It's big. It gives us milk. | إِنَّهُ حَيَوَانٌ كَبِيرٌ، يُعْطِينَا الْحَلِيبَ.
+qa It's big. It gives us milk. What is it? | A cow. | A squid. | A lamb.
+s It's a room. There are many books. You go there to read or study. | إِنَّهَا غُرْفَةٌ فِيهَا كُتُبٌ كَثِيرَةٌ. تَذْهَبُ إِلَيْهَا لِتَقْرَأَ أَوْ تَدْرُسَ.
+qa There are many books in this room. What is it? | A library. | An elevator. | A kitchen.
+qk sky
+qk skate
+
+@lesson practice | Vowel teams and r | فِرَقُ الْحُرُوفِ، وَحَرْفُ ‹#r› الْقَوِيُّ | 54-55 | | 🌙
+> هُنَا حَرْفَانِ يَجْتَمِعَانِ، فَيَصْنَعَانِ صَوْتًا جَدِيدًا، لَيْسَ اسْمَ الْأَوَّلِ وَلَا اسْمَ الثَّانِي.
+snd ou | صَوْتُ مَنْ يَتَأَلَّمُ: ‹/ow/›! | house mouse
+snd ow | وَهُنَا الصَّوْتُ نَفْسُهُ: ‹/ow/›. | cow brown
+w house | بَيْتٌ | 🏠
+w mouse | فَأْرٌ | 🐭
+w cow | بَقَرَةٌ | 🐄
+w brown | بُنِّيٌّ | 🟤
+s A brown mouse is in the cow's house. | فَأْرٌ بُنِّيٌّ فِي بَيْتِ الْبَقَرَةِ.
+ql h[ou]se | ow, oa
+ql c[ow] | ou, oo
+snd oo | صَوْتٌ قَصِيرٌ سَرِيعٌ: ‹/uh/›. | book cook
+snd oo | وَلِلْحَرْفَيْنِ نَفْسِهِمَا صَوْتٌ طَوِيلٌ: ‹/oo/›. | moon spoon
+w book | كِتَابٌ | 📕
+w cook | طَبَّاخٌ، يَطْبُخُ | 👨‍🍳
+w moon | قَمَرٌ | 🌙
+w spoon | مِلْعَقَةٌ | 🥄
+s The cook has a book. The moon has a spoon! | الطَّبَّاخُ مَعَهُ كِتَابٌ، وَالْقَمَرُ مَعَهُ مِلْعَقَةٌ!
+ql m[oo]n | ou, ow
+ql b[oo]k | ou, u
+snd au | نَفْتَحُ الْفَمَ، وَنُدِيرُ الشَّفَتَيْنِ: ‹/aw/›. | August autumn
+snd aw | وَهُنَا الصَّوْتُ نَفْسُهُ: ‹/aw/›. | straw strawberry
+w August | شَهْرُ أَغُسْطُسَ | 🗓️
+w autumn | الْخَرِيفُ | 🍂 | حَرْفُ ‹#n› فِي آخِرِهَا سَاكِتٌ.
+w straw | شَفَّاطَةٌ، قَشٌّ | 🥤
+w strawberry | فَرَاوِلَةٌ | 🍓
+ql str[aw] | au, ow
+snd oi | نَسْمَعُ ‹/oy/› فِي وَسَطِ الْكَلِمَةِ. | coin point
+snd oy | وَنَسْمَعُ ‹/oy/› فِي آخِرِ الْكَلِمَةِ. | boy toy
+w coin | قِطْعَةُ نُقُودٍ | 🪙
+w point | يُشِيرُ | 👉
+w boy | وَلَدٌ | 👦
+w toy | لُعْبَةٌ | 🧸
+s The boy has a toy and a coin. | الْوَلَدُ مَعَهُ لُعْبَةٌ وَقِطْعَةُ نُقُودٍ.
+ql c[oi]n | oy, ou
+ql b[oy] | oi, ow
+> وَالْآنَ حَرْفُ ‹#r›. إِنَّهُ قَوِيٌّ: إِذَا جَاءَ بَعْدَ حَرْفِ عِلَّةٍ، غَيَّرَ صَوْتَهُ!
+snd ar | نَسْمَعُ ‹/ar/›، وَالْفَمُ مَفْتُوحٌ. | park farm
+snd or | نَسْمَعُ ‹/or/›، وَالْفَمُ مُسْتَدِيرٌ. | horse corn
+snd ur | نَسْمَعُ ‹/er/›، وَاللِّسَانُ إِلَى الْخَلْفِ. | turtle purple nurse
+snd ir | وَهُنَا الصَّوْتُ نَفْسُهُ: ‹/er/›. | bird shirt circle
+w park | حَدِيقَةٌ عَامَّةٌ | 🏞️
+w farm | مَزْرَعَةٌ | 🚜
+w horse | حِصَانٌ | 🐎
+w corn | ذُرَةٌ | 🌽
+w turtle | سُلَحْفَاةٌ | 🐢
+w purple | بَنَفْسَجِيٌّ | 💜
+w nurse | مُمَرِّضَةٌ | 👩‍⚕️
+w bird | طَائِرٌ | 🐦
+w shirt | قَمِيصٌ | 👕
+w circle | دَائِرَةٌ | ⭕
+s A purple bird and a turtle are in a circle. | طَائِرٌ بَنَفْسَجِيٌّ وَسُلَحْفَاةٌ فِي دَائِرَةٍ.
+ql f[ar]m | or, ur
+ql c[or]n | ar, ir
+ql b[ir]d | ur, ar
+ql t[ur]tle | ir, or
+snd or | فِي آخِرِ ‹doctor› نَقُولُهَا خَفِيفَةً: ‹/er/›. | doctor
+snd wor | وَبَعْدَ حَرْفِ ‹#w› نَسْمَعُ أَيْضًا ‹/er/›. | work world
+snd er | وَفِي آخِرِ الْكَلِمَةِ نَسْمَعُ ‹/er/› خَفِيفَةً. | teacher hamster
+w doctor | طَبِيبٌ | 👨‍⚕️
+w work | يَعْمَلُ | 💼
+w world | الْعَالَمُ | 🌍
+w teacher | مُعَلِّمٌ | 🧑‍🏫
+w hamster | هَامِسْتَرْ | 🐹
+s The doctor and the teacher work hard. | الطَّبِيبُ وَالْمُعَلِّمُ يَعْمَلَانِ بِجِدٍّ.
+ql doct[or] | er, ar
+ql teach[er] | or, ir
+qp mouse | cow, house
+qp turtle | horse, bird
+qp hamster | nurse, corn
+qk moon
+qk bird
+qk farm
+you Say it: a bird, a turtle, a nurse. | A bird, a turtle, a nurse. | طَائِرٌ، سُلَحْفَاةٌ، مُمَرِّضَةٌ. | A bird (a) turtle (a) nurse.

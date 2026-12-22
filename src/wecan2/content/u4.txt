@@ -1,0 +1,367 @@
+# Unit 4 · A Healthy Life · Student's Book pages 26-33, Phonics Practice 56-57, Workbook 95-102
+@unit 4 | A Healthy Life | حَيَاةٌ صِحِّيَّةٌ | 🥦 | #2e9e4f
+
+@lesson talk | Should and shouldn't | مَا يَنْبَغِي، وَمَا لَا يَنْبَغِي | 26-27 | 95-96 | 🥦
+> كَلِمَةُ ‹should› نَصِيحَةٌ، وَمَعْنَاهَا: يَنْبَغِي أَنْ. وَكَلِمَةُ ‹shouldn't› مَعْنَاهَا: لَا يَنْبَغِي أَنْ.
+> حَرْفُ ‹#l› فِي كَلِمَةِ ‹should› سَاكِتٌ. نَكْتُبُهُ وَلَا نَقُولُهُ.
+s What should you do to live a healthy life? | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتَعِيشَ حَيَاةً صِحِّيَّةً؟
+w healthy | صِحِّيٌّ | 🥦
+t Good things I should do | أَشْيَاءُ يَنْبَغِي أَنْ أَفْعَلَهَا
+s I should get up early. | يَنْبَغِي أَنْ أَسْتَيْقِظَ مُبَكِّرًا.
+s I should drink a lot of water. | يَنْبَغِي أَنْ أَشْرَبَ الْكَثِيرَ مِنَ الْمَاءِ.
+s I should eat three meals a day. | يَنْبَغِي أَنْ آكُلَ ثَلَاثَ وَجَبَاتٍ فِي الْيَوْمِ.
+s I should brush my teeth well. | يَنْبَغِي أَنْ أُنَظِّفَ أَسْنَانِي جَيِّدًا.
+s I should do some exercise. | يَنْبَغِي أَنْ أُمَارِسَ الرِّيَاضَةَ.
+s I should go to bed early. | يَنْبَغِي أَنْ أَنَامَ مُبَكِّرًا.
+w get up | يَسْتَيْقِظُ | 🌄
+w early | مُبَكِّرًا | 🐓
+w water | مَاءٌ | 💧
+w meals | وَجَبَاتٌ | 🍱
+w brush my teeth | أُنَظِّفُ أَسْنَانِي بِالْفُرْشَاةِ | 🪥
+w exercise | تَمَارِينُ رِيَاضِيَّةٌ | 🏋️
+w go to bed | يَذْهَبُ إِلَى النَّوْمِ | 🛏️
+act I should brush my teeth well. | تَخَيَّلْ أَنَّ فِي يَدِكَ فُرْشَاةً، وَنَظِّفْ أَسْنَانَكَ! | 🪥
+act I should do some exercise. | اِقْفِزْ خَمْسَ قَفَزَاتٍ! | 🏋️
+qg I should [drink] a lot of water. | drinks, drank
+qp exercise | water, go to bed
+qo I should get up early.
+t Bad things I shouldn't do | أَشْيَاءُ لَا يَنْبَغِي أَنْ أَفْعَلَهَا
+s I shouldn't eat too much junk food. | لَا يَنْبَغِي أَنْ آكُلَ الْكَثِيرَ مِنَ الْوَجَبَاتِ السَّرِيعَةِ. | الْكَلِمَةُ ‹junk› مَعْنَاهَا خُرْدَةٌ، فَهُوَ طَعَامٌ لَا يُفِيدُ الْجِسْمَ.
+s I shouldn't drink too much soda. | لَا يَنْبَغِي أَنْ أَشْرَبَ الْكَثِيرَ مِنَ الْمَشْرُوبَاتِ الْغَازِيَّةِ.
+s I shouldn't watch too much TV. | لَا يَنْبَغِي أَنْ أُشَاهِدَ التِّلْفَازَ كَثِيرًا.
+s I shouldn't stay up late. | لَا يَنْبَغِي أَنْ أَسْهَرَ.
+s I shouldn't play too many computer games. | لَا يَنْبَغِي أَنْ أُكْثِرَ مِنْ أَلْعَابِ الْحَاسُوبِ.
+s I shouldn't skip breakfast. | لَا يَنْبَغِي أَنْ أَتْرُكَ وَجْبَةَ الْفَطُورِ.
+w junk food | طَعَامٌ غَيْرُ صِحِّيٍّ | 🍟
+w soda | مَشْرُوبٌ غَازِيٌّ | 🥤
+w stay up late | يَسْهَرُ | 🌙
+w skip | يَتْرُكُ، يَتَخَطَّى | ⏭️
+> كَلِمَةُ ‹too› قَبْلَ ‹much› أَوْ ‹many› تَعْنِي: أَكْثَرَ مِمَّا يَنْبَغِي. مَعَ مَا نَعُدُّهُ نَقُولُ ‹too many›، وَمَعَ مَا لَا نَعُدُّهُ نَقُولُ ‹too much›.
+qg I shouldn't play too [many] computer games. | much, more
+qg I shouldn't drink too [much] soda. | many, more
+qg I [shouldn't] skip breakfast. | should, can
+qt You should stay up late every night. | F | النَّوْمُ الْمُبَكِّرُ يُرِيحُ جِسْمَكَ وَيُقَوِّي عَقْلَكَ.
+qt You should drink a lot of water. | T | جِسْمُكَ يَحْتَاجُ إِلَى الْمَاءِ طُولَ الْيَوْمِ.
+qa What should you do to live a healthy life? | I should do some exercise. | I should eat junk food. | I should stay up late.
+you What should you do to live a healthy life? | I should get up early. | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتَعِيشَ حَيَاةً صِحِّيَّةً؟ | I should ____. / I shouldn't ____.
+t Healthy Life Test | اِخْتَبِرْ حَيَاتَكَ
+tab كَمْ مَرَّةً تَفْعَلُهَا؟
+r I always do. | أَفْعَلُهَا دَائِمًا: عَشْرُ نِقَاطٍ
+r I usually do. | أَفْعَلُهَا عَادَةً: ثَمَانِي نِقَاطٍ
+r I sometimes do. | أَفْعَلُهَا أَحْيَانًا: خَمْسُ نِقَاطٍ
+r I usually don't. | لَا أَفْعَلُهَا عَادَةً: نُقْطَتَانِ
+r I never do. | لَا أَفْعَلُهَا أَبَدًا: صِفْرٌ
+end
+s I get up early. | أَسْتَيْقِظُ مُبَكِّرًا.
+s I eat breakfast. | آكُلُ الْفَطُورَ.
+s I go to bed early. | أَنَامُ مُبَكِّرًا.
+s I brush my teeth. | أُنَظِّفُ أَسْنَانِي.
+s I play with my friends. | أَلْعَبُ مَعَ أَصْدِقَائِي.
+s I play outside. | أَلْعَبُ فِي الْخَارِجِ.
+s I take a bath or shower. | أَسْتَحِمُّ. | الْأُولَى ‹bath› حَوْضُ الِاسْتِحْمَامِ، وَالثَّانِيَةُ ‹shower› الدُّشُّ.
+s I live a very healthy life. | أَعِيشُ حَيَاةً صِحِّيَّةً جِدًّا.
+s I live a so-so healthy life. | حَيَاتِي صِحِّيَّةٌ بَعْضَ الشَّيْءِ. | الْكَلِمَةُ ‹so-so› تَعْنِي: لَا مُمْتَازٌ وَلَا سَيِّئٌ.
+s I don't think I live a healthy life. | لَا أَظُنُّ أَنَّنِي أَعِيشُ حَيَاةً صِحِّيَّةً.
+w always | دَائِمًا | 🔁
+w usually | عَادَةً | 🔄
+w sometimes | أَحْيَانًا | 🌗
+w never | أَبَدًا | 🙅
+qm usually | أَبَدًا; أَحْيَانًا
+qm never | دَائِمًا; عَادَةً
+you Do you get up early? | I usually do. | هَلْ تَسْتَيْقِظُ مُبَكِّرًا؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't.
+you Do you brush your teeth? | I always do. | هَلْ تُنَظِّفُ أَسْنَانَكَ؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't.
+t My healthy life | أَتَكَلَّمُ عَنْ حَيَاتِي
+s Let me tell you about my healthy life. | دَعُونِي أُحَدِّثْكُمْ عَنْ حَيَاتِي الصِّحِّيَّةِ.
+s I got 58 points. | حَصَلْتُ عَلَى ثَمَانٍ وَخَمْسِينَ نُقْطَةً.
+s From now on, I should drink a lot of water. | مِنَ الْآنَ فَصَاعِدًا، يَنْبَغِي أَنْ أَشْرَبَ الْكَثِيرَ مِنَ الْمَاءِ. | الْكَلِمَاتُ ‹From now on› تَعْنِي: ابْتِدَاءً مِنَ الْآنَ.
+s And I shouldn't stay up late. | وَلَا يَنْبَغِي أَنْ أَسْهَرَ.
+s That's all. | هَذَا كُلُّ شَيْءٍ.
+s You shouldn't drink too much of it. It tastes sweet, like candy. | لَا يَنْبَغِي أَنْ تُكْثِرَ مِنْهُ. طَعْمُهُ حُلْوٌ مِثْلَ الْحَلْوَى.
+s It usually has bubbles in it. | عَادَةً تَكُونُ فِيهِ فَقَاقِيعُ.
+qa It tastes sweet. It has bubbles in it. What is it? | Soda. | Water. | An egg.
+s You sometimes eat it in the morning. You use it in cakes and other dishes. | أَحْيَانًا تَأْكُلُهُ فِي الصَّبَاحِ، وَتَسْتَعْمِلُهُ فِي الْكَعْكِ وَأَطْبَاقٍ أُخْرَى.
+s It's hard on the outside but it breaks easily. | إِنَّهُ صُلْبٌ مِنَ الْخَارِجِ، لَكِنَّهُ يَنْكَسِرُ بِسُهُولَةٍ.
+qa It's hard on the outside but it breaks easily. What is it? | An egg. | A meal. | A tooth.
+w candy | حَلْوَى | 🍬
+w sweet | حُلْوٌ | 🍭
+w hard | صُلْبٌ | 🪨
+qk water
+
+@lesson grammar | Did you ...? | هَلْ فَعَلْتَ هَذَا الصَّبَاحَ؟ | 28-29 | 97-98 | ❓
+> فِي السُّؤَالِ عَنِ الْمَاضِي نَبْدَأُ بِكَلِمَةِ ‹Did›، وَيَرْجِعُ الْفِعْلُ إِلَى أَصْلِهِ.
+> لِمَاذَا؟ لِأَنَّ ‹Did› أَخَذَتِ الْمَاضِيَ كُلَّهُ، فَلَمْ يَبْقَ لِلْفِعْلِ شَيْءٌ مِنْهُ!
+chant Past Tense Questions and Answers | قَصِيدَةُ: أَسْئِلَةُ الصَّبَاحِ
+l Did you get up early this morning? | هَلِ اسْتَيْقَظْتَ مُبَكِّرًا هَذَا الصَّبَاحَ؟
+l Yes, I got up early this morning. | نَعَمْ، اسْتَيْقَظْتُ مُبَكِّرًا هَذَا الصَّبَاحَ.
+l No, I didn't get up early this morning. | لَا، لَمْ أَسْتَيْقِظْ مُبَكِّرًا هَذَا الصَّبَاحَ.
+l Did you drink milk this morning? | هَلْ شَرِبْتَ الْحَلِيبَ هَذَا الصَّبَاحَ؟
+l Yes, I drank milk this morning. | نَعَمْ، شَرِبْتُ الْحَلِيبَ هَذَا الصَّبَاحَ.
+l No, I didn't drink milk this morning. | لَا، لَمْ أَشْرَبِ الْحَلِيبَ هَذَا الصَّبَاحَ.
+l Did you eat breakfast this morning? | هَلْ أَكَلْتَ الْفَطُورَ هَذَا الصَّبَاحَ؟
+l Yes, I ate breakfast this morning. | نَعَمْ، أَكَلْتُ الْفَطُورَ هَذَا الصَّبَاحَ.
+l No, I didn't eat breakfast this morning. | لَا، لَمْ آكُلِ الْفَطُورَ هَذَا الصَّبَاحَ.
+l Did you brush your teeth this morning? | هَلْ نَظَّفْتَ أَسْنَانَكَ هَذَا الصَّبَاحَ؟
+l Yes, I brushed my teeth this morning. | نَعَمْ، نَظَّفْتُ أَسْنَانِي هَذَا الصَّبَاحَ.
+l No, I didn't brush my teeth this morning. | لَا، لَمْ أُنَظِّفْ أَسْنَانِي هَذَا الصَّبَاحَ.
+end
+> فِي الْجَوَابِ بِنَعَمْ يَكُونُ الْفِعْلُ فِي الْمَاضِي، مِثْلَ ‹ate›. وَفِي الْجَوَابِ بِلَا نَقُولُ ‹didn't›، ثُمَّ الْفِعْلُ الْأَصْلِيُّ ‹eat›.
+qg Did you [eat] breakfast this morning? | ate, eating
+qg Yes, I [ate] breakfast this morning. | eat, eats
+qg No, I didn't [drink] milk this morning. | drank, drinks
+qa Did you brush your teeth this morning? | Yes, I brushed my teeth. | Yes, I brush. | No, I am not.
+t Regular and irregular | أَفْعَالٌ مُنْتَظِمَةٌ، وَأَفْعَالٌ تَتَغَيَّرُ
+tab أَفْعَالٌ نُضِيفُ إِلَيْهَا ‹#ed›
+r play, played | يَلْعَبُ، لَعِبَ
+r talk, talked | يَتَكَلَّمُ، تَكَلَّمَ
+r brush, brushed | يُنَظِّفُ بِالْفُرْشَاةِ، نَظَّفَ
+r watch, watched | يُشَاهِدُ، شَاهَدَ
+r cook, cooked | يَطْبُخُ، طَبَخَ
+end
+tab أَفْعَالٌ تُغَيِّرُ شَكْلَهَا
+r get up, got up | يَسْتَيْقِظُ، اسْتَيْقَظَ
+r eat, ate | يَأْكُلُ، أَكَلَ
+r do, did | يَفْعَلُ، فَعَلَ
+r go to bed, went to bed | يَنَامُ، نَامَ
+r drink, drank | يَشْرَبُ، شَرِبَ
+end
+> خُدْعَةٌ لِلْحِفْظِ: حُرُوفُ ‹eat› هِيَ نَفْسُهَا حُرُوفُ ‹ate›! حَرْفُ ‹#e› قَفَزَ مِنَ الْأَوَّلِ إِلَى الْآخِرِ.
+> وَفِي ‹drink› تَغَيَّرَ حَرْفٌ وَاحِدٌ فَقَطْ، فَصَارَتْ ‹drank›.
+qg I [went] to bed early last night. | go, goed
+qg She [drank] some milk. | drink, drinked
+ql dr[a]nk | i, u
+qk ate
+qk did
+t The verb game | مِنْ أَخْبَارِ الصَّبَاحِ
+s Look! You missed one. There! | اُنْظُرْ! نَسِيتَ وَاحِدًا. هُنَاكَ!
+s I didn't get up early this morning. | لَمْ أَسْتَيْقِظْ مُبَكِّرًا هَذَا الصَّبَاحَ.
+s I didn't eat breakfast this morning. | لَمْ آكُلِ الْفَطُورَ هَذَا الصَّبَاحَ.
+s I didn't go to bed early. | لَمْ أَنَمْ مُبَكِّرًا.
+s I didn't watch TV at all last night. | لَمْ أُشَاهِدِ التِّلْفَازَ أَبَدًا اللَّيْلَةَ الْمَاضِيَةَ. | الْكَلِمَتَانِ ‹at all› بَعْدَ النَّفْيِ تَعْنِيَانِ: أَبَدًا.
+you Did you eat breakfast this morning? | Yes, I did. | هَلْ أَكَلْتَ الْفَطُورَ هَذَا الصَّبَاحَ؟ | Yes, I did. / No, I didn't. / Yes, I ate breakfast (this morning). / No, I didn't eat breakfast (this morning).
+you Did you brush your teeth this morning? | Yes, I did. | هَلْ نَظَّفْتَ أَسْنَانَكَ هَذَا الصَّبَاحَ؟ | Yes, I did. / No, I didn't. / Yes, I brushed my teeth (this morning). / No, I didn't brush my teeth (this morning).
+you Did you get up early this morning? | Yes, I did. | هَلِ اسْتَيْقَظْتَ مُبَكِّرًا هَذَا الصَّبَاحَ؟ | Yes, I did. / No, I didn't. / Yes, I got up early (this morning). / No, I didn't get up early (this morning).
+qo Did you drink milk this morning?
+qo I didn't get up early.
+s It's a drink made from leaves. The color is brown. | إِنَّهُ مَشْرُوبٌ يُصْنَعُ مِنَ الْأَوْرَاقِ. لَوْنُهُ بُنِّيٌّ.
+s Some people drink it with milk and sugar. | بَعْضُ النَّاسِ يَشْرَبُونَهُ بِالْحَلِيبِ وَالسُّكَّرِ.
+qa It's a drink made from leaves. What is it? | Tea. | Milk. | Soda.
+s It's a greeting. You usually say it at night. | إِنَّهَا تَحِيَّةٌ. تَقُولُهَا عَادَةً فِي اللَّيْلِ.
+s You say it before you go to bed. | تَقُولُهَا قَبْلَ أَنْ تَنَامَ.
+qa You say it before you go to bed. What is it? | Good night. | Good morning. | Excuse me.
+w leaves | أَوْرَاقُ الشَّجَرِ | 🍃
+w tea | شَايٌ | 🍵
+w night | لَيْلٌ | 🌙
+
+@lesson rhythm | Early to Bed | نَمْ مُبَكِّرًا، وَاصْحُ مُبَكِّرًا | 30-31 | 99-100 | 🛏️
+w rise | يَنْهَضُ | 🌞
+w wealthy | غَنِيٌّ | 💰
+w wise | حَكِيمٌ | 🦉
+w grumpy | عَابِسٌ، سَرِيعُ الْغَضَبِ | 😾
+w sleepy | نَعْسَانُ | 🥱
+w tired | مُتْعَبٌ | 😫
+chant Early to Bed | قَصِيدَةُ: النَّوْمُ الْمُبَكِّرُ
+l Early to bed | نَمْ مُبَكِّرًا
+l And early to rise, | وَانْهَضْ مُبَكِّرًا،
+l Makes you | فَهَذَا يَجْعَلُكَ
+l Healthy, wealthy, | صَحِيحًا وَغَنِيًّا
+l And wise. | وَحَكِيمًا.
+end
+> هَذَا مَثَلٌ إِنْجِلِيزِيٌّ قَدِيمٌ. وَقَدْ دَعَا النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لِأُمَّتِهِ بِالْبَرَكَةِ فِي بُكُورِهَا.
+chant Late to Bed | قَصِيدَةُ: السَّهَرُ
+l Late to bed | اِسْهَرْ لَيْلًا
+l And late to rise, | وَانْهَضْ مُتَأَخِّرًا،
+l Makes you | فَهَذَا يَجْعَلُكَ
+l Sleepy, grumpy, | نَعْسَانَ وَعَابِسًا
+l And tired. | وَمُتْعَبًا.
+end
+act Sleepy, grumpy, and tired. | تَثَاءَبْ، ثُمَّ اعْبِسْ! | 🥱
+act Healthy, wealthy, and wise. | قِفْ مُسْتَقِيمًا مِثْلَ بَطَلٍ نَشِيطٍ! | 🦸
+> الْمُتَضَادَّانِ: ‹early› مَعْنَاهَا مُبَكِّرًا، وَعَكْسُهَا ‹late› أَيْ: مُتَأَخِّرًا.
+qm wise | نَعْسَانُ; غَنِيٌّ
+qm grumpy | حَكِيمٌ; صِحِّيٌّ
+qg Early to bed and early to [rise]. | late, wise
+qa Late to bed and late to rise makes you ... | sleepy and tired. | healthy and wise. | rich and happy.
+s It's a person. This person has a lot of money. | إِنَّهُ شَخْصٌ عِنْدَهُ مَالٌ كَثِيرٌ.
+s Maybe he or she lives in a big house. | رُبَّمَا يَسْكُنُ فِي بَيْتٍ كَبِيرٍ.
+s He is a wealthy person. | إِنَّهُ شَخْصٌ غَنِيٌّ.
+t What's the matter? | مَا بِكَ؟
+> كَلِمَةُ ‹ache› مَعْنَاهَا أَلَمٌ. نَضَعُ قَبْلَهَا مَكَانَ الْأَلَمِ، فَتَصِيرُ كَلِمَةً وَاحِدَةً.
+> وَفِيهَا سِرٌّ: ‹#ch› هُنَا تُنْطَقُ مِثْلَ الْكَافِ: ‹/k/›.
+tab رَأْسٌ وَسِنٌّ وَبَطْنٌ وَأُذُنٌ
+r headache | صُدَاعٌ، أَلَمُ الرَّأْسِ
+r toothache | أَلَمُ الْأَسْنَانِ
+r stomachache | أَلَمُ الْبَطْنِ
+r earache | أَلَمُ الْأُذُنِ
+end
+s [Doctor] What's the matter? | مَا بِكَ؟ مَاذَا يُؤْلِمُكَ؟
+s [Saeed] I have a headache. | عِنْدِي صُدَاعٌ.
+s [Doctor] Did you play too many computer games? | هَلْ أَكْثَرْتَ مِنْ أَلْعَابِ الْحَاسُوبِ؟
+s [Saeed] Yes, I did. I know I shouldn't, but the new games were really exciting! | نَعَمْ. أَعْرِفُ أَنَّهُ لَا يَنْبَغِي، لَكِنَّ الْأَلْعَابَ الْجَدِيدَةَ كَانَتْ مُشَوِّقَةً جِدًّا!
+s [Omar] I have a toothache. | أَسْنَانِي تُؤْلِمُنِي.
+s [Doctor] Do you brush your teeth every day? | هَلْ تُنَظِّفُ أَسْنَانَكَ كُلَّ يَوْمٍ؟
+s [Omar] Well, usually. But sometimes I forget. | عَادَةً نَعَمْ. لَكِنَّنِي أَحْيَانًا أَنْسَى.
+s [Ken] I have a stomachache. | بَطْنِي يُؤْلِمُنِي.
+s [Doctor] Did you have breakfast in the morning? | هَلْ أَكَلْتَ الْفَطُورَ فِي الصَّبَاحِ؟
+s [Ken] No, I didn't. I know I should, but I wasn't hungry. | لَا. أَعْرِفُ أَنَّهُ يَنْبَغِي ذَلِكَ، لَكِنَّنِي لَمْ أَكُنْ جَائِعًا.
+s [Noura] I have an earache. | أُذُنِي تُؤْلِمُنِي.
+s [Doctor] Do you clean your ears? | هَلْ تُنَظِّفِينَ أُذُنَيْكِ؟
+s [Noura] Well, I try. But sometimes I forget. | أُحَاوِلُ. لَكِنَّنِي أَحْيَانًا أَنْسَى.
+w headache | صُدَاعٌ | 🤕
+w toothache | أَلَمُ الْأَسْنَانِ | 🦷
+w stomachache | أَلَمُ الْبَطْنِ | 🤢
+w earache | أَلَمُ الْأُذُنِ | 👂
+qp toothache | earache, headache
+qp earache | stomachache, toothache
+act I have a headache. | ضَعْ يَدَكَ عَلَى رَأْسِكَ! | 🤕
+act I have a stomachache. | ضَعْ يَدَكَ عَلَى بَطْنِكَ! | 🤢
+you What's the matter? | I have a headache. | مَاذَا يُؤْلِمُكَ؟ | I have a/an headache/toothache/stomachache/earache.
+qg I have an [earache]. | headache, toothache
+t Why? Because! | لِمَاذَا؟ لِأَنَّ!
+s He has a stomachache because he ate a whole pizza by himself. | بَطْنُهُ يُؤْلِمُهُ لِأَنَّهُ أَكَلَ بِيتْزَا كَامِلَةً وَحْدَهُ.
+s She has a toothache because she never goes to the dentist. | أَسْنَانُهَا تُؤْلِمُهَا لِأَنَّهَا لَا تَذْهَبُ أَبَدًا إِلَى طَبِيبِ الْأَسْنَانِ.
+s She has an earache because she has a bad cold. | أُذُنُهَا تُؤْلِمُهَا لِأَنَّ عِنْدَهَا زُكَامًا شَدِيدًا.
+s I'm very tired because I went to sleep very late last night. | أَنَا مُتْعَبٌ جِدًّا لِأَنَّنِي نِمْتُ مُتَأَخِّرًا جِدًّا اللَّيْلَةَ الْمَاضِيَةَ.
+s He has a headache. He should wear glasses. | عِنْدَهُ صُدَاعٌ. يَنْبَغِي أَنْ يَلْبَسَ نَظَّارَةً.
+w dentist | طَبِيبُ الْأَسْنَانِ | 🦷
+w whole | كَامِلٌ | 🍕
+w by himself | وَحْدَهُ | 🧍
+qa Why does he have a stomachache? | Because he ate a whole pizza. | Because he has glasses. | Because he is wise.
+qa She has a toothache. What should she do? | She should go to the dentist. | She should eat candy. | She should stay up late.
+s This person works in the hospital. | هَذَا الشَّخْصُ يَعْمَلُ فِي الْمُسْتَشْفَى.
+s This person wears a white coat. | هَذَا الشَّخْصُ يَلْبَسُ مِعْطَفًا أَبْيَضَ.
+s He is a doctor. | إِنَّهُ طَبِيبٌ.
+w hospital | مُسْتَشْفًى | 🏥
+qk wise
+qk bed
+
+@lesson phonics | Phonics: ur, ir | الْأَصْوَاتُ: ‹#ur› ‹#ir› | 32-33 | 101-102 | 🐦
+> كِتَابَتَانِ مُخْتَلِفَتَانِ، وَصَوْتٌ وَاحِدٌ: ‹/er/›.
+snd ur | نَسْمَعُ ‹/er/›. | purple turtle burger
+snd ir | وَنَسْمَعُ هُنَا أَيْضًا ‹/er/›. | bird shirt girl
+w purple | بَنَفْسَجِيٌّ | 💜
+w turtle | سُلَحْفَاةٌ | 🐢
+w burger | بِرْجَرٌ | 🍔
+w bird | طَائِرٌ | 🐦
+w shirt | قَمِيصٌ | 👕
+w girl | بِنْتٌ | 👧
+ql p[ur]ple | ir, ar
+ql b[ir]d | ur, or
+ql t[ur]tle | ir, ar
+ql sh[ir]t | ur, or
+ql g[ir]l | ur, ar
+chant Story of a Horse from a Farm | قِصَّةُ: حِصَانٌ مِنْ مَزْرَعَةٍ
+l A horse from a farm | حِصَانٌ مِنْ مَزْرَعَةٍ
+l asked a purple bird in the park, | سَأَلَ طَائِرًا بَنَفْسَجِيًّا فِي الْحَدِيقَةِ:
+l Do you like corn? | هَلْ تُحِبُّ الذُّرَةَ؟
+l Yes, I do, answered the purple bird. | أَجَابَ الطَّائِرُ الْبَنَفْسَجِيُّ: نَعَمْ.
+l And chirp, chirp, she flew away. | ثُمَّ زَقْزَقَتْ وَطَارَتْ بَعِيدًا.
+end
+> فِي الْقِصَّةِ كَلِمَاتٌ كَثِيرَةٌ فِيهَا حَرْفُ ‹#r› بَعْدَ حَرْفِ عِلَّةٍ: ‹horse›، ‹farm›، ‹purple›، ‹bird›، ‹park›، ‹corn›، ‹chirp›.
+w chirp | يُزَقْزِقُ | 🐤
+w flew away | طَارَ بَعِيدًا | 🕊️
+w corn | ذُرَةٌ | 🌽
+qa What color was the bird? | Purple. | Green. | Brown.
+qa What did the horse ask? | Do you like corn? | Do you like burgers? | Where is the farm?
+qg A horse from a [farm] asked a purple bird. | bird, shirt
+adv Good health is a crown the healthy wear that only the sick can see. | الصِّحَّةُ تَاجٌ عَلَى رُءُوسِ الْأَصِحَّاءِ، لَا يَرَاهُ إِلَّا الْمَرْضَى. | حِينَ تَمْرَضُ، تَعْرِفُ كَمْ كَانَتِ الصِّحَّةُ نِعْمَةً. فَاحْمَدِ اللَّهَ عَلَيْهَا، وَحَافِظْ عَلَى جِسْمِكَ.
+w crown | تَاجٌ | 👑
+s It's a place. There are trees and flowers. | إِنَّهُ مَكَانٌ فِيهِ أَشْجَارٌ وَأَزْهَارٌ.
+s Sometimes there are swings and slides. | أَحْيَانًا تَكُونُ فِيهِ أُرْجُوحَاتٌ وَزَحَالِيقُ.
+qa There are trees, flowers, swings and slides. What is it? | A park. | A hospital. | A kitchen.
+t Clothing Store | دُكَّانُ الْمَلَابِسِ
+w belt | حِزَامٌ | svg:belt
+w skirt | تَنُّورَةٌ | svg:skirt
+w scarf | وِشَاحٌ | 🧣
+w uniform | زِيٌّ مُوَحَّدٌ | svg:uniform
+w T-shirt | قَمِيصٌ بِأَكْمَامٍ قَصِيرَةٍ | 👕 | شَكْلُهُ يُشْبِهُ حَرْفَ ‹#T›.
+w jacket | سُتْرَةٌ | 🧥
+w trousers | بِنْطَالٌ | 👖
+w sweater | كَنْزَةُ صُوفٍ | 🧶
+w cardigan | كَنْزَةٌ لَهَا أَزْرَارٌ | svg:cardigan
+w shorts | بِنْطَالٌ قَصِيرٌ | 🩳
+w warm hat | قُبَّعَةٌ دَافِئَةٌ | svg:warmhat
+s [A] Can I help you? | هَلْ أَسْتَطِيعُ أَنْ أُسَاعِدَكَ؟
+s [B] Yes, please. I want a sweater. | نَعَمْ، مِنْ فَضْلِكَ. أُرِيدُ كَنْزَةَ صُوفٍ.
+s [A] Which one? This one? | أَيُّهَا؟ هَذِهِ؟
+s [B] Yes, thanks. How much is it? | نَعَمْ، شُكْرًا. كَمْ سِعْرُهَا؟ | هُنَا السُّؤَالُ ‹How much› عَنِ السِّعْرِ.
+s [A] It's 60 riyals. | سِتُّونَ رِيَالًا.
+s [B] Here you go. | تَفَضَّلْ.
+s [A] Here's your change. | تَفَضَّلِ الْبَاقِيَ. | كَلِمَةُ ‹change› هُنَا مَعْنَاهَا النُّقُودُ الَّتِي تَبْقَى لَكَ.
+s [B] Thank you and good-bye. | شُكْرًا، مَعَ السَّلَامَةِ.
+s [A] Good-bye. | مَعَ السَّلَامَةِ.
+tab كَمْ سِعْرُهُ؟
+r scarf, 80 riyals | وِشَاحٌ: ثَمَانُونَ رِيَالًا
+r belt, 20 riyals | حِزَامٌ: عِشْرُونَ رِيَالًا
+r skirt, 160 riyals | تَنُّورَةٌ: مِئَةٌ وَسِتُّونَ رِيَالًا
+r uniform, 280 riyals | زِيٌّ مُوَحَّدٌ: مِئَتَانِ وَثَمَانُونَ رِيَالًا
+r T-shirt, 100 riyals | قَمِيصٌ: مِئَةُ رِيَالٍ
+r jacket, 160 riyals | سُتْرَةٌ: مِئَةٌ وَسِتُّونَ رِيَالًا
+r trousers, 160 riyals | بِنْطَالٌ: مِئَةٌ وَسِتُّونَ رِيَالًا
+r sweater, 60 riyals | كَنْزَةُ صُوفٍ: سِتُّونَ رِيَالًا
+end
+qa How much is the belt? | It's 20 riyals. | It's a belt. | Yes, please.
+qp belt | skirt, shorts
+qp jacket | trousers, uniform
+you Can I help you? | Yes, please. I want a jacket. | هَلْ أَسْتَطِيعُ أَنْ أُسَاعِدَكَ؟ | (Yes, please.) I want a/an ____. / (Yes, please.) I want ____.
+you How much is it? | It's 60 riyals. | كَمْ سِعْرُهُ؟ | It's ____ riyals.
+s It's warm. It's made from wool. It has buttons at the front. | إِنَّهَا دَافِئَةٌ، مَصْنُوعَةٌ مِنَ الصُّوفِ، وَلَهَا أَزْرَارٌ مِنَ الْأَمَامِ.
+qa It's made from wool. It has buttons at the front. What is it? | A cardigan. | A belt. | A T-shirt.
+w buttons | أَزْرَارٌ | svg:button
+qo Here is your change.
+qk bird
+qk girl
+
+@lesson practice | Two letters, one sound | حَرْفَانِ وَصَوْتٌ وَاحِدٌ | 56-57 | | 🧩
+> حَرْفُ ‹#h› يُحِبُّ الْأَصْدِقَاءَ! إِذَا وَقَفَ بَعْدَ حَرْفٍ آخَرَ، صَنَعَا مَعًا صَوْتًا جَدِيدًا.
+snd sh | ‹#s› مَعَ ‹#h› نَسْمَعُ ‹/sh/›، صَوْتُ مَنْ يَطْلُبُ الْهُدُوءَ. | ship shop sheep dish
+snd ch | ‹#c› مَعَ ‹#h› نَسْمَعُ ‹/ch/›، صَوْتُ الْقِطَارِ الْقَدِيمِ. | cheese cherry chick lunch
+snd ph | ‹#p› مَعَ ‹#h› نَسْمَعُ ‹/f/›. | phone photo elephant phonics
+snd wh | ‹#w› مَعَ ‹#h› نَسْمَعُ ‹/w/›، وَالْحَرْفُ الثَّانِي سَاكِتٌ. | white whale whistle whisker
+w ship | سَفِينَةٌ | 🚢
+w shop | دُكَّانٌ | 🏪
+w sheep | خَرُوفٌ | 🐑
+w dish | طَبَقٌ | 🍽️
+w cheese | جُبْنٌ | 🧀
+w cherry | كَرَزٌ | 🍒
+w chick | كَتْكُوتٌ | 🐥
+w lunch | غَدَاءٌ | 🍱
+w phonics | عِلْمُ أَصْوَاتِ الْحُرُوفِ | 🔤
+w white | أَبْيَضُ | ⚪
+w whale | حُوتٌ | 🐋
+w whistle | صَفَّارَةٌ | svg:whistle
+w whisker | شَارِبُ الْقِطَّةِ | 🐱
+s The sheep has a shop on a ship. | الْخَرُوفُ عِنْدَهُ دُكَّانٌ فِي سَفِينَةٍ!
+s The white whale has a whistle. | الْحُوتُ الْأَبْيَضُ مَعَهُ صَفَّارَةٌ.
+ql [sh]ip | ch, th
+ql lun[ch] | sh, ck
+ql [wh]ale | w, ph
+ql [ch]erry | sh, wh
+ql di[sh] | ch, th
+snd th | نَضَعُ طَرَفَ اللِّسَانِ بَيْنَ الْأَسْنَانِ وَنَنْفُخُ: ‹/th/›، مِثْلَ حَرْفِ الثَّاءِ. | thermos think thin bath
+snd th | وَفِي هَذِهِ الْكَلِمَاتِ نَسْمَعُ ‹/dh/›، مِثْلَ حَرْفِ الذَّالِ. | this these that they
+w thermos | تِرْمُسٌ | svg:thermos
+w think | يُفَكِّرُ | 🤔
+w thin | نَحِيفٌ، رَقِيقٌ | svg:thin
+w bath | حَوْضُ الِاسْتِحْمَامِ | 🛁
+> كَلِمَاتُ الْإِشَارَةِ: ‹this› لِلْقَرِيبِ، وَ‹that› لِلْبَعِيدِ. وَلِلْأَشْيَاءِ الْكَثِيرَةِ الْقَرِيبَةِ نَقُولُ ‹these›.
+snd ng | نَسْمَعُ ‹/ng/›، صَوْتٌ يَخْرُجُ مِنَ الْأَنْفِ. | ring spring swing wing
+snd ck | حَرْفَانِ، لَكِنَّنَا نَسْمَعُ كَافًا وَاحِدَةً: ‹/k/›. | duck back rock sock
+w ring | خَاتَمٌ | 💍
+w spring | الرَّبِيعُ | 🌷
+w swing | أُرْجُوحَةٌ | svg:swing
+w wing | جَنَاحٌ | 🕊️
+w duck | بَطَّةٌ | 🦆
+w back | ظَهْرٌ | 🎒
+w rock | صَخْرَةٌ | 🪨
+w sock | جَوْرَبٌ | 🧦
+s The duck has a sock on a rock. | الْبَطَّةُ مَعَهَا جَوْرَبٌ فَوْقَ صَخْرَةٍ!
+ql du[ck] | ch, sh
+ql wi[ng] | nk, nd
+ql ba[th] | sh, ck
+qp whale | chick, sheep
+qp ring | swing, rock
+qp thermos | bath, dish
+qk ship
+qk duck
+qk think
+you Say it: a ship, a duck, a ring. | A ship, a duck, a ring. | سَفِينَةٌ، بَطَّةٌ، خَاتَمٌ. | A ship (a) duck (a) ring.

@@ -46,7 +46,9 @@ RS.tx = {
   join: (a, c) => a + '. ' + c + '. ' + a + c + '!',
   myLine: s => s.replace(/,\s+/g, ', | '),
   teller: idx => idx % 2 ? 'ryan' : 'sara',
-  builder: idx => idx % 2 ? 'ryan' : 'sara'
+  builder: idx => idx % 2 ? 'ryan' : 'sara',
+  /* a sentence to build; it.alt is a second right order (Sara and Ryan …, Ryan and Sara …) */
+  built: (it, alt) => (alt ? it.alt.map(i => it.p[i]) : it.p).map(p => p[0]).join(' ') + it.e
 };
 
 /* ---------------- saved data ---------------- */
@@ -54,10 +56,12 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 };
-const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {}, certs: [] };
+const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {}, certs: [], bg: {} };
 RS.P = Object.assign({}, P0, LS.get('rs-p', {}));
 for (const k of Object.keys(P0)) if (RS.P[k] == null) RS.P[k] = P0[k];
 delete RS.P.plan;
+/* a fresh start, for «Start again from zero» */
+RS.fresh = () => JSON.parse(JSON.stringify(P0));
 const S0 = { engine: 'auto', cv: { sara: 'airy', ryan: 'rounded' }, wv: { sara: '', ryan: '' }, rate: 0.9, size: 2, ar: false, colors: true, chunks: false, phr: false, setup: false };
 RS.S = Object.assign({}, S0, LS.get('rs-s', {}));
 // the boy was called Brian until 18 Dec 2026, when she chose Azure's Ryan voice: carry his saved voice picks over
@@ -521,7 +525,7 @@ PH.chunks = function (raw, min) {
 PH.wordHTML = function (raw, opts) {
   const o = opts || {};
   const an = o.colors ? PH.analyze(raw) : { spans: [] };
-  const ch = o.chunks ? (o.curChunks || PH.chunks(raw)) : null;
+  const ch = o.chunks ? (o.curChunks || PH.chunks(raw, o.min)) : null;
   const cuts = new Set(); if (ch) { let p = 0; ch.slice(0, -1).forEach(c => { p += c.length; cuts.add(p); }); }
   const marks = new Array(raw.length).fill(null);
   an.spans.forEach(sp => { for (let i = sp.s; i < sp.e && i < raw.length; i++) marks[i] = sp; });

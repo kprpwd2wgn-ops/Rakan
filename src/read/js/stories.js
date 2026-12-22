@@ -143,7 +143,7 @@ RS.stories = [
     { q: 'How did Ryan feel at the end?', a: 'brave and confident', o: ['sad and tired', 'angry'] }],
   build: [
     { m: 'w', p: [['Everyone', 'who'], ['makes', 'does'], ['mistakes', 'what']], e: '.' },
-    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Ryan', 'who'], ['practice', 'does'], ['together', 'how']], e: '.' },
+    { m: 'w', p: [['Sara', 'who'], ['and', 'who'], ['Ryan', 'who'], ['practice', 'does'], ['together', 'how']], e: '.', alt: [2, 1, 0, 3, 4] },
     { m: 'w', p: [['Ryan', 'who'], ['read', 'does'], ['the', 'what'], ['words', 'what'], ['in', 'how'], ['chunks', 'how']], e: '.' },
     { m: 'w', p: [['The', 'who'], ['teacher', 'who'], ['smiled', 'does'], ['at', 'what'], ['Ryan', 'what']], e: '.' },
     { m: 'w', p: [['Ryan', 'who'], ['was', 'does'], ['scared,', 'how'], ['but', 'link'], ['he', 'who'], ['did', 'does'], ['not', 'does'], ['stop', 'does']], e: '.' }] },

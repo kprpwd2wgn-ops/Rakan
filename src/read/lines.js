@@ -60,7 +60,7 @@ RS.stories.forEach(st => {
     if (w.x) both(w.x, pk, true);
     (w.s || w.ch || []).forEach(x => line('sara', x, pk));
   });
-  (st.build || []).forEach(it => line(RS.tx.builder(b++), it.p.map(p => p[0]).join(' ') + it.e, 'build', true));
+  (st.build || []).forEach(it => { const who = RS.tx.builder(b++); line(who, RS.tx.built(it), 'build', true); if (it.alt) line(who, RS.tx.built(it, true), 'build', true); });
 });
 
 /* ---- speed drills, sentence tips, the page's own lines ---- */

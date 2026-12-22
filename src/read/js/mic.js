@@ -12,7 +12,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 RS.GH = 'https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html';
 
 const EAR = RS.ear = {
-  dict: null, asked: false, blocked: false, cur: null, fake: null, why: '', on: false,
+  dict: null, asked: false, blocked: false, cur: null, fake: null, why: '', on: false, gone: false,
   init() {
     if (this.asked) return; this.asked = true;
     try { if (window.claude && window.claude.use) window.claude.use('dictation').then(d => { this.dict = d || null; }, () => { }); } catch (e) { }
@@ -20,14 +20,16 @@ const EAR = RS.ear = {
   can() { return !!this.fake || !!this.dict || (!this.blocked && !!SR && location.protocol !== 'file:'); },
   inLink() { return !!(window.claude && window.claude.use); },
   stop() { try { if (this.cur) this.cur(); } catch (e) { } },
+  /* he left the screen: stop listening, and nothing is checked or said ({err: 'left'}) */
+  drop() { if (this.on) { this.gone = true; this.stop(); } },
   /* Call it straight from a tap (dictation must start inside it). o.word: one word, so it stops sooner.
      onLive(text) shows the words as they come. Resolves {text, alts} or {err}. */
   listen(onLive, o) {
     o = o || {};
     const idleMs = o.word ? 1400 : 2800, capMs = o.word ? 8000 : 30000, quietMs = o.word ? 6000 : 9000;
     RS.sp.stop();
-    this.on = true;
-    const done = x => { this.on = false; return x; };
+    this.on = true; this.gone = false;
+    const done = x => { this.on = false; if (this.gone) { this.gone = false; return { err: 'left' }; } return x; };
     if (this.fake) return new Promise(r => setTimeout(r, 250)).then(() => { const t = this.fake(o); onLive(t || ''); return done(t ? { text: t, alts: [] } : { err: 'no_speech' }); });
     if (this.dict) {
       const d = this.dict;

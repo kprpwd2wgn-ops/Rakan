@@ -207,7 +207,7 @@ async function ownRelay() {
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) {
       const name = queue.shift(), out = [], ok = (w, v) => { out.push((v ? '  ✓ ' : '  ✗ ') + w); if (!v) bad++; }; let ds = [], s = Date.now();
-      try { ds = await T[name](ok) || []; } catch (e) { bad++; out.push('  ✗ توقفت: ' + e.message.split('\n').slice(0, 3).join(' ')); if (process.env.TRACE) { console.log(e.stack); for (const d of Object.values(dev)) if (d.page && !d.page.isClosed()) await d.page.screenshot({ path: path.join(SHOTS || '.', 'fail-' + d.id + '.png') }).catch(() => {}); } }
+      try { ds = await T[name](ok) || []; } catch (e) { bad++; out.push('  ✗ توقفت: ' + e.message.split('\n').slice(0, 3).join(' ')); if (process.env.TRACE) { console.log(e.stack); for (const d of Object.values(dev)) if (d.page && !d.page.isClosed()) await d.page.screenshot({ path: path.join(SHOTS || require('os').tmpdir(), 'fail-' + d.id + '.png') }).catch(() => {}); } }
       for (const d of ds) for (const e of d.errors) { bad++; out.push('  ✗ خطأ في ' + d.id + ': ' + e); }
       results.push([name, out]); console.log(`\n${name} (${((Date.now() - s) / 1000).toFixed(0)} ث)\n` + out.join('\n')); for (const d of ds) await d.ctx.close().catch(() => {});
     }

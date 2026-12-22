@@ -397,6 +397,7 @@ function goPickSecret(g) {
 }
 function goPickTip(g) { return (RS.tips.find(x => !P.tips[x.id]) || RS.tips[(g.n || 0) % RS.tips.length]).id; }
 /* day 1: the story's own words, before he meets them in the story; later days: the ones he does not know yet */
+const wordsText = n => !n ? 'Words from the stories' : n === 1 ? '1 word: what does it mean?' : n + ' words: what do they mean?';
 function goPickWords(st, sd) {
   const key = w => w.w.toLowerCase(), known = w => ((P.words[key(w)] || {}).box || 0) >= 2;
   const sw = (st && st.words) || [];
@@ -469,7 +470,7 @@ function goSteps() {
   return [
     { k: 'secret', n: 'Secret', short: 'Reading secret', t: (g.secRv ? 'Practice a secret: ' : 'Reading secret: ') + sec.t, d: secLine(sec), cls: 'c-' + sec.cat, bg: 'var(--t)',
       ic: '<span style="font-size:' + (big.length > 4 ? '.75em' : '1.15em') + '">' + esc(big) + '</span>', open: () => goTo('secrets', () => openSecret(sec.id)) },
-    { k: 'words', n: 'Words', short: 'Word cards', t: 'Word cards', d: g.sd === 1 && st && st.words && st.words.length ? 'New words from the story' : (g.words || []).length + ' words: what do they mean?', bg: '#7a3bbb', ic: bigIco('cards'), open: () => readStep(goWords) },
+    { k: 'words', n: 'Words', short: 'Word cards', t: 'Word cards', d: g.sd === 1 && st && st.words && st.words.length ? 'New words from the story' : wordsText((g.words || []).length), bg: '#7a3bbb', ic: bigIco('cards'), open: () => readStep(goWords) },
     { k: 'story', n: 'Story', short: 'Story', t: st ? 'Story: ' + st.t : 'A new story', d: (st ? st.t : 'A new story') + ': ' + D.t, bg: ART.deep(st ? st.id : 'new'), ic: ART.dot(st ? st.id : 'new'), open: () => readStep(goStoryOpen) },
     ids ? { k: 'sent', n: 'Build', short: 'Sentences', t: 'Build ' + ids.length + ' sentence' + (ids.length > 1 ? 's' : ''), d: 'Build ' + ids.length + ' sentence' + (ids.length > 1 ? 's' : '') + ' from the story', bg: '#b45300', ic: bigIco('train'), open: () => goTo('sentences', () => window.scrollTo(0, 0)) }
       : { k: 'sent', n: 'Rule', short: 'Sentence secret', t: 'Sentence secret', d: tip.t, bg: '#b45300', ic: bigIco('train'), open: () => goTo('sentences', () => window.scrollTo(0, 0)) },
@@ -646,7 +647,7 @@ function drawJourney() {
     for (let d = 1; d <= 4; d++) { x += d > 1 ? 48 : j ? 82 : 62; pts.push({ k: 'stone', j, d, x, y: Y + A * Math.sin(Math.PI * d / 5) * (j % 2 ? -1 : 1), ok: d <= tr.did }); }
     x += 82; pts.push({ k: 'st', j, tr, x, y: Y });
   });
-  const W = x + 92, H = 234;
+  const W = Math.max(x + 92, box.clientWidth || 0), H = 234;     // a short map still fills its window
   // the road: a smooth line through every point, and how far along it each point is
   let d = 'M' + pts[0].x + ' ' + pts[0].y, tot = 0; const at = [0];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -1272,7 +1273,7 @@ function storyList() {
     h += '<div class="gen card" style="margin-top:24px"><b>' + ico('spark') + 'Make a new story</b><p class="mute" style="margin:4px 0 0">Claude writes a new Sara and Ryan story for you.</p>' +
       '<div class="field"><label for="gLv">Level</label><select id="gLv">' + [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (n === 2 ? ' selected' : '') + '>Level ' + n + '</option>').join('') + '</select></div>' +
       '<div class="field"><label for="gSec">Practice this secret</label><select id="gSec">' + opts + '</select></div>' +
-      '<div class="field"><label for="gTop">Topic (you can leave it empty)</label><input id="gTop" maxlength="60" placeholder="for example: football, the zoo, camping"></div>' +
+      '<div class="field"><label for="gTop">Topic (you can leave it empty)</label><input id="gTop" maxlength="60" placeholder="for example: football, the zoo"></div>' +
       '<div class="row"><button class="btn pri" id="gGo">' + ico('spark') + 'Write the story</button><button class="btn ghost" id="gStop" hidden>Stop</button></div><p class="mute" id="gMsg" style="margin-top:8px"></p></div>';
   }
   $('#rdStoriesIn').innerHTML = h;

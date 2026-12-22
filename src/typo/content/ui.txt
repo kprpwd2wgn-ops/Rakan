@@ -1,0 +1,73 @@
+# Spoken lines of the program itself: id | who says it (s Sara, r Ryan, sr both) | text
+# Keep them few and short (the owner: talk that explains nothing is only noise).
+intro-1 | s | Hi, agent! I am Sara.
+intro-2 | r | And I am Ryan. Welcome to Word City.
+intro-3 | s | Every shop here has a sign. But look! The letters are all wrong.
+intro-4 | r | The Typos did it. They are small, funny creatures, and they love to spoil words.
+intro-5 | s | They only stop when someone can spell better than they do. That is you!
+intro-6 | r | Catch a Typo, and its sign is fixed. Catch them all, and the city shines again.
+test-1 | r | First, a short agent test. I say a word, and you write it.
+test-2 | s | Do not worry about mistakes. They show us which Typos to catch first.
+test-end | s | Great work! Now we know where to start.
+warm | r | Warm up! Do you remember these words?
+hiding | s | A Typo is hiding behind this sign.
+cover | s | Look at the word. Then I cover it, and you write it.
+chase | r | There goes the Typo! Write the words and catch it.
+got | s | You got it! The sign is fixed.
+got-r | r | Caught! One more sign is fixed.
+away | r | It got away. Let's practice the hard words and try again.
+end | s | Mission complete! See you tomorrow, agent.
+end-r | r | Good work today. The city is a little brighter.
+rank | s | You have a new rank, agent!
+zone | r | The whole street is fixed. Look at those lights!
+boss-in | r | The boss is here! It spoiled the whole newspaper.
+boss-out | s | You beat the boss! This badge is yours.
+yes-1 | sr | Yes!
+yes-2 | sr | Perfect!
+yes-3 | sr | You got it!
+yes-4 | sr | Exactly!
+yes-5 | sr | Well done!
+yes-6 | sr | That's right!
+fixed-1 | sr | Now it is right!
+fixed-2 | sr | You fixed it!
+row-5 | s | Five in a row!
+row-10 | r | Ten in a row! Wow!
+h-copycat | sr | It sounds right, but this word uses other letters.
+h-nibbler | sr | A letter is missing. Say the word slowly.
+h-twinzy | sr | Check the twins. Is it one letter, or two?
+h-swapper | sr | The right letters, but in the wrong order.
+h-hush | sr | There is a quiet letter in this word.
+h-snatch | sr | Think about the quiet {e}.
+h-wobbler | sr | Check the vowel. Say the word slowly.
+h-flipper | sr | Listen again. Some letters sound almost the same.
+h-tailer | sr | Look at the end of the word.
+h-sticky | sr | There is an extra letter. Take it out.
+h-shrinky | sr | The letters are right. Now check the capital letter and the little mark.
+h-far | sr | Let's look at this word together.
+again | sr | Look at the word. Now write it again.
+w-sent | s | Listen to the whole sentence. Then write it.
+w-story | r | First, listen to the whole story.
+w-line | r | Now we write it, one sentence at a time.
+w-own | s | Your turn. Write your own sentence with this word.
+w-free | s | Write your ideas first. We check the spelling later.
+w-find | r | Good. Now be the detective. Can you fix these words?
+w-clean | s | No mistakes! What a writer.
+w-paper | r | Take a pencil and a piece of paper. I say the words, and you write.
+w-paper-end | s | Now check your words, letter by letter.
+c-start | sr | A sentence starts with a capital letter.
+c-end | sr | Put a mark at the end of the sentence.
+c-name | sr | A name starts with a capital letter.
+c-miss | sr | A word is missing.
+c-extra | sr | There is one word too many.
+t-go-1 | sr | You can't catch me!
+t-go-2 | sr | Ha ha! These letters are mine!
+t-go-3 | sr | I love messy words!
+t-go-4 | sr | Bye bye, agent!
+t-no-1 | sr | Oh no! You got me!
+t-no-2 | sr | How did you know that?
+t-no-3 | sr | Okay, okay! Here are your letters.
+t-no-4 | sr | You spell too well!
+t-park-1 | sr | I like it here!
+t-park-2 | sr | Can we play?
+t-park-3 | sr | I can spell now. Watch me!
+t-park-4 | sr | Don't tell anyone, but I love books.

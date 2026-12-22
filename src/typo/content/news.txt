@@ -1,0 +1,17 @@
+# The bosses' spoiled newspapers: @news zone | boss | headline, then the text; {wrong=right} is a spoiled word.
+@news harbor | Captain Muddle | A Visitor in the Harbor
+A big {wale=whale} came to Fish Harbor today. The {childern=children} ran up the {hil=hill} to see it. It had a {blak=black} tail and a very {lon=long} nose. My best {freind=friend} {sed=said} hello to it. Then the visitor swam home for {lunsh=lunch}.
+@news lake | Lady Drizzle | The Best Day of the Year
+Last {Saterday=Saturday} we took the {trane=train} to the {beech=beach}. Dad put our {bote=boat} in the water. We ate {tost=toast} and sweet dates. A {snale=snail} sat on my bag. It was {afrade=afraid} of the water. What a great {holaday=holiday}!
+@news town | Baron Blot | A Very Strange Race
+A {rabit=rabbit} and a {kiten=kitten} won the big race in Twin Town. The {juge=judge} gave them a {baskit=basket} of {carots=carrots}. {Evry=Every} child in town was {hapy=happy}. The winners ate {piza=pizza} on the bridge.
+@news road | General Honk | A Guest on the Roof
+A {berd=bird} sat on the {rufe=roof} of our {scool=school} all {nite=night}. A {gerl=girl} from my class gave it some {cron=corn}. In the morning it was happy. It flew {arownd=around} the garden and up into the {skie=sky}.
+@news station | Conductor Crooked | Foxes on the Train
+{Twelv=Twelve} {foxs=foxes} got on the train. They {wantid=wanted} to see the big {citys=cities}. The man at the gate {stoped=stopped} them. They {cryed=cried}, so he let them in. Now they are {rideing=riding} home, and they are {smileing=smiling}.
+@news castle | Sir Silent | The Wrong House
+There was a loud {nock=knock} at the {casle=castle} gate. A {jiant=giant} was there with a {pensil=pencil} and a {fone=phone}. He was at the {rong=wrong} house! He sat down for an {our=hour}. Then he drew a {sircle=circle} and went home.
+@news market | Madam Racket | Trouble at the Market
+A {smoll=small} {camle=camel} came to the market and ate an {appel=apple}. The {boi=boy} next to it {didnt=didn't} stop laughing. His {hare=hair} was wet, because the camel shook a {bottel=bottle} of water. What a {noyse=noise}!
+@news tower | Professor Scramble | A New Reader
+A {beautifull=beautiful} {dinosore=dinosaur} moved into the {libary=library}. Our {nabor=neighbor} took a {pikture=picture} of it. We all {thort=thought} it was an unusual guest. It is very {freindly=friendly}, and it loves {choclate=chocolate}.

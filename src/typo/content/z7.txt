@@ -1,0 +1,134 @@
+# Zone 7 · Noisy Market
+@zone market | Noisy Market | Strange teams and tricky pairs
+
+@secret oi-oy | oi and oy | TOI STORE > TOY STORE | copycat | Boing
+r Toi store. Boi, oh boi. That is not right. :: sign
+s Boing jumps in, and he always writes {oi}. :: typo
+s {oi} and {oy} make the same sound. {oi} stays in the middle. Coin, point, noise. :: cards c[oi]n, p[oi]nt, n[oi]se
+r {oy} goes at the end. Boy, toy, enjoy. :: cards b[oy], t[oy], en-j[oy]
+s English words do not like to end with {i}. So at the end, {i} changes into {y}. Now you know why! :: big oy
+sort oi (middle): coin, boil, voice | oy (end): boy, enjoy, annoy
+w c[oi]n | 🪙 | Round money made of metal. | I found a coin in the sand.
+w p[oi]nt | 👆 | To show something with your finger. | Point to the biggest star.
+w n[oi]se | 📣 | A loud sound. | What is that noise?
+w b[oi]l | ♨️ | To make water very, very hot. | Boil the water for the tea.
+w j[oi]n | 🤝 | To become part of a group. | Can I join your team?
+w s[oi]l | 🪴 | Plants grow in it. | Put the seeds in the soil.
+w v[oi]ce | 🗣️ | You use it when you speak. | Her voice is soft and kind.
+w a-v[oi]d | 🚧 | To stay away from something. | Avoid the big hole in the road.
+w b[oy] | 👦 | Not a girl. | The boy kicked the ball.
+w t[oy] | 🧸 | A child plays with it. | This toy needs a battery.
+w en-j[oy] | 😎 | To like doing something. | We enjoy our art class.
+w r[oy]-al | 👑 | About a king and his family. | The royal garden is huge.
+w an-n[oy] | 😤 | To make someone a little angry. | Do not annoy the bees!
+
+@secret au-aw-al | au, aw and al | SMOLL PETS > SMALL PETS | copycat | Yawny
+s Smoll pets? They are small and sweet, but not smoll. :: sign
+r Yawny is so sleepy that he writes {o} for everything. :: typo
+s {al} before another letter says aw. Ball, small, always. :: cards b[al]l, sm[al]l, [al]-ways
+r {aw} likes the end of a word, or a place before {n}. Draw, paw, yawn. :: cards dr[aw], p[aw], y[aw]n
+s {au} likes the beginning and the middle. August, sauce, astronaut. :: cards [Au]-gust, s[au]ce, as-tro-n[au]t
+sort al: ball, tall, almost | aw: draw, straw, yawn
+w b[al]l | ⚽ | You kick it or throw it. | Throw the ball to me.
+w sm[al]l | 🐜 | Not big. | The ant is very small.
+w t[al]l | 🦒 | Not short. | My brother is very tall.
+w [al]-ways | ♾️ | Every time. | I always brush my teeth.
+w [al]-most | 🔜 | Nearly. | Lunch is almost ready.
+w [al]-so | ➕ | Too, as well. | I like tea, and I also like milk. | One l: al-so.
+w dr[aw] | ✏️ | To make a picture with a pencil. | I can draw a rocket.
+w p[aw] | 🐾 | The foot of a cat or a dog. | The cat has a white paw.
+w y[aw]n | 🥱 | You do this when you are tired. | I yawn when I am tired.
+w str[aw] | 🥤 | You drink through it. | I drink juice with a straw.
+w s[au]ce | 🍝 | You put it on food. | I like tomato sauce on pasta.
+w as-tro-n[au]t | 👨‍🚀 | This person travels to space. | The astronaut walked on the moon.
+w l[au]n-dry | 🧺 | Clothes that need washing. | Dad folds the laundry.
+w [au]-tumn | 🍂 | The season after summer. | Leaves fall in autumn. | The n is quiet at the end.
+
+@secret air-are-ear | air, are and ear | HARECUTS > HAIRCUTS | copycat | Harey
+r Harecuts. Do they cut the hair of a rabbit? :: sign
+s Harey loves this joke. {air}, {are} and {ear} can all sound the same. :: typo
+s {air} is for things you know. Hair. Chair. Stairs. Airport. :: cards h[air], ch[air], st[air]s
+r {are} is a long {a} with a quiet {e}. Share. Square. Scared. :: cards sh[are], squ[are], sc[are]d
+s {ear} says air in bear and pear. A bear eats a pear. :: cards b[ear], p[ear]
+r But in ear, near and year, it says something else. Listen. Ear. :: cards n[ear], y[ear], cl[ear]
+sort Sounds like chair: hair, square, bear | Sounds like ear: near, year, clear
+w h[air] | 💇 | It grows on your head. | Her hair is long and black.
+w st[air]s | 🪜 | You walk up them in a house. | Walk slowly on the stairs.
+w [air]-port | 🛫 | Planes land there. | We are going to the airport.
+w re-p[air] | 🔧 | To fix something. | Dad can repair my bike.
+w sh[are] | 🍰 | To give part of it to others. | Share the cake with your friends.
+w squ[are] | 🟥 | A shape with four equal sides. | A square has four sides.
+w sc[are]d | 😱 | Afraid. | The mouse is scared of the cat.
+w b[ear] | 🐻 | A big animal that loves honey. | The bear likes honey.
+w p[ear] | 🍐 | A green fruit. | I ate a sweet pear.
+w y[ear] | 🎆 | It has twelve months. | This year I am in grade three.
+w n[ear] | 📍 | Not far. | The mosque is near our house.
+w cl[ear] | 💧 | Easy to see or to understand. | The water is clean and clear.
+w b[ear]d | 🧔 | Hair on a man's chin. | Grandpa has a white beard.
+
+@secret le-al-el | le, al and el | TABEL TENNIS > TABLE TENNIS | swapper | Waddle
+s Tabel tennis. I cannot play on a tabel! :: sign
+r Waddle swaps the last two letters. He walks backwards, too. :: typo
+s At the end of a word, the sound ul is almost always {le}. Table, apple, little, bottle. :: cards ta-b[le], ap-p[le], bot-t[le]
+r After {m}, {n}, {r}, {v} or {w}, it can be {el}. Camel, tunnel, squirrel. :: cards cam-[el], tun-n[el]
+s And {al} is good for some names of things. Medal, animal, hospital. :: cards med-[al], an-i-m[al]
+sort le: apple, jungle, turtle | el or al: camel, tunnel, medal
+w ta-b[le] | 🍽️ | You put your plate on it. | The plates are on the table.
+w ap-p[le] | 🍎 | A red or green fruit. | I eat an apple every day.
+w lit-t[le] | 🐣 | Small. | The little bird can fly.
+w bot-t[le] | 🍼 | You put water in it. | My water bottle is empty.
+w pur-p[le] | 🟣 | Red and blue make this color. | She has a purple bag. | Ur, then le: pur-ple.
+w jun-g[le] | 🌴 | A hot forest with many animals. | Tigers live in the jungle.
+w un-c[le] | 👨 | The brother of your mom or dad. | My uncle has a big boat.
+w can-d[le] | 🕯️ | It gives light, and it has a small fire. | Light a candle, it is dark.
+w tur-t[le] | 🐢 | A slow animal with a hard shell. | The turtle goes back to the sea.
+w puz-z[le] | 🧩 | You put many small pieces together. | This puzzle has fifty pieces.
+w med-[al] | 🏅 | You wear it when you win. | She won a gold medal.
+w cam-[el] | 🐪 | A desert animal that can live without water for days. | The camel walks in the desert.
+w tun-n[el] | 🚇 | A road under the ground. | The train is in the tunnel.
+w squir-r[el] | 🐿️ | A small animal that eats nuts. | The squirrel hides a nut. | Two r's, one l.
+
+@secret short-forms | Short forms | DONT TOUCH > DON'T TOUCH | shrinky | Postro
+r Dont touch. I touched it, because the sign is wrong. :: sign
+s Postro steals that little mark. It is called an apostrophe. :: typo
+s We use it when two words become one. Do not. Don't. The little mark sits in the place of the lost letter. :: sum do + not = don't
+r I am. I'm. We are. We're. Can not. Can't. :: sum we + are = we're
+s One rebel here. Will not turns into won't. :: sum will + not = won't
+sort Lost an o: don't, isn't, didn't | Lost another letter: I'm, we're, let's
+w do[n't] | 🚫 | Do not. | I don't like cold tea.
+w ca[n't] | 🙅 | Cannot. | I can't find my shoes.
+w i[s]n['t] | ❌ | Is not. | This isn't my bag.
+w w[on't] | ⛔ | Will not. | The door won't open.
+w did[n't] | ⏮️ | Did not. | We didn't see the movie.
+w does[n't] | 🙁 | Does not. | He doesn't eat fish.
+w was[n't] | ⏪ | Was not. | It wasn't my idea.
+w could[n't] | 😓 | Could not. | I couldn't sleep last night.
+w [I'm] | 🙋 | I am. | I'm nine years old.
+w w[e're] | 👨‍👩‍👦 | We are. | We're going to the beach.
+w [I've] | 🎁 | I have. | I've got a new game.
+w le[t's] | 🏃 | Let us. | Let's go to the park.
+w sh[e's] | 👩 | She is. | She's a very good doctor.
+w tha[t's] | 👉 | That is. | That's a great idea!
+
+@secret same-2 | Same sound, team two | TWO MUCH FUN > TOO MUCH FUN | copycat | Triplo
+s Two much fun! I want three much fun! :: sign
+r Triplo loves triplets. Three words, one sound. To, too, two. :: typo
+s Too means very, or also. It has too many of the letter {o}! Two is the number. :: cards t[oo], t[wo], t[o]
+r There has here inside. It is a place. Their is for people. Look, their has the letter {i}, like a person standing. :: vs t[here] / the[ir]
+s And they're is short for they are. Say the long form. Does it fit? Then use the little mark. :: sum they + are = they're
+r Your is for your things. You're is you are. You're so smart! :: vs your / you['re]
+sort A place: there, here, where | For a person: their, your, its
+w th[ere] | 👉 | Not here, but over that way. | Put the box over there. | It has here inside: t-here.
+w the[ir] | 👨‍👩‍👧 | It belongs to them. | The boys washed their hands. | The i is a little person.
+w they['re] | 👬 | They are. | They're my best friends.
+w t[o] | ➡️ | We go ... school. | I walk to school every day.
+w t[oo] | 🔥 | Also, or more than enough. | This tea is too hot. | Too has too many o's.
+w t[wo] | 2️⃣ | The number after one. | I have two sisters. | Twin and twice have tw, like two.
+w y[ou]r | 🖊️ | It belongs to you. | Is this your pen?
+w you['re] | 😊 | You are. | You're a very kind friend.
+w h[ere] | 📍 | In this place. | Come here, please.
+w h[ear] | 👂 | You do it with your ears. | I can hear the rain. | There is an ear in h-ear.
+w it[s] | 🐕 | The dog ate ... food. | The cat washed its face.
+w it['s] | ☀️ | It is. | It's a beautiful day.
+w wh[ere] | 🗺️ | You ask this about a place. | Where are my shoes? | It has here inside: w-here.
+w w[ear] | 👚 | What you do with clothes. | I wear a white shirt to school. | You can wear it on your ear: w-ear.

@@ -1,0 +1,249 @@
+/* ===== نداء المهمة: الأساس المشترك بين صفحة الجوال وصفحة الآيباد وعامل الخدمة sw.js =====
+   يُدرَج هذا الملف في الثلاثة عند البناء (python3 src/build.py mission).
+
+   كيف تصل المهمة: الجوال يرسل رسالة مشفّرة إلى خدمة الإيصال المجانية ntfy (SRV)، والخدمة توصلها إلى الآيباد بطريقتين معًا:
+   مباشرة إذا كانت الصفحة مفتوحة (listen)، وبتنبيه من نظام الآيباد إذا كان البرنامج مغلقًا (pushOn ثم حدث push في sw.js).
+   رمز الربط (١٢ رقمًا) يصنع المفتاح وأسماء القنوات، فلا تقرأ الخدمة شيئًا من المهمة: لا النص ولا الصورة ولا الصوت.
+
+   القنوات:  a إلى الآيباد (تنبّهه)  ·  b إلى الجوال: بدأ وأنهى (تنبّهه)  ·  q بين الجهازين بلا تنبيه: وصل، أنا هنا
+             r تذكير الآيباد لنفسه حتى يردّ الطفل  ·  m ملفات الصورة والصوت (تُحذف من الخدمة بعد ٣ ساعات) */
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname);
+const SRV = LOCAL ? 'http://127.0.0.1:' + (1000 + +self.location.port) : 'https://ntfy.sh';   // للتجربة: خدمة محلية على منفذ الصفحة + ١٠٠٠
+
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const D = s => String(s).replace(/[0-9]/g, d => AR[d]);
+const undigit = s => String(s).replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join('');
+const clip = (s, n) => { const a = Array.from(String(s || '').trim()); return a.length > n ? a.slice(0, n - 1).join('') + '…' : a.join(''); };
+
+/* ---------- الحفظ في الجهاز (IndexedDB: تصل إليه الصفحة وعامل الخدمة معًا) ---------- */
+const DB = {
+  p: null,
+  open() {
+    if (!this.p) this.p = new Promise((ok, no) => {
+      const r = indexedDB.open('nida-almuhimma', 1);
+      r.onupgradeneeded = () => ['kv', 'calls', 'media', 'saved'].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); });
+      r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); this.p = null; }; d.onclose = () => { this.p = null; }; ok(d); };
+      r.onerror = () => { this.p = null; no(r.error); };
+    });
+    return this.p;
+  },
+  // الآيفون يقطع الاتصال بالمخزن أحيانًا بعد إخفاء البرنامج، فنفتحه من جديد ونعيد المحاولة مرة
+  async tx(store, mode, fn) {
+    for (let i = 0; ; i++) {
+      try {
+        const d = await this.open();
+        return await new Promise((ok, no) => {
+          const t = d.transaction(store, mode); let out;
+          t.oncomplete = () => ok(out); t.onerror = () => no(t.error); t.onabort = () => no(t.error || new Error('aborted'));
+          fn(t.objectStore(store), v => { out = v; });
+        });
+      } catch (e) { this.p = null; if (i) throw e; await sleep(60); }
+    }
+  },
+  get(s, k) { return this.tx(s, 'readonly', (o, ret) => { const r = o.get(k); r.onsuccess = () => ret(r.result); }); },
+  put(s, k, v) { return this.tx(s, 'readwrite', o => { o.put(v, k); }); },
+  del(s, k) { return this.tx(s, 'readwrite', o => { o.delete(k); }); },
+  all(s) { return this.tx(s, 'readonly', (o, ret) => { const r = o.getAll(); r.onsuccess = () => ret(r.result); }); },
+  // قراءة ثم تعديل في خطوة واحدة لا تتداخل: fn تأخذ القيمة القديمة وتعيد الجديدة (أو undefined فلا يتغير شيء)
+  change(s, k, fn) {
+    return this.tx(s, 'readwrite', (o, ret) => {
+      const r = o.get(k);
+      r.onsuccess = () => { const v = fn(r.result); if (v === undefined) ret(r.result); else { o.put(v, k); ret(v); } };
+    });
+  },
+};
+const kv = (k, v) => v === undefined ? DB.get('kv', k) : DB.put('kv', k, v);
+
+/* ---------- الرمز والتشفير ---------- */
+const TE = new TextEncoder(), TD = new TextDecoder();
+const b64u = a => { let s = ''; for (const b of new Uint8Array(a)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const hex = a => Array.from(new Uint8Array(a), b => b.toString(16).padStart(2, '0')).join('');
+const newCode = () => { let s = ''; while (s.length < 12) for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < 250 && s.length < 12) s += b % 10; return s; };
+
+async function makeCfg(role, code) {
+  const base = await crypto.subtle.importKey('raw', TE.encode(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: TE.encode('nida-almuhimma.v1'), iterations: 310000 }, base, 512));
+  const t = {};
+  for (const c of 'abqrm') t[c] = 'nm' + hex(await crypto.subtle.digest('SHA-256', new Uint8Array([...bits.slice(32), ...TE.encode(c)]))).slice(0, 32);
+  return { v: 1, role, code, key: bits.slice(0, 32), t, at: Date.now() };
+}
+const KEYS = {};
+async function keyOf(cfg) { return KEYS[cfg.code] || (KEYS[cfg.code] = await crypto.subtle.importKey('raw', cfg.key, 'AES-GCM', false, ['encrypt', 'decrypt'])); }
+async function lock(cfg, bytes, ch) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: TE.encode(ch) }, await keyOf(cfg), bytes));
+  const out = new Uint8Array(12 + c.length); out.set(iv); out.set(c, 12); return out;
+}
+async function unlock(cfg, bytes, ch) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12), additionalData: TE.encode(ch) }, await keyOf(cfg), bytes.slice(12)));
+}
+const seal = async (cfg, ch, o) => b64u(await lock(cfg, TE.encode(JSON.stringify(o)), ch));
+const unseal = async (cfg, ch, s) => { try { return JSON.parse(TD.decode(await unlock(cfg, unb64u(s), ch))); } catch (e) { return null; } };
+
+/* ---------- الشبكة ---------- */
+// code: رقم HTTP (وصفر إذا انقطع الاتصال)، وwhy: رقم ntfy للسبب: 42901 طلبات كثيرة في لحظة، و42908 انتهى حد اليوم من الرسائل
+class NetError extends Error { constructor(code, msg, why) { super(msg || 'http ' + code + (why ? ' / ' + why : '')); this.code = code; this.why = why || 0; } }
+const busy = e => e.why === 42901;
+async function http(path, opt = {}, ms = 20000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(/^https?:/.test(path) ? path : SRV + path, { ...opt, signal: c.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw new NetError(r.status, '', await r.json().then(j => j.code, () => 0));
+    return { json: await (opt.bin ? null : r.json().catch(() => null)), bin: opt.bin ? await r.arrayBuffer() : null };
+  } catch (e) { throw e instanceof NetError ? e : new NetError(0, e && e.message); } finally { clearTimeout(t); }
+}
+// يعيد المحاولة إذا انقطع الاتصال، أو كانت الخدمة مشغولة (تسمح بـ ٦٠ طلبًا دفعة ثم بواحد كل ٥ ثوانٍ)، ولا يعيدها إذا رفضت الطلب (٤٠٠ وما فوقها)
+async function retry(fn, n = 3) {
+  for (let i = 1; ; i++) try { return await fn(); } catch (e) { if (i >= n || (e.code >= 400 && e.code < 500 && e.code !== 408 && !busy(e))) throw e; await sleep(busy(e) ? 5200 * i : 600 * i * i); }
+}
+const query = q => { const s = new URLSearchParams({ firebase: 'no', ...q }); return '?' + s; };
+// رسالة مشفّرة إلى قناة. الحد: تنبيه الآيباد لا يحمل أكثر من ٤ كيلوبايت، والرسالة الأكبر تُسقط اشتراكه، فلا نتجاوز ٢٦٠٠ حرف
+async function send(cfg, ch, o, q = {}) {
+  const body = await seal(cfg, ch, o);
+  if (body.length > 2600) throw new NetError(413, 'message too long');
+  return (await retry(() => http('/' + cfg.t[ch] + query(q), { method: 'POST', body }))).json;
+}
+
+// خبر لا يجوز أن يضيع (وصل، بدأ، أنهى): إذا فشل إرساله يُحفظ في الجهاز، وترسله flushOut بالترتيب حين يعود الاتصال
+async function post(cfg, ch, o) {
+  try { await send(cfg, ch, o); return true; } catch (e) { await DB.change('kv', 'outbox', q => [...(q || []), { ch, o }].slice(-60)).catch(() => {}); return false; }
+}
+let flushing = false;
+async function flushOut(cfg) {
+  if (flushing) return; flushing = true;
+  try { for (let q; (q = await kv('outbox')) && q.length;) { await send(cfg, q[0].ch, q[0].o); await DB.change('kv', 'outbox', v => (v || []).slice(1)); } } catch (e) {} finally { flushing = false; }
+}
+
+/* ---------- الصورة والصوت: ملف واحد مشفّر ---------- */
+async function packMedia(cfg, { img, aud }) {
+  const h = TE.encode(JSON.stringify({ i: img && { t: img.t, n: img.b.byteLength }, a: aud && { t: aud.t, n: aud.b.byteLength, d: aud.d, g: aud.g, r: aud.r } }));
+  const out = new Uint8Array(4 + h.length + (img ? img.b.byteLength : 0) + (aud ? aud.b.byteLength : 0));
+  new DataView(out.buffer).setUint32(0, h.length); out.set(h, 4); let p = 4 + h.length;
+  if (img) { out.set(new Uint8Array(img.b), p); p += img.b.byteLength; }
+  if (aud) out.set(new Uint8Array(aud.b), p);
+  return lock(cfg, out, 'm');
+}
+async function unpackMedia(cfg, buf) {
+  const b = await unlock(cfg, new Uint8Array(buf), 'm'), n = new DataView(b.buffer).getUint32(0), h = JSON.parse(TD.decode(b.slice(4, 4 + n)));
+  let p = 4 + n; const o = {};
+  if (h.i) { o.img = { t: h.i.t, b: b.slice(p, p + h.i.n).buffer }; p += h.i.n; }
+  if (h.a) o.aud = { t: h.a.t, d: h.a.d, g: h.a.g, r: h.a.r, b: b.slice(p, p + h.a.n).buffer };
+  return o;
+}
+async function upload(cfg, media) {
+  const body = await packMedia(cfg, media);
+  const { json } = await retry(() => http('/' + cfg.t.m + query({ f: 'm.bin' }), { method: 'POST', body }, 60000));
+  if (!json || !json.attachment || !json.attachment.url) throw new NetError(500, 'no attachment');
+  return json.attachment.url;
+}
+
+/* ---------- الاستماع المباشر والصفحة مفتوحة ----------
+   onMsg(رسالة مفكوكة, القناة, وقتها عند الخدمة). ما فات والصفحة مغلقة يأتي أولًا (تحفظه الخدمة ١٢ ساعة). */
+function listen(cfg, chans, onMsg, onState) {
+  let es = null, dog = 0, again = 0, wait = 1000, off = false, state = null, gen = 0, skew = 0; const seen = new Set();
+  const byTopic = Object.fromEntries([...chans].map(c => [cfg.t[c], c]));
+  const say = s => { if (s !== state) { state = s; onState && onState(s); } };
+  const alive = () => { clearTimeout(dog); dog = setTimeout(() => connect(), 140000); };
+  function drop() { clearTimeout(dog); clearTimeout(again); if (es) { es.close(); es = null; } }
+  async function connect() {
+    if (off) return; drop(); const g = ++gen;
+    const since = await kv('since:' + chans).catch(() => null);
+    if (off || g !== gen) return;
+    const s = es = new EventSource(SRV + '/' + [...chans].map(c => cfg.t[c]).join(',') + '/sse?since=' + (since || 'all'));
+    alive();
+    s.onopen = () => { wait = 1000; say('on'); alive(); };
+    // ساعة الجهاز قد تكون خاطئة (طفل غيّرها مثلًا): نقيس فرقها عن ساعة الخدمة، ونحسب وقت كل رسالة بساعة الجهاز
+    s.addEventListener('open', e => { try { const d = Date.now() - JSON.parse(e.data).time * 1000; skew = Math.abs(d) > 90000 ? d : 0; kv('skew', skew).catch(() => {}); } catch (x) {} });
+    s.addEventListener('keepalive', alive);
+    s.onerror = () => { if (s !== es) return; say('off'); drop(); again = setTimeout(connect, wait); wait = Math.min(wait * 2, 30000); };
+    s.onmessage = async e => {
+      alive(); let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.event !== 'message' || seen.has(m.id)) return; seen.add(m.id);
+      const ch = byTopic[m.topic], o = ch && await unseal(cfg, ch, m.message);
+      try { if (o) await onMsg(o, ch, m.time * 1000 + skew); } catch (x) { console.warn('message', x); }
+      if (m.expires) kv('since:' + chans, m.id).catch(() => {});
+    };
+  }
+  const wake = () => { if (!document.hidden) { wait = 1000; connect(); } else { drop(); say('off'); } };
+  document.addEventListener('visibilitychange', wake); addEventListener('online', wake); addEventListener('offline', () => say('off'));
+  connect();
+  return { stop() { off = true; drop(); document.removeEventListener('visibilitychange', wake); removeEventListener('online', wake); }, get state() { return state; } };
+}
+
+/* ---------- التنبيهات والبرنامج مغلق (Web Push) ----------
+   الآيباد والآيفون يسمحان بها لبرنامج مضاف إلى الشاشة الرئيسية فقط، من الإصدار 16.4. */
+const swReg = () => navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready, sleep(8000).then(() => null)]) : Promise.resolve(null);
+function pushState() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in self) || !('Notification' in self)) return 'none';
+  return Notification.permission === 'granted' ? 'granted' : Notification.permission === 'denied' ? 'denied' : 'ask';
+}
+const subJSON = s => { const j = s.toJSON(); return { endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh }; };
+// يخبر الخدمة أي القنوات تنبّه هذا الجهاز. تعمل من الصفحة ومن عامل الخدمة
+async function pushTopics(cfg, chans) {
+  const sub = await kv('sub'); if (!sub) return false;
+  await retry(() => http('/v1/webpush', { method: 'POST', body: JSON.stringify({ ...sub, topics: [...chans].map(c => cfg.t[c]) }) }), 2);
+  await kv('subOn', { at: Date.now(), chans }); return true;
+}
+// بعد إذن التنبيهات: يشترك عند Apple أو Google بمفتاح الخدمة ثم يسجّل نفسه عندها. يُستدعى عند كل فتح، فالخدمة تنسى من غاب ٦٠ يومًا
+async function pushOn(cfg, chans) {
+  if (pushState() !== 'granted') return false;
+  const reg = await swReg(); if (!reg) return false;
+  const { json } = await retry(() => http('/v1/config'), 2), pub = json && json.web_push_public_key;
+  if (!pub) throw new NetError(500, 'no push key');
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && (await kv('subKey')) !== pub) { await sub.unsubscribe().catch(() => {}); sub = null; }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(pub) });
+  await kv('subKey', pub); await kv('sub', subJSON(sub));
+  return pushTopics(cfg, chans);
+}
+
+/* ---------- المهمات في الآيباد ---------- */
+const FRESH = 15 * 60000;                                  // مهمة أقدم من هذا تُعرض ولا ترنّ
+const isLive = c => !!c && !c.seen && !c.start && !c.stop && Date.now() - c.at < FRESH;
+// يحفظ مهمة وصلت (من الصفحة أو من التنبيه، أيهما أسبق) ويخبر الجوال أنها وصلت. يعيد true إذا كانت جديدة
+async function takeCall(cfg, o, at) {
+  let fresh = false;
+  await DB.change('calls', o.id, c => { if (c) return undefined; fresh = true; return { id: o.id, at: at || Date.now(), x: o.x || '', e: o.e || '', rv: o.rv || '', snd: o.snd || 'rattle', rep: o.rep ? 1 : 0, url: o.u || '', img: o.i ? 1 : 0, aud: o.a || 0, test: o.test || 0 }; });
+  if (fresh && o.re) await DB.change('calls', o.re, c => c && !c.start && !c.done && !c.stop ? { ...c, stop: Date.now() } : undefined);
+  if (fresh) await post(cfg, 'q', { t: 'got', id: o.id, at: Date.now() });
+  return fresh;
+}
+// الأم ألغت النداء: لا يرنّ بعد الآن. يعيد المهمة إن كانت موجودة
+async function stopCall(cfg, id) { const c = await DB.change('calls', id, c => c && !c.stop && !c.done ? { ...c, stop: Date.now() } : undefined); stopReminders(cfg); return c; }
+const MEDIA = {};                                          // تنزيلات جارية، حتى لا ينزل الملف مرتين
+function getMedia(cfg, id) {
+  return MEDIA[id] || (MEDIA[id] = (async () => {
+    const have = await DB.get('media', id); if (have) return have;
+    const c = await DB.get('calls', id); if (!c || !c.url) return null;
+    const { bin } = await retry(() => http(c.url, { bin: true }, 45000), 4), m = await unpackMedia(cfg, bin);
+    await DB.put('media', id, m); return m;
+  })().finally(() => { delete MEDIA[id]; }));
+}
+// التذكير حتى يردّ: الآيباد يطلب من الخدمة أن تنبّهه بعد دقيقة، ثم دقيقتين، ثم ثلاث، ثم خمس. إذا ردّ ألغى سماع قناة r فلا يصله شيء
+const AGAIN = [60, 120, 180, 300];
+async function remindLater(cfg, c, n) {
+  if (n >= AGAIN.length) return;
+  await pushTopics(cfg, 'ar');
+  await send(cfg, 'r', { t: 'again', id: c.id, n: n + 1, x: clip(c.x, 120), e: c.e }, { delay: AGAIN[n] + 's' });
+}
+const stopReminders = cfg => kv('subOn').then(s => s && s.chans !== 'a' ? pushTopics(cfg, 'a') : null).catch(() => {});
+
+/* ---------- الوقت بالعربي ---------- */
+const clock = (t, sec) => { const d = new Date(t), h = d.getHours(); return D((h % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0')) + (sec === 0 ? '' : h < 12 ? ' ص' : ' م'); };
+const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const dayOf = t => { const d = new Date(t); return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); };
+const minutes = n => n < 1 ? 'أقل من دقيقة' : n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتين' : n <= 10 ? D(n) + ' دقائق' : D(n) + ' دقيقة';
+function ago(t) {
+  const m = Math.floor((Date.now() - t) / 60000);
+  if (m < 1) return 'الآن'; if (m < 60) return 'قبل ' + minutes(m);
+  return dayOf(t) === dayOf(Date.now()) ? 'اليوم ' + clock(t) : dayOf(t) === dayOf(Date.now() - 864e5) ? 'أمس ' + clock(t) : D(new Date(t).getDate()) + ' ' + MONTHS[new Date(t).getMonth()];
+}
+// ينظف القديم: يبقي آخر ٤٠ مهمة، ولا يبقي شيئًا أقدم من أسبوعين
+async function tidy() {
+  const a = (await DB.all('calls')).sort((x, y) => y.at - x.at);
+  for (const [i, c] of a.entries()) if (i >= 40 || Date.now() - c.at > 14 * 864e5) { await DB.del('calls', c.id); await DB.del('media', c.id); }
+}

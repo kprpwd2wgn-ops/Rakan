@@ -1,0 +1,135 @@
+# Zone 8 · Big Word Tower
+@zone tower | Big Word Tower | Big words are small words in a row
+
+@secret compound | Two words in one | FOOT BALL CLUB > FOOTBALL CLUB | sticky | Splitz
+s Foot ball club. Is it a club for feet? :: sign
+r Splitz sticks a space in the middle of a word. Annoying! :: typo
+s Some big words are two small words holding hands. Foot and ball. Football. :: sum foot + ball = football
+r Sun and flower. Sunflower. If you can spell the two small ones, you can spell the big one. :: sum sun + flower = sunflower
+s Nothing changes, and no letter gets lost. Look at bathroom, bedroom and classroom. :: cards bath-room, bed-room, class-room
+sort Things at home: bedroom, toothbrush, newspaper | Things outside: football, sunflower, airplane
+w foot-ball | ⚽ | A game with a ball and two goals. | We play football every Friday.
+w sun-flow-er | 🌻 | A tall yellow plant that looks at the sun. | The sunflower is taller than me.
+w back-pack | 🎒 | A bag you carry behind you. | My backpack is heavy today.
+w tooth-brush | 🪥 | You clean your teeth with it. | I have a new blue toothbrush.
+w bed-room | 🛏️ | You sleep in this room. | My bedroom has a big window.
+w air-plane | ✈️ | It flies, and people sit inside it. | The airplane landed at noon.
+w bas-ket-ball | 🏀 | You throw the ball into a high ring. | My cousin plays basketball.
+w home-work | 📝 | School work you do after school. | I finished all my homework.
+w news-pa-per | 📰 | You read what happened in it. | Grandpa reads the newspaper.
+w straw-ber-ry | 🍓 | A small red fruit with tiny seeds. | I put a strawberry on the cake.
+w grand-moth-er | 👵 | The mother of your mom or dad. | My grandmother bakes bread. | Keep the d: gran-d-mother.
+w class-room | 🏫 | You sit and learn in this room. | Our classroom is very clean.
+w sea-horse | 🌊 | A small sea animal with a head like a horse. | A seahorse is a very small fish.
+w some-thing | 📦 | A thing, but I do not say which. | There is something in the box.
+w ev-ery-one | 👨‍👩‍👧‍👦 | All the people. | Everyone laughed at the joke.
+
+@secret prefixes | Word beginnings | UNUSAL GIFTS > UNUSUAL GIFTS | nibbler | Undo
+r Unusal gifts. That is an unusual way to spell unusual. :: sign
+s Undo eats letters from long words. He hopes nobody will see it! :: typo
+s A little part at the beginning can change the meaning. {un} means not. Unhappy is not happy. :: sum un + happy = unhappy
+r {re} means again. Replay. Rewrite. {dis} means not, or the opposite. Dislike. :: sum re + play = replay
+s Here is the secret. The old word never changes. So dis and appear. Disappear, with one {s}. :: sum dis + appear = disappear
+r And mis plus spell. Misspell, with two of the letter {s}. Many people misspell misspell! :: sum mis + spell = misspell
+sort un: unlock, unkind, unusual | re: replay, return, refill
+w [un]-hap-py | 🙁 | Sad. | The baby is unhappy today.
+w [un]-lock | 🔓 | To open with a key. | Please unlock the door.
+w [un]-kind | 😠 | Not nice to others. | It is unkind to laugh at him.
+w [un]-u-su-al | 🦄 | Not normal. | That is an unusual color.
+w [re]-play | 🔁 | To play again. | We can replay the match.
+w [re]-write | ✍️ | To put it on paper again. | I will rewrite my story.
+w [re]-turn | ↩️ | To come or go back. | Please return the book to me.
+w [re]-fill | 🥤 | To make a glass full again. | Can you refill my water bottle?
+w [dis]-a-gree | 🙅 | To not think the same. | My friends disagree about the game.
+w [dis]-ap-pear | 💨 | To go away so no one can see it. | The stars disappear in the morning.
+w [dis]-like | 👎 | To not enjoy. | I dislike cold soup.
+w [mis]-spell | 🔤 | To write a word with the wrong letters. | I never misspell my name. | Mis plus spell: two s's.
+w [im]-pos-si-ble | 🚫 | It can never happen. | Nothing is impossible if you try.
+
+@secret suffixes | Word endings | BEAUTIFULL VIEW > BEAUTIFUL VIEW | sticky | Fulla
+s What a beautiful view! But the sign is too full. :: sign
+r Fulla sticks one more {l} on every word. Too much! :: typo
+s Full has two. But at the end of a word, {ful} has only one. Careful. Helpful. Beautiful. :: sum care + ful = careful
+r {less} means without. Careless. Endless. :: sum end + less = endless
+s {ly} tells us how. Quick, quickly. If the word ends with {l}, keep it. Final, finally. :: sum final + ly = finally
+sort ful: careful, helpful, useful | ly: quickly, slowly, friendly
+w care-[ful] | ⚠️ | Thinking, so nothing bad happens. | Be careful near the water.
+w help-[ful] | 🦸 | Always ready to do things for others. | My brother is very helpful.
+w beau-ti-[ful] | 🌺 | Very, very pretty. | The sea is beautiful at night. | Big elephants are ugly? No! They are beau-ti-ful: b-e-a-u.
+w won-der-[ful] | 🌟 | Really great. | We had a wonderful day.
+w col-or-[ful] | 🦜 | Red, blue, yellow and more, all together. | The parrot is colorful.
+w use-[ful] | 🔧 | Good for doing a job. | This map is very useful.
+w hope-[ful] | 🤞 | Thinking that good things will come. | We are hopeful about the match.
+w care-[less] | 🤦 | Not thinking, so things go wrong. | A careless driver is a danger.
+w end-[less] | 🛤️ | It never stops. | The desert looks endless.
+w quick-[ly] | ⚡ | In a fast way. | He quickly shut the door.
+w slow-[ly] | 🐌 | Not fast. | The turtle walks slowly.
+w friend-[ly] | 😃 | Kind and nice to people. | Our neighbor is very friendly.
+w fi-nal-[ly] | 🏁 | At last, after a long time. | We finally got home.
+w safe-[ly] | 🦺 | With no danger. | The plane landed safely.
+
+@secret lost-vowels | The hidden vowel | CHOCLATE BAR > CHOCOLATE BAR | nibbler | Munch
+r Choclate bar. My favorite! But it is too short. :: sign
+s Munch ate the middle {o}. When we speak fast, we eat letters too! :: typo
+s We say choc, late. But we write choc, o, late. :: cards choc-[o]-late
+r Say it like a robot, one piece at a time. Veg, e, ta, ble. In, ter, est, ing. :: cards veg-[e]-ta-ble, in-t[e]r-est-ing
+s The robot voice brings the hidden vowels back. It works for every big word! :: cards an-i-mal, fam-[i]-ly, dif-f[e]r-ent
+sort Food: chocolate, vegetable | Not food: camera, library, dinosaur
+w choc-[o]-late | 🍫 | Sweet and brown. Most children love it. | I like dark chocolate. | Robot voice: choc-o-late.
+w veg-[e]-ta-ble | 🥦 | A carrot is one, and a potato too. | A carrot is a vegetable. | Robot voice: veg-e-ta-ble. There is a table at the end!
+w fa-vor-[ite] | 💖 | The one you like best. | Blue is my favorite color. | Robot voice: fa-vor-ite.
+w dif-f[e]r-ent | 🔀 | Not the same. | We are all different. | Robot voice: dif-fer-ent.
+w in-t[e]r-est-ing | 🧐 | You want to know more about it. | This book is interesting. | Robot voice: in-ter-est-ing.
+w fam-[i]-ly | 👨‍👩‍👧‍👦 | Your parents, brothers and sisters. | My family loves the sea. | Robot voice: fam-i-ly.
+w cam-[e]r-a | 📷 | You take photos with it. | The camera is on the shelf. | Robot voice: cam-er-a.
+w an-[i]-mal | 🦁 | A cat, a lion or a fish. | The lion is a wild animal. | Robot voice: an-i-mal.
+w hos-pi-tal | 🏥 | Doctors and nurses work there. | The hospital is very big. | Robot voice: hos-pi-tal.
+w com-pu-t[er] | 💻 | A machine for work, games and learning. | My computer is slow today. | Robot voice: com-pu-ter.
+w im-por-tant | ❗ | It matters a lot. | Sleep is important for you. | There is an ant at the end: import-ant.
+w lib-[r]ar-y | 📚 | You can take books home from there. | The library is quiet. | Two r's: lib-rar-y.
+w di-n[o]-saur | 🦖 | A huge animal that lived long, long ago. | The dinosaur had sharp teeth. | Robot voice: di-no-saur.
+w res-t[au]-rant | 🍽️ | You go there to eat, and you pay. | We ate at a new restaurant. | Robot voice: res-tau-rant.
+
+@secret tion-ture | tion and ture | BUS STASHON > BUS STATION | copycat | Shunny
+s Bus stashon. I missed my bus because of this sign! :: sign
+r Shunny writes what she hears. Shun, shun, shun. :: typo
+s But at the end of a word, shun is almost always {tion}. Station. Action. Question. :: cards sta-[tion], ac-[tion], va-ca-[tion]
+r And cher at the end is often {ture}. Picture. Nature. Future. :: cards pic-[ture], na-[ture], fu-[ture]
+s Learn these four letters once, and you can write a thousand big words! :: big tion
+sort tion: station, action, vacation | ture: picture, nature, adventure
+w sta-[tion] | 🚉 | Trains and buses stop there. | The train is at the station.
+w ac-[tion] | 🎬 | Doing something. | This movie has a lot of action.
+w ques-[tion] | ❓ | You ask it and want an answer. | I have a question for you.
+w va-ca-[tion] | 🧳 | A trip or a long time with no work. | We had a long vacation.
+w di-rec-[tion] | 🧭 | Left, right, north or south. | We walked in the wrong direction.
+w at-ten-[tion] | 👂 | You pay it when you listen well. | Pay attention to the road. | At ten, attention!
+w in-ven-[tion] | 💡 | Something new that nobody made before. | The wheel was a great invention.
+w tel-e-vi-[sion] | 📺 | You watch shows on it. | We turned off the television. | This one is a rebel: sion.
+w pic-[ture] | 🖼️ | You draw it or take it with a camera. | I drew a picture of my cat.
+w na-[ture] | 🌿 | Trees, animals, seas and mountains. | I love walking in nature.
+w fu-[ture] | 🔮 | The time that is coming. | I want to be a pilot in the future.
+w ad-ven-[ture] | 🗺️ | An exciting trip. | The trip was a big adventure.
+w fur-ni-[ture] | 🛋️ | Chairs, tables and beds. | We moved the furniture.
+w tem-p[e]r-a-[ture] | 🌡️ | How hot or cold it is. | The temperature is high today. | Robot voice: tem-per-a-ture.
+
+@secret gh-words | Old gh words | NAYBOR'S GARDEN > NEIGHBOR'S GARDEN | hush | Ughy
+r Naybor. Hmm. My neighbor would not like this. :: sign
+s Ughy hides the old {gh}. Once upon a time, people really said it. Now it only sleeps there. :: typo
+s {eigh} says the name of the letter {a}. Eight. Weight. Neighbor. :: cards [eigh]t, w[eigh]t, n[eigh]-bor
+r {aught} says ought, like in caught, taught and daughter. :: cards c[augh]t, t[augh]t, d[augh]-ter
+s And {ought} sounds just the same. Bought, thought, brought. :: cards b[ough]t, th[ough]t, br[ough]t
+r Is it {au} or {ou}? Catch, caught. Teach, taught. They have an {a}, so write {au}! :: vs c[augh]t / b[ough]t
+sort aught: caught, taught, daughter | ought: bought, thought, brought
+w [eigh]t | 8️⃣ | The number after seven. | An octopus has eight arms.
+w w[eigh]t | ⚖️ | How heavy something is. | What is the weight of this bag?
+w n[eigh]-bor | 🏘️ | This person lives next to your house. | Our neighbor has a red car.
+w d[augh]-ter | 👧 | A girl is the ... of her mother. | Their daughter is a doctor.
+w c[augh]t | 🧤 | Took it from the air with your hands. | Omar caught the ball.
+w t[augh]t | 👨‍🏫 | Helped someone to learn. | My dad taught me to swim.
+w n[augh]-ty | 😼 | Doing bad little things. | The naughty cat broke a cup.
+w th[ough]t | 💭 | Used your brain. | I thought about the question.
+w b[ough]t | 🛍️ | Got it with money. | Mom bought a new lamp.
+w br[ough]t | 📦 | Came with something. | He brought me a glass of water.
+w f[ough]t | 🛡️ | Tried hard to stop someone or something. | The knights fought bravely.
+w thr[ough] | 🚇 | From one side to the other side. | The train goes through the tunnel. | It ends with ough, but it says oo.
+w al-th[ough] | 🌧️ | It means but. | We played although it was cold. | Al plus though.

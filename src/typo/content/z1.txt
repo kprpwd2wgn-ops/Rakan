@@ -1,0 +1,131 @@
+# Zone 1 · Fish Harbor. The line format is described at the top of ../content.py
+@zone harbor | Fish Harbor | Two letters, one sound
+
+@secret sh-ch | sh and ch | FICH SHOP > FISH SHOP | copycat | Chibby
+r Look at this sign. It says fich. Nobody wants to eat a fich! :: sign
+s Ha ha! That is Chibby. He mixes up {sh} and {ch}. :: typo
+s Two letters team up to make one sound. {sh} says shhh, like a quiet library. :: cards fi[sh], [sh]ark, bru[sh]
+r And {ch} says ch, ch, ch, like an old train. :: cards [ch]air, lun[ch], tea[ch]er
+s Say the word slowly. If you can hold the sound for a long time, write {sh}. If it stops fast, write {ch}. :: vs fini[sh] / bea[ch]
+sort sh: shark, brush, splash | ch: chair, lunch, teacher
+w fi[sh] | 🐟 | It lives in water and swims. | The fish swims in the sea.
+w [sh]ark | 🦈 | A big sea animal with sharp teeth. | The shark has sharp teeth.
+w bru[sh] | 🖌️ | You use it to paint or clean. | I brush my teeth at night.
+w fin-i[sh] | 🏁 | To come to the end. | Please finish your lunch.
+w [sh]irt | 👕 | You wear it on your body. | Omar has a blue shirt.
+w spla[sh] | 💦 | Water flying everywhere. | We splash in the pool.
+w [ch]air | 🪑 | You sit on it. | The cat is on my chair.
+w lun[ch] | 🍱 | The meal in the middle of the day. | We eat lunch at school.
+w [ch]eese | 🧀 | A yellow food made from milk. | The mouse likes cheese.
+w tea-[ch]er | 👩‍🏫 | This person helps you learn at school. | My teacher is very kind.
+w [ch]il-dren | 👧👦 | Girls and boys. | The children play in the park. | One child, many child-ren.
+w [ch]in | 😮 | It is under your mouth. | He has soup on his chin.
+w sand-wi[ch] | 🥪 | Bread with food in the middle. | I made a cheese sandwich. | There is sand in sandwich!
+
+@secret th-wh | th and wh | WALE WATCH > WHALE WATCH | nibbler | Hachoo
+s Oh dear. Wale watch? This poor whale lost its {h}! :: sign
+r That is Hachoo. He sneezes, and the letter {h} flies away. :: typo
+s For {th}, put your tongue between your teeth and blow. Three. Think. Mother. :: cards [th]ree, [th]ink, mo-[th]er
+r {wh} is sneaky. It sounds just like {w}. You must remember the quiet {h}. :: cards [wh]ale, [wh]ite, [wh]eel
+s Here is a trick. Most question words start with {wh}. When? Which? Why? What? :: cards [wh]en, [wh]ich, [wh]at
+sort th: three, teeth, bath | wh: whale, wheel, white
+w [th]ree | 3️⃣ | The number after two. | I have three red cars.
+w [th]ink | 🤔 | What your brain does. | I think it is a good idea.
+w tee[th] | 🦷 | They are white and they bite. | Brush your teeth, please.
+w ba[th] | 🛁 | You wash your whole body in it. | The baby is in the bath.
+w mo-[th]er | 👩 | Your mom. | My mother makes good soup.
+w wea-[th]er | ⛅ | Hot, cold, rain or sun. | The weather is hot today. | We eat at her house in any weather: we-at-her.
+w fea-[th]er | 🪶 | A bird has many of these. | I found a white feather.
+w wi[th] | 🤝 | Not without. | Come with me to the park.
+w [wh]ale | 🐋 | The biggest animal in the sea. | The whale is very big.
+w [wh]eel | 🎡 | It is round, and a car has four. | The wheel goes round and round.
+w [wh]ite | 🤍 | The color of milk. | The clouds are white.
+w [wh]en | ⏰ | You ask this about time. | When does the bus come?
+w [wh]i[ch] | ❓ | You ask this to choose one thing. | Which bag is yours? | Two teams: wh and ch.
+w [wh]is-per | 🤫 | To talk very quietly. | Please whisper in the library.
+
+@secret ck | ck or k | CLOK TOWER > CLOCK TOWER | nibbler | Kikko
+r The clock tower sign is broken. The letter {c} is gone. :: sign
+s Kikko ate it! He thinks {k} can do the job alone. :: typo
+r After one short vowel, the sound k needs two letters. {ck}. :: cards du[ck], clo[ck], bla[ck]
+s But after a long sound, or after another letter, one {k} is enough. :: cards mil[k], des[k], spea[k]
+r So remember. Short and quick? Use {ck}! :: big ck
+sort ck: duck, clock, rocket | k: milk, desk, mask
+w du[ck] | 🦆 | A bird that swims and says quack. | The duck is in the water.
+w clo[ck] | 🕐 | It tells you the time. | The clock is on the wall.
+w bla[ck] | 🖤 | The color of the night sky. | I have a black cat.
+w so[ck]s | 🧦 | You wear them on your feet. | My socks are wet.
+w po[ck]-et | 👖 | A small bag in your pants. | The key is in my pocket.
+w ro[ck]-et | 🚀 | It flies into space. | The rocket goes to the moon.
+w ti[ck]-et | 🎫 | You need it to get on a train. | Show me your ticket, please.
+w chi[ck]-en | 🐔 | This bird gives us eggs. | The chicken sits on an egg.
+w mil[k] | 🥛 | A white drink from a cow. | I drink milk every day.
+w des[k] | 🗄️ | You sit at it to write. | My book is on the desk.
+w mas[k] | 😷 | It covers your face. | The doctor has a mask.
+w as[k] | 🙋 | What you do with a question. | Ask your teacher for help.
+w spea[k] | 🗣️ | To say words. | Can you speak English?
+
+@secret floss | ff, ll, ss, zz | SHEL MUSEUM > SHELL MUSEUM | twinzy | Lonely Lou
+s Look! The shell museum lost a letter. Shell has two of the letter {l}. :: sign
+r Lonely Lou took it. He has no twin, so he steals from others. :: typo
+s In a short word, after one short vowel, {f}, {l}, {s} and {z} want a twin at the end. :: cards she[ll], cli[ff], dre[ss], bu[zz]
+r Hill. Two of them. Glass. Two of them. Off. Two of them. :: cards hi[ll], gla[ss], o[ff]
+s A few little rebels stay alone. Bus. Yes. If. This. :: cards bus, yes, if, this
+sort ll: hill, smell, bell | ss: class, dress, grass
+w be[ll] | 🔔 | It rings at school. | The bell rings at eight.
+w she[ll] | 🐚 | You find it on the beach. | I found a shell in the sand.
+w hi[ll] | ⛰️ | It is like a small mountain. | We ran up the hill.
+w sme[ll] | 👃 | Your nose does this. | I can smell the bread.
+w spe[ll] | 🔤 | To say or write the letters of a word. | Can you spell your name?
+w o[ff] | 📴 | Not on. | Turn off the light.
+w cli[ff] | 🏞️ | A high wall of rock by the sea. | The bird lives on a cliff.
+w sni[ff] | 🐕 | To smell with quick little breaths. | Dogs sniff everything.
+w gla[ss] | 🥃 | You drink water from it. | Here is a glass of water.
+w dre[ss] | 👗 | Girls wear it. | Lina has a green dress.
+w cla[ss] | 🏫 | You learn in it with other students. | Our class is on a trip.
+w gra[ss] | 🌱 | It is green and cows eat it. | The grass is wet today.
+w bu[zz] | 🐝 | The sound of a bee. | I can hear the bees buzz.
+
+@secret ng-nk | ng and nk | KIN CRAB > KING CRAB | nibbler | Gonk
+r Kin crab? I think they mean king crab. :: sign
+s Gonk ate the {g} again. He says nobody hears it! :: typo
+s Hold your nose and say ring. Your voice stops! That nose sound is written {ng}. :: cards ri[ng], ki[ng], lo[ng]
+r Now add k at the end. Pink. Bank. Drink. We write {nk}. :: cards pi[nk], ba[nk], dri[nk]
+s So listen to the end. Only your nose? {ng}. A little kick? {nk}. :: vs wi[ng] / wi[nk]
+sort ng: king, wing, strong | nk: pink, bank, trunk
+w ki[ng] | 👑 | He wears a crown. | The king lives in a castle.
+w ri[ng] | 💍 | You wear it on your finger. | My mom has a gold ring.
+w wi[ng] | 🐦 | A bird needs two to fly. | The bird hurt its wing.
+w lo[ng] | 📏 | Not short. | The snake is very long.
+w stro[ng] | 💪 | This person can lift heavy things. | The strong man lifts the box.
+w spri[ng] | 🌷 | The season after winter. | Flowers grow in spring.
+w hu[ng]-ry | 🍽️ | You feel this when you need food. | I am hungry and tired.
+w pi[nk] | 🌸 | Red and white make this color. | The flower is pink.
+w ba[nk] | 🏦 | You keep money there. | The bank is near my house.
+w dri[nk] | 🧃 | You do this with water or juice. | Drink your milk, please.
+w tha[nk] | 🙏 | You say this when someone helps you. | Thank you for the gift.
+w tru[nk] | 🐘 | The long nose of an elephant. | The elephant has a long trunk.
+w mo[nk]-ey | 🐒 | It climbs trees and eats bananas. | The monkey is in the tree. | Mon-key has a key at the end.
+
+@secret rebels-1 | Rebel words 1 | FREINDS CAFE > FRIENDS CAFE | swapper | Twisty
+s Some words are rebels. They do not follow the rules! :: sign
+r Twisty loves them, because people mix up the letters. :: typo
+s So we use tricks. A friend is with you to the end. Fri, end. Friend! :: cards fri[end]
+r Because. Big elephants can always understand small elephants. Take the first letters! :: big because
+s They has the word the inside. The, y. They. And what has a hat! :: cards [the]y, w[hat]
+r You must know these words by heart. Look, cover, write, and check. :: cards said, was, people
+sort Quiet e at the end: some, come, have | No e at the end: was, what, again
+w s[ai]d | 💬 | Yesterday I ... hello to you. | She said hello to me. | Snails are in danger: s-a-i-d.
+w w[a]s | ⏪ | Yesterday it ... hot. | It was a good day.
+w th[ey] | 👫 | Two or more people. | They are my friends. | The word the, then y.
+w wh[a]t | ❔ | You ask this about a thing. | What is in your bag? | There is a hat in what.
+w [who] | 🕵️ | You ask this about a person. | Who is at the door?
+w bec[au]se | 💡 | You say this to tell why. | I am wet because it is raining. | Big elephants can always understand small elephants.
+w fr[ie]nd | 🧑‍🤝‍🧑 | Someone you like and play with. | My friend has a new bike. | A fri-end is with you to the end.
+w p[eo]-ple | 👨‍👩‍👧‍👦 | Many men, women and children. | Many people live in the city. | Say it funny: pe-o-ple.
+w a-g[ai]n | 🔁 | One more time. | Can you say it again? | A gain: a-gain.
+w d[oe]s | ❓ | Where ... he live? | Where does he live?
+w s[o]m[e] | 🍪 | Not all of it. | I want some water.
+w c[o]m[e] | 👋 | The opposite of go. | Come and sit here.
+w hav[e] | 🎁 | I ... two hands. | I have two brothers.
+w w[ere] | ⏮️ | Yesterday we ... at home. | We were at the beach.

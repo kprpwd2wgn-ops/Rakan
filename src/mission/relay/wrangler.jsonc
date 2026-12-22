@@ -1,0 +1,9 @@
+{
+  // ساعي «نداء المهمة» في Cloudflare: npx wrangler deploy (من هذا المجلد)
+  "name": "nida",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "POSTMAN", "class_name": "Postman" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Postman"] }]
+}

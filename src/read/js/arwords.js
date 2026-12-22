@@ -99,7 +99,7 @@ RS.arw = {
   dent: 'انبعاج', die: 'يموت', different: 'مختلف', dinner: 'عشاء', dock: 'رصيف الميناء', doing: 'يفعل (الآن)', doll: 'دمية', donkey: 'حمار',
   door: 'باب', dream: 'حلم / يحلم', drive: 'يقود السيارة', drives: 'يقود السيارة', dry: 'جاف', dug: 'حفر', dull: 'ممل / باهت', during: 'أثناء',
   ear: 'أذن', early: 'مبكر', earth: 'الأرض', easy: 'سهل', egg: 'بيضة', eggs: 'بيض', end: 'نهاية / ينتهي', ends: 'ينتهي', even: 'حتى / زوجي (عدد)',
-  evening: 'مساء', ever: 'في أي وقت', everything: 'كل شيء', exciting: 'مثير', fact: 'حقيقة', fad: 'موضة عابرة', fake: 'مزيّف', fall: 'يسقط / الخريف',
+  evening: 'مساء', ever: 'في أي وقت', everything: 'كل شيء', exciting: 'مثير', fact: 'حقيقة', fad: 'موضة عابرة', fake: 'مزيّف', fall: 'يسقط / الخريف', fell: 'سقط / وقع',
   fame: 'شهرة', family: 'عائلة', fan: 'مروحة / مشجّع', far: 'بعيد', fast: 'سريع', fat: 'سمين', father: 'أب', favorite: 'المفضّل', fed: 'أطعم',
   feet: 'أقدام', field: 'حقل / ملعب', fin: 'زعنفة', fine: 'بخير / جيد', finish: 'ينهي', finished: 'أنهى', fire: 'نار', fist: 'قبضة اليد',
   fit: 'يناسب / لائق بدنيًا', five: 'خمسة', fix: 'يُصلح', floor: 'أرضية / طابق', flower: 'زهرة', fog: 'ضباب', folds: 'يطوي', follow: 'يتبع',
@@ -130,7 +130,7 @@ RS.arw = {
   shoe: 'حذاء', shoes: 'حذاء (زوج)', shore: 'شاطئ', shot: 'تسديدة', shout: 'يصرخ', shut: 'يغلق', shy: 'خجول', sick: 'مريض', side: 'جانب',
   sigh: 'يتنهّد', sing: 'ينشد', sink: 'مغسلة / يغرق', sip: 'يرشف', ski: 'يتزلّج', skip: 'يتخطّى', slap: 'يصفع', slip: 'ينزلق', smart: 'ذكي',
   smile: 'ابتسامة / يبتسم', smooth: 'ناعم / أملس', snap: 'ينكسر / يفرقع', someone: 'شخص ما', sometimes: 'أحيانًا', song: 'أنشودة', soon: 'قريبًا',
-  sore: 'متألّم', sorry: 'آسف', sound: 'صوت', space: 'فضاء / مسافة', special: 'خاص / مميز', speed: 'سرعة', spell: 'يتهجّى', split: 'يقسم',
+  sore: 'متألّم', sorry: 'آسف', sound: 'صوت', space: 'فضاء / مسافة', special: 'خاص / مميز', speed: 'سرعة', spell: 'يتهجّى', spill: 'يسكب', split: 'يقسم',
   spots: 'بقع', spring: 'الربيع / نابض', square: 'مربّع', stand: 'يقف', stem: 'ساق النبات', step: 'خطوة', still: 'ما زال / ساكن', story: 'قصة',
   street: 'شارع', string: 'خيط', strong: 'قوي', stuck: 'عالق', student: 'طالب', study: 'يدرس', suck: 'يمصّ', summer: 'الصيف', sunny: 'مشمس',
   super: 'رائع', swim: 'يسبح', swims: 'يسبح', tab: 'علامة تبويب', tablet: 'جهاز لوحي', tack: 'دبوس صغير', take: 'يأخذ', tale: 'حكاية', tall: 'طويل',
@@ -228,5 +228,15 @@ RS.arw = {
   matter: 'أمر / يهمّ', poster: 'ملصق', drawer: 'درج المكتب', meter: 'متر', liter: 'لتر', order: 'يطلب / ترتيب', officer: 'ضابط', business: 'عمل تجاري', belly: 'بطن',
   bully: 'متنمّر', apply: 'يطبّق / يتقدّم بطلب', likely: 'من المحتمل', hardly: 'بالكاد', nearly: 'تقريبًا', lately: 'مؤخرًا', spaceship: 'سفينة فضاء', interested: 'مهتم', bored: 'يشعر بالملل', used: 'استعمل / اعتاد',
   drawing: 'رسمة / يرسم', meeting: 'اجتماع', feeling: 'شعور', beginning: 'بداية', opening: 'فتحة / افتتاح', driver: 'سائق', farmer: 'مزارع', painter: 'رسّام', runner: 'عدّاء', swimmer: 'سبّاح',
-  winner: 'فائز', builder: 'بنّاء', speaker: 'متحدّث / مكبّر صوت', leader: 'قائد', singer: 'منشد', cleaner: 'عامل نظافة', waiter: 'نادل', shopkeeper: 'بائع', kicking: 'يركل (الآن)'
+  winner: 'فائز', builder: 'بنّاء', speaker: 'متحدّث / مكبّر صوت', leader: 'قائد', singer: 'منشد', cleaner: 'عامل نظافة', waiter: 'نادل', shopkeeper: 'بائع', kicking: 'يركل (الآن)',
+  /* the other recorded words: what Sara and Ryan say, and common words of his school texts */
+
+  /* the words of We Can! 3, his school book */
+
+  /* short forms */
+
+  /* days, months, numbers */
+
+  /* common words of simple English texts */
+
 };

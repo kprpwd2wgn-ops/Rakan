@@ -34,14 +34,15 @@ function updateStars() { $('#hStars b').textContent = P.stars; const s = $('#stS
 function addStars(n) { if (!n) return; P.stars += n; RS.markDay(); RS.save(); updateStars(); }
 /* the celebration's button says "Yay!"; in today's practice, once a step is done, it says "Next: …" and opens it */
 let celeAfter = null;
-function celeClose(run) { $('#cele').hidden = true; const f = celeAfter; celeAfter = null; $('#ceOk').textContent = 'Yay!'; if (run && f) f(); }
+function celeClose(run) { clearTimeout(celeSay); $('#cele').hidden = true; const f = celeAfter; celeAfter = null; $('#ceOk').textContent = 'Yay!'; if (run && f) f(); }
+let celeSay = 0;
 function celebrate(title, sub, n, who) {
   celeAfter = null; $('#ceOk').textContent = 'Yay!';
   $('#ceT').textContent = title; $('#ceP').textContent = sub || '';
   $('#ceN').hidden = !n; $('#ceN b').textContent = '+' + n;
   $('#cele').hidden = false; $('#ceOk').focus();
   if (n) addStars(n); else { RS.markDay(); RS.save(); }
-  if (canSpeak() && !S.mute) setTimeout(() => say(title, who || (Math.random() < 0.5 ? 'sara' : 'ryan')), 120);
+  clearTimeout(celeSay); if (canSpeak() && !S.mute) celeSay = setTimeout(() => say(title, who || (Math.random() < 0.5 ? 'sara' : 'ryan')), 120);
 }
 $('#ceOk').addEventListener('click', () => celeClose(true));
 
@@ -906,6 +907,7 @@ function renderSecret(s) {
    cfg.tasks (today's practice): the story day's tasks in order, each {m: mode or 'q' for the questions, t, info, role,
    show}; cfg.tdone marks the ones done today (saved), cfg.onEnd() runs when all are done, cfg.onQ() shows the questions,
    cfg.plain starts with the secret colors off. Without tasks, the five mode tabs are free to choose. */
+const dayShort = d => +d.slice(8) + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+d.slice(5, 7) - 1];
 const cbtn = (a, icon, label, cls, attr) => '<button class="cb' + (cls ? ' ' + cls : '') + '" data-c="' + a + '"' + (attr || '') + '>' + ico(icon) + '<span>' + label + '</span></button>';
 function Reader(host, cfg) {
   const T = cfg.tasks || null, TD = cfg.tdone || [];
@@ -977,7 +979,7 @@ function Reader(host, cfg) {
   }
   function draw() {
     const done = cfg.prog || {}, first = T ? openTask(-1) : -1;
-    const bar = T ? '<div class="modes gotasks" style="--n:' + T.length + '" aria-label="Today\'s reading">' + T.map((t, k) => '<button data-gt="' + k + '" class="' + (k === R.ti ? 'on' : '') + '"' + (!TD[k] && k !== first && k !== R.ti ? ' disabled' : '') + '>' + (k + 1) + '. ' + esc(t.t) + (TD[k] ? '<i class="ok">' + ico('check') + '</i>' : '') + '</button>').join('') + '</div>'
+    const bar = T ? '<div class="modes gotasks" aria-label="Today\'s reading"' + (T.length < 2 ? ' hidden' : '') + '>' + T.map((t, k) => '<button data-gt="' + k + '" class="' + (k === R.ti ? 'on' : '') + '"' + (!TD[k] && k !== first && k !== R.ti ? ' disabled' : '') + '>' + (k + 1) + '. ' + esc(t.t) + (TD[k] ? '<i class="ok">' + ico('check') + '</i>' : '') + '</button>').join('') + '</div>'
       : '<div class="modes" role="tablist" aria-label="Reading modes">' + MODES.map(m => '<button role="tab" data-m="' + m.id + '" class="' + (R.mode === m.id ? 'on' : '') + '" aria-selected="' + (R.mode === m.id) + '">' + m.t + (done[m.id] || (m.id === 'timer' && (cfg.store.runs || []).length) ? '<i class="ok">' + ico('check') + '</i>' : '') + '</button>').join('') + '</div>';
     host.innerHTML = bar + '<div class="rinfo"><p class="minfo">' + esc((T && T[R.ti].info) || INFO[R.mode] || '') + '</p><button class="aa' + (R.tools ? ' on' : '') + '" data-tgs aria-expanded="' + R.tools + '" aria-label="Text size and colors">Aa</button></div>' +
       '<div class="tools"' + (R.tools ? '' : ' hidden') + '>' + tools() + '</div>' +
@@ -1100,8 +1102,8 @@ function Reader(host, cfg) {
     const runs = (cfg.store.runs || []).slice(-6), mx = Math.max(1, ...runs.map(x => x.c || x.w)), best = bestOf(cfg.store.runs);
     const missed = [...R.err].map(k => k.split('-').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([l, k]) => L[l].words[k].w);
     $('.rres', host).innerHTML = '<div class="res"><div class="big3"><div><b>' + U.fmtTime(r.s) + '</b><span>time</span></div><div><b>' + (r.c || r.w) + '</b><span>words a minute</span></div><div><b>' + r.a + '%</b><span>correct</span></div></div>' +
-      '<p class="msg">' + (r.e ? r.e + ' word' + (r.e > 1 ? 's' : '') + ' to practice. Tap them below to hear them.' : 'Grown-up: tap any missed word to count it.') + '</p>' +
-      '<div class="runs">' + runs.map(x => '<div class="run' + ((x.c || x.w) === best ? ' best' : '') + '"><span>' + esc(x.d.slice(5)) + '</span><div class="rb"><i style="width:' + Math.round((x.c || x.w) / mx * 100) + '%"></i></div><b>' + (x.c || x.w) + '</b></div>').join('') + '</div>' +
+      '<p class="msg">' + (r.e ? r.e + ' word' + (r.e > 1 ? 's' : '') + ' to practice. Tap ' + (r.e > 1 ? 'them below to hear them.' : 'it below to hear it.') : 'Grown-up: tap any missed word to count it.') + '</p>' +
+      '<div class="runs">' + runs.map(x => '<div class="run' + ((x.c || x.w) === best ? ' best' : '') + '"><span>' + dayShort(x.d) + '</span><div class="rb"><i style="width:' + Math.round((x.c || x.w) / mx * 100) + '%"></i></div><b>' + (x.c || x.w) + '</b></div>').join('') + '</div>' +
       (missed.length ? '<div class="warm">' + missed.map(w => '<button class="wchip" data-ew="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>' : '') + '</div>';
   }
   function markErr(el) {
@@ -1571,16 +1573,17 @@ function loadItem() {
   let pool; do { pool = U.shuffle(parts); } while (parts.length > 1 && pool.every((p, k) => p.k === k));
   bPool = pool; bPlaced = []; bCur = it.id;
 }
+const builtText = gs => gs && gs.build ? gs.build.filter(id => (P.go.bt || []).includes(id)).length + ' of ' + gs.build.length + ' built today' : BITEMS.filter(b => P.bld[b.id]).length + ' of ' + BITEMS.length + ' built';
 function drawBuild() {
   const L = bList(), it = L[bIdx]; if (!it) return;
   if (bCur !== it.id) loadItem();
-  const solved = BITEMS.filter(b => P.bld[b.id]).length, gs = goSent(), today = gs && (P.go.bt || []).includes(it.id);
+  const gs = goSent(), today = gs && (P.go.bt || []).includes(it.id);
   const st = storyById(it.story), full = bPlaced.length === it.p.length;
   const placedK = new Set(bPlaced.map(p => p.k));
   const ghosts = bColor ? it.p.slice(bPlaced.length).map(p => '<span class="ghost r-' + p[1] + '">' + ROLE[p[1]].t + '</span>').join('') : '';
   const ok = b => '<span class="b-ok">' + ico('check') + b + '</span>', act = (id, icon, label, main) => '<button class="cb' + (main ? ' main' : '') + '" id="' + id + '">' + ico(icon) + '<span>' + label + '</span></button>';
   $('#bld').className = 'bld' + (bColor ? '' : ' plain');
-  $('#bld').innerHTML = '<div class="b-top"><h2>Sentence ' + (bIdx + 1) + ' of ' + L.length + '</h2><span>' + (gs ? (P.go.bt || []).filter(id => gs.build.includes(id)).length + ' of ' + L.length + ' built today' : solved + ' of ' + BITEMS.length + ' built') + '</span></div>' +
+  $('#bld').innerHTML = '<div class="b-top"><h2>Sentence ' + (bIdx + 1) + ' of ' + L.length + '</h2><span id="bCount">' + builtText(gs) + '</span></div>' +
     '<div class="b-set">' + (gs ? '' : '<select id="bStory" aria-label="Choose a story"><option value="all">All stories</option>' + RS.stories.map(s => '<option value="' + s.id + '"' + (bFilter === s.id ? ' selected' : '') + '>' + esc(s.t) + '</option>').join('') + '</select>') +
     '<button class="tg' + (bColor ? ' on' : '') + '" id="bCol" aria-pressed="' + bColor + '">Color help</button>' + (today ? ok('Built today') : P.bld[it.id] ? ok('Built before') : '') + '</div>' +
     '<p class="b-how">' + (gs || bFilter !== 'all' || !st ? '' : '<b>' + esc(st.t) + '.</b> ') + 'Tap the cars in the right order.</p>' +
@@ -1612,6 +1615,7 @@ $('#bld').addEventListener('click', e => {
       // today's practice: the step is done once each of today's sentences was built today (after the sentence is said)
       const gs = goSent(); let fin = false;
       if (gs && gs.build) { const g = P.go; g.bt = g.bt || []; if (!g.bt.includes(it.id)) { g.bt.push(it.id); RS.save(); } fin = gs.build.every(id => g.bt.includes(id)); }
+      $('#bCount').textContent = builtText(gs);
       sayThen(alt ? RS.tx.built(it, true) : sentence, bWho, fin ? () => { if (goIs('sent')) goStepDone('sent'); } : null);
       $('#bNext').classList.add('main'); $('#bCheck').classList.remove('main');
     } else {

@@ -5,7 +5,10 @@
 // the poems, the rules and the sounds pages, a your-turn card where no microphone works, then the mistakes review (a
 // lesson answered wrong first, two review rounds a day apart) and the parents' report. The games were taken out on
 // 19 Dec 2026, and the book key (unit 0) the same day. Timers run 20 times faster. Saves one screenshot of each kind of scene.
-// usage: node tools/wecan-play.js [unit numbers...] [--shots <dir>] [--wrong]
+// With --2 it plays the second part (we-can-3-explain-2.html), and then its own screens: every lesson's window, every word of the
+// lesson and its card (letters, meaning, an example, said into the microphone), the lesson's text, its challenge, and the words
+// that come back to be kept in mind.
+// usage: node tools/wecan-play.js [--2] [unit numbers...] [--shots <dir>] [--wrong]
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
@@ -14,9 +17,10 @@ const { chromium } = require('playwright');
   const args = process.argv.slice(2);
   const shotsAt = args.indexOf('--shots'), shots = shotsAt >= 0 ? args[shotsAt + 1] : null;
   const wrong = args.includes('--wrong');
+  const two = args.includes('--2');
   const only = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== '--shots').map(Number);
   if (shots) fs.mkdirSync(shots, { recursive: true });
-  const file = path.resolve(__dirname, '..', 'we-can-3-explain.html');
+  const file = path.resolve(__dirname, '..', two ? 'we-can-3-explain-2.html' : 'we-can-3-explain.html');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1 });
   const errors = [];
@@ -143,6 +147,92 @@ const { chromium } = require('playwright');
     if (!done) errors.push(`${id}: not marked done`);
   }
 
+  // the second part's own screens
+  async function windows() {
+    await page.evaluate(() => { ST.hw = undefined; for (const k in KNOWN) delete KNOWN[k]; ST.lit = {}; ST.ls = {}; ST.ls.u1l1 = { s: 3, d: true, p: LESSON.u1l1.parts.map(() => ({ ok: 1, qs: 1, got: 1, gold: 1 })) }; save(); go('home', null, false); });
+    await page.waitForTimeout(400);
+    const home = await page.evaluate(() => ({ wins: document.querySelectorAll('.win').length, lit: document.querySelectorAll('.win.lit').length, want: UNITS.reduce((a, u) => a + u.lessons.length, 0) }));
+    if (home.wins !== home.want || home.lit !== 1) errors.push(`building: ${JSON.stringify(home)}`);
+    const mine = await page.evaluate(only => LESSONS.filter(L => !only.length || only.includes(L.u.n)).map(L => L.id), only);
+    let words = 0, cards = 0, noNote = 0;
+    for (const id of mine) {
+      await page.evaluate(id => { nav.length = 0; go('home', null, false); document.querySelector(`[data-l="${id}"]`).click(); }, id);
+      await page.waitForTimeout(80);
+      const w = await page.evaluate(() => ({ at: SC.name, tiles: [...document.querySelectorAll('.wtile')].map(b => b.id), wide: document.documentElement.scrollWidth }));
+      if (w.at !== 'window' || !w.tiles.includes('w-words') || !w.tiles.includes('w-text') || !w.tiles.includes('w-quiz')) errors.push(`${id}: its window did not open: ${JSON.stringify(w)}`);
+      if (w.wide > 390) errors.push(`${id}: the window screen is ${w.wide} wide`);
+      await shot('window');
+      // every word has a card with a meaning (a number has its figure) and goes on to the next one
+      await page.click('#w-words'); await page.waitForTimeout(60);
+      const r = await page.evaluate(async id => {
+        const L = LESSON[id], ws = lessonWords(L), bad = [], tiles = [...document.querySelectorAll('.wd')];
+        if (tiles.length !== ws.length) bad.push(`${tiles.length} tiles for ${ws.length} words`);
+        tiles.forEach(b => { if (!b.querySelector('.wa').textContent.trim()) bad.push('no meaning on ' + b.textContent); });
+        document.querySelector('.wd[data-i="0"]').click();
+        let n = 0, plain = 0;
+        for (let i = 0; i < ws.length; i++) {
+          const c = document.querySelector('.shc'); if (!c) { bad.push('no card at ' + ws[i].e); break; }
+          if (c.getAttribute('aria-label') !== ws[i].e) bad.push(`card ${c.getAttribute('aria-label')} for ${ws[i].e}`);
+          if (!c.querySelector('.mean').textContent.trim()) bad.push('no meaning: ' + ws[i].e);
+          if (/undefined|null|NaN/.test(c.innerHTML)) bad.push('undefined on the card of ' + ws[i].e);
+          if (c.querySelector('.shw').textContent.replace(/·/g, '') !== ws[i].e) bad.push(`letters: ${c.querySelector('.shw').textContent} for ${ws[i].e}`);
+          if (!c.querySelector('.shnotes')) plain++;
+          n++; c.querySelector('#snext').click(); await new Promise(f => f());
+        }
+        if (document.getElementById('sheet')) bad.push('the last card did not close');
+        return { bad, n, plain, words: ws.length };
+      }, id);
+      r.bad.forEach(b => errors.push(`${id}: ${b}`)); words += r.words; cards += r.n; noNote += r.plain;
+      await shot('lwords');
+      // the text: each line said, each word opens its card
+      await page.evaluate(() => { back(); }); await page.waitForTimeout(40); await page.click('#w-text'); await page.waitForTimeout(60);
+      const t = await page.evaluate(() => { const bad = [], ks = [...document.querySelectorAll('.lt1 .kw')], seen = new Set();
+        for (const k of ks) { const w = k.dataset.w; if (!w || seen.has(w.toLowerCase())) continue; seen.add(w.toLowerCase()); k.click(); const c = document.querySelector('.shc'); if (!c) bad.push('no card for the word ' + w); closeSheet(); }
+        return { bad, lines: document.querySelectorAll('.lt1').length, words: seen.size }; });
+      t.bad.forEach(b => errors.push(`${id} text: ${b}`)); if (!t.lines) errors.push(`${id}: no text`);
+      await shot('ltext');
+      // the other tiles: rules, sounds, poems, map
+      for (const x of w.tiles.filter(x => /rules|snds|chants|map/.test(x))) {
+        await page.evaluate(id => { nav.length = 0; go('home', null, false); go('window', LESSON[id]); }, id); await page.waitForTimeout(40);
+        await page.click('#' + x); await page.waitForTimeout(60);
+        const at = await page.evaluate(() => ({ n: SC.name, k: SC.name === 'player' ? P.scenes.map(s => s.k) : [] }));
+        if (x === 'w-rules' && (at.n !== 'player' || !at.k.includes('tab'))) errors.push(`${id}: rules opened ${JSON.stringify(at)}`);
+        if (x === 'w-snds' && (at.n !== 'player' || at.k.some(k => k !== 'snd'))) errors.push(`${id}: sounds opened ${JSON.stringify(at)}`);
+        if (x === 'w-chants' && !/reader|chants/.test(at.n)) errors.push(`${id}: poems opened ${JSON.stringify(at)}`);
+        if (x === 'w-map' && at.n !== 'map') errors.push(`${id}: the map did not open`);
+      }
+      // the challenge
+      await page.evaluate(id => { nav.length = 0; go('home', null, false); go('window', LESSON[id]); }, id); await page.waitForTimeout(40);
+      await page.click('#w-quiz'); await page.waitForTimeout(60);
+      const n = await page.evaluate(() => P.scenes.length); if (n < 6) errors.push(`${id}: the challenge has ${n} questions`);
+      const end = await playOn(`${id} challenge`, 'right'); if (end !== 'end') errors.push(`${id}: the challenge ended at ${end}`);
+      await shot('challenge-end');
+      const best = await page.evaluate(id => lsOf(id).c, id); if (!best || best[0] !== best[1]) errors.push(`${id}: the challenge's result is ${JSON.stringify(best)}`);
+    }
+    // the word card's microphone and its slow, spelled and example buttons
+    await page.evaluate(() => { nav.length = 0; go('home', null, false); go('window', LESSONS[0]); go('lwords', LESSONS[0]); }); await page.waitForTimeout(80);
+    await page.click('.wd'); await page.waitForTimeout(150);
+    for (const [said, cls] of [['right', '.okc'], ['wrong', '.noc']]) {
+      await page.evaluate(x => { const w = document.querySelector('.shc').getAttribute('aria-label'); EAR.fake = () => x === 'right' ? w : 'banana'; }, said);
+      await page.click('#s4'); await page.waitForTimeout(200);
+      if (!(await page.$('#sh1 ' + cls))) errors.push(`word card: a ${said} answer into the microphone showed ${await page.$eval('#sh1', e => e.textContent)}`);
+    }
+    for (const x of ['#s1', '#s2', '#s3', '#sex']) if (await page.$(x)) { await page.click(x); await page.waitForTimeout(60); }
+    await shot('sheet');
+    // words to keep in mind: a station's words come back the next day, and later after each right answer
+    const kept = await page.evaluate(() => { closeSheet(); for (const k in BOX) delete BOX[k]; learnPart(LESSONS[0], 0); const n = Object.keys(BOX).length, now = dueWords().length; for (const k in BOX) BOX[k][1] = dayNo(); save(); nav.length = 0; go('home', null, false); return { n, now }; });
+    if (!kept.n || kept.now) errors.push(`words to keep: ${JSON.stringify(kept)}`);
+    await page.click('#keep'); await page.waitForTimeout(80);
+    const kEnd = await playOn('words to keep', 'right');
+    const later = await page.evaluate(() => ({ at: SC.name, lv: Object.values(BOX).filter(b => b[0] === 1 && b[1] === dayNo() + 1).length, n: Object.keys(BOX).length }));
+    if (kEnd !== 'end' || later.lv !== Math.min(10, later.n)) errors.push(`words to keep, after a round: ${kEnd} ${JSON.stringify(later)}`);
+    await shot('keep-end');
+    await page.evaluate(() => { nav.length = 0; go('home', null, false); go('abc'); }); await page.fill('#fq', 'week'); await page.waitForTimeout(60);
+    if (!(await page.$$('.wd')).length) errors.push('find a word: nothing for «week»');
+    await shot('find');
+    console.log(`${mine.length} windows, ${words} words on their pages, ${cards} cards (${noNote} with no letter note)`);
+  }
+
   for (const u of units) {
     if (only.length && !only.includes(u.n)) continue;
     for (const L of u.lessons) await playLesson(L.id, wrong ? 'wrong' : 'right');
@@ -229,6 +319,7 @@ const { chromium } = require('playwright');
   await page.evaluate(() => { ST.miss = { 'p|Listen': { q: { k: 'q', t: 'p', e: 'Listen', no: ['Read', 'Write'] }, un: 0, from: 'u0l1', n: 1, r: 0, due: 0, t: Date.now() } }; migrate(); });
   const key = await page.evaluate(() => ({ u0: UNITS.some(u => u.n === 0), left: Object.keys(ST.miss).length, txt: document.body.innerHTML.includes('مفتاح الكتاب') }));
   if (key.u0 || key.left) errors.push(`book key: ${JSON.stringify(key)}`);
+  if (two) await windows();
   const said = await page.evaluate(() => { const shown = new Set(Object.values(CORE).flatMap(t => pieces(t).filter(x => x.k === 'r').map(x => x.t)));
     return { n: SAID.length, bad: [...new Set(SAID.filter(t => shown.has(t) || /الْمَحَطَّةُ|اِضْغَطْ/.test(t)))] }; });
   if (!said.n) errors.push('Robo said nothing at all');

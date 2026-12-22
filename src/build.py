@@ -198,7 +198,7 @@ def build_wecan2():
     eng=rd(os.path.join(R,'read','js'),'engine.js'); a,z=eng.index('/* ---------------- letter patterns'),eng.index('/* ---------------- voices')
     ph="const PH = (() => { const RS = { ph: {} }, U = { esc: s => String(s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])) };\n"+eng[a:z].rstrip()+"\nreturn PH; })();"
     html=rd(S2,'page.html')
-    for k,v in (('/*CSS*/',rd(S1,'style.css')),('/*CSS2*/',rd(S2,'style.css')),('/*DATA*/',data),('/*ART*/',rd(S1,'art.js')),('/*ART2*/',rd(S2,'art.js')),('/*PH*/',ph),
+    for k,v in (('/*CSS*/',rd(S1,'style.css')),('/*CSS2*/',rd(S2,'style.css')),('/*DATA*/',data),('/*ART*/',rd(S1,'art.js')),('/*ART2*/',rd(S2,'art.js')),('/*PH*/',ph),('/*LETTERS*/',rd(S2,'letters.js')),
                 ('/*APP*/',rd(S1,'app.js')),('/*MIC*/',rd(S1,'mic.js')),('/*STATIONS*/',rd(S1,'stations.js')),('/*WINDOWS*/',rd(S2,'windows.js'))):
         assert html.count(k)==1,k; html=html.replace(k,v)
     open(os.path.join(O,'we-can-3-explain-2.html'),'w',encoding='utf-8').write(html)

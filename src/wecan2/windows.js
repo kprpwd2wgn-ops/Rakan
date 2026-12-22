@@ -61,7 +61,7 @@ const wIcon = L => L.kind === 'quiz' ? '🏆' : L.icon || KIND_ICON[L.kind] || '
 function windowBtn(L) {
   const s = lsOf(L.id), st = winState(L), n = L.parts ? L.parts.length : 0;
   return `<button class="win ${st}" data-l="${L.id}" aria-label="${esc(L.en)}"><span class="pane"><i class="cur l"></i><i class="cur r"></i><span class="em">${pic(wIcon(L))}</span>${st === 'half' && n ? `<span class="wbar"><i style="width:${Math.round(100 * partsGot(L) / n)}%"></i></span>` : ''}</span>
-    <span class="wt en">${esc(L.en)}</span><span class="wa">${seg(L.a)}</span><span class="wp">${L.page ? 'ص ' + num(L.page) : 'أسئلة الوحدة كلها'}</span>${st === 'lit' ? starRow(s.s) : ''}</button>`;
+    <span class="nt en">${esc(L.en)}</span><span class="na">${seg(L.a)}</span><span class="np">${L.page ? 'ص ' + num(L.page) : 'أسئلة الوحدة كلها'}</span>${st === 'lit' ? starRow(s.s) : ''}</button>`;
 }
 function building(toUnit) {
   const lit = litCount(), all = winAll(), next = LESSONS.find(L => !lsOf(L.id).d);
@@ -151,8 +151,9 @@ const sub = (L, t, scenes) => ({ id: L.id, kind: 'sub', en: L.en, a: t, page: ''
 
 /* ---------- every word of a lesson ---------- */
 let AUTO = 0;
+const longest = e => Math.max(...e.split(/\s+/).map(x => x.length));
 function wordTile(w, i) {
-  return `<button class="wd${heard(w) ? ' hd' : ''}" data-i="${i}">${w.g === 0 || w.p ? `<span class="wp">${pic(w.p)}</span>` : ''}<span class="we${w.e.length > 13 ? ' sm' : ''}">${paint(w.e)}</span><span class="wa">${w.d ? w.d : seg(w.a)}</span></button>`;
+  return `<button class="wd${heard(w) ? ' hd' : ''}" data-i="${i}">${w.g === 0 || w.p ? `<span class="wp">${pic(w.p)}</span>` : ''}<span class="we${longest(w.e) > 11 ? ' xs' : longest(w.e) > 9 ? ' sm' : ''}">${paint(w.e)}</span><span class="wa">${w.d ? w.d : seg(w.a)}</span></button>`;
 }
 function lessonWordsPage(L) {
   const ws = lessonWords(L), G = [['🖼️ كلمات الدرس', 0], ['🔤 بقية كلماته', 1], ['👤 أسماء وأماكن وأرقام', 2]];
@@ -203,30 +204,30 @@ function exampleOf(e, L) {
   if (!x) for (const X of LESSONS) { if (X === L) continue; x = from(X); if (x) break; }
   return EX[key] = x || null;
 }
-// what the letters of a word do, in a few Arabic words shown on the card (made from PH.analyze, the reading program's rules)
-const ALSO = (t, a) => ({ t, a });
+// what the letters of a word do, in a few Arabic words shown on the card: from letters.js (SAYS, LIKE), else from the reading program's rules
 const PH_AR = [
-  [/^Short form: (.+) = (.+)\.$/, m => ALSO(m[1], `اختصار <b class="en">${m[2]}</b>`)], [/^Heart word/, () => ALSO('❤️', 'كلمة لا تتبع القواعد، نحفظ شكلها')],
-  [/^tion says chun/, () => ALSO('tion', 'هنا نسمعها «تشُن»')], [/^tion at/, () => ALSO('tion', 'نسمعها «شُن»')], [/^sion/, () => ALSO('sion', 'نسمعها «شُن» أو «جُن»')], [/^ture/, () => ALSO('ture', 'نسمعها «تشَر»')],
-  [/^ous/, () => ALSO('ous', 'نسمعها «أَس»')], [/^A consonant \+ le/, () => ALSO('le', 'نسمع لامًا خفيفة في آخرها')], [/^-ed here sounds like (\w+)/, m => ALSO('ed', 'نسمعها <b class="en">' + ({ t: '/t/', d: '/d/', id: '/id/' }[m[1]] || m[1]) + '</b>')],
-  [/^In kn/, () => ALSO('kn', 'حرف <b class="en">k</b> ساكت')], [/^In wr/, () => ALSO('wr', 'حرف <b class="en">w</b> ساكت')], [/^In gn/, () => ALSO('gn', 'حرف <b class="en">g</b> ساكت')], [/^After m/, () => ALSO('mb', 'حرف <b class="en">b</b> ساكت')],
-  [/^The t is quiet/, () => ALSO('t', 'حرف <b class="en">t</b> هنا ساكت')], [/^In alk/, () => ALSO('alk', 'حرف <b class="en">l</b> ساكت')], [/^The l is quiet/, () => ALSO('l', 'حرف <b class="en">l</b> هنا ساكت')],
-  [/^eigh/, () => ALSO('eigh', 'مثل اسم الحرف <b class="en">A</b>')], [/^augh/, () => ALSO('augh', 'نسمعها <b class="en">aw</b>، و<b class="en">gh</b> ساكتان')], [/^ough/, () => ALSO('ough', 'لها أصوات كثيرة، نحفظها كلمة كلمة')], [/^igh/, () => ALSO('igh', 'مثل اسم الحرف <b class="en">I</b>، و<b class="en">gh</b> ساكتان')],
-  [/^tch/, () => ALSO('tch', 'ثلاثة حروف، وصوت واحد: <b class="en">ch</b>')], [/^dge/, () => ALSO('dge', 'مثل <b class="en">j</b>')], [/^sh says/, () => ALSO('sh', 'مثل الشين')], [/^ch says k/, () => ALSO('ch', 'مثل الكاف في هذه الكلمة')], [/^ch says sh/, () => ALSO('ch', 'مثل الشين في هذه الكلمة')], [/^ch says ch/, () => ALSO('ch', 'صوت «تش»')],
-  [/^th:/, () => ALSO('th', 'مثل الثاء أو الذال، واللسان بين الأسنان')], [/^wh/, () => ALSO('wh', 'مثل الواو')], [/^ph/, () => ALSO('ph', 'مثل الفاء')], [/^ck/, () => ALSO('ck', 'صوت واحد مثل الكاف')], [/^ng/, () => ALSO('ng', 'صوت يخرج من الأنف')], [/^nk/, () => ALSO('nk', 'نون من الأنف ثم كاف')], [/^qu/, () => ALSO('qu', 'كاف ثم واو')],
-  [/^Before nd or ld, i/, () => ALSO('i', 'تقول اسمها <b class="en">I</b>')], [/^Before ld, o/, () => ALSO('o', 'تقول اسمها <b class="en">O</b>')], [/^In most/, () => ALSO('o', 'تقول اسمها <b class="en">O</b>')],
-  [/^air/, () => ALSO('air', 'صوت واحد، مثل <b class="en">chair</b>')], [/^ear/, () => ALSO('ear', 'مثل <b class="en">hear</b> أو <b class="en">bear</b> أو <b class="en">learn</b>')], [/^eer/, () => ALSO('eer', 'مثل <b class="en">deer</b>')], [/^are/, () => ALSO('are', 'مثل <b class="en">share</b>')], [/^ore/, () => ALSO('ore', 'مثل <b class="en">more</b>')],
-  [/^ai/, () => ALSO('ai', 'مثل اسم الحرف <b class="en">A</b>')], [/^ay/, () => ALSO('ay', 'مثل اسم الحرف <b class="en">A</b>')], [/^ee/, () => ALSO('ee', 'مثل اسم الحرف <b class="en">E</b>')], [/^ea/, () => ALSO('ea', 'مثل <b class="en">eat</b>، وأحيانًا مثل <b class="en">bread</b>')], [/^oa/, () => ALSO('oa', 'مثل اسم الحرف <b class="en">O</b>')], [/^oe/, () => ALSO('oe', 'مثل اسم الحرف <b class="en">O</b>')],
-  [/^oi/, () => ALSO('oi', 'مثل <b class="en">boy</b>')], [/^oy/, () => ALSO('oy', 'مثل <b class="en">boy</b>')], [/^oo/, () => ALSO('oo', 'مثل <b class="en">moon</b> أو <b class="en">book</b>')], [/^ou/, () => ALSO('ou', 'مثل <b class="en">house</b> في كثير من الكلمات')], [/^ow/, () => ALSO('ow', 'مثل <b class="en">cow</b> أو <b class="en">snow</b>')], [/^au/, () => ALSO('au', 'مثل <b class="en">saw</b>')], [/^aw/, () => ALSO('aw', 'مثل <b class="en">saw</b>')],
-  [/^ew/, () => ALSO('ew', 'مثل <b class="en">new</b>')], [/^ue/, () => ALSO('ue', 'مثل <b class="en">blue</b>')], [/^ui/, () => ALSO('ui', 'مثل <b class="en">fruit</b>')], [/^ie at the end of/, () => ALSO('ie', 'مثل اسم الحرف <b class="en">E</b>')], [/^ie at/, () => ALSO('ie', 'مثل اسم الحرف <b class="en">I</b>')], [/^ey/, () => ALSO('ey', 'مثل اسم الحرف <b class="en">E</b>')], [/^al says/, () => ALSO('al', 'مثل <b class="en">ball</b>')],
-  [/^After w, ar/, () => ALSO('war', 'مثل <b class="en">warm</b>')], [/^After w, or/, () => ALSO('wor', 'مثل <b class="en">work</b>')], [/^Bossy r: ar/, () => ALSO('ar', 'مثل <b class="en">car</b>')], [/^Bossy r: or/, () => ALSO('or', 'مثل <b class="en">fork</b>')], [/^Bossy r: er/, () => ALSO('er · ir · ur', 'الثلاثة صوت واحد، مثل <b class="en">bird</b>')],
-  [/^Magic e: .* make[s]? (\w)/, m => ALSO('e', `ساكتة في الآخر، وتجعل الحرف يقول اسمه <b class="en">${m[1]}</b>`)], [/^c says s/, () => ALSO('c', 'قبل <b class="en">e, i, y</b> مثل السين')], [/^g says j/, () => ALSO('g', 'هنا مثل <b class="en">j</b>')], [/^y at the end of a longer/, () => ALSO('y', 'في الآخر مثل اسم الحرف <b class="en">E</b>')], [/^y at the end of a short/, () => ALSO('y', 'في الآخر مثل اسم الحرف <b class="en">I</b>')],
+  [/^Short form: (.+) = (.+)\.$/, m => [m[1], 'اختصار ' + enB(m[2])]],
+  [/^tion says chun/, () => ['tion', likeAr('chun')]], [/^tion at/, () => ['tion', likeAr('shun')]], [/^sion/, () => ['sion', likeAr('shun')]], [/^ture/, () => ['ture', likeAr('cher')]], [/^ous/, () => ['ous', likeAr('us')]],
+  [/^A consonant \+ le/, () => ['le', 'نسمع لامًا خفيفة في آخرها']], [/^-ed here sounds like (\w+)/, m => ['ed', 'نسمعها ' + enB({ t: 't', d: 'd', id: 'id' }[m[1]])]],
+  [/^In (kn|wr|gn)/, m => [m[1], 'حرف ' + enB({ kn: 'k', wr: 'w', gn: 'g' }[m[1]]) + ' ساكت']], [/^After m/, () => ['mb', 'حرف ' + enB('b') + ' ساكت']], [/^The t is quiet/, () => ['t', 'حرف ساكت، لا نسمعه']], [/^The l is quiet/, () => ['l', 'حرف ساكت، لا نسمعه']],
+  [/^In alk/, () => ['al', 'مثل ' + enB('saw') + '، و' + enB('l') + ' ساكت']], [/^eigh/, () => ['eigh', likeAr(':A')]], [/^augh/, () => ['augh', likeAr('saw')]], [/^igh/, () => ['igh', likeAr(':I') + '، و' + enB('gh') + ' ساكتان']],
+  [/^tch/, () => ['tch', 'ثلاثة حروف وصوت واحد، ' + likeAr('ch')]], [/^dge/, () => ['dge', likeAr('j')]], [/^sh says/, () => ['sh', likeAr('ش')]], [/^ch says k/, () => ['ch', likeAr('ك')]], [/^ch says ch/, () => ['ch', likeAr('ch')]],
+  [/^(th)(:)/, (m, w) => ['th', likeAr(likeOf('th', w))]], [/^wh/, () => ['wh', likeAr('و')]], [/^ph/, () => ['ph', likeAr('ف')]], [/^ck/, () => ['ck', 'حرفان وصوت واحد، ' + likeAr('ك')]], [/^ng/, () => ['ng', 'يخرج من الأنف، ' + likeAr('ring')]], [/^nk/, () => ['nk', likeAr('pink')]], [/^qu/, () => ['qu', likeAr('kw')]],
+  [/^Before nd or ld, i/, () => ['i', likeAr(':I')]], [/^Before ld, o|^In most/, () => ['o', likeAr(':O')]],
+  [/^air/, () => ['air', likeAr('chair')]], [/^ear/, (m, w) => ['ear', likeAr(likeOf('ear', w))]], [/^eer/, () => ['eer', likeAr('hear')]], [/^are/, () => ['are', likeAr('chair')]], [/^ore/, () => ['ore', likeAr('fork')]],
+  [/^(ai|ay) says/, m => [m[1], likeAr(':A')]], [/^ee/, () => ['ee', likeAr(':E')]], [/^(ea|oo|ow|ou) /, (m, w) => [m[1], likeAr(likeOf(m[1], w))]], [/^(oa|oe) /, m => [m[1], likeAr(':O')]], [/^(oi|oy) /, m => [m[1], likeAr('boy')]],
+  [/^(au|aw) /, m => [m[1], likeAr('saw')]], [/^(ew|ue|ui) /, m => [m[1], likeAr('moon')]], [/^ie at the end of/, () => ['ie', likeAr(':E')]], [/^ie at/, () => ['ie', likeAr(':I')]], [/^ey/, () => ['ey', likeAr(':E')]], [/^al says/, () => ['al', likeAr('ball')]],
+  [/^After w, ar/, () => ['ar', likeAr('fork')]], [/^After w, or/, () => ['or', likeAr('bird')]], [/^Bossy r: ar/, () => ['ar', likeAr('car')]], [/^Bossy r: or/, () => ['or', likeAr('fork')]], [/^Bossy r: er/, (m, w) => [(w.match(/[eiu]r/i) || ['er'])[0], likeAr('bird')]],
+  [/^Magic e: .* make[s]? (\w)/, m => [m[1].toLowerCase() + '_e', enB('e') + ' ساكتة، و' + enB(m[1].toLowerCase()) + ' تقول اسمها']], [/^c says s/, () => ['c', likeAr('س')]], [/^g says j/, () => ['g', likeAr('j')]],
+  [/^y at the end of a longer/, () => ['y', likeAr(':E')]], [/^y at the end of a short/, () => ['y', likeAr(':I')]],
 ];
 function lettersOf(e) {
-  const out = [];
+  const out = [], add = (t, a) => { if (!out.some(o => o.t === t && o.a === a)) out.push({ t, a }); };
   e.split(/\s+/).forEach(w => { const bare = w.replace(/[^A-Za-z']/g, ''); if (!bare) return;
-    PH.analyze(bare).notes.forEach(n => { for (const [re, f] of PH_AR) { const m = n.t.match(re); if (m) { const x = f(m); if (!out.some(o => o.t === x.t && o.a === x.a)) out.push(x); break; } } }); });
-  return out.slice(0, 4);
+    NOW = bare.toLowerCase(); const r = PH.analyze(bare);
+    if (r.own) r.own.forEach(x => add(x.t, x.a));
+    else r.notes.forEach(n => { for (const [re, f] of PH_AR) { const m = n.t.match(re); if (m) { add(...f(m, bare)); break; } } }); });
+  return out.slice(0, 5);
 }
 let SHEET = null;
 function closeSheet() { const el = document.getElementById('sheet'); if (el) el.remove(); document.body.classList.remove('sheeton'); if (SHEET) { SHEET = null; VO.stop(); EAR.stop(); } }

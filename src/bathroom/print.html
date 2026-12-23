@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/*BASE*/">
+<title>تصميم الحمام للطباعة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* ثلاث صفحات A4 لنموذج واحد (#a أو #b): المخطط 1:15، ثم الجدران 1:20، ثم الصورة والجدول والتنبيهات. يصنعها tools/bathroom-pdf.js */
+@page{size:A4;margin:12mm 13mm 14mm}
+:root{--ground:#fff;--pale:#EAF6F7;--ink:#0C3B42;--soft:#3F6167;--line:#C9DADC;--laser:#C4121D;--wall:#687073;--btn:#0C3B42;--btnink:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 13.5px/1.7 Alexandria,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,p,ul{margin:0;padding:0}
+h1{font-size:25px;line-height:1.3;font-weight:700}h2{font-size:17px;font-weight:600;margin-bottom:4px}
+.page{break-after:page;display:grid;gap:14px;align-content:start}.page:last-child{break-after:auto}
+.soft{color:var(--soft);font-size:12.5px}
+svg{display:block;margin:0 auto}
+.model{position:relative;width:400px}.model img{width:100%;display:block}.model svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.row{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:center}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:26px;justify-items:center;font-weight:600;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:5px 0;border-top:1px solid var(--line);vertical-align:baseline;padding-inline-end:8px}
+thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+li{list-style:none;padding:3px 0}li b{font-weight:600}
+[hidden],body.a [data-m="b"],body.b [data-m="a"]{display:none!important}
+/*SVG*/
+</style>
+</head>
+<body>
+<section class="page">
+  <div><h1><span data-m="a">الحمام: المغسلة فوق الجهاز</span><span data-m="b">الحمام: المغسلة خلف الباب</span></h1>
+  <p>المخطط من فوق، بمقياس 1:15 (كل سنتيمتر على الورق 15 سم في الحمام). الأرقام بالسنتيمتر.</p></div>
+  <svg id="plan"></svg>
+  <p class="soft">الخط الأحمر المتقطع مكان الجهاز داخل الخزانة: {{device.w}} في {{device.d}} سم، وارتفاعه {{device.h}}. مكان الباب وعرضه ومكان الشباك بالتقريب، فتُقاس في الموقع قبل العمل.</p>
+</section>
+<section class="page">
+  <div><h1>ارتفاعات الجدران</h1><p>بمقياس 1:20. على الجانبين الارتفاع عن الأرض، وفي الأسفل المسافات بين مراكز القطع.</p></div>
+  <div data-m="b"><h2>الجدار الأيسر</h2><svg id="wallL"></svg></div>
+  <div><h2>الجدار الأيمن</h2><svg id="wallR"></svg></div>
+  <div class="minis" data-m="a"><div>الآن<svg id="now"></svg></div><div>بعد الجاكوزي<svg id="then"></svg></div></div>
+</section>
+<section class="page">
+  <div class="row"><div class="model"><img id="pic" alt=""><svg id="dims"></svg></div>
+  <div><h2>ما الذي ينتقل</h2><ul>
+    <li><b>الكرسي:</b> ينزل حوالي {{wc_moves}} سم جهة الباب على الجدار نفسه.</li>
+    <li data-m="a"><b>المغسلة:</b> تطلع حوالي {{basin_moves}} سم على الجدار نفسه.</li>
+    <li data-m="b"><b>المغسلة:</b> تنتقل إلى الجدار الأيسر، ومركزها على {{b_center}} سم من جدار الباب.</li>
+    <li><b>الجاكوزي:</b> في مكان المروش.</li><li><b>الجهاز:</b> في خزانة ملاصقة للجاكوزي على الجدار الأيمن.</li></ul></div></div>
+  <table><thead><tr><th>القطعة</th><th>في التصميم (سم)</th><th>أكبر ما يدخل</th></tr></thead><tbody id="rows"></tbody></table>
+  <div><h2>قبل التنفيذ</h2><ul>
+    <li><b>الباب</b> يفتح للخارج<span data-m="b"> وعلى جهة الكرسي</span>، أو يكون سحّابًا.</li>
+    <li><b>صرف الكرسي</b> ينتقل حوالي متر: يؤكد السباك إمكانه قبل شراء الجاكوزي.</li>
+    <li data-m="b"><b>مواسير المغسلة</b> تمتد على الجدار الأيسر من مكان المروش قبل تركيب الجاكوزي.</li>
+    <li><b>الجاكوزي</b> يدخل واقفًا على جنبه قبل الكرسي والمغسلة، فتكون فتحة الباب أوسع من ارتفاعه. ثم يُنزَّل داخل الحمام، فلا يزيد الخط المائل من حافته العلوية إلى طرف قاعدته المقابل عن {{tilt}} سم.</li>
+    <li><b>الجهاز</b>: باب الخزانة بفتحات تهوية ويُفتح للصيانة، وخطه على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام.</li>
+    <li><b>الشباك</b>: زجاج مصنفر وقفل أمان.</li></ul></div>
+</section>
+<script>
+{
+const G = /*GEOM*/null, A = /*ANCHORS*/null;
+/*DRAW*/
+const m = location.hash === '#a' ? 'a' : 'b', $ = id => document.getElementById(id), px = 96 / 2.54, b = G.models[m]; document.body.className = m;
+drawPlan($('plan'), m, { scale: px / 15, photo: false });
+drawWall($('wallR'), m, 'R', { scale: px / 20 }); if (m === 'b') drawWall($('wallL'), 'b', 'L', { scale: px / 20 });
+drawMini($('now'), 'now', { scale: px / 28 }); drawMini($('then'), m, { scale: px / 28 });
+$('pic').src = `bathroom/hero-${m}.webp`; $('pic').onload = () => drawHero($('dims'), m);
+$('rows').innerHTML = [['الجاكوزي', `طول ${G.tub.l}، عرض ${G.tub.w}، ارتفاع ${G.tub.h}`, 'هذا هو'], ['الجهاز', `في خزانة عمقها ${G.ledge.d} وارتفاعها ${G.ledge.h}`, `طول ${G.device.w}، عمق ${G.device.d}، ارتفاع ${G.device.h}`],
+  ['المغسلة', `عرض ${b.basin.w}، عمق ${b.basin.d}`, `عرض ${b.max[0]}، عمق ${b.max[1]}`], ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${G.wc_max}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, ''], ['الباب', `عرض ${G.door.w}، ارتفاع ${G.door.h}`, '']]
+  .map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

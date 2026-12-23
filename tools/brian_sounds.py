@@ -23,9 +23,10 @@ stops («qawiyy»), as he does by himself with every other word («قَمَرٌ�
 Whisper writes down: «قويون») and seen in a spectrogram. With one vowel in place of the tanween he stops as he should, so at a
 pause «قَوِيٌّ» is sent as «قَوِيُّ» and «صَفٍّ» as «صَفِّ» (STOP); WEAK holds the few words with two last consonants that need it too.
 The same for a word whose alif carries the tanween: «مُسْتَشْفًى» (heard «mustashfan») goes as «مُسْتَشْفَا»,
-«عَصًا» as «عَصَا».
+«عَصًا» as «عَصَا», and «جِدًّا», «حَقًّا», «غَنِيًّا», which he ended in «jiddna» in 30 lines of 44, as «جِدَّا», «حَقَّا», «غَنِيَّا» (other
+words in «ًا» are right as they are: 8 of 240 were heard with an n).
 A word in «اة» keeps its t at a pause («حَيَاةٌ» came out as «ḥayāt», heard by both listeners), so there it goes as IPA with an h
-(AAH; elsewhere in a line its plain spelling is right). A line with one of these has a tag that ends in 'p:'.
+(AAH; elsewhere in a line its plain spelling is right). A line with one of these has a tag that ends in 'p:' ('p2:' with a word in «ًّا»).
 
 LINES (tools/brian-lines.json) holds whole lines that came out wrong and how each one is sent instead: {line: SSML}. On
 22 Dec 2026 she said that Robo gets many Arabic words wrong («هناك الكثير من الكلمات العربيه ينطقها بشكل خاطئ / تأكد من كل
@@ -61,13 +62,14 @@ PREFIX = {'ب': 'bi', 'و': 'wa', 'ف': 'fa', 'ك': 'ka'}
 ENDING = {'\u064f': 'u', '\u064e': 'a', '\u0650': 'i', '\u064c': 'un', '\u064b': 'an', '\u064d': 'in'}
 HARAKA = re.compile('[\u064b-\u0652\u0670]')
 WORD = re.compile('[\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+')
-PAUSE = re.compile(r'\s*(?:$|[.،؟!:؛,?;])')
+PAUSE = re.compile(r'\s*(?:$|[.،؟!:؛,?;…])')
 TANWEEN = {'\u064c': '\u064f', '\u064d': '\u0650', '\u064b': '\u064e'}
 WEAK = ('فِلْم', 'ضَخْم', 'شَخْص', 'جِسْم', 'عُشْب', 'لَحْم')
 AAH = {'مباراة': 'mubaːˈraːh', 'فرشاة': 'furʃaːh', 'حياة': 'ħaˈjaːh', 'سلحفاة': 'sulaħˈfaːh'}
 SUN = {'ت': 't', 'ث': 'θ', 'د': 'd', 'ذ': 'ð', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'ʃ', 'ص': 'sˤ', 'ض': 'dˤ', 'ط': 'tˤ', 'ظ': 'ðˤ', 'ل': 'l', 'ن': 'n'}
-STOP = re.compile('(?:[\u0621-\u064a](?:\u0651[\u064c\u064d]|[\u064c\u064d]\u0651)|\u064bى|(?<=عَص)\u064bا|(?<![\u0621-\u0652])(?:و\u064e|ال)?(?:%s)[\u064c\u064d])%s'
-                  % ('|'.join(WEAK), r'(?=\s*(?:$|[.،؟!:؛,?;]))'))
+STOP = re.compile('(?:[\u0621-\u064a](?:\u0651[\u064c\u064d]|[\u064c\u064d]\u0651)|(?:\u0651\u064b|\u064b\u0651)ا|\u064bى|(?<=عَص)\u064bا|(?<![\u0621-\u0652])(?:و\u064e|ال)?(?:%s)[\u064c\u064d])%s'
+                  % ('|'.join(WEAK), r'(?=\s*(?:$|[.،؟!:؛,?;…]))'))
+DOUBLE_AN = re.compile('(?:\u0651\u064b|\u064b\u0651)ا')
 PARSE = re.compile('(%s)?(ال)?(%s)(ا)?' % ('|'.join(PREFIX), '|'.join(sorted(STEMS, key=len, reverse=True))))
 
 
@@ -154,7 +156,8 @@ def tag(text):
         return 'l' + hashlib.sha1(LINES[text].encode()).hexdigest()[:8] + ':'
     held = [(m.group(), last) for m, _, last in _words(text) if _has_stem(m.group())]
     paused = stops(text) != text or any(last and aah(m.group(), first) for m, first, last in _words(text))
-    return ('' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:') + ('p:' if paused else '')
+    doubled = any(DOUBLE_AN.search(m.group()) for m in STOP.finditer(text))
+    return ('' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:') + ('p2:' if doubled else 'p:' if paused else '')
 
 
 def unknown(text):

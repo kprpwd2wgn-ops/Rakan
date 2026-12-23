@@ -175,7 +175,7 @@ w knee | رُكْبَةٌ | 🦵
 w knock | يَطْرُقُ الْبَابَ | 🚪
 w knife | سِكِّينٌ | 🔪
 w right | صَحِيحٌ، يَمِينٌ | ➡️
-w light | ضَوْءٌ | 💡
+w light | نُورٌ | 💡
 w night | لَيْلٌ | 🌙
 ql [kn]ife | n, k
 ql [kn]ee | n, gn

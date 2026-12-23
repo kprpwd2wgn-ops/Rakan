@@ -13,6 +13,7 @@ A good voice has such lines too (short words said alone, mostly): what matters i
 import argparse
 import difflib
 import json
+import random
 import re
 import sys
 import time
@@ -53,9 +54,25 @@ def second(rows):
     return out
 
 
+def first(rows):
+    """ear.py's judgement, twice: its ear hears a clip a little differently beside other clips, so every clip is heard in two companies, and only a
+    word that sounds wrong both times is wrong. The score is the mean of the two."""
+    order = list(range(len(rows)))
+    random.Random(7).shuffle(order)
+    A, B = ear.listen(rows), [None] * len(rows)
+    for k, e in zip(order, ear.listen([rows[k] for k in order])):
+        B[k] = e
+    for a, b in zip(A, B):
+        for w, v in zip(a['words'], b['words']):
+            w['bad'] = w['bad'] and v['bad']
+            w['one'] = min(w['one'], v['one'])
+        a['score'] = round((a['score'] + b['score']) / 2 if any(w['bad'] for w in a['words']) else min(a['score'], b['score']), 1)
+    return A
+
+
 def listen(rows, workers=4):
     """[(text, clip)] -> ear.py's entries with pen (what the second listener wrote) and sure (how sure it is that the text is something else)"""
-    K = ear.listen(rows)
+    K = first(rows)
     parts = [[(t, str(c)) for t, c in rows[k:k + 8]] for k in range(0, len(rows), 8)]
     with ProcessPoolExecutor(workers) as ex:
         for e, (p, s) in zip(K, [x for g in ex.map(second, parts) for x in g]):
@@ -119,7 +136,7 @@ def run(a):
             st = S[t]
             if st['best'] < a.good or way in st['tried']:
                 continue
-            s = {n: f for r in (5, 4, 3, 2, 1) for n, f in fix.forms(t, set(st['wrong']), r)}.get(way)
+            s = {n: f for r in (7, 6, 5, 4, 3, 2, 1) for n, f in fix.forms(t, set(st['wrong']), r)}.get(way)
             if not s:
                 continue
             if not fix.take_file(s, way).exists():

@@ -147,7 +147,7 @@ s I'm going to Dammam. I'm going to buy some new computer games. | سَأَذْ�
 s I'm going to Jizan. I'm going to visit the old town. | سَأَذْهَبُ إِلَى جَازَانَ. سَأَزُورُ الْبَلْدَةَ الْقَدِيمَةَ.
 w museum | مُتْحَفٌ | 🏛️
 w famous | مَشْهُورٌ | 🌟
-w beach | شَاطِئٌ | 🏖️
+w beach | شَاطِئُ الْبَحْرِ | 🏖️
 qp swim | climb, ride
 qa What are you going to do in Oman? | I'm going to see the huge turtles. | I'm going to Oman. | It takes two hours.
 you What are you going to do on your trip? | I'm going to visit a museum. | مَاذَا سَتَفْعَلُ فِي رِحْلَتِكَ؟ | I'm going to ____.

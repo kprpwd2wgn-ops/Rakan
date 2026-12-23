@@ -101,11 +101,11 @@ w seven thirty | السَّابِعَةُ وَالنِّصْفُ | 🕢
 w nine o'clock | السَّاعَةُ التَّاسِعَةُ | 🕘
 w one ten | الْوَاحِدَةُ وَعَشْرُ دَقَائِقَ | 1:10
 w two twenty | الثَّانِيَةُ وَعِشْرُونَ دَقِيقَةً | 2:20
-w four fifteen | الرَّابِعَةُ وَالرُّبْعُ | 4:15
+w four fifteen | الرَّابِعَةُ وَالرُّبُعُ | 4:15
 w five thirty | الْخَامِسَةُ وَالنِّصْفُ | 🕠
 w five ten | الْخَامِسَةُ وَعَشْرُ دَقَائِقَ | 5:10
 w nine twenty-five | التَّاسِعَةُ وَخَمْسٌ وَعِشْرُونَ دَقِيقَةً | 9:25
-w ten fifteen | الْعَاشِرَةُ وَالرُّبْعُ | 10:15
+w ten fifteen | الْعَاشِرَةُ وَالرُّبُعُ | 10:15
 w eleven forty-five | الْحَادِيَةَ عَشْرَةَ وَخَمْسٌ وَأَرْبَعُونَ دَقِيقَةً | 11:45
 > لَاحِظْ: نَقُولُ السَّاعَةَ أَوَّلًا، ثُمَّ الدَّقَائِقَ. ‹four fifteen›، أَيْ: الرَّابِعَةُ وَخَمْسَ عَشْرَةَ دَقِيقَةً.
 qp seven thirty | seven o'clock, nine thirty
@@ -147,7 +147,7 @@ qg At one o'clock, I [finish] school. | brush, dream
 qg At ten o'clock, I jump into [bed]. | bus, school
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 tab الرُّبْعُ وَالنِّصْفُ
-r a quarter past seven | السَّابِعَةُ وَالرُّبْعُ
+r a quarter past seven | السَّابِعَةُ وَالرُّبُعُ
 r half past twelve | الثَّانِيَةَ عَشْرَةَ وَالنِّصْفُ
 r three o'clock | الثَّالِثَةُ تَمَامًا
 r a quarter to nine | التَّاسِعَةُ إِلَّا رُبْعًا
@@ -231,8 +231,8 @@ ql du[ck] | ng, g
 ql swi[ng] | ck, g
 ql ba[g] | ck, ng
 ql bu[g] | ck, ng
-chant He's Going Camping | قَصِيدَةُ: ذَاهِبٌ إِلَى التَّخْيِيمِ
-l He's going camping. | إِنَّهُ ذَاهِبٌ إِلَى التَّخْيِيمِ.
+chant He's Going Camping | قَصِيدَةُ: ذَاهِبٌ إِلَى الْمُخَيَّمِ
+l He's going camping. | إِنَّهُ ذَاهِبٌ إِلَى الْمُخَيَّمِ.
 l He's packing his backpack. | إِنَّهُ يَجْمَعُ أَغْرَاضَهُ فِي حَقِيبَةِ الظَّهْرِ.
 l His cousins are coming | أَبْنَاءُ عَمِّهِ قَادِمُونَ،
 l to pick him up! | لِيَأْخُذُوهُ مَعَهُمْ!
@@ -243,7 +243,7 @@ l He's tying his shoes! | إِنَّهُ يَرْبِطُ حِذَاءَهُ!
 l Oh! Where are his keys? | أَوْهْ! أَيْنَ مَفَاتِيحُهُ؟
 l He has to unpack | عَلَيْهِ أَنْ يُفْرِغَ الْحَقِيبَةَ،
 l and look in the bag! | وَيَبْحَثَ فِيهَا!
-l They're going camping. | إِنَّهُمْ ذَاهِبُونَ إِلَى التَّخْيِيمِ.
+l They're going camping. | إِنَّهُمْ ذَاهِبُونَ إِلَى الْمُخَيَّمِ.
 l He runs out and back! | يَجْرِي إِلَى الْخَارِجِ، ثُمَّ يَعُودُ!
 end
 w camping | التَّخْيِيمُ | 🏕️

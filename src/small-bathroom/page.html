@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمام بعرض متر</title>
+<meta name="claude:search" content="تصميم حمام جديد ضيق عرضه متر مع البلك وطوله 217.9 سم: مروش تحت الشباك وحاجز شفاف وكرسي معلّق قصير بجانب المغسلة على جدار واحد. فيه مجسّم ومخطط بالمقاسات وارتفاعات الجدران ونقاط السباكة وصورة 360 من الداخل. Narrow bathroom design, 1 m wide with block wall, floor plan, plumbing points, wall-hung toilet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* أخت صفحة الحمام الأول (src/bathroom/page.html): الحمام أبيض يطفو على لون الماء، وخطوط القياس حمراء مثل خط جهاز القياس بالليزر */
+:root{--water:#B0DFE3;--ground:#FFFFFF;--pale:#EAF6F7;--ink:#0C3B42;--soft:#3F6167;--line:#C9DADC;--laser:#C4121D;--wall:#687073;--btn:#0C3B42;--btnink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}}
+:root[data-theme="dark"]{--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.75 Alexandria,'Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1{font-weight:700;font-size:clamp(34px,4.8vw,54px);line-height:1.2;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(23px,2.8vw,32px);line-height:1.35;text-wrap:balance}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+.num{color:var(--laser);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(36px,5.5vw,72px) max(16px,calc(50vw - 590px))}
+.soft{color:var(--soft);font-size:15px;line-height:1.7}
+button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--btn);color:var(--btnink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+[hidden]{display:none!important}
+.stack{display:grid;gap:14px;align-content:start}
+.start{justify-self:start}
+
+/* الواجهة: الحمام من الباب ومن فوق */
+.hero{background:var(--water);display:grid;gap:20px;padding-block:clamp(26px,3.6vw,52px) clamp(22px,3vw,44px)}
+.hero .say{display:grid;gap:10px;align-content:center}
+.hero .say p{font-size:clamp(16px,1.5vw,19px);max-width:34ch}
+.pics{display:grid;grid-template-columns:minmax(0,{{img.door.0}}fr) minmax(0,{{pair}}fr);gap:clamp(8px,2vw,28px);align-items:center;margin-inline:-6px}
+.pics img{width:100%;height:auto}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px}.hero .say{gap:18px}}
+
+/* الرسوم */
+.seg{display:inline-flex;background:var(--pale);border-radius:24px;padding:3px}
+.seg button{background:none;color:var(--soft);min-height:44px;padding:0 20px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink)}
+.pale{background:var(--pale)}.pale .seg{background:var(--ground)}
+.draws{display:grid;gap:52px}
+.draws>*{display:grid;gap:14px;align-content:start}
+.draws svg:not(.over){width:100%;max-width:560px;justify-self:center}
+.model{position:relative;width:100%;max-width:600px;justify-self:center}
+.model img{width:100%;height:auto}
+.over{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(min-width:900px){.draws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+
+/* المتر: ما الذي يدخل فيه */
+.metre{display:grid;gap:26px}
+.metre svg{width:100%;max-width:560px;justify-self:center}
+.sets{display:grid;gap:14px;margin-top:8px;justify-items:start}
+.sets>div{display:grid;gap:6px}
+.sets .cap{font-weight:500;font-size:15px}
+.judge{font-weight:600;font-size:clamp(23px,2.8vw,32px);line-height:1.35}
+.out{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px;min-height:132px;align-content:start}
+@media(min-width:900px){.metre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}}
+
+/* الجدران */
+.walls{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin-top:6px}
+.walls figure{flex:1 1 280px;max-width:560px}.walls figure:first-child{flex:2 1 340px}.walls svg{width:100%}
+.walls figcaption{font-weight:600;font-size:18px;padding-bottom:6px}
+
+/* الجداول */
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th{text-align:start;font-weight:600}
+thead th{font-size:14px;font-weight:500;color:var(--soft);padding:0 0 10px;padding-inline-end:10px;vertical-align:bottom}
+td,tbody th{border-top:1px solid var(--line);padding:11px 0;padding-inline-end:10px;vertical-align:baseline}
+tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+td .soft,th .soft{display:block;font-weight:400;font-size:14px}
+.pts td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pts th i{font-style:normal;display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#C4121D;color:#fff;font-size:13px;margin-inline-end:8px}
+.points{display:grid;gap:26px;margin-top:22px}
+.points svg{width:100%;max-width:330px;justify-self:center}
+@media(min-width:900px){.points{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:60px;align-items:start}}
+@media(max-width:480px){table{font-size:15px}td,tbody th,thead th{padding-inline-end:8px}}
+
+/* داخل الحمام */
+.in{background:#07262B;color:#E4F4F5;--btn:#B0DFE3;--btnink:#07262B}
+.in .soft{color:#A5CACE}
+.view{position:relative;margin-top:20px;border-radius:14px;overflow:hidden;background:#DDE3E4;height:min(74vh,600px);touch-action:pan-y;cursor:grab}
+.view canvas{width:100%;height:100%}
+.view .wait{position:absolute;inset:0;background:#DDE3E4E0;display:grid;place-items:center;color:#0C3B42;font-weight:500;padding:20px;text-align:center}
+.view .big{position:absolute;inset-inline-end:12px;bottom:12px}
+.view.full{position:fixed;inset:0;height:100%;margin:0;border-radius:0;z-index:20;touch-action:none}
+.spots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spots button{background:none;color:#E4F4F5;box-shadow:inset 0 0 0 1.5px #3E767E;padding:0 16px}
+
+/* قبل البناء، والفكرة الثانية، والملف */
+.check{list-style:none;display:grid;gap:22px;margin-top:20px}
+.check b{display:block;font-size:18px;line-height:1.5;font-weight:600}
+.check li{max-width:62ch}
+.idea{display:grid;gap:24px}
+.idea .model{max-width:460px}
+.end{display:grid;gap:16px;justify-items:start}
+@media(min-width:900px){.check{grid-template-columns:1fr 1fr;gap:32px 60px}.idea{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}}
+
+/* ألوان الرسوم */
+/*SVG*/
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="say">
+    <h1>حمام بعرض متر</h1>
+    <p>كما في الرسمة: المروش تحت الشباك، ثم الحاجز الشفاف، ثم الكرسي بجانب المغسلة. كلها على جدار واحد.</p>
+  </div>
+  <div class="pics">
+    <img src="small-bathroom/door.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على اليسار، ثم الكرسي المعلّق، ثم الحاجز الشفاف والمروش تحت الشباك">
+    <img src="small-bathroom/hero-a.webp" width="{{img.hero-a.0}}" height="{{img.hero-a.1}}" alt="الحمام من فوق بزاوية وجدار البلك مرفوع: المغسلة والكرسي والحاجز والمروش في صف واحد على الجدار الأيسر">
+  </div>
+</header>
+
+<main>
+<section class="band draws">
+  <div>
+    <h2>الصافي {{W}} في {{L}} سم</h2>
+    <p>العرض {{OUT_W}} مع البلك، والطول {{IN_L}} بدون البلك. ويأخذ التلييس والبلاط {{FIN}} سم من كل جهة.</p>
+    <figure class="model">
+      <img src="small-bathroom/hero-a.webp" width="{{img.hero-a.0}}" height="{{img.hero-a.1}}" loading="lazy" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات">
+      <svg id="heroDims" class="over" role="img" aria-label="العرض {{OUT_W}} سم مع البلك و{{W}} صافيًا، والطول {{IN_L}}. أمام الكرسي {{models.a.use.front}} سم، وأمام المغسلة {{models.a.use.sink}}، وطول المروش {{gy}}"></svg>
+    </figure>
+    <button id="nums" class="start" type="button">إخفاء المقاسات</button>
+  </div>
+  <div>
+    <h2>المخطط من فوق</h2>
+    <p>كل الأرقام بالسنتيمتر.</p>
+    <div class="seg start" role="group" aria-label="شكل المخطط"><button type="button" id="asPhoto" aria-pressed="true">صورة</button><button type="button" id="asLines" aria-pressed="false">خطوط</button></div>
+    <svg id="plan" role="img" aria-label="مخطط الحمام من فوق، من الشباك إلى الباب: المروش {{W}} في {{gy}}، ثم الزجاج وعرضه {{glass.w}}، ثم الكرسي {{hung.w}} في {{hung.d}}، ثم المغسلة {{basin.w}} في {{basin.d}}، والباب {{door.w}}"></svg>
+    <p class="soft">من مركز الكرسي إلى الزجاج {{side_glass}} سم، وإلى المغسلة {{side_sink}}. أقل المطلوب في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> {{min.side}}.</p>
+  </div>
+</section>
+
+<section class="band pale metre">
+  <div class="stack">
+    <h2>الكرسي معلّق وقصير</h2>
+    <p>الكرسي العادي طوله {{wc.d}} سم، فيبقى أمامه {{std.front}} وتكاد الركبتان تلمسان الجدار. المعلّق القصير يبرز {{hung.d}} سم فقط، فيبقى أمامه <span class="num">{{models.a.use.front}} سم</span>. وصندوق مائه مخفي داخل الجدار.</p>
+    <p>هذه المسافة تكفي للجلوس، لكنها ضيقة: كود السباكة الدولي يطلب {{min.front}} سم. للوصول إليها يلزم عرض {{needs_up}} سم مع البلك.</p>
+    <div class="sets">
+      <div><span class="cap">الكرسي</span><div class="seg" role="group" aria-label="نوع الكرسي"><button type="button" data-set="std:false">معلّق قصير</button><button type="button" data-set="std:true">عادي</button></div></div>
+      <div><span class="cap">سماكة البلك (سم)</span><div class="seg" role="group" aria-label="سماكة البلك بالسنتيمتر"><button type="button" data-set="block:10">10</button><button type="button" data-set="block:15">15</button><button type="button" data-set="block:20">20</button></div></div>
+      <div><span class="cap">جدران البلك داخل المتر</span><div class="seg" role="group" aria-label="كم جدار بلك داخل المتر"><button type="button" data-set="sides:1">جدار واحد</button><button type="button" data-set="sides:2">جداران</button></div></div>
+    </div>
+    <div class="out" aria-live="polite"><p id="judge" class="judge"></p><p id="why"></p></div>
+  </div>
+  <svg id="meter" role="img" aria-label="مقطع بعرض متر عند الكرسي: شخص جالس، وأمامه المسافة الباقية حتى جدار البلك"></svg>
+</section>
+
+<section class="band stack">
+  <h2>ارتفاعات الجدران</h2>
+  <p>على الجانبين الارتفاع عن البلاط، وفي الأسفل المسافات بين مراكز القطع. الإطار الأحمر المتقطع مكان صندوق ماء الكرسي داخل الجدار.</p>
+  <div class="walls">
+    <figure><figcaption>الجدار الأيسر</figcaption><svg id="wallL" role="img" aria-label="الجدار الأيسر: حافة المغسلة على {{basin.rim}} سم، والمرآة من {{mirror.bottom}} سم، والشطاف على {{shat.h}}، ومقعد الكرسي على {{hung.seat}}، وزر الدفع على {{hung.plate}}، وخلاط المروش على {{shower.mixer}}، والدش على {{shower.head}}"></svg></figure>
+    <figure><figcaption>جدار الشباك</figcaption><svg id="wallN" role="img" aria-label="جدار الشباك: شباك {{window.w}} في {{window.h}} سم، وحافته السفلى على {{window.z}} سم"></svg></figure>
+    <figure><figcaption>جدار الباب</figcaption><svg id="wallD" role="img" aria-label="جدار الباب: فتحة عرضها {{hole.0}} وارتفاعها {{hole.1}} سم، ودرفة عرضها {{door.w}}"></svg></figure>
+  </div>
+</section>
+
+<section class="band pale">
+  <h2>نقاط السباكة</h2>
+  <p>المسافات من وجه البلاط. من وجه البلك قبل التلييس يُضاف {{FIN}} سم.</p>
+  <div class="points">
+    <svg id="pts" role="img" aria-label="المخطط وعليه أرقام نقاط السباكة الثماني، وتفاصيلها في الجدول"></svg>
+    <table class="pts">
+      <thead><tr><th scope="col">النقطة</th><th scope="col">عن الشباك</th><th scope="col">عن الأيسر</th><th scope="col">الارتفاع</th></tr></thead>
+      <tbody>
+/*POINTS*/
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band in">
+  <h2>من داخل الحمام</h2>
+  <p class="soft">السحب يمينًا ويسارًا يدير الصورة.</p>
+  <div class="view" id="view"><canvas id="pano" tabindex="0" role="img" aria-label="صورة دائرية من داخل الحمام، تُدار بالسحب أو بأسهم لوحة المفاتيح"></canvas><div class="wait" id="wait">تُفتح الصورة…</div><button class="big" id="big" type="button" hidden>تكبير</button></div>
+  <div class="spots" id="spots" hidden></div>
+</section>
+
+<section class="band stack">
+  <h2>مقاسات القطع</h2>
+  <table>
+    <thead><tr><th scope="col">القطعة</th><th scope="col">المقاس (سم)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">المروش</th><td>{{W}} في {{gy}}، وأرضيته أنزل {{shower.drop}} سم</td></tr>
+      <tr><th scope="row">الحاجز</th><td>زجاج ثابت، عرض {{glass.w}}، ارتفاع {{glass.h}}، سماكة 8 ملم. والمدخل بجانبه {{open}}</td></tr>
+      <tr><th scope="row">الكرسي</th><td>معلّق، عرض {{hung.w}}، بروز {{hung.d}}<span class="soft">أكبر ما يدخل: عرض {{fits.wc.0}}، بروز {{fits.wc.1}}</span></td></tr>
+      <tr><th scope="row">المغسلة</th><td>عرض {{basin.w}}، عمق {{basin.d}}<span class="soft">أكبر ما يدخل: عرض {{fits.basin.0}}، عمق {{fits.basin.1}}</span></td></tr>
+      <tr><th scope="row">المرآة</th><td>عرض {{mirror.w}}، ارتفاع {{mirror.h}}</td></tr>
+      <tr><th scope="row">الباب</th><td>درفة عرض {{door.w}}، ارتفاع {{door.h}}. وفتحته في البلك {{hole.0}} في {{hole.1}}</td></tr>
+      <tr><th scope="row">الشباك</th><td>{{window.w}} في {{window.h}}، وحافته السفلى على ارتفاع {{window.z}}</td></tr>
+    </tbody>
+  </table>
+  <p class="soft">العرض مع البلك والطول بدونه من الرسمة. سماكة البلك (10) والتلييس والبلاط ومقاسات الباب والشباك مقترحة، فتُراجع في الموقع.</p>
+</section>
+
+<section class="band pale">
+  <h2>قبل البناء</h2>
+  <ul class="check">
+    <li><b>صرف الكرسي أولًا</b>ماسورته 11 سم وتحتاج ميلًا حتى أقرب صرف رئيسي. يحدد السباك مكانه قبل بناء الجدار، والأقرب أسهل وأرخص.</li>
+    <li><b>تجويف في الجدار الأيسر</b>عرضه {{hung.niche_w}} سم، وارتفاعه {{hung.niche_h}}، وعمقه {{hung.niche_d}}، لصندوق ماء الكرسي. وللجدار الرفيع صندوق عمقه 8 سم.</li>
+    <li><b>وزن الجدار</b>جدار البلك الطويل يزن أكثر من طن. إذا كان الحمام في دور علوي، يؤكد مهندس أن الأرضية تتحمله.</li>
+    <li><b>العزل قبل البلاط</b>تُعزل الأرضية كلها، وجدران المروش حتى 200 سم. ثم تُغمر الأرضية بالماء <a href="https://store.astm.org/standards/d5957" target="_blank" rel="noopener">24 ساعة على الأقل</a> للتأكد أنه لا يتسرب.</li>
+    <li><b>ميل الأرضية</b>أرضية المروش تميل إلى صفايتها، وباقي الأرضية يميل إلى الصفاية الثانية. وعند الباب عتبة تمنع خروج الماء.</li>
+    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>إذا فُتح للداخل ضرب المغسلة.</li>
+    <li><b>القبلة</b>وجه الجالس يكون إلى جدار البلك الجديد. تُعرف جهة القبلة قبل تثبيت مكان الكرسي.</li>
+    <li><b>الشباك</b>زجاجه مصنفر، ويُفتح لإخراج البخار. وهو فوق المروش، فإطاره ألمنيوم أو بلاستيك لا يتأثر بالماء.</li>
+    <li><b>الكهرباء</b>لا مقابس داخل الحمام. الإضاءة والمرآة المضيئة من نوع يتحمّل رذاذ الماء (IP44)، على قاطع حماية من التسرب (30 ملي أمبير).</li>
+    <li><b>رخصة البناء</b>إذا كان العمل برخصة، يُسأل المكتب الهندسي عن المسافة أمام الكرسي لأنها أقل من الكود.</li>
+  </ul>
+</section>
+
+<section class="band idea">
+  <div class="stack">
+    <h2>لمكان أوسع أمام الكرسي</h2>
+    <p>إذا كان خلف الجدار الطويل ممر أو غرفة، يُفتح الباب فيه وينتقل الكرسي إلى آخر الحمام، مكان الباب.</p>
+    <p>يبقى أمامه <span class="num">{{models.b.use.front}} سم</span> بدل {{models.a.use.front}}، ويصلح له كرسي عادي بلا تجويف في الجدار.</p>
+  </div>
+  <figure class="model">
+    <img src="small-bathroom/hero-b.webp" width="{{img.hero-b.0}}" height="{{img.hero-b.1}}" loading="lazy" alt="فكرة ثانية: الباب في جدار البلك الطويل، والكرسي في آخر الحمام ووجهه إلى المروش، والمغسلة بينهما">
+    <svg id="ideaDims" class="over" role="img" aria-label="أمام الكرسي {{models.b.use.front}} سم"></svg>
+  </figure>
+</section>
+
+<section class="band pale end">
+  <h2>للمقاول والسباك</h2>
+  <p>المخطط بمقياس 1:15، وارتفاعات الجدران، ونقاط السباكة، في ملف للطباعة على ورق A4.</p>
+  <a class="go" href="https://kprpwd2wgn-ops.github.io/Rakan/small-bathroom/plan.pdf" target="_blank" rel="noopener">ملف الطباعة (PDF)</a>
+</section>
+</main>
+
+<script>
+{
+const G = /*GEOM*/null, A = /*ANCHORS*/null;
+/*DRAW*/
+/*APP*/
+/*PANO*/
+}
+</script>
+</body>
+</html>

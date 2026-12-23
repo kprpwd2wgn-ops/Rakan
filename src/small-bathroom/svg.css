@@ -1,0 +1,12 @@
+
+/* زيادة على src/bathroom/svg.css: البلك واللياسة والمروش والشخص الجالس ونقاط السباك */
+.glass{stroke-width:3.2}.glass.thin{stroke-width:1.6;opacity:.7}
+.blk{fill:#B9BDB8;stroke:#8B908C;stroke-width:.8}.cell{fill:#737975}.joint{fill:none;stroke:#8B908C;stroke-width:1.2}
+.fin{fill:#D5DCDD}.frm{fill:#9AA7A9}.panel{fill:#F8FAFA;stroke:#B3BFC1;stroke-width:1}.slabc{fill:#8F9796}
+.wetl{fill:none;stroke:#98CDD3;stroke-width:.8}.wetw{fill:#DDF0F2}
+.head{fill:#FFFFFF90;stroke:#7C8B8D;stroke-width:1.2}.pipe{fill:none;stroke:#7C8B8D;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.niche{fill:#FFFFFF30;stroke:#fff;stroke-width:1.3;stroke-dasharray:4 3}
+.lev path{fill:none;stroke:var(--laser);stroke-dasharray:2 3;stroke-width:1.2}
+svg g.man path{fill:none;stroke:#79BFC7;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}.man circle{fill:#79BFC7}
+svg g.man.hit path{stroke:#E58A8D}.man.hit circle{fill:#E58A8D}
+.pt circle{fill:#C4121D;stroke:#fff;stroke-width:1.5}.pt path{fill:none;stroke:#C4121D;stroke-width:1.6}svg .pn{fill:#fff;font-size:12.5px;font-weight:600}

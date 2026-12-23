@@ -237,23 +237,39 @@ def build_sciencepaper():
 # ---- تصميم الحمام: python3 src/build.py bathroom  ->  bathroom.html ----
 # الأرقام كلها من src/bathroom/geom.py (يكتبها في geom.json)، ومواضع القياس على الصور من assets.py (في images.json)،
 # فالصفحة لا تحتاج إلا هذين الملفين. طريقة صنع الصور وملف الطباعة في src/bathroom/README.md
-def build_bathroom():
+def room_page(G,I,page,parts,out):      # يملأ أرقام الصفحة {{a.b}} من المقاسات، ويضع فيها الرسوم والبرنامج
     import re
-    S=os.path.join(R,'bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
-    G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; G['b_center']=G['L']-G['models']['b']['basin']['c']
     def num(m):
         v=G
-        for k in m[1].split('.'): v=v[int(k)] if isinstance(v,list) else v[k]
+        for k in m[1].split('.'): v=v[int(k)] if isinstance(v,(list,tuple)) else v[k]
         return str(round(v)) if m[2] else f'{v+1e-9:.1f}'.rstrip('0').rstrip('.') if isinstance(v,float) else str(v)
-    def fill(page,parts):
-        for k,v in parts.items():
-            assert page.count(k)==1,(k,page.count(k)); assert '</script' not in v.lower(),k; page=page.replace(k,v)
-        return re.sub(r'\{\{([\w.]+)(\|0)?\}\}',num,page)
-    js=dict(G); js.pop('img')
-    geo=json.dumps(js,ensure_ascii=False,separators=(',',':')); pts=json.dumps(I['pts'],separators=(',',':'))
+    js={k:v for k,v in G.items() if k!='img'}
+    parts={**parts,'/*GEOM*/null':json.dumps(js,ensure_ascii=False,separators=(',',':')),'/*ANCHORS*/null':json.dumps(I['pts'],separators=(',',':'))}
     glue=lambda t:re.sub(r'(عرض|عمق|طول|ارتفاع|عمقها|وارتفاعها|وارتفاعه|قطره|على ارتفاع) (?=[\d{])','\\1&nbsp;',re.sub(r'(?<=[\d}]) (?=سم)','&nbsp;',t))      # الرقم لا ينفصل عن كلمته عند نهاية السطر
-    html=fill(glue(rd('page.html')),{'/*SVG*/':rd('svg.css'),'/*GEOM*/null':geo,'/*ANCHORS*/null':pts,'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')})
-    open(os.path.join(O,'bathroom.html'),'w',encoding='utf-8').write(html); print('built bathroom.html',len(html))
+    page=glue(page)
+    for k,v in parts.items():
+        assert page.count(k)==1,(k,page.count(k)); assert '</script' not in v.lower(),k; page=page.replace(k,v)
+    html=re.sub(r'\{\{([\w.-]+)(\|0)?\}\}',num,page)
+    open(os.path.join(O,out),'w',encoding='utf-8').write(html); print('built',out,len(html))
+def build_bathroom():
+    S=os.path.join(R,'bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; G['b_center']=G['L']-G['models']['b']['basin']['c']
+    room_page(G,I,rd('page.html'),{'/*SVG*/':rd('svg.css'),'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'bathroom.html')
+# ---- حمام بعرض متر: python3 src/build.py smallbath  ->  small-bathroom.html ----
+# مثل صفحة الحمام الأول: الأرقام من src/small-bathroom/geom.py (في geom.json)، والصور من assets.py (في images.json)، والطريقة في README.md هناك
+def small_bath():        # المقاسات وما تحتاجه الصفحة وملف الطباعة معًا (يقرؤها tools/small-bathroom-pdf.js من build/ أيضًا)
+    import math
+    S=os.path.join(R,'small-bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; a=G['models']['a']
+    G['side_glass']=a['wc']['c']-G['gy']-G['glass']['t']; G['side_sink']=a['basin']['y0']-a['wc']['c']; G['needs_up']=math.ceil(G['needs']); G['hole']=[G['door']['w']+2*G['door']['frame'],G['door']['h']+G['door']['frame']]
+    G['pair']=G['img']['door'][1]*G['img']['hero-a'][0]/G['img']['hero-a'][1]*1.12
+    n=lambda v:f'{v+1e-9:.1f}'.rstrip('0').rstrip('.')
+    rows=''.join(f"<tr><th scope=\"row\"><i>{i}</i>{p['n']}"+(f"<span class=\"soft\">{p['t']}</span>" if p['t'] else '')+f"</th><td>{n(p['y'])}</td><td>{n(p['x']) if p['x'] else 'عليه'}</td><td>{'الأرض' if p['z'] is None else n(p['z'])}</td></tr>\n" for i,p in enumerate(G['points'],1))
+    svg=open(os.path.join(R,'bathroom','svg.css'),encoding='utf-8').read()+rd('svg.css')
+    return G,I,rd,{'/*SVG*/':svg,'/*DRAW*/':rd('draw.js'),'/*POINTS*/':rows}
+def build_smallbath():
+    G,I,rd,parts=small_bath()
+    room_page(G,I,rd('page.html'),{**parts,'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'small-bathroom.html')
 # ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
 # The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
 # Its voices: tools/read-voices.py (the lines come from src/read/lines.js).
@@ -351,4 +367,4 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom']): build_bathroom() if n=='bathroom' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom','smallbath']): build_bathroom() if n=='bathroom' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)

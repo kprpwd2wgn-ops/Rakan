@@ -43,9 +43,9 @@ qa What sport do you like? | I like tennis. | He likes tennis. | I am tennis.
 qa What sport does Omar like? | He likes horse riding. | I like horse riding. | He like horse riding.
 qo What sport does he want to try?
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What sport or activity do you like? | I like ____. | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُحِبُّ؟
+you What sport or activity do you like? | I like ____. | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُحِبُّ؟ | I like ____. / My favorite sport/activity is ____. / I love ____.
 you What sport or activity do you want to try? | I want to try ____. | أَيَّ رِيَاضَةٍ أَوْ نَشَاطٍ تُرِيدُ أَنْ تُجَرِّبَ؟
-you What sport does your brother like? | He likes ____. | أَيَّ رِيَاضَةٍ يُحِبُّ أَخُوكَ؟
+you What sport does your brother like? | He likes ____. | أَيَّ رِيَاضَةٍ يُحِبُّ أَخُوكَ؟ | He likes ____. / My brother likes ____. / I don't have a brother *. / I have no ____. / He loves ____. / My brother loves ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s What sports does he like? | أَيَّ رِيَاضَاتٍ يُحِبُّ؟
 s He likes volleyball. | يُحِبُّ الْكُرَةَ الطَّائِرَةَ.
@@ -124,9 +124,9 @@ s Do you play computer games? | هَلْ تَلْعَبُ أَلْعَابَ ا�
 s Do you play word games? | هَلْ تَلْعَبُ أَلْعَابَ الْكَلِمَاتِ؟
 s Does your brother do karate? | هَلْ يُمَارِسُ أَخُوكَ الْكَارَاتِيهْ؟
 s Does your friend play computer games? | هَلْ يَلْعَبُ صَدِيقُكَ أَلْعَابَ الْحَاسُوبِ؟
-you Do you play tennis? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ التِّنِسَ؟
-you Does your father play golf? | Yes, he does. / No, he doesn't. | هَلْ يَلْعَبُ أَبُوكَ الْجُولْفَ؟
-you Do you play computer games? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ أَلْعَابَ الْحَاسُوبِ؟
+you Do you play tennis? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ التِّنِسَ؟ | Yes, I do. / No, I don't. / Yes, I play tennis *.
+you Does your father play golf? | Yes, he does. / No, he doesn't. | هَلْ يَلْعَبُ أَبُوكَ الْجُولْفَ؟ | Yes, he does. / No, he doesn't. / Yes, he plays golf *.
+you Do you play computer games? | Yes, I do. / No, I don't. | هَلْ تَلْعَبُ أَلْعَابَ الْحَاسُوبِ؟ | Yes, I do. / No, I don't. / Yes, I play computer games *.
 qo Does your brother do karate?
 w colder | أَبْرَدُ | 🥶
 w ice cream | مُثَلَّجَاتٌ | 🍦
@@ -168,7 +168,7 @@ w jogging | الْجَرْيُ الْخَفِيفُ | 🏃
 w roller skating | التَّزَلُّجُ بِالْعَجَلَاتِ | 🛼
 w running | الرَّكْضُ | 🏃‍♂️
 w Really? | حَقًّا؟ | 😮
-you What's the most exciting sport for you? | Football is the most exciting. | مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟ | ____ is the most exciting (sport).
+you What's the most exciting sport for you? | Football is the most exciting. | مَا أَكْثَرُ رِيَاضَةٍ إِثَارَةً عِنْدَكَ؟ | ____ is the most exciting (sport) (for me). / The most exciting sport (for me) is ____.
 s Sky diving: an airplane. | الْقَفْزُ بِالْمِظَلَّةِ: طَائِرَةٌ.
 s Horse riding: a saddle and riding boots. | رُكُوبُ الْخَيْلِ: سَرْجٌ وَحِذَاءُ الْفُرُوسِيَّةِ.
 s Basketball: a ball and a basketball stand. | كُرَةُ السَّلَّةِ: كُرَةٌ وَحَامِلُ السَّلَّةِ.

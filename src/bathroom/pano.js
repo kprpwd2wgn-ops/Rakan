@@ -1,5 +1,6 @@
 // ---- الصورة الدائرية: مُظلِّل صغير يحسب اتجاه النظر لكل نقطة ----
-const cv = $('pano'), box = $('view'), eye = [60, 180, 150], still = matchMedia('(prefers-reduced-motion: reduce)');
+const cv = $('pano'), box = $('view'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let eye = [60, 180, 150];        // مكان العين في الصورة: مثله في scene.py
 const at = (x, y, z) => [Math.atan2(x - eye[0], eye[1] - y), Math.max(-.95, Math.atan2(z - eye[2], Math.hypot(x - eye[0], y - eye[1])))];
 let [yaw, pit] = [.12, -.42], zoom = 1, gl, U, img, queued = 0, anim = 0;
 function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع صورة النموذج المختار
@@ -54,8 +55,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
 const pics = {}; let near = false;
 // تُحضر الصورة ملفًا ثم تُفك، فتعمل داخل رابط التشغيل أيضًا
 const load = async u => { try { return await createImageBitmap(await (await fetch(u)).blob()); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
-function look(m) {        // يفتح الصورة الدائرية للنموذج m، وأزرار النظر إلى قطعه
-  const q = [['الجاكوزي', 66, 74, 50], ['الشباك', G.window.x, 0, G.window.z - 6], ['المغسلة', ...(m === 'a' ? [138, 121.5, 100] : [0, 172, 112])], ['الكرسي', 122, 180, 62], ['الباب', 45, 218, 112]];
+function look(m) {        eye = m === 'c' ? [46, 178, 150] : [60, 180, 150];      // يفتح الصورة الدائرية للنموذج m، وأزرار النظر إلى قطعه
+  const q = [['الجاكوزي', 66, 74, 50], ['الشباك', G.window.x, 0, G.window.z - 6], ['المغسلة', ...{ a: [138, 121.5, 100], b: [0, 172, 112], c: [74, 214, 104] }[m]], ['الكرسي', 122, 180, 62], ['الباب', ...(m === 'c' ? [0, 183, 108] : [45, 218, 112])]];
   $('spots').replaceChildren(...q.map(([s, ...p]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => goTo(at(...p)); return b; }));
   if (!near) return;
   const say = t => { $('wait').textContent = t || ''; $('wait').hidden = !t; };

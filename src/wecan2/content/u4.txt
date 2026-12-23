@@ -43,7 +43,7 @@ qg I [shouldn't] skip breakfast. | should, can
 qt You should stay up late every night. | F | النَّوْمُ الْمُبَكِّرُ يُرِيحُ جِسْمَكَ وَيُقَوِّي عَقْلَكَ.
 qt You should drink a lot of water. | T | جِسْمُكَ يَحْتَاجُ إِلَى الْمَاءِ طُولَ الْيَوْمِ.
 qa What should you do to live a healthy life? | I should do some exercise. | I should eat junk food. | I should stay up late.
-you What should you do to live a healthy life? | I should get up early. | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتُحَافِظَ عَلَى صِحَّتِكَ؟ | I should ____. / I shouldn't ____.
+you What should you do to live a healthy life? | I should get up early. | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتُحَافِظَ عَلَى صِحَّتِكَ؟ | I should ____. / I shouldn't ____. / You/We should ____. / You/We shouldn't ____.
 t Healthy Life Test | اِخْتَبِرْ حَيَاتَكَ
 tab كَمْ مَرَّةً تَفْعَلُهَا؟
 r I always do. | أَفْعَلُهَا دَائِمًا: عَشْرُ نِقَاطٍ
@@ -68,8 +68,8 @@ w sometimes | أَحْيَانًا | 🌗
 w never | أَبَدًا | 🙅
 qm usually | أَبَدًا; أَحْيَانًا
 qm never | دَائِمًا; عَادَةً
-you Do you get up early? | I usually do. | هَلْ تَسْتَيْقِظُ مُبَكِّرًا؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't.
-you Do you brush your teeth? | I always do. | هَلْ تُنَظِّفُ أَسْنَانَكَ؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't.
+you Do you get up early? | I usually do. | هَلْ تَسْتَيْقِظُ مُبَكِّرًا؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't. / I always/usually/sometimes/never get up early *. / Yes, I get up ____.
+you Do you brush your teeth? | I always do. | هَلْ تُنَظِّفُ أَسْنَانَكَ؟ | I always/usually/sometimes/never do. / I usually don't. / Yes, I do. / No, I don't. / I always/usually/sometimes/never brush my teeth *. / (Yes,) I brush my teeth *.
 t My healthy life | أَتَكَلَّمُ عَنْ حَيَاتِي
 s Let me tell you about my healthy life. | دَعُونِي أُحَدِّثْكُمْ عَنْ حَيَاتِي الصِّحِّيَّةِ.
 s I got 58 points. | حَصَلْتُ عَلَى ثَمَانٍ وَخَمْسِينَ نُقْطَةً.
@@ -214,7 +214,7 @@ qp toothache | earache, headache
 qp earache | stomachache, toothache
 act I have a headache. | ضَعْ يَدَكَ عَلَى رَأْسِكَ! | 🤕
 act I have a stomachache. | ضَعْ يَدَكَ عَلَى بَطْنِكَ! | 🤢
-you What's the matter? | I have a headache. | مَاذَا يُؤْلِمُكَ؟ | I have a/an headache/toothache/stomachache/earache.
+you What's the matter? | I have a headache. | مَاذَا يُؤْلِمُكَ؟ | I have a/an ____. / My ____ hurts/hurt. / I'm sick/tired *. / I feel ____.
 qg I have an [earache]. | headache, toothache
 t Why? Because! | لِمَاذَا؟ لِأَنَّ!
 s He has a stomachache because he ate a whole pizza by himself. | بَطْنُهُ يُؤْلِمُهُ لِأَنَّهُ أَكَلَ بِيتْزَا كَامِلَةً وَحْدَهُ.
@@ -302,7 +302,7 @@ end
 qa How much is the belt? | It's 20 riyals. | It's a belt. | Yes, please.
 qp belt | skirt, shorts
 qp jacket | trousers, uniform
-you Can I help you? | Yes, please. I want a jacket. | هَلْ أَسْتَطِيعُ أَنْ أُسَاعِدَكَ؟ | (Yes, please.) I want a/an ____. / (Yes, please.) I want ____.
+you Can I help you? | Yes, please. I want a jacket. | هَلْ أَسْتَطِيعُ أَنْ أُسَاعِدَكَ؟ | (Yes,) (please.) I want ____. / (Yes,) (please.) I'd like ____. / (Yes,) (please.) I need ____. / (Yes,) (please.) I'm looking for ____. / No, thank you *. / No, thanks *.
 you How much is it? | It's 60 riyals. | كَمْ سِعْرُهُ؟ | It's ____ riyals.
 s It's warm. It's made from wool. It has buttons at the front. | إِنَّهَا دَافِئَةٌ، مَصْنُوعَةٌ مِنَ الصُّوفِ، وَلَهَا أَزْرَارٌ مِنَ الْأَمَامِ.
 qa It's made from wool. It has buttons at the front. What is it? | A cardigan. | A belt. | A T-shirt.

@@ -101,7 +101,7 @@ qg This is my mother. [Her] name is Jasmine. | His, Their
 qg This is our little brother. [His] name is Pete. | Her, Our
 qg These are my sisters. [Their] names are Judy and Rose. | His, Her
 qg Hello. [My] name is Kim. | Her, Their
-you Tell me about your family. | This is my mother. Her name is ____. | حَدِّثْنِي عَنْ عَائِلَتِكَ. | This is my ____. Her/His name's ____.
+you Tell me about your family. | This is my mother. Her name is ____. | حَدِّثْنِي عَنْ عَائِلَتِكَ. | This is my ____. Her/His name's ____. / My ____ name is ____. / I have ____. / There are ____ people in my family. / There are ____ in my family. / My family is ____. / My mom/mother/dad/father/brother/sister is ____. / I love my ____. / We are a/an ____ family.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 > سُؤَالٌ جَدِيدٌ: ‹Whose›. وَمَعْنَاهَا: لِمَنْ؟
 w Whose | لِمَنْ؟ | 🤷
@@ -260,7 +260,7 @@ w smartphone | هَاتِفٌ ذَكِيٌّ | 📱
 w school | مَدْرَسَةٌ | 🏫
 w school bus | حَافِلَةٌ مَدْرَسِيَّةٌ | 🚌
 w taxi | سَيَّارَةُ أُجْرَةٍ | 🚕
-you How do you go to school? | I go by ____. | كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟ | I go (to school) by ____. / I walk (to school).
+you How do you go to school? | I go by ____. | كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟ | I go (to school) by ____. / I go (to school) with ____. / I go (to school) in/on ____. / I walk (to school). / My dad/mom/father/mother/brother/sister/uncle/driver takes/drives me *. / We go (to school) by ____.
 s Ken is eating cheese. | كِين يَأْكُلُ الْجُبْنَ.
 s He goes to school by train. | يَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْقِطَارِ.
 s It is raining today. | إِنَّهَا تُمْطِرُ الْيَوْمَ.

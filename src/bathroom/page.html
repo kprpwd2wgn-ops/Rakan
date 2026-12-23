@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تصميم الحمام</title>
-<meta name="claude:search" content="نموذجان لحمام أبيض صغير فيه جاكوزي زاوية تحت الشباك وكرسي وشطاف: المغسلة فوق خزانة الجهاز، أو خلف الباب. فيه صور مجسّمة ومخطط من فوق وارتفاعات الجدران بالمقاسات، وصورة 360 من الداخل، ومقارنة بين النموذجين. Two bathroom layouts with dimensions, floor plan, 3D renders, corner jacuzzi.">
+<meta name="claude:search" content="ثلاثة نماذج لحمام أبيض صغير فيه جاكوزي زاوية تحت الشباك وكرسي وشطاف: باب جديد من الغرفة والمغسلة مكان الباب القديم، أو المغسلة خلف الباب، أو فوق خزانة الجهاز. فيه صور مجسّمة ومخطط من فوق وارتفاعات الجدران بالمقاسات، وصورة 360 من الداخل، ومقارنة بين النماذج. Three bathroom layouts with dimensions, floor plan, 3D renders, corner jacuzzi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
@@ -28,18 +28,20 @@ a{color:inherit}
 .soft{color:var(--soft);font-size:15px;line-height:1.7}
 button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--btn);color:var(--btnink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--laser);outline-offset:3px}
-[hidden],body.a [data-m="b"],body.b [data-m="a"]{display:none!important}
+[hidden],body.a [data-m]:not([data-m*="a"]),body.b [data-m]:not([data-m*="b"]),body.c [data-m]:not([data-m*="c"]){display:none!important}
 
-/* الواجهة: النموذجان من المكان نفسه */
+/* الواجهة: الفكرة الجديدة كبيرة، والنموذجان السابقان بجانبها */
 .hero{background:var(--water);display:grid;gap:18px;padding-block:clamp(24px,3.4vw,44px) clamp(22px,3vw,40px)}
 .hero .say{display:grid;gap:10px;align-content:center}
 .hero .say p{font-size:clamp(16px,1.5vw,19px)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,28px);margin-inline:-6px}
-.pair a{text-decoration:none;display:grid;gap:8px;align-content:start;-webkit-tap-highlight-color:transparent}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(10px,2vw,32px);margin-inline:-6px}
+.pair a{text-decoration:none;display:grid;gap:8px;align-content:end;-webkit-tap-highlight-color:transparent}
+.pair .new{grid-column:1/-1}
 .pair img{width:100%;height:auto}
 .pair b{font-weight:600;font-size:clamp(16px,1.6vw,20px);line-height:1.4;display:block}
 .pair span span{font-size:14px;line-height:1.5;display:block}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px}.hero .say{gap:18px}}
+.pair .new b{font-size:clamp(20px,1.9vw,24px)}
+@media(min-width:760px){.hero{gap:26px}.hero .say{grid-template-columns:auto minmax(0,48ch);justify-content:space-between;align-items:center;gap:40px}.pair{grid-template-columns:1.42fr 1fr 1fr}.pair .new{grid-column:auto}}
 
 /* الرأي والمقارنة */
 .opin{display:grid;gap:26px}
@@ -49,9 +51,10 @@ th{text-align:start;font-weight:600}
 thead th{font-size:15px;padding:0 0 10px;padding-inline-end:10px;vertical-align:bottom}
 td,tbody th{border-top:1px solid var(--line);padding:12px 0;padding-inline-end:10px;vertical-align:baseline}
 tbody tr:last-child>*{border-bottom:1px solid var(--line)}
-.cmp tbody th,.cmp thead th:first-child{width:29%;font-weight:500;color:var(--soft)}
+.cmp{table-layout:fixed}
+.cmp tbody th,.cmp thead th:first-child{width:22%;font-weight:500;color:var(--soft)}
 @media(min-width:900px){.opin{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}}
-@media(max-width:480px){table{font-size:15px}td,tbody th,thead th{padding-inline-end:8px}}
+@media(max-width:480px){table{font-size:15px}td,tbody th,thead th{padding-inline-end:8px}.cmp{font-size:14px;line-height:1.55}.cmp thead th{font-size:14px}}
 
 /* اختيار النموذج: يبقى ظاهرًا مع المقاسات */
 .tabs{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:9px max(16px,calc(50vw - 590px));display:flex;gap:12px;align-items:center}
@@ -72,14 +75,17 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,36px)}
 .two figcaption{font-weight:600;padding-bottom:6px}
 .two svg{width:100%}
+.two.ways{grid-template-columns:174.5fr 241.9fr}
+.wide{display:grid;gap:26px}.wide .two{max-width:560px}
 .walls{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin-top:6px}
 .walls figure{flex:1 1 310px;max-width:440px}.walls svg{width:100%}
+@media(min-width:760px){body.c .walls figure{flex-basis:calc(50% - 40px);max-width:560px}}
 .walls figcaption{font-weight:600;font-size:18px;padding-bottom:6px}
 .list{list-style:none;display:grid}
 .list li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline}
 .list li:last-child{border-bottom:1px solid var(--line)}
 .list b{font-weight:600}
-@media(min-width:900px){.draws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+@media(min-width:900px){.draws,.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
 
 /* داخل الحمام */
 .in{background:#07262B;color:#E4F4F5;--btn:#B0DFE3;--btnink:#07262B}
@@ -109,48 +115,52 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="b">
+<body class="c">
 
 <header class="hero band">
   <div class="say">
-    <h1>نموذجان للحمام</h1>
-    <p>الجاكوزي تحت الشباك، وجهازه بجواره، والكرسي والشطاف في المكان نفسه. الفرق هو مكان المغسلة.</p>
+    <h1>ثلاثة نماذج للحمام</h1>
+    <p>الجاكوزي تحت الشباك، وجهازه بجواره، والكرسي والشطاف في المكان نفسه. الفرق هو الباب والمغسلة.</p>
   </div>
   <div class="pair">
-    <a href="#model" data-pick="a"><img src="bathroom/door-a.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على الجدار الأيمن فوق خزانة الجهاز، قبل الكرسي"><span><b>المغسلة فوق الجهاز</b><span>اقتراح كلود</span></span></a>
+    <a class="new" href="#model" data-pick="c"><img src="bathroom/door-c.webp" width="{{img.doorc.0}}" height="{{img.doorc.1}}" alt="الحمام من باب الغرفة: الجاكوزي والشباك من اليسار، والكرسي في المواجهة، والمغسلة والمرآة على جدار الباب القديم"><span><b>الباب من الغرفة</b><span>فكرتك الجديدة</span></span></a>
     <a href="#model" data-pick="b"><img src="bathroom/door-b.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على الجدار الأيسر بين الجاكوزي والباب، ومناشف فوق خزانة الجهاز"><span><b>المغسلة خلف الباب</b><span>اقتراحك</span></span></a>
+    <a href="#model" data-pick="a"><img src="bathroom/door-a.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على الجدار الأيمن فوق خزانة الجهاز، قبل الكرسي"><span><b>المغسلة فوق الجهاز</b><span>اقتراح كلود</span></span></a>
   </div>
 </header>
 
 <main>
 <section class="band opin">
   <div class="stack">
-    <h2>رأيي: خلف الباب أفضل</h2>
-    <p>الوقوف أمام المغسلة مريح، والمسافة أمامها <span class="num">{{models.b.front}} سم</span>. في النموذج الآخر تبعد حافة الجاكوزي عن المغسلة <span class="num">{{models.a.front|0}} سم</span> فقط، فتُستعمل من الجنب. أقل المسموح أمام المغسلة في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> <span class="num">53.3 سم</span>.</p>
-    <p>شرطه أن يفتح الباب للخارج، لأن الباب الذي يفتح للداخل يضرب المغسلة.</p>
-    <p class="soft">عرض الباب لم يُذكر، فهو هنا {{door.w}} سم. إذا كان أضيق ضاق المدخل بجانب المغسلة، وصار النموذج الأول أنسب.</p>
+    <h2>رأيي: باب الغرفة ينفع، وعرضه {{rdoor.w}} سم</h2>
+    <p>الجاكوزي يأخذ <span class="num">{{tub.l}} سم</span> من الجدار الأيسر، ويبقى <span class="num">{{front}} سم</span> للباب مع إطاره. فهو أضيق قليلًا من الباب المعتاد (70 سم).</p>
+    <p>المغسلة تأخذ مكان الباب القديم، وأمامها <span class="num">{{models.c.front}} سم</span> حتى الجاكوزي. أقل المسموح في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> <span class="num">53.3 سم</span>.</p>
+    <p>عيبه أن المغسلة قريبة من الجالس على الكرسي، بينهما <span class="num">{{models.c.to_wc|0}} سم</span>.</p>
+    <p>إذا كان المطلوب أن يصير الحمام للغرفة وحدها، فهذا النموذج مناسب. وإذا كان المطلوب راحة أكثر، فالمغسلة خلف الباب أفضل: الباب أوسع، وأمام المغسلة <span class="num">{{models.b.front}} سم</span>، وبلا هدم.</p>
+    <p class="soft">عرض الباب الحالي لم يُذكر، فهو هنا {{door.w}} سم.</p>
   </div>
   <table class="cmp">
-    <thead><tr><th></th><th scope="col">فوق الجهاز</th><th scope="col">خلف الباب</th></tr></thead>
+    <thead><tr><th></th><th scope="col">من الغرفة</th><th scope="col">خلف الباب</th><th scope="col">فوق الجهاز</th></tr></thead>
     <tbody>
-      <tr><th scope="row">أمام المغسلة</th><td><span class="num">{{models.a.front|0}} سم</span> حتى الجاكوزي</td><td><span class="num">{{models.b.front}} سم</span> حتى الكرسي</td></tr>
-      <tr><th scope="row">مكان الوقوف</th><td>من الجنب، على بُعد <span class="num">{{models.a.stand}} سم</span></td><td>أمامها مباشرة</td></tr>
-      <tr><th scope="row">المدخل</th><td><span class="num">{{models.a.passage}} سم</span>، كله خالٍ</td><td><span class="num">{{models.b.passage}} سم</span> بجانب المغسلة</td></tr>
-      <tr><th scope="row">خزانة الجهاز</th><td>فوقها المغسلة</td><td>سطحها خالٍ للمناشف</td></tr>
-      <tr><th scope="row">مواسير المغسلة</th><td>على جدارها الحالي، تنتقل <span class="num">{{basin_moves}} سم</span></td><td>تمديد جديد من مكان المروش</td></tr>
-      <tr><th scope="row">الباب</th><td>يفتح للخارج</td><td>يفتح للخارج، جهة الكرسي</td></tr>
+      <tr><th scope="row">عرض الباب</th><td><span class="num">{{rdoor.w}} سم</span></td><td><span class="num">{{door.w}} سم</span></td><td><span class="num">{{door.w}} سم</span></td></tr>
+      <tr><th scope="row">أمام المغسلة</th><td><span class="num">{{models.c.front}} سم</span></td><td><span class="num">{{models.b.front}} سم</span></td><td><span class="num">{{models.a.front|0}} سم</span> فقط، فتُستعمل من الجنب</td></tr>
+      <tr><th scope="row">بين المغسلة والكرسي</th><td><span class="num">{{models.c.to_wc|0}} سم</span></td><td><span class="num">{{models.b.to_wc}} سم</span></td><td><span class="num">{{models.a.to_wc|0}} سم</span></td></tr>
+      <tr><th scope="row">المدخل</th><td><span class="num">{{models.c.passage}} سم</span>، كله خالٍ</td><td><span class="num">{{models.b.passage}} سم</span> بجانب المغسلة</td><td><span class="num">{{models.a.passage}} سم</span>، كله خالٍ</td></tr>
+      <tr><th scope="row">البناء</th><td>فتح جدار، وإغلاق الباب القديم</td><td>لا يلزم</td><td>لا يلزم</td></tr>
+      <tr><th scope="row">مواسير المغسلة</th><td>في الجدار الجديد مكان الباب</td><td>تمديد جديد من مكان المروش</td><td>على جدارها، تنتقل <span class="num">{{basin_moves}} سم</span></td></tr>
+      <tr><th scope="row">إدخال الجاكوزي</th><td>أسهل، يُنزَّل على طول الحمام</td><td>خطه المائل <span class="num">{{tilt}} سم</span> على الأكثر</td><td>خطه المائل <span class="num">{{tilt}} سم</span> على الأكثر</td></tr>
     </tbody>
   </table>
 </section>
 
-<div class="tabs" id="model"><div class="seg" role="group" aria-label="اختيار النموذج"><button type="button" data-pick="a">فوق الجهاز</button><button type="button" data-pick="b">خلف الباب</button></div></div>
+<div class="tabs" id="model"><div class="seg" role="group" aria-label="اختيار النموذج"><button type="button" data-pick="c">من الغرفة</button><button type="button" data-pick="b">خلف الباب</button><button type="button" data-pick="a">فوق الجهاز</button></div></div>
 
 <section class="band draws">
   <div>
-    <h2 data-m="a">المغسلة فوق الجهاز</h2><h2 data-m="b">المغسلة خلف الباب</h2>
-    <p data-m="a">المغسلة معلّقة فوق خزانة الجهاز، والمدخل كله خالٍ.</p><p data-m="b">المغسلة بين الجاكوزي والباب، والباب يفتح للخارج وعلى جهة الكرسي.</p>
+    <h2 data-m="a">المغسلة فوق الجهاز</h2><h2 data-m="b">المغسلة خلف الباب</h2><h2 data-m="c">الباب من الغرفة</h2>
+    <p data-m="a">المغسلة معلّقة فوق خزانة الجهاز، والمدخل كله خالٍ.</p><p data-m="b">المغسلة بين الجاكوزي والباب، والباب يفتح للخارج وعلى جهة الكرسي.</p><p data-m="c">الباب الجديد في أسفل الجدار الأيسر، ويفتح على الغرفة. والباب القديم مغلق، والمغسلة مكانه.</p>
     <figure class="model">
-      <img id="heroPic" src="bathroom/hero-b.webp" width="{{img.hero.0}}" height="{{img.hero.1}}" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات">
+      <img id="heroPic" src="bathroom/hero-c.webp" width="{{img.hero.0}}" height="{{img.hero.1}}" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات">
       <svg id="heroDims" class="over" role="img" aria-label="الحمام {{L}} في {{W}} سم، والجاكوزي {{tub.l}} في {{tub.w}} سم، وأمامه {{front}} سم"></svg>
     </figure>
     <button id="nums" class="start" type="button">إخفاء المقاسات</button>
@@ -159,8 +169,8 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     <h2>المخطط من فوق</h2>
     <p>كل الأرقام بالسنتيمتر.</p>
     <div class="seg start" role="group" aria-label="شكل المخطط"><button type="button" id="asPhoto" aria-pressed="true">صورة</button><button type="button" id="asLines" aria-pressed="false">خطوط</button></div>
-    <svg id="plan" role="img" aria-label="مخطط الحمام من فوق: عرضه {{W}} وطوله {{L}} سم. الجاكوزي {{tub.l}} في {{tub.w}}، والكرسي {{wc.w}} في {{wc.d}}، والباب {{door.w}}"></svg>
-    <p class="soft">مركز الكرسي يبعد {{wc_side}} سم عن كل جهة. أقل المسموح في كود السباكة الدولي 38.1 من الجانبين، و53.3 من الأمام.</p>
+    <svg id="plan" role="img" aria-label="مخطط الحمام من فوق: عرضه {{W}} وطوله {{L}} سم. الجاكوزي {{tub.l}} في {{tub.w}}، والكرسي {{wc.w}} في {{wc.d}}"></svg>
+    <p class="soft">مركز الكرسي يبعد {{wc_side}} سم عن كل جهة. أقل المسموح في كود السباكة الدولي 38.1 من الجانبين، و53.3 من الأمام.<span data-m="c"> وطرف المغسلة يدخل في المساحة التي أمامه من الجنب.</span></p>
   </div>
 </section>
 
@@ -169,7 +179,8 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
   <p>على الجانبين ارتفاع كل قطعة عن الأرض، وفي الأسفل المسافات بين المراكز للسباك.</p>
   <div class="walls">
     <figure><figcaption>جدار الشباك</figcaption><svg id="wallB" role="img" aria-label="جدار الشباك: حافة الجاكوزي على {{tub.h}} سم، والشباك فوقها، قطره {{window.d}} سم تقريبًا"></svg></figure>
-    <figure data-m="b"><figcaption>الجدار الأيسر</figcaption><svg id="wallL" role="img" aria-label="الجدار الأيسر: حافة المغسلة على {{models.b.basin.rim}} سم، والمرآة من {{mirror.bottom}} سم، وحافة الجاكوزي على {{tub.h}} سم"></svg></figure>
+    <figure data-m="bc"><figcaption>الجدار الأيسر</figcaption><svg id="wallL" role="img" aria-label="الجدار الأيسر وارتفاع ما عليه، وحافة الجاكوزي على {{tub.h}} سم"></svg></figure>
+    <figure data-m="c"><figcaption>جدار الباب القديم</figcaption><svg id="wallF" role="img" aria-label="جدار الباب القديم: حافة المغسلة على {{models.c.basin.rim}} سم، والمرآة من {{mirror.bottom}} سم، ومركزهما على {{models.c.basin.c}} سم من الجدار الأيسر"></svg></figure>
     <figure><figcaption>الجدار الأيمن</figcaption><svg id="wallR" role="img" aria-label="الجدار الأيمن: خزانة الجهاز {{ledge.h}} سم، والشطاف على {{shattaf.h}}، ومقعد الكرسي {{wc.seat}}، وخزانه {{wc.tank}}"></svg></figure>
   </div>
   <p class="soft">مكان الشباك وارتفاعه وقطره بالتقريب من الرسمة.</p>
@@ -185,12 +196,27 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     <p class="soft">أماكن الكرسي والمغسلة الآن مأخوذة من الرسمة بالتقريب.</p>
   </div>
   <ul class="list">
+    <li data-m="c"><b>الباب</b><span>يُغلق الباب الحالي، ويُفتح باب عرضه <span class="num">{{rdoor.w}} سم</span> في أسفل الجدار الأيسر.</span></li>
     <li><b>الكرسي</b><span>ينزل حوالي <span class="num">{{wc_moves}} سم</span> جهة الباب، على الجدار نفسه. مكانه الحالي يغطيه الجاكوزي.</span></li>
     <li data-m="a"><b>المغسلة</b><span>تطلع حوالي <span class="num">{{basin_moves}} سم</span> على الجدار نفسه.</span></li>
     <li data-m="b"><b>المغسلة</b><span>تنتقل إلى الجدار الأيسر. مركزها على <span class="num">{{b_center}} سم</span> من جدار الباب.</span></li>
+    <li data-m="c"><b>المغسلة</b><span>تنتقل إلى مكان الباب القديم. مركزها على <span class="num">{{models.c.basin.c}} سم</span> من الجدار الأيسر.</span></li>
     <li><b>الجاكوزي</b><span>في مكان المروش، فالماء والصرف قريبان منه.</span></li>
     <li><b>الجهاز</b><span>في خزانة ملاصقة للجاكوزي على الجدار الأيمن. الزاوية التي كان مرسومًا فيها يبقى فيها <span class="num">{{gap}} سم</span> فقط.</span></li>
   </ul>
+</section>
+
+<section class="band pale wide" data-m="c">
+  <div class="stack">
+    <h2>باب أوسع: الجاكوزي في الزاوية الثانية</h2>
+    <p>يُلفّ الجاكوزي نفسه إلى الزاوية اليمنى، فيتسع الجدار الأيسر. يصير الباب <span class="num">{{alt.door}} سم</span>، وأمام المغسلة <span class="num">{{alt.front|0}} سم</span>، وتبتعد المغسلة عن الكرسي.</p>
+    <p>عيبه أن طول الجاكوزي ({{tub.l}}) يصير مع عرض الحمام ({{W}})، فيبقى <span class="num">{{alt.gap}} سم</span> فقط. لذلك يُقاس العرض في ثلاثة أماكن قبل اختياره، ولا يُركّب بلاط فوق القديم. ومركز الكرسي يصير على {{alt.wc_side}} سم من الجانبين، وأقل المسموح 38.1.</p>
+    <p class="soft">والجاكوزي الأقصر يوسّع الباب أيضًا: كل سنتيمتر ينقص من طوله يزيد في الباب سنتيمترًا.</p>
+  </div>
+  <div class="two">
+    <figure><figcaption>كما في الرسمة</figcaption><svg id="wayC" role="img" aria-label="الجاكوزي في الزاوية اليسرى: الباب {{rdoor.w}} سم، وأمام المغسلة {{models.c.front}} سم"></svg></figure>
+    <figure><figcaption>في الزاوية الثانية</figcaption><svg id="wayAlt" role="img" aria-label="الجاكوزي في الزاوية اليمنى: الباب {{alt.door}} سم، وأمام المغسلة {{alt.front|0}} سم، ويبقى بجانب الجاكوزي {{alt.gap}} سم"></svg></figure>
+  </div>
 </section>
 
 <section class="band in">
@@ -201,7 +227,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
       <div class="view" id="view"><canvas id="pano" tabindex="0" role="img" aria-label="صورة دائرية من داخل الحمام، تُدار بالسحب أو بأسهم لوحة المفاتيح"></canvas><div class="wait" id="wait">تُفتح الصورة…</div><button class="big" id="big" type="button">تكبير</button></div>
       <div class="spots" id="spots"></div>
     </div>
-    <figure><img data-m="a" src="bathroom/tub-a.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من زاوية الجاكوزي باتجاه الباب: المغسلة فوق الخزانة ثم الكرسي"><img data-m="b" src="bathroom/tub-b.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من فوق الجاكوزي باتجاه الباب: الكرسي على الجدار الأيمن والمغسلة على الجدار الأيسر"><figcaption>من تحت الشباك باتجاه الباب</figcaption></figure>
+    <figure><img data-m="a" src="bathroom/tub-a.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من زاوية الجاكوزي باتجاه الباب: المغسلة فوق الخزانة ثم الكرسي"><img data-m="b" src="bathroom/tub-b.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من فوق الجاكوزي باتجاه الباب: الكرسي على الجدار الأيمن والمغسلة على الجدار الأيسر"><img data-m="c" src="bathroom/tub-c.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من فوق الجاكوزي باتجاه باب الغرفة: الباب، ثم المغسلة والمرآة على جدار الباب القديم، ثم الكرسي"><figcaption>من تحت الشباك باتجاه الباب</figcaption></figure>
   </div>
 </section>
 
@@ -214,10 +240,12 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
       <tr><th scope="row">الجهاز</th><td>في خزانة عمقها {{ledge.d}} وارتفاعها {{ledge.h}}</td><td>طول {{device.w}}، عمق {{device.d}}، ارتفاع {{device.h}}</td></tr>
       <tr data-m="a"><th scope="row">المغسلة</th><td>عرض {{models.a.basin.w}}، عمق {{models.a.basin.d}}</td><td>عرض {{models.a.max.0}}، عمق {{models.a.max.1}}</td></tr>
       <tr data-m="b"><th scope="row">المغسلة</th><td>عرض {{models.b.basin.w}}، عمق {{models.b.basin.d}}</td><td>عرض {{models.b.max.0}}، عمق {{models.b.max.1}}</td></tr>
-      <tr><th scope="row">الكرسي</th><td>عرض {{wc.w}}، عمق {{wc.d}}</td><td>عمق {{wc_max}}</td></tr>
+      <tr data-m="c"><th scope="row">المغسلة</th><td>عرض {{models.c.basin.w}}، عمق {{models.c.basin.d}}</td><td>عرض {{models.c.max.0}}، عمق {{models.c.max.1}}</td></tr>
+      <tr><th scope="row">الكرسي</th><td>عرض {{wc.w}}، عمق {{wc.d}}</td><td><span data-m="ab">عمق {{wc_max}}</span><span data-m="c">عمق {{wc.d}}</span></td></tr>
       <tr><th scope="row">الشطاف</th><td>على ارتفاع {{shattaf.h}}</td><td></td></tr>
       <tr><th scope="row">المرآة</th><td>عرض {{mirror.w}}، ارتفاع {{mirror.h}}</td><td></td></tr>
-      <tr><th scope="row">الباب</th><td>عرض {{door.w}}، ارتفاع {{door.h}}</td><td></td></tr>
+      <tr data-m="ab"><th scope="row">الباب</th><td>عرض {{door.w}}، ارتفاع {{door.h}}</td><td></td></tr>
+      <tr data-m="c"><th scope="row">باب الغرفة</th><td>عرض {{rdoor.w}}، ارتفاع {{rdoor.h}}</td><td>عرض {{rdoor.w}}</td></tr>
       <tr><th scope="row">الشباك</th><td>قطره {{window.d}} تقريبًا</td><td></td></tr>
     </tbody>
   </table>
@@ -229,17 +257,28 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
   <div class="enter">
     <div class="stack">
       <h3>هل يدخل الجاكوزي؟</h3>
-      <p>يمر من الباب واقفًا على جنبه، فتكون فتحة الباب أوسع من ارتفاعه (حوالي {{tub.h}} سم).</p>
-      <p>ثم يُنزَّل داخل الحمام، والعرض {{W}} سم فقط. لذلك لا يزيد الخط المائل، من حافته العلوية إلى طرف قاعدته في الجهة الثانية، عن <span class="num">{{tilt}} سم</span>. يُسأل البائع عن هذا القياس قبل الشراء.</p>
+      <p data-m="c">يدخل من فتحة باب الغرفة واقفًا على جنبه، قبل تركيب الإطار. الفتحة <span class="num">{{front}} سم</span>، وارتفاع الجاكوزي حوالي {{tub.h}}. ويلزم متر ونصف خالٍ في الغرفة أمام الفتحة.</p>
+      <p data-m="c">ثم يُنزَّل باتجاه الشباك على طول الحمام، والطول <span class="num">{{L}} سم</span> يكفي. هذا أسهل من إدخاله من الباب القديم.</p>
+      <p data-m="ab">يمر من الباب واقفًا على جنبه، فتكون فتحة الباب أوسع من ارتفاعه (حوالي {{tub.h}} سم).</p>
+      <p data-m="ab">ثم يُنزَّل داخل الحمام، والعرض {{W}} سم فقط. لذلك لا يزيد الخط المائل، من حافته العلوية إلى طرف قاعدته في الجهة الثانية، عن <span class="num">{{tilt}} سم</span>. يُسأل البائع عن هذا القياس قبل الشراء.</p>
       <p>ويدخل قبل تركيب الكرسي والمغسلة.</p>
     </div>
-    <div class="two">
+    <div class="two ways" data-m="c">
+      <figure><figcaption>من باب الغرفة</figcaption><svg id="way3" role="img" aria-label="الجاكوزي واقف على جنبه في فتحة باب الغرفة قبل الإطار: ارتفاعه {{tub.h}} سم والفتحة {{front}} سم"></svg></figure>
+      <figure><figcaption>على طول الحمام</figcaption><svg id="way4" role="img" aria-label="الجاكوزي مائل وهو يُنزَّل على طول الحمام: خطه المائل 160 سم على الأكثر، والطول {{L}} سم"></svg></figure>
+    </div>
+    <div class="two" data-m="ab">
       <figure><figcaption>من الباب</figcaption><svg id="way1" role="img" aria-label="الجاكوزي واقف على جنبه في فتحة الباب: ارتفاعه {{tub.h}} سم والفتحة {{door.w}} سم"></svg></figure>
       <figure><figcaption>داخل الحمام</figcaption><svg id="way2" role="img" aria-label="الجاكوزي مائل بين الجدارين وهو يُنزَّل: خطه المائل {{tilt}} سم على الأكثر، والعرض {{W}} سم"></svg></figure>
     </div>
   </div>
   <ul class="check">
-    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم، أقل من عرضه.</li>
+    <li data-m="c"><b>الجدار قبل فتحه</b>يتأكد المقاول أن زاويته السفلية ليس فيها عمود، وأن مكان الباب ليس فيه مواسير ولا كهرباء. وفوق الفتحة عتبة تحمل الجدار.</li>
+    <li data-m="c"><b>الباب القديم</b>يُسدّ بالبلوك، وتُمدّ فيه مواسير المغسلة، ثم يُعزل ويُبلّط. ومفتاح الإنارة ينتقل إلى الغرفة.</li>
+    <li data-m="c"><b>حتى لا يصل الماء والبخار إلى الغرفة</b>أرضية الحمام أخفض من الغرفة سنتيمترين على الأقل، وتحت الباب عتبة رخام، والميل إلى الصفاية. والشباك يُفتح قبل الباب ليخرج البخار.</li>
+    <li data-m="c"><b>الباب يفتح على الغرفة، أو يكون سحّابًا</b>الدرفة تحتاج {{rdoor.w}} سم خالية في الغرفة، والسحّاب لا يحتاج. وجهة فتحها تُختار حسب أثاث الغرفة.</li>
+    <li data-m="c"><b>الكرسي يقابل الباب</b>هو أول ما يُرى من الغرفة. مفصلات تُغلق الباب وحدها تحلّ ذلك.</li>
+    <li data-m="ab"><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم، أقل من عرضه.</li>
     <li><b>صرف الكرسي ينتقل حوالي متر</b>هذا أهم عمل في السباكة. يؤكد السباك إمكانه قبل شراء الجاكوزي.</li>
     <li data-m="b"><b>مواسير المغسلة قبل الجاكوزي</b>تمتد على الجدار الأيسر من مكان المروش، ويخفيها الجاكوزي بعد تركيبه.</li>
     <li><b>الشباك</b>زجاجه مصنفر حتى لا يُرى من في الجاكوزي، وعليه قفل أمان لأن الطفل يصل إليه إذا وقف على حافة الجاكوزي. وفتحه بعد الاستحمام يخرج البخار.</li>
@@ -247,13 +286,15 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     <li><b>وزن الجاكوزي</b>مع الماء وشخصين يقارب نصف طن. إذا كان الحمام في دور علوي، يؤكد مهندس أن الأرضية تتحمله.</li>
     <li><b>السخان</b>الجاكوزي يأخذ حوالي 300 لتر. السخان الصغير (50 لترًا) لا يدفئ ماءه، والأنسب 120 لترًا أو أكبر.</li>
     <li><b>الكهرباء</b>لا مقابس كهرباء داخل الحمام. خط الجهاز يركّبه كهربائي على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام. والمرآة المضيئة من نوع يتحمّل رذاذ الماء (IP44).</li>
-    <li><b>البلاط</b>إذا رُكّب بلاط جديد فوق القديم ينقص العرض 2 إلى 3 سم. يبقى للجاكوزي مكان لأن الزيادة الآن {{gap}} سم، لكن الخط المائل المسموح ينقص بالقدر نفسه.</li>
+    <li data-m="c"><b>البلاط</b>يُزال القديم قبل الجديد. البلاط فوق البلاط ينقص 2 إلى 3 سم من مكان الباب، ومكانه ضيق من الأصل.</li>
+    <li data-m="ab"><b>البلاط</b>إذا رُكّب بلاط جديد فوق القديم ينقص العرض 2 إلى 3 سم. يبقى للجاكوزي مكان لأن الزيادة الآن {{gap}} سم، لكن الخط المائل المسموح ينقص بالقدر نفسه.</li>
   </ul>
 </section>
 
 <section class="band end">
   <h2>للسباك والمقاول</h2>
-  <p>المخطط وارتفاعات الجدران والمقاسات في ثلاث صفحات A4، والمخطط بمقياس 1:15.</p>
+  <p>المخطط وارتفاعات الجدران والمقاسات في ثلاث صفحات A4 لكل نموذج، والمخطط بمقياس 1:15.</p>
+  <a class="go" data-m="c" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom/plan-c.pdf" target="_blank" rel="noopener">ملف «الباب من الغرفة» (PDF)</a>
   <a class="go" data-m="a" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom/plan-a.pdf" target="_blank" rel="noopener">ملف «المغسلة فوق الجهاز» (PDF)</a>
   <a class="go" data-m="b" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom/plan-b.pdf" target="_blank" rel="noopener">ملف «المغسلة خلف الباب» (PDF)</a>
 </section>
@@ -265,7 +306,7 @@ const G = /*GEOM*/null, A = /*ANCHORS*/null;
 /*DRAW*/
 /*APP*/
 /*PANO*/
-pick(location.hash === '#a' ? 'a' : 'b');
+pick(/^#[abc]$/.test(location.hash) ? location.hash[1] : 'c');
 }
 </script>
 </body>

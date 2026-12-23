@@ -29,9 +29,14 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   qa English | right | wrong | wrong          pick the right reply
 
 An answer pattern (or, without one, the hint) says what a right answer looks like: alternatives split by « / »;
-in each, ____ is the child's own words (one to five, up to twelve at the end), * any words, (words) may be left out, and a/an is either
-word; (a!) is a word the microphone may miss, always shown. «My name's ____. / I'm ____.» takes «My name is Ali»; «I'm Ali years» is shown «My name's Ali.» corrected.
-An alternative with no ____ or * («Yes, I can.») is a whole sentence: Ollie says it when the answer needs it.
+in each, ____ is the child's own words (one to five, up to twelve at the end), * any words, (words) may be left out, and
+a/an is either word; (a!) is a word the microphone may miss, always shown. «My name's ____. / I'm ____.» takes «My name is
+Ali», and «my name Ali» is shown corrected: «My name's Ali.» What he puts in a ____ is looked at too (mendGap and mayFill
+in mic.js): a sure mistake is put right in place («I go to park», asked about last week, is shown «I went to the park.»),
+and words that are no answer there («I like hello») bring the card's own example, the hint. So write a hint that is a good
+answer by itself, and give every answer a child may really say as one more alternative.
+A hint or an alternative with no ____ or * («Yes, I can.») is a whole sentence: it is recorded, and Ollie says it when it is
+shown as the right one. After changing a card: node tools/wecan-mic-check.js, which holds each card's right and wrong answers.
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
 letter by letter, and ‹/sh/› is the sound itself (its keys are SOUNDS in tools/brian_sounds.py). Everything else in an
@@ -211,8 +216,12 @@ def answer_alts(s):
 
 def fixed_answers(s):
     """The model answers of a your-turn card that are whole sentences (no ____ or *), with and without each part
-    that may be left out: Ollie says the one that fits when the child's answer is corrected, so each is recorded."""
+    that may be left out, and its example (the first hint, when it has no ____): Ollie says the one that is shown when
+    the child's answer is corrected, so each is recorded."""
     out = []
+    ex = answer_pieces((s.get('h') or answer_alts(s)[0]).split(' / ')[0])
+    if not any(k in ('slot', 'star') for k, _, _ in ex):
+        out.append(render(ex, [core.split('/')[0] for _, core, _ in ex]))
     for alt in answer_alts(s):
         ps = answer_pieces(alt)
         if any(k in ('slot', 'star') for k, _, _ in ps):

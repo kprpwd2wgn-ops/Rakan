@@ -184,7 +184,7 @@ def build_wecan():
     data=json.dumps(book,ensure_ascii=False,separators=(',',':'))
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*MIC*/',rd('mic.js')).replace('/*STATIONS*/',rd('stations.js'))
     open(os.path.join(O,'we-can-3-explain.html'),'w',encoding='utf-8').write(html)
-    print('built we-can-3-explain.html',len(html),content.stats(book))
+    print('built we-can-3-explain.html',len(html),content.stats(book)); build_robo()
 # ---- روبو يشرح We Can! 3 — الجزء الثاني: python3 src/build.py wecan2  ->  we-can-3-explain-2.html ----
 # The same program as the first part (src/wecan/app.js, mic.js, stations.js, art.js, style.css) with its own lessons, words and
 # screens from src/wecan2/ (content/*.txt and words.txt, read by book.py; windows.js, art.js, ph.js and letters.js: the letter
@@ -201,7 +201,7 @@ def build_wecan2():
                 ('/*APP*/',rd(S1,'app.js')),('/*MIC*/',rd(S1,'mic.js')),('/*STATIONS*/',rd(S1,'stations.js')),('/*WINDOWS*/',rd(S2,'windows.js'))):
         assert html.count(k)==1,k; html=html.replace(k,v)
     open(os.path.join(O,'we-can-3-explain-2.html'),'w',encoding='utf-8').write(html)
-    print('built we-can-3-explain-2.html',len(html),bk.stats(b))
+    print('built we-can-3-explain-2.html',len(html),bk.stats(b)); build_robo()
 # ---- اختبار We Can! 3: python3 src/build.py wecantest  ->  we-can-3-test.html ----
 # The questions are src/wecantest/bank.js (checked by node tools/wecan-test-check.js); the page is page.html with style.css
 # and app.js, and the drawings of src/wecan/art.js. It speaks only its listening questions, in Sara's clips (sara/voices/).
@@ -282,7 +282,7 @@ def build_science():
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*STATIONS*/',rd('stations.js'))
     assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
     open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
-    print('built science-3-explain.html',len(html),content.stats(book))
+    print('built science-3-explain.html',len(html),content.stats(book)); build_robo()
 # ---- نداء المهمة: python3 src/build.py mission  ->  mission/ (index.html للجوال، ipad.html للآيباد، sw.js، والملفان app.webmanifest وipad.webmanifest، وsite.json لنسخة كلاودفلير) ----
 # The two pages share page.html, base.css, core.js (storage, encryption, the relay), sounds.js, ready.js, art.js and ui.js; the phone adds qr.js,
 # phone-media.js, phone.js and phone.css, the iPad adds ipad.js and ipad.css. sw.js is core.js + src/mission/sw.js with the list of files to keep.
@@ -316,6 +316,22 @@ def build_mission():
     files={f:hashlib.sha256(open(os.path.join(T,f),'rb').read()).hexdigest() for f in sorted(keep+['sw.js','icon-mask.png'])}
     ver=int(re.search(r'const VER = \{ n: (\d+),',rd('ui.js')).group(1)); cid=hashlib.sha256(json.dumps(files).encode()).hexdigest()[:12]
     open(os.path.join(T,'site.json'),'w',encoding='utf-8').write(json.dumps({'v':ver,'id':cid,'files':files},indent=1)); print('built mission/site.json version',ver,cid,len(files),'files')
+# ---- روبو يشرح على كلاودفلير: python3 src/build.py robo  ->  robo/site.json ----
+# The Cloudflare copy (src/robo/worker.js, https://robo.almuhimma.workers.dev) takes the three programs from GitHub Pages by this list: every
+# file with its SHA-256, the short names (go), and the ?v= of each voice pack. It is written again after each build of the three; after new
+# voice packs alone, run it by itself. node tools/robo-cloud.js asks the copy to look at once and checks what it shows.
+ROBO={'1':'we-can-3-explain','2':'we-can-3-explain-2','science':'science-3-explain'}
+def build_robo():
+    import hashlib
+    rd=lambda f:open(os.path.join(O,f),'rb').read(); files={}; v={}
+    names=['robo/index.html']
+    for p in ROBO.values():
+        names+=[p+'.html',p+'-icon-v2.png',p+'-icon-192.png']+[f'{p}/voices/{f}' for f in sorted(os.listdir(os.path.join(O,p,'voices'))) if f.endswith(('.mp3','.json'))]
+        for a in json.loads(rd(f'{p}/voices/packs.json'))['packs'].values():
+            f,ver=a.split('?v='); f=f'{p}/voices/{f}'; assert hashlib.sha1(rd(f)).hexdigest()[:8]==ver,(f,'is not the pack packs.json tells of: pack the voices again'); v[f]=ver
+    for f in names: files[f]=hashlib.sha256(rd(f)).hexdigest()
+    go={'':'robo/index.html',**{k:p+'.html' for k,p in ROBO.items()}}; cid=hashlib.sha256(json.dumps([go,files,v]).encode()).hexdigest()[:12]
+    open(os.path.join(O,'robo','site.json'),'w',encoding='utf-8').write(json.dumps({'id':cid,'go':go,'files':files,'v':v},indent=1)+'\n'); print('built robo/site.json',cid,len(files),'files')
 # ---- صائدو الأخطاء Typo Hunters (برنامج الإملاء): python3 src/build.py typo  ->  typo-hunters.html ----
 # Lessons and words: src/typo/content/*.txt, read and checked by src/typo/content.py. The page is page.html with style.css, the
 # scripts of src/typo/js/ and the fonts of src/typo/fonts/ (Lilita One, Lexend, Andika, all under the Open Font License), all inline.
@@ -351,4 +367,4 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom']): build_bathroom() if n=='bathroom' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom']): build_bathroom() if n=='bathroom' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_robo() if n=='robo' else build(n)

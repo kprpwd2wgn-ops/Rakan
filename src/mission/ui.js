@@ -1,5 +1,5 @@
 /* ===== أدوات الشاشات المشتركة بين الجوال والآيباد ===== */
-const VER = { n: 2, day: '22 ديسمبر 2026' };
+const VER = { n: 3, day: '23 ديسمبر 2026' };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -14,12 +14,13 @@ const BASE = new URL('./', location.href).href;
   document.documentElement.style.setProperty('--st1', tile(44, 610, 540, 1.3)); document.documentElement.style.setProperty('--st2', tile(30, 760, 700, 2.1));
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+async function until(f, ms) { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait(40); return f(); }
 // أفعال الأزرار: كل زر عليه data-a (الفعل) وdata-v (قيمته)
 const ACT = {};
 // أول لمسة في أي مكان تفتح الصوت
-document.addEventListener('touchend', () => SND.unlock(), { passive: true });
+document.addEventListener('touchend', () => SND.unlock(true), { passive: true });
 document.addEventListener('click', e => {
-  SND.unlock();
+  SND.unlock(true);
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const f = ACT[b.dataset.a]; if (f) Promise.resolve(f(b.dataset.v, b, e)).catch(x => { console.warn(b.dataset.a, x); toast('لم ينجح هذا. أعيدي المحاولة.'); });
 });

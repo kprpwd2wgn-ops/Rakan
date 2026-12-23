@@ -156,8 +156,8 @@ function paintAlarm(el) {
   el.innerHTML = `<div class="stack">${ALARMS.map(a => `<div class="opt ${draft.snd === a[0] ? 'on' : ''}"><em>${a[1]}</em><button data-a="setalarm" data-v="${a[0]}" aria-pressed="${draft.snd === a[0]}">${a[2]}</button><button class="hear" data-a="hear" data-v="${a[0]}" aria-label="اسمعي ${a[2]}">${ICON.play}</button></div>`).join('')}
 <button class="switch" role="switch" aria-checked="${!!draft.rep}" data-a="rep"><span>كرّري النداء حتى يردّ<small>${WAKE ? 'إذا كان البرنامج مغلقًا يعود التنبيه بعد دقيقة، ثم ٣، ثم ٦، ثم ١١ دقيقة.' : 'يعيده حتى يلمس طفلك الشاشة، خمس دقائق على الأكثر.'}</small></span><i></i></button><button class="btn" data-a="close">تم</button></div>`;
 }
-ACT.setalarm = v => { draft.snd = PREF.snd = v; savePref(); SND.hush(); SND.alarm(v); paintAlarm($('.in')); const t = $('.tool[data-a=alarm]'); if (t) t.lastChild.textContent = alarmOf(v)[2]; };
-ACT.hear = v => { SND.hush(); SND.alarm(v); };
+ACT.setalarm = v => { draft.snd = PREF.snd = v; savePref(); paintAlarm($('.in')); const t = $('.tool[data-a=alarm]'); if (t) t.lastChild.textContent = alarmOf(v)[2]; return ACT.hear(v); };
+ACT.hear = async v => { SND.hush(); if (await until(() => SND.ready, 1500)) SND.alarm(v); };
 ACT.rep = () => { draft.rep = PREF.rep = draft.rep ? 0 : 1; savePref(); const s = $('.in .switch'); s.setAttribute('aria-checked', !!draft.rep); };
 
 // الصوت
@@ -190,8 +190,8 @@ ACT.pickvoice = () => $('#fvoice').click();
 ACT.again = () => { SND.hush(); draft.aud = null; paintPad(); paintVoice($('.in')); };
 ACT.novoice = () => { draft.aud = null; closeSheet(); paintPad(); };
 async function playing(b, p) { const was = b.innerHTML; b.innerHTML = ICON.stop; await p; if (b.isConnected) b.innerHTML = was; }
-ACT.playvoice = async (v, b) => { if (SND.voice) return SND.hush(); await playing(b, SND.play(await SND.voiceBuf({ ...draft.aud }), 1)); };
-ACT.playready = async (v, b) => { if (SND.voice) return SND.hush(); await playing(b, SND.say(draft.rv)); };
+ACT.playvoice = async (v, b) => { if (SND.voice) return SND.hush(); await until(() => SND.ready, 1500); await playing(b, SND.play(await SND.voiceBuf({ ...draft.aud }), 1)); };
+ACT.playready = async (v, b) => { if (SND.voice) return SND.hush(); await until(() => SND.ready, 1500); await playing(b, SND.say(draft.rv)); };
 
 /* ---------- الإرسال ---------- */
 ACT.send = async () => {
@@ -289,7 +289,8 @@ ${WAKE ? `<p><b>البرنامج مغلق في الآيباد</b>يصل تنبي
 <p><b>لا أسمع التنبيه والبرنامج مغلق</b>في الآيباد: ارفعي الصوت، وأوقفي الوضع الصامت و«عدم الإزعاج»، ثم الإعدادات، الإشعارات، «نداء المهمة»، وفعّلي الأصوات.</p>
 <p><b>أريد الصوت العالي دائمًا</b>اتركي البرنامج مفتوحًا على الآيباد واضغطي فيه «الشاشة مضاءة»، ويبقى الشاحن موصولًا.</p>`
 : `<p><b>البرنامج مغلق في الآيباد</b>لا يرنّ. تنتظره المهمة ١٢ ساعة، وترنّ إذا فُتح خلال ربع ساعة. فاتركيه مفتوحًا، وزر «الشاشة مضاءة» مضغوط، والشاحن موصول.</p>
-<p><b>لا أسمع شيئًا</b>ارفعي صوت الآيباد من أزراره. وإذا كُتب «المس هنا لأستعد» فالمسي الشاشة مرة، فالآيباد لا يسمح بالصوت قبل أول لمسة.</p>`}
+<p><b>لا أسمع شيئًا</b>ارفعي صوت الآيباد من أزراره. وإذا كُتب «المس هنا لأستعد» فالمسي الشاشة مرة: الآيباد لا يسمح بالصوت قبل لمسة، كلما خرجتم من البرنامج وعدتم إليه. وإذا بقي صامتًا فاضغطي الترس في الآيباد، ثم «لا يصدر صوت؟».</p>
+<p><b>شاشة الآيباد تنطفئ وحدها</b>في الآيباد: الإعدادات، ثم «شاشة العرض والإضاءة»، ثم «القفل التلقائي»، واختاري ألا ينقفل أبدًا.</p>`}
 <p><b>متى لا يصل النداء؟</b>إذا انقطع الإنترنت عن أحد الجهازين. يصل وحده حين يعود الاتصال، خلال ١٢ ساعة.</p>
 <p><b>لا تعتمدي عليه في الدواء أو الطوارئ</b>الإيصال يمر بخدمات مجانية على الإنترنت، وقد تتأخر أو تتوقف.</p>
 <p><b>الخصوصية</b>النص والصورة والصوت مشفّرة برمز الربط، فلا تستطيع خدمة الإيصال قراءتها. لا تعطي الرمز لأحد.</p></div>`);

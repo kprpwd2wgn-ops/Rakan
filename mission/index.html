@@ -504,26 +504,38 @@ const UNMUTE = {
     } catch (e) {}
   },
   stop() { if (this.a) this.a.pause(); },
+  drop() { const a = this.a; this.a = null; if (a) { a.pause(); URL.revokeObjectURL(a.src); } },
 };
 
 const SND = {
   ctx: null, out: null, noise: null, clips: {}, live: new Set(),
-  // يُستدعى داخل لمسة. بعدها يستطيع النداء أن يرنّ وحده في أي وقت ما دامت الصفحة مفتوحة
-  unlock() {
-    UNMUTE.go();
+  // نظام الآيباد قد يُسكت الصوت بعد الخروج من البرنامج والعودة إليه وحالته ما زالت «يعمل»، ولا يصلحه إلا صوت جديد يُفتح داخل لمسة.
+  // stale: خرج من البرنامج منذ آخر لمسة، فلا نثق بالصوت حتى يلمس الشاشة
+  stale: false, still: 0, last: -1, born: 0, blind: false,
+  open() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = this.ctx = new AC(), lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
+    this.out = c.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(c.destination); this.still = 0; this.last = -1; this.born = Date.now(); if (this.noise) return;
+    const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    this.noise = b;
+  },
+  // tap: داخل لمسة. بعدها يستطيع النداء أن يرنّ وحده في أي وقت ما دامت الصفحة مفتوحة
+  unlock(tap) {
     try {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-        this.ctx = new AC();
-        const lim = this.ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
-        this.out = this.ctx.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(this.ctx.destination);
-        const n = this.ctx.sampleRate * 2, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-        this.noise = b;
-      }
+      if (tap && this.stale && !REC.on) { const old = this.ctx; this.hush(); this.ctx = null; this.stale = false; UNMUTE.drop(); if (old) { const p = old.close(); if (p && p.catch) p.catch(() => {}); } }
+      UNMUTE.go(); if (!this.ctx) this.open(); if (!this.ctx) return;
       if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
     } catch (e) {}
   },
   get ready() { return !!this.ctx && this.ctx.state === 'running'; },
+  get sure() { return this.ready && !this.stale; },
+  // كل ثانية في الآيباد: ساعة الصوت واقفة أو قطعه النظام (مكالمة أو منبّه)، فنطلب لمسة من جديد.
+  // وإذا وقف صوت فُتح للتو فلمسة ثانية لا تنفع، فلا نكرر الطلب (blind)
+  check() {
+    if (!IOS || !this.ctx || this.stale || this.blind || document.hidden || REC.on) return; const st = this.ctx.state, t = this.ctx.currentTime;
+    this.still = st === 'interrupted' || (st === 'running' && t === this.last) ? this.still + 1 : 0; this.last = t; if (this.still < 2) return;
+    this.still = 0; if (Date.now() - this.born < 20000) this.blind = true; else this.stale = true;
+  },
   // نفخة ضجيج واحدة: t بعد كم ثانية، d طولها، f ترددها (وf2 إن تحرك)، q ضيقها، g قوتها، a زمن صعودها
   puff({ t = 0, d = .1, f = 1500, f2, q = .8, g = .6, a = .004, type = 'bandpass', hold = 0 }) {
     const c = this.ctx, s = c.createBufferSource(), k = c.createBiquadFilter(), v = c.createGain(), at = c.currentTime + t + .02;
@@ -571,8 +583,8 @@ const SND = {
   },
 };
 // سفاري القديم لا يعيد Promise من decodeAudioData
-const decode = b => new Promise((ok, no) => { const p = SND.ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) UNMUTE.stop(); else if (SND.ctx) SND.unlock(); });
+const decode = b => new Promise((ok, no) => { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, p = new C(1, 1, 48000).decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { UNMUTE.stop(); if (IOS && SND.ctx) SND.stale = true; } else if (SND.ctx) SND.unlock(); });
 
 /* ضغط بسيط للصوت (IMA ADPCM: ٤ بت لكل عينة) نفكّه بأنفسنا: صوت سجّله جوال أندرويد بصيغة لا يقرؤها الآيباد يصل بها */
 const ADPCM = {
@@ -735,7 +747,7 @@ function qrSVG(text) {
 }
 
 /* ===== أدوات الشاشات المشتركة بين الجوال والآيباد ===== */
-const VER = { n: 2, day: '22 ديسمبر 2026' };
+const VER = { n: 3, day: '23 ديسمبر 2026' };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -750,12 +762,13 @@ const BASE = new URL('./', location.href).href;
   document.documentElement.style.setProperty('--st1', tile(44, 610, 540, 1.3)); document.documentElement.style.setProperty('--st2', tile(30, 760, 700, 2.1));
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+async function until(f, ms) { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait(40); return f(); }
 // أفعال الأزرار: كل زر عليه data-a (الفعل) وdata-v (قيمته)
 const ACT = {};
 // أول لمسة في أي مكان تفتح الصوت
-document.addEventListener('touchend', () => SND.unlock(), { passive: true });
+document.addEventListener('touchend', () => SND.unlock(true), { passive: true });
 document.addEventListener('click', e => {
-  SND.unlock();
+  SND.unlock(true);
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const f = ACT[b.dataset.a]; if (f) Promise.resolve(f(b.dataset.v, b, e)).catch(x => { console.warn(b.dataset.a, x); toast('لم ينجح هذا. أعيدي المحاولة.'); });
 });
@@ -1026,8 +1039,8 @@ function paintAlarm(el) {
   el.innerHTML = `<div class="stack">${ALARMS.map(a => `<div class="opt ${draft.snd === a[0] ? 'on' : ''}"><em>${a[1]}</em><button data-a="setalarm" data-v="${a[0]}" aria-pressed="${draft.snd === a[0]}">${a[2]}</button><button class="hear" data-a="hear" data-v="${a[0]}" aria-label="اسمعي ${a[2]}">${ICON.play}</button></div>`).join('')}
 <button class="switch" role="switch" aria-checked="${!!draft.rep}" data-a="rep"><span>كرّري النداء حتى يردّ<small>${WAKE ? 'إذا كان البرنامج مغلقًا يعود التنبيه بعد دقيقة، ثم ٣، ثم ٦، ثم ١١ دقيقة.' : 'يعيده حتى يلمس طفلك الشاشة، خمس دقائق على الأكثر.'}</small></span><i></i></button><button class="btn" data-a="close">تم</button></div>`;
 }
-ACT.setalarm = v => { draft.snd = PREF.snd = v; savePref(); SND.hush(); SND.alarm(v); paintAlarm($('.in')); const t = $('.tool[data-a=alarm]'); if (t) t.lastChild.textContent = alarmOf(v)[2]; };
-ACT.hear = v => { SND.hush(); SND.alarm(v); };
+ACT.setalarm = v => { draft.snd = PREF.snd = v; savePref(); paintAlarm($('.in')); const t = $('.tool[data-a=alarm]'); if (t) t.lastChild.textContent = alarmOf(v)[2]; return ACT.hear(v); };
+ACT.hear = async v => { SND.hush(); if (await until(() => SND.ready, 1500)) SND.alarm(v); };
 ACT.rep = () => { draft.rep = PREF.rep = draft.rep ? 0 : 1; savePref(); const s = $('.in .switch'); s.setAttribute('aria-checked', !!draft.rep); };
 
 // الصوت
@@ -1060,8 +1073,8 @@ ACT.pickvoice = () => $('#fvoice').click();
 ACT.again = () => { SND.hush(); draft.aud = null; paintPad(); paintVoice($('.in')); };
 ACT.novoice = () => { draft.aud = null; closeSheet(); paintPad(); };
 async function playing(b, p) { const was = b.innerHTML; b.innerHTML = ICON.stop; await p; if (b.isConnected) b.innerHTML = was; }
-ACT.playvoice = async (v, b) => { if (SND.voice) return SND.hush(); await playing(b, SND.play(await SND.voiceBuf({ ...draft.aud }), 1)); };
-ACT.playready = async (v, b) => { if (SND.voice) return SND.hush(); await playing(b, SND.say(draft.rv)); };
+ACT.playvoice = async (v, b) => { if (SND.voice) return SND.hush(); await until(() => SND.ready, 1500); await playing(b, SND.play(await SND.voiceBuf({ ...draft.aud }), 1)); };
+ACT.playready = async (v, b) => { if (SND.voice) return SND.hush(); await until(() => SND.ready, 1500); await playing(b, SND.say(draft.rv)); };
 
 /* ---------- الإرسال ---------- */
 ACT.send = async () => {
@@ -1159,7 +1172,8 @@ ${WAKE ? `<p><b>البرنامج مغلق في الآيباد</b>يصل تنبي
 <p><b>لا أسمع التنبيه والبرنامج مغلق</b>في الآيباد: ارفعي الصوت، وأوقفي الوضع الصامت و«عدم الإزعاج»، ثم الإعدادات، الإشعارات، «نداء المهمة»، وفعّلي الأصوات.</p>
 <p><b>أريد الصوت العالي دائمًا</b>اتركي البرنامج مفتوحًا على الآيباد واضغطي فيه «الشاشة مضاءة»، ويبقى الشاحن موصولًا.</p>`
 : `<p><b>البرنامج مغلق في الآيباد</b>لا يرنّ. تنتظره المهمة ١٢ ساعة، وترنّ إذا فُتح خلال ربع ساعة. فاتركيه مفتوحًا، وزر «الشاشة مضاءة» مضغوط، والشاحن موصول.</p>
-<p><b>لا أسمع شيئًا</b>ارفعي صوت الآيباد من أزراره. وإذا كُتب «المس هنا لأستعد» فالمسي الشاشة مرة، فالآيباد لا يسمح بالصوت قبل أول لمسة.</p>`}
+<p><b>لا أسمع شيئًا</b>ارفعي صوت الآيباد من أزراره. وإذا كُتب «المس هنا لأستعد» فالمسي الشاشة مرة: الآيباد لا يسمح بالصوت قبل لمسة، كلما خرجتم من البرنامج وعدتم إليه. وإذا بقي صامتًا فاضغطي الترس في الآيباد، ثم «لا يصدر صوت؟».</p>
+<p><b>شاشة الآيباد تنطفئ وحدها</b>في الآيباد: الإعدادات، ثم «شاشة العرض والإضاءة»، ثم «القفل التلقائي»، واختاري ألا ينقفل أبدًا.</p>`}
 <p><b>متى لا يصل النداء؟</b>إذا انقطع الإنترنت عن أحد الجهازين. يصل وحده حين يعود الاتصال، خلال ١٢ ساعة.</p>
 <p><b>لا تعتمدي عليه في الدواء أو الطوارئ</b>الإيصال يمر بخدمات مجانية على الإنترنت، وقد تتأخر أو تتوقف.</p>
 <p><b>الخصوصية</b>النص والصورة والصوت مشفّرة برمز الربط، فلا تستطيع خدمة الإيصال قراءتها. لا تعطي الرمز لأحد.</p></div>`);

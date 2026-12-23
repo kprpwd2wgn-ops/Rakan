@@ -21,7 +21,7 @@
 1. إذا تغيّر مقاس: غيّره في `geom.py`، ثم `python geom.py geom.json` (يجب أن يقول «كل القطع تدخل بلا تصادم»)، ثم أعد الصور التي تغيّرت (أدناه).
 2. `python3 src/build.py bathroom` يصنع `bathroom.html`.
 3. `node tools/bathroom-pdf.js` يصنع `bathroom/plan-a.pdf` و`plan-b.pdf` (ثلاث صفحات لكل ملف؛ انظر إليها).
-4. `node tools/check-game.js bathroom.html`، ثم النشر مع كل ملفات `bathroom/` الـ JPG والـ WebP (ملفا PDF على GitHub Pages فقط).
+4. `node tools/check-game.js bathroom.html`، و`node tools/bathroom-check.js <مجلد اللقطات>` (ربع دقيقة: كل مقاس وكل نموذج، والصورة الدائرية، وانظر إلى اللقطات)، ثم النشر مع كل ملفات `bathroom/` الـ JPG والـ WebP (ملفا PDF على GitHub Pages فقط).
 
 ## الصور
 
@@ -37,7 +37,7 @@ python anchors.py <مجلد>                               # بعد أي تغي�
 python assets.py <مجلد>
 ```
 
-كل صورة من دقيقتين إلى ست دقائق على أربعة معالجات؛ واحدة بعد الأخرى، لا معًا.
+كل صورة من دقيقتين إلى تسع دقائق على أربعة معالجات؛ واحدة بعد الأخرى، لا معًا.
 
 ## ما قيل وما قُدّر
 

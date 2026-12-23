@@ -16,15 +16,18 @@ TH.norm = s => String(s || '').replace(/[’‘`´]/g, "'").replace(/[“”]/g,
 /* how a sound can be written: what children mix up with the right letters */
 const WAYS = {
   AA: 'o a au aw ah oh', AE: 'a ai e', AH: 'u a o e i ou oo uh er y', AO: 'o aw au a ough augh oa al ou or aw ol', AW: 'ou ow au aw ough', AY: 'i y ie igh ai ei uy eye ay ye iy eigh ey', B: 'b bb',
-  CH: 'ch tch t c tsh', D: 'd dd ed', DH: 'th d dh', EH: 'e ea a ai ie i ay', ER: 'er ir ur or ear ar re our r ure ier yr', EY: 'a ai ay ey ei eigh ea ae eh e', F: 'f ff ph gh', G: 'g gg gh gu', HH: 'h wh hh',
+  CH: 'ch tch t c tsh', D: 'd dd ed', DH: 'th d dh v f z', EH: 'e ea a ai ie i ay ae', ER: 'er ir ur or ear ar re our r ure ier yr', EY: 'a ai ay ey ei e eigh ea ae eh', F: 'f ff ph gh fe v', G: 'g gg gh gu', HH: 'h wh hh',
   IH: 'i e y ee ie ea a u', IY: 'e ee ea y ie i ey ei eo ey', JH: 'j g dge ge dg dj gg', K: 'k c ck ch q cc kk', L: 'l ll', M: 'm mm mb', N: 'n nn kn gn', NG: 'ng n nn nk', OW: 'o oa ow oe ou oh ough oo ew', OY: 'oi oy oye oiy', P: 'p pp',
-  R: 'r rr wr', S: 's ss c ce se sc z cc', SH: 'sh s ch ti ci ss si', T: 't tt ed d', TH: 'th t f', UH: 'oo u ou o oul', UW: 'oo u ue ew ou ui o oe wo ough', V: 'v ve vv f', W: 'w wh u', Y: 'y i', Z: 'z zz s se ze ss es', ZH: 's z g si sh',
+  R: 'r rr wr', S: 's ss c ce se sc z cc', SH: 'sh s ch ti ci ss si', T: 't tt ed d', TH: 'th t f', UH: 'oo u ou o oul', UW: 'oo u ue ew ou ui o oe wo ough', V: 'v ve vv f fe', W: 'w wh u', Y: 'y i', Z: 'z zz s se ze ss es', ZH: 's z g si sh',
   'AH+L': 'le el al il ul ol l all ell', 'SH+AH+N': 'tion sion shun shon shen shin cian ssion tian tien chon chen shan', 'ZH+AH+N': 'sion tion shun shon zhun shen gion', 'CH+AH+N': 'tion chun chen tian shun shon tchen chin sion', 'CH+ER': 'ture cher tcher chur chure tcher tur chir ter shure',
-  'W+AH+N': 'one won wun wan on', 'K+S': 'x ks cks cs xs xx ckes kes', 'K+W': 'qu kw cw q cu kwu qw', 'Y+UW': 'u ue ew yoo you yu eau iu ewe oo', 'EH+R': 'air are ear ere eir er ar ayr aer eer ier err aire arr eare', 'IH+R': 'ear eer ere ier ir er eir ire', 'IY+R': 'ear eer ere ier ir er eir',
+  'W+AH+N': 'one won wun wan on', 'K+S': 'x ks cks cs xs xx ckes kes', 'K+W': 'qu kw cw q cu kwu qw', 'Y+UW': 'u ue ew yoo you yu eau iu ewe oo', 'EH+R': 'air are ear ere eir eyr er ar ayr aer eer ier err aire arr eare', 'IH+R': 'ear eer ere ier ir er eir ire', 'IY+R': 'ear eer ere ier ir er eir',
   'AA+R': 'ar are a arr er or ear aar', 'AO+R': 'or ore oar our oor ar orr aur aw ur oer er', 'AW+ER': 'our ower owr ouer hour owe ouwer', 'IH+D': 'ed id d t ide ad ud', 'AH+D': 'ed id d t ad ud', 'IY+Z': 'ies ees eez ys eys es ie yes eas ises is iez', 'AH+N': 'n en on an in un',
-  'T+S': 'zz ts tz z tts dz', 'Y+ER': 'ur er our ure', 'V': 'v ve vv f vf',
+  'T+S': 'zz ts tz z tts dz', 'Y+ER': 'ur er our ure', 'V': 'v ve vv f fe vf', 'IH+Z': 'es iz s is z ez ses', 'AH+Z': 'es iz s is z ez ses', 'Y+AH': 'u you yu yo eu oo', 'AY+ER': 'ire ier yer ir ior ayer iar ira', 'G+Z': 'x gz ks gs xs', 'UH+R': 'ur oor our ure or er',
 };
 for (const k in WAYS) WAYS[k] = uniq(WAYS[k].split(' '));
+/* ways that sound near, not the same: hed is head before it is had */
+const OFF = { AE: 'e ai', EH: 'a i ie', IH: 'e ee ea a u', AA: 'au aw ah', IY: 'i', TH: 't f', DH: 'd v f z', V: 'f fe', F: 'v', K: 'ch' };
+for (const k in OFF) OFF[k] = OFF[k].split(' ');
 const PAIRS = ['pb', 'fv', 'td', 'gk', 'sz', 'bd', 'mn', 'pq', 'jg', 'ck', 'cg', 'gj', 'dt', 'lr', 'vw', 'ye'];
 const pair = (a, b) => PAIRS.some(p => p === a + b || p === b + a);
 TH.ways = s => WAYS[s] || [];
@@ -35,6 +38,7 @@ const cut = TH.cut = g => { let i = 0; return String(g || '').split(' ').filter(
 const TEAMS = ['tch', 'dge', 'igh', 'sh', 'ch', 'th', 'wh', 'ph', 'ck', 'ng', 'qu', 'kn', 'wr', 'ee', 'ea', 'ai', 'ay', 'oa', 'ow', 'ou', 'oo', 'oi', 'oy', 'au', 'aw', 'ar', 'or', 'er', 'ir', 'ur'];
 const LETTER = { a: 'AE', b: 'B', c: 'K', d: 'D', e: 'EH', f: 'F', g: 'G', h: 'HH', i: 'IH', j: 'JH', k: 'K', l: 'L', m: 'M', n: 'N', o: 'AA', p: 'P', q: 'K', r: 'R', s: 'S', t: 'T', u: 'AH', v: 'V', w: 'W', x: 'K+S', y: 'IY', z: 'Z' };
 const TSOUND = { tch: 'CH', dge: 'JH', igh: 'AY', sh: 'SH', ch: 'CH', th: 'TH', wh: 'W', ph: 'F', ck: 'K', ng: 'NG', qu: 'K+W', kn: 'N', wr: 'R', ee: 'IY', ea: 'IY', ai: 'EY', ay: 'EY', oa: 'OW', ow: 'OW', ou: 'AW', oo: 'UW', oi: 'OY', oy: 'OY', au: 'AO', aw: 'AO', ar: 'AA+R', or: 'AO+R', er: 'ER', ir: 'ER', ur: 'ER' };
+TH.sounds = w => TH.guess(w);                                               // text.js knows the real sounds of the usual words
 TH.guess = w => {
   const low = w.toLowerCase(), out = [];
   for (let i = 0; i < w.length;) {
@@ -52,6 +56,15 @@ TH.guess = w => {
    turn the letters of a team turned round · swap two teams changed places · extra letters too many */
 function align(teams, a) {
   const n = teams.length, m = a.length, T = teams.map(t => t.l.toLowerCase());
+  // «rane»: the quiet e at his end makes the vowel long, so it fits rain better than ran; «caik» needs no e at the end
+  const magic = /[aeiou](?:[^aeiou]|ch|th|sh)e$/.test(a), LONG = /^(EY|IY|AY|OW|UW|Y\+UW|AO\+R|EH\+R|IH\+R|AA\+R|AY\+ER)$/, SHORTV = /^(AE|EH|IH|AA|AH|UH)$/, NAME = { a: /EY/, e: /IY/, i: /AY/, o: /OW/, u: /UW/ };
+  const own = magic && a[/(?:ch|th|sh)e$/.test(a) ? m - 4 : m - 3]; let lastV = ''; for (const t of teams) if (t.s !== '-' && /^[aeiouy]/.test(t.l.toLowerCase())) lastV = t.s;
+  const long2 = /[aeiou][aeiouyw][^aeiou]+$/.test(a);
+  // letters that make this sound only in some places: c says s before e, i, y; kn and wh stand at the start; re at the end
+  const odd = (x, s, i, j, k) => {
+    const nx = a[j + k] || '', soft = nx && 'eiy'.includes(nx);
+    return (x === 're' && i < n - 1) || (x === 'c' && s === 'S' && !soft) || (/^(kn|gn|wr|wh)$/.test(x) && j) || (x === 'ed' && s === 'D' && isV(a[j - 1] || 'a')) ? 0.4 : (x === 'g' && s === 'JH' && !soft) || (x === 'c' && s === 'K' && soft) ? 0.2 : 0;
+  };
   const best = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
   best[0][0] = { c: 0 };
   const put = (i, j, c, step, from) => { if (!best[i][j] || c < best[i][j].c - 1e-9) best[i][j] = { c, step, from }; };
@@ -60,25 +73,28 @@ function align(teams, a) {
     if (!here) continue;
     if (j < m) {                                                     // a letter too many
       const twin = a[j] === a[j - 1] || a[j] === a[j + 1];
-      put(i, j + 1, here.c + (twin ? 0.8 : 1.02), { t: 'extra', g: i, n: 0, a: j, b: j + 1 }, [i, j]);
+      put(i, j + 1, here.c + (twin ? 0.65 : j === m - 1 && a[j] === 'e' && i === n && !isV(a[j - 1]) ? (!magic ? 0.6 : NAME[own] && NAME[own].test(lastV) ? 0.12 : LONG.test(lastV) ? 0.45 : SHORTV.test(lastV) ? 1.25 : 1.02) : j === 0 ? 1.5 : isV(a[j]) && (isV(a[j - 1] || '') || isV(a[j + 1] || '')) ? 1.2 : 1.02), { t: 'extra', g: i, n: 0, a: j, b: j + 1 }, [i, j]);
     }
     if (i === n) continue;
     const g = T[i], s = teams[i].s, ways = WAYS[s] || [], q = s === '-';
-    put(i + 1, j, here.c + (q ? 0.85 : 0.98 + 0.3 * (g.length - 1)), { t: q ? 'quiet' : 'miss', g: i, n: 1, a: j, b: j }, [i, j]);
+    put(i + 1, j, here.c + (q ? (g === 'e' && i === n - 1 ? (long2 ? 0.35 : 0.62) : 0.7) : s === 'AH' && g.length === 1 && i ? 0.8 : 0.98 + 0.3 * (g.length - 1)), { t: q ? 'quiet' : 'miss', g: i, n: 1, a: j, b: j }, [i, j]);
     for (let k = 1; k <= Math.min(m - j, Math.max(g.length + 2, 4)); k++) {
       const x = a.substr(j, k);
       let c = null, t = '';
       if (x === g) { c = 0; t = 'ok'; }
-      else if (x + x === g || g + g === x) { c = 0.5; t = 'dbl'; }
+      else if (x + x === g || g + g === x) { c = 0.45; t = 'dbl'; }
       else if (g.length > 1 && x.length === g.length && [...x].sort().join('') === [...g].sort().join('')) { c = 0.62; t = 'turn'; }
-      else if (ways.includes(x)) { c = 0.6 + 0.02 * ways.indexOf(x) + 0.05 * Math.abs(x.length - g.length); t = 'same'; }
+      else if (ways.includes(x)) { c = 0.6 + 0.02 * ways.indexOf(x) + 0.05 * Math.abs(x.length - g.length) + (OFF[s] && OFF[s].includes(x) ? 0.15 : 0) + odd(x, s, i, j, k); t = 'same'; }
       else if (g.length > x.length && sub(x, g)) { c = 0.7 + 0.2 * (g.length - x.length - 1); t = 'part'; }
-      else if (k === 1 && g.length === 1 && isV(x) && (isV(g) || g === 'y')) { c = 0.85; t = 'vow'; }
-      else if (k === 1 && g.length === 1 && pair(x, g)) { c = 0.9; t = 'flip'; }
-      else if (k === 1 && g.length === 1 && !isV(x) && !isV(g) && x !== "'" && g !== "'") { c = 1.12; t = 'cons'; }
-      else if (k === 1 && g.length === 1 && x !== "'" && g !== "'") { c = 1.35; t = 'cons'; }
-      else if (k <= 3 && g.length > 1 && [...x].every(ch => isV(ch) || ch === 'y' || ch === 'w') && isV(g[0])) { c = 0.95; t = 'vow'; }
-      else if (k === 2 && g.length === 2 && !isV(g[0]) && (x[0] === g[0] || x[1] === g[1])) { c = 1; t = 'cons'; }
+      else if (k === 1 && g.length === 1 && isV(x) && (isV(g) || g === 'y')) { c = 1; t = 'vow'; }
+      else if (k === 1 && g.length === 1 && pair(x, g)) { c = /^(pb|bp|fv|vf)$/.test(x + g) ? 0.75 : 0.9; t = 'flip'; }
+      else if (k === 1 && g.length === 1 && !isV(x) && !isV(g) && x !== "'" && g !== "'") { c = 1.4; t = 'cons'; }
+      else if (k === 1 && g.length === 1 && x !== "'" && g !== "'") { c = 1.5; t = 'cons'; }
+      else if (k <= 3 && g.length > 1 && [...x].every(ch => isV(ch) || ch === 'y' || ch === 'w') && isV(g[0])) { c = 1.05; t = 'vow'; }
+      else if (k === 2 && g.length === 2 && !isV(g[0]) && /^(sh|ch|th|ph|wh|ck|gh)$/.test(x) && (x[0] === g[0] || x[1] === g[1])) { c = 1; t = 'cons'; }
+      else if (k === 1 && g.length === 2 && g[0] === g[1] && pair(x, g[0])) { c = 1.05; t = 'flip'; }
+      else if (k === 2 && g.length === 2 && g[0] === g[1] && x[0] === x[1] && pair(x[0], g[0])) { c = 0.8; t = 'flip'; }
+      else if (k === 1 && g.length > 1 && !isV(x) && !isV(g[0]) && x !== "'") { c = 1.4 + 0.15 * (g.length - 1); t = 'cons'; }
       if (c !== null) put(i + 1, j + k, here.c + c, { t, g: i, n: 1, a: j, b: j + k }, [i, j]);
     }
     if (i + 1 < n) {                                                 // two teams changed places
@@ -90,6 +106,7 @@ function align(teams, a) {
   for (let i = n, j = m; i || j;) { const b = best[i][j]; steps.unshift(b.step); [i, j] = b.from; }
   return { cost: best[n][m].c, steps };
 }
+TH.near = (g, wrote) => align(cut(g), wrote).cost;          // how far what he wrote is from a word with these sounds
 const minus = (g, x) => { let i = 0, o = ''; for (const ch of g) if (ch === x[i]) i++; else o += ch; return o; };   // the letters of g that x does not have
 const sub = (x, g) => { let i = 0; for (const ch of g) if (ch === x[i]) i++; return i === x.length; };   // x is g with letters left out
 
@@ -111,7 +128,7 @@ TH.look = (word, wrote, opt = {}) => {
   const w = word.w, a = TH.norm(wrote), lw = w.toLowerCase(), la = a.toLowerCase();
   if (a === w || (opt.anyCase && la === lw)) return { ok: true };
   if (BRITISH[lw] && BRITISH[lw] === la) return { ok: true, british: true };
-  const teams = cut(word.g || TH.guess(w)), whole = [{ sp: 'shrinky', t: 'cap', g: 0, n: teams.length, a: 0, b: a.length }];
+  const teams = cut(word.g || TH.sounds(w)), whole = [{ sp: 'shrinky', t: 'cap', g: 0, n: teams.length, a: 0, b: a.length }];
   if (la === lw) return { ok: false, sp: 'shrinky', kind: w[0] !== w[0].toLowerCase() || w.includes('I') ? 'cap' : 'nocap', bad: whole, teams, letters: letters(a, whole, w) };
   if (/\s|-/.test(a) && la.replace(/[\s-]/g, '') === lw) return { ok: false, sp: 'sticky', kind: 'space', bad: [{ sp: 'sticky', t: 'space', a: a.search(/[\s-]/), b: a.search(/[\s-]/) + 1, g: 0, n: 0 }], teams, letters: [...a].map(ch => ({ c: ch === ' ' ? '␣' : ch, bad: /[\s-]/.test(ch) })) };
   if (la.replace(/'/g, '') === lw.replace(/'/g, '')) {
@@ -195,7 +212,7 @@ const EASY = {   // the wrong spellings children really write for a team, most u
   vow: { a: ['e', 'u'], e: ['i', 'a'], i: ['e'], o: ['u', 'a'], u: ['o', 'a'] }, flip: { p: 'b', b: 'p', f: 'v', v: 'f', d: 't', t: 'd' },
 };
 TH.spoil = (word, max = 6) => {
-  const w = word.w, teams = cut(word.g || TH.guess(w)), out = [], seen = new Set([w.toLowerCase()]);
+  const w = word.w, teams = cut(word.g || TH.sounds(w)), out = [], seen = new Set([w.toLowerCase()]);
   const add = (i, x, sp, score) => {
     const t = teams[i], v = w.slice(0, t.i) + x + w.slice(t.i + t.l.length), l = v.toLowerCase();
     if (seen.has(l) || l.length < 2 || /(.)\1\1/.test(l) || RUDE.test(l.replace(/'/g, '')) || (TH.known && TH.known(l)) || /^(.)\1/.test(l) || /[^aeiouy']{5}/.test(l)) return;

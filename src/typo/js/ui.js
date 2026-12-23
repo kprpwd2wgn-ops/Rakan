@@ -11,7 +11,7 @@ let life = 0;
 const never = new Promise(() => { });
 UI.show = (html, cls = '') => {
   const me = ++life; VO.stop(); VO.turn = null; UI.kbd = null; UI.want = '';
-  const app = $('#app'); app.className = cls; app.innerHTML = html; app.scrollTop = 0; window.scrollTo(0, 0);
+  const app = $('#app'); app.className = cls; document.documentElement.classList.toggle('in-ex', /\bex\b/.test(cls)); app.innerHTML = html; app.scrollTop = 0; window.scrollTo(0, 0);
   const ok = () => me === life;
   const L = {
     ok, app,
@@ -25,11 +25,13 @@ UI.show = (html, cls = '') => {
   };
   return L;
 };
-UI.say = (id, opt) => { const u = SV.book.ui[id]; if (!u || !SV.d.set.voice) return Promise.resolve('none'); const who = u.who.length > 1 ? (Math.random() < 0.5 ? 's' : 'r') : u.who; UI.last = who; return VO.say(who, u.t, opt); };
+/* what is said by itself: set.voice 1 everything, 2 only the words and sentences he writes, 0 nothing. A sound button that he
+   taps always speaks (force) */
+UI.say = (id, opt) => { const u = SV.book.ui[id]; if (!u || (SV.d.set.voice !== 1 && !(opt && opt.force))) return Promise.resolve('none'); const who = u.who.length > 1 ? (Math.random() < 0.5 ? 's' : 'r') : u.who; UI.last = who; return VO.say(who, u.t, opt); };
 UI.line = id => (SV.book.ui[id] || { t: '' }).t.replace(/\{([^}]*)\}/g, '<b class="lt">$1</b>');
 UI.who = id => { const u = SV.book.ui[id]; return u ? (u.who.length > 1 ? 's' : u.who) : 's'; };
 /* a Typo talks with a funny, fast voice */
-UI.typoSay = (id, i = 0) => { const u = SV.book.ui[id]; if (!u || !SV.d.set.voice) return Promise.resolve('none'); return VO.say(i % 2 ? 'r' : 's', u.t, { rate: 1.42 + (i % 3) * 0.1 }); };
+UI.typoSay = (id, i = 0) => { const u = SV.book.ui[id]; if (!u || SV.d.set.voice !== 1) return Promise.resolve('none'); return VO.say(i % 2 ? 'r' : 's', u.t, { rate: 1.42 + (i % 3) * 0.1 }); };
 UI.yes = () => SV.pick(['yes-1', 'yes-2', 'yes-3', 'yes-4', 'yes-5', 'yes-6']);
 
 /* taps: data-a="name" data-v="value" */
@@ -68,7 +70,7 @@ UI.mark = (w, cls = 'lt') => { let out = '', n = 0; const m = w.m || []; for (co
 UI.br = s => esc(s).replace(/\[/g, '<b class="lt">').replace(/\]/g, '</b>').replace(/(\w)-(?=[\w<])/g, '$1<i class="dash">·</i>');
 UI.pic = (w, cls = '') => `<span class="pic ${cls}">${w.p || '📝'}</span>`;
 /* a word as letter teams that light up in step with the voice */
-UI.teams = w => `<span class="teams">${TH.cut(w.g || TH.guess(w.w)).map((t, i) => { const mk = (w.m || []).some(([a, b]) => t.i < b && t.i + t.l.length > a); return `<span class="tm ${t.s === '-' ? 'quiet' : ''} ${mk ? 'mk' : ''}" data-i="${i}">${esc(t.l)}</span>`; }).join('')}</span>`;
+UI.teams = w => `<span class="teams">${TH.cut(w.g || TH.sounds(w.w)).map((t, i) => { const mk = (w.m || []).some(([a, b]) => t.i < b && t.i + t.l.length > a); return `<span class="tm ${t.s === '-' ? 'quiet' : ''} ${mk ? 'mk' : ''}" data-i="${i}">${esc(t.l)}</span>`; }).join('')}</span>`;
 UI.sayWord = (w, root, opt = {}) => {
   const who = opt.who || (w.sec && w.sec.vw) || 's', tm = VO.times(who, w.w), T = root ? $$('.tm', root) : [];
   if (!SV.d.set.voice && !opt.force) return Promise.resolve('none');
@@ -105,7 +107,7 @@ UI.Writer = class {
     if (o.target) UI.want = o.target;
     this.target = o.target || ''; this.like = o.like || []; this.text = o.text || ''; this.at = this.text.length; this.marks = o.marks || null; this.base = this.text; this.locked = false; this.fresh = !!o.marks; this.up = false;
     this.el.classList.remove('off'); if (this.pad) this.clearPad(); if (this.dev) { this.dev.value = this.text; if (this.w === 'dev') this.dev.focus(); }
-    this.keys(); this.draw();
+    this.keys(); this.draw(); this.was();
     return new Promise(r => { this.done = r; });
   }
   lock() { this.locked = true; this.el.classList.add('off'); this.draw(); }
@@ -119,8 +121,10 @@ UI.Writer = class {
     this.w = w; $$('[data-way]', this.el).forEach(b => b.classList.toggle('on', b.dataset.way === w)); this.el.dataset.w = w;
     this.pad = null; this.dev = null; this.lineEl.hidden = false; const old = $('.wr-dev', this.el); if (old) old.remove();
     if (w === 'keys') this.keys(true); else if (w === 'pen') this.pen(); else this.device(tapped);
-    this.draw();
+    this.draw(); this.was();
   }
+  /* with the device's keyboard the wrong letters are marked above the line he writes in */
+  was() { const o = $('.wr-was', this.el); if (o) o.remove(); if (this.dev && this.marks && !this.locked) this.dev.insertAdjacentHTML('beforebegin', `<p class="wr-was aw bad">${UI.wrong(this.marks)}</p>`); }
   /* the page's keyboard */
   keys(make) {
     if (this.w !== 'keys') return;
@@ -168,22 +172,24 @@ UI.Writer = class {
   /* the device's own keyboard, with its corrections switched off */
   device(tapped) {
     const text = this.o.mode === 'text', d = this.dev = document.createElement(text ? 'textarea' : 'input'); d.className = 'wr-dev'; if (!text) d.type = 'text';
-    for (const [a, v] of [['autocomplete', 'off'], ['autocorrect', 'off'], ['autocapitalize', 'none'], ['spellcheck', 'false'], ['data-gramm', 'false'], ['aria-label', 'Write here'], ['placeholder', 'Tap here and write'], ['enterkeyhint', text ? 'enter' : 'done'], ['name', 'w' + Math.random().toString(36).slice(2)]]) d.setAttribute(a, v);
+    for (const [a, v] of [['autocomplete', 'off'], ['autocorrect', 'off'], ['autocapitalize', 'none'], ['spellcheck', 'false'], ['writingsuggestions', 'false'], ['data-gramm', 'false'], ['aria-label', 'Write here'], ['placeholder', 'Tap here and write'], ['enterkeyhint', text ? 'enter' : 'done'], ['name', 'w' + Math.random().toString(36).slice(2)]]) d.setAttribute(a, v);
     d.value = this.text; d.addEventListener('input', () => { if (this.locked) { d.value = this.text; return; } this.text = d.value.replace(/[’‘]/g, "'"); this.at = d.selectionStart; this.marks = null; this.goEl.disabled = !this.text.trim(); if (this.o.onType) this.o.onType(this.text); this.draw(); });
     d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !text) { e.preventDefault(); this.submit(); } });
     $('.wr-win', this.el).appendChild(d); this.lineEl.hidden = true; this.inEl.innerHTML = `<p class="wr-note">${I('keyoff')} Tap the window above. Your own keyboard opens.</p>`;
     if (tapped) d.focus();
   }
-  /* finger or pencil */
+  /* the drawing area is as big as it is shown: the desk may be hidden when it is made, and the iPad may be turned */
+  size() { const P = this.pad; if (!P) return; const b = P.c.parentElement, W = b.clientWidth, H = b.clientHeight; if (!W || !H || (W === P.W && H === P.H)) return; P.W = W; P.H = H; P.c.width = W * P.dpr; P.c.height = H * P.dpr; this.paint(); }
+  /* finger or pencil. A hand that rests on the glass while he writes with a pencil, or a second finger, writes nothing */
   pen() {
     const text = this.o.mode === 'text';
     this.inEl.innerHTML = `<div class="pad"><canvas></canvas><p class="pad-t">Write here with your finger or a pencil. Leave a little space between the letters.</p></div><div class="pad-b"><button class="k k2" data-p="undo" aria-label="Undo">${I('undo')}</button><button class="k k2" data-p="clear" aria-label="Clear">${I('trash')}</button><button class="k" data-p="Aa">Aa</button><button class="k" data-p="'">'</button>${text ? `<button class="k" data-p=",">,</button><button class="k" data-p=".">.</button><button class="k" data-p="?">?</button><button class="k" data-p="!">!</button><button class="k ksp" data-p=" ">next word</button>` : ''}</div>`;
-    const c = $('canvas', this.inEl), box = c.parentElement, dpr = Math.min(2, window.devicePixelRatio || 1), W = box.clientWidth || 340, H = box.clientHeight || 170; c.width = W * dpr; c.height = H * dpr;
-    this.pad = { c, x: c.getContext('2d'), W, H, dpr, s: [], cur: null }; this.paint();
+    const c = $('canvas', this.inEl), box = c.parentElement, dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
+    this.pad = { c, x: c.getContext('2d'), W, H, dpr, s: [], cur: null }; this.size(); if (window.ResizeObserver) new ResizeObserver(() => this.size()).observe(box);
     const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, P = this.pad;
-    c.addEventListener('pointerdown', e => { if (this.locked) return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) { } P.cur = [...at(e)]; P.id = e.pointerId; clearTimeout(this.wait); this.wait = 0; const h = $('.pad-t', this.inEl); if (h) h.remove(); this.paint(); });
+    c.addEventListener('pointerdown', e => { if (this.locked) return; e.preventDefault(); if (e.pointerType === 'pen') UI.pencil = Date.now(); else if (P.cur || Date.now() - (UI.pencil || 0) < 15000) return; this.size(); try { c.setPointerCapture(e.pointerId); } catch (x) { } P.cur = [...at(e)]; P.id = e.pointerId; clearTimeout(this.wait); this.wait = 0; const h = $('.pad-t', this.inEl); if (h) h.remove(); this.paint(); });
     c.addEventListener('pointermove', e => { if (!P.cur || e.pointerId !== P.id) return; e.preventDefault(); const L = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const q of L.length ? L : [e]) { const [x, y] = at(q), n = P.cur.length; if (Math.hypot(x - P.cur[n - 2], y - P.cur[n - 1]) > 1.6) P.cur.push(x, y); } this.paint(); });
-    const end = e => { if (!P.cur || e.pointerId !== P.id) return; P.s.push(P.cur); P.cur = null; this.paint(); clearTimeout(this.wait); this.wait = setTimeout(() => { this.wait = 0; this.read(); }, 380); };
+    const end = e => { if (!P.cur || e.pointerId !== P.id) return; if (e.pointerType === 'pen') UI.pencil = Date.now(); P.s.push(P.cur); P.cur = null; this.paint(); clearTimeout(this.wait); this.wait = setTimeout(() => { this.wait = 0; this.read(); }, 380); };
     c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
     this.inEl.lastElementChild.addEventListener('click', e => {
       const b = e.target.closest('[data-p]'); if (!b || this.locked) return; const v = b.dataset.p; SFX.key();
@@ -217,9 +223,15 @@ UI.Writer = class {
     setTimeout(() => c.remove(), 6000);
   }
 };
-/* a real keyboard joined to the iPad or the computer */
+/* what he wrote, with the wrong letters marked */
+UI.wrong = l => l.map(x => `${x.gap ? '<i class="notch"></i>' : ''}<span class="${x.bad ? 'b' : ''}">${esc(x.c || '')}</span>`).join('');
+/* a real keyboard joined to the iPad or the computer; while nothing is to be written, Enter presses the main button */
 document.addEventListener('keydown', e => {
-  const w = UI.kbd; if (!w || w.locked || w.w === 'dev' || e.ctrlKey || e.metaKey || e.altKey || !w.el.isConnected || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+  const w = UI.kbd, on = document.activeElement;
+  if (e.key === 'Enter' && !e.repeat && !(w && !w.locked && w.el.isConnected) && !(on && (/^(INPUT|TEXTAREA)$/.test(on.tagName) || on.tagName === 'BUTTON' && !on.disabled && on.offsetParent))) {
+    const b = $$($('.pop') ? '.pop .btn:not(.ghost):not(.red)' : '#st [data-cover], #st .btn.next, #start').filter(x => !x.disabled && x.offsetParent).pop(); if (b && !$('.pop .red')) { e.preventDefault(); b.click(); } return;
+  }
+  if (!w || w.locked || w.w === 'dev' || e.ctrlKey || e.metaKey || e.altKey || !w.el.isConnected || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
   if (e.key === 'Backspace') { e.preventDefault(); w.press('del'); } else if (e.key === 'Enter') { e.preventDefault(); if (w.o.mode === 'text' && w.o.enter) w.press('enter'); else w.submit(); }
   else if (e.key === 'ArrowLeft') { w.at = Math.max(0, w.at - 1); w.draw(); } else if (e.key === 'ArrowRight') { w.at = Math.min(w.text.length, w.at + 1); w.draw(); }
   else if (/^[A-Za-z'’]$/.test(e.key) || (w.o.mode === 'text' && /^[ .,?!0-9:-]$/.test(e.key))) { e.preventDefault(); const up = w.up; w.up = false; w.press(e.key === '’' ? "'" : up ? e.key.toUpperCase() : e.key); }
@@ -236,10 +248,10 @@ UI.prompt = (w, see, head = '') => {
 };
 UI.askWord = async o => {
   const { w, L, stage, writer } = o, who = (w.sec && w.sec.vw) || 's', like = TH.spoil(w, 14).map(x => x.w), voiced = VO.has(w.w) && SV.d.set.voice;
-  const hear = slow => UI.sayWord(w, null, { slow, force: true });
+  const hear = (slow, self) => UI.sayWord(w, null, { slow, force: !self });
   stage.innerHTML = UI.prompt(w, o.see, o.head || ''); stage.onclick = e => { if (e.target.closest('[data-hear]')) hear(false); else if (e.target.closest('[data-slow]')) hear(true); };
   const fb = $('.fb', stage);
-  if (o.see === 'cover' || !voiced) { await UI.cover(o, fb); } else { writer.lock(); L.wait(o.delay || 120).then(() => hear(false)); }
+  if (o.see === 'cover' || !voiced) { await UI.cover(o, fb); } else { writer.lock(); L.wait(o.delay || 120).then(() => hear(false, true)); }
   const t0 = Date.now(); let wrote = await L.then1(writer.ask({ target: w.w, like })); SV.tick();
   let r = TH.look(w, wrote);
   if (r.ok) { SV.mark(w.w, true, '', '', o.practice); SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; if (r.british) fb.insertAdjacentHTML('beforeend', '<p class="note">Right! People in Britain write it like this.</p>'); if (!o.quick) await L.ui(UI.yes()); else await L.wait(350); return { ok: true, wrote, ms: Date.now() - t0 }; }
@@ -248,7 +260,7 @@ UI.askWord = async o => {
   const hint = 'h-' + r.sp;
   fb.innerHTML = UI.bubble(SV.book.ui[hint] ? 's' : 's', `<b class="spn" style="--c:${ART.color[r.sp] || '#93a0c0'}">${UI.sp(r.sp)}</b> ${UI.line(hint)}`, 'hint');
   stage.classList.add('fixing');
-  L.ui(hint).then(() => L.wait(250)).then(() => { if (!writer.locked) hear(false); });
+  L.ui(hint).then(() => L.wait(250)).then(() => { if (!writer.locked) hear(false, true); });
   wrote = await L.then1(writer.ask({ target: w.w, like, text: wrote, marks: r.letters }));
   r = TH.look(w, wrote);
   if (r.ok) { SV.fixed(first.sp); SFX.ok(); stage.classList.remove('fixing'); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; if (first.kind !== 'homo') fb.insertAdjacentHTML('beforeend', `<p class="note">${TH.why(w, first)[0]}</p>`); await L.ui(SV.pick(['fixed-1', 'fixed-2'])); return { ok: false, fixed: true, sp: first.sp, wrote: one }; }
@@ -256,11 +268,11 @@ UI.askWord = async o => {
   SFX.no(); writer.lock(); stage.classList.remove('fixing');
   for (let round = 0; ; round++) {
     const why = TH.why(w, r.bad ? r : first), a = [...wrote];
-    fb.innerHTML = `<div class="answer"><div class="two"><div><small>You wrote</small><p class="aw bad">${(r.letters || a.map(c => ({ c }))).map(x => `${x.gap ? '<i class="notch"></i>' : ''}<span class="${x.bad ? 'b' : ''}">${esc(x.c || '')}</span>`).join('')}</p></div><div><small>The word</small><p class="aw ok">${UI.teams(w)}</p></div></div>${why.map(x => `<p class="why">${x}</p>`).join('')}${w.tip ? `<p class="why tip">${I('bulb')} ${esc(w.tip)}</p>` : ''}<button class="btn go2" data-cover>${I('eye')} I am ready</button></div>`;
-    await L.wait(250); UI.sayWord(w, fb, { slow: true, force: true }); if (round === 0) L.wait(1900).then(() => { });
+    fb.innerHTML = `<div class="answer"><div class="two"><div><small>You wrote</small><p class="aw bad">${UI.wrong(r.letters || a.map(c => ({ c })))}</p></div><div><small>The word</small><p class="aw ok">${UI.teams(w)}</p></div></div>${why.map(x => `<p class="why">${x}</p>`).join('')}${w.tip ? `<p class="why tip">${I('bulb')} ${esc(w.tip)}</p>` : ''}<button class="btn go2" data-cover>${I('eye')} I am ready</button></div>`;
+    await L.wait(250); UI.sayWord(w, fb, { slow: true });
     await L.tap('[data-cover]', stage); SFX.swish(); VO.stop();
     fb.innerHTML = `<div class="cover">${I('eye')}<span>Covered! Write it again.</span></div>`; if (round > 0) fb.innerHTML = `<div class="cover peek"><span class="aw ok">${UI.teams(w)}</span></div>`;
-    L.wait(150).then(() => hear(false));
+    L.wait(150).then(() => hear(false, true));
     wrote = await L.then1(writer.ask({ target: w.w, like })); r = TH.look(w, wrote);
     if (r.ok) { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.ui(SV.pick(['fixed-1', 'yes-5', 'yes-6'])); return { ok: false, sp: first.sp, wrote: one }; }
     SFX.no();
@@ -269,7 +281,7 @@ UI.askWord = async o => {
 /* look at the word, then it is covered */
 UI.cover = async (o, fb) => {
   const { w, L, stage } = o; fb.innerHTML = `<div class="answer"><p class="aw ok big">${UI.teams(w)}</p><button class="btn go2" data-cover>${I('eye')} Cover it</button></div>`;
-  UI.sayWord(w, fb, { force: true }); await L.tap('[data-cover]', stage); SFX.swish(); VO.stop(); fb.innerHTML = `<div class="cover">${I('eye')}<span>Covered! Write it.</span></div>`;
+  UI.sayWord(w, fb); await L.tap('[data-cover]', stage); SFX.swish(); VO.stop(); fb.innerHTML = `<div class="cover">${I('eye')}<span>Covered! Write it.</span></div>`;
 };
 const SPN = { copycat: 'Copycat', nibbler: 'Nibbler', twinzy: 'Twinzy', swapper: 'Swapper', hush: 'Hush', snatch: 'E-Snatcher', wobbler: 'Wobbler', flipper: 'Flipper', tailer: 'Tailer', sticky: 'Sticky', shrinky: 'Shrinky', far: 'Look again' };
 UI.sp = k => SPN[k] || '';
@@ -279,10 +291,10 @@ UI.SPT = { copycat: 'uses letters that only sound right', nibbler: 'eats letters
    o: L, stage, writer (text), text, who, find (word -> its data) ; resolves {ok, good, total, bad: [words]} */
 UI.askLine = async o => {
   const { L, stage, writer, text, who } = o, W = w => SV.W[w] || SV.W[w.toLowerCase()] || SV.W[w[0].toUpperCase() + w.slice(1)] || null;
-  const hear = slow => SV.d.set.voice || true ? VO.say(who, text, { slow }) : 0, like = [...new Set(text.match(/[A-Za-z']+/g).map(x => x.toLowerCase()).flatMap(x => [x, ...TH.spoil(W(x) || { w: x }, 4).map(y => y.w)]))];
+  const hear = (slow, self) => self && !SV.d.set.voice ? 0 : VO.say(who, text, { slow }), like = [...new Set(text.match(/[A-Za-z']+/g).map(x => x.toLowerCase()).flatMap(x => [x, ...TH.spoil(W(x) || { w: x }, 4).map(y => y.w)]))];
   stage.innerHTML = `${o.head || ''}<div class="qcard line"><button class="bigsnd" data-hear aria-label="Hear the sentence">${I('sound')}</button><div class="qtext"><p class="qs">Listen. Write the whole sentence.</p></div><button class="rb slow" data-slow aria-label="Hear it slowly">${I('slow')}</button></div><div class="fb" aria-live="polite"></div>`;
   stage.onclick = e => { if (e.target.closest('[data-hear]')) hear(false); else if (e.target.closest('[data-slow]')) hear(true); };
-  const fb = $('.fb', stage); writer.lock(); L.wait(150).then(() => hear(false));
+  const fb = $('.fb', stage); writer.lock(); L.wait(150).then(() => hear(false, true));
   UI.want = text; let wrote = await L.then1(writer.ask({ like })); SV.tick(); let r = TH.line(text, wrote, W); const first = r;
   const seen = {}, bad = () => r.items.filter(x => x.t === 'bad');
   const record = x => { for (const i of x.items) if (i.want && /[A-Za-z]/.test(i.want)) { const d = W(i.want); if (d && !seen[d.w] && i.t !== 'miss') { seen[d.w] = 1; if (i.t === 'bad' || d.sec && SV.d.w[d.w]) SV.mark(d.w, i.t !== 'bad', i.t === 'bad' ? i.got : '', i.look && i.look.sp); } else if (!d && i.t === 'bad') { SV.today().n++; } } };
@@ -302,7 +314,7 @@ UI.askLine = async o => {
   writer.lock(); SFX.no();
   const why = r.items.filter(x => x.t === 'bad').flatMap(x => TH.why(W(x.want) || { w: x.want }, x.look).slice(0, 1)).concat(tips(r).filter(x => !/^h-/.test(x[0])).map(([id, s]) => s || UI.line(id))).slice(0, 3);
   fb.innerHTML = `<div class="answer">${chips(r)}<p class="aw ok line">${r.items.filter(x => x.want).map(x => `<span class="${/ok|soft/.test(x.t) ? '' : 'hl'}">${esc(x.want)}</span>`).join(' ').replace(/ (<span class="[^"]*">[.!?,]<)/g, '$1')}</p>${why.map(x => `<p class="why">${x}</p>`).join('')}<button class="btn go2" data-next>${I('next')} Next</button></div>`;
-  hear(true); await L.tap('[data-next]', stage); VO.stop();
+  hear(true, true); await L.tap('[data-next]', stage); VO.stop();
   const again = [...new Set(r.items.filter(x => x.t === 'bad').map(x => x.want))].slice(0, 3);
   for (const x of again) { const d = W(x) || { w: x, m: [], c: [x], p: '✏️', clue: '', s: '', g: '' }; await UI.redo({ L, stage, writer: o.word || writer, w: d, head: o.head }); }
   return { ok: false, good: first.good, total: first.total, bad: first.items.filter(x => x.t === 'bad').map(x => x.want) };

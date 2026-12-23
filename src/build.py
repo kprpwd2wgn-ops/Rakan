@@ -300,7 +300,7 @@ def build_typo():
     icon=''
     if os.path.exists(os.path.join(O,'typo-hunters-icon.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="https://kprpwd2wgn-ops.github.io/Rakan/typo-hunters-icon.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%base64.b64encode(open(os.path.join(S,'fonts','favicon.png'),'rb').read()).decode()
     html=rd('page.html')
-    parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':data.replace('<','\\u003c'),'/*DICT*/':d,'/*NET*/':rd('hand.json').strip()}
+    parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':data.replace('<','\\u003c'),'/*DICT*/':d,'/*SND*/':rd('sounds.txt').strip(),'/*NET*/':rd('hand.json').strip()}
     for k in ('think','text','hand','voices','art','store','ui','lesson','write','games','app'): parts['/*%s*/'%k.upper()]=rd('js/%s.js'%k)
     for k,v in parts.items():
         assert html.count(k)==1,k

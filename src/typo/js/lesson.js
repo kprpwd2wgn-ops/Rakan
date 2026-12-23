@@ -23,8 +23,8 @@ EX.leave = async o => { if (o && o.free) { window.APP.back(); return; } const y 
 /* one big scene with a drawing, a speech bubble and a button */
 EX.scene = async (L, root, o) => {
   root.innerHTML = `<div class="scn ${o.cls || ''}"><div class="scn-show">${o.show || ''}</div><div class="scn-talk ${o.who === 'r' ? 'rt' : ''}"><div class="scn-a talking">${ART.agent(o.who, o.pose || 'talk')}</div><div class="bub"><p>${o.html}</p></div></div><div class="scn-b">${o.back ? `<button class="rb" data-prev aria-label="Back">${I('back')}</button>` : ''}<button class="rb" data-again aria-label="Hear it again">${I('sound')}</button><button class="btn next" data-next>${o.btn || 'Next'} ${I('next')}</button></div></div>`;
-  const a = $('.scn-a', root), talk = () => { a.classList.add('talking'); return (o.id ? UI.say(o.id, {}) : SV.d.set.voice ? VO.say(o.who, o.text) : Promise.resolve('none')).then(r => { if (r !== 'stop') { a.classList.remove('talking'); const n = $('[data-next]', root); if (n) n.classList.add('pulse'); } }); };
-  root.onclick = e => { if (e.target.closest('[data-again]')) talk(); const c = e.target.closest('[data-say]'); if (c) { VO.say(o.who, c.dataset.say); c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); } };
+  const a = $('.scn-a', root), talk = tap => { a.classList.add('talking'); return (o.id ? UI.say(o.id, { force: tap }) : tap || SV.d.set.voice === 1 ? VO.say(o.who, o.text) : Promise.resolve('none')).then(r => { if (r !== 'stop') { a.classList.remove('talking'); const n = $('[data-next]', root); if (n) n.classList.add('pulse'); } }); };
+  root.onclick = e => { if (e.target.closest('[data-again]')) talk(true); const c = e.target.closest('[data-say]'); if (c) { VO.say(o.who, c.dataset.say); c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); } };
   talk(); if (o.init) o.init(root);
   const t = await L.tap('[data-next],[data-prev]', root); VO.stop(); return t.dataset.prev !== undefined ? 'back' : 'next';
 };
@@ -53,7 +53,7 @@ EX.test = async () => {
     let miss = 0;
     for (const x of ws) {
       const w = SV.W[x]; UI.prog(n++ / all); stage.innerHTML = UI.prompt(w, 'hear', `<p class="cnt">Word ${n}</p>`); stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); else if (e.target.closest('[data-slow]')) UI.sayWord(w, null, { slow: true, force: true }); };
-      writer.lock(); L.wait(200).then(() => UI.sayWord(w, null, { force: true }));
+      writer.lock(); L.wait(200).then(() => UI.sayWord(w, null));
       const t = await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 14).map(y => y.w) })), r = TH.look(w, t); SV.tick(); ans.push([w.w, r.ok, r.ok ? '' : t, r.ok ? '' : r.sp]); if (!r.ok) miss++; SFX.swish();
     }
     if (miss >= 2 && ++bad >= 2) break;
@@ -66,7 +66,7 @@ EX.test = async () => {
 /* ---------- quick questions without the keyboard ---------- */
 const Q = EX.Q = {};
 const wrongs = (w, n) => { const l = TH.spoil(w, n + 3), near = l.filter(x => x.w[0].toLowerCase() === w.w[0].toLowerCase()); return (near.length >= n ? near : l).slice(0, n); };
-const praise = async (L, fb, w) => { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(200); await UI.sayWord(w, null, { force: true }); if (!L.ok()) return new Promise(() => { }); await L.wait(250); };
+const praise = async (L, fb, w) => { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(200); await UI.sayWord(w, null); if (!L.ok()) return new Promise(() => { }); await L.wait(250); };
 /* which letters are missing? */
 Q.team = async (F, w) => {
   const { L, stage } = F, [a, b] = w.m[Math.floor(Math.random() * w.m.length)], right = w.w.slice(a, b), post = w.w.length - b, opts = [];
@@ -83,7 +83,7 @@ Q.right = async (F, w) => {
   return choose(F, w, w.w, () => { });
 };
 async function choose(F, w, right, put) {
-  UI.want = right; const { L, stage } = F, fb = $('.fb', stage), t0 = Date.now(); let first = true; L.wait(150).then(() => UI.sayWord(w, null, { force: true })); stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); };
+  UI.want = right; const { L, stage } = F, fb = $('.fb', stage), t0 = Date.now(); let first = true; L.wait(150).then(() => UI.sayWord(w, null)); stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); };
   for (; ;) {
     const b = await L.tap('.opt:not(.off)', stage), v = b.dataset.o; SV.tick();
     if (v === right) { b.classList.add('yes'); put(v); $$('.opt', stage).forEach(x => { x.disabled = true; }); if (first) SV.mark(w.w, true, '', '', true); await praise(L, fb, w); return { ok: first, ms: Date.now() - t0 }; }
@@ -95,7 +95,7 @@ Q.tiles = async (F, w) => {
   F.noDesk(); UI.want = w.w; const { L, stage } = F, W = [...w.w], extra = shuffle([...'aeioustnrlch'].filter(c => !w.w.toLowerCase().includes(c))).slice(0, w.w.length > 8 ? 1 : 2), tiles = shuffle([...W, ...extra]).map((c, i) => ({ c, i, at: -1 })), slots = W.map(() => -1); let tries = 0;
   stage.innerHTML = `<h2 class="ask">Build the word</h2><div class="qcard"><button class="bigsnd" data-hear aria-label="Hear the word">${I('sound')}</button><div class="qtext"><p class="qs">${esc(w.clue)}</p></div>${UI.pic(w)}</div><div class="slots"></div><div class="tiles"></div><div class="fb"></div>`;
   const S = $('.slots', stage), T = $('.tiles', stage), fb = $('.fb', stage), draw = bad => { S.innerHTML = slots.map((t, i) => `<button class="slot ${t < 0 ? '' : 'has'} ${bad && bad.includes(i) ? 'bad' : ''}" data-s="${i}" data-q>${t < 0 ? '' : esc(tiles[t].c)}</button>`).join(''); T.innerHTML = tiles.map(t => `<button class="tile ${t.at >= 0 ? 'gone' : ''}" data-t="${t.i}" ${t.at >= 0 ? 'disabled' : ''}>${esc(t.c)}</button>`).join(''); };
-  draw(); L.wait(150).then(() => UI.sayWord(w, null, { force: true }));
+  draw(); L.wait(150).then(() => UI.sayWord(w, null));
   return new Promise(done => {
     stage.onclick = async e => {
       if (!L.ok()) return; if (e.target.closest('[data-hear]')) { UI.sayWord(w, null, { force: true }); return; }
@@ -115,7 +115,7 @@ Q.fix = async (F, w) => {
   const v = wrongs(w, 3), bad = v.length ? SV.pick(v) : null; if (!bad) return UI.askWord({ w, L: F.L, stage: F.stage, writer: F.write(), see: 'hear' });
   const { L, stage } = F, writer = F.write(); F.useDesk();
   stage.innerHTML = `<h2 class="ask">Fix the word</h2><div class="qcard"><button class="bigsnd" data-hear aria-label="Hear the word">${I('sound')}</button><p class="wrongsign">${esc(bad.w)}</p>${UI.pic(w)}</div><div class="fb"></div>`;
-  stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); }; const fb = $('.fb', stage); L.wait(150).then(() => UI.sayWord(w, null, { force: true }));
+  stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); }; const fb = $('.fb', stage); L.wait(150).then(() => UI.sayWord(w, null));
   const t = await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 14).map(x => x.w), text: writer.w === 'pen' ? '' : bad.w })), r = TH.look(w, t); SV.tick();
   if (r.ok) { SV.mark(w.w, true, '', '', true); SV.fixed(bad.sp); await praise(L, fb, w); return { ok: true }; }
   SFX.no(); return UI.askWord({ w, L, stage, writer, see: 'cover' });
@@ -165,7 +165,7 @@ EX.sort = async (F, s) => {
   for (const [i, [w, side]] of list.entries()) {
     const d = SV.W[w] || SV.W[w.toLowerCase()] || { w, p: '', m: [] };
     stage.innerHTML = `<h2 class="ask">Where does it go?</h2><p class="cnt">${i + 1} / ${list.length}</p><div class="sortw"><button class="wc big" data-hear>${d.p && d.p !== '📝' ? `<span class="pic">${d.p}</span>` : I('sound')}<b>${esc(w)}</b></button></div><div class="bins"><button class="bin b0" data-b="0">${UI.br(A.n)}</button><button class="bin b1" data-b="1">${UI.br(B.n)}</button></div><div class="fb"></div>`;
-    const hear = () => VO.say(s.vw || 's', w); stage.onclick = e => { if (e.target.closest('[data-hear]')) hear(); }; hear();
+    const hear = () => VO.say(s.vw || 's', w); stage.onclick = e => { if (e.target.closest('[data-hear]')) hear(); }; if (SV.d.set.voice) hear();
     const b = await L.tap('[data-b]', stage), v = +b.dataset.b, c = $('.wc', stage); SV.tick(); $$('.bin', stage).forEach(x => { x.disabled = true; });
     if (v === side) { good++; SFX.ok(); b.classList.add('yes'); c.classList.add(side ? 'toR' : 'toL'); await L.wait(520); } else { SFX.no(); b.classList.add('no'); $$('.bin', stage)[side].classList.add('yes'); $('.fb', stage).innerHTML = UI.bubble('s', `<b>${d.m.length ? UI.mark(d) : esc(w)}</b> goes with <b class="lt">${UI.br([A, B][side].n)}</b>.`, 'hint'); await L.wait(1900); }
   }
@@ -175,9 +175,9 @@ EX.sort = async (F, s) => {
 EX.xray = async (F, s, w, n, of) => {
   const { L, stage } = F; F.noDesk();
   stage.innerHTML = `<p class="cnt">New word ${n} of ${of}</p><div class="xray">${UI.pic(w, 'xl')}<p class="aw ok xl">${UI.teams(w)}</p><div class="claps">${w.c.length > 1 ? w.c.map(c => `<span>${esc(c)}</span>`).join('') : ''}</div><div class="row tight"><button class="rb" data-hear aria-label="Hear the word">${I('sound')}</button><button class="rb" data-slow aria-label="Hear it slowly">${I('slow')}</button><button class="rb" data-spell aria-label="Hear the letters">ABC</button></div><p class="qs">${esc(w.clue)}</p>${w.tip ? `<p class="why tip">${I('bulb')} ${esc(w.tip)}</p>` : ''}<button class="btn next" data-next>${I('eye')} Cover it</button></div>`;
-  const root = $('.xray', stage), T = $$('.tm', root), hear = slow => UI.sayWord(w, root, { slow, force: true });
+  const root = $('.xray', stage), T = $$('.tm', root), hear = (slow, self) => UI.sayWord(w, root, { slow, force: !self });
   stage.onclick = e => { if (e.target.closest('[data-hear]')) hear(false); else if (e.target.closest('[data-slow]')) hear(true); else if (e.target.closest('[data-spell]')) { const at = []; TH.cut(w.g).forEach((t, i) => [...t.l].forEach(() => at.push(i))); VO.spell(s.vw || 's', w.w, i => T.forEach((x, k) => x.classList.toggle('on', i >= 0 && at[i] === k))); } };
-  L.wait(200).then(() => hear(false)).then(() => L.wait(300)).then(() => { if (root.isConnected && !VO.job) hear(true); });
+  L.wait(200).then(() => hear(false, true)).then(() => L.wait(300)).then(() => { if (root.isConnected && !VO.job) hear(true, true); });
   await L.tap('[data-next]', stage); VO.stop(); VO.turn = null; SFX.swish();
 };
 EX.train = async (F, s, words) => {

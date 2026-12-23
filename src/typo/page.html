@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Typo Hunters</title>
+<meta name="claude:search" content="Typo Hunters is an English spelling adventure for children. The child joins two agents, writes dictated words and sentences on keys, with a finger or on the device keyboard, and catches the funny Typo monsters that spoil the signs of Word City. It has 48 short spelling lessons, a daily mission, bosses, eight games, a writing window that finds mistakes and helps to fix them, and a report for grown-ups. Bright cartoon look with outlined characters.">
 <meta name="description" content="A spelling adventure: catch the Typos, fix the signs of Word City, and write.">
 <meta name="theme-color" content="#1f2556">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,9 +28,10 @@
 <script>/*APP*/</script>
 <script type="application/json" id="book">/*BOOK*/</script>
 <script type="text/plain" id="dict">/*DICT*/</script>
+<script type="text/plain" id="snd">/*SND*/</script>
 <script type="application/json" id="net">/*NET*/</script>
 <script>
-TH.load(document.getElementById('dict').textContent); HAND.load(JSON.parse(document.getElementById('net').textContent)); APP.boot(JSON.parse(document.getElementById('book').textContent));
+TH.load(document.getElementById('dict').textContent, document.getElementById('snd').textContent); HAND.load(JSON.parse(document.getElementById('net').textContent)); APP.boot(JSON.parse(document.getElementById('book').textContent));
 </script>
 </body>
 </html>

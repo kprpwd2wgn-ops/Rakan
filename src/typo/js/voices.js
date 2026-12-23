@@ -51,11 +51,16 @@ const VO = window.VO = {
     return this.loading = fetch(this.dir + '/packs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.c && j.packs) { this.idx = j; this.fns.forEach(f => { try { f(); } catch (e) { } }); } }).catch(() => { });
   },
   ready(f) { if (this.idx) f(); else this.fns.push(f); },
+  /* inside a tap. A sound clock that stands still after the lock screen or a call (stuck) is replaced by a new one */
   unlock() {
     UNMUTE.go();
+    if (this.ctx && (this.stuck || this.ctx.state === 'closed')) { try { const p = this.ctx.close(); if (p && p.catch) p.catch(() => { }); } catch (e) { } this.ctx = null; this.bufs = new Map(); SFX.noise = null; }
+    this.stuck = false;
     if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; } }
-    if (this.ctx && this.ctx.state === 'suspended') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); }
+    this.wake();
   },
+  /* 'suspended', or 'interrupted' on an iPad after the lock screen, a call or Siri */
+  wake() { const c = this.ctx; if (!c || c.state === 'running' || c.state === 'closed') return; try { const p = c.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } },
   key(who, text) { return who + fnv(String(text).replace(/[’‘]/g, "'").trim()); },
   /* the clip of a line in this voice, or in the other one */
   find(who, text) {
@@ -81,22 +86,25 @@ const VO = window.VO = {
     if (this.bufs.size > 140) this.bufs.delete(this.bufs.keys().next().value);
     return p;
   },
-  stop() { const j = this.job; this.job = null; if (j) { j.dead = true; clearInterval(j.t); if (j.s) { try { j.s.onended = null; j.s.stop(); } catch (e) { } } j.done('stop'); } },
-  /* plays one clip; resolves 'end', 'stop' or 'none' */
+  stop() { const j = this.job; this.job = null; if (j) { j.dead = true; clearInterval(j.t); clearInterval(j.w); if (j.s) { try { j.s.onended = null; j.s.stop(); } catch (e) { } } j.done('stop'); } },
+  /* plays one clip; resolves 'end', 'stop' or 'none'. A lesson waits for this, so it always resolves: a clip that is still on
+     its way after six seconds plays when it comes, and a sound clock that stands still is given up after four */
   play(k, opt = {}) {
     if (!opt.wait) this.stop();
     if (!k || !this.on) return Promise.resolve('none');
     this.log.push(k); if (this.log.length > 400) this.log.shift();
-    return new Promise(done => {
-      const j = { done, dead: false }; if (!opt.wait) this.job = j;
+    return new Promise(tell => {
+      const late = setTimeout(() => tell('none'), 6000), done = r => { clearTimeout(late); tell(r); }, j = { done, dead: false }; if (!opt.wait) this.job = j;
       this.clip(k).then(buf => {
         if (j.dead) return;
         if (!buf || !this.ctx) { if (this.job === j) this.job = null; return done('none'); }
-        if (this.ctx.state === 'suspended') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); }
+        clearTimeout(late); this.wake();
         const slow = opt.slow ? 1.55 : 1, b = opt.slow ? stretch(this.ctx, buf, slow) : buf, s = this.ctx.createBufferSource(), g = this.ctx.createGain();
         s.buffer = b; s.playbackRate.value = opt.rate || 1; g.gain.value = opt.vol || 1; s.connect(g); g.connect(this.ctx.destination);
         const t0 = this.ctx.currentTime, f = (opt.rate || 1) / slow;
-        s.onended = () => { clearInterval(j.t); if (j.dead) return; j.dead = true; if (this.job === j) this.job = null; if (opt.at) opt.at(1e9, buf.duration); done('end'); };
+        const c = this.ctx; let seen = t0, still = 0;
+        j.w = setInterval(() => { const t = c.currentTime; if (document.hidden || t > seen) { seen = t; still = 0; return; } still += 500; if (still % 1000 === 0) this.wake(); if (still >= 4000 && !j.dead) { this.stuck = true; clearInterval(j.t); clearInterval(j.w); j.dead = true; if (this.job === j) this.job = null; try { s.onended = null; s.stop(); } catch (e) { } if (opt.at) opt.at(1e9, buf.duration); done('none'); } }, 500);
+        s.onended = () => { clearInterval(j.t); clearInterval(j.w); if (j.dead) return; j.dead = true; if (this.job === j) this.job = null; if (opt.at) opt.at(1e9, buf.duration); done('end'); };
         j.s = s; s.start();
         if (opt.at) { opt.at(0, buf.duration); j.t = setInterval(() => opt.at((this.ctx.currentTime - t0) * f, buf.duration), 30); }
       });
@@ -146,7 +154,7 @@ const SFX = window.SFX = {
 };
 if (typeof document !== 'undefined' && document.addEventListener) {
   ['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => VO.unlock(), { capture: true, passive: true }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { VO.stop(); if (UNMUTE.a) UNMUTE.a.pause(); } else UNMUTE.go(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { VO.stop(); if (UNMUTE.a) UNMUTE.a.pause(); } else { UNMUTE.go(); VO.wake(); } });
   VO.load();
 }
 })();

@@ -26,7 +26,7 @@ SV.save = now => { clearTimeout(timer); const go = () => { try { localStorage.se
 SV.wipe = () => { SV.d = SV.fresh(); SV.save(true); };
 
 /* a word of his own, from school or from his writing: no clip, no lesson */
-function own(w) { if (!W[w]) W[w] = { w, m: [], c: [w], p: '📝', clue: '', s: '', g: root.TH ? root.TH.guess(w) : '', own: true, sec: null }; return W[w]; }
+function own(w) { if (!W[w]) W[w] = { w, m: [], c: [w], p: '📝', clue: '', s: '', g: root.TH ? root.TH.sounds(w) : '', own: true, sec: null }; return W[w]; }
 SV.addOwn = w => { w = String(w).trim(); if (!/^[A-Za-z][A-Za-z']{1,17}$/.test(w)) return null; const have = W[w] || W[w.toLowerCase()]; if (have && !have.own) { SV.touch(have.w); return have; } if (!SV.d.my.includes(w)) SV.d.my.push(w); const o = own(w); SV.touch(w); SV.save(); return o; };
 SV.dropOwn = w => { SV.d.my = SV.d.my.filter(x => x !== w); delete SV.d.w[w]; SV.save(); };
 /* a word he should meet soon */
@@ -35,11 +35,12 @@ SV.touch = w => { const r = SV.d.w[w]; if (!r) SV.d.w[w] = [0, SV.day(), 0, 0]; 
 /* ---------- spaced review: box 0-7, back after so many days ---------- */
 const GAP = SV.GAP = [0, 1, 2, 4, 8, 16, 35, 70];
 SV.box = w => (SV.d.w[w] || [-1])[0];
-/* one written word: right at the first try or not; wrote: what he wrote; practice: it does not move the word up */
+/* one written word: right at the first try or not; wrote: what he wrote. A word he has never missed climbs two steps at a time: it is
+   easy for him, and should not take the place of the others. practice (a game): the word does not climb, it only waits until tomorrow */
 SV.mark = (w, ok, wrote, sp, practice) => {
   const t = SV.day(), r = SV.d.w[w] || (SV.d.w[w] = [0, t, 0, 0]), D = SV.today();
   r[2]++; D.n++; if (ok) D.r++;
-  if (ok) { if (!practice && (r[1] <= t || r[2] === 1)) { r[0] = Math.min(7, r[0] + 1); r[1] = t + GAP[r[0]]; } else if (practice && r[0] < 1) { r[0] = 1; r[1] = t + 1; } }
+  if (ok) { if (practice) { r[0] = Math.max(1, r[0]); if (r[1] <= t) r[1] = t + 1; } else if (r[1] <= t || r[2] === 1) { r[0] = Math.min(7, r[0] + (r[3] ? 1 : 2)); r[1] = t + GAP[r[0]]; } }
   else {
     r[3]++; r[0] = Math.max(0, r[0] - 2); r[1] = t + 1;
     if (wrote) { SV.d.er.push([t, w, wrote, sp || 'far']); if (SV.d.er.length > 500) SV.d.er.splice(0, 100); }
@@ -53,8 +54,9 @@ SV.stars = id => (SV.d.s[id] && SV.d.s[id].st) || 0;
 SV.known = () => LIST.filter(s => SV.caught(s.id));
 const shuffle = SV.shuffle = (a, rnd = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 SV.pick = a => a[Math.floor(Math.random() * a.length)];
-/* words due today, the shakiest first */
-SV.due = () => { const t = SV.day(); return Object.keys(SV.d.w).filter(w => W[w] && SV.d.w[w][1] <= t && SV.d.w[w][2] > 0).sort((a, b) => SV.d.w[a][0] - SV.d.w[b][0] || SV.d.w[b][3] - SV.d.w[a][3]); };
+/* words due today: those that have waited longest for their size of gap come first, and a word he has missed counts double */
+const late = w => { const r = SV.d.w[w]; return (SV.day() - r[1] + 1) / GAP[Math.max(1, r[0])] * (r[3] ? 2 : 1); };
+SV.due = () => { const t = SV.day(); return Object.keys(SV.d.w).filter(w => W[w] && SV.d.w[w][1] <= t && SV.d.w[w][2] > 0).sort((a, b) => late(b) - late(a) || SV.d.w[a][0] - SV.d.w[b][0]); };
 SV.hard = (n = 20) => Object.keys(SV.d.w).filter(w => W[w] && SV.d.w[w][3] > 0 && SV.d.w[w][0] < 5).sort((a, b) => (SV.d.w[b][3] - SV.d.w[b][0] * 0.7) - (SV.d.w[a][3] - SV.d.w[a][0] * 0.7)).slice(0, n);
 /* the kinds of mistakes he makes most, lately */
 SV.weak = () => { const n = {}, from = SV.day() - 21; for (const e of SV.d.er) if (e[0] >= from && e[3] !== 'far') n[e[3]] = (n[e[3]] || 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a]).map(k => [k, n[k]]); };

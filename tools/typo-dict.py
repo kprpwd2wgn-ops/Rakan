@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Typo Hunters: makes src/typo/dict.txt, the words the free-writing checker knows.
 
-Three lines of words, the most used first (3,000, then 5,000, then the rest): the checker offers a more usual word before a
-rare one. The words are those found both in SCOWL (the npm package wordlist-english, sizes 10-50, American and British) and
+Five lines of words: those everybody writes all the time (the first block of kidwords.txt), those children write (its topics,
+with their endings, the lessons and stories, and the 500 most used), then the most used others (3,000, then 5,000, then the
+rest): the checker offers a more usual word before a rare one. The words are those found both in SCOWL (the npm package wordlist-english, sizes 10-50, American and British) and
 among the 40,000 most used English words (the pip package wordfreq), and every word the program itself uses.
 Rude words, alcohol, gambling and the like are left out, so they are never offered to a child.
 
@@ -19,6 +20,21 @@ OUT_OF_BOUNDS = re.compile(r'''^(sex\w*|porn\w*|fuck\w*|shit\w*|bitch\w*|bastard
 |prostitut\w*|genital\w*|erection\w*|masturbat\w*|incest\w*|lesbian\w*|gay|gays|homosexual\w*|bisexual\w*|transgender\w*|condom\w*|sperm\w*|semen|anal|oral|cum|tit|tits|butt|butts|fart\w*|poop\w*|pee|turd\w*|nigg\w*|negro\w*|faggot\w*|fag|fags|retard\w*
 |beer\w*|wine|wines|vodka\w*|whisk\w*|liquor\w*|alcohol\w*|drunk\w*|brandy|gin|rum|champagne|booze|pub|pubs|cocktail\w*|marijuana|cocaine|heroin|cannabis|drug|drugs|drugged|addict\w*|cigarette\w*|tobacco|casino\w*|gambl\w*|betting|poker|lottery|pork|bacon|ham|pig|pigs
 |kill\w*|murder\w*|suicid\w*|terror\w*|genocid\w*|bomb\w*|massacre\w*|behead\w*|tortur\w*|satan\w*|devil\w*|demon\w*|witch\w*|hell|bra|bras|panties|lingerie|thong|bikini\w*|stripper\w*|lust\w*|fetish\w*|hooker\w*|pimp\w*|abortion\w*|pregnan\w*|horny|kinky|slave\w*|corpse\w*|coffin\w*)$'''.replace('\n', ''), re.I)
+
+# real words that a child nearly always writes for another one (rite for right, lite for light): the checker must not take them
+NEVER = set('''rite rites lite wright thru hart strait straits mite mites busses leafs fanny whit wold cher tho nite'''.split())
+
+
+
+def ends(b):
+    """A word with its usual endings: play -> plays, played, playing; city -> cities; run -> running."""
+    y, e = re.search('[^aeiou]y$', b), re.search('[^aeiou]e$|ue$', b)
+    st = b[:-1] + 'i' if y else b[:-1] if e else b + b[-1] if re.fullmatch('[^aeiou]*[aeiou][bdgklmnprt]', b) else b
+    return {b[:-1] + 'ies' if y else b + 'es' if re.search('(s|x|z|ch|sh)$', b) else b + 's', st + 'ed', (b if y else st) + 'ing', st + 'er', st + 'est', (b[:-1] + 'i' if y else b) + 'ly'}
+
+
+def bases(w):
+    return {w[:-k] + a for k in range(1, 5) if len(w) - k > 1 for a in ('', 'e', 'y')}
 
 
 def main():
@@ -48,9 +64,14 @@ def main():
     extra = sorted((own | few) - have, key=lambda w: -word_frequency(w, 'en'))
     print('words of the program that the lists did not have:', ' '.join(extra))
     out = [w for i, w in enumerate(out) if i < 17000 or w in easy]      # everyday words, however seldom adults write them (crayon, crumb)
-    out = sorted(set(out) | set(extra), key=lambda w: (-word_frequency(w, 'en'), w))
-    (ROOT / 'src/typo/dict.txt').write_text('\n'.join(' '.join(sorted(x)) for x in (out[:3000], out[3000:8000], out[8000:])) + '\n', encoding='utf-8')
-    print(len(out), 'words,', (ROOT / 'src/typo/dict.txt').stat().st_size, 'bytes')
+    core, kid = ({w for l in x.split('\n') if not l.startswith('#') for w in l.split()} for x in (ROOT / 'src/typo/kidwords.txt').read_text(encoding='utf-8').split('# topics\n'))
+    kid |= core
+    print('words of kidwords.txt that the lists did not have:', ' '.join(sorted(kid - set(out) - set(extra))))
+    out = sorted((set(out) | set(extra) | kid) - NEVER, key=lambda w: (-word_frequency(w, 'en'), w))
+    first = {w for w in out if w in kid or w in own or any(b in kid and w in ends(b) for b in bases(w))} | set(out[:500])
+    rest = [w for w in out if w not in first]
+    (ROOT / 'src/typo/dict.txt').write_text('\n'.join(' '.join(sorted(x)) for x in (core & set(out), first - core, rest[:3000], rest[3000:8000], rest[8000:])) + '\n', encoding='utf-8')
+    print(len(out), 'words,', len(first), 'of them first,', (ROOT / 'src/typo/dict.txt').stat().st_size, 'bytes')
 
 
 if __name__ == '__main__':

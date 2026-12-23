@@ -1,5 +1,6 @@
 /* Checks whole texts for Typo Hunters (needs think.js; runs in node too).
-   TH.load(dict)           the word list: three lines, the most used words first (src/typo/dict.txt)
+   TH.load(dict, sounds)   the word list: five lines, the words children write first (src/typo/dict.txt), and how they sound (sounds.txt)
+   TH.sounds(word)         its letter teams with their sounds, 'd:D oor:AO+R'
    TH.suggest(word)        the likely right words for a wrong one
    TH.text(text)           free writing -> {issues: [{a, b, sp, kind, fix: [...], msg}], words, sents}
    TH.line(right, wrote)   a dictated sentence, word by word -> {items, ok, good, total} */
@@ -7,9 +8,14 @@
 'use strict';
 const TH = root.TH, esc = TH.esc, uniq = a => [...new Set(a)];
 const set = s => new Set(s.split(/\s+/).filter(Boolean));
-let DICT = new Map(), KEYS = null;
-TH.load = txt => { DICT = new Map(); KEYS = null; txt.split('\n').forEach((l, t) => { let prev = ''; for (const x of l.split(' ')) { if (!x) continue; const m = /^(\d+)(.*)$/.exec(x), w = m ? prev.slice(0, +m[1]) + m[2] : x; DICT.set(w, t); prev = w; } }); };
+let DICT = new Map(), KEYS = null, SND = new Map(), SIGN = {};
+TH.load = (txt, snd) => {
+  DICT = new Map(); KEYS = null; SND = new Map(); const rows = (snd || '').trim().split('\n'); (rows.shift() || '').split(' ').forEach(x => { SIGN[x.slice(-1)] = x.slice(0, -2); });
+  txt.split('\n').forEach((l, t) => { let prev = ''; const ws = []; for (const x of l.split(' ')) { if (!x) continue; const m = /^(\d+)(.*)$/.exec(x), w = m ? prev.slice(0, +m[1]) + m[2] : x; DICT.set(w, t); ws.push(w); prev = w; } if (rows[t]) { const c = rows[t].split(' '); ws.sort().forEach((w, i) => { if (c[i] && c[i] !== '0') SND.set(w, c[i]); }); } });
+};
+TH.sounds = w => { const c = SND.get(w.toLowerCase()); if (!c) return TH.guess(w); let i = 0; return [...c.matchAll(/(\d?)(\D)/g)].map(m => { const n = +(m[1] || 1); i += n; return w.slice(i - n, i) + ':' + SIGN[m[2]]; }).join(' '); };
 TH.known = w => DICT.has(w);
+TH.usual = w => DICT.get(w) < 4;
 TH.size = () => DICT.size;
 
 const CAPS = set(`monday tuesday wednesday thursday friday saturday sunday january february april june july september october november december english arabic arab arabia saudi riyadh jeddah makkah mecca madinah medina abha dammam taif tabuk
@@ -21,7 +27,7 @@ const CONTR = { dont: "don't", cant: "can't", wont: "won't", isnt: "isn't", aren
   im: "I'm", ive: "I've", youre: "you're", theyre: "they're", weve: "we've", youve: "you've", thats: "that's", whats: "what's", heres: "here's", theres: "there's", hes: "he's", shes: "she's", whos: "who's", lets: null };
 const SHORT = set("don't can't won't isn't aren't wasn't weren't didn't doesn't hasn't haven't hadn't couldn't shouldn't wouldn't mustn't needn't i'm i've i'll i'd you're you've you'll you'd he's he'll he'd she's she'll she'd it's it'll we're we've we'll we'd they're they've they'll they'd that's what's who's where's here's there's let's how's when's o'clock");
 const ODD = { goed: 'went', wented: 'went', eated: 'ate', ated: 'ate', runned: 'ran', buyed: 'bought', catched: 'caught', teached: 'taught', thinked: 'thought', bringed: 'brought', brang: 'brought', comed: 'came', writed: 'wrote', finded: 'found', maked: 'made', taked: 'took', tooked: 'took', gived: 'gave', swimmed: 'swam',
-  drinked: 'drank', sleeped: 'slept', breaked: 'broke', falled: 'fell', heared: 'heard', telled: 'told', sayed: 'said', haved: 'had', drawed: 'drew', flied: 'flew', growed: 'grew', knowed: 'knew', throwed: 'threw', winned: 'won', losed: 'lost', leaved: 'left', keeped: 'kept', feeled: 'felt', meeted: 'met', sitted: 'sat', standed: 'stood',
+  drinked: 'drank', sleeped: 'slept', forgeted: 'forgot', choosed: 'chose', builded: 'built', holded: 'held', fighted: 'fought', sended: 'sent', spended: 'spent', sticked: 'stuck', stealed: 'stole', weared: 'wore', waked: 'woke', shaked: 'shook', digged: 'dug', hitted: 'hit', letted: 'let', readed: 'read', shutted: 'shut', lended: 'lent', bited: 'bit', understanded: 'understood', becomed: 'became', begined: 'began', layed: 'laid', payed: 'paid', breaked: 'broke', falled: 'fell', heared: 'heard', telled: 'told', sayed: 'said', haved: 'had', drawed: 'drew', flied: 'flew', growed: 'grew', knowed: 'knew', throwed: 'threw', winned: 'won', losed: 'lost', leaved: 'left', keeped: 'kept', feeled: 'felt', meeted: 'met', sitted: 'sat', standed: 'stood',
   speaked: 'spoke', drived: 'drove', rided: 'rode', hided: 'hid', costed: 'cost', cutted: 'cut', putted: 'put', hurted: 'hurt', childs: 'children', childrens: 'children', mans: 'men', womans: 'women', mens: 'men', womens: 'women', foots: 'feet', tooths: 'teeth', mouses: 'mice', sheeps: 'sheep', fishs: 'fish', peoples: 'people', gooder: 'better', goodest: 'best', badder: 'worse', baddest: 'worst', bestest: 'best', beautifuler: 'more beautiful', wanna: 'want to', gonna: 'going to' };
 const PAST = { go: 'went', eat: 'ate', see: 'saw', come: 'came', take: 'took', make: 'made', give: 'gave', get: 'got', run: 'ran', swim: 'swam', drink: 'drank', write: 'wrote', buy: 'bought', think: 'thought', bring: 'brought', catch: 'caught', teach: 'taught', say: 'said', tell: 'told', find: 'found', have: 'had', do: 'did', sleep: 'slept', fall: 'fell',
   break: 'broke', know: 'knew', fly: 'flew', win: 'won', lose: 'lost', leave: 'left', feel: 'felt', meet: 'met', sit: 'sat', stand: 'stood', speak: 'spoke', drive: 'drove', ride: 'rode', hide: 'hid', wear: 'wore', draw: 'drew', grow: 'grew', throw: 'threw', send: 'sent', spend: 'spent', build: 'built', hear: 'heard', keep: 'kept', begin: 'began', choose: 'chose', forget: 'forgot' };
@@ -41,9 +47,10 @@ const forms = b => {
   const y = /[^aeiou]y$/.test(b), e = /[^aeo]e$/.test(b) || /ue$/.test(b), one = /^[^aeiou]*[aeiou][bdfgklmnprtvz]$/.test(b), st = y ? b.slice(0, -1) + 'i' : e ? b.slice(0, -1) : one ? b + b.slice(-1) : b, ing = y ? b : st;
   return [s3(b), plural(b), st + 'ed', ing + 'ing', st + 'er', st + 'est', st + 'ers', (y ? b.slice(0, -1) + 'i' : /le$/.test(b) ? b.slice(0, -2) + 'l' : b) + 'ly', b + "'s", b + 'ful', b + 'less', (y ? b.slice(0, -1) + 'i' : b) + 'ness'];
 };
-const made = w => { for (let k = 1; k <= 5 && k < w.length - 2; k++) for (const add of ['', 'e', 'y']) { const b = w.slice(0, -k) + add; if (DICT.has(b) && b.length > 2 && (DICT.get(b) < 2 || /(?:ed|ing|s)$/.test(w)) && forms(b).includes(w)) return true; } return false; };
+const made = w => { for (let k = 1; k <= 5 && k < w.length - 2; k++) for (const add of ['', 'e', 'y']) { const b = w.slice(0, -k) + add; if (DICT.has(b) && b.length > 2 && (DICT.get(b) < 4 || /(?:ed|ing|s)$/.test(w)) && forms(b).includes(w)) return true; } return false; };
 /* what children often write -> what they mean */
-const KID = {}; ('laf laugh,laff laugh,fone phone,sed said,sayd said,wuz was,woz was,wut what,wot what,nite night,tung tongue,musheen machine,picher picture,pikcher picture,skool school,scool school,enuf enough,nabor neighbor,naybor neighbor,teh the,hte the,becos because,becuz because,becaus because,cuz because,coz because,frend friend,freind friend,luv love,' +
+const KID = {}; ('abble apple,coler color,culer color,colr color,coulor color,siter sister,skule school,scole school,skole school,schol school,shcool school,haus house,dident didn\'t,didint didn\'t,dosent doesn\'t,doesent doesn\'t,dosnt doesn\'t,isent isn\'t,wasent wasn\'t,wouldent wouldn\'t,woudnt wouldn\'t,woulnt wouldn\'t,couldent couldn\'t,coudnt couldn\'t,cudnt couldn\'t,shouldent shouldn\'t,shoudnt shouldn\'t,hasent hasn\'t,havnt haven\'t,cannt can\'t,carnt can\'t,donot do not,' +
+  'bcoz because,bcos because,bicos because,bicoz because,becoz because,becoze because,mosk mosque,moske mosque,sox socks,oshan ocean,cofe coffee,coffe coffee,cofi coffee,hors horse,cring crying,criing crying,probly probably,probaly probably,ners nurse,nerse nurse,fith fifth,shair chair,thru through,mite might,cood could,shood should,larf laugh,lafe laugh,reely really,siense science,sciense science,rember remember,remeber remember,thanx thanks,thankyou thank you,infront in front,eachother each other,atleast at least,ofcourse of course,aswell as well,icecream ice cream,tumoro tomorrow,tomoro tomorrow,liberry library,libary library,agust August,dey they,dat that,dis this,mudder mother,bruder brother,laf laugh,laff laugh,fone phone,sed said,sayd said,wuz was,woz was,wut what,wot what,nite night,tung tongue,musheen machine,picher picture,pikcher picture,skool school,scool school,enuf enough,nabor neighbor,naybor neighbor,teh the,hte the,becos because,becuz because,becaus because,cuz because,coz because,frend friend,freind friend,luv love,' +
   'gud good,thay they,wen when,wer were,shud should,cud could,wud would,ov of,lite light,rite right,kwik quick,kwiet quiet,ther there,thier their,haf have,alot a lot,allways always,untill until,realy really,rilly really,wierd weird,recieve receive,beleive believe,verry very,evry every,evrybody everybody,evryone everyone,sumthing something,sumtimes sometimes,' +
   'favrit favorite,favorit favorite,funy funny,litle little,littel little,peple people,pepole people,peopel people,tooday today,tomorow tomorrow,tommorow tomorrow,yestrday yesterday,anser answer,hav have,giv give,liv live,wensday Wednesday,wenesday Wednesday,wendsday Wednesday,febuary February,saterday Saturday,thersday Thursday,tusday Tuesday,' +
   'thot thought,bot bought,cot caught,brot brought,dauter daughter,nock knock,nife knife,nee knee,rong wrong,ritten written,restrant restaurant,intresting interesting,diffrent different,difrent different,choclate chocolate,choclet chocolate,vegtable vegetable,famly family,togather together,togeather together,befor before,agen again,agin again,' +
@@ -70,21 +77,36 @@ function dist(a, b, max) {   // letters left out, added, changed or swapped
   }
   return p[m];
 }
+const inside = (x, w) => { let i = 0; for (const c of w) if (c === x[i]) i++; return i === x.length; };          // w is x with letters put in: frnd, friend
+/* the ending of a word he knows, put on the wrong way: storys, wishs, knifes, walkt, jumpd, makeing, giftt */
+const ruled = w => {
+  const b = w.slice(0, -1), last = w.slice(-1), is = x => DICT.has(x) ? x : '';
+  if (last === b.slice(-1) && DICT.has(b) && DICT.get(b) < 2) return b;
+  if (/eing$/.test(w) && DICT.has(w.slice(0, -3))) return is(w.slice(0, -4) + 'ing');
+  if (last === 's' && DICT.has(b)) return is(/[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ies' : /(s|x|z|ch|sh)$/.test(b) ? b + 'es' : /f$/.test(b) ? b.slice(0, -1) + 'ves' : /fe$/.test(b) ? b.slice(0, -2) + 'ves' : /o$/.test(b) ? b + 'es' : '');
+  if (/[dt]/.test(last) && DICT.has(b) && /[^aeiou]$/.test(b)) return is(b + 'ed') || (/^[^aeiou]*[aeiou][bdgmnpt]$/.test(b) ? is(b + b.slice(-1) + 'ed') : '');
+  return '';
+};
+/* two words he wrote as one: infront, icecream */
+const joined = w => { let best = null; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i), b = w.slice(i), ta = DICT.get(a), tb = DICT.get(b); if (ta > 1 || tb > 1 || ta === undefined || tb === undefined || (a.length < 2 && a !== 'a' && a !== 'i') || b.length < 2 || (a.length < 3 && b.length < 3)) continue; const s = ta + tb + (a.length < 3 ? 0.5 : 0) + (b.length < 3 ? 0.5 : 0); if (!best || s < best[0]) best = [s, a + ' ' + b]; } return best ? best[1] : ''; };
 TH.suggest = (word, n = 3) => {
   const w = word.toLowerCase().replace(/'/g, '');
   if (CONTR[w]) return [CONTR[w]];
   if (ODD[w]) return [ODD[w]];
-  const kid = KID[w] && TH.known(w) !== true ? [KID[w]] : [];
-  if (!KEYS) { KEYS = []; for (const [x, t] of DICT) if (x.length > 1 || x === 'a') KEYS.push([x, key(x), t]); for (const x of CAPS) if (!DICT.has(x)) KEYS.push([x, key(x), 1]); }
+  const kid = [KID[w], ruled(w)].filter(x => x && !DICT.has(w));
+  if (!KEYS) { KEYS = []; for (const [x, t] of DICT) if (x.length > 1 || x === 'a') KEYS.push([x, key(x), t]); for (const x of CAPS) if (!DICT.has(x)) KEYS.push([x, key(x), 0]); }
+  // first by letters (the hundred nearest words of the list), then by sound: what he wrote is read as the sounds of each of them
   const k = key(w), max = w.length < 5 ? 2 : w.length < 8 ? 3 : 4, out = [];
   for (const [x, kx, t] of KEYS) {
     if (Math.abs(x.length - w.length) > max || Math.abs(kx.length - k.length) > 2) continue;
     const dk = dist(k, kx, 2); if (dk > 2) continue;
     const lim = dk ? max : max + 2, d = dist(w, x, lim); if (d > lim) continue;
-    const s = d + 1.3 * dk + [0, 0.5, 1.1][t] + (x[0] === w[0] ? 0 : dk ? 0.8 : 0.3) + ([...w].sort().join('') === [...x].sort().join('') ? -0.4 : 0);
-    if (s < max + 2.4) out.push([s, x]);
+    const s = d + 1.3 * dk + [0, 0.1, 0.4, 0.7, 1.1][t] + (x[0] === w[0] ? 0 : dk ? 0.8 : 0.3) + ([...w].sort().join('') === [...x].sort().join('') ? -0.4 : 0);
+    if (s < max + 3) out.push([s, x, t]);
   }
-  return uniq([...kid, ...out.sort((a, b) => a[0] - b[0]).filter((x, i, a) => x[0] <= a[0][0] + 1.6).slice(0, n).map(x => CAPS.has(x[1]) && !BOTH.has(x[1]) ? x[1][0].toUpperCase() + x[1].slice(1) : x[1])]).slice(0, n);
+  out.sort((a, b) => a[0] - b[0]); out.length = Math.min(out.length, 100);
+  for (const o of out) o[0] = Math.min(TH.near(TH.sounds(o[1]), w), 0.45 + dist(w, o[1], 9)) + [0, 0.12, 0.4, 0.75, 1.1][o[2]] + (o[1][0] !== w[0] && !/^(kn|gn|wr|wh|ph|c|k|g|j|s|f|v|b|p|th|t|d|u|o|a|e|i|q)/.test(o[1]) ? 0.3 : 0) - (o[1].length > w.length && o[1][0] === w[0] && o[1].slice(-1) === w.slice(-1) && inside(w, o[1]) ? 0.15 : 0);
+  return uniq([...kid, ...out.sort((a, b) => a[0] - b[0]).filter((x, i, a) => x[0] <= a[0][0] + 1.1).slice(0, n).map(x => CAPS.has(x[1]) && (!BOTH.has(x[1]) || x[1] === 'august') ? x[1][0].toUpperCase() + x[1].slice(1) : x[1])]).slice(0, n);
 };
 
 /* ---------- free writing ---------- */
@@ -164,7 +186,8 @@ TH.text = text => {
     if (ODD[low]) { push(t.a, t.b, 'tailer', 'odd', [like(ODD[low])], ['wanna', 'gonna'].includes(low) ? 'We say it like that, but we write two words.' : 'This word is a rebel. It changes in its own way.'); return; }
     const base = low.replace(/'s$/, ''), ok = DICT.has(low) || made(low) || SHORT.has(low) || CAPS.has(base) || (base !== low && DICT.has(base)) || DICT.has(low.replace(/'$/, ''));
     if (!ok) {
-      const sug = TH.suggest(low);
+      const two = !KID[low] && low.length > 4 ? joined(low) : '', sug = TH.suggest(low);
+      if (two && !(sug.length && TH.near(TH.sounds(sug[0].toLowerCase()), low) < 0.75)) { push(t.a, t.b, 'sticky', 'glue', [first ? Cap(two) : two], 'These are two words, so they need a space.'); return; }
       if (up && (!first || !sug.length)) return;                       // a name nobody told us about
       push(t.a, t.b, '', 'spell', sug.map(s => first || (up && sug.length) ? Cap(s) : s), sug.length ? '' : 'I do not know this word. Is it right?');
       return;

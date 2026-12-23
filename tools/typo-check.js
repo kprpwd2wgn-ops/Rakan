@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const root = path.join(__dirname, '..'), src = f => path.join(root, 'src/typo', f), bad = [], note = (k, m) => bad.push(k + ': ' + m), plain = s => String(s).replace(/<[^>]+>/g, '');
 const store = {}; global.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
 const TH = require(src('js/think.js')); require(src('js/text.js')); const SV = require(src('js/store.js')); globalThis.TH = TH;
-TH.load(fs.readFileSync(src('dict.txt'), 'utf8'));
+TH.load(fs.readFileSync(src('dict.txt'), 'utf8'), fs.readFileSync(src('sounds.txt'), 'utf8'));
 
 /* the content, through the same Python that builds the page */
 const got = JSON.parse(cp.execFileSync('python3', ['-c', `
@@ -38,7 +38,7 @@ const pk = JSON.parse(fs.readFileSync(path.join(root, 'typo-hunters/voices/packs
 if (miss) note('voices', miss.split('\n').slice(0, 5).join(' | '));
 
 /* 120 days with a pretend clock: a boy who gets three of four words right and skips every sixth day */
-let t = Date.UTC(2026, 11, 23, 13); SV.now = () => new Date(t); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let t = Date.UTC(2026, 11, 23, 13); SV.now = () => new Date(t); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, real = Math.random; Math.random = rnd;
 SV.load(JSON.parse(JSON.stringify(book))); const kinds = {}, day1 = SV.mission().map(x => x.k).join(); if (day1 !== 'test,secret,game') note('days', 'the first day is ' + day1);
 SV.place(SV.TEST.flat().slice(0, 12).map((w, i) => [w, i < 7, i < 7 ? w : 'x', 'copycat'])); SV.fill();
 let days = 0, caught = 0, best = 0;
@@ -54,7 +54,7 @@ for (let d = 0; d < 120; d++, t += 864e5) {
   if (!SV.today().end) note('days', `day ${d} does not end`); best = Math.max(best, SV.streak()); SV.newBadges();
 }
 if (SV.next()) note('days', 'after 120 days some signs are still broken: ' + SV.next().id); if (best !== 5) note('days', 'the longest streak is ' + best + ', not 5'); if (Object.keys(SV.d.b).length < 6) note('days', 'only ' + Object.keys(SV.d.b).length + ' bosses'); if (!kinds.master) note('days', 'no master round after the last sign'); if (!Object.values(SV.d.w).some(r => r[0] >= 5)) note('days', 'no word became strong');
-const code = SV.pack(), coins = SV.d.co, size = JSON.stringify(SV.d).length; SV.wipe(); if (!SV.unpack(code) || SV.d.co !== coins) note('store', 'the code for another device does not work'); if (SV.unpack('TYPO1:hello')) note('store', 'a wrong code is taken'); if (size > 4e5) note('store', 'the saved data is ' + size + ' characters');
+Math.random = real; const code = SV.pack(), coins = SV.d.co, size = JSON.stringify(SV.d).length; SV.wipe(); if (!SV.unpack(code) || SV.d.co !== coins) note('store', 'the code for another device does not work'); if (SV.unpack('TYPO1:hello')) note('store', 'a wrong code is taken'); if (size > 4e5) note('store', 'the saved data is ' + size + ' characters');
 
 console.log(`${words.length} words in ${secrets.length} secrets · ${PAIRS.length} mistakes named · ${RIGHT.length} right texts (${marked} marked) · ${WRONG.length} wrong ones · ${shown} wrong spellings for the games · ${got.n} lines, ${Object.keys(pk).length ? 'packs there' : 'NO PACKS'} · ${days} days: ${Object.entries(kinds).map(([k, n]) => k + ' ' + n).join(', ')} (${caught} signs fixed, saved data ${Math.round(size / 1000)} kB)`);
 if (bad.length) { console.log('PROBLEMS (' + bad.length + '):\n  ' + bad.slice(0, 60).join('\n  ')); process.exit(1); } console.log('OK');

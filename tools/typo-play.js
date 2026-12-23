@@ -4,7 +4,9 @@
 // Every line that is spoken is checked to have a recorded clip; the voices themselves are played only by the part "voices".
 // On every new screen the layout is checked too: nothing past the edges, no text cut off inside a button, the main button reachable.
 // usage: node tools/typo-play.js [part ...] [--shots <dir>] [--size 390x780] [--slow]
-//   parts: first days lessons1-4 bosses write window games1-4 voices, the pages at five sizes (pages small tablet wide low) and the
+//   parts: first days lessons1-4 bosses write window games1-4 voices, turn (the iPad is turned all the time), quiet (the three levels
+//   of the voices), sound (after the lock screen, on a slow net), enter (a real keyboard
+//   alone), pencil and device (a lesson written that way), the pages at five sizes (pages small tablet wide low) and the
 //   exercises at four sizes (s360 s820 s1180 s780); all of them when no part is named
 const path = require('path'), fs = require('fs'), http = require('http'), { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..'), args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
@@ -17,9 +19,9 @@ function bot() {
   UI.fast = true; const R = Math.random, vis = e => { if (!e || !e.isConnected || e.disabled) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   // the voices: only looked up, never waited for
   const find = VO.find.bind(VO); VO.play = (k, o = {}) => { if (o.at) { o.at(0, 1); setTimeout(() => o.at(1e9, 1), 1); } return new Promise(r => setTimeout(() => r(k ? 'end' : 'none'), 1)); };
-  // a word from his own text may have no clip (the dictionary has 20,000 words); every word and line of the book must have one
-  const BOOKW = new Set(document.getElementById('book').textContent.match(/[A-Za-z']+/g).map(x => x.toLowerCase())), ours = t => (/^[A-Za-z']+$/.test(t) ? BOOKW.has(t.toLowerCase()) : true) && !(SV.W[t] && SV.W[t].own);
-  VO.say = (who, text, o) => { const k = find(who, text); if (!k && ours(text) && !B.miss.includes(text)) B.miss.push(text); return VO.play(k || 'x', o); };
+  // a word from his own text may have no clip (the dictionary has 20,000 words); every word of the lessons and stories must have one
+  const BOOKW = new Set([...SV.LIST.flatMap(s => s.words.map(w => w.w + ' ' + w.s)), ...SV.book.stories.flatMap(s => s.s)].join(' ').match(/[A-Za-z']+/g).map(x => x.toLowerCase())), ours = t => (/^[A-Za-z']+$/.test(t) ? BOOKW.has(t.toLowerCase()) : true) && !(SV.W[t] && SV.W[t].own);
+  VO.say = (who, text, o) => { B.said = B.said || []; B.said.push(text); const k = find(who, text); if (!k && ours(text) && !B.miss.includes(text)) B.miss.push(text); return VO.play(k || 'x', o); };
   const did = (what, sig) => { B.last = performance.now(); B.n.taps++; if (what) { B.log.push(what); if (B.log.length > 60) B.log.shift(); } return true; };
   const click = (e, what) => { e.click(); return did(what); };
   const key = c => { if (c === '\n') return key2('enter'); const up = /[A-Z]/.test(c), k = c.toLowerCase(), f = x => { const b = $(`#desk .k[data-k="${x === "'" ? "\\'" : x}"]`); if (!b) throw new Error('no key ' + x); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); }; if (up) f('shift'); f(k); };
@@ -85,6 +87,8 @@ function bot() {
       if (e.closest('svg,.scene,.strip,.street,.run,.st-sky,.burst,.gc,.ch,.wr-line,.bee-c,.race,.parks,.inv,.snk-b') || !vis(e)) continue; const r = e.getBoundingClientRect(); if (r.right > W + 1.5 || r.left < -1.5) { if (moving(e)) old = ''; else say(`past the edge (${Math.round(r.left)} to ${Math.round(r.right)} of ${W})`, e); }       // still popping in: look again
       if (/^(BUTTON)$/.test(e.tagName) && !e.classList.contains('zs') && !e.classList.contains('st-s') && e.scrollWidth > e.clientWidth + 2) say('text wider than its button', e);
     }
+    // the pencil's drawing area is as big inside as it is shown
+    const pad = $('.pad canvas'); if (vis(pad) && UI.kbd && UI.kbd.pad) { const r = pad.getBoundingClientRect(), q = UI.kbd.pad; if (Math.abs(r.width - q.W) > 1.5 || Math.abs(r.height - q.H) > 1.5) say(`the drawing area is ${q.W}x${q.H} inside and ${Math.round(r.width)}x${Math.round(r.height)} on the screen`, pad); }
     // the main button can be reached
     for (const s of ['[data-next]', '[data-cover]', '[data-go]', '[data-self]', '#start', '[data-a=mission]']) for (const e of $$('#app ' + s)) { if (!vis(e)) continue; const r = e.getBoundingClientRect(); if (r.bottom > H + 1 || r.top < -1) { let p = e.parentElement, ok = false; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if (/auto|scroll/.test(o) && p.scrollHeight > p.clientHeight + 1) { ok = true; break; } p = p.parentElement; } if (!ok) say('a button out of reach', e); } }
     B.lay.push(...out); return out;
@@ -129,6 +133,42 @@ const bad = [], note = [];
   const free = async (T, code, what, max, quiet) => { await T.ev(c => { window.FIN = 0; APP.push('home'); (0, eval)(c).then(r => { window.FIN = r || 1; }); }, code); const ok = await T.until(() => !!window.FIN, null, what, max, quiet); return ok ? T.ev(() => window.FIN) : null; };
 
   const PARTS = {
+    /* an iPad that is turned again and again while he works and plays */
+    turn: async () => {
+      const T = await open('turn', [820, 1180]); await seed(T, 14); let on = true, n = 0; const spin = (async () => { while (on) { await T.p.waitForTimeout(450); if (on) await T.p.setViewportSize(++n % 2 ? { width: 1180, height: 820 } : { width: 820, height: 1180 }).catch(() => { }); } })();
+      await T.ev(() => { SV.d.set.pad = 'pen'; }); await free(T, `EX.secret({s:'${await T.ev(() => SV.next().id)}',free:true})`, 'a lesson on a turning iPad', 60000); await free(T, 'WR.sent({free:true})', 'sentences on a turning iPad', 40000); await T.ev(() => { SV.d.set.pad = 'keys'; });
+      for (const k of await T.ev(() => SV.GAMES)) await free(T, `GM.play('${k}',{free:true})`, k + ' on a turning iPad', 60000, 12000); on = false; await spin; note.push(`turn: turned ${n} times`);
+      // a Typo half way down keeps its place, and the snake's field stays inside its box
+      await T.p.setViewportSize({ width: 820, height: 1180 }); await T.ev(() => { BOT.lazy = true; APP.push('home'); GM.play('invasion', { free: true }); }); await T.p.click('#st [data-next]'); await T.p.waitForSelector('.inv-t'); await T.p.waitForTimeout(1500); const at = () => T.ev(() => { const f = document.querySelector('.inv').getBoundingClientRect(), r = document.querySelector('.inv-t').getBoundingClientRect(); return (r.top - f.top) / (f.height - 62 - r.height); }), a = await at(); await T.p.setViewportSize({ width: 1180, height: 820 }); await T.p.waitForTimeout(150); const b = await at(); T.ok(Math.abs(a - b) < 0.12, `a Typo jumped from ${a.toFixed(2)} to ${b.toFixed(2)} of its way when the iPad was turned`);
+      await T.p.setViewportSize({ width: 820, height: 1180 }); await T.ev(() => { APP.home(); APP.push('home'); GM.play('snake', { free: true }); }); await T.p.click('#st [data-next]'); await T.p.waitForSelector('.snk canvas'); await T.p.setViewportSize({ width: 1180, height: 820 }); await T.p.waitForTimeout(250); T.ok(await T.ev(() => { const q = document.querySelector('.snk-b').getBoundingClientRect(), r = document.querySelector('.snk canvas').getBoundingClientRect(); return r.bottom <= q.bottom + 1 && r.top >= q.top - 1 && r.right <= q.right + 1; }), 'the field of the snake does not fit when the iPad is turned'); await T.shot('snake'); await T.close();
+    },
+    /* the voices: off, nothing speaks by itself; words, only what he writes */
+    quiet: async () => {
+      const T = await open('quiet'); await seed(T, 10); const id = await T.ev(() => SV.next().id), run = async v => { await T.ev(v => { SV.d.set.voice = v; BOT.said = []; }, v); await free(T, `EX.secret({s:'${id}',free:true})`, 'a lesson, voices ' + v, 60000); for (const k of ['warm', 'master']) await free(T, `EX.${k}()`, k + ', voices ' + v, 40000); for (const k of ['sent', 'own', 'free', 'paper']) await free(T, `WR.${k}({free:true})`, k + ', voices ' + v, 40000); await T.ev(() => { APP.push('home'); WR.story({ free: true }); }); await T.p.waitForTimeout(700); for (const k of ['snake', 'code', 'spy', 'bee', 'race', 'cross', 'detective']) await free(T, `GM.play('${k}',{free:true})`, k + ', voices ' + v, 60000, 12000); return T.ev(() => BOT.said); };
+      const off = await run(0); T.ok(!off.length, 'with the voices off this was said: ' + [...new Set(off)].slice(0, 5).join(' | ')); const few = await run(2), talk = await T.ev(() => [...Object.values(SV.book.ui).map(u => u.t), ...SV.LIST.flatMap(s => s.talk.map(t => t.t)), ...SV.book.prompts.map(p => p.t)]), extra = [...new Set(few)].filter(t => talk.includes(t)); T.ok(few.length > 20, 'with «words» only ' + few.length + ' things were said'); T.ok(!extra.length, 'with «words» this was said too: ' + extra.slice(0, 5).join(' | ')); await T.close();
+    },
+    /* the sound after the lock screen or a call: a clock that stands still never stops a lesson, and the next tap brings the voice back */
+    sound: async () => {
+      const T = await open('sound', SIZE, { bot: false }); await T.p.click('#start'); const say = t => T.ev(async t => { const t0 = performance.now(), r = await VO.say('s', t); return { r, ms: Math.round(performance.now() - t0) }; }, t);
+      const a = await say('cake'); T.ok(a.r === 'end' && a.ms > 250 && a.ms < 4000, 'a word was not played: ' + JSON.stringify(a));
+      await T.ev(async () => { await VO.ctx.suspend(); }); const b = await say('train'); T.ok(b.r === 'end' && b.ms < 4000, 'a suspended sound was not woken: ' + JSON.stringify(b));
+      await T.ev(async () => { const c = VO.ctx; await c.suspend(); c.resume = () => Promise.resolve(); window.OLD = c; }); const c = await say('boat'); T.ok(c.r === 'none' && c.ms < 6500 && await T.ev(() => VO.stuck === true), 'a sound clock that stands still held up the lesson: ' + JSON.stringify(c));
+      await T.p.mouse.click(5, 300); const d = await say('boat'); T.ok(d.r === 'end' && await T.ev(() => VO.ctx !== window.OLD), 'the sound did not come back after a tap: ' + JSON.stringify(d));
+      await T.ev(() => { const real = VO.pack.bind(VO); VO.pack = n => new Promise(r => setTimeout(() => real(n).then(r), 7000)); }); const e = await say('fish'); T.ok(e.r === 'none' && e.ms > 5000 && e.ms < 6800, 'a slow net held up the lesson: ' + JSON.stringify(e)); T.ok(await T.ev(() => !!VO.job), 'the late clip was given up'); await T.p.waitForTimeout(1600); T.ok(await T.ev(() => !!(VO.job && VO.job.s) || !VO.job), 'the late clip did not play'); note.push(`sound: ${JSON.stringify([a, b, c, d, e].map(x => x.r + ' ' + x.ms))}`); await T.close();
+    },
+    /* a real keyboard joined to the iPad: he types the words, and Enter does all the rest */
+    enter: async () => {
+      const T = await open('enter', [1180, 820], { bot: false }); await seed(T, 6); await T.ev(() => { UI.fast = true; APP.push('home'); window.FIN = 0; WR.words({ words: [SV.W.friend, SV.W.cake, SV.W.rabbit].filter(Boolean), free: true }).then(r => { window.FIN = r; }); }); let miss = true, n = 0;
+      for (let i = 0; i < 120 && !await T.ev(() => window.FIN); i++) { const w = await T.ev(() => UI.kbd && !UI.kbd.locked && UI.kbd.el.isConnected ? UI.want : ''); if (w) { const t = miss ? w.slice(0, -1) : w; miss = false; n++; for (let k = 0; k < 14; k++) await T.p.keyboard.press('Backspace'); await T.p.keyboard.type(t); } await T.p.keyboard.press('Enter'); await T.p.waitForTimeout(120); }
+      const r = await T.ev(() => window.FIN); T.ok(r && r.n === 3 && r.ok === 2, 'with a real keyboard alone: ' + JSON.stringify(r)); note.push(`enter: ${n} words typed, ${JSON.stringify(r)}`); await T.close();
+    },
+    /* a lesson and dictated sentences written with a pencil, and with the keyboard of the device */
+    pencil: async () => { const T = await open('pencil', [820, 1180]); await seed(T, 6); await T.ev(() => { SV.d.set.pad = 'pen'; BOT.rate = 0.7; }); await free(T, `EX.secret({s:'${await T.ev(() => SV.next().id)}',free:true})`, 'a lesson with a pencil', 60000); await free(T, 'WR.sent({free:true})', 'sentences with a pencil', 40000); await free(T, 'WR.own({free:true})', 'his sentence with a pencil', 40000); await T.shot('end'); await T.close(); },
+    device: async () => {
+      const T = await open('device'); await seed(T, 6); await T.ev(() => { SV.d.set.pad = 'dev'; BOT.rate = 0.7; }); await free(T, `EX.secret({s:'${await T.ev(() => SV.next().id)}',free:true})`, 'a lesson with the device keyboard', 60000); await free(T, 'WR.sent({free:true})', 'sentences with the device keyboard', 40000);
+      // a wrong word: its wrong letters are shown above the line, and stay there while he repairs it
+      await T.ev(() => { APP.push('home'); WR.words({ words: [SV.W.friend], free: true }); }); await T.p.waitForSelector('.wr:not(.off) .wr-dev'); await T.p.fill('.wr-dev', 'frend'); await T.p.click('[data-go]'); await T.p.waitForSelector('.hint'); T.ok(await T.ev(() => !!document.querySelector('.wr-was') && document.querySelector('.wr-was').textContent) === 'frend', 'the wrong letters are not shown with the device keyboard'); await T.shot('hint'); await T.p.fill('.wr-dev', 'frie'); T.ok(await T.ev(() => !!document.querySelector('.wr-was')), 'the wrong letters went away while he wrote'); await T.p.fill('.wr-dev', 'friend'); await T.p.keyboard.press('Enter'); await T.p.waitForSelector('.good'); await T.close();
+    },
     /* the very first day: the story, a name, the agent test, the first secret, the game; then the page is opened again */
     first: async () => {
       const T = await open('first'); await T.ev(() => { BOT.rate = 0.7; }); await T.p.click('#start'); await T.shot('story');

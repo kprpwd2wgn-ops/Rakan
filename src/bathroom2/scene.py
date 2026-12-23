@@ -132,7 +132,7 @@ def shower():
         if abs(f.normal.y) < .5: f.material_index = 1
     cube('gch', W - 2.2, W, gy - .9, gy + 1.9, 0, g['h'], 'metal', .15); cube('gfl', g['x'], W - 2., gy - .5, gy + 1.5, 0.2, 1.6, 'metal', .15)
     bz = g['h'] - 2.4                                   # قضيب التثبيت من أعلى الزجاج إلى الجدار الأيسر
-    rod('bar', P(0, gy + .5, bz), P(g['x'] + 6, gy + .5, bz), .85, 'metal'); cube('bcl', g['x'] + 1.2, g['x'] + 6.4, gy - 1.3, gy + 2.3, bz - 1.8, bz + 1.8, 'metal', .3)
+    rod('bar', P(.8 if VIEW == 'long' else 0, gy + .5, bz), P(g['x'] + 6, gy + .5, bz), .85, 'metal'); cube('bcl', g['x'] + 1.2, g['x'] + 6.4, gy - 1.3, gy + 2.3, bz - 1.8, bz + 1.8, 'metal', .3)
     LEFT.append(lathe('bfl', [(2.6, 0), (2.6, .8), (1.4, 1.2)], P(0, gy + .5, bz), (1, 0, 0), 'metal'))
     x, k, z = G.HEAD['x'], 6.6, G.MIXER_Z
     for s in (-7.5, 7.5): lathe('ros', [(3.3, 0), (3.3, .5), (2.2, 1.3), (1.5, 1.5), (1.5, k)], P(x + s, 0, z), (0, -1, 0), 'metal')
@@ -244,6 +244,9 @@ def section(name, x0, x1, y0, y1, z0, z1):
 
 
 M['cutface'] = glow('cutface', (.17, .18, .185), 1.)
+if VIEW == 'long':                       # طرف قضيب الزجاج المقطوع بلون القضيب، وإلا عكس الجدار الخفي وظهر نقطة سوداء
+    M['barcap'] = glow('barcap', dict(w=(.50, .52, .53), b=(.42, .24, .085), g=(.055, .055, .057))[PAL], 1.); b_ = P(0, G.GLASS['y'] + .5, G.GLASS['h'] - 2.4)
+    o = rod('barcap', b_ + Vector((.007, 0, 0)), b_ + Vector((.0079, 0, 0)), .87, 'barcap'); o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = False
 R = S.render; R.engine = 'CYCLES'; CY = S.cycles; asp = 1.
 if os.environ.get('THREADS'): R.threads_mode = 'FIXED'; R.threads = int(os.environ['THREADS'])
 if VIEW == 'door':                       # من جهة الباب، وجدار الباب لا تراه الكاميرا
@@ -263,7 +266,8 @@ elif VIEW == 'long':                     # المقطع الطولي: الجدا
 elif VIEW == 'hero':                     # الجدار الأيسر وجدار الباب مقطوعان
     ghost(LEFT + FRONT); hide(CEIL)
     k, d = 5., G.DOOR
-    cube('k1', -T, 0, -T, L + T, -12, k, 'cut'); cube('k2', 0, d['x'], L, L + T, -12, k, 'cut'); cube('k3', d['x'] + d['w'], W + T, L, L + T, -12, k, 'cut'); cube('k4', d['x'], d['x'] + d['w'], L, L + T, -12, 0, 'slab')
+    g = .2                               # أبعد بمليمترين عن وجه الجدار الخفي، وإلا ظهر شريط أسود في المرآة
+    cube('k1', -T, -g, -T, L + T, -12, k, 'cut'); cube('k2', -g, d['x'], L + g, L + T, -12, k, 'cut'); cube('k3', d['x'] + d['w'], W + T, L + g, L + T, -12, k, 'cut'); cube('k4', d['x'], d['x'] + d['w'], L, L + T, -12, 0, 'slab')
     for o in RIGHT + FAR:                # رأس الجدار المقطوع بلون غامق
         if o.name.split('.')[0] not in ('right', 'far'): continue
         o.data.materials.append(M['cut'])

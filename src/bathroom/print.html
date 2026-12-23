@@ -53,6 +53,7 @@ li{list-style:none;padding:3px 0}li b{font-weight:600}
     <li data-m="b"><b>مواسير المغسلة</b> تمتد على الجدار الأيسر من مكان المروش قبل تركيب الجاكوزي.</li>
     <li><b>الجاكوزي</b> يدخل واقفًا على جنبه قبل الكرسي والمغسلة، فتكون فتحة الباب أوسع من ارتفاعه. ثم يُنزَّل داخل الحمام، فلا يزيد الخط المائل من حافته العلوية إلى طرف قاعدته المقابل عن {{tilt}} سم.</li>
     <li><b>الجهاز</b>: باب الخزانة بفتحات تهوية ويُفتح للصيانة، وخطه على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام.</li>
+    <li><b>المرآة المضيئة</b>: من نوع يتحمّل رذاذ الماء (IP44).</li>
     <li><b>الشباك</b>: زجاج مصنفر وقفل أمان.</li></ul></div>
 </section>
 <script>
@@ -64,7 +65,7 @@ drawPlan($('plan'), m, { scale: px / 15, photo: false });
 drawWall($('wallR'), m, 'R', { scale: px / 20 }); if (m === 'b') drawWall($('wallL'), 'b', 'L', { scale: px / 20 });
 drawMini($('now'), 'now', { scale: px / 28 }); drawMini($('then'), m, { scale: px / 28 });
 $('pic').src = `bathroom/hero-${m}.webp`; $('pic').onload = () => drawHero($('dims'), m);
-$('rows').innerHTML = [['الجاكوزي', `طول ${G.tub.l}، عرض ${G.tub.w}، ارتفاع ${G.tub.h}`, 'هذا هو'], ['الجهاز', `في خزانة عمقها ${G.ledge.d} وارتفاعها ${G.ledge.h}`, `طول ${G.device.w}، عمق ${G.device.d}، ارتفاع ${G.device.h}`],
+$('rows').innerHTML = [['الجاكوزي', `طول ${G.tub.l}، عرض ${G.tub.w}، ارتفاع ${G.tub.h}`, 'المقاس المطلوب'], ['الجهاز', `في خزانة عمقها ${G.ledge.d} وارتفاعها ${G.ledge.h}`, `طول ${G.device.w}، عمق ${G.device.d}، ارتفاع ${G.device.h}`],
   ['المغسلة', `عرض ${b.basin.w}، عمق ${b.basin.d}`, `عرض ${b.max[0]}، عمق ${b.max[1]}`], ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${G.wc_max}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, ''], ['الباب', `عرض ${G.door.w}، ارتفاع ${G.door.h}`, '']]
   .map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 }

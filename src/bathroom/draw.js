@@ -53,7 +53,7 @@ function drawPlan(svg, m, o = {}) {
     // أسماء القطع على الجدار بجانب كل قطعة
     + txt(wy, Y(left ? dv.y + dv.w / 2 : 58), left ? 'الجهاز' : 'الجهاز تحت المغسلة', { rot: -90, c: 'w' }) + txt(left ? X(-6) : wy, Y(b.c), 'مغسلة', { rot: -90, c: 'w' })
     + txt(wy, Y(G.shattaf.y), 'شطاف', { rot: -90, c: 'w' }) + txt(wy, Y(c), 'كرسي', { rot: -90, c: 'w' }) + txt(X(G.window.x), Y(-6), 'شباك', { c: 's i' })
-    + txt(X(64), Y(50), 'جاكوزي', { c: 'big' }) + txt(X(64), Y(50) + 24, `${n1(G.tub.l)} × ${n1(G.tub.w)}`, { c: 'n ink' })
+    + txt(X(64), Y(43), 'جاكوزي', { c: 'big' }) + txt(X(64), Y(43) + 24, `${n1(G.tub.l)} × ${n1(G.tub.w)}`, { c: 'n ink' })
     + txt(X(d.x + d.w / 2), Y(L + 6), 'الباب ' + n1(d.w)) + txt(hx, Y(L + 34), 'يفتح', { c: 's' }) + txt(hx, Y(L + 34) + 15, 'للخارج', { c: 's' })
     // المقاسات
     + dim(X(0), 14, X(W), 14, n1(W)) + chain([0, G.tub.w, W].map(x => [X(x), x]), 36, true, { 2: { x: X(W) + 20 } })

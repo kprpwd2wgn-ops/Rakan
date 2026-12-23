@@ -32,7 +32,7 @@ python scene.py hero:a  <مجلد>/hero_a.png 1800 70      # ومثلها hero:b
 python scene.py door:a  <مجلد>/door_a.png 1300 56      # من جهة الباب
 python scene.py plan:a  <مجلد>/plan_a.png 1400 60      # من فوق
 python scene.py tub:a   <مجلد>/tub_a.png   960 48      # من تحت الشباك
-python scene.py pano:a  <مجلد>/pano_a.png 3840 22      # الصورة الدائرية
+python scene.py pano:a  <مجلد>/pano_a.png 3840 16      # الصورة الدائرية
 python anchors.py <مجلد>                               # بعد أي تغيير في المقاسات أو مكان الكاميرا
 python assets.py <مجلد>
 ```

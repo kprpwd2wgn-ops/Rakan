@@ -18,7 +18,7 @@ function setup() {        // أول مرة (أو بعد ضياع السياق) �
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
   let src = img; const m = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  if (img.naturalWidth > m) { src = document.createElement('canvas'); src.width = m; src.height = m / 2; src.getContext('2d').drawImage(img, 0, 0, m, m / 2); }
+  if ((img.naturalWidth || img.width) > m) { src = document.createElement('canvas'); src.width = m; src.height = m / 2; src.getContext('2d').drawImage(img, 0, 0, m, m / 2); }
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
   return true;
 }
@@ -51,15 +51,20 @@ cv.addEventListener('keydown', e => { const d = { ArrowRight: [.12, 0], ArrowLef
 const full = on => { box.classList.toggle('full', on); $('big').textContent = on ? 'إغلاق' : 'تكبير'; document.body.style.overflow = on ? 'hidden' : ''; paint(); };
 $('big').onclick = () => full(!box.classList.contains('full'));
 addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
-const pics = {};
+const pics = {}; let near = false;
+// تُحضر الصورة ملفًا ثم تُفك، فتعمل داخل رابط التشغيل أيضًا
+const load = async u => { try { return await createImageBitmap(await (await fetch(u)).blob()); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
 function look(m) {        // يفتح الصورة الدائرية للنموذج m، وأزرار النظر إلى قطعه
   const q = [['الجاكوزي', 66, 74, 50], ['الشباك', G.window.x, 0, G.window.z - 6], ['المغسلة', ...(m === 'a' ? [138, 121.5, 100] : [0, 172, 112])], ['الكرسي', 122, 180, 62], ['الباب', 45, 218, 112]];
   $('spots').replaceChildren(...q.map(([s, ...p]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => goTo(at(...p)); return b; }));
-  const ok = () => { img = pics[m]; if (m !== model) return; let good; try { good = setup(); } catch (e) { good = false; } if (good) { $('wait').hidden = true; paint(); } else fail(); };
-  const fail = () => { if (m !== model) return; $('wait').hidden = false; $('wait').textContent = 'لم تُفتح الصورة الدائرية هنا. الصورة تحتها تبيّن الحمام من الداخل.'; $('big').hidden = $('spots').hidden = true; };
-  if (pics[m] && pics[m].naturalWidth) return ok();
-  $('wait').hidden = false; pics[m] = new Image(); pics[m].onload = ok; pics[m].onerror = fail; pics[m].src = `bathroom/pano-${m}.jpg`;
+  if (!near) return;
+  const say = t => { $('wait').textContent = t || ''; $('wait').hidden = !t; };
+  say('تُفتح الصورة…');
+  (pics[m] = pics[m] || load(`bathroom/pano-${m}.jpg`)).then(i => { if (m !== model) return; img = i; if (!setup()) throw 0; say(''); $('big').hidden = $('spots').hidden = false; paint(); })
+    .catch(() => { delete pics[m]; if (m !== model) return; say('لم تُفتح الصورة الدائرية هنا. الصورة تحتها تبيّن الحمام من الداخل.'); $('big').hidden = $('spots').hidden = true; });
 }
+// لا تُطلب الصورة إلا حين يقترب القارئ من مكانها
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { near = true; o.disconnect(); look(model); } }, { rootMargin: '900px' }).observe(box);
 new ResizeObserver(again).observe(cv);
 cv.addEventListener('webglcontextlost', e => e.preventDefault());
 cv.addEventListener('webglcontextrestored', () => { U = null; if (img) { setup(); paint(); } });

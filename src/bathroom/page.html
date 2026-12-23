@@ -87,7 +87,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 .inside{display:grid;gap:22px;margin-top:20px}
 .view{position:relative;border-radius:14px;overflow:hidden;background:#DDE3E4;height:min(70vh,560px);touch-action:pan-y;cursor:grab}
 .view canvas{width:100%;height:100%}
-.view .wait{position:absolute;inset:0;display:grid;place-items:center;color:#0C3B42;font-weight:500;padding:20px;text-align:center}
+.view .wait{position:absolute;inset:0;background:#DDE3E4E0;display:grid;place-items:center;color:#0C3B42;font-weight:500;padding:20px;text-align:center}
 .view .big{position:absolute;inset-inline-end:12px;bottom:12px}
 .view.full{position:fixed;inset:0;height:100%;margin:0;border-radius:0;z-index:20;touch-action:none}
 .spots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -210,7 +210,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
   <table>
     <thead><tr><th scope="col">القطعة</th><th scope="col">في التصميم (سم)</th><th scope="col">أكبر ما يدخل</th></tr></thead>
     <tbody>
-      <tr><th scope="row">الجاكوزي</th><td>طول {{tub.l}}، عرض {{tub.w}}، ارتفاع {{tub.h}}</td><td>هذا هو</td></tr>
+      <tr><th scope="row">الجاكوزي</th><td>طول {{tub.l}}، عرض {{tub.w}}، ارتفاع {{tub.h}}</td><td>المقاس المطلوب</td></tr>
       <tr><th scope="row">الجهاز</th><td>في خزانة عمقها {{ledge.d}} وارتفاعها {{ledge.h}}</td><td>طول {{device.w}}، عمق {{device.d}}، ارتفاع {{device.h}}</td></tr>
       <tr data-m="a"><th scope="row">المغسلة</th><td>عرض {{models.a.basin.w}}، عمق {{models.a.basin.d}}</td><td>عرض {{models.a.max.0}}، عمق {{models.a.max.1}}</td></tr>
       <tr data-m="b"><th scope="row">المغسلة</th><td>عرض {{models.b.basin.w}}، عمق {{models.b.basin.d}}</td><td>عرض {{models.b.max.0}}، عمق {{models.b.max.1}}</td></tr>
@@ -239,13 +239,13 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     </div>
   </div>
   <ul class="check">
-    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم فقط.</li>
+    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم، أقل من عرضه.</li>
     <li><b>صرف الكرسي ينتقل حوالي متر</b>هذا أهم عمل في السباكة. يؤكد السباك إمكانه قبل شراء الجاكوزي.</li>
     <li data-m="b"><b>مواسير المغسلة قبل الجاكوزي</b>تمتد على الجدار الأيسر من مكان المروش، ويخفيها الجاكوزي بعد تركيبه.</li>
     <li><b>الشباك</b>زجاجه مصنفر حتى لا يُرى من في الجاكوزي، وعليه قفل أمان لأن الطفل يصل إليه إذا وقف على حافة الجاكوزي. وفتحه بعد الاستحمام يخرج البخار.</li>
     <li><b>قياس الجهاز</b>أكبر مكان له {{device.w}} في {{device.d}} سم، وارتفاعه {{device.h}}. باب خزانته بفتحات تهوية، ويُفتح للصيانة.</li>
-    <li><b>الكهرباء</b>لا مقابس كهرباء داخل الحمام. خط الجهاز يركّبه كهربائي على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام.</li>
-    <li><b>البلاط</b>إذا رُكّب بلاط جديد فوق القديم ينقص العرض 2 إلى 3 سم، ويبقى الجاكوزي يدخل لأن الزيادة الآن {{gap}} سم.</li>
+    <li><b>الكهرباء</b>لا مقابس كهرباء داخل الحمام. خط الجهاز يركّبه كهربائي على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام. والمرآة المضيئة من نوع يتحمّل رذاذ الماء (IP44).</li>
+    <li><b>البلاط</b>إذا رُكّب بلاط جديد فوق القديم ينقص العرض 2 إلى 3 سم. يبقى للجاكوزي مكان لأن الزيادة الآن {{gap}} سم، لكن الخط المائل المسموح ينقص بالقدر نفسه.</li>
   </ul>
 </section>
 

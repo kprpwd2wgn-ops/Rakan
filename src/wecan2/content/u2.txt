@@ -1,0 +1,448 @@
+# Unit 2 · Life's Ups and Downs · Student's Book pages 10-17, Phonics Practice 52-53, Workbook 79-86
+@unit 2 | Life's Ups and Downs | أَيَّامٌ حُلْوَةٌ وَأَيَّامٌ صَعْبَةٌ | 🎢 | #0f9d8a
+
+@lesson talk | Good things and bad things | أَشْيَاءُ جَمِيلَةٌ وَأَشْيَاءُ صَعْبَةٌ | 10-11 | 79-80 | 🏆
+> الْعُنْوَانُ ‹Ups and Downs› يُشْبِهُ الْأُرْجُوحَةَ: مَرَّةً تَصْعَدُ بِكَ، وَمَرَّةً تَنْزِلُ. هَكَذَا هِيَ أَيَّامُنَا!
+s What good things happened to you last year? | مَا الْأَشْيَاءُ الْجَمِيلَةُ الَّتِي حَدَثَتْ لَكَ السَّنَةَ الْمَاضِيَةَ؟
+w happened | حَدَثَ | ✨
+w last year | السَّنَةُ الْمَاضِيَةُ | 📅
+t Good Things | أَشْيَاءُ جَمِيلَةٌ
+w won | فَازَ | 🏆 | صَوْتُهَا مِثْلُ الرَّقْمِ ‹one› تَمَامًا. تَذَكَّرْ: مَنْ فَازَ فَهُوَ رَقْمُ وَاحِدٍ!
+w table tennis | تِنِسُ الطَّاوِلَةِ | 🏓
+s I won a table tennis game 21 to 3. | فُزْتُ فِي مُبَارَاةِ تِنِسِ الطَّاوِلَةِ، وَاحِدٌ وَعِشْرُونَ إِلَى ثَلَاثَةٍ.
+w race | سِبَاقٌ | 🏃
+w first place | الْمَرْكَزُ الْأَوَّلُ | 🥇
+s I got first place in a race. | حَصَلْتُ عَلَى الْمَرْكَزِ الْأَوَّلِ فِي سِبَاقٍ.
+w team captain | قَائِدُ الْفَرِيقِ | 🧢
+s I was team captain. | كُنْتُ قَائِدَ الْفَرِيقِ.
+w rocket | صَارُوخٌ | 🚀
+s I made a rocket. | صَنَعْتُ صَارُوخًا.
+w rainbow | قَوْسُ قُزَحَ | 🌈 | كَلِمَتَانِ الْتَصَقَتَا: الْأُولَى ‹rain› مَعْنَاهَا مَطَرٌ، وَالثَّانِيَةُ ‹bow› مَعْنَاهَا قَوْسٌ.
+s I saw a rainbow. | رَأَيْتُ قَوْسَ قُزَحَ.
+qp rainbow | rocket, race
+qp first place | table tennis, team captain
+qm won | كَسَرَ; رَأَى
+qg I [saw] a rainbow. | see, seed
+t Bad Things | أَشْيَاءُ صَعْبَةٌ
+s What bad things happened to you last year? | مَا الْأَشْيَاءُ الصَّعْبَةُ الَّتِي حَدَثَتْ لَكَ السَّنَةَ الْمَاضِيَةَ؟
+w lost | خَسِرَ | 😞
+s We lost a football game 8 to 0. | خَسِرْنَا مُبَارَاةَ كُرَةِ الْقَدَمِ ثَمَانِيَةً إِلَى صِفْرٍ.
+w caught a cold | أُصِيبَ بِالزُّكَامِ | 🤧 | الْإِنْجِلِيزُ يَقُولُونَ: أَمْسَكَ زُكَامًا، كَأَنَّ الزُّكَامَ كُرَةٌ أَمْسَكَ بِهَا!
+s I caught a cold. | أُصِبْتُ بِالزُّكَامِ.
+w operation | عَمَلِيَّةٌ جِرَاحِيَّةٌ | 🏥
+s My dad had an operation. | أُجْرِيَتْ لِأَبِي عَمَلِيَّةٌ جِرَاحِيَّةٌ.
+w broke | كَسَرَ | 🩹
+w leg | سَاقٌ | 🦵
+s I broke my leg. | اِنْكَسَرَتْ سَاقِي.
+w elevator | مِصْعَدٌ | 🛗
+w stuck | عَالِقٌ | 😬 | أَيْ: لَا يَسْتَطِيعُ أَنْ يَخْرُجَ أَوْ يَتَحَرَّكَ.
+s We were stuck in an elevator. | كُنَّا عَالِقِينَ فِي مِصْعَدٍ.
+qp elevator | rocket, operation
+qp caught a cold | broke, won
+qg I [broke] my leg. | breaked, break
+qg We [lost] a football game 8 to 0. | losed, lose
+qo I caught a cold.
+t How nice! | مَاذَا تَقُولُ لِصَاحِبِ الْخَبَرِ؟
+> الْخَبَرُ الْجَمِيلُ نُهَنِّئُ صَاحِبَهُ، وَالْخَبَرُ الصَّعْبُ نُوَاسِي صَاحِبَهُ.
+tab تَعْلِيقَاتٌ سَرِيعَةٌ
+r Congratulations! | مَبْرُوكٌ!
+r So did I. | وَأَنَا أَيْضًا.
+r How nice! | مَا أَجْمَلَ هَذَا!
+r Sorry about that. | آسِفٌ لِسَمَاعِ ذَلِكَ.
+r How scary! | يَا لَهُ مِنْ شَيْءٍ مُخِيفٍ!
+r How strange! | يَا لَهُ مِنْ شَيْءٍ غَرِيبٍ!
+end
+w Congratulations! | مَبْرُوكٌ | 🎉 | كَلِمَةٌ طَوِيلَةٌ مِنْ خَمْسَةِ مَقَاطِعَ. قُلْهَا وَأَنْتَ تُصَفِّقُ مَعَ كُلِّ مَقْطَعٍ!
+w strange | غَرِيبٌ | 👽
+s [A] What happened to you yesterday? | مَاذَا حَدَثَ لَكَ أَمْسِ؟
+s [B] I won a table tennis game 21 to 3. | فُزْتُ فِي مُبَارَاةِ تِنِسِ الطَّاوِلَةِ.
+s [A] Congratulations! | مَبْرُوكٌ!
+tab مَتَى حَدَثَ هَذَا؟
+r yesterday | أَمْسِ
+r last week | الْأُسْبُوعَ الْمَاضِيَ
+r last month | الشَّهْرَ الْمَاضِيَ
+r last year | السَّنَةَ الْمَاضِيَةَ
+end
+qa I got first place in a race. | Congratulations! | Sorry about that. | How scary!
+qa I broke my leg. | Sorry about that. | Congratulations! | How nice!
+qa We were stuck in an elevator. | How scary! | How nice! | Congratulations!
+you I got first place in a race. | Congratulations! | حَصَلْتُ عَلَى الْمَرْكَزِ الْأَوَّلِ فِي سِبَاقٍ. | Congratulations! / How nice! / So did I. / That's great/fantastic!
+you My dad had an operation. | Sorry about that. | أُجْرِيَتْ لِأَبِي عَمَلِيَّةٌ جِرَاحِيَّةٌ. | (I'm) Sorry about that.
+you What happened to you last week? | I won a game. | مَاذَا حَدَثَ لَكَ الْأُسْبُوعَ الْمَاضِيَ؟ | I ____. / We ____.
+t More good things | أَخْبَارٌ جَمِيلَةٌ أُخْرَى
+s I saw a beautiful shooting star. | رَأَيْتُ شِهَابًا جَمِيلًا. | الشِّهَابُ هُوَ النَّجْمُ الَّذِي يَمُرُّ فِي السَّمَاءِ بِسُرْعَةٍ.
+s I saw a UFO. | رَأَيْتُ طَبَقًا طَائِرًا. | الْحُرُوفُ ‹#UFO› تَعْنِي: جِسْمًا طَائِرًا لَا يَعْرِفُ أَحَدٌ مَا هُوَ.
+s I saw some balloons in the sky. | رَأَيْتُ بَعْضَ الْبَالُونَاتِ فِي السَّمَاءِ.
+s I saw a hang glider. | رَأَيْتُ طَائِرَةً شِرَاعِيَّةً.
+s I saw a big bird. | رَأَيْتُ طَائِرًا كَبِيرًا.
+s I tried cooking for the first time. | جَرَّبْتُ الطَّبْخَ لِأَوَّلِ مَرَّةٍ.
+s I tried snowboarding. | جَرَّبْتُ التَّزَلُّجَ عَلَى اللَّوْحِ.
+s I tried volleyball. | جَرَّبْتُ الْكُرَةَ الطَّائِرَةَ.
+s I went to an art gallery. | ذَهَبْتُ إِلَى مَعْرِضٍ لِلرُّسُومَاتِ.
+s I went to a big festival. | ذَهَبْتُ إِلَى مِهْرَجَانٍ كَبِيرٍ.
+s I went to Australia. | ذَهَبْتُ إِلَى أُسْتُرَالْيَا.
+w balloons | بَالُونَاتٌ | 🎈
+w sky | سَمَاءٌ | 🌤️
+w shooting star | شِهَابٌ | 🌠
+w art gallery | مَعْرِضُ رُسُومَاتٍ | 🖼️
+w Australia | أُسْتُرَالْيَا | 🦘
+t More bad things | أَخْبَارٌ صَعْبَةٌ أُخْرَى
+s We lost a basketball game 20 to 8. | خَسِرْنَا مُبَارَاةَ كُرَةِ السَّلَّةِ عِشْرِينَ إِلَى ثَمَانِيَةٍ.
+s We were stuck in a train. | كُنَّا عَالِقِينَ فِي قِطَارٍ.
+s I broke my arm. | اِنْكَسَرَتْ ذِرَاعِي.
+s I broke my finger. | اِنْكَسَرَ إِصْبَعِي.
+s I had a bad cold. | كَانَ عِنْدِي زُكَامٌ شَدِيدٌ.
+s I had a fight. | حَدَثَ بَيْنِي وَبَيْنَ أَحَدِهِمْ شِجَارٌ. | إِذَا تَشَاجَرْتَ مَعَ أَحَدٍ، فَاعْتَذِرْ لَهُ وَعُودَا صَدِيقَيْنِ.
+s I lost a race. | خَسِرْتُ سِبَاقًا.
+s I lost a computer game. | خَسِرْتُ لُعْبَةً عَلَى الْحَاسُوبِ.
+w arm | ذِرَاعٌ | 💪
+w finger | إِصْبَعٌ | ☝️
+qp balloons | shooting star, art gallery
+qg I [went] to an art gallery. | go, goed
+qm finger | ذِرَاعٌ; سَاقٌ
+t Today and yesterday | الْيَوْمَ وَأَمْسِ
+s It's May 17th today. | الْيَوْمُ هُوَ السَّابِعَ عَشَرَ مِنْ شَهْرِ مَايُو.
+s Yesterday was May 16th. | أَمْسِ كَانَ السَّادِسَ عَشَرَ مِنْ شَهْرِ مَايُو. | لِأَمْسِ نَقُولُ ‹was›، لِأَنَّهُ مَضَى.
+s It's July this month. | نَحْنُ فِي شَهْرِ يُولْيُو.
+s Last month was June. | الشَّهْرُ الْمَاضِي كَانَ يُونْيُو.
+s It's 2023 this year. | نَحْنُ فِي سَنَةِ أَلْفَيْنِ وَثَلَاثٍ وَعِشْرِينَ.
+s Last year was 2022. | السَّنَةُ الْمَاضِيَةُ كَانَتْ أَلْفَيْنِ وَاثْنَتَيْنِ وَعِشْرِينَ.
+qg Last month [was] June. | is, are
+
+@lesson grammar | Past Tense Irregular Verbs | أَفْعَالٌ تُغَيِّرُ شَكْلَهَا | 12-13 | 81-82 | 🦎
+> بَعْضُ الْأَفْعَالِ لَا تُحِبُّ ‹#ed› أَبَدًا! إِنَّهَا مِثْلُ الْحِرْبَاءِ: تُغَيِّرُ شَكْلَهَا فِي الْمَاضِي.
+> وَلِأَنَّهُ لَا قَاعِدَةَ لَهَا، نَحْفَظُهَا أَزْوَاجًا: الْفِعْلُ، وَمَعَهُ أَخُوهُ الْمَاضِي.
+tab كُلُّ فِعْلٍ وَمَعَهُ مَاضِيهِ
+r win, won | يَفُوزُ، فَازَ
+r lose, lost | يَخْسَرُ، خَسِرَ
+r get, got | يَحْصُلُ عَلَى، حَصَلَ عَلَى
+r make, made | يَصْنَعُ، صَنَعَ
+r see, saw | يَرَى، رَأَى
+r catch, caught | يُمْسِكُ، أَمْسَكَ
+r have, had | عِنْدَهُ، كَانَ عِنْدَهُ
+r break, broke | يَكْسِرُ، كَسَرَ
+r is, was | يَكُونُ، كَانَ
+r are, were | يَكُونُونَ، كَانُوا
+end
+> خُدْعَةٌ لِلْحِفْظِ: ‹get› وَ‹lose› وَ‹break› تُحِبُّ حَرْفَ ‹#o› فِي الْمَاضِي: ‹got›، ‹lost›، ‹broke›.
+> وَالْفِعْلُ الْمَاضِي هُنَا أَيْضًا لَا يَتَغَيَّرُ مَعَ الضَّمَائِرِ، مَا عَدَا ‹was› وَأُخْتَهَا ‹were›.
+tab الْفِعْلُ ‹won› مَعَ الْجَمِيعِ
+r I won | أَنَا فُزْتُ
+r You won | أَنْتَ فُزْتَ
+r He won | هُوَ فَازَ
+r She won | هِيَ فَازَتْ
+r We won | نَحْنُ فُزْنَا
+r They won | هُمْ فَازُوا
+end
+qg I [won] a race. | win, winned
+qg She [made] a rocket. | make, maked
+qg He [caught] a cold. | catch, catched
+t was and were | كَانَ، وَكَانُوا
+> مَعَ شَخْصٍ وَاحِدٍ نَقُولُ ‹was›، وَمَعَ الْجَمَاعَةِ نَقُولُ ‹were›. وَمَعَ ‹you› نَقُولُ ‹were› دَائِمًا.
+s I was sick. | كُنْتُ مَرِيضًا.
+s We were happy. | كُنَّا سُعَدَاءَ.
+s They were stuck. | كَانُوا عَالِقِينَ.
+qg We [were] happy. | was, is
+qg I [was] sick. | were, are
+chant Past Tense Irregular Verb Chunks | قَصِيدَةُ: الْأَفْعَالُ الَّتِي تَتَغَيَّرُ
+l Lost, lost, I lost a tennis match. | خَسِرْتُ مُبَارَاةَ تِنِسٍ.
+l Won, won, we won a football game. | فُزْنَا فِي مُبَارَاةِ كُرَةِ قَدَمٍ.
+l Got, got, I got 200 points in a computer game. | حَصَلْتُ عَلَى مِئَتَيْ نُقْطَةٍ فِي لُعْبَةِ حَاسُوبٍ.
+l Was, was, I was sick. | كُنْتُ مَرِيضًا.
+l Made, made, I made a tree house. | صَنَعْتُ بَيْتًا فَوْقَ الشَّجَرَةِ.
+l Saw, saw, I saw a rainbow. | رَأَيْتُ قَوْسَ قُزَحَ.
+l Caught, caught, I caught a big fish. | اِصْطَدْتُ سَمَكَةً كَبِيرَةً.
+l Had, had, we had a cake. | كَانَتْ عِنْدَنَا كَعْكَةٌ.
+l Broke, broke, I broke my glasses. | كَسَرْتُ نَظَّارَتِي.
+l Were, were, we were happy. | كُنَّا سُعَدَاءَ.
+end
+w tennis match | مُبَارَاةُ تِنِسٍ | 🎾
+w points | نِقَاطٌ | 💯
+w tree house | بَيْتٌ فَوْقَ الشَّجَرَةِ | svg:treehouse
+w glasses | نَظَّارَةٌ | 👓
+qp tree house | glasses, tennis match
+qg I [caught] a big fish. | catch, caughted
+qg We [had] a cake. | has, have
+t How did you feel? | كَيْفَ كَانَ شُعُورُكَ؟
+w happy | سَعِيدٌ | 😀
+w sad | حَزِينٌ | 😢
+w scared | خَائِفٌ | 😨
+w worried | قَلِقٌ | 😟
+w excited | مُتَحَمِّسٌ | 🤩
+s I won a basketball game 6 to 0. I was happy. | فُزْتُ فِي مُبَارَاةِ كُرَةِ السَّلَّةِ. كُنْتُ سَعِيدًا.
+s I was team leader. I was excited. | كُنْتُ قَائِدَ الْفَرِيقِ. كُنْتُ مُتَحَمِّسًا.
+s We lost a tennis match 3 to 0. I was sad. | خَسِرْنَا مُبَارَاةَ التِّنِسِ. كُنْتُ حَزِينًا.
+s My uncle had an operation. I was worried. | أُجْرِيَتْ لِعَمِّي عَمَلِيَّةٌ. كُنْتُ قَلِقًا.
+s We were stuck in an elevator. I was scared. | كُنَّا عَالِقِينَ فِي مِصْعَدٍ. كُنْتُ خَائِفًا.
+act I was scared. | اِصْنَعْ وَجْهًا خَائِفًا! | 😨
+act I was excited. | اِقْفِزْ مِنَ الْحَمَاسِ! | 🤩
+qp worried | happy, excited
+qm scared | سَعِيدٌ; مُتَحَمِّسٌ
+qa We were stuck in an elevator. | I was scared. | I was happy. | I am a game.
+you You won a game. How did you feel? | I was happy. | فُزْتَ فِي مُبَارَاةٍ. كَيْفَ كَانَ شُعُورُكَ؟ | I was (very) happy/excited.
+t The verb game | مَنْ فَعَلَ مَاذَا؟
+s I won a game. | فُزْتُ فِي مُبَارَاةٍ.
+s I lost my keys. | أَضَعْتُ مَفَاتِيحِي. | الْفِعْلُ ‹lost› لَهُ مَعْنَيَانِ: خَسِرَ، وَأَضَاعَ.
+s My brother got a trophy. | حَصَلَ أَخِي عَلَى كَأْسِ الْفَوْزِ.
+s My sister saw a UFO. | رَأَتْ أُخْتِي طَبَقًا طَائِرًا.
+s Mom caught a cold. | أُصِيبَتْ أُمِّي بِالزُّكَامِ.
+s Dad broke a window. | كَسَرَ أَبِي نَافِذَةً.
+s Grandpa made a rocket. | صَنَعَ جَدِّي صَارُوخًا.
+w trophy | كَأْسُ الْفَوْزِ | 🏆
+w keys | مَفَاتِيحُ | 🔑
+w window | نَافِذَةٌ | 🪟
+w grandpa | جَدٌّ | 👴
+s I want to win! I'm so close. | أُرِيدُ أَنْ أَفُوزَ! أَنَا قَرِيبٌ جِدًّا مِنَ الْفَوْزِ.
+s A rainbow has seven colors. | لِقَوْسِ قُزَحَ سَبْعَةُ أَلْوَانٍ.
+s A fish has no legs. | لَيْسَ لِلسَّمَكَةِ أَرْجُلٌ.
+s A house has some windows. | لِلْبَيْتِ بَعْضُ النَّوَافِذِ.
+qg My brother [got] a trophy. | get, getted
+qg Dad [broke] a window. | break, breaked
+qt A rainbow has seven colors. | T | أَحْمَرُ وَبُرْتُقَالِيٌّ وَأَصْفَرُ وَأَخْضَرُ وَأَزْرَقُ وَنِيلِيٌّ وَبَنَفْسَجِيٌّ.
+qt A fish has two legs. | F | السَّمَكَةُ لَهَا زَعَانِفُ، وَلَيْسَ لَهَا أَرْجُلٌ.
+qo I got 200 points in a computer game.
+qk saw
+qk made
+qk broke
+
+@lesson rhythm | My Brother Khaled | قِصَّةُ أَخِي خَالِدٍ الْجَائِعِ | 14-15 | 83-84 | 🍽️
+w cupboard | خِزَانَةُ الْمَطْبَخِ | svg:cupboard | حَرْفُ ‹#p› فِيهَا سَاكِتٌ! نَكْتُبُهُ وَلَا نَقُولُهُ.
+w bare | فَارِغٌ | svg:bare | صَوْتُهَا مِثْلُ كَلِمَةِ ‹bear› الَّتِي تَعْنِي الدُّبَّ. تَخَيَّلْ دُبًّا أَكَلَ كُلَّ شَيْءٍ، فَصَارَتِ الْخِزَانَةُ فَارِغَةً!
+w the grocer's | دُكَّانُ الْبَقَّالِ | 🏪
+w empty | فَارِغٌ | 🕳️
+w brown bag | كِيسٌ بُنِّيٌّ | 🛍️
+chant My Brother Khaled | قَصِيدَةُ: أَخِي خَالِدٌ
+l My brother Khaled | أَخِي خَالِدٌ
+l Went to the cupboard, | ذَهَبَ إِلَى الْخِزَانَةِ،
+l To find something to eat. | لِيَجِدَ شَيْئًا يَأْكُلُهُ.
+l But when he got there, | لَكِنْ حِينَ وَصَلَ إِلَيْهَا،
+l The cupboard was bare, | كَانَتِ الْخِزَانَةُ فَارِغَةً،
+l And so he had nothing to eat. | فَلَمْ يَجِدْ شَيْئًا يَأْكُلُهُ.
+l He went to the grocer's, | ذَهَبَ إِلَى الْبَقَّالِ،
+l To buy some fruit and milk. | لِيَشْتَرِيَ بَعْضَ الْفَاكِهَةِ وَالْحَلِيبِ.
+l But when he came back, | لَكِنْ حِينَ عَادَ،
+l He was holding | كَانَ يَحْمِلُ
+l an empty brown bag! | كِيسًا بُنِّيًّا فَارِغًا!
+l Poor Khaled! | مِسْكِينٌ خَالِدٌ!
+end
+w something | شَيْءٌ مَا | 🎁
+w nothing | لَا شَيْءَ | 0️⃣
+w holding | يَحْمِلُ بِيَدِهِ | 🤲
+w poor | مِسْكِينٌ | 🥺
+s Khaled wasn't happy. | خَالِدٌ لَمْ يَكُنْ سَعِيدًا.
+s He didn't get any food. | لَمْ يَحْصُلْ عَلَى أَيِّ طَعَامٍ.
+s There was nothing in the cupboard. | لَمْ يَكُنْ فِي الْخِزَانَةِ شَيْءٌ.
+qa What was in the cupboard? | Nothing. | Fruit and milk. | A brown bag.
+qa What was Khaled holding? | An empty brown bag. | Some fruit and milk. | A cupboard.
+qg The cupboard was [bare]. | bear, bag
+qg He went to the [grocer's]. | cupboard, bag
+act Poor Khaled! | اِفْتَحْ خِزَانَةً خَيَالِيَّةً، ثُمَّ انْظُرْ حَزِينًا! | 😢
+t Now it happens today | نَحْكِيهَا كَأَنَّهَا الْآنَ
+> الْقِصَّةُ فِي الْكِتَابِ عَنِ الْمَاضِي. وَلِنَحْكِيَهَا كَأَنَّهَا تَحْدُثُ الْآنَ، نُرْجِعُ كُلَّ فِعْلٍ إِلَى أَصْلِهِ.
+tab مِنَ الْمَاضِي إِلَى الْآنَ
+r went, goes | ذَهَبَ، يَذْهَبُ
+r got, gets | وَصَلَ، يَصِلُ
+r was, is | كَانَ، يَكُونُ
+r had, has | كَانَ عِنْدَهُ، عِنْدَهُ
+r came, comes | جَاءَ، يَجِيءُ
+end
+s My brother Khaled goes to the cupboard. | أَخِي خَالِدٌ يَذْهَبُ إِلَى الْخِزَانَةِ.
+s The cupboard is bare. | الْخِزَانَةُ فَارِغَةٌ.
+s He comes back with an empty bag. | يَعُودُ وَمَعَهُ كِيسٌ فَارِغٌ.
+qg Every day he [goes] to the grocer's. | went, go
+qg Yesterday he [went] to the grocer's. | goes, go
+t What did they cook? | مَاذَا طَبَخُوا؟
+> عِنْدَنَا شَيْءٌ، وَيَنْقُصُنَا شَيْءٌ آخَرُ. نَقُولُ ‹some› لِلْمَوْجُودِ، وَنَقُولُ ‹any› لِلنَّاقِصِ.
+s We had some chicken, but we didn't have any cheese. | كَانَ عِنْدَنَا دَجَاجٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا جُبْنٌ.
+s We had some meat, but we didn't have any butter. | كَانَ عِنْدَنَا لَحْمٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا زُبْدَةٌ.
+s We had some tomatoes, but we didn't have any macaroni. | كَانَ عِنْدَنَا طَمَاطِمُ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا مَعْكَرُونَةٌ.
+s We had some salad, but we didn't have any bread. | كَانَتْ عِنْدَنَا سَلَطَةٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا خُبْزٌ.
+s We had some onions, but we didn't have any potatoes. | كَانَ عِنْدَنَا بَصَلٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا بَطَاطِسُ.
+s We had some carrots, but we didn't have any apples. | كَانَ عِنْدَنَا جَزَرٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا تُفَّاحٌ.
+s We had some rice, but we didn't have any eggs. | كَانَ عِنْدَنَا أَرُزٌّ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا بَيْضٌ.
+s We had some flour, but we didn't have any oil. | كَانَ عِنْدَنَا طَحِينٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا زَيْتٌ.
+s We had some milk, but we didn't have any ketchup. | كَانَ عِنْدَنَا حَلِيبٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا كَاتْشَبْ.
+s We had some juice, but we didn't have any mustard. | كَانَ عِنْدَنَا عَصِيرٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا خَرْدَلٌ.
+w chicken | دَجَاجٌ | 🍗
+w butter | زُبْدَةٌ | 🧈
+w macaroni | مَعْكَرُونَةٌ | 🍝
+w salad | سَلَطَةٌ | 🥗
+w onions | بَصَلٌ | 🧅
+w potatoes | بَطَاطِسُ | 🥔
+w carrots | جَزَرٌ | 🥕
+w rice | أَرُزٌّ | 🍚
+w mustard | خَرْدَلٌ | 🌭
+w ketchup | كَاتْشَبْ | 🍅
+qp chicken | butter, onions
+qp potatoes | carrots, rice
+qg We had some rice, but we didn't have [any] eggs. | some, many
+qo We didn't have any bread.
+s We had some chicken and rice, so we cooked kabsa. | كَانَ عِنْدَنَا دَجَاجٌ وَأَرُزٌّ، فَطَبَخْنَا كَبْسَةً. | كَلِمَةُ ‹so› مَعْنَاهَا لِذَلِكَ. نَقُولُهَا قَبْلَ النَّتِيجَةِ.
+t What do you think? | مَا رَأْيُكَ؟
+w interesting | مُشَوِّقٌ | 🧐
+w funny | مُضْحِكٌ | 😂
+w easy | سَهْلٌ | 👌
+w difficult | صَعْبٌ | 😓
+w exciting | مُثِيرٌ | 🎢
+s I think it's funny. | أَظُنُّ أَنَّهَا مُضْحِكَةٌ.
+you What do you think of this chant? | I think it's funny. | مَا رَأْيُكَ فِي هَذِهِ الْقَصِيدَةِ؟ | I think it's (very) funny/easy/great/interesting/exciting/boring/difficult. / It's (very) funny/easy/great/interesting/exciting/boring/difficult.
+s You put some dishes in a cupboard. | تَضَعُ الصُّحُونَ فِي الْخِزَانَةِ.
+s They sell some fruit at the grocer's. | يَبِيعُونَ الْفَاكِهَةَ عِنْدَ الْبَقَّالِ.
+s You play tennis but you eat fruit. | تَلْعَبُ التِّنِسَ، لَكِنَّكَ تَأْكُلُ الْفَاكِهَةَ.
+qm empty | مَلِيءٌ; ثَقِيلٌ
+qk bag
+
+@lesson phonics | Phonics: f, ph, gh | الْأَصْوَاتُ: ‹#f› ‹#ph› ‹#gh› | 16-17 | 85-86 | 🐸
+> ثَلَاثُ كِتَابَاتٍ، وَصَوْتٌ وَاحِدٌ هُوَ صَوْتُ الْفَاءِ: ‹/f/›.
+snd f | هَذَا هُوَ الْحَرْفُ الْعَادِيُّ لِصَوْتِ ‹/f/›. | frog friends farm fun
+snd ph | حَرْفَانِ مَعًا يَصْنَعَانِ صَوْتَ ‹/f/›. لَا نَسْمَعُ الْبَاءَ وَلَا الْهَاءَ! | phone photo elephant
+snd gh | وَهَذَانِ الْحَرْفَانِ فِي آخِرِ بَعْضِ الْكَلِمَاتِ يَصْنَعَانِ الصَّوْتَ نَفْسَهُ: ‹/f/›. | laugh enough tough
+w frog | ضِفْدَعٌ | 🐸
+w friends | أَصْدِقَاءُ | 👫
+w phone | هَاتِفٌ | ☎️
+w photo | صُورَةٌ | 🖼️
+w elephant | فِيلٌ | 🐘
+w laugh | يَضْحَكُ | 😂
+w enough | كَافٍ، يَكْفِي | ✋
+w tough | صَعْبٌ وَقَوِيٌّ | 🧗
+ql [ph]one | f, gh
+ql lau[gh] | f, ph
+ql ele[ph]ant | f, gh
+ql [f]rog | ph, gh
+ql enou[gh] | ff, ph
+chant Enough! | قَصِيدَةُ: يَكْفِي!
+l Enough! | يَكْفِي!
+l Don't laugh! | لَا تَضْحَكْ!
+l I know it's tough! | أَعْرِفُ أَنَّهُ صَعْبٌ!
+l But it's lots of fun! | لَكِنَّهُ مُمْتِعٌ جِدًّا!
+end
+s [A] More cake? | مَزِيدًا مِنَ الْكَعْكِ؟
+s [B] No, thank you. I don't want any more. It's enough. | لَا، شُكْرًا. لَا أُرِيدُ الْمَزِيدَ. هَذَا يَكْفِي.
+s It's a funny story. It makes me laugh. | إِنَّهَا قِصَّةٌ مُضْحِكَةٌ. تَجْعَلُنِي أَضْحَكُ.
+s Can I see your photo? You look really cool! | هَلْ أَسْتَطِيعُ أَنْ أَرَى صُورَتَكَ؟ تَبْدُو رَائِعًا حَقًّا!
+qg It's a funny story. It makes me [laugh]. | phone, frog
+qg I don't want any more. It's [enough]. | elephant, photo
+qp phone | frog, elephant
+adv Enjoy your life and be happy. | اِسْتَمْتِعْ بِحَيَاتِكَ وَكُنْ سَعِيدًا. | قُلِ الْحَمْدُ لِلَّهِ عَلَى كُلِّ نِعْمَةٍ، وَسَتَرَى أَنَّ الْأَشْيَاءَ الْجَمِيلَةَ حَوْلَكَ كَثِيرَةٌ.
+w enjoy | يَسْتَمْتِعُ | 😄
+t A Fun Day | يَوْمٌ مُمْتِعٌ
+> كَلِمَاتٌ صَغِيرَةٌ تَأْتِي بَعْدَ الْفِعْلِ، وَتُخْبِرُنَا مَعَ مَنْ حَدَثَ الْفِعْلُ.
+tab هُوَ رَأَى مَنْ؟
+r He saw me. | رَآنِي.
+r He saw you. | رَآكَ.
+r He saw him. | رَآهُ.
+r He saw her. | رَآهَا.
+r He drove us. | أَوْصَلَنَا بِالسَّيَّارَةِ.
+r He drove them. | أَوْصَلَهُمْ بِالسَّيَّارَةِ.
+end
+w adventure park | مَدِينَةُ الْأَلْعَابِ | 🎡
+w rides | أَلْعَابٌ نَرْكَبُهَا | 🎢
+s Yesterday, we went to an adventure park. | أَمْسِ ذَهَبْنَا إِلَى مَدِينَةِ الْأَلْعَابِ.
+s Our father drove us there. | أَوْصَلَنَا أَبُونَا إِلَيْهَا بِالسَّيَّارَةِ. | الْمَاضِي مِنَ الْفِعْلِ ‹drive› هُوَ ‹drove›.
+s My sister and I saw some friends from school and played with them. | رَأَيْتُ أَنَا وَأُخْتِي أَصْدِقَاءَ مِنَ الْمَدْرَسَةِ، وَلَعِبْنَا مَعَهُمْ.
+s Then we went on rides with our parents. | ثُمَّ رَكِبْنَا الْأَلْعَابَ مَعَ وَالِدَيْنَا.
+s It was great fun! | كَانَ مُمْتِعًا جِدًّا!
+s After the rides, Dad got me a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لِي أَبِي بَرْجَرًا.
+s My sister didn't want one, so he got her an ice cream. | أُخْتِي لَمْ تُرِدْ وَاحِدًا، فَاشْتَرَى لَهَا مُثَلَّجَاتٍ.
+s We were really good, so Dad promised to take us again next week. | كُنَّا مُؤَدَّبِينَ جِدًّا، فَوَعَدَنَا أَبِي أَنْ يَأْخُذَنَا مَرَّةً أُخْرَى الْأُسْبُوعَ الْقَادِمَ.
+s I can't wait! | لَا أَسْتَطِيعُ الِانْتِظَارَ!
+w promised | وَعَدَ | 🤝
+w next week | الْأُسْبُوعُ الْقَادِمُ | ⏭️
+qg Our father drove [us] there. | we, our
+qg We saw some friends and played with [them]. | they, their
+qg My sister was hungry, so he got [her] an ice cream. | she, hers
+qa Where did they go? | To an adventure park. | To school. | To the grocer's.
+qa What did Dad get for Mohammed? | A burger. | An ice cream. | A photo.
+qa Who drove them there? | Their father. | Their sister. | A frog.
+t Tell it about Mohammed | نَحْكِيهَا عَنْ مُحَمَّدٍ
+> إِذَا حَكَيْنَا الْقِصَّةَ عَنْ مُحَمَّدٍ، تَتَغَيَّرُ الضَّمَائِرُ: ‹I› تَصِيرُ ‹he›، وَكَلِمَةُ ‹us› تَصِيرُ ‹them›.
+s Yesterday, Mohammed went to an adventure park. | أَمْسِ ذَهَبَ مُحَمَّدٌ إِلَى مَدِينَةِ الْأَلْعَابِ.
+s Their father drove them there. | أَوْصَلَهُمْ أَبُوهُمْ إِلَيْهَا.
+s Mohammed and his sister saw some friends from school. | رَأَى مُحَمَّدٌ وَأُخْتُهُ أَصْدِقَاءَ مِنَ الْمَدْرَسَةِ.
+s After the rides, his father got him a burger. | بَعْدَ الْأَلْعَابِ، اِشْتَرَى لَهُ أَبُوهُ بَرْجَرًا.
+s Your writing is so neat. | كِتَابَتُكَ مُرَتَّبَةٌ جِدًّا.
+qg His father got [him] a burger. | he, his
+qo Their father drove them there.
+you Where did you go last week? | I went to the park. | أَيْنَ ذَهَبْتَ الْأُسْبُوعَ الْمَاضِيَ؟ | I went to ____. / We went to ____.
+t Words and meanings | كَلِمَاتٌ وَمَعَانِيهَا
+s August is a month. | أَغُسْطُسُ شَهْرٌ.
+s A coin is money. | الْقِطْعَةُ الْمَعْدِنِيَّةُ نُقُودٌ.
+s Autumn is a season. | الْخَرِيفُ فَصْلٌ مِنْ فُصُولِ السَّنَةِ.
+s Tell me a story, please. | اِحْكِ لِي قِصَّةً مِنْ فَضْلِكَ.
+s The children played with them. | لَعِبَ الْأَطْفَالُ مَعَهُمْ.
+s He drove us there. | أَوْصَلَنَا إِلَى هُنَاكَ.
+w coin | قِطْعَةُ نُقُودٍ | 🪙
+w autumn | الْخَرِيفُ | 🍂
+qt Autumn is a season. | T | الْفُصُولُ أَرْبَعَةٌ: الشِّتَاءُ وَالرَّبِيعُ وَالصَّيْفُ وَالْخَرِيفُ.
+qk photo
+qk frog
+
+@lesson practice | Polite Vowels | حُرُوفٌ مُؤَدَّبَةٌ | 52-53 | | 🤝
+> إِذَا مَشَى حَرْفَا عِلَّةٍ مَعًا، يَتَكَلَّمُ الْأَوَّلُ بِاسْمِهِ، وَيَسْكُتُ الثَّانِي أَدَبًا. لِذَلِكَ نُسَمِّيهَا الْحُرُوفَ الْمُؤَدَّبَةَ!
+snd ai | حَرْفُ ‹#a› يَقُولُ اسْمَهُ: ‹/ay/›، وَيَأْتِي هَذَا الزَّوْجُ فِي وَسَطِ الْكَلِمَةِ. | rain chain train snail
+snd ay | وَهَذَا الزَّوْجُ لَهُ الصَّوْتُ نَفْسُهُ، لَكِنَّهُ يَأْتِي فِي آخِرِ الْكَلِمَةِ. | day hay May highway
+w rain | مَطَرٌ | 🌧️
+w chain | سِلْسِلَةٌ | ⛓️
+w train | قِطَارٌ | 🚆
+w snail | حَلَزُونٌ | 🐌
+w day | يَوْمٌ | 📅
+w hay | قَشٌّ | svg:hay | طَعَامُ الْحِصَانِ وَالْبَقَرَةِ.
+w highway | طَرِيقٌ سَرِيعٌ | 🛣️
+s The snail is on the train in the rain. | الْحَلَزُونُ فَوْقَ الْقِطَارِ تَحْتَ الْمَطَرِ.
+ql r[ai]n | ay, ea
+ql d[ay] | ai, ee
+ql sn[ai]l | ay, oa
+snd ea | حَرْفُ ‹#e› يَقُولُ اسْمَهُ: ‹/ee/›، وَحَرْفُ ‹#a› سَاكِتٌ. | peach meat seal read
+snd ee | وَالْحَرْفَانِ الْمُتَشَابِهَانِ لَهُمَا الصَّوْتُ نَفْسُهُ: ‹/ee/›. | week cheese green sleep
+snd ey | وَفِي آخِرِ هَذِهِ الْكَلِمَاتِ نَسْمَعُ ‹/ee/› قَصِيرَةً. | monkey donkey money honey
+w peach | خَوْخٌ | svg:peach
+w meat | لَحْمٌ | 🥩
+w seal | فُقْمَةٌ | 🦭
+w read | يَقْرَأُ | 📖
+w week | أُسْبُوعٌ | 🗓️
+w green | أَخْضَرُ | 💚
+w sleep | يَنَامُ | 😴
+w monkey | قِرْدٌ | 🐒
+w donkey | حِمَارٌ | svg:donkey
+w money | نُقُودٌ | 💵
+w honey | عَسَلٌ | 🍯
+s The monkey has money, and the donkey has honey. | الْقِرْدُ مَعَهُ نُقُودٌ، وَالْحِمَارُ مَعَهُ عَسَلٌ.
+ql s[ea]l | ee, ai
+ql sl[ee]p | ea, ey
+ql monk[ey] | ee, ay
+ql p[ea]ch | ee, ie
+snd ie | حَرْفُ ‹#i› يَقُولُ اسْمَهُ: ‹/eye/›، وَحَرْفُ ‹#e› سَاكِتٌ. | pie tie
+w pie | فَطِيرَةٌ | 🥧
+w tie | رَبْطَةُ عُنُقٍ | 👔
+snd oa | حَرْفُ ‹#o› يَقُولُ اسْمَهُ: ‹/oh/›، وَحَرْفُ ‹#a› سَاكِتٌ. | boat coat goat goal toast
+snd oe | وَهُنَا أَيْضًا نَسْمَعُ ‹/oh/›. | toe Joe
+snd ow | وَفِي هَذِهِ الْكَلِمَاتِ نَسْمَعُ ‹/oh/›. | window snow crow
+w boat | قَارِبٌ | ⛵
+w coat | مِعْطَفٌ | 🧥
+w goat | مَاعِزٌ | 🐐
+w goal | هَدَفٌ | 🥅
+w toast | خُبْزٌ مُحَمَّصٌ | 🍞
+w toe | إِصْبَعُ الْقَدَمِ | 🦶
+w snow | ثَلْجٌ | ❄️
+w crow | غُرَابٌ | svg:crow
+s The goat in a coat is on the boat. | الْمَاعِزُ الَّذِي يَلْبَسُ مِعْطَفًا فَوْقَ الْقَارِبِ.
+ql b[oa]t | ow, oe
+ql sn[ow] | oa, oe
+ql t[oa]st | ow, ai
+snd ui | نَسْمَعُ هُنَا ‹/oo/› طَوِيلَةً. | suit juice
+snd ue | وَهُنَا أَيْضًا نَسْمَعُ ‹/oo/›. | glue blue Tuesday
+w suit | بَدْلَةٌ | 🤵
+w juice | عَصِيرٌ | 🧃
+w glue | صَمْغٌ | svg:glue
+w blue | أَزْرَقُ | 💙
+w Tuesday | يَوْمُ الثُّلَاثَاءِ | 🗓️
+s The blue suit has juice on it. | الْبَدْلَةُ الزَّرْقَاءُ عَلَيْهَا عَصِيرٌ!
+ql j[ui]ce | ue, oa
+ql gl[ue] | ui, ey
+qp crow | seal, goat
+qp highway | hay, chain
+qp donkey | monkey, goat
+qk goat
+qk green
+qk tie
+you Say it: a goat, a boat, a coat. | A goat, a boat, a coat. | مَاعِزٌ، قَارِبٌ، مِعْطَفٌ. | A goat (a) boat (a) coat.

@@ -15,10 +15,19 @@ before recording, or Brian says them with ج again. Run this file to see how eve
 How a word is read: an optional prefix (بِ وَ فَ كَ), an optional «ال», the stem, an optional alif of the tanween. The
 ending comes from the word's last haraka. «ال» loses its a after another word («فِي الْإِنْجِلِيزِيَّةِ» = fi l-ʔingilīziyyati),
 and the last word before a pause (the end, or . ، ؟ ! : ؛) drops its case ending, as Azure does with plain text.
+
+LINES (tools/brian-lines.json) holds whole lines that came out wrong and how each one is sent instead: {line: SSML}. On
+22 Dec 2026 she said that Robo gets many Arabic words wrong («هناك الكثير من الكلمات العربيه ينطقها بشكل خاطئ / تأكد من كل
+كلمه»), so every recorded line was listened to by a checker (tools/arabic-ear/, which writes this table): a wrong word is
+sent in <phoneme alphabet="ipa">, or the line with another spelling or mark, and the try that sounds right is kept. Such a
+line's clip carries 'l<hash of what was sent>:' in its name, so it is remade only when its entry here changes.
 """
+import hashlib
+import json
 import re
 import sys
 import unicodedata
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 # the stem without harakat -> its sound in IPA; a stem ending in ة takes t before a case ending
@@ -28,7 +37,15 @@ STEMS = {
     'جولف': 'ɡuːlf',               # the vowel as Azure reads «جُولْف» (an «o» was said too short to hear)
     'كيلوجرام': 'kiːluːɡraːm',
     'جرام': 'ɡraːm',
+    'إنجليزي': 'ʔinɡiliːzijj',      # English (masculine)
+    'برجر': 'barɡar',
+    'مانجو': 'maːnɡuː',
+    'جريب': 'ɡreːb',                # grapefruit: «جْرِيبْ فْرُوتْ»
 }
+PAUSED = {'إنجليزي': 'ʔinɡiliːziː'}   # a stem said another way at a pause
+EXACT = {'جريب'}                      # found inside Arabic words too (تَجْرِيب): only the whole word counts
+LINES_FILE = Path(__file__).with_name('brian-lines.json')
+LINES = json.loads(LINES_FILE.read_text(encoding='utf-8')) if LINES_FILE.exists() else {}
 PREFIX = {'ب': 'bi', 'و': 'wa', 'ف': 'fa', 'ك': 'ka'}
 ENDING = {'\u064f': 'u', '\u064e': 'a', '\u0650': 'i', '\u064c': 'un', '\u064b': 'an', '\u064d': 'in'}
 HARAKA = re.compile('[\u064b-\u0652\u0670]')
@@ -42,8 +59,8 @@ def _bare(word):
 
 
 def _has_stem(word):
-    bare = _bare(word).replace('أ', 'ا')
-    return any(s.replace('إ', 'ا') in bare.replace('إ', 'ا') for s in STEMS)
+    bare = _bare(word).replace('أ', 'ا').replace('إ', 'ا')
+    return any(s.replace('إ', 'ا') in bare if s not in EXACT else bool(PARSE.fullmatch(_bare(word))) for s in STEMS)
 
 
 def sound(word, first, last):
@@ -58,6 +75,7 @@ def sound(word, first, last):
     base = STEMS[stem]
     if last:   # a pause: no case ending; -an after an alif becomes a long a, and ة is silent
         end = 'aː' if end == 'an' and alif and not stem.endswith('ة') else ''
+        base = base if end else PAUSED.get(stem, base)
     if stem.endswith('ة') and end:
         base += 't'
     head = PREFIX.get(pre, '')
@@ -76,7 +94,14 @@ def _words(text):
 
 
 def ssml(text):
-    """The text escaped for SSML, with these words inside <phoneme>."""
+    """The text escaped for SSML, with these words inside <phoneme>; a line of LINES as it is sent there."""
+    if text in LINES:
+        return LINES[text]
+    return plain(text)
+
+
+def plain(text):
+    """As ssml(), without looking in LINES."""
     parts, at = [], 0
     for m, first, last in _words(text):
         ipa = sound(m.group(), first, last) if _has_stem(m.group()) else None
@@ -90,19 +115,23 @@ def ssml(text):
 
 
 def tag(text):
+    if text in LINES:
+        return 'l' + hashlib.sha1(LINES[text].encode()).hexdigest()[:8] + ':'
     return 'g:' if any(_has_stem(m.group()) for m, _, _ in _words(text)) else ''
 
 
 def unknown(text):
+    if text in LINES:
+        return []
     return [m.group() for m, first, last in _words(text) if _has_stem(m.group()) and sound(m.group(), first, last) is None]
 
 
 if __name__ == '__main__':
     import glob
-    from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     bad = 0
-    for f in sorted(glob.glob(str(root / 'src/wecan/content/*.txt')) + glob.glob(str(root / 'src/science/content/*.txt'))):
+    for f in sorted(glob.glob(str(root / 'src/wecan/content/*.txt')) + glob.glob(str(root / 'src/wecan2/content/*.txt'))
+                    + [str(root / 'src/wecan2/words.txt')] + glob.glob(str(root / 'src/science/content/*.txt'))):
         for line in Path(f).read_text(encoding='utf-8').splitlines():
             if line.startswith('#'):
                 continue

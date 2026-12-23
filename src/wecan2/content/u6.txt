@@ -1,0 +1,441 @@
+# Unit 6 · My Dream Vacation · Student's Book pages 42-49, Phonics Practice 60-61, Workbook 111-118
+@unit 6 | My Dream Vacation | رِحْلَةُ أَحْلَامِي | ✈️ | #6a4fd0
+
+@lesson talk | Where are you going? | إِلَى أَيْنَ سَتُسَافِرُ؟ | 42-43 | 111-112 | ✈️
+w vacation | إِجَازَةٌ | 🏖️
+w airport | مَطَارٌ | 🛫
+> فِي الْمَطَارِ لَوْحَةٌ كَبِيرَةٌ، تُخْبِرُنَا بِرَقْمِ الرِّحْلَةِ، وَوَقْتِهَا، وَالْمَدِينَةِ الَّتِي تَذْهَبُ إِلَيْهَا.
+tab لَوْحَةُ الرِّحْلَاتِ
+r 05:45 Dammam | الدَّمَّامُ
+r 06:30 Honolulu | هُونُولُولُو، فِي جُزُرِ هَاوَايْ
+r 09:45 Vancouver | فَانْكُوفَرْ، فِي كَنَدَا
+r 11:00 Beijing | بِكِينُ، فِي الصِّينِ
+r 12:30 Abha | أَبْهَا
+r 14:30 Dubai | دُبَيْ
+r 16:00 Cairo | الْقَاهِرَةُ
+r 21:15 Tokyo | طُوكْيُو، فِي الْيَابَانِ
+r 23:00 Sydney | سِيدْنِي، فِي أُسْتُرَالْيَا
+end
+s [A] Where are you going? | إِلَى أَيْنَ سَتُسَافِرُ؟
+s [B] I'm going to Tokyo. | سَأُسَافِرُ إِلَى طُوكْيُو.
+s [A] How long does it take to get there? | كَمْ يَسْتَغْرِقُ الْوُصُولُ إِلَى هُنَاكَ؟
+s [B] It takes about ten hours. | يَسْتَغْرِقُ نَحْوَ عَشْرِ سَاعَاتٍ.
+s [A] What are you going to do there? | مَاذَا سَتَفْعَلُ هُنَاكَ؟
+s [B] I'm going sightseeing. | سَأَزُورُ الْأَمَاكِنَ الْجَمِيلَةَ. | الْجُزْءُ الْأَوَّلُ ‹sight› مَعْنَاهُ مَنْظَرٌ، وَالثَّانِي ‹seeing› مَعْنَاهُ رُؤْيَةٌ.
+s [B] I'm going skiing. | سَأَتَزَلَّجُ عَلَى الثَّلْجِ.
+s [B] I'm going diving. | سَأَغُوصُ فِي الْبَحْرِ.
+s [B] I'm going to stay at an English camp. | سَأُقِيمُ فِي مُخَيَّمٍ لِتَعَلُّمِ الْإِنْجِلِيزِيَّةِ.
+w sightseeing | زِيَارَةُ الْأَمَاكِنِ السِّيَاحِيَّةِ | 📸
+w skiing | التَّزَلُّجُ عَلَى الثَّلْجِ | ⛷️
+w diving | الْغَوْصُ | 🤿
+w English camp | مُخَيَّمُ اللُّغَةِ الْإِنْجِلِيزِيَّةِ | 🏕️
+qa How long does it take to get there? | It takes about six hours. | I'm going to Dubai. | I'm going diving.
+qa What are you going to do there? | I'm going sightseeing. | It takes two hours. | It's 60 riyals.
+qg How [long] does it take to get there? | many, old
+qp skiing | diving, sightseeing
+you Where are you going? | I'm going to Abha. | إِلَى أَيْنَ سَتُسَافِرُ؟ | I'm going to ____.
+you What are you going to do there? | I'm going sightseeing. | مَاذَا سَتَفْعَلُ هُنَاكَ؟ | I'm going (to) ____.
+t Three trips | ثَلَاثُ رِحْلَاتٍ
+s I'm going to Makkah. It takes about four hours to get there. | سَأَذْهَبُ إِلَى مَكَّةَ الْمُكَرَّمَةِ. يَسْتَغْرِقُ الْوُصُولُ إِلَيْهَا نَحْوَ أَرْبَعِ سَاعَاتٍ.
+s I'm going to Sydney. It takes about sixteen hours to get there. I'm going sailing. | سَأَذْهَبُ إِلَى سِيدْنِي. يَسْتَغْرِقُ الْوُصُولُ سِتَّ عَشْرَةَ سَاعَةً. سَأُبْحِرُ بِالْقَارِبِ.
+s I'm going to Vancouver. It takes about fifteen hours to get there. I'm going snowboarding. | سَأَذْهَبُ إِلَى فَانْكُوفَرْ. يَسْتَغْرِقُ الْوُصُولُ خَمْسَ عَشْرَةَ سَاعَةً. سَأَتَزَلَّجُ عَلَى اللَّوْحِ.
+w Makkah | مَكَّةُ الْمُكَرَّمَةُ | 🕋
+w camping | التَّخْيِيمُ | 🏕️
+w fishing | صَيْدُ السَّمَكِ | 🎣
+w sailing | الْإِبْحَارُ بِالْقَارِبِ | ⛵
+w walking | الْمَشْيُ | 🚶
+w shopping | التَّسَوُّقُ | 🛒
+w snowboarding | التَّزَلُّجُ عَلَى اللَّوْحِ | 🏂
+qp sailing | fishing, camping
+qp fishing | shopping, snowboarding
+qg I'm going to Sydney. I'm going [sailing]. | sail, sailed
+s The Eiffel Tower is in Paris. | بُرْجُ إِيفِلْ فِي بَارِيسَ.
+s The Burj Khalifa is in Dubai. | بُرْجُ خَلِيفَةَ فِي دُبَيْ.
+s The Kingdom Tower is in Riyadh. | بُرْجُ الْمَمْلَكَةِ فِي الرِّيَاضِ.
+w tower | بُرْجٌ | 🗼
+w London | لَنْدَنُ | 🎡
+w Berlin | بَرْلِينُ | 🏛️
+w Durban | دِيرْبَانُ، فِي جَنُوبِ إِفْرِيقِيَا | 🏖️
+qa Where is the Kingdom Tower? | In Riyadh. | In Paris. | In Dubai.
+qa Where is the Eiffel Tower? | In Paris. | In Cairo. | In Sydney.
+t On the plane | فِي الطَّائِرَةِ
+w flight attendant | مُضِيفُ الطَّائِرَةِ | 🧑‍✈️
+w customer | زَبُونٌ | 🙋
+s [Attendant] Good evening. What would you like to drink? | مَسَاءَ الْخَيْرِ. مَاذَا تُحِبُّ أَنْ تَشْرَبَ؟
+s [Saeed] Hi. I'd like some juice, please. | مَرْحَبًا. أُرِيدُ عَصِيرًا، مِنْ فَضْلِكَ.
+s [Attendant] Apple or orange juice? | عَصِيرُ تُفَّاحٍ أَمْ بُرْتُقَالٍ؟ | كَلِمَةُ ‹or› مَعْنَاهَا أَوْ. نَخْتَارُ بِهَا وَاحِدًا مِنِ اثْنَيْنِ.
+s [Saeed] Apple juice, please. | عَصِيرُ تُفَّاحٍ، مِنْ فَضْلِكَ.
+s [Attendant] Here you go. | تَفَضَّلْ.
+s [Saeed] Thank you. | شُكْرًا لَكَ.
+s [Attendant] You're welcome. | عَلَى الرَّحْبِ وَالسَّعَةِ.
+s What would you like to drink? Orange juice, apple juice, water, or cola? | مَاذَا تُحِبُّ أَنْ تَشْرَبَ؟ عَصِيرَ بُرْتُقَالٍ، أَمْ عَصِيرَ تُفَّاحٍ، أَمْ مَاءً، أَمْ كُولَا؟
+s What would you like to eat? Beef or fish? Noodles or rice? | مَاذَا تُحِبُّ أَنْ تَأْكُلَ؟ لَحْمَ بَقَرٍ أَمْ سَمَكًا؟ مَعْكَرُونَةً أَمْ أَرُزًّا؟
+s What are you going to drink after dinner? Tea, coffee, green tea, or juice? | مَاذَا سَتَشْرَبُ بَعْدَ الْعَشَاءِ؟ شَايًا، أَمْ قَهْوَةً، أَمْ شَايًا أَخْضَرَ، أَمْ عَصِيرًا؟
+s Beef and rice, please. | لَحْمَ بَقَرٍ وَأَرُزًّا، مِنْ فَضْلِكَ.
+s What do you have? | مَاذَا عِنْدَكُمْ؟
+w beef | لَحْمُ الْبَقَرِ | 🥩
+w fish | سَمَكٌ | 🐟
+w noodles | مَعْكَرُونَةٌ رَفِيعَةٌ | 🍜
+w coffee | قَهْوَةٌ | ☕
+w after | بَعْدَ | ⏩
+you What would you like to drink? | I'd like some juice, please. | مَاذَا تُحِبُّ أَنْ تَشْرَبَ؟ | I'd like (some) ____ (please). / I would like (some) ____ (please). / ____ please.
+you What would you like to eat? | I'd like fish and rice, please. | مَاذَا تُحِبُّ أَنْ تَأْكُلَ؟ | I'd like (some) ____ (please). / I would like (some) ____ (please). / ____ please.
+qa What would you like to eat? | Beef and rice, please. | Apple juice, please. | You're welcome.
+qg I'd [like] some green tea, please. | want, likes
+s When you see a red light, you should stop. | حِينَ تَرَى الْإِشَارَةَ الْحَمْرَاءَ، يَنْبَغِي أَنْ تَقِفَ.
+w red light | إِشَارَةٌ حَمْرَاءُ | 🚦
+qo I'd like some orange juice, please.
+qk plane
+
+@lesson grammar | I'm going to visit ... | سَأَفْعَلُ: الْمُسْتَقْبَلُ | 44-45 | 113-114 | 🔮
+> مَا سَنَفْعَلُهُ فِي الْمُسْتَقْبَلِ نَقُولُ لَهُ ‹going to›، ثُمَّ نَضَعُ الْفِعْلَ كَمَا هُوَ، دُونَ أَيِّ زِيَادَةٍ.
+> اِنْتَبِهْ لِلْفَرْقِ: إِذَا جَاءَ بَعْدَهَا مَكَانٌ فَنَحْنُ ذَاهِبُونَ إِلَيْهِ الْآنَ، وَإِذَا جَاءَ بَعْدَهَا فِعْلٌ فَنَحْنُ نُخَطِّطُ لَهُ.
+tab سَأَزُورُ، سَتَزُورُ
+r I'm going to visit | أَنَا سَأَزُورُ
+r You're going to visit | أَنْتَ سَتَزُورُ
+r He's going to visit | هُوَ سَيَزُورُ
+r She's going to visit | هِيَ سَتَزُورُ
+r We're going to visit | نَحْنُ سَنَزُورُ
+r They're going to visit | هُمْ سَيَزُورُونَ
+end
+chant Going To + Verb | قَصِيدَةُ: مَاذَا سَنَفْعَلُ؟
+l I'm going to visit the city of Abha in Asir. | سَأَزُورُ مَدِينَةَ أَبْهَا فِي عَسِيرٍ.
+l You're going to watch camel races in Riyadh. | سَتُشَاهِدُ سِبَاقَ الْهُجْنِ فِي الرِّيَاضِ.
+l He's going to visit the Children's Art Show at the Kingdom Tower. | سَيَزُورُ مَعْرِضَ رُسُومَاتِ الْأَطْفَالِ فِي بُرْجِ الْمَمْلَكَةِ.
+l She's going to shop in Dubai. | سَتَتَسَوَّقُ فِي دُبَيْ.
+l We're going to go rock climbing in the Wadi Rum Reserve, in Jordan. | سَنَتَسَلَّقُ الصُّخُورَ فِي مَحْمِيَّةِ وَادِي رَمٍّ فِي الْأُرْدُنِّ.
+l They're going to eat traditional dishes in Lebanon. | سَيَأْكُلُونَ أَطْبَاقًا شَعْبِيَّةً فِي لُبْنَانَ.
+end
+w visit | يَزُورُ | 🏛️
+w camel races | سِبَاقُ الْهُجْنِ | 🐪
+w art show | مَعْرِضُ رُسُومَاتٍ | 🖼️
+w rock climbing | تَسَلُّقُ الصُّخُورِ | 🧗
+w traditional dishes | أَطْبَاقٌ شَعْبِيَّةٌ | 🥘
+qg He's going to [visit] the art show. | visits, visiting
+qg [They're] going to eat traditional dishes. | He's, I'm
+qg We're [going] to go rock climbing. | go, goes
+qp camel races | rock climbing, art show
+qo She's going to shop in Dubai.
+t Travel and Do | سَافِرْ وَافْعَلْ
+s [A] Where are you going? | إِلَى أَيْنَ سَتُسَافِرُ؟
+s [B] I'm going to Oman. | سَأُسَافِرُ إِلَى عُمَانَ.
+s [A] What are you going to do there? | مَاذَا سَتَفْعَلُ هُنَاكَ؟
+s [B] I'm going to swim in the sea. | سَأَسْبَحُ فِي الْبَحْرِ.
+s [B] Only two more! You've got it! | بَقِيَ اثْنَانِ فَقَطْ! لَقَدْ أَجَبْتَ!
+tab أَفْعَالُ الرِّحْلَةِ
+r ride | يَرْكَبُ
+r drive | يَقُودُ السَّيَّارَةَ
+r shop | يَتَسَوَّقُ
+r climb | يَتَسَلَّقُ
+r eat | يَأْكُلُ
+r swim | يَسْبَحُ
+r visit | يَزُورُ
+r camp | يُخَيِّمُ
+r watch | يُشَاهِدُ
+end
+w climb | يَتَسَلَّقُ | 🧗 | حَرْفُ ‹#b› فِي آخِرِهَا سَاكِتٌ، مِثْلَ ‹lamb›.
+w swim | يَسْبَحُ | 🏊
+w ride | يَرْكَبُ | 🏇
+w drive | يَقُودُ السَّيَّارَةَ | 🚗
+s I'm going to Najran. I'm going to visit a famous museum. | سَأَذْهَبُ إِلَى نَجْرَانَ. سَأَزُورُ مُتْحَفًا مَشْهُورًا.
+s I'm going to Dubai. I'm going to shop for new clothes. | سَأَذْهَبُ إِلَى دُبَيْ. سَأَشْتَرِي مَلَابِسَ جَدِيدَةً.
+s I'm going to Jeddah. I'm going to walk along the sea. | سَأَذْهَبُ إِلَى جُدَّةَ. سَأَمْشِي بِجَانِبِ الْبَحْرِ.
+s I'm going to Jordan. I'm going to climb up a big rock. | سَأَذْهَبُ إِلَى الْأُرْدُنِّ. سَأَتَسَلَّقُ صَخْرَةً كَبِيرَةً.
+s I'm going to Lebanon. I'm going to eat traditional dishes. | سَأَذْهَبُ إِلَى لُبْنَانَ. سَآكُلُ أَطْبَاقًا شَعْبِيَّةً.
+s I'm going to Oman. I'm going to see the huge turtles near the beach. | سَأَذْهَبُ إِلَى عُمَانَ. سَأَرَى السَّلَاحِفَ الضَّخْمَةَ قُرْبَ الشَّاطِئِ.
+s I'm going to Dammam. I'm going to buy some new computer games. | سَأَذْهَبُ إِلَى الدَّمَّامِ. سَأَشْتَرِي بَعْضَ أَلْعَابِ الْحَاسُوبِ الْجَدِيدَةِ.
+s I'm going to Jizan. I'm going to visit the old town. | سَأَذْهَبُ إِلَى جَازَانَ. سَأَزُورُ الْبَلْدَةَ الْقَدِيمَةَ.
+w museum | مُتْحَفٌ | 🏛️
+w famous | مَشْهُورٌ | 🌟
+w beach | شَاطِئٌ | 🏖️
+qp swim | climb, ride
+qa What are you going to do in Oman? | I'm going to see the huge turtles. | I'm going to Oman. | It takes two hours.
+you What are you going to do on your trip? | I'm going to visit a museum. | مَاذَا سَتَفْعَلُ فِي رِحْلَتِكَ؟ | I'm going to ____.
+t Little Red Riding Hood | ذَاتُ الرِّدَاءِ الْأَحْمَرِ
+s Little Red Riding Hood is going to visit Grandma. | ذَاتُ الرِّدَاءِ الْأَحْمَرِ سَتَزُورُ جَدَّتَهَا.
+s The big bad wolf is going to Grandma's house before Little Red Riding Hood. | الذِّئْبُ الشِّرِّيرُ ذَاهِبٌ إِلَى بَيْتِ الْجَدَّةِ قَبْلَهَا.
+s The wolf is going to try and eat Little Red Riding Hood. | سَيُحَاوِلُ الذِّئْبُ أَنْ يَأْكُلَ ذَاتَ الرِّدَاءِ الْأَحْمَرِ.
+w wolf | ذِئْبٌ | 🐺
+w grandma | جَدَّةٌ | 👵
+qa Who is going to visit Grandma? | Little Red Riding Hood. | The old town. | A camel.
+tab كَلِمَاتٌ وَعَكْسُهَا
+r up, down | فَوْقَ، تَحْتَ
+r open, close | يَفْتَحُ، يُغْلِقُ
+r hello, goodbye | مَرْحَبًا، مَعَ السَّلَامَةِ
+end
+s It's white. You ski on it. | إِنَّهُ أَبْيَضُ، وَتَتَزَلَّجُ عَلَيْهِ.
+qa It's white. You ski on it. What is it? | Snow. | The sea. | A rock.
+s It's blue. You surf on it. | إِنَّهُ أَزْرَقُ، وَتَرْكَبُ أَمْوَاجَهُ.
+qa It's blue. You surf on it. What is it? | The sea. | Snow. | A museum.
+s It's an animal. It says "Quack!" | إِنَّهُ حَيَوَانٌ، وَيَقُولُ: كْوَاكْ!
+qa It's an animal. It says "Quack!" What is it? | A duck. | A wolf. | A turtle.
+w surf | يَرْكَبُ الْأَمْوَاجَ | 🏄
+qk swim
+qk ride
+
+@lesson rhythm | Vision 2030 | رُؤْيَةُ عِشْرِينَ ثَلَاثِينَ | 46-47 | 115-116 | 🇸🇦
+w vision | رُؤْيَةٌ | 🔭 | الرُّؤْيَةُ هُنَا حُلُمٌ كَبِيرٌ لِلْبَلَدِ، وَخُطَّةٌ لِتَحْقِيقِهِ.
+w kingdom | مَمْلَكَةٌ | 🇸🇦
+w blessed | مُبَارَكٌ | 🤲
+w the two Holy Mosques | الْحَرَمَانِ الشَّرِيفَانِ | 🕋 | الْمَسْجِدُ الْحَرَامُ فِي مَكَّةَ، وَالْمَسْجِدُ النَّبَوِيُّ فِي الْمَدِينَةِ.
+w future | الْمُسْتَقْبَلُ | 🔮
+w strong | قَوِيٌّ | 💪
+w bright | مُشْرِقٌ | ☀️
+w come true | يَتَحَقَّقُ | 🌠
+chant Vision 2030 Kingdom of Saudi Arabia | قَصِيدَةُ: رُؤْيَةُ الْمَمْلَكَةِ الْعَرَبِيَّةِ السُّعُودِيَّةِ
+l This is the Kingdom of Saudi Arabia, | هَذِهِ هِيَ الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ،
+l A great and blessed land, | أَرْضٌ عَظِيمَةٌ وَمُبَارَكَةٌ،
+l Where the two Holy Mosques stand. | حَيْثُ يَقُومُ الْحَرَمَانِ الشَّرِيفَانِ.
+l The future will be strong and bright | سَيَكُونُ الْمُسْتَقْبَلُ قَوِيًّا وَمُشْرِقًا
+l For all the children of the land, | لِكُلِّ أَطْفَالِ هَذِهِ الْأَرْضِ،
+l The vision will come true | سَتَتَحَقَّقُ الرُّؤْيَةُ
+l And all will be good and right! | وَكُلُّ شَيْءٍ سَيَكُونُ طَيِّبًا وَصَحِيحًا!
+l With the faith of the nation, | بِإِيمَانِ الشَّعْبِ،
+l With health and education, | وَبِالصِّحَّةِ وَالتَّعْلِيمِ،
+l The vision will come true | سَتَتَحَقَّقُ الرُّؤْيَةُ
+l For all the population! | لِكُلِّ السُّكَّانِ!
+l The ships will come and go, | سَتَأْتِي السُّفُنُ وَتَذْهَبُ،
+l From all over the globe. | مِنْ كُلِّ أَنْحَاءِ الْأَرْضِ.
+l Businesses big and small, | الشَّرِكَاتُ الْكَبِيرَةُ وَالصَّغِيرَةُ،
+l The Kingdom they will call | سَتَدْعُو الْمَمْلَكَةَ
+l The leader of them all! | قَائِدَةَ الْجَمِيعِ!
+end
+> كَلِمَةُ ‹will› قَبْلَ الْفِعْلِ مِثْلُ حَرْفِ السِّينِ عِنْدَنَا: تَجْعَلُ الْفِعْلَ فِي الْمُسْتَقْبَلِ.
+w faith | إِيمَانٌ | 🕌
+w nation | شَعْبٌ، أُمَّةٌ | 👨‍👩‍👧‍👦
+w education | تَعْلِيمٌ | 🎓
+w population | سُكَّانٌ | 👥
+w globe | الْكُرَةُ الْأَرْضِيَّةُ | 🌍
+w business | عَمَلٌ، شَرِكَةٌ | 💼
+w leader | قَائِدٌ | 🥇
+> لَاحِظِ الْقَافِيَةَ: ‹nation›، ‹education›، ‹population›. كُلُّهَا تَنْتَهِي بِالصَّوْتِ نَفْسِهِ: ‹/shun/›.
+qp globe | ships, education
+qg The future [will] be strong and bright. | is, was
+qg With health and [education]. | globe, ships
+qa What is the poem about? | Saudi Arabia. | Australia. | A little lamb.
+qm leader | سُكَّانٌ; تَعْلِيمٌ
+qm bright | قَوِيٌّ; صَغِيرٌ
+w ships | سُفُنٌ | 🚢
+tab كَلِمَاتٌ وَعَكْسُهَا
+r big, small | كَبِيرٌ، صَغِيرٌ
+r wrong, right | خَطَأٌ، صَوَابٌ
+r weak, strong | ضَعِيفٌ، قَوِيٌّ
+end
+t My Little Brother | أَخِي الصَّغِيرُ
+> نَسْأَلُ عَنِ السَّبَبِ بِكَلِمَةِ ‹Why› أَيْ: لِمَاذَا؟ وَنُجِيبُ بِكَلِمَةِ ‹Because› أَيْ: لِأَنَّ.
+w thirsty | عَطْشَانُ | 🥛
+w hungry | جَائِعٌ | 🍽️
+w sleepy | نَعْسَانُ | 😴
+w so cute | لَطِيفٌ جِدًّا | 🐼
+chant My Little Brother | قَصِيدَةُ: أَخِي الصَّغِيرُ
+l Why did you eat all the soup? | لِمَاذَا أَكَلْتَ كُلَّ الْحَسَاءِ؟
+l Because I was very hungry. | لِأَنَّنِي كُنْتُ جَائِعًا جِدًّا.
+l Why did you drink all the juice? | لِمَاذَا شَرِبْتَ كُلَّ الْعَصِيرِ؟
+l Because I was very thirsty. | لِأَنَّنِي كُنْتُ عَطْشَانَ جِدًّا.
+l Why did you take my panda? | لِمَاذَا أَخَذْتَ الْبَانْدَا؟
+l Because it's so cute! | لِأَنَّهُ لَطِيفٌ جِدًّا!
+l And why did you sleep in my bed? | وَلِمَاذَا نِمْتَ فِي سَرِيرِي؟
+l Because I was very sleepy. | لِأَنَّنِي كُنْتُ نَعْسَانَ جِدًّا.
+l You have a bed! | أَنْتَ عِنْدَكَ سَرِيرٌ!
+l Yours is nicer! | سَرِيرُكَ أَجْمَلُ!
+end
+qa Why did he drink all the juice? | Because he was very thirsty. | Because he was very sleepy. | Because it's so cute.
+qa Why did he sleep in my bed? | Because he was very sleepy. | Because he was hungry. | Because he was sick.
+qg I drank the juice because I was very [thirsty]. | hungry, sleepy
+qp thirsty | sleepy, hungry
+s [A] Why are you here? | لِمَاذَا أَنْتَ هُنَا؟
+s [B] Because I want to learn. | لِأَنَّنِي أُرِيدُ أَنْ أَتَعَلَّمَ.
+s [A] Why do you eat ice cream? | لِمَاذَا تَأْكُلُ الْمُثَلَّجَاتِ؟
+s [B] Because it's sweet and cold. | لِأَنَّهَا حُلْوَةٌ وَبَارِدَةٌ.
+s [A] Why are you holding your head? | لِمَاذَا تُمْسِكُ رَأْسَكَ؟
+s [B] Because I have a headache. | لِأَنَّ عِنْدِي صُدَاعًا.
+you Why do you like ice cream? | Because it's sweet. | لِمَاذَا تُحِبُّ الْمُثَلَّجَاتِ؟ | Because it's ____. / Because ____.
+s When I feel happy, I laugh. | حِينَ أَشْعُرُ بِالسَّعَادَةِ، أَضْحَكُ.
+s When I feel sad, I cry. | حِينَ أَشْعُرُ بِالْحُزْنِ، أَبْكِي.
+s It's blue. It rhymes with cry. | إِنَّهَا زَرْقَاءُ، وَقَافِيَتُهَا مِثْلُ كَلِمَةِ ‹cry›.
+qa It's blue. It rhymes with cry. What is it? | The sky. | The sea. | A star.
+qo Because I was very hungry.
+qk globe
+qk ship
+
+@lesson phonics | Too big, not big enough | كَبِيرٌ أَكْثَرَ مِمَّا يَنْبَغِي! | 48-49 | 117-118 | 📮
+> هَذِهِ كَلِمَاتٌ جَمَعَهَا الْكِتَابُ لِنُرَاجِعَ الْأَصْوَاتَ الَّتِي تَعَلَّمْنَاهَا. لَوِّنِ الْحُرُوفَ الَّتِي تَقِفُ مَعًا.
+snd ea | نَسْمَعُ ‹/ee/› فِي ‹seas›، لَكِنَّهَا فِي ‹beautiful› جُزْءٌ مِنْ فَرِيقٍ أَكْبَرَ. | seas beautiful
+snd ou | نَسْمَعُ ‹/ow/›. | clouds
+snd gh | نَسْمَعُ ‹/f/›. | enough laughing
+snd ph | نَسْمَعُ ‹/f/›. | photo
+snd i_e | نَسْمَعُ ‹/eye/›. | white shining
+snd ue | نَسْمَعُ ‹/yoo/›. | barbecue
+snd sq | نَسْمَعُ ‹/skw/›. | square squid
+snd sc | نَسْمَعُ ‹/sk/›. | scarf
+w beautiful | جَمِيلٌ | 🌸
+w clouds | سُحُبٌ | ☁️
+w seas | بِحَارٌ | 🌊
+w interesting | مُشَوِّقٌ | 🧐
+w silently | بِصَمْتٍ | 🤫
+w shining | لَامِعٌ | ✨
+ql cl[ou]ds | ow, oo
+ql enou[gh] | f, ph
+ql [ph]oto | f, gh
+ql [sq]uare | sk, sc
+t The days of the week | أَيَّامُ الْأُسْبُوعِ
+tab الْأَيَّامُ السَّبْعَةُ
+r Sunday | الْأَحَدُ
+r Monday | الِاثْنَيْنِ
+r Tuesday | الثُّلَاثَاءُ
+r Wednesday | الْأَرْبِعَاءُ
+r Thursday | الْخَمِيسُ
+r Friday | الْجُمُعَةُ
+r Saturday | السَّبْتُ
+end
+> كُلُّ الْأَيَّامِ تَنْتَهِي بِكَلِمَةِ ‹day› أَيْ: يَوْمٌ. وَنَكْتُبُ أَوَّلَ حَرْفٍ مِنْهَا كَبِيرًا.
+> فِي يَوْمِ الْأَرْبِعَاءِ حَرْفُ ‹#d› الْأَوَّلُ سَاكِتٌ: نَكْتُبُ ‹#Wednesday›، وَنَقُولُ ‹Wednesday›.
+qg Monday, Tuesday, [Wednesday]. | Friday, Sunday
+qm Friday | السَّبْتُ; الْأَحَدُ
+qm Sunday | الِاثْنَيْنِ; الْخَمِيسُ
+t The months of the year | شُهُورُ السَّنَةِ
+tab الشُّهُورُ الِاثْنَا عَشَرَ
+r January | يَنَايِرُ: الشَّهْرُ الْأَوَّلُ
+r February | فِبْرَايِرُ: الشَّهْرُ الثَّانِي
+r March | مَارِسُ: الشَّهْرُ الثَّالِثُ
+r April | أَبْرِيلُ: الشَّهْرُ الرَّابِعُ
+r May | مَايُو: الشَّهْرُ الْخَامِسُ
+r June | يُونْيُو: الشَّهْرُ السَّادِسُ
+r July | يُولْيُو: الشَّهْرُ السَّابِعُ
+r August | أَغُسْطُسُ: الشَّهْرُ الثَّامِنُ
+r September | سِبْتَمْبَرُ: الشَّهْرُ التَّاسِعُ
+r October | أُكْتُوبَرُ: الشَّهْرُ الْعَاشِرُ
+r November | نُوفَمْبَرُ: الشَّهْرُ الْحَادِيَ عَشَرَ
+r December | دِيسَمْبَرُ: الشَّهْرُ الثَّانِيَ عَشَرَ
+end
+> كَثِيرٌ مِنَ الشُّهُورِ تُشْبِهُ أَسْمَاءَهَا بِالْعَرَبِيَّةِ، فَاسْتَمِعْ وَقَارِنْ!
+qg January, February, [March]. | May, July
+qa Which month comes after June? | July. | May. | March.
+qa What is the last month of the year? | December. | January. | August.
+t Pronouns | الضَّمَائِرُ
+tab ثَلَاثُ عَائِلَاتٍ مِنَ الضَّمَائِرِ
+r I, me, mine | أَنَا، وَلِي
+r you, you, yours | أَنْتَ، وَلَكَ
+r he, him, his | هُوَ، وَلَهُ
+r she, her, hers | هِيَ، وَلَهَا
+r it, it | لِغَيْرِ الْإِنْسَانِ
+r we, us, ours | نَحْنُ، وَلَنَا
+r they, them, theirs | هُمْ، وَلَهُمْ
+end
+> الْعَائِلَةُ الْأُولَى قَبْلَ الْفِعْلِ، وَالثَّانِيَةُ بَعْدَ الْفِعْلِ، وَالثَّالِثَةُ تُخْبِرُنَا لِمَنْ هَذَا الشَّيْءُ.
+qg He saw [us] at the park. | we, ours
+qg This book is [mine]. | me, I
+t Too big! | قَمِيصِي الْجَدِيدُ
+> كَلِمَةُ ‹too› قَبْلَ الصِّفَةِ مَعْنَاهَا: أَكْثَرُ مِمَّا يَنْبَغِي. ‹too big› أَيْ: كَبِيرٌ جِدًّا، فَلَا يُنَاسِبُنِي.
+> وَكَلِمَةُ ‹enough› تَأْتِي بَعْدَ الصِّفَةِ. ‹big enough› أَيْ: كَبِيرٌ بِمَا يَكْفِي.
+w mall | مَرْكَزُ التَّسَوُّقِ | 🏬
+w bought | اِشْتَرَى | 🛍️
+w took it back | أَعَادَهُ | ↩️
+chant A New Shirt | قَصِيدَةُ: قَمِيصٌ جَدِيدٌ
+l I went to the mall and bought a new shirt. | ذَهَبْتُ إِلَى السُّوقِ، وَاشْتَرَيْتُ قَمِيصًا جَدِيدًا.
+l I put it on, but it was too big. | لَبِسْتُهُ، لَكِنَّهُ كَانَ كَبِيرًا جِدًّا.
+l I took it back and got a smaller one. | أَعَدْتُهُ، وَأَخَذْتُ وَاحِدًا أَصْغَرَ.
+l I put it on, but it wasn't big enough. | لَبِسْتُهُ، لَكِنَّهُ لَمْ يَكُنْ كَبِيرًا بِمَا يَكْفِي.
+l What can I do? | مَاذَا أَفْعَلُ؟
+end
+act I put it on, but it was too big. | تَخَيَّلْ أَنَّ قَمِيصَكَ أَكْبَرُ مِنْكَ، وَأَنَّ كُمَّيْهِ طَوِيلَانِ! | 👕
+qg The shirt was [too] big for me. | enough, two
+qg The shirt wasn't big [enough]. | too, very
+qa What did he buy? | A new shirt. | A new belt. | A new hat.
+adv There is no place like home. | لَا مَكَانَ مِثْلُ الْبَيْتِ. | تُسَافِرُ وَتَسْتَمْتِعُ، ثُمَّ تَعُودُ إِلَى بَيْتِكَ وَأَهْلِكَ، فَتَشْعُرُ أَنَّهُ أَجْمَلُ مَكَانٍ.
+t Holiday Postcard | بِطَاقَةٌ مِنَ الرِّحْلَةِ
+w postcard | بِطَاقَةٌ بَرِيدِيَّةٌ | 📮 | عَلَى وَجْهِهَا صُورَةُ الْمَكَانِ، وَعَلَى ظَهْرِهَا رِسَالَةٌ قَصِيرَةٌ.
+w email | بَرِيدٌ إِلِكْتِرُونِيٌّ | 📧
+s Sunday, August 7th. From Honolulu. | الْأَحَدُ، السَّابِعُ مِنْ أَغُسْطُسَ. مِنْ هُونُولُولُو.
+s Dear Saeed, | عَزِيزِي سَعِيدُ، | الرِّسَالَةُ تَبْدَأُ بِكَلِمَةِ ‹Dear› وَبَعْدَهَا الِاسْمُ.
+s How are you? I'm in Hawaii. | كَيْفَ حَالُكَ؟ أَنَا فِي هَاوَايْ.
+s It took six hours to fly here. | اِسْتَغْرَقَتِ الرِّحْلَةُ بِالطَّائِرَةِ سِتَّ سَاعَاتٍ. | الْفِعْلُ ‹took› هُوَ الْمَاضِي مِنْ ‹take›.
+s I'm having a great time in Honolulu. | أَقْضِي وَقْتًا رَائِعًا فِي هُونُولُولُو.
+s I'm learning to surf. It's great! | أَتَعَلَّمُ رُكُوبَ الْأَمْوَاجِ. إِنَّهُ رَائِعٌ!
+s See you soon, | أَرَاكَ قَرِيبًا،
+s Billy | بِيلِي | فِي آخِرِ الرِّسَالَةِ نَكْتُبُ اسْمَ الْمُرْسِلِ.
+qa Who wrote the postcard? | Billy. | Saeed. | Honolulu.
+qa What is Billy learning? | To surf. | To cook. | To ski.
+qg It [took] six hours to fly here. | takes, take
+s Dear Mark, How are you? I'm in Saudi Arabia. | عَزِيزِي مَارْك، كَيْفَ حَالُكَ؟ أَنَا فِي الْمَمْلَكَةِ الْعَرَبِيَّةِ السُّعُودِيَّةِ.
+s It took ten hours to fly here. I'm having a great time. | اِسْتَغْرَقَتِ الرِّحْلَةُ عَشْرَ سَاعَاتٍ. أَقْضِي وَقْتًا رَائِعًا.
+s I'm learning to ride. It's fantastic. | أَتَعَلَّمُ رُكُوبَ الْخَيْلِ. إِنَّهُ مُدْهِشٌ.
+s The desert is amazing! | الصَّحْرَاءُ مُذْهِلَةٌ!
+s See you soon, Omar | أَرَاكَ قَرِيبًا. عُمَرُ
+w desert | صَحْرَاءُ | 🏜️ | لَا تَخْلِطْ بَيْنَهَا وَبَيْنَ ‹dessert› الَّتِي تَعْنِي الْحَلْوَى.
+qg The [desert] is amazing! | dessert, mall
+tab كَلِمَاتٌ وَعَكْسُهَا
+r cold, hot | بَارِدٌ، حَارٌّ
+r slow, fast | بَطِيءٌ، سَرِيعٌ
+r the beginning, the end | الْبِدَايَةُ، النِّهَايَةُ
+end
+you How are you? | I'm fine, thank you. | كَيْفَ حَالُكَ؟ | I'm fine/good/great/okay/happy (thank you) (thanks).
+you Tell me about a trip. | I'm having a great time. | حَدِّثْنِي عَنْ رِحْلَةٍ. | I'm ____. / I went to ____. / It was ____.
+qo I'm having a great time.
+qk soon
+
+@lesson practice | Silent letters and endings | حُرُوفٌ سَاكِتَةٌ وَنِهَايَاتٌ غَرِيبَةٌ | 60-61 | | 🤫
+> بَعْضُ الْحُرُوفِ تُحِبُّ الصَّمْتَ. نَكْتُبُهَا، وَلَا نَقُولُهَا أَبَدًا!
+snd kn | حَرْفُ ‹#k› سَاكِتٌ، فَنَسْمَعُ ‹/n/› فَقَطْ. | knob knock knee knife
+snd igh | الْحَرْفَانِ ‹#gh› سَاكِتَانِ، فَنَسْمَعُ ‹/eye/›. | night light right
+snd wr | حَرْفُ ‹#w› سَاكِتٌ، فَنَسْمَعُ ‹/r/› فَقَطْ. | write wrist
+w knob | مِقْبَضُ الْبَابِ | svg:knob
+w knock | يَطْرُقُ الْبَابَ | 🚪
+w knee | رُكْبَةٌ | 🦵
+w knife | سِكِّينٌ | 🔪
+w night | لَيْلٌ | 🌙
+w light | ضَوْءٌ | 💡
+w right | صَحِيحٌ، يَمِينٌ | ✅
+w write | يَكْتُبُ | ✍️ | صَوْتُهَا مِثْلُ كَلِمَةِ ‹right› تَمَامًا.
+w wrist | رُسْغٌ | ⌚
+s He knocks on the door at night. | يَطْرُقُ الْبَابَ لَيْلًا.
+s Write with your right hand. | اُكْتُبْ بِيَدِكَ الْيُمْنَى.
+ql [kn]ife | n, k
+ql n[igh]t | ie, y
+ql [wr]ite | r, w
+snd le | فِي آخِرِ الْكَلِمَةِ نَسْمَعُ لَامًا خَفِيفَةً: ‹/ul/›. | bubble table needle bottle
+w bubble | فُقَّاعَةٌ | svg:bubble
+w table | طَاوِلَةٌ | svg:table
+w needle | إِبْرَةٌ | 🪡
+w bottle | زُجَاجَةٌ | 🍼
+ql bubb[le] | el, ll
+ql tab[le] | el, il
+snd tion | أَرْبَعَةُ حُرُوفٍ، وَصَوْتٌ قَصِيرٌ: ‹/shun/›. | lotion station
+snd ture | وَهُنَا نَسْمَعُ ‹/cher/›. | picture future
+snd tch | ثَلَاثَةُ حُرُوفٍ، وَصَوْتٌ وَاحِدٌ: ‹/ch/›. | catch match sketch switch
+w lotion | مُرَطِّبُ الْبَشَرَةِ | 🧴
+w station | مَحَطَّةٌ | 🚉
+w picture | صُورَةٌ | 🖼️
+w future | الْمُسْتَقْبَلُ | 🔮
+w catch | يُمْسِكُ | 🤲
+w match | عُودُ ثِقَابٍ، مُبَارَاةٌ | svg:match
+w sketch | رَسْمٌ سَرِيعٌ | ✏️
+w switch | مِفْتَاحُ الْكَهْرَبَاءِ | svg:switch
+s There is a picture of the station. | هُنَاكَ صُورَةٌ لِلْمَحَطَّةِ.
+s Switch on the light and catch the bottle! | أَشْعِلِ الضَّوْءَ وَأَمْسِكِ الزُّجَاجَةَ!
+ql lo[tion] | shon, ture
+ql pic[ture] | tion, cher
+ql ca[tch] | ch, sh
+t Knock, knock! | نُكْتَةُ مَنْ بِالْبَابِ؟
+> هَذِهِ نُكْتَةٌ مَشْهُورَةٌ: يَقُولُ الزَّائِرُ اسْمًا، ثُمَّ يَتَحَوَّلُ الِاسْمُ إِلَى جُمْلَةٍ مُضْحِكَةٍ!
+s [A] Knock, knock! | طَقْ، طَقْ!
+s [B] Who's there? | مَنْ بِالْبَابِ؟
+s [A] Lettuce. | خَسٌّ!
+s [B] Lettuce who? | أَيُّ خَسٍّ؟
+s [A] Lettuce in. It's cold out here! | دَعُونَا نَدْخُلْ! الْجَوُّ بَارِدٌ فِي الْخَارِجِ. | سِرُّ النُّكْتَةِ: كَلِمَةُ ‹lettuce› صَوْتُهَا مِثْلُ ‹let us› أَيْ: دَعُونَا!
+s [A] Knock, knock! | طَقْ، طَقْ!
+s [B] Who's there? | مَنْ بِالْبَابِ؟
+s [A] Isabel. | إِيزَابِيلْ.
+s [B] Isabel who? | إِيزَابِيلْ مَنْ؟
+s [A] Isabel necessary on a bicycle? | هَلِ الْجَرَسُ ضَرُورِيٌّ لِلدَّرَّاجَةِ؟ | سِرُّ النُّكْتَةِ: كَلِمَةُ ‹Isabel› صَوْتُهَا مِثْلُ ‹Is a bell› أَيْ: هَلِ الْجَرَسُ!
+w lettuce | خَسٌّ | 🥬
+w bell | جَرَسٌ | 🔔
+w necessary | ضَرُورِيٌّ | ❗
+qa Knock, knock! | Who's there? | Good night. | You're welcome.
+qg Lettuce in. It's [cold] out here! | knock, bell
+you Knock, knock! | Who's there? | طَقْ، طَقْ! | Who's there?
+qp knee | knife, knob
+qp needle | bubble, table
+qk night
+qk catch
+you Say it: a knee, a table, a picture. | A knee, a table, a picture. | رُكْبَةٌ، طَاوِلَةٌ، صُورَةٌ. | A knee (a) table (a) picture.

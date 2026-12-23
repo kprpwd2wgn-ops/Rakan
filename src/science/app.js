@@ -270,7 +270,7 @@ function player(arg) {
   const L = arg.L || arg, si = arg.L ? arg.si : null, part = si != null ? L.parts[si] : null;
   const review = L.kind === 'review';
   const scenes = part ? L.scenes.slice(part.a, part.b) : L.kind === 'quiz' ? challenge(L.u) : L.scenes;
-  P = { L, si, scenes, i: 0, tok: 0, ans: {}, auto: ST.set.auto, review, streak: 0 };
+  P = { L, si, scenes, i: 0, tok: P ? P.tok : 0, ans: {}, auto: ST.set.auto, review, streak: 0 };
   tick.at = 0;
   const label = part ? `🚩 المحطة ${num(si + 1)} من ${num(L.parts.length)} · ${seg(part.t)}` : review ? '🔁 ' + CORE.revTitle : `🏆 ${CORE.chTitle} · ${esc(uname(L.u))}`;
   app.innerHTML = `<div class="player">

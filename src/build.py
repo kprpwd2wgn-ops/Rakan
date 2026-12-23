@@ -185,6 +185,23 @@ def build_wecan():
     html=rd('page.html').replace('/*CSS*/',rd('style.css')).replace('/*DATA*/',data).replace('/*ART*/',rd('art.js')).replace('/*APP*/',rd('app.js')).replace('/*MIC*/',rd('mic.js')).replace('/*STATIONS*/',rd('stations.js'))
     open(os.path.join(O,'we-can-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built we-can-3-explain.html',len(html),content.stats(book))
+# ---- روبو يشرح We Can! 3 — الجزء الثاني: python3 src/build.py wecan2  ->  we-can-3-explain-2.html ----
+# The same program as the first part (src/wecan/app.js, mic.js, stations.js, art.js, style.css) with its own lessons, words and
+# screens from src/wecan2/ (content/*.txt and words.txt, read by book.py; windows.js, art.js, ph.js and letters.js: the letter
+# patterns of a word; style.css). Voices: tools/wecan2-voices.py.
+def build_wecan2():
+    import re
+    S1,S2=os.path.join(R,'wecan'),os.path.join(R,'wecan2'); rd=lambda d,f:open(os.path.join(d,f),encoding='utf-8').read()
+    sys.path.insert(0,S2); import book as bk
+    b=bk.load(); assert not b['idle'],b['idle']; b.pop('idle')
+    data=json.dumps(b,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    ph="const PH = (() => { const RS = { ph: {} }, U = { esc: s => String(s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])) };\n"+rd(S2,'ph.js').rstrip()+"\nreturn PH; })();"
+    html=rd(S2,'page.html')
+    for k,v in (('/*CSS*/',rd(S1,'style.css')),('/*CSS2*/',rd(S2,'style.css')),('/*DATA*/',data),('/*ART*/',rd(S1,'art.js')),('/*ART2*/',rd(S2,'art.js')),('/*PH*/',ph),('/*LETTERS*/',rd(S2,'letters.js')),
+                ('/*APP*/',rd(S1,'app.js')),('/*MIC*/',rd(S1,'mic.js')),('/*STATIONS*/',rd(S1,'stations.js')),('/*WINDOWS*/',rd(S2,'windows.js'))):
+        assert html.count(k)==1,k; html=html.replace(k,v)
+    open(os.path.join(O,'we-can-3-explain-2.html'),'w',encoding='utf-8').write(html)
+    print('built we-can-3-explain-2.html',len(html),bk.stats(b))
 # ---- اختبار We Can! 3: python3 src/build.py wecantest  ->  we-can-3-test.html ----
 # The questions are src/wecantest/bank.js (checked by node tools/wecan-test-check.js); the page is page.html with style.css
 # and app.js, and the drawings of src/wecan/art.js. It speaks only its listening questions, in Sara's clips (sara/voices/).
@@ -309,4 +326,4 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecantest','read','science','sciencetest','sciencepaper','mission','typo']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)

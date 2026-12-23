@@ -34,8 +34,13 @@ word. «My name's ____. / I'm ____.» takes «My name is Ali»; «I'm Ali years�
 An alternative with no ____ or * («Yes, I can.») is a whole sentence: Ollie says it when the answer needs it.
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
-letter by letter. Everything else in an Arabic line is said by Robo, in pieces between the English parts.
+letter by letter, and ‹/sh/› is the sound itself (its keys are SOUNDS in tools/brian_sounds.py). Everything else in an
+Arabic line is said by Robo, in pieces between the English parts.
 Robo's voice is Brian (en-US-BrianMultilingualNeural, told to speak Saudi Arabic), Ollie's is Sara (en-US-SaraNeural).
+
+The second book, «روبو يشرح We Can! 3 — الجزء الثاني», is written the same way in src/wecan2/content/: load(folder, order)
+reads it (src/wecan2/book.py adds the words of every lesson). There a @lesson line has two more parts: the workbook's
+pages and the picture of the lesson's window.
 """
 import json
 import os
@@ -44,7 +49,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the book key (u0, «مفتاح الكتاب») was taken out on 19 Dec 2026 at her request: «احذف منه مفتاح الكتاب ليس له داعي»
 ORDER = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6']
-SEG = re.compile(r'‹(#?)([^›]+)›')
+SEG = re.compile(r'‹(?:/([^›/]+)/|(#?)([^›]+))›')
 ARABIC = re.compile('[\u0621-\u064a]')
 HARAKAT = re.compile('[\u064b-\u0652\u0670]')
 QUIZ = {'qp', 'qm', 'qg', 'qo', 'qk', 'ql', 'qt', 'qa'}
@@ -54,14 +59,14 @@ AND = re.compile('^[\\s،,]*وَ[\\s،,]*$')
 
 
 def pieces(text):
-    """An Arabic line cut into what is said: [('r', arabic) | ('e', english) | ('p', letters to spell)].
+    """An Arabic line cut into what is said: [('r', arabic) | ('e', english) | ('p', letters to spell) | ('x', a sound)].
     A lone «وَ» between two English parts is shown but not said (as pieces() in app.js)."""
     out, at = [], 0
     for m in SEG.finditer(text):
         ar = text[at:m.start()].strip()
         if ARABIC.search(ar) and not AND.match(ar):
             out.append(('r', ar))
-        out.append(('p' if m.group(1) else 'e', m.group(2).strip()))
+        out.append(('x', m.group(1).strip()) if m.group(1) else ('p' if m.group(2) else 'e', m.group(3).strip()))
         at = m.end()
     ar = text[at:].strip()
     if ARABIC.search(ar):
@@ -112,8 +117,12 @@ def parse_file(path, book):
                 book['units'].append(unit)
                 continue
             if tag == '@lesson':
-                kind, en, ar, page = split(rest, 4)
+                kind, en, ar, page, wb, icon = split(rest, 4, 6)
                 lesson = {'id': f'u{unit["n"]}l{len(unit["lessons"]) + 1}', 'kind': kind, 'en': en, 'a': ar, 'page': page, 'scenes': []}
+                if wb:
+                    lesson['wb'] = wb
+                if icon:
+                    lesson['icon'] = icon
                 unit['lessons'].append(lesson)
                 continue
             if lesson is None:
@@ -265,10 +274,10 @@ def chant_scenes(book, block):
     return out
 
 
-def load(checked=True):
+def load(checked=True, folder=None, order=None):
     book = {'units': [], 'chants': [], 'words': {}}
-    for name in ORDER:
-        path = os.path.join(HERE, 'content', name + '.txt')
+    for name in order or ORDER:
+        path = os.path.join(folder or os.path.join(HERE, 'content'), name + '.txt')
         if os.path.exists(path):
             parse_file(path, book)
     if checked:
@@ -496,8 +505,8 @@ def check(book):
 
 
 def spoken(book):
-    """Every line the page can say from the book: {'e': set(english), 'p': set(spelled), 'r': set(arabic)}."""
-    out = {'e': set(), 'p': set(), 'r': set()}
+    """Every line the page can say from the book: {'e': set(english), 'p': set(spelled), 'r': set(arabic), 'x': set(sounds)}."""
+    out = {'e': set(), 'p': set(), 'r': set(), 'x': set()}
 
     def ar(text):
         for k, v in pieces(text):

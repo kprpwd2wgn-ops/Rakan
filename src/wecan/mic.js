@@ -7,7 +7,7 @@
    Nothing he says is kept as sound or sent anywhere by this page, and no device voice speaks. */
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const GH = 'https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-explain.html';
+const GH = APP.gh;
 const EAR = {
   dict: null, asked: false, blocked: false, cur: null, fake: null, why: '',
   init() { if (this.asked) return; this.asked = true;

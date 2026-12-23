@@ -107,7 +107,7 @@ w five ten | الْخَامِسَةُ وَعَشْرُ دَقَائِقَ | 5:10
 w nine twenty-five | التَّاسِعَةُ وَخَمْسٌ وَعِشْرُونَ دَقِيقَةً | 9:25
 w ten fifteen | الْعَاشِرَةُ وَالرُّبْعُ | 10:15
 w eleven forty-five | الْحَادِيَةَ عَشْرَةَ وَخَمْسٌ وَأَرْبَعُونَ دَقِيقَةً | 11:45
-> لَاحِظْ: نَقُولُ السَّاعَةَ أَوَّلًا، ثُمَّ الدَّقَائِقَ. ‹four fifteen›، أَيِ: الرَّابِعَةُ وَخَمْسَ عَشْرَةَ دَقِيقَةً.
+> لَاحِظْ: نَقُولُ السَّاعَةَ أَوَّلًا، ثُمَّ الدَّقَائِقَ. ‹four fifteen›، أَيْ: الرَّابِعَةُ وَخَمْسَ عَشْرَةَ دَقِيقَةً.
 qp seven thirty | seven o'clock, nine thirty
 qp four fifteen | five ten, ten fifteen
 qp eleven forty-five | nine twenty-five, two twenty
@@ -168,8 +168,8 @@ ql I have a cute c[a]t as a pet. | u, o
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ng› ‹#nk› ‹#ck› | 40-41
 > حَرْفَانِ فِي الْآخِرِ يَصْنَعَانِ صَوْتًا وَاحِدًا.
 snd ng | ‹#ng› نُونٌ تَخْرُجُ مِنَ الْأَنْفِ، وَحَرْفُ ‹#g› فِيهَا لَا يُنْطَقُ وَاضِحًا. | ring spring swing wing
-snd nk | ‹#nk› تُنْطَقُ «نْكْ». | think drink ink
-snd ck | ‹#ck› تُنْطَقُ «كْ» وَاحِدَةً، مَعَ أَنَّهُمَا حَرْفَانِ. | rock clock back thick
+snd nk | ‹#nk› تُنْطَقُ ‹/nk/›. | think drink ink
+snd ck | ‹#ck› تُنْطَقُ ‹/k/› وَاحِدَةً، وَهُمَا حَرْفَانِ. | rock clock back thick
 w think | يُفَكِّرُ | 🤔
 w ring | خَاتَمٌ | 💍
 w spring | الرَّبِيعُ | 🌷
@@ -197,10 +197,10 @@ s Can you call me on the phone? Okay. | هَلْ تَتَّصِلُ بِي بِ�
 s Do you like chocolate? Yes, I do. | هَلْ تُحِبُّ الشُّوكُولَاتَةَ؟ نَعَمْ.
 s Do you see a shark? Yes, I do. | هَلْ تَرَى سَمَكَةَ قِرْشٍ؟ نَعَمْ.
 > كُلُّ هَذِهِ الْكَلِمَاتِ تَبْدَأُ بِحَرْفَيْنِ لَهُمَا صَوْتٌ وَاحِدٌ: ‹#sh› ‹#ch› ‹#ph› ‹#wh›.
-snd sh | ‹#sh› تُنْطَقُ «شْ». | sheep ship shark
-snd ch | ‹#ch› تُنْطَقُ «تْشْ». | cheese chocolate cherry
-snd ph | ‹#ph› تُنْطَقُ «فْ». | phone photo elephant
-snd wh | ‹#wh› تُنْطَقُ «وْ». | white whale whistle
+snd sh | ‹#sh› تُنْطَقُ ‹/sh/›. | sheep ship shark
+snd ch | ‹#ch› تُنْطَقُ ‹/ch/›. | cheese chocolate cherry
+snd ph | ‹#ph› تُنْطَقُ ‹/f/›. | phone photo elephant
+snd wh | ‹#wh› تُنْطَقُ ‹/w/›. | white whale whistle
 w ship | سَفِينَةٌ | 🚢
 w phone | هَاتِفٌ | ☎️
 w chocolate | شُوكُولَاتَةٌ | 🍫
@@ -218,8 +218,8 @@ qa Do birds have wings? | Yes, they do. | No, they don't.
 ql A do[l]phin can swim very fast. | r, n
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 58-59
-snd ng | «نْغْ» خَفِيفَةٌ مِنَ الْأَنْفِ. | ring swing wing
-snd ck | تُنْطَقُ «كْ». | rock sick duck back clock
+snd ng | ‹/ng/› خَفِيفَةٌ مِنَ الْأَنْفِ. | ring swing wing
+snd ck | تُنْطَقُ ‹/k/›. | rock sick duck back clock
 snd g | ‹#g› وَحْدَهَا صَوْتُهَا وَاضِحٌ، مِثْلُ الْجِيمِ الْمِصْرِيَّةِ. | rug bug bag
 w rug | سَجَّادَةٌ صَغِيرَةٌ | svg:rug
 w bug | حَشَرَةٌ | 🐛

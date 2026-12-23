@@ -3,6 +3,10 @@
    English (Sara's recorded voice, en-US-SaraNeural): the voices she chose on 18 Dec 2026.
    Every clip is in we-can-3-explain/voices/pack-*.mp3; packs.json says where. No device voice, no music. */
 'use strict';
+// the second part of the book (src/wecan2/) is this same program with its own settings, screens and voices: BOOKAPP, then
+// APP.screens, APP.leave() when a screen is left, APP.answered(question, right), APP.won(lesson, station), APP.kpis()
+const APP = Object.assign({ key: 'rakan-wecan3-explain-v1', dir: 'we-can-3-explain/voices', name: 'روبو يشرح We Can! 3',
+  gh: 'https://kprpwd2wgn-ops.github.io/Rakan/we-can-3-explain.html', screens: {} }, typeof BOOKAPP === 'object' ? BOOKAPP : {});
 const app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -32,13 +36,13 @@ const PRAISE = ["Great job!", "Well done!", "Excellent!", "You got it!", "Super!
 const EN_UI = ["Unit Challenge", "True", "False"];
 /*CORE-END*/
 
-/* ---------- what is said: Arabic lines hold English parts in ‹ › (‹#abc› is spelled) ---------- */
+/* ---------- what is said: Arabic lines hold English parts in ‹ › (‹#abc› is spelled, ‹/sh/› is the sound itself) ---------- */
 function pieces(text) {
-  const out = []; let at = 0; const re = /‹(#?)([^›]+)›/g; let m;
+  const out = []; let at = 0; const re = /‹(?:\/([^›\/]+)\/|(#?)([^›]+))›/g; let m;
   while ((m = re.exec(text))) {
     const ar = text.slice(at, m.index).trim();
     if (AR_LETTER.test(ar) && !/^[\s،,]*وَ[\s،,]*$/.test(ar)) out.push({ k: 'r', t: ar });  // a lone «وَ» between English parts is not said
-    out.push({ k: m[1] ? 'p' : 'e', t: m[2].trim() });
+    out.push(m[1] ? { k: 'x', t: m[1].trim() } : { k: m[2] ? 'p' : 'e', t: m[3].trim() });
     at = re.lastIndex;
   }
   const ar = text.slice(at).trim();
@@ -46,14 +50,14 @@ function pieces(text) {
   return out;
 }
 // how an Arabic line looks: no harakat, English parts in blue
-const seg = text => esc(plain(text)).replace(/‹(#?)([^›]+)›/g, (_, sp, t) => `<b class="en${sp ? ' sp' : ''}">${t}</b>`);
+const seg = text => esc(plain(text)).replace(/‹(?:\/([^›\/]+)\/|(#?)([^›]+))›/g, (_, x, sp, t) => x ? `<b class="en snd1">/${x}/</b>` : `<b class="en${sp ? ' sp' : ''}">${t}</b>`);
 const E = t => ({ k: 'e', t });
 const R = text => pieces(text);
 
 /* ---------- the recorded voices, in pack files ---------- */
 function fnv(text) { let h = 2166136261; for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 const VO = {
-  dir: 'we-can-3-explain/voices', ctx: null, idx: null, packs: {}, bufs: {}, order: [], src: null, ready: null, tok: 0,
+  dir: APP.dir, ctx: null, idx: null, packs: {}, bufs: {}, order: [], src: null, ready: null, tok: 0,
   start() {
     if (this.ready) return this.ready;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -86,15 +90,17 @@ const VO = {
     return p;
   },
   stop() { this.tok++; if (this.src) { try { this.src.onended = null; this.src.stop(); } catch (e) {} this.src = null; } speaking(''); },
-  est(x) { return x.k === 'r' ? .5 + x.t.length * .072 : x.k === 'p' ? .4 + x.t.replace(/\W/g, '').length * .42 : .45 + x.t.split(/\s+/).length * .36; },
-  // one line: {k:'e'|'r'|'p', t, on(seconds)}; English sentences use the slow copy when 🐢 is on
+  est(x) { return x.k === 'r' ? .5 + x.t.length * .072 : x.k === 'p' ? .4 + x.t.replace(/\W/g, '').length * .42 : x.k === 'x' ? .5 : .45 + x.t.split(/\s+/).length * .36; },
+  // one line: {k:'e'|'r'|'p'|'x', t, on(seconds)}; English sentences are said slowly when 🐢 is on: from the slow copy
+  // (the first part's packs have them) or, where there is none, from the clip itself, stretched here; {slow: rate} asks for it
   async play(x, tok) {
     await this.ready;
     if (tok !== this.tok) return;
     let b = null;
     if (this.ctx && this.idx) {
-      if (x.k === 'e' && ST.set.slow && /\s/.test(x.t)) b = await this.clip('z' + fnv(x.t));
-      if (!b) b = await this.clip(x.k + fnv(x.t));
+      const slow = x.k === 'e' && ST.set.slow && /\s/.test(x.t);
+      if (slow && !x.slow) b = await this.clip('z' + fnv(x.t));
+      if (!b) { b = await this.clip(x.k + fnv(x.t)); if (b && (x.slow || slow)) b = slower(b, x.slow || .75); }
     }
     if (tok !== this.tok) return;
     speaking(x.k === 'r' ? 'robo' : 'ollie');
@@ -111,7 +117,7 @@ const VO = {
   // say a list in order: lines, pauses in ms, or functions to call on the way; resolves true if it was not stopped
   async say(list) {
     this.stop(); const tok = this.tok;
-    for (const x of [].concat(list).flat(Infinity)) {
+    for (const x of [].concat(list).flat(Infinity).flatMap(oneByOne)) {
       if (tok !== this.tok) return false;
       if (typeof x === 'number') { speaking(''); await wait(x); continue; }
       if (typeof x === 'function') { x(); continue; }
@@ -122,6 +128,37 @@ const VO = {
     return true;
   },
 };
+// where the letters are recorded one by one (APP.letters), a spelled word is said from them
+const oneByOne = x => x && x.k === 'p' && APP.letters ? x.t.replace(/[^A-Za-z]/g, '').toLowerCase().split('').map(t => ({ k: 'p', t })) : [x];
+// a slower copy of a clip at the same pitch (WSOLA): 40 ms windows laid further apart, each moved a little to where its wave
+// continues the one before it best
+const SLOWED = new WeakMap();
+function slower(b, rate) {
+  const was = SLOWED.get(b);
+  if (was && was.rate === rate) return was.buf;
+  const sr = b.sampleRate, x = b.getChannelData(0), n = x.length, H = Math.round(sr * .02), N = 2 * H, S = Math.round(sr * .012);
+  const win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = .5 - .5 * Math.cos(2 * Math.PI * (i + .5) / N);
+  const out = new Float32Array(Math.ceil(n / rate) + 2 * N); let pos = 0, end = 0;
+  for (let k = 0; ; k++) {
+    const want = Math.round(k * H * rate); let best = want;
+    if (want + S + N >= n) break;
+    if (k) {
+      const ref = pos + H, fit = (p, st) => { let c = 0, e = 1e-9; for (let i = 0; i < H; i += st) { c += x[ref + i] * x[p + i]; e += x[p + i] * x[p + i]; } return c / Math.sqrt(e); };
+      let top = -Infinity;
+      if (ref + H < n) {
+        for (let d = -S; d <= S; d += 6) if (want + d >= 0) { const c = fit(want + d, 6); if (c > top) { top = c; best = want + d; } }
+        const mid = best; top = -Infinity;
+        for (let d = -5; d <= 5; d++) if (mid + d >= 0) { const c = fit(mid + d, 3); if (c > top) { top = c; best = mid + d; } }
+      }
+    }
+    const o = k * H; for (let i = 0; i < N; i++) out[o + i] += x[best + i] * (k || i >= H ? win[i] : 1);
+    pos = best; end = o + N;
+  }
+  if (!end) return b;
+  const buf = VO.ctx.createBuffer(1, end, sr); buf.getChannelData(0).set(out.subarray(0, end));
+  SLOWED.set(b, { rate, buf });
+  return buf;
+}
 function speaking(who) {
   document.querySelectorAll('.cast .robo, .sayc .robo').forEach(el => el.classList.toggle('talk', who === 'robo'));
   document.querySelectorAll('.cast .ollie').forEach(el => el.classList.toggle('talk', who === 'ollie'));
@@ -184,7 +221,7 @@ let toastT = 0;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2400); }
 
 /* ---------- progress, kept in this browser ---------- */
-const KEY = 'rakan-wecan3-explain-v1';
+const KEY = APP.key;
 const DEF = () => ({ ls: {}, set: { sfx: true, auto: true, slow: false }, hello: false, miss: {}, won: [], learned: 0, days: {}, tot: { ok: 0, no: 0 }, mic: { ok: 0, no: 0 }, fix: [] });
 let ST = (() => { try { const r = localStorage.getItem(KEY); if (r) { const o = Object.assign(DEF(), JSON.parse(r)); o.set = Object.assign(DEF().set, o.set); return o; } } catch (e) {} return DEF(); })();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
@@ -206,7 +243,7 @@ UNITS.forEach(u => {
 });
 const LESSON = {}; UNITS.forEach(u => u.lessons.forEach(L => { LESSON[L.id] = L; }));
 const KIND_ICON = { key: '🗝️', talk: '🔍', grammar: '🧠', rhythm: '📚', phonics: '🔤', practice: '🅰️', quiz: '🏆' };
-const wordOf = e => WORDS[String(e).toLowerCase()];
+const wordOf = e => { const k = String(e).toLowerCase(); return WORDS[k] || (BOOK.lex || {})[k]; };   // the second part's book has a meaning for every word (lex)
 const unitWords = u => Object.values(WORDS).filter(w => w.u === u.n);
 const totalStars = () => Object.values(ST.ls).reduce((a, l) => a + (l.s || 0), 0);
 const starRow = (n, max = 3) => `<span class="stars">${Array.from({ length: max }, (_, k) => `<span class="${k < n ? '' : 'off'}">⭐</span>`).join('')}</span>`;
@@ -217,11 +254,11 @@ const isPic = p => p && !/^[\dA-Za-z:.,+\- ]+$/.test(p);
 let SC = { name: '' };
 const nav = [];
 function go(name, arg, push = true) {
-  VO.stop(); GT++; window.onresize = null;
+  VO.stop(); GT++; window.onresize = null; if (APP.leave) APP.leave();
   if (push && SC.name && SC.name !== 'splash') nav.push(SC);
   SC = { name, arg };
   window.scrollTo(0, 0);
-  ({ splash, home, unit, map: lessonMap, player, reward, album, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, end: endScreen, report: reportPage })[name](arg);
+  Object.assign({ splash, home, unit, map: lessonMap, player, reward, album, words: wordBook, chants: chantList, reader, rules: ruleList, sounds: soundList, end: endScreen, report: reportPage }, APP.screens)[name](arg);
 }
 function back() { VO.stop(); const s = nav.pop(); if (s) go(s.name, s.arg, false); else go('home', null, false); }
 const topBar = (title, sub) => `<div class="top"><button class="icon-btn" data-act="back" aria-label="رجوع">➡️</button><h2>${title}${sub ? `<small>${sub}</small>` : ''}</h2><span class="starcount">⭐ ${num(totalStars())}</span></div>`;
@@ -306,7 +343,7 @@ function player(arg) {
   const L = arg.L || arg, si = arg.L ? arg.si : null, part = si != null ? L.parts[si] : null;
   const review = L.kind === 'review';
   const scenes = part ? L.scenes.slice(part.a, part.b) : L.kind === 'quiz' ? challenge(L.u) : L.scenes;
-  P = { L, si, scenes, i: 0, tok: 0, ans: {}, mic: {}, auto: ST.set.auto, review, streak: 0 };
+  P = { L, si, scenes, i: 0, tok: P ? P.tok : 0, ans: {}, mic: {}, auto: ST.set.auto, review, streak: 0 };
   tick.at = 0;
   app.innerHTML = `<div class="player">
     <div class="ptop"><button class="icon-btn" data-act="back" aria-label="خروج">✖️</button><div class="prog" id="prog"><i></i></div><span class="starcount" id="pscore">✔ ${num(0)}</span></div>
@@ -364,6 +401,7 @@ function finish() {
     return go('reward', { L, si: P.si, ok, qs, gold }, false);
   }
   if (P.review) { save(); return go('end', { L, stars: 0, ok, qs, review: true }, false); }
+  if (L.kind === 'sub' || L.kind === 'keep') { save(); return go('end', { L, stars: 0, ok, qs }, false); }   // the second part's own rounds: no stars
   const r = qs ? ok / qs : 1, stars = r >= .85 ? 3 : r >= .6 ? 2 : 1;
   const sv = lsOf(L.id); sv.s = Math.max(sv.s, stars); sv.d = true; sv.at = 0; sv.t = Date.now(); sv.q = [ok, qs]; save();
   go('end', { L, stars, ok, qs }, false);
@@ -558,7 +596,7 @@ function answered(i, ok, el) {
     P.ans[i] = ok;
     if (s.k === 'q') {
       if (!s.re) ST.tot[ok ? 'ok' : 'no']++;
-      learned = remember(s, ok);
+      learned = remember(s, ok); if (APP.answered) APP.answered(s, ok);
       if (!ok && !s.re) P.scenes.push(Object.assign({}, s, { re: 1 }));   // once in the lesson; the review brings it back after
       tick(); save();
     }
@@ -861,7 +899,7 @@ function lastLine(D, html) {
 }
 function reportText() {
   const D = repData(), L = [];
-  L.push(`📘 تقرير «روبو يشرح We Can! 3» — ${dshort(Date.now())}`);
+  L.push(`📘 تقرير «${APP.name}» — ${dshort(Date.now())}`);
   L.push(`✅ الدروس المنتهية: ${num(D.done.length)} من ${num(D.all.length)} · ⭐ ${num(totalStars())}`);
   L.push(`🚩 المحطات: ${num(stickerCount())} من ${num(D.parts)} · 🎖️ ملصقات ذهبية: ${num(D.gold)}`);
   L.push(`⏱️ اليوم: ${mCount(D.today)} · آخر ٧ أيام: ${mCount(D.wk)} في ${dCount(D.wdays)}`);
@@ -869,6 +907,7 @@ function reportText() {
   if (D.micAcc != null) L.push(`🎤 إجاباته بالمايك صحيحة من أول مرة: ${num(D.micAcc)}٪ (من ${qCount(D.mic)})`);
   L.push(`📍 آخر درس: ${lastLine(D)}`);
   if (D.next) L.push(`➡️ التالي: ${iso(lname(D.next))}`);
+  (APP.kpis ? APP.kpis() : []).forEach(([v, t]) => L.push(`🔤 ${t}: ${v}`));
   if (D.focus.length) {
     L.push(`🔁 تحتاج تركيزًا (${qCount(D.focus.length)}):`);
     D.focus.slice(0, 15).forEach(m => { const mn = qmeaning(m.q); L.push(`• ${iso(qlabel(m.q))}${mn ? ' (' + mn + ')' : ''} — أخطأ ${tCount(m.n)}`); });
@@ -899,6 +938,7 @@ function reportPage() {
       ${kpi('✨ ' + num(D.gold), 'ملصقات ذهبية (بلا أي خطأ)')}
       ${kpi(D.micAcc == null ? '—' : num(D.micAcc) + '٪', 'إجابات المايك الصحيحة من أول مرة')}
       ${kpi(num(D.fix.length), 'جمل صحّحها له المايك')}
+      ${(APP.kpis ? APP.kpis() : []).map(([v, t]) => kpi(v, t)).join('')}
     </div>
     <div class="box"><h3>📍 أين وصل</h3>
       <div class="rr"><span class="nm">آخر درس أنهاه<small class="lt">${lastLine(D, true)}</small></span></div>

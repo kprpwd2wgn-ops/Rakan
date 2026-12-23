@@ -5,7 +5,10 @@
 // the poems, the rules and the sounds pages, a your-turn card where no microphone works, then the mistakes review (a
 // lesson answered wrong first, two review rounds a day apart) and the parents' report. The games were taken out on
 // 19 Dec 2026, and the book key (unit 0) the same day. Timers run 20 times faster. Saves one screenshot of each kind of scene.
-// usage: node tools/wecan-play.js [unit numbers...] [--shots <dir>] [--wrong]
+// With --2 it plays the second part (we-can-3-explain-2.html), and then its own screens: every lesson's window, every word of the
+// lesson and its card (letters, meaning, an example, said into the microphone), the lesson's text, its challenge, and the words
+// that come back to be kept in mind.
+// usage: node tools/wecan-play.js [--2] [unit numbers...] [--shots <dir>] [--wrong]
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
@@ -14,9 +17,10 @@ const { chromium } = require('playwright');
   const args = process.argv.slice(2);
   const shotsAt = args.indexOf('--shots'), shots = shotsAt >= 0 ? args[shotsAt + 1] : null;
   const wrong = args.includes('--wrong');
+  const two = args.includes('--2');
   const only = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== '--shots').map(Number);
   if (shots) fs.mkdirSync(shots, { recursive: true });
-  const file = path.resolve(__dirname, '..', 'we-can-3-explain.html');
+  const file = path.resolve(__dirname, '..', two ? 'we-can-3-explain-2.html' : 'we-can-3-explain.html');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1 });
   const errors = [];
@@ -50,7 +54,7 @@ const { chromium } = require('playwright');
           // build questions: tap the tiles in the right order (tile data-i is the place in the answer)
           const n = await page.$$eval('.tile', ts => ts.length);
           const order = [...Array(n).keys()];
-          if (bad) order.reverse();
+          if (bad) order.push(order.shift());   // the first tile last (a word such as «did» reads the same backwards)
           for (const i of order) await page.click(`.tile[data-i="${i}"]`);
         } else if (await page.$('.opt')) {
           const right = await page.evaluate(() => {
@@ -58,19 +62,22 @@ const { chromium } = require('playwright');
             const s = P.scenes[P.i]; const bs = [...document.querySelectorAll('.opt')];
             const txt = b => b.textContent.trim();
             let want = null;
-            if (s.t === 'p') { const w = WORDS[s.e.toLowerCase()]; return bs.findIndex(b => b.innerHTML.includes(w.p.startsWith('svg:') ? 'svg' : w.p)); }
+            if (s.t === 'p') { const d = document.createElement('div'); d.innerHTML = pic(WORDS[s.e.toLowerCase()].p); return bs.findIndex(b => b.innerHTML.includes(d.innerHTML)); }
             if (s.t === 'g') want = s.e.match(/\[([^\]]+)\]/)[1];
             if (s.t === 'l') want = s.e.match(/\[([^\]]+)\]/g).map(x => x.slice(1, -1)).join('_');
             if (s.t === 'a') want = s.ok;
             if (s.t === 't') return s.ok ? 0 : 1;
-            if (s.t === 'm') { const w = WORDS[s.e.toLowerCase()]; want = w ? w.a.replace(/[\u064B-\u0652\u0670]/g, '') : null; }
+            if (s.t === 'm') { const w = wordOf(s.e); want = w ? w.a.replace(/[\u064B-\u0652\u0670]/g, '') : null; }
             if (s.t === 'c') { const q = chantGap(s.c, s.n); want = q ? q.ans : null; }
-            return want == null ? 0 : Math.max(0, bs.findIndex(b => txt(b) === want));
+            return want == null ? -1 : bs.findIndex(b => txt(b) === want);
           });
+          if (right < 0) { errors.push(`${label}: the right answer is not among the choices of ${await page.evaluate(() => JSON.stringify(P.scenes[P.i]) + ' ' + [...document.querySelectorAll('.opt')].map(b => b.textContent.trim()).join(' / '))}`); await page.evaluate(() => step(1)); continue; }
           const opts = await page.$$('.opt');
           await opts[bad ? (right + 1) % opts.length : right].click();
         }
         await page.waitForTimeout(80);
+        const took = await page.evaluate(() => ({ ok: P.ans[P.i], q: JSON.stringify(P.scenes[P.i]), opts: [...document.querySelectorAll('.opt')].map(b => b.className + ':' + b.textContent.trim()).join(' / ') }));
+        if (took.ok !== !bad) errors.push(`${label}: answered ${bad ? 'wrong' : 'right'}, taken as ${took.ok}: ${took.q} ${took.opts}`);
         await page.evaluate(() => step(1));
       } else if (st.k === 'you' || st.k === 'cha') {
         // the pretend microphone hears a right answer made from the card's pattern (or the whole chant), or a wrong one
@@ -82,8 +89,12 @@ const { chromium } = require('playwright');
           const s = P.scenes[P.i];
           if (s.k === 'cha') { const ls = CHANTS[s.c].lines.map(l => l[0]); return (bad ? ls.slice(0, Math.ceil(ls.length / 2)) : ls).join(' '); }
           const ps = answerPieces(answerAlts(s)[0]);
-          const ws = ps.map(p => p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0]).filter(Boolean);
-          return ws.slice(bad ? (ws.length >= 7 ? 2 : 1) : 0).join(' ');
+          const ws = ps.map(p => ({ t: p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0], must: p.k !== 'slot' && p.k !== 'star' && p.k !== 'opt' })).filter(w => w.t);
+          const without = (list, n) => { let k = n; return list.filter(w => !(w.must && k > 0 && k--)); };
+          if (!bad) return ws.map(w => w.t).join(' ');
+          // a wrong answer leaves out the last words that must be there, or the first ones: as few as the card still corrects
+          for (const n of [1, 2, 3]) for (const c of [without(ws.slice().reverse(), n).reverse(), without(ws, n)]) { const t = c.map(w => w.t).join(' '); if (t && !checkAnswer(s, t).ok) return t; }
+          return 'banana';
         }, bad);
         await page.evaluate(t => { EAR.fake = () => t; }, said);
         if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }
@@ -143,6 +154,92 @@ const { chromium } = require('playwright');
     if (!done) errors.push(`${id}: not marked done`);
   }
 
+  // the second part's own screens
+  async function windows() {
+    await page.evaluate(() => { ST.hw = undefined; for (const k in KNOWN) delete KNOWN[k]; ST.lit = {}; ST.ls = {}; ST.ls.u1l1 = { s: 3, d: true, p: LESSON.u1l1.parts.map(() => ({ ok: 1, qs: 1, got: 1, gold: 1 })) }; save(); go('home', null, false); });
+    await page.waitForTimeout(400);
+    const home = await page.evaluate(() => ({ wins: document.querySelectorAll('.win').length, lit: document.querySelectorAll('.win.lit').length, want: UNITS.reduce((a, u) => a + u.lessons.length, 0) }));
+    if (home.wins !== home.want || home.lit !== 1) errors.push(`building: ${JSON.stringify(home)}`);
+    const mine = await page.evaluate(only => LESSONS.filter(L => !only.length || only.includes(L.u.n)).map(L => L.id), only);
+    let words = 0, cards = 0, noNote = 0;
+    for (const id of mine) {
+      await page.evaluate(id => { nav.length = 0; go('home', null, false); document.querySelector(`[data-l="${id}"]`).click(); }, id);
+      await page.waitForTimeout(80);
+      const w = await page.evaluate(() => ({ at: SC.name, tiles: [...document.querySelectorAll('.wtile')].map(b => b.id), wide: document.documentElement.scrollWidth }));
+      if (w.at !== 'window' || !w.tiles.includes('w-words') || !w.tiles.includes('w-text') || !w.tiles.includes('w-quiz')) errors.push(`${id}: its window did not open: ${JSON.stringify(w)}`);
+      if (w.wide > 390) errors.push(`${id}: the window screen is ${w.wide} wide`);
+      await shot('window');
+      // every word has a card with a meaning (a number has its figure) and goes on to the next one
+      await page.click('#w-words'); await page.waitForTimeout(60);
+      const r = await page.evaluate(async id => {
+        const L = LESSON[id], ws = lessonWords(L), bad = [], tiles = [...document.querySelectorAll('.wd')];
+        if (tiles.length !== ws.length) bad.push(`${tiles.length} tiles for ${ws.length} words`);
+        tiles.forEach(b => { if (!b.querySelector('.wa').textContent.trim()) bad.push('no meaning on ' + b.textContent); });
+        document.querySelector('.wd[data-i="0"]').click();
+        let n = 0, plain = 0;
+        for (let i = 0; i < ws.length; i++) {
+          const c = document.querySelector('.shc'); if (!c) { bad.push('no card at ' + ws[i].e); break; }
+          if (c.getAttribute('aria-label') !== ws[i].e) bad.push(`card ${c.getAttribute('aria-label')} for ${ws[i].e}`);
+          if (!c.querySelector('.mean').textContent.trim()) bad.push('no meaning: ' + ws[i].e);
+          if (/undefined|null|NaN/.test(c.innerHTML)) bad.push('undefined on the card of ' + ws[i].e);
+          if (c.querySelector('.shw').textContent.replace(/·/g, '') !== ws[i].e) bad.push(`letters: ${c.querySelector('.shw').textContent} for ${ws[i].e}`);
+          if (!c.querySelector('.shnotes')) plain++;
+          n++; c.querySelector('#snext').click(); await new Promise(f => f());
+        }
+        if (document.getElementById('sheet')) bad.push('the last card did not close');
+        return { bad, n, plain, words: ws.length };
+      }, id);
+      r.bad.forEach(b => errors.push(`${id}: ${b}`)); words += r.words; cards += r.n; noNote += r.plain;
+      await shot('lwords');
+      // the text: each line said, each word opens its card
+      await page.evaluate(() => { back(); }); await page.waitForTimeout(40); await page.click('#w-text'); await page.waitForTimeout(60);
+      const t = await page.evaluate(() => { const bad = [], ks = [...document.querySelectorAll('.lt1 .kw')], seen = new Set();
+        for (const k of ks) { const w = k.dataset.w; if (!w || seen.has(w.toLowerCase())) continue; seen.add(w.toLowerCase()); k.click(); const c = document.querySelector('.shc'); if (!c) bad.push('no card for the word ' + w); closeSheet(); }
+        return { bad, lines: document.querySelectorAll('.lt1').length, words: seen.size }; });
+      t.bad.forEach(b => errors.push(`${id} text: ${b}`)); if (!t.lines) errors.push(`${id}: no text`);
+      await shot('ltext');
+      // the other tiles: rules, sounds, poems, map
+      for (const x of w.tiles.filter(x => /rules|snds|chants|map/.test(x))) {
+        await page.evaluate(id => { nav.length = 0; go('home', null, false); go('window', LESSON[id]); }, id); await page.waitForTimeout(40);
+        await page.click('#' + x); await page.waitForTimeout(60);
+        const at = await page.evaluate(() => ({ n: SC.name, k: SC.name === 'player' ? P.scenes.map(s => s.k) : [] }));
+        if (x === 'w-rules' && (at.n !== 'player' || !at.k.includes('tab'))) errors.push(`${id}: rules opened ${JSON.stringify(at)}`);
+        if (x === 'w-snds' && (at.n !== 'player' || at.k.some(k => k !== 'snd'))) errors.push(`${id}: sounds opened ${JSON.stringify(at)}`);
+        if (x === 'w-chants' && !/reader|chants/.test(at.n)) errors.push(`${id}: poems opened ${JSON.stringify(at)}`);
+        if (x === 'w-map' && at.n !== 'map') errors.push(`${id}: the map did not open`);
+      }
+      // the challenge
+      await page.evaluate(id => { nav.length = 0; go('home', null, false); go('window', LESSON[id]); }, id); await page.waitForTimeout(40);
+      await page.click('#w-quiz'); await page.waitForTimeout(60);
+      const n = await page.evaluate(() => P.scenes.length); if (n < 6) errors.push(`${id}: the challenge has ${n} questions`);
+      const end = await playOn(`${id} challenge`, 'right'); if (end !== 'end') errors.push(`${id}: the challenge ended at ${end}`);
+      await shot('challenge-end');
+      const best = await page.evaluate(id => lsOf(id).c, id); if (!best || best[0] !== best[1]) errors.push(`${id}: the challenge's result is ${JSON.stringify(best)}: ${await page.evaluate(() => JSON.stringify(P.scenes.map((s, i) => [i, s.t, s.e, s.re, P.ans[i]])))}`);
+    }
+    // the word card's microphone and its slow, spelled and example buttons
+    await page.evaluate(() => { nav.length = 0; go('home', null, false); go('window', LESSONS[0]); go('lwords', LESSONS[0]); }); await page.waitForTimeout(80);
+    await page.click('.wd'); await page.waitForTimeout(150);
+    for (const [said, cls] of [['right', '.okc'], ['wrong', '.noc']]) {
+      await page.evaluate(x => { const w = document.querySelector('.shc').getAttribute('aria-label'); EAR.fake = () => x === 'right' ? w : 'banana'; }, said);
+      await page.click('#s4'); await page.waitForTimeout(200);
+      if (!(await page.$('#sh1 ' + cls))) errors.push(`word card: a ${said} answer into the microphone showed ${await page.$eval('#sh1', e => e.textContent)}`);
+    }
+    for (const x of ['#s1', '#s2', '#s3', '#sex']) if (await page.$(x)) { await page.click(x); await page.waitForTimeout(60); }
+    await shot('sheet');
+    // words to keep in mind: a station's words come back the next day, and later after each right answer
+    const kept = await page.evaluate(() => { closeSheet(); for (const k in BOX) delete BOX[k]; learnPart(LESSONS[0], 0); const n = Object.keys(BOX).length, now = dueWords().length; for (const k in BOX) BOX[k][1] = dayNo(); save(); nav.length = 0; go('home', null, false); return { n, now }; });
+    if (!kept.n || kept.now) errors.push(`words to keep: ${JSON.stringify(kept)}`);
+    await page.click('#keep'); await page.waitForTimeout(80);
+    const kEnd = await playOn('words to keep', 'right');
+    const later = await page.evaluate(() => ({ at: SC.name, lv: Object.values(BOX).filter(b => b[0] === 1 && b[1] === dayNo() + 1).length, n: Object.keys(BOX).length }));
+    if (kEnd !== 'end' || later.lv !== Math.min(10, later.n)) errors.push(`words to keep, after a round: ${kEnd} ${JSON.stringify(later)}`);
+    await shot('keep-end');
+    await page.evaluate(() => { nav.length = 0; go('home', null, false); go('abc'); }); await page.fill('#fq', 'week'); await page.waitForTimeout(60);
+    if (!(await page.$$('.wd')).length) errors.push('find a word: nothing for «week»');
+    await shot('find');
+    console.log(`${mine.length} windows, ${words} words on their pages, ${cards} cards (${noNote} with no letter note)`);
+  }
+
   for (const u of units) {
     if (only.length && !only.includes(u.n)) continue;
     for (const L of u.lessons) await playLesson(L.id, wrong ? 'wrong' : 'right');
@@ -172,7 +269,7 @@ const { chromium } = require('playwright');
   // a your-turn card where no microphone works: a note with the GitHub link (on the play link) and a button to go on
   await page.evaluate(() => { EAR.fake = null; const L = LESSON.u1l1, i = L.scenes.findIndex(x => x.k === 'you'), si = L.parts.findIndex(p => p.a <= i && i < p.b); go('player', { L, si }); P.i = i - L.parts[si].a; show(); });
   await page.waitForTimeout(150);
-  await page.$eval('#mic', b => b.click());   // it pulses, so it is never still enough for a normal click await page.waitForTimeout(150);
+  await page.$eval('#mic', b => b.click()); await page.waitForTimeout(150);   // it pulses, so it is never still enough for a normal click
   const nomic = await page.evaluate(() => ({ note: !!document.querySelector('.nomic'), btn: !!document.getElementById('mskip'), i: P.i }));
   if (!nomic.note || !nomic.btn) errors.push(`no microphone: ${JSON.stringify(nomic)}`);
   await shot('you-nomic');
@@ -229,6 +326,7 @@ const { chromium } = require('playwright');
   await page.evaluate(() => { ST.miss = { 'p|Listen': { q: { k: 'q', t: 'p', e: 'Listen', no: ['Read', 'Write'] }, un: 0, from: 'u0l1', n: 1, r: 0, due: 0, t: Date.now() } }; migrate(); });
   const key = await page.evaluate(() => ({ u0: UNITS.some(u => u.n === 0), left: Object.keys(ST.miss).length, txt: document.body.innerHTML.includes('مفتاح الكتاب') }));
   if (key.u0 || key.left) errors.push(`book key: ${JSON.stringify(key)}`);
+  if (two) await windows();
   const said = await page.evaluate(() => { const shown = new Set(Object.values(CORE).flatMap(t => pieces(t).filter(x => x.k === 'r').map(x => x.t)));
     return { n: SAID.length, bad: [...new Set(SAID.filter(t => shown.has(t) || /الْمَحَطَّةُ|اِضْغَطْ/.test(t)))] }; });
   if (!said.n) errors.push('Robo said nothing at all');

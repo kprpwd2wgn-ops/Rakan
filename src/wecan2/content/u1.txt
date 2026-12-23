@@ -1,0 +1,411 @@
+# Unit 1 · Fun on the Weekend · Student's Book pages 2-9, Phonics Practice 50-51, Workbook 71-78
+@unit 1 | Fun on the Weekend | مَرَحٌ فِي نِهَايَةِ الْأُسْبُوعِ | 🎉 | #ff7a45
+
+@lesson talk | What did you do over the weekend? | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟ | 2-3 | 71-72 | 🎉
+w weekend | نِهَايَةُ الْأُسْبُوعِ | 🎉 | كَلِمَتَانِ الْتَصَقَتَا: الْأُولَى ‹week› مَعْنَاهَا أُسْبُوعٌ، وَالثَّانِيَةُ ‹end› مَعْنَاهَا نِهَايَةٌ.
+s What did you do over the weekend? | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟ | كَلِمَةُ ‹did› تُخْبِرُنَا أَنَّ السُّؤَالَ عَنْ شَيْءٍ مَضَى وَانْتَهَى.
+> حِينَ نَحْكِي عَنْ شَيْءٍ فَعَلْنَاهُ وَانْتَهَى، نُضِيفُ إِلَى آخِرِ الْفِعْلِ ‹#ed›.
+t I cleaned my room. | نَظَّفْتُ غُرْفَتِي
+w clean | يُنَظِّفُ | 🧽
+s [A] I cleaned my room. | نَظَّفْتُ غُرْفَتِي. | أَضَفْنَا ‹#ed› إِلَى الْفِعْلِ، فَصَارَ التَّنْظِيفُ فِي الْمَاضِي.
+s [B] That's boring. | هَذَا مُمِلٌّ.
+w trampoline | مِنَصَّةُ الْقَفْزِ | svg:trampoline | تَقْفِزُ عَلَيْهَا، فَتَرْمِيكَ إِلَى الْأَعْلَى!
+w practice | يَتَدَرَّبُ | 🏋️ | مَنْ يَتَدَرَّبُ كُلَّ يَوْمٍ يَصِيرُ بَطَلًا.
+s [A] You practiced on the trampoline. | تَدَرَّبْتَ عَلَى مِنَصَّةِ الْقَفْزِ.
+s [B] That's great! | هَذَا رَائِعٌ!
+w film | فِلْمٌ | 🎬
+w sharks | أَسْمَاكُ الْقِرْشِ | 🦈
+s [A] He watched a film about sharks. | شَاهَدَ فِلْمًا عَنْ أَسْمَاكِ الْقِرْشِ. | كَلِمَةُ ‹about› مَعْنَاهَا عَنْ.
+s [B] That's scary! | هَذَا مُخِيفٌ!
+w kick | يَرْكُلُ | 🦵 | اِسْمَعْهَا جَيِّدًا! كَأَنَّهَا صَوْتُ الْقَدَمِ وَهِيَ تَضْرِبُ الْكُرَةَ.
+s [A] He kicked a ball for three hours. | رَكَلَ الْكُرَةَ ثَلَاثَ سَاعَاتٍ. | كَلِمَةُ ‹for› قَبْلَ الْوَقْتِ تُخْبِرُنَا كَمْ طَالَ الْعَمَلُ.
+s [B] That's okay. | لَا بَأْسَ بِهِ.
+qg I [cleaned] my room. | clean, cleaning
+qg He [kicked] a ball for three hours. | kick, kicking
+qa He watched a film about sharks. | That's scary! | That's a room. | I'm a shark.
+t They played computer games. | لَعِبُوا أَلْعَابَ الْحَاسُوبِ
+w computer games | أَلْعَابُ الْحَاسُوبِ | 🎮
+s [A] They played computer games. | لَعِبُوا أَلْعَابَ الْحَاسُوبِ.
+s [B] That's great! | هَذَا رَائِعٌ!
+w study | يَدْرُسُ | 📖
+s [A] Fahad studied for six hours. | دَرَسَ فَهْدٌ سِتَّ سَاعَاتٍ.
+s [B] That's fantastic! | هَذَا مُدْهِشٌ!
+w breakfast | الْفَطُورُ | 🍳 | الْجُزْءُ الْأَوَّلُ ‹break› مَعْنَاهُ يَكْسِرُ، وَالثَّانِي ‹fast› مَعْنَاهُ صِيَامٌ. فَالْفَطُورُ يَكْسِرُ صِيَامَ اللَّيْلِ!
+s [A] Ali cooked breakfast. | طَبَخَ عَلِيٌّ الْفَطُورَ.
+s [B] That's great! | هَذَا رَائِعٌ!
+s [A] Noura stayed home. | بَقِيَتْ نُورَةُ فِي الْبَيْتِ. | الْفِعْلُ ‹stay› مَعْنَاهُ يَبْقَى فِي مَكَانِهِ.
+s [B] That's boring. | هَذَا مُمِلٌّ.
+tab الْفِعْلُ الْآنَ، ثُمَّ فِي الْمَاضِي
+r clean, cleaned | يُنَظِّفُ، نَظَّفَ
+r practice, practiced | يَتَدَرَّبُ، تَدَرَّبَ
+r watch, watched | يُشَاهِدُ، شَاهَدَ
+r kick, kicked | يَرْكُلُ، رَكَلَ
+r play, played | يَلْعَبُ، لَعِبَ
+r study, studied | يَدْرُسُ، دَرَسَ
+r cook, cooked | يَطْبُخُ، طَبَخَ
+r stay, stayed | يَبْقَى، بَقِيَ
+end
+qg They [played] computer games. | play, playing
+qg Fahad [studied] for six hours. | study, studyed
+qo Ali cooked breakfast.
+qp breakfast | trampoline, sharks
+t That's fantastic! | تَعْلِيقَاتٌ مِنَ الْأَحْلَى إِلَى الْأَسْوَأِ
+tab مَاذَا نَقُولُ حِينَ نَسْمَعُ خَبَرًا؟
+r That's fantastic! | هَذَا مُدْهِشٌ!
+r That's great! | هَذَا رَائِعٌ!
+r That's okay. | لَا بَأْسَ بِهِ.
+r That's boring. | هَذَا مُمِلٌّ.
+r That's scary! | هَذَا مُخِيفٌ!
+end
+w fantastic | مُدْهِشٌ | 🤩
+w great | رَائِعٌ | 🌟
+w okay | لَا بَأْسَ | 🆗
+w boring | مُمِلٌّ | 🥱
+w scary | مُخِيفٌ | 😱
+act That's scary! | اِصْنَعْ وَجْهًا خَائِفًا! | 😱
+act That's boring. | تَثَاءَبْ كَأَنَّكَ مَلِلْتَ! | 🥱
+qm boring | رَائِعٌ; مُخِيفٌ
+qm fantastic | مُمِلٌّ; لَا بَأْسَ
+s [A] What did you do over the weekend? | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟
+s [B] I cooked a big breakfast. | طَبَخْتُ فَطُورًا كَبِيرًا.
+s [A] That's fantastic! | هَذَا مُدْهِشٌ!
+you What did you do over the weekend? | I played computer games. | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟ | I ____.
+you He watched a film about sharks. | That's scary! | شَاهَدَ فِلْمًا عَنْ أَسْمَاكِ الْقِرْشِ. | That's scary/great/fantastic/okay/boring.
+t Workbook | أَخْبَارُ الْأَصْدِقَاءِ
+s I spoke to my friend on the phone. | تَكَلَّمْتُ مَعَ صَدِيقِي بِالْهَاتِفِ. | الْفِعْلُ ‹speak› لَا يَأْخُذُ ‹#ed›، بَلْ يَتَغَيَّرُ مِنَ الدَّاخِلِ فَيَصِيرُ ‹spoke›.
+w documentary | فِلْمٌ وَثَائِقِيٌّ | 🎥 | يَعْرِضُ أَشْيَاءَ حَقِيقِيَّةً، لَا قِصَّةً خَيَالِيَّةً.
+s Asma watched a documentary about sharks. | شَاهَدَتْ أَسْمَاءُ فِلْمًا وَثَائِقِيًّا عَنْ أَسْمَاكِ الْقِرْشِ.
+s Amal studied for two hours. | دَرَسَتْ أَمَلُ سَاعَتَيْنِ.
+s Imad cooked breakfast. | طَبَخَ عِمَادٌ الْفَطُورَ.
+s Rana practiced English for three hours. | تَدَرَّبَتْ رَنَا عَلَى الْإِنْجِلِيزِيَّةِ ثَلَاثَ سَاعَاتٍ.
+s A film about sharks is scary. | الْفِلْمُ الَّذِي عَنْ أَسْمَاكِ الْقِرْشِ مُخِيفٌ.
+s A big breakfast is good for you. | الْفَطُورُ الْكَبِيرُ مُفِيدٌ لَكَ.
+s A trampoline is fun. | مِنَصَّةُ الْقَفْزِ مُمْتِعَةٌ.
+qg I [spoke] to my friend on the phone. | speaked, speak
+qt A big breakfast is good for you. | T | الْفَطُورُ يُعْطِيكَ الطَّاقَةَ لِتَلْعَبَ وَتَتَعَلَّمَ.
+qa Rana practiced English for three hours. | That's fantastic! | That's a film. | She is three.
+qk kick
+qk film
+
+@lesson grammar | Past Tense Regular Verbs | أَفْعَالُ الْمَاضِي الْمُنْتَظِمَةُ | 4-5 | 73-74 | ⏪
+> خَبَرٌ سَارٌّ: فِعْلُ الْمَاضِي لَا يَتَغَيَّرُ أَبَدًا! تَحْفَظُهُ مَرَّةً وَاحِدَةً، وَتَقُولُهُ مَعَ الْجَمِيعِ.
+tab الْفِعْلُ نَفْسُهُ مَعَ الْجَمِيعِ
+r I practiced | أَنَا تَدَرَّبْتُ
+r You practiced | أَنْتَ تَدَرَّبْتَ
+r He practiced | هُوَ تَدَرَّبَ
+r She practiced | هِيَ تَدَرَّبَتْ
+r We practiced | نَحْنُ تَدَرَّبْنَا
+r They practiced | هُمْ تَدَرَّبُوا
+end
+qg She [practiced] every day. | practiceds, practicing
+chant Past Tense Regular Verb Chunks | قَصِيدَةُ: أَفْعَالُ الْمَاضِي
+l Practiced, practiced, I practiced my English. | تَدَرَّبْتُ عَلَى لُغَتِي الْإِنْجِلِيزِيَّةِ.
+l Watched, watched, you watched a film. | أَنْتَ شَاهَدْتَ فِلْمًا.
+l Cooked, cooked, she cooked breakfast. | هِيَ طَبَخَتِ الْفَطُورَ.
+l Kicked, kicked, he kicked a ball. | هُوَ رَكَلَ الْكُرَةَ.
+l Cleaned, cleaned, they cleaned the house. | هُمْ نَظَّفُوا الْبَيْتَ.
+l Stayed, stayed, we stayed at home. | نَحْنُ بَقِينَا فِي الْبَيْتِ.
+l Played, played, you played outside. | أَنْتَ لَعِبْتَ فِي الْخَارِجِ.
+l Studied, studied, you studied a little. | أَنْتَ دَرَسْتَ قَلِيلًا.
+end
+w outside | فِي الْخَارِجِ | 🌳
+w a little | قَلِيلًا | 🤏
+w house | بَيْتٌ | 🏠
+t Two sounds for ed | سِرُّ النُّطْقِ
+> الْحَرْفَانِ ‹#ed› لَهُمَا صَوْتَانِ مُخْتَلِفَانِ. وَأُذُنُكَ هِيَ الَّتِي تَعْرِفُ الْفَرْقَ.
+snd ed | مَعَ هَذِهِ الْأَفْعَالِ نَسْمَعُ فِي الْآخِرِ صَوْتَ ‹/t/›. | practiced watched cooked kicked
+snd ed | وَمَعَ هَذِهِ الْأَفْعَالِ نَسْمَعُ فِي الْآخِرِ صَوْتَ ‹/d/›. | cleaned stayed played studied
+> جَرِّبْ هَذِهِ الْخُدْعَةَ: ضَعْ يَدَكَ عَلَى حَلْقِكَ، وَقُلِ الْفِعْلَ. إِذَا اهْتَزَّ حَلْقُكَ فِي آخِرِهِ، فَالصَّوْتُ هُوَ ‹/d/›.
+> الْفِعْلُ ‹study› يَنْتَهِي بِحَرْفِ ‹#y›. نُبْدِلُهُ بِحَرْفِ ‹#i›، ثُمَّ نُضِيفُ ‹#ed›، فَيَصِيرُ ‹studied›.
+ql stud[ied] | yed, ed
+ql cook[ed] | t, id
+qk played
+t Every day and yesterday | كُلَّ يَوْمٍ، وَأَمْسِ
+s I practice English every day. | أَتَدَرَّبُ عَلَى الْإِنْجِلِيزِيَّةِ كُلَّ يَوْمٍ. | كَلِمَةُ ‹every› مَعْنَاهَا كُلُّ.
+s Yesterday, I practiced English. | أَمْسِ تَدَرَّبْتُ عَلَى الْإِنْجِلِيزِيَّةِ. | إِذَا رَأَيْتَ كَلِمَةَ ‹yesterday›، فَالْفِعْلُ فِي الْمَاضِي.
+s Sabah cooks a big breakfast every day. | صَبَاحُ تَطْبُخُ فَطُورًا كَبِيرًا كُلَّ يَوْمٍ.
+s Yesterday, Sabah cooked a big breakfast. | أَمْسِ طَبَخَتْ صَبَاحُ فَطُورًا كَبِيرًا.
+s Fahad kicks a football every day. | فَهْدٌ يَرْكُلُ كُرَةَ الْقَدَمِ كُلَّ يَوْمٍ.
+s Yesterday, Fahad kicked a football. | أَمْسِ رَكَلَ فَهْدٌ كُرَةَ الْقَدَمِ.
+s We stay at home every day. | نَبْقَى فِي الْبَيْتِ كُلَّ يَوْمٍ.
+s Yesterday, we stayed at home. | أَمْسِ بَقِينَا فِي الْبَيْتِ.
+w yesterday | أَمْسِ | ⏮️
+w every day | كُلَّ يَوْمٍ | 🔁
+qg Yesterday, Sabah [cooked] a big breakfast. | cooks, cook
+qg Fahad [kicks] a football every day. | kicked, kick
+qg Yesterday, we [stayed] at home. | stay, stays
+s Saeed kicked a ball. | رَكَلَ سَعِيدٌ الْكُرَةَ.
+s Jim played basketball. | لَعِبَ جِيمْ كُرَةَ السَّلَّةِ.
+s He studied math. | دَرَسَ الرِّيَاضِيَّاتِ.
+t So did I | وَأَنَا أَيْضًا!
+> إِذَا فَعَلْتَ مِثْلَ صَدِيقِكَ، فَقُلْ لَهُ: ‹So did I.›
+> وَإِذَا لَمْ تَفْعَلْ مِثْلَهُ، فَقُلْ لَهُ: ‹I didn't.›
+s [A] Ali watched a film over the weekend. | شَاهَدَ عَلِيٌّ فِلْمًا فِي نِهَايَةِ الْأُسْبُوعِ.
+s [B] So did I. | وَأَنَا أَيْضًا.
+s [A] They cleaned the car over the weekend. | نَظَّفُوا السَّيَّارَةَ فِي نِهَايَةِ الْأُسْبُوعِ.
+s [B] I didn't. | أَنَا لَمْ أَفْعَلْ. | كَلِمَةُ ‹didn't› هِيَ ‹did not› مُخْتَصَرَةً.
+s You played outside over the weekend. | لَعِبْتَ فِي الْخَارِجِ فِي نِهَايَةِ الْأُسْبُوعِ.
+s Abdullah studied a little over the weekend. | دَرَسَ عَبْدُ اللَّهِ قَلِيلًا فِي نِهَايَةِ الْأُسْبُوعِ.
+s Imad watched TV for three hours last night. | شَاهَدَ عِمَادٌ التِّلْفَازَ ثَلَاثَ سَاعَاتٍ اللَّيْلَةَ الْمَاضِيَةَ. | كَلِمَةُ ‹last› مَعْنَاهَا الْمَاضِي، وَكَلِمَةُ ‹night› مَعْنَاهَا لَيْلَةٌ.
+s Fahad practiced skating last week. | تَدَرَّبَ فَهْدٌ عَلَى التَّزَلُّجِ الْأُسْبُوعَ الْمَاضِيَ.
+s Mohammed kicked his new football. | رَكَلَ مُحَمَّدٌ كُرَتَهُ الْجَدِيدَةَ.
+s Fatimah cooked dinner last night. | طَبَخَتْ فَاطِمَةُ الْعَشَاءَ اللَّيْلَةَ الْمَاضِيَةَ.
+w skating | التَّزَلُّجُ | ⛸️
+w dinner | الْعَشَاءُ | 🍽️
+you Ali watched a film over the weekend. | So did I. | شَاهَدَ عَلِيٌّ فِلْمًا فِي نِهَايَةِ الْأُسْبُوعِ. | So did I. / I didn't.
+you Did you play outside yesterday? | Yes, I did. | هَلْ لَعِبْتَ فِي الْخَارِجِ أَمْسِ؟ | Yes, I did. / No, I didn't.
+t Because | لِأَنَّ
+> كَلِمَةُ ‹because› مَعْنَاهَا لِأَنَّ. نَقُولُهَا لِنَذْكُرَ السَّبَبَ.
+s Pete cooked breakfast because he was hungry. | طَبَخَ بِيتْ الْفَطُورَ لِأَنَّهُ كَانَ جَائِعًا.
+s Sahar stayed home because she was sick. | بَقِيَتْ سَحَرُ فِي الْبَيْتِ لِأَنَّهَا كَانَتْ مَرِيضَةً.
+s I cleaned my room because it was messy. | نَظَّفْتُ غُرْفَتِي لِأَنَّهَا كَانَتْ فَوْضَوِيَّةً.
+w hungry | جَائِعٌ | 😋
+w sick | مَرِيضٌ | 🤒
+w messy | غَيْرُ مُرَتَّبٍ | 🧦
+qa Why did Sahar stay home? | Because she was sick. | Because it was messy. | She is at school.
+qo I cleaned my room because it was messy.
+
+@lesson rhythm | How much? How many? | كَمْ نَحْتَاجُ؟ وَطَلَبُ الطَّعَامِ | 6-7 | 75-76 | 🍕
+> فِي الْإِنْجِلِيزِيَّةِ سُؤَالَانِ عَنِ الْكَمِّيَّةِ. الْأَشْيَاءُ الَّتِي نَعُدُّهَا وَاحِدًا وَاحِدًا نَسْأَلُ عَنْهَا: ‹How many?›
+> أَمَّا الطَّحِينُ وَالزَّيْتُ وَالْحَلِيبُ، فَلَا نَعُدُّهَا حَبَّةً حَبَّةً، بَلْ نَسْأَلُ عَنْهَا: ‹How much?›
+s [A] Why don't we make a pizza? | مَا رَأْيُكَ أَنْ نَصْنَعَ بِيتْزَا؟ | الْبِدَايَةُ ‹Why don't we› تَعْنِي: مَا رَأْيُكَ أَنْ نَفْعَلَ هَذَا مَعًا؟
+s [A] How much flour do we need? | كَمْ نَحْتَاجُ مِنَ الطَّحِينِ؟
+s [B] Two cups of flour. | كُوبَيْنِ مِنَ الطَّحِينِ.
+s [A] How many tomatoes do we need? | كَمْ حَبَّةَ طَمَاطِمَ نَحْتَاجُ؟
+s [B] Four tomatoes. | أَرْبَعَ حَبَّاتٍ.
+w flour | طَحِينٌ | 🌾 | صَوْتُهَا مِثْلُ كَلِمَةِ ‹flower› تَمَامًا، لَكِنَّ الْكِتَابَةَ وَالْمَعْنَى مُخْتَلِفَانِ.
+w oil | زَيْتٌ | svg:oil
+w cheese | جُبْنٌ | 🧀
+w tomatoes | طَمَاطِمُ | 🍅
+w peppers | فُلْفُلٌ رُومِيٌّ | svg:pepper
+w mushrooms | فُطْرٌ | 🍄
+w cup | كُوبٌ | ☕
+tab مَقَادِيرُ الْبِيتْزَا
+r two cups of flour | كُوبَانِ مِنَ الطَّحِينِ
+r half a cup of oil | نِصْفُ كُوبٍ مِنَ الزَّيْتِ
+r one cup of cheese | كُوبٌ مِنَ الْجُبْنِ
+r four tomatoes | أَرْبَعُ حَبَّاتِ طَمَاطِمَ
+r three peppers | ثَلَاثُ حَبَّاتِ فُلْفُلٍ
+r ten mushrooms | عَشْرُ حَبَّاتِ فُطْرٍ
+end
+qg How [many] tomatoes do we need? | much, old
+qg How [much] oil do we need? | many, tall
+qp flour | oil, mushrooms
+qp peppers | tomatoes, cheese
+t some and any | بَعْضُ، وَلَا شَيْءَ
+> نَقُولُ ‹some› حِينَ يَكُونُ الشَّيْءُ مَوْجُودًا، وَنَقُولُ ‹any› حِينَ لَا يَكُونُ مَوْجُودًا.
+s We have some flour, but we don't have any oil. | عِنْدَنَا بَعْضُ الطَّحِينِ، لَكِنْ لَيْسَ عِنْدَنَا زَيْتٌ. | كَلِمَةُ ‹but› مَعْنَاهَا لَكِنْ.
+s We have some sugar, but we don't have any milk. | عِنْدَنَا بَعْضُ السُّكَّرِ، لَكِنْ لَيْسَ عِنْدَنَا حَلِيبٌ.
+s We have some apples, but we don't have any bananas. | عِنْدَنَا بَعْضُ التُّفَّاحِ، لَكِنْ لَيْسَ عِنْدَنَا مَوْزٌ.
+s There is some orange juice in the kitchen. | فِي الْمَطْبَخِ بَعْضُ عَصِيرِ الْبُرْتُقَالِ.
+s There isn't any oil in the bottle. | لَا يُوجَدُ زَيْتٌ فِي الزُّجَاجَةِ.
+s There are some chocolates in the box. | فِي الْعُلْبَةِ بَعْضُ حَبَّاتِ الشُّوكُولَاتَةِ.
+w sugar | سُكَّرٌ | 🍚
+w milk | حَلِيبٌ | 🥛
+w kitchen | مَطْبَخٌ | 🍳
+w bottle | زُجَاجَةٌ | 🍼
+w box | صُنْدُوقٌ، عُلْبَةٌ | 📦
+qg We have some sugar, but we don't have [any] milk. | some, many
+qg There are [some] chocolates in the box. | any, much
+t Let's make a cake! | هَيَّا نَصْنَعُ كَعْكَةً!
+s [A] How much flour do we need to make a cake? | كَمْ نَحْتَاجُ مِنَ الطَّحِينِ لِنَصْنَعَ كَعْكَةً؟
+s [B] Three cups. | ثَلَاثَةَ أَكْوَابٍ.
+s [A] How many eggs do we need? | كَمْ بَيْضَةً نَحْتَاجُ؟
+s [B] I think we need four eggs. | أَظُنُّ أَنَّنَا نَحْتَاجُ أَرْبَعَ بَيْضَاتٍ. | الْبِدَايَةُ ‹I think› مَعْنَاهَا أَظُنُّ.
+s [A] How many tomatoes are there in the fridge? | كَمْ حَبَّةَ طَمَاطِمَ فِي الثَّلَّاجَةِ؟
+s [B] Six tomatoes. | سِتُّ حَبَّاتٍ.
+s [A] How much milk do you drink in the morning? | كَمْ تَشْرَبُ مِنَ الْحَلِيبِ فِي الصَّبَاحِ؟
+s [B] About two cups. | كُوبَيْنِ تَقْرِيبًا. | كَلِمَةُ ‹about› قَبْلَ الْعَدَدِ مَعْنَاهَا تَقْرِيبًا.
+s [A] How many apples do we need for the apple pie? | كَمْ تُفَّاحَةً نَحْتَاجُ لِفَطِيرَةِ التُّفَّاحِ؟
+s [B] I don't know. | لَا أَعْرِفُ.
+s How much cheese do we need? | كَمْ نَحْتَاجُ مِنَ الْجُبْنِ؟
+w eggs | بَيْضٌ | 🥚
+w fridge | ثَلَّاجَةٌ | svg:fridge
+w apple pie | فَطِيرَةُ التُّفَّاحِ | 🥧
+you How much milk do you drink in the morning? | I drink two cups. | كَمْ تَشْرَبُ مِنَ الْحَلِيبِ فِي الصَّبَاحِ؟ | (I drink) (about) ____ cups/cup (of milk). / I don't drink milk.
+t The menu | قَائِمَةُ الطَّعَامِ
+w menu | قَائِمَةُ الطَّعَامِ | 📜
+w restaurant | مَطْعَمٌ | 🍽️
+w appetizers | مُقَبِّلَاتٌ | 🥗 | طَعَامٌ خَفِيفٌ يَأْتِي قَبْلَ الطَّبَقِ الْكَبِيرِ.
+w leek soup | حَسَاءُ الْكُرَّاثِ | 🍲 | وَالْكُرَّاثُ أَخُو الْبَصَلِ الْأَخْضَرِ.
+w blue cheese | الْجُبْنُ الْأَزْرَقُ | 🧀
+w side dishes | أَطْبَاقٌ جَانِبِيَّةٌ | 🍟 | كَلِمَةُ ‹side› مَعْنَاهَا جَانِبٌ، فَهِيَ أَطْبَاقٌ صَغِيرَةٌ بِجَانِبِ الطَّبَقِ الْكَبِيرِ.
+w French fries | بَطَاطِسُ مَقْلِيَّةٌ | 🍟
+w green salad | سَلَطَةٌ خَضْرَاءُ | 🥗
+w honey tea | شَايٌ بِالْعَسَلِ | 🍯
+w green tea | شَايٌ أَخْضَرُ | 🍵
+w main course | الطَّبَقُ الرَّئِيسِيُّ | 🍛 | إِنَّهُ أَكْبَرُ طَبَقٍ فِي الْوَجْبَةِ.
+w spaghetti with meat sauce | مَعْكَرُونَةٌ بِصَلْصَةِ اللَّحْمِ | 🍝
+w seafood | طَعَامُ الْبَحْرِ | 🦐 | كَلِمَتَانِ الْتَصَقَتَا: الْبَحْرُ ‹sea›، وَالطَّعَامُ ‹food›.
+w desserts | حَلَوِيَّاتٌ | 🍰 | نَأْكُلُهَا بَعْدَ الطَّعَامِ.
+w ice cream | مُثَلَّجَاتٌ | 🍦
+w fruit salad | سَلَطَةُ فَوَاكِهَ | 🍓
+w today's special | طَبَقُ الْيَوْمِ | ⭐
+w turkey mayonnaise | دِيكٌ رُومِيٌّ بِالْمَايُونِيزِ | 🦃
+qp menu | ice cream, eggs
+qp seafood | French fries, honey tea
+qm desserts | مُقَبِّلَاتٌ; مَشْرُوبَاتٌ
+qm appetizers | حَلَوِيَّاتٌ; الطَّبَقُ الرَّئِيسِيُّ
+t What would you like? | مَاذَا تُرِيدُ أَنْ تَطْلُبَ؟
+w waiter | نَادِلٌ | 🤵 | هُوَ الَّذِي يُحْضِرُ لَكَ الطَّعَامَ فِي الْمَطْعَمِ. وَالْمَرْأَةُ نُسَمِّيهَا ‹waitress›.
+s [Waiter] What would you like? | مَاذَا تُحِبُّ أَنْ تَطْلُبَ؟
+s [Saeed] I'd like leek soup and spaghetti, please. | أُرِيدُ حَسَاءَ الْكُرَّاثِ وَالْمَعْكَرُونَةَ، مِنْ فَضْلِكَ. | نَقُولُ ‹I'd like› بَدَلَ ‹I want›، لِأَنَّهَا أَكْثَرُ أَدَبًا.
+s [Waiter] Sure. Just a moment. | حَاضِرٌ. لَحْظَةً وَاحِدَةً.
+s [Waiter] Just a minute. | دَقِيقَةً وَاحِدَةً.
+s [Noura] I'd like ice cream and honey tea, please. | أُرِيدُ مُثَلَّجَاتٍ وَشَايًا بِالْعَسَلِ، مِنْ فَضْلِكَ.
+you What would you like? | I'd like pizza, please. | مَاذَا تُحِبُّ أَنْ تَطْلُبَ؟ | I'd like ____ (please). / I would like ____ (please).
+qa What would you like? | I'd like green salad, please. | I like you. | Yes, I do.
+qo I'd like some ice cream, please.
+w round | دَائِرِيٌّ | ⚪
+w oval | بَيْضَاوِيٌّ | 🥚
+w square | مُرَبَّعٌ | 🟥
+s A dish is sometimes square. | الطَّبَقُ أَحْيَانًا مُرَبَّعٌ.
+s The moon is sometimes round. | الْقَمَرُ أَحْيَانًا دَائِرِيٌّ.
+s A spoon is usually oval. | الْمِلْعَقَةُ عَادَةً بَيْضَاوِيَّةٌ.
+w moon | قَمَرٌ | 🌕
+w spoon | مِلْعَقَةٌ | 🥄
+
+@lesson phonics | Phonics: nd, nt | الْأَصْوَاتُ: ‹#nd› ‹#nt› | 8-9 | 77-78 | ⛺
+> حَرْفَانِ يَقِفَانِ مَعًا فِي آخِرِ الْكَلِمَةِ، وَنَسْمَعُ الْحَرْفَيْنِ كِلَيْهِمَا.
+snd nd | نَسْمَعُ النُّونَ، ثُمَّ الدَّالَ: ‹/nd/›. | sand hand stand
+snd nt | نَسْمَعُ النُّونَ، ثُمَّ التَّاءَ: ‹/nt/›. | tent paint plant
+w sand | رَمْلٌ | 🏖️
+w hand | يَدٌ | ✋
+w stand | يَقِفُ | 🧍
+w tent | خَيْمَةٌ | ⛺
+w paint | طِلَاءٌ، أَلْوَانٌ | 🎨
+w plant | نَبَاتٌ | 🌱
+ql sa[nd] | nt, ng
+ql te[nt] | nd, nk
+ql ha[nd] | nt, ng
+ql pla[nt] | nd, ck
+ql pai[nt] | nd, nk
+chant Golden Sand | قَصِيدَةُ: رَمْلٌ ذَهَبِيٌّ
+l There is sand all around, | الرَّمْلُ فِي كُلِّ مَكَانٍ حَوْلَنَا،
+l There is sand in my hand. | وَالرَّمْلُ فِي يَدِي.
+l Golden sand in the sun! | رَمْلٌ ذَهَبِيٌّ تَحْتَ الشَّمْسِ!
+l There's a tent on the land, | هُنَاكَ خَيْمَةٌ عَلَى الْأَرْضِ،
+l There's a tent on the sand. | هُنَاكَ خَيْمَةٌ عَلَى الرَّمْلِ.
+l Golden sand in the sun! | رَمْلٌ ذَهَبِيٌّ تَحْتَ الشَّمْسِ!
+end
+w golden | ذَهَبِيٌّ | 🟡
+w sun | شَمْسٌ | ☀️
+w land | أَرْضٌ | 🏜️
+w all around | فِي كُلِّ مَكَانٍ | 🔄
+act Golden sand in the sun! | تَخَيَّلْ أَنَّ الرَّمْلَ يَنْزِلُ مِنْ يَدِكَ! | 🏖️
+s Most plants are green. | مُعْظَمُ النَّبَاتَاتِ خَضْرَاءُ. | كَلِمَةُ ‹most› مَعْنَاهَا مُعْظَمُ.
+s I don't like black paint. | لَا أُحِبُّ الطِّلَاءَ الْأَسْوَدَ.
+s The sand is yellow. | الرَّمْلُ أَصْفَرُ.
+adv Actions speak louder than words. | الْأَفْعَالُ تَتَكَلَّمُ بِصَوْتٍ أَعْلَى مِنَ الْكَلَامِ. | لَا تَقُلْ: سَأُسَاعِدُ أُمِّي. بَلْ قُمْ وَسَاعِدْهَا! فَالنَّاسُ يَرَوْنَ مَا تَفْعَلُ.
+w actions | أَفْعَالٌ | 💪
+w louder | أَعْلَى صَوْتًا | 📢
+t In the Shopping Mall | فِي السُّوقِ الْكَبِيرِ
+w shopping mall | مَرْكَزُ التَّسَوُّقِ | 🏬
+s [A] Can I help you? | هَلْ أَسْتَطِيعُ أَنْ أُسَاعِدَكَ؟
+s [B] Yes, please. Where can I get some boots? | نَعَمْ، مِنْ فَضْلِكَ. أَيْنَ أَجِدُ أَحْذِيَةً طَوِيلَةً؟ | الْفِعْلُ ‹get› لَهُ مَعَانٍ كَثِيرَةٌ، وَمَعْنَاهُ هُنَا أَجِدُ أَوْ أَشْتَرِي.
+s [A] Right over there. | هُنَاكَ تَمَامًا.
+> الدُّكَّانُ لَهُ لَافِتَةٌ، وَاللَّافِتَةُ تُخْبِرُكَ مَاذَا يَبِيعُ.
+w suits | بَدَلَاتٌ | 🤵
+w coats | مَعَاطِفُ | 🧥
+w boots | أَحْذِيَةٌ طَوِيلَةٌ | 🥾
+w shoes | أَحْذِيَةٌ | 👟
+w sandals | صَنَادِلُ | 🩴
+w mangos | مَانْجُو | 🥭
+w grapefruit | جِرِيبْ فْرُوتْ | 🍊
+w oranges | بُرْتُقَالٌ | 🍊
+w snowboards | أَلْوَاحُ التَّزَلُّجِ | 🏂
+w skis | زَلَّاجَاتُ الثَّلْجِ | 🎿
+tab لَافِتَاتُ الدَّكَاكِينِ
+r Billy Goats: suits and coats | الْمَاعِزُ بِيلِي: بَدَلَاتٌ وَمَعَاطِفُ
+r Blue Cow: shoes | الْبَقَرَةُ الزَّرْقَاءُ: أَحْذِيَةٌ
+r Juicy Fruits | فَوَاكِهُ مَلِيئَةٌ بِالْعَصِيرِ
+r Snow Go! | اِنْطَلِقْ عَلَى الثَّلْجِ!
+end
+qa Where can I get some oranges? | Juicy Fruits. | Blue Cow. | Snow Go!
+qa Where can I get some skis? | Snow Go! | Juicy Fruits. | Billy Goats.
+qa Can I help you? | Yes, please. Where can I get some shoes? | Yes, I am. | I can help.
+t Shops and signs | مَاذَا يَبِيعُ كُلُّ دُكَّانٍ؟
+s You can buy sandals at a shoe store. | تَشْتَرِي الصَّنَادِلَ مِنْ دُكَّانِ الْأَحْذِيَةِ.
+s You can buy mangos at a fruit store. | تَشْتَرِي الْمَانْجُو مِنْ دُكَّانِ الْفَوَاكِهِ.
+s You can buy a snowboard at a sports store. | تَشْتَرِي لَوْحَ التَّزَلُّجِ مِنْ دُكَّانِ الرِّيَاضَةِ.
+tab أَشْيَاءُ تُبَاعُ مَعًا
+r books and magazines | كُتُبٌ وَمَجَلَّاتٌ
+r boots and shoes | أَحْذِيَةٌ طَوِيلَةٌ وَأَحْذِيَةٌ
+r fruits and vegetables | فَوَاكِهُ وَخُضَارٌ
+r ice cream and drinks | مُثَلَّجَاتٌ وَمَشْرُوبَاتٌ
+r sandwiches and burgers | شَطَائِرُ وَبَرْجَرٌ
+end
+w store | دُكَّانٌ | 🏪
+w magazines | مَجَلَّاتٌ | 📰
+w vegetables | خُضَارٌ | 🥕
+w sandwiches | شَطَائِرُ | 🥪
+qg You can buy [mangos] at a fruit store. | sandals, books
+qg You can buy a snowboard at a [sports] store. | shoe, fruit
+you Where can I get some shoes? | Right over there. | أَيْنَ أَجِدُ أَحْذِيَةً؟ | Right over there. / Over there.
+qk sand
+qk tent
+
+@lesson practice | Long Vowels | الْحُرُوفُ الَّتِي تَقُولُ اسْمَهَا | 50-51 | | ✨
+> حُرُوفُ الْعِلَّةِ خَمْسَةٌ: ‹#aeiou›. وَلِكُلِّ حَرْفٍ مِنْهَا صَوْتٌ قَصِيرٌ، وَصَوْتٌ طَوِيلٌ هُوَ اسْمُ الْحَرْفِ نَفْسِهِ.
+> وَالسِّرُّ فِي حَرْفِ ‹#e› الَّذِي يَقِفُ فِي آخِرِ الْكَلِمَةِ. هُوَ لَا يُنْطَقُ أَبَدًا، لَكِنَّهُ عَجِيبٌ: يَجْعَلُ الْحَرْفَ الَّذِي قَبْلَهُ يَقُولُ اسْمَهُ!
+tab أَضِفْ حَرْفَ ‹#e› وَانْظُرْ مَاذَا يَحْدُثُ
+r tap, tape | صُنْبُورٌ، ثُمَّ شَرِيطٌ لَاصِقٌ
+r pet, Pete | حَيَوَانٌ أَلِيفٌ، ثُمَّ اسْمُ وَلَدٍ
+r pin, pine | دَبُّوسٌ، ثُمَّ شَجَرَةُ صَنَوْبَرٍ
+r hop, hope | يَقْفِزُ، ثُمَّ يَأْمُلُ
+r cub, cube | صَغِيرُ الْأَسَدِ، ثُمَّ مُكَعَّبٌ
+end
+snd a_e | حَرْفُ ‹#a› يَقُولُ اسْمَهُ: ‹/ay/›. | tape snake cane gate bake name cake vase
+w tape | شَرِيطٌ لَاصِقٌ | svg:tape
+w snake | ثُعْبَانٌ | 🐍
+w cane | عَصًا | 🦯
+w gate | بَوَّابَةٌ | svg:gate
+w bake | يَخْبِزُ | 🥖
+w name | اِسْمٌ | 🏷️
+w cake | كَعْكَةٌ | 🎂
+w vase | مَزْهَرِيَّةٌ | 🏺
+s A snake ate the cake at the gate. | ثُعْبَانٌ أَكَلَ الْكَعْكَةَ عِنْدَ الْبَوَّابَةِ. | جُمْلَةٌ مُضْحِكَةٌ تُذَكِّرُكَ بِالصَّوْتِ: فِيهَا أَرْبَعُ كَلِمَاتٍ لَهَا الصَّوْتُ نَفْسُهُ.
+ql sn[a]k[e] | ai, ee
+ql g[a]t[e] | i, o
+snd e_e | حَرْفُ ‹#e› الْأَوَّلُ يَقُولُ اسْمَهُ: ‹/ee/›. | Pete Steve Eve
+> كُلُّهَا أَسْمَاءُ أَشْخَاصٍ، فَنَكْتُبُ أَوَّلَ حَرْفٍ كَبِيرًا.
+snd i_e | حَرْفُ ‹#i› يَقُولُ اسْمَهُ: ‹/eye/›. | pine line bite time five bike pipe dive
+w pine | شَجَرَةُ صَنَوْبَرٍ | 🌲
+w line | خَطٌّ | 〰️
+w bite | يَعَضُّ | 🦷
+w time | وَقْتٌ | ⏰
+w five | خَمْسَةٌ | 5
+w bike | دَرَّاجَةٌ | 🚲
+w pipe | أُنْبُوبٌ | svg:pipe
+w dive | يَغُوصُ | 🤿
+s Mike has five bikes in a line. | مَايِكْ عِنْدَهُ خَمْسُ دَرَّاجَاتٍ فِي صَفٍّ.
+ql b[i]k[e] | a, o
+ql f[i]v[e] | u, a
+snd o_e | حَرْفُ ‹#o› يَقُولُ اسْمَهُ: ‹/oh/›. | globe rose nose home bone hole hope rope
+w globe | الْكُرَةُ الْأَرْضِيَّةُ | 🌍
+w rose | وَرْدَةٌ | 🌹
+w nose | أَنْفٌ | 👃
+w home | بَيْتٌ | 🏡
+w bone | عَظْمَةٌ | 🦴
+w hole | حُفْرَةٌ | 🕳️
+w hope | يَأْمُلُ | 🤞
+w rope | حَبْلٌ | svg:rope
+s The rose is on my nose. | الْوَرْدَةُ عَلَى أَنْفِي!
+ql r[o]s[e] | i, u
+ql b[o]n[e] | a, i
+snd u_e | حَرْفُ ‹#u› يَقُولُ اسْمَهُ: ‹/yoo/›. | cube cute mule tube
+> وَفِي كَلِمَةِ ‹tube› نَسْمَعُهُ أَقْصَرَ: ‹/oo/›.
+w cube | مُكَعَّبٌ | 🧊
+w tube | أُنْبُوبُ مَعْجُونٍ | svg:tube
+w cute | لَطِيفٌ | 🥰
+w mule | بَغْلٌ | svg:mule | أَبُوهُ حِمَارٌ، وَأُمُّهُ فَرَسٌ.
+s A cute mule has a cube. | بَغْلٌ لَطِيفٌ مَعَهُ مُكَعَّبٌ.
+ql c[u]b[e] | a, o
+ql c[u]t[e] | i, a
+qp snake | cane, globe
+qp nose | rose, bone
+qp bike | pipe, gate
+qk cake
+qk five
+qk home
+you Say it: a cake, a bike, a rose. | A cake, a bike, a rose. | كَعْكَةٌ، دَرَّاجَةٌ، وَرْدَةٌ. | A cake (a) bike (a) rose.

@@ -168,8 +168,8 @@ qa Which is bigger, an ant or an elephant? | An elephant. | An ant.
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: الْحُرُوفُ الصَّامِتَةُ، وَصَوْتُ ‹#s› فِي آخِرِ الْفِعْلِ | 48-49
 > فِي الْإِنْجِلِيزِيَّةِ حُرُوفٌ تُكْتَبُ وَلَا تُنْطَقُ! نُسَمِّيهَا: الْحُرُوفَ الصَّامِتَةَ.
-snd kn | فِي ‹#kn› حَرْفُ ‹#k› صَامِتٌ، فَنَنْطِقُ «نْ» فَقَطْ. | knob knee knock knife
-snd gh | فِي ‹#igh› الْحَرْفَانِ ‹#gh› صَامِتَانِ، وَتُنْطَقُ ‹#i› «آيْ». | right light night
+snd kn | فِي ‹#kn› حَرْفُ ‹#k› صَامِتٌ، فَنَنْطِقُ ‹/n/› فَقَطْ. | knob knee knock knife
+snd gh | فِي ‹#igh› الْحَرْفَانِ ‹#gh› صَامِتَانِ، وَتُنْطَقُ ‹#i› ‹/eye/›. | right light night
 w knob | مِقْبَضُ الْبَابِ | svg:knob
 w knee | رُكْبَةٌ | 🦵
 w knock | يَطْرُقُ الْبَابَ | 🚪
@@ -182,9 +182,9 @@ ql [kn]ee | n, gn
 ql ni[gh]t | g, h
 ql li[gh]t | g, t
 > وَالسِّرُّ الثَّانِي: حَرْفُ ‹#s› فِي آخِرِ الْفِعْلِ لَهُ ثَلَاثَةُ أَصْوَاتٍ.
-snd s | أَحْيَانًا يُنْطَقُ «زْ». | reads comes cleans folds goes plays runs
-snd s | وَأَحْيَانًا يُنْطَقُ «سْ». | walks sleeps eats
-snd es | وَبَعْدَ ‹#sh› وَ‹#ch› يُنْطَقُ «إِزْ»، مَقْطَعًا كَامِلًا. | teaches brushes washes watches catches
+snd s | أَحْيَانًا يُنْطَقُ ‹/z/›. | reads comes cleans folds goes plays runs
+snd s | وَأَحْيَانًا يُنْطَقُ ‹/s/›. | walks sleeps eats
+snd es | وَبَعْدَ ‹#sh› وَ‹#ch› يُنْطَقُ ‹/iz/›، مَقْطَعًا كَامِلًا. | teaches brushes washes watches catches
 > لَا تَحْفَظِ الْقَاعِدَةَ بِالْقُوَّةِ، بَلِ اسْمَعْ أُولِي، وَقَلِّدْهُ. أُذُنُكَ سَتَتَعَلَّمُ وَحْدَهَا!
 adv Winners work hard. | الْفَائِزُونَ يَعْمَلُونَ بِجِدٍّ. | مَنْ جَدَّ وَجَدَ، وَمَنْ زَرَعَ حَصَدَ!
 w winners | فَائِزُونَ | 🏆

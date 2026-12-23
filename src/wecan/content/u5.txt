@@ -49,8 +49,8 @@ qg Yesterday, I [got] up at eight o'clock. | get, gets
 qg I usually [go] to bed at nine thirty. | went, goes
 qo What time did you get up yesterday?
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What time do you get up in the morning? | I usually get up at ____. | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟ | I (usually) get up at ____.
-you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | فِي أَيِّ سَاعَةٍ نِمْتَ أَمْسِ؟ | (Yesterday,) I went to bed at ____.
+you What time do you get up in the morning? | I usually get up at ____. | فِي أَيِّ سَاعَةٍ تَسْتَيْقِظُ فِي الصَّبَاحِ؟ | I (usually) get up at ____. / I (usually) wake up at ____.
+you What time did you go to bed yesterday? | Yesterday, I went to bed at ____. | فِي أَيِّ سَاعَةٍ نِمْتَ أَمْسِ؟ | (Yesterday,) I went to bed at ____. / (Yesterday,) I slept at ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s [Teacher] I usually go to bed at nine thirty. | عَادَةً أَنَامُ فِي التَّاسِعَةِ وَالنِّصْفِ.
 s [Teacher] Yesterday, I went to bed at ten o'clock. | أَمْسِ نِمْتُ فِي السَّاعَةِ الْعَاشِرَةِ.
@@ -212,7 +212,7 @@ ql [sh]ip | ch, wh
 ql [ch]eese | sh, ph
 ql [ph]one | f, sh
 ql [wh]ale | w, sh
-you Did you drink a lot of water yesterday? | Yes, I did. / No, I didn't. | هَلْ شَرِبْتَ مَاءً كَثِيرًا أَمْسِ؟
+you Did you drink a lot of water yesterday? | Yes, I did. / No, I didn't. | هَلْ شَرِبْتَ مَاءً كَثِيرًا أَمْسِ؟ | Yes, I did. / No, I didn't. / Yes, I drank ____.
 qa Is an elephant white? | No, it isn't. | Yes, it is.
 qa Do birds have wings? | Yes, they do. | No, they don't.
 ql A do[l]phin can swim very fast. | r, n

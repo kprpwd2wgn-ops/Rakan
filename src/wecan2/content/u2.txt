@@ -66,9 +66,9 @@ end
 qa I got first place in a race. | Congratulations! | Sorry about that. | How scary!
 qa I broke my leg. | Sorry about that. | Congratulations! | How nice!
 qa We were stuck in an elevator. | How scary! | How nice! | Congratulations!
-you I got first place in a race. | Congratulations! | حَصَلْتُ عَلَى الْمَرْكَزِ الْأَوَّلِ فِي سِبَاقٍ. | Congratulations! / How nice! / So did I. / That's great/fantastic!
-you My dad had an operation. | Sorry about that. | أُجْرِيَتْ لِأَبِي عَمَلِيَّةٌ جِرَاحِيَّةٌ. | (I'm) Sorry about that.
-you What happened to you last week? | I won a game. | مَاذَا حَدَثَ لَكَ الْأُسْبُوعَ الْمَاضِيَ؟ | I ____. / We ____.
+you I got first place in a race. | Congratulations! | حَصَلْتُ عَلَى الْمَرْكَزِ الْأَوَّلِ فِي سِبَاقٍ. | Congratulations! / How nice! / So did I. / That's great/fantastic! / That's ____! / Good job *! / Well done *! / Great *! / Wow *! / Amazing *! / Excellent *! / Awesome *! / You're ____! / I'm happy for you *.
+you My dad had an operation. | Sorry about that. | أُجْرِيَتْ لِأَبِي عَمَلِيَّةٌ جِرَاحِيَّةٌ. | (I'm) Sorry about that. / I'm sorry to hear that *. / I hope he ____. / I'm (so) sorry *. / Is he ____?
+you What happened to you last week? | I won a game. | مَاذَا حَدَثَ لَكَ الْأُسْبُوعَ الْمَاضِيَ؟ | I ____. / We ____. / My ____.
 t More good things | أَخْبَارٌ جَمِيلَةٌ أُخْرَى
 s I saw a beautiful shooting star. | رَأَيْتُ شِهَابًا جَمِيلًا. | الشِّهَابُ هُوَ النَّجْمُ الَّذِي يَمُرُّ فِي السَّمَاءِ بِسُرْعَةٍ.
 s I saw a UFO. | رَأَيْتُ طَبَقًا طَائِرًا. | الْحُرُوفُ ‹#UFO› تَعْنِي: جِسْمًا طَائِرًا لَا يَعْرِفُ أَحَدٌ مَا هُوَ.
@@ -179,7 +179,7 @@ act I was excited. | اِقْفِزْ مِنَ الْحَمَاسِ! | 🤩
 qp worried | happy, excited
 qm scared | سَعِيدٌ; مُتَحَمِّسٌ
 qa We were stuck in an elevator. | I was scared. | I was happy. | I am a game.
-you You won a game. How did you feel? | I was happy. | فُزْتَ فِي مُبَارَاةٍ. كَيْفَ كَانَ شُعُورُكَ؟ | I was (very) happy/excited.
+you You won a game. How did you feel? | I was happy. | فُزْتَ فِي مُبَارَاةٍ. كَيْفَ كَانَ شُعُورُكَ؟ | I was (very) happy/excited. / I was (so) ____. / I felt (very) ____.
 t The verb game | مَنْ فَعَلَ مَاذَا؟
 s I won a game. | فُزْتُ فِي مُبَارَاةٍ.
 s I lost my keys. | أَضَعْتُ مَفَاتِيحِي. | الْفِعْلُ ‹lost› لَهُ مَعْنَيَانِ: خَسِرَ، وَأَضَاعَ.
@@ -285,7 +285,7 @@ w easy | سَهْلٌ | 👌
 w difficult | صَعْبٌ | 😓
 w exciting | مُثِيرٌ | 🎢
 s I think it's funny. | أَظُنُّ أَنَّهَا مُضْحِكَةٌ.
-you What do you think of this chant? | I think it's funny. | مَا رَأْيُكَ فِي هَذِهِ الْقَصِيدَةِ؟ | I think it's (very) funny/easy/great/interesting/exciting/boring/difficult. / It's (very) funny/easy/great/interesting/exciting/boring/difficult.
+you What do you think of this chant? | I think it's funny. | مَا رَأْيُكَ فِي هَذِهِ الْقَصِيدَةِ؟ | I think it's (very) funny/easy/great/interesting/exciting/boring/difficult. / It's (very) funny/easy/great/interesting/exciting/boring/difficult. / I think it's ____. / It's ____. / I like it *. / I love it *. / I don't like it *.
 s You put some dishes in a cupboard. | تَضَعُ الصُّحُونَ فِي الْخِزَانَةِ.
 s They sell some fruit at the grocer's. | يَبِيعُونَ الْفَاكِهَةَ عِنْدَ الْبَقَّالِ.
 s You play tennis but you eat fruit. | تَلْعَبُ التِّنِسَ، لَكِنَّكَ تَأْكُلُ الْفَاكِهَةَ.
@@ -363,7 +363,7 @@ s After the rides, his father got him a burger. | بَعْدَ الْأَلْع�
 s Your writing is so neat. | كِتَابَتُكَ مُرَتَّبَةٌ جِدًّا.
 qg His father got [him] a burger. | he, his
 qo Their father drove them there.
-you Where did you go last week? | I went to the park. | أَيْنَ ذَهَبْتَ الْأُسْبُوعَ الْمَاضِيَ؟ | I went to ____. / We went to ____.
+you Where did you go last week? | I went to the park. | أَيْنَ ذَهَبْتَ الْأُسْبُوعَ الْمَاضِيَ؟ | I went to ____. / We went to ____. / I went ____. / We went ____. / I visited ____. / We visited ____. / I stayed ____.
 t Words and meanings | كَلِمَاتٌ وَمَعَانِيهَا
 s August is a month. | أَغُسْطُسُ شَهْرٌ.
 s A coin is money. | الْقِطْعَةُ الْمَعْدِنِيَّةُ نُقُودٌ.

@@ -42,8 +42,8 @@ qa What do you think about it? | I think it's cute. | It's a seahorse. | They're
 qg What [are] those? They're sharks. | is, am
 qg I don't [think] they're scary. | thinks, thinking
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What's that? It's a shark. What do you think about it? | I think it's scary. | مَا ذَلِكَ؟ إِنَّهُ قِرْشٌ. مَا رَأْيُكَ فِيهِ؟ | I think it's ____.
-you What are those? They're dolphins. What do you think about them? | I think they're fast. | مَا تِلْكَ؟ إِنَّهَا دَلَافِينُ. مَا رَأْيُكَ فِيهَا؟ | I think they're ____.
+you What's that? It's a shark. What do you think about it? | I think it's scary. | مَا ذَلِكَ؟ إِنَّهُ قِرْشٌ. مَا رَأْيُكَ فِيهِ؟ | I think it's ____. / I think sharks are ____.
+you What are those? They're dolphins. What do you think about them? | I think they're fast. | مَا تِلْكَ؟ إِنَّهَا دَلَافِينُ. مَا رَأْيُكَ فِيهَا؟ | I think they're ____. / I think dolphins are ____.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 s I think a seahorse is cute. | أَظُنُّ أَنَّ حِصَانَ الْبَحْرِ لَطِيفٌ.
 s I think sharks are scary. | أَظُنُّ أَنَّ أَسْمَاكَ الْقِرْشِ مُخِيفَةٌ.
@@ -113,7 +113,7 @@ qa It's like an octopus. But it has ten legs. It can change color. | It's a squi
 qa It has five arms. It can't swim. It looks like a star. | It's a starfish. | It's a seahorse. | It's a shark.
 qa It has a hard shell. It has two big claws. It can pinch. | It's a crab. | It's a starfish. | It's a dolphin.
 > لَاحِظْ: نَقُولُ ‹a shark›، لَكِنْ ‹an octopus›، لِأَنَّ ‹octopus› تَبْدَأُ بِصَوْتٍ مِثْلِ الْأَلِفِ.
-you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | أَعْطِنِي ثَلَاثَةَ تَلْمِيحَاتٍ عَنْ حَيَوَانٍ بَحْرِيٍّ. | It's ____. * It's a/an ____.
+you Give me three hints about a sea animal. | It's big. It can swim. It's a whale. | أَعْطِنِي ثَلَاثَةَ تَلْمِيحَاتٍ عَنْ حَيَوَانٍ بَحْرِيٍّ. | It's ____. * It's a/an ____. / It ____. * It's a/an ____.
 qt Turtles have hard shells. | T | لِلسُّلَحْفَاةِ قِشْرَةٌ صُلْبَةٌ تَحْمِيهَا.
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: مِثْلُ شَيْءٍ مَا | 14-15

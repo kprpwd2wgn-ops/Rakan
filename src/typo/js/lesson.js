@@ -15,8 +15,12 @@ EX.frame = (o = {}) => {
     noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; if (this.writer) this.writer.size(); },
     /* one word in the middle of a sentence exercise */
     one: { ask: x => F.write('word').ask(x), lock() { } } };
-  // a new remark or answer is always brought into view, above the keyboard
-  new MutationObserver(l => { const s = F.stage; if (l.some(m => m.target.classList && m.target.classList.contains('fb')) && s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); }).observe(F.stage, { childList: true, subtree: true });
+  // a new remark or answer is always brought into view, above the keyboard; a new question starts at its top
+  new MutationObserver(l => {
+    const s = F.stage, f = l.map(m => m.target).filter(t => t.classList && t.classList.contains('fb')).pop();
+    if (f && f.childNodes.length) { if (s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); } else if ((f || l.some(m => m.target === s)) && !$('.nw', s)) s.scrollTop = 0;
+    UI.seek();
+  }).observe(F.stage, { childList: true, subtree: true });
   return F;
 };
 EX.leave = async o => { if (o && o.free) { window.APP.back(); return; } const y = await UI.ask('Leave now?', 'You can go on later from the same step.', 'Leave', 'Stay'); if (y) window.APP.home(); };

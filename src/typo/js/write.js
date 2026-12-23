@@ -33,7 +33,7 @@ WR.fix = async (F, text, o = {}) => {
   const marked = (t, is, cur) => { let out = '', at = 0; is.forEach((x, i) => { out += esc(t.slice(at, x.a)); const s = t.slice(x.a, x.b); out += `<mark class="${i === cur ? 'cur' : ''} ${s.trim() ? '' : 'nil'}" data-i="${i}">${s.trim() ? esc(s) : '&nbsp;'}</mark>`; at = x.b; }); return (out + esc(t.slice(at))).replace(/\n/g, '<br>'); };
   if (n0 && !o.word) {
     // he is the detective: only the number is told
-    stage.innerHTML = `${o.head || ''}${UI.bubble('r', `${UI.line('w-find')}<br><b class="many">${n0} ${n0 === 1 ? 'thing' : 'things'} to fix</b>`, 'hint')}<div class="row"><button class="btn ghost sm" data-show>${I('eye')} Show me</button></div><div class="fb"></div>`; L.ui('w-find');
+    stage.innerHTML = `<div class="hd">${o.head || ''}</div>${UI.bubble('r', `${UI.line('w-find')}<br><b class="many">${n0} ${n0 === 1 ? 'thing' : 'things'} to fix</b>`, 'hint')}<div class="row"><button class="btn ghost sm" data-show>${I('eye')} Show me</button></div><div class="fb"></div>`; L.ui('w-find');
     for (let k = 0; k < 4 && r.issues.length; k++) {
       const got = await Promise.race([L.then1(W.ask({ text })), L.tap('[data-show]', stage).then(() => null)]); if (got === null) { text = W.text.trim() || text; break; }
       const before = r.issues.length; text = got; r = find(text); const found = Math.max(0, before - r.issues.length); fixed += found; if (found) { SFX.ok(); $('.many', stage).textContent = r.issues.length ? `You found ${found}! ${r.issues.length} more.` : 'You found them all!'; } else { SFX.no(); $('.many', stage).textContent = `Still ${r.issues.length} to fix. Look at every word.`; if (k) break; }

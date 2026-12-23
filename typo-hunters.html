@@ -19,7 +19,7 @@
 :root{--ink:#1b1f3b;--paper:#fff9ec;--yel:#ffcf33;--cor:#ff6b57;--grn:#2bb673;--blu:#2f6bff;--sky:#d9f2ff;--soft:#5b6286;--vh:100vh;--body:'Lexend',system-ui,sans-serif;--big:'Lilita One','Lexend',system-ui,sans-serif;--word:'Andika','Lexend',system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{font-size:clamp(16px,1.1vw + 11.5px,20px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{scrollbar-width:thin;scrollbar-color:rgba(27,31,59,.32) transparent}html{font-size:clamp(16px,1.1vw + 11.5px,20px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overscroll-behavior:none}
 body{background:var(--sky);color:var(--ink);font:400 1rem/1.4 var(--body);overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #app{height:var(--vh);display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--sky) radial-gradient(#b9e4fb 1.5px,transparent 1.7px) 0 0/15px 15px}
@@ -95,8 +95,8 @@ textarea,input{font:400 1.1rem/1.5 var(--word);color:var(--ink);background:var(-
 .cover{display:flex;align-items:center;gap:.5em;font:400 1.25rem/1.2 var(--big);background:var(--ink);color:#fff;border-radius:18px;padding:.6em 1.1em}.cover.peek{background:#fff;color:var(--ink);border:3px dashed var(--ink)}
 /* the writing window */
 .wr{max-width:760px;margin:0 auto;display:grid;gap:8px}.wr-win{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:5px 12px}
-.wr-line{outline:0;font:700 2.1rem/3rem var(--word);min-height:3rem}.wr-word .wr-line{text-align:center;letter-spacing:.05em;white-space:nowrap;overflow:hidden}.wr-text .wr-win{height:clamp(84px,14vh,150px);overflow-y:auto}.wr-text .wr-line{font-weight:400;font-size:1.35rem;line-height:2.1rem;min-height:4.2rem;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
-.ch{position:relative;display:inline-block;white-space:pre;min-width:.26em}.wd{display:inline-block;white-space:nowrap}.ch.bad{color:#d3301c;background:#ffe0da;border-radius:7px;box-shadow:0 4px 0 var(--cor)}.ch.gap{margin-left:.36em}.ch.gap:before{content:'';position:absolute;left:-.32em;top:22%;height:58%;width:.2em;border-radius:4px;background:var(--cor)}.endgap{width:.1em;height:1.3em;vertical-align:-.3em}.ch.unsure{border-bottom:3px dotted var(--blu)}
+.wr-line{outline:0;font:700 2.1rem/3rem var(--word);min-height:3rem}.wr-word .wr-line{text-align:center;letter-spacing:.05em;white-space:nowrap;overflow:hidden}.wr-text .wr-win{height:clamp(calc(4.2rem + 18px),14vh,150px);overflow-y:auto}.wr-text .wr-line{font-weight:400;font-size:1.35rem;line-height:2.1rem;min-height:4.2rem;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.ch{position:relative;display:inline-block;white-space:pre;min-width:.26em}.wr-text .spc{display:inline;white-space:pre-wrap}.wd{display:inline-block;white-space:nowrap}.ch.bad{color:#d3301c;background:#ffe0da;border-radius:7px;box-shadow:0 4px 0 var(--cor)}.ch.gap{margin-left:.36em}.ch.gap:before{content:'';position:absolute;left:-.32em;top:22%;height:58%;width:.2em;border-radius:4px;background:var(--cor)}.endgap{width:.1em;height:1.3em;vertical-align:-.3em}.ch.unsure{border-bottom:3px dotted var(--blu)}
 .caret{display:inline-block;width:3px;height:1.15em;vertical-align:-.2em;margin:0 -1.5px;background:var(--blu);animation:car 1s steps(1) infinite}@keyframes car{50%{opacity:0}}
 .ph{color:#9aa0bd;font:400 1.1rem var(--body);letter-spacing:0;margin-left:.4em}.off .wr-win{background:#eef0f7}
 .wr-tools{display:flex;align-items:center;gap:8px}.ways{display:flex;background:#fff;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden}.ways button{display:flex;align-items:center;gap:.3em;padding:0 .6em;min-height:42px;font-size:.8rem;color:var(--soft)}.ways button+button{border-left:2px solid #d5dcf0}.ways .on{background:var(--ink);color:#fff}.ways .ic{width:22px;height:22px}.wr-x{flex:1}.wr-tools .go{width:auto;min-height:46px}
@@ -143,14 +143,14 @@ textarea,input{font:400 1.1rem/1.5 var(--word);color:var(--ink);background:var(-
 /* writing */
 .winhead{text-align:center;display:grid;gap:6px;background:rgba(255,255,255,.86);border-radius:22px;padding:16px 20px}.winhead h1{font-size:1.8rem}
 .sheet,.page-copy{width:100%;background:var(--paper) repeating-linear-gradient(transparent 0 calc(2.3rem - 2px),#cfe0fb calc(2.3rem - 2px) 2.3rem);border:3px solid var(--ink);border-radius:16px;padding:0 16px 8px}.mytext,.page-copy p{font:400 1.32rem/2.3rem var(--word);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-.sheet{max-height:34vh;overflow-y:auto}mark{background:#fff0a8;color:inherit;border-radius:6px;padding:0 .1em}mark.cur{background:#ffc3b8;outline:2.5px solid var(--cor)}mark.nil{padding:0 .3em}
+.sheet{flex:none;max-height:34vh;overflow-y:auto}/* the keys are open: a few lines of his text, with the marked word in the middle */body:not(.side):not(.short) .ex:has(>.desk:not(.hide)) .sheet{max-height:max(5.4rem,17vh)}@media(min-height:900px){body:not(.side):not(.short) .ex:has(>.desk:not(.hide)) .sheet{max-height:28vh}}@media(max-height:700px){body:not(.side):not(.short) .ex:has(>.desk:not(.hide)) .sheet{max-height:5rem}}/* the idea is shown again beside his text only where there is room */.hd{display:none}@media(min-height:900px){.hd{display:contents}}.side .hd{display:contents}.short .hd{display:none}mark{background:#fff0a8;color:inherit;border-radius:6px;padding:0 .1em}mark.cur{background:#ffc3b8;outline:2.5px solid var(--cor)}mark.nil{padding:0 .3em}
 .page-copy{position:relative;padding:14px 18px 10px;background:var(--paper)}.page-copy h2{font-size:1.4rem;margin:0 0 6px}.page-copy footer{color:var(--soft);font-size:.86rem;margin-top:6px;border-top:2px solid #e8dfc6;padding-top:6px}.pg-e{float:right;margin:0 0 4px 12px;font-size:2rem;line-height:1.2;font-family:system-ui,sans-serif}
 .notes{width:100%;background:#fff;border-radius:18px;padding:12px 16px;display:grid;gap:3px}.notes h3{font-size:1.1rem}.notes p,.ers p{display:flex;align-items:center;gap:.5em;font-family:var(--word);white-space:nowrap}.notes s,.ers s,.fx s{color:#c42b18;text-decoration-thickness:2px}.notes .ic,.ers .ic,.fx .ic{width:1em;height:1em;color:var(--soft)}
 .ai-only{display:none!important}.has-ai .ai-only{display:inline-flex!important}.ai-box{width:100%;display:grid;gap:8px}.ai-box:empty{display:none}.wait{background:#fff;border-radius:14px;padding:.6em 1em;text-align:center}.fx{background:#fff;border-radius:14px;padding:8px 14px}.fx p{display:flex;gap:.4em;align-items:center;flex-wrap:wrap;font-family:var(--word)}.fx small{color:#3a4066;font-size:.92rem}
 .ideas{display:grid;gap:12px;width:100%}.idea{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:12px 16px}.idea .pic.xl{font-size:2.9rem}.idea b{font-weight:500;font-size:1.12rem;line-height:1.35}.idea-h{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 14px}.idea-h p{flex:1;line-height:1.35;font-size:1.08rem}
 .try{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.try span{background:rgba(255,255,255,.9);border:2.5px dashed #7f88ad;border-radius:99px;padding:.1em .8em .2em;font:700 1.05rem/1.4 var(--word)}.try .did{background:#bdf0cb;border:2.5px solid var(--ink)}
 .many{color:#c42b18}.story{display:flex;flex-direction:column;align-items:center;gap:16px;background:rgba(255,255,255,.9);border-radius:26px;padding:22px;width:100%}.story h1{font-size:1.9rem;text-align:center}.sdots{display:flex;gap:9px}.sdots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#fff}.sdots .on{background:var(--yel);transform:scale(1.25)}.sdots .did{background:var(--grn)}
-.sofar{width:100%;background:rgba(255,255,255,.9);border-radius:14px;padding:8px 14px;font:400 1.05rem/1.5 var(--word)}
+.sofar{flex:none;max-height:max(5.8rem,15vh);overflow-y:auto;width:100%;background:rgba(255,255,255,.9);border-radius:14px;padding:8px 14px;font:400 1.05rem/1.5 var(--word)}
 .chk{font:400 1.3rem/2.1rem var(--word);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 14px;width:100%;text-align:center}.answer .chk{border:0;padding:0}.chk span{border-radius:7px}.c-bad{font-weight:700;background:#fff0ec;padding:0 .12em}.c-miss{display:inline-block;min-width:1.5em;background:var(--cor);color:#fff;text-align:center;font-weight:700;line-height:1.4}.c-miss.m{min-width:.8em}.c-extra{background:#e2ddff;text-decoration:line-through;padding:0 .15em}.c-cap{background:#ffe39a;padding:0 .12em;font-weight:700}
 .ownw{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 20px}.papr{display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:26px;padding:20px 16px;width:100%}.num{font:400 1.5rem/1.7 var(--big);background:var(--yel);border:3px solid var(--ink);border-radius:50%;min-width:1.9em;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;flex:none}.mcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:13px;min-height:128px}.mcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.mcard b{font:400 1.12rem/1.15 var(--big)}.mcard small{color:var(--soft);font-size:.85rem;line-height:1.3;display:flex;align-items:center;gap:.25em}.mcard small .ic{width:1.2em;height:1.2em}.mi{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--c);border:3px solid var(--ink);margin-bottom:6px;color:#fff;font-size:1.1rem}.mcard.g{padding:0 0 11px;overflow:hidden}.mcard.g>b,.mcard.g>small{padding:0 13px}.gc{display:block;width:100%;aspect-ratio:200/112;border-bottom:3px solid var(--ink);margin-bottom:6px;overflow:hidden}.gc svg{width:100%;height:100%}
@@ -196,12 +196,29 @@ textarea,input{font:400 1.1rem/1.5 var(--word);color:var(--ink);background:var(-
 @media(min-width:760px) and (min-height:900px){html.in-ex{font-size:22px}.in-ex .scn{gap:26px}.in-ex .scn-a{width:215px}.in-ex .b-shop{width:390px}.in-ex .b-typo>svg{width:270px}.in-ex .c-t{width:270px}.in-ex .c-shop{width:430px}.in-ex .bins,.in-ex .tiles{max-width:620px}.in-ex .sortw{height:200px}.in-ex .bin{min-height:140px}.in-ex .rb{width:56px;height:56px}.in-ex .bar .rb{width:44px;height:44px}.in-ex .stars svg{width:54px;height:54px}.in-ex .xray{padding:28px 20px;gap:16px}.in-ex .hint .face,.in-ex .fb .face{width:62px}}
 @media(max-width:380px){.ways button span{display:none}.ways button{padding:0 .75em}.btn{padding:.5em .9em}}
 @media(max-width:460px){.ways button span{display:none}.ways button{padding:0 .8em}.ways .on span{display:inline}}
+@media(max-width:699px){.gend{gap:9px;padding:14px}.ge-a{width:104px}}
+/* his own text on an iPad held upright: six lines of it are in sight */
+@media(min-height:900px){.wr-long .wr-win{height:24vh}}
+/* a small phone, and an iPad held sideways: the whole question is in sight above the keys */
+@media(max-height:700px) and (max-width:899px){.st-in{padding:8px 12px;gap:8px}.cam{padding:9px}.cam-s{height:clamp(96px,18vh,150px)}.bee{gap:6px}.bee-s{height:clamp(72px,13vh,110px)}.bee-c{margin-top:-18px}.bee-c span{width:11%}.bee .row.tight{gap:6px}.bee .bigsnd{width:52px;height:52px}.bee .btn.sm{padding:.45em .7em;font-size:.88rem}.gend{gap:7px;padding:10px 14px}.gend .ge-a{width:92px}.catch{gap:8px}.catch h1{font-size:1.9rem}.c-street{height:128px}.won svg{width:96px}}
+@media(min-width:900px) and (max-height:900px){.st-in{padding:10px 20px;gap:12px}}
 /* a phone held sideways, or the device's keyboard over half of the screen: the question on the left, the writing on the right */
-.short #app.ex:has(>.desk:not(.hide)){display:grid;grid-template:"b b" auto "s d" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.15fr)}.short .ex>.bar{grid-area:b;padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:3px}.short .ex>.stage{grid-area:s}.short .ex>.desk{grid-area:d;border-top:0;border-left:3px solid var(--ink);overflow-y:auto;padding:6px 8px}.short .k{height:clamp(36px,10.4vh,46px)}.short .kb{gap:4px}.short .wr{gap:5px}.short .wr-word .wr-line{font-size:1.8rem;line-height:2.5rem;min-height:2.5rem}.short .wr-tools .go{min-height:42px;min-width:0}.short .ways button{min-height:38px}.short .ways button span{display:none}.short .st-in{padding:8px;gap:8px}.short .run{height:74px}.short .qcard{gap:8px;padding:8px}.short .qcard .bigsnd{width:50px;height:50px}.short .photo .aw.xl{font-size:min(4.3vw,2.6rem)}.short .cam{padding:8px}.short .cam-s{height:clamp(110px,40vh,190px)}.short .bee-s{height:84px}.short .scn{gap:8px}.short .b-typo>svg,.short .res{max-height:36vh;width:auto}.short .wr-text .wr-win{height:clamp(58px,17vh,100px);padding-top:2px}.short .wr-text .wr-line{min-height:0}.short .pad{height:clamp(112px,33vh,200px)}.short .pad-b .k{height:38px}.short .arrows{grid-template:"a a a" 52px "b c d" 52px/74px 74px 74px}.short .arrows button:nth-child(1){width:74px}
-@media(min-width:600px){.short .scn{display:grid;grid-template:"s t" 1fr "s b" auto/minmax(180px,36%) minmax(0,1fr);gap:8px 14px;align-items:center;min-height:min(74vh,300px)}.short .scn-show{grid-area:s}.short .scn-talk{grid-area:t}.short .scn-b{grid-area:b;justify-self:center}.short .scn-a{width:min(26%,120px)}.short .b-shop{width:100%;max-width:200px}.short .b-cards{flex-wrap:wrap}.short .sortw{height:112px}.short .sortw .pic{font-size:2rem}.short .sortw .wc{padding:4px 14px}.short .bin{min-height:70px;border-top-width:9px}.short .skip{top:auto;bottom:10px;right:auto;left:12px}.short .xray{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:6px 26px;padding:10px}.short .xray .pic.xl{grid-row:1/5}.short .xray>.btn{grid-column:2}}
-@media(max-width:560px){.short #app.ex:has(>.desk:not(.hide)){display:flex}.short .ex>.stage{min-height:120px}.short .ex>.desk{border-left:0;border-top:3px solid var(--ink)}}
+.short #app.ex:has(>.desk:not(.hide)),.side #app.ex:has(>.desk:not(.hide)){display:grid;grid-template:"b b" auto "s d" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.15fr)}.short .ex>.bar,.side .ex>.bar{grid-area:b}.short .ex>.bar{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:3px}.short .ex>.stage,.side .ex>.stage{grid-area:s}.short .ex>.desk,.side .ex>.desk{grid-area:d;border-top:0;border-left:3px solid var(--ink);overflow-y:auto;padding:6px 8px}.short .k{height:clamp(36px,10.4vh,46px)}.short .kb{gap:4px}.short .wr{gap:5px}.short .wr-word .wr-line{font-size:1.8rem;line-height:2.5rem;min-height:2.5rem}.short .wr-tools .go{min-height:42px;min-width:0}.short .ways button{min-height:38px}.short .ways button span{display:none}.short .st-in{padding:8px;gap:8px}.short .run{height:74px}.short .qcard{gap:8px;padding:8px}.short .qcard .bigsnd{width:50px;height:50px}.short .photo .aw.xl{font-size:min(4.3vw,2.6rem)}.short .cam{padding:8px}.short .cam-s{height:clamp(110px,40vh,190px)}.short .bee-s{height:84px}.short .st-in .btn.sm{padding:.4em .7em;min-height:38px}.short .st-in .row{gap:7px}.short .code{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}.short .cd-top{grid-column:1/-1;padding:4px 10px;border-radius:16px}.short .cd-g,.short .cd-r{gap:3px}.short .cd-c{width:clamp(24px,7.9vh,40px);border-width:2px;border-radius:7px;font-size:1.1rem}.short .cd-m{justify-content:center;font-size:.95rem}.short .scn{gap:8px}.short .b-typo>svg,.short .res{max-height:36vh;width:auto}.short .wr-text .wr-win{height:clamp(58px,17vh,100px);padding-top:2px}.short .wr-text .wr-line{min-height:0}.short .pad{height:clamp(112px,33vh,200px)}.short .pad-b .k{height:38px}.short .arrows{grid-template:"a a a" 52px "b c d" 52px/74px 74px 74px}.short .arrows button:nth-child(1){width:74px}
+/* an iPad held sideways has room for big keys */
+.side .ex>.desk:not(.hide){display:flex;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.side .ex>.desk>*{margin-block:auto;width:100%}.side .k{height:clamp(48px,8.8vh,62px)}.side .kb{gap:7px}.side .wr{gap:12px;grid-template-columns:minmax(0,1fr)}.side .wr-tools .go{min-width:0}.side .ways button{padding:0 .7em}.side .ways button span{white-space:nowrap}.side .wr-text .wr-win{height:clamp(120px,25vh,190px)}.side .pad{height:clamp(200px,36vh,270px)}.side .photo .aw.xl{font-size:min(4.6vw,3.2rem)}.side .cam-s{height:clamp(180px,34vh,240px)}
+@media(min-width:561px){.short .scn{display:grid;grid-template:"s t" 1fr "s b" auto/minmax(180px,36%) minmax(0,1fr);gap:8px 14px;align-items:center;min-height:min(74vh,300px)}.short .scn-show{grid-area:s}.short .scn-talk{grid-area:t}.short .scn-b{grid-area:b;justify-self:center}.short .scn-a{width:min(26%,120px)}.short .b-shop{width:100%;max-width:200px}.short .b-cards{flex-wrap:wrap}.short .sortw{height:112px}.short .sortw .pic{font-size:2rem}.short .sortw .wc{padding:4px 14px}.short .bin{min-height:70px;border-top-width:9px}.short .skip{top:auto;bottom:10px;right:auto;left:12px}.short .xray{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:6px 26px;padding:10px}.short .xray .pic.xl{grid-row:1/5}.short .xray>.btn{grid-column:2}}
+/* a phone held sideways: every card is laid out in a row, so nothing hides below */
+@media(min-width:561px){.short .xray{gap:2px 26px;padding:6px 12px}.short .xray .aw.xl{font-size:2.6rem}.short .tiles{max-width:none;gap:7px}.short .tile{width:clamp(42px,6.6vw,60px);height:52px}.short .opts.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:none;gap:10px}
+.short .rc-l{height:34%;min-height:96px}.short .rc-q{gap:8px;padding:8px}.short .rc-q .opt{font-size:1.6rem}
+.short .gcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 18px;max-width:680px;padding:12px 16px;align-content:center;justify-items:center}.short .gcard .gc-art{grid-area:1/1/5/2}.short .gcard>:not(.gc-art){grid-column:2}
+.short .gend{display:grid;justify-items:center;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);max-width:680px;padding:8px 16px;gap:3px 16px;align-items:center}.short .gend .ge-a{grid-area:1/1/4/2;width:88px}.short .gend>h1{grid-area:1/2/2/4;font-size:1.5rem}.short .gend>.stars{grid-area:2/2/3/3}.short .gend>.big{grid-area:2/3/3/4;font-size:2rem}.short .gend>.coins{grid-area:3/2/4/3}.short .gend>.rec,.short .gend>.qs{grid-area:3/3/4/4}.short .gend>.look{grid-area:4/1/5/4;display:flex;align-items:center;justify-content:center;gap:12px}.short .gend>.look h3{font-size:.92rem}.short .gend>.look .pic{display:none}.short .gend>.look .wc{padding:3px 9px}.short .gend>.row{grid-area:5/1/6/4}
+.short .papr{position:relative;padding:8px 14px;gap:6px}.short .papr>.num{position:absolute;left:12px;top:10px}.short .bigsnd.xl{width:74px;height:74px;font-size:1.6rem}.short .story{padding:8px 16px;gap:6px}.short .story h1{font-size:1.5rem}
+.short .catch{gap:6px}.short .catch h1{font-size:1.7rem}.short .c-t{width:150px}.short .c-shop{width:min(36vw,250px)}.short .catch:has(>.c-shop){flex-direction:row;justify-content:center;gap:28px}.short .c-street{height:104px}.short .won svg{width:78px}.side .won svg{width:104px}.short .c-res:has(.won),.side .c-res:has(.won){flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+.short .cg{--z:min(calc((46vw - 22px)/var(--c) - 3px),40px,calc((var(--vh) - 156px)/var(--r) - 3px))}.short .cl{padding:3px 8px;gap:8px;border-radius:14px;line-height:1.2;font-size:.95rem}.short .cl p{line-height:1.2}.short .cd-top .qs{font-size:.95rem;line-height:1.2}.short .crs{gap:6px}}
+@media(max-width:560px){.short .gend .ge-a{width:68px}.short .st-in{padding:4px 10px;gap:5px}.short .hint .say-t{padding-top:5px;padding-bottom:6px}.short .k{height:clamp(36px,7.6vh,46px)}.short .cam-s{height:clamp(64px,13vh,110px)}.short .cam-t{font-size:1.05rem}.short .cd-c{width:clamp(24px,9vh,35px)}.short .cg{--zm:32px}.short .sheet,.short .sofar{max-height:3.2rem}.short #app.ex:has(>.desk:not(.hide)){display:flex}.short .ex>.stage{min-height:120px}.short .ex>.desk{border-left:0;border-top:3px solid var(--ink)}}
 @media(min-width:960px) and (max-height:900px){.home{max-width:1120px;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:auto auto 1fr;align-content:start;gap:16px 18px}.home .street{height:clamp(240px,46vh,400px)}.home .mis{grid-column:2;grid-row:1/4;align-self:start}.homev .hm{max-width:1120px}.home .lights{align-self:start}}
-@media(max-height:700px){.home .street{height:clamp(140px,22vh,200px)}.home{gap:11px}.home .mis{padding:11px 14px;gap:9px}}
+@media(max-height:700px) and (max-width:959px),(max-height:539px){.home .street{height:clamp(140px,22vh,200px)}.home{gap:11px}.home .mis{padding:11px 14px;gap:9px}}
+@media(min-width:700px) and (max-height:800px){.gend{display:grid;grid-template-columns:auto minmax(0,1fr);max-width:600px;gap:8px 22px;padding:14px 22px;justify-items:center}.gend .ge-a{grid-area:1/1/6/2;width:min(150px,22vh)}.gend>:not(.ge-a){grid-column:2}.gend>.look,.gend>.row{grid-column:1/-1}}
 @media(max-height:480px){.startp{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto;align-content:center;align-items:center;justify-items:center;gap:8px 18px;padding:8px 24px}.logo{grid-area:1/1;font-size:min(13vw,23vh)}.tagl{grid-area:2/1;font-size:.98rem}.start{grid-area:3/1}.st-cast{grid-area:1/2/4/3;max-width:330px}}
 @media(prefers-reduced-motion:reduce){.bob,.blink,.strip,.rc-r i,.pk-t,.st-sky i,.zs.now,.btn.pulse,.c-t>svg{animation:none}}
 </style>
@@ -1566,7 +1583,7 @@ const ROWS = UI.ROWS = { qwerty: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], abc: ['
 UI.Writer = class {
   constructor(host, o = {}) {
     this.o = o; this.text = ''; this.at = 0; this.marks = null; this.up = false; this.locked = true; this.done = null; this.tiny = !!o.tiny;
-    this.el = el(`<div class="wr ${o.mode === 'text' ? 'wr-text' : 'wr-word'}">
+    this.el = el(`<div class="wr ${o.mode === 'text' ? 'wr-text' : 'wr-word'} ${o.enter ? 'wr-long' : ''}">
       <div class="wr-win"><div class="wr-line" tabindex="0" role="textbox" aria-label="Write here"></div></div>
       <div class="wr-tools"><div class="ways" role="group" aria-label="How to write">
         <button data-way="keys" aria-label="Keyboard">${I('key')}<span>Keys</span></button><button data-way="pen" aria-label="Pencil">${I('pen')}<span>Pencil</span></button><button data-way="dev" aria-label="Device keyboard">${I('keyoff')}<span>My keyboard</span></button></div>
@@ -1638,7 +1655,7 @@ UI.Writer = class {
     const r = e.target.closest('.ch').getBoundingClientRect(); this.at = e.clientX > r.left + r.width / 2 ? i + 1 : i; SFX.key(); this.draw();
   }
   draw() {
-    const t = this.text, m = this.marks, ch = i => { const x = m && m[i]; return `<span class="ch ${x && x.bad ? 'bad' : ''} ${x && x.gap ? 'gap' : ''} ${this.w === 'pen' && i >= this.base.length && this.letters && this.letters[i - this.base.length] && this.letters[i - this.base.length].p < 0.6 ? 'unsure' : ''}" data-i="${i}">${t[i] === ' ' ? ' ' : t[i] === '\n' ? '<br>' : esc(t[i])}</span>`; };
+    const t = this.text, m = this.marks, ch = i => { const x = m && m[i]; return `<span class="ch ${t[i] === ' ' ? 'spc' : ''} ${x && x.bad ? 'bad' : ''} ${x && x.gap ? 'gap' : ''} ${this.w === 'pen' && i >= this.base.length && this.letters && this.letters[i - this.base.length] && this.letters[i - this.base.length].p < 0.6 ? 'unsure' : ''}" data-i="${i}">${t[i] === ' ' ? ' ' : t[i] === '\n' ? '<br>' : esc(t[i])}</span>`; };
     let out = '';
     if (this.o.mode === 'text') {   // words stay whole at the end of a line
       let word = ''; const flush = () => { if (word) { out += `<span class="wd">${word}</span>`; word = ''; } };
@@ -1761,7 +1778,7 @@ UI.askWord = async o => {
 };
 /* look at the word, then it is covered */
 UI.cover = async (o, fb) => {
-  const { w, L, stage } = o; fb.innerHTML = `<div class="answer"><p class="aw ok big">${UI.teams(w)}</p><button class="btn go2" data-cover>${I('eye')} Cover it</button></div>`;
+  const { w, L, stage } = o; fb.innerHTML = `<div class="answer">${o.note ? `<p class="why">${o.note}</p>` : ''}<p class="aw ok big">${UI.teams(w)}</p><button class="btn go2" data-cover>${I('eye')} Cover it</button></div>`;
   UI.sayWord(w, fb); await L.tap('[data-cover]', stage); SFX.swish(); VO.stop(); fb.innerHTML = `<div class="cover">${I('eye')}<span>Covered! Write it.</span></div>`;
 };
 const SPN = { copycat: 'Copycat', nibbler: 'Nibbler', twinzy: 'Twinzy', swapper: 'Swapper', hush: 'Hush', snatch: 'E-Snatcher', wobbler: 'Wobbler', flipper: 'Flipper', tailer: 'Tailer', sticky: 'Sticky', shrinky: 'Shrinky', far: 'Look again' };
@@ -1770,6 +1787,11 @@ UI.SPT = { copycat: 'uses letters that only sound right', nibbler: 'eats letters
 
 /* ---------- a dictated sentence ----------
    o: L, stage, writer (text), text, who, find (word -> its data) ; resolves {ok, good, total, bad: [words]} */
+/* a text can be longer than its box: the marked word, or the last line of a story, is brought into sight */
+UI.seek = () => {
+  const m = $('.sheet .cur'), s = m && m.closest('.sheet'), p = $('.sofar');
+  if (s) s.scrollTop += m.getBoundingClientRect().top - s.getBoundingClientRect().top - (s.clientHeight - m.offsetHeight) / 2; if (p) p.scrollTop = p.scrollHeight;
+};
 UI.askLine = async o => {
   const { L, stage, writer, text, who } = o, W = w => SV.W[w] || SV.W[w.toLowerCase()] || SV.W[w[0].toUpperCase() + w.slice(1)] || null;
   const hear = (slow, self) => self && !SV.d.set.voice ? 0 : VO.say(who, text, { slow }), like = [...new Set(text.match(/[A-Za-z']+/g).map(x => x.toLowerCase()).flatMap(x => [x, ...TH.spoil(W(x) || { w: x }, 4).map(y => y.w)]))];
@@ -1804,8 +1826,8 @@ UI.askLine = async o => {
 UI.redo = async o => {
   const { L, stage, writer, w } = o; stage.innerHTML = `${o.head || ''}<div class="fb"></div>`; const fb = $('.fb', stage); stage.onclick = null;
   for (let n = 0; ; n++) {
-    await UI.cover({ w, L, stage }, fb); if (n) fb.innerHTML = `<div class="cover peek"><span class="aw ok">${UI.teams(w)}</span></div>`;
-    const t = (await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 10).map(x => x.w) }))).replace(/[.!?]$/, ''), r = TH.look(w, t); if (r.ok) { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(650); return; } SFX.no(); UI.toast('Look at it again.');
+    await UI.cover({ w, L, stage, note: n ? 'Look at it again.' : '' }, fb); if (n) fb.innerHTML = `<div class="cover peek"><span class="aw ok">${UI.teams(w)}</span></div>`;
+    const t = (await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 10).map(x => x.w) }))).replace(/[.!?]$/, ''), r = TH.look(w, t); if (r.ok) { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(650); return; } SFX.no();
   }
 };
 })();
@@ -1827,8 +1849,12 @@ EX.frame = (o = {}) => {
     noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; if (this.writer) this.writer.size(); },
     /* one word in the middle of a sentence exercise */
     one: { ask: x => F.write('word').ask(x), lock() { } } };
-  // a new remark or answer is always brought into view, above the keyboard
-  new MutationObserver(l => { const s = F.stage; if (l.some(m => m.target.classList && m.target.classList.contains('fb')) && s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); }).observe(F.stage, { childList: true, subtree: true });
+  // a new remark or answer is always brought into view, above the keyboard; a new question starts at its top
+  new MutationObserver(l => {
+    const s = F.stage, f = l.map(m => m.target).filter(t => t.classList && t.classList.contains('fb')).pop();
+    if (f && f.childNodes.length) { if (s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); } else if ((f || l.some(m => m.target === s)) && !$('.nw', s)) s.scrollTop = 0;
+    UI.seek();
+  }).observe(F.stage, { childList: true, subtree: true });
   return F;
 };
 EX.leave = async o => { if (o && o.free) { window.APP.back(); return; } const y = await UI.ask('Leave now?', 'You can go on later from the same step.', 'Leave', 'Stay'); if (y) window.APP.home(); };
@@ -2121,7 +2147,7 @@ WR.fix = async (F, text, o = {}) => {
   const marked = (t, is, cur) => { let out = '', at = 0; is.forEach((x, i) => { out += esc(t.slice(at, x.a)); const s = t.slice(x.a, x.b); out += `<mark class="${i === cur ? 'cur' : ''} ${s.trim() ? '' : 'nil'}" data-i="${i}">${s.trim() ? esc(s) : '&nbsp;'}</mark>`; at = x.b; }); return (out + esc(t.slice(at))).replace(/\n/g, '<br>'); };
   if (n0 && !o.word) {
     // he is the detective: only the number is told
-    stage.innerHTML = `${o.head || ''}${UI.bubble('r', `${UI.line('w-find')}<br><b class="many">${n0} ${n0 === 1 ? 'thing' : 'things'} to fix</b>`, 'hint')}<div class="row"><button class="btn ghost sm" data-show>${I('eye')} Show me</button></div><div class="fb"></div>`; L.ui('w-find');
+    stage.innerHTML = `<div class="hd">${o.head || ''}</div>${UI.bubble('r', `${UI.line('w-find')}<br><b class="many">${n0} ${n0 === 1 ? 'thing' : 'things'} to fix</b>`, 'hint')}<div class="row"><button class="btn ghost sm" data-show>${I('eye')} Show me</button></div><div class="fb"></div>`; L.ui('w-find');
     for (let k = 0; k < 4 && r.issues.length; k++) {
       const got = await Promise.race([L.then1(W.ask({ text })), L.tap('[data-show]', stage).then(() => null)]); if (got === null) { text = W.text.trim() || text; break; }
       const before = r.issues.length; text = got; r = find(text); const found = Math.max(0, before - r.issues.length); fixed += found; if (found) { SFX.ok(); $('.many', stage).textContent = r.issues.length ? `You found ${found}! ${r.issues.length} more.` : 'You found them all!'; } else { SFX.no(); $('.many', stage).textContent = `Still ${r.issues.length} to fix. Look at every word.`; if (k) break; }
@@ -2471,7 +2497,7 @@ GM.grid = (words, C, R, want) => {   // words crossing each other; the best of m
   const xs = best.put.flatMap(p => [p.x, p.d ? p.x : p.x + p.w.w.length - 1]), ys = best.put.flatMap(p => [p.y, p.d ? p.y + p.w.w.length - 1 : p.y]), x0 = Math.min(...xs), y0 = Math.min(...ys); best.put.forEach(p => { p.x -= x0; p.y -= y0; }); best.C = Math.max(...xs) - x0 + 1; best.R = Math.max(...ys) - y0 + 1; best.put.sort((a, b) => a.y - b.y || a.x - b.x); return best;
 };
 GM.cross = async o => {
-  const F = frame(o), { L, stage, desk } = F; await GM.card(F, 'cross'); const G = GM.grid(GM.words(16, 3, 8, w => w.clue), 9, 9, 6), P = G.put, cells = {}, miss = [], key = (x, y) => x + ',' + y; let sel = 0, at = 0, dir = 0, end, done = 0, clean = 0; const over = new Promise(r => { end = r; });
+  const F = frame(o), { L, stage, desk } = F; await GM.card(F, 'cross'); const low = document.body.classList.contains('short') && innerWidth > innerHeight, G = GM.grid(GM.words(16, 3, 8, w => w.clue), low ? 11 : 9, low ? 7 : 9, 6), P = G.put, cells = {}, miss = [], key = (x, y) => x + ',' + y; let sel = 0, at = 0, dir = 0, end, done = 0, clean = 0; const over = new Promise(r => { end = r; });
   P.forEach((p, i) => { p.cells = [...p.w.w].map((c, k) => { const q = key(p.d ? p.x : p.x + k, p.d ? p.y + k : p.y); (cells[q] = cells[q] || { c, v: '', in: [] }).in.push(i); return q; }); });
   stage.innerHTML = `<div class="crs"><div class="cl"></div><div class="cg" style="--c:${G.C};--r:${G.R}">${Array.from({ length: G.R }, (_, y) => Array.from({ length: G.C }, (_, x) => { const q = cells[key(x, y)], n = P.findIndex(p => p.x === x && p.y === y); return q ? `<button class="cc" data-q data-c="${key(x, y)}">${n >= 0 ? `<small>${n + 1}</small>` : ''}<b></b></button>` : '<i></i>'; }).join('')).join('')}</div><div class="fb"></div></div>`; const cl = $('.cl', stage), fb = $('.fb', stage), cellEl = {}; $$('.cc', stage).forEach(b => { cellEl[b.dataset.c] = b; });
   const paint = () => { const p = P[sel]; for (const q in cells) { const b = cellEl[q], c = cells[q]; $('b', b).textContent = c.v; b.classList.toggle('w', p.cells.includes(q)); b.classList.toggle('cur', p.cells[at] === q && !p.ok); b.classList.toggle('ok', !!c.ok); } cl.innerHTML = `<button class="rb" data-hear aria-label="Hear the word">${I('sound')}</button>${UI.pic(p.w)}<p>${esc(p.w.clue)} <small>${p.w.w.length} letters</small></p>`; UI.want = p.ok ? '' : p.w.w; };
@@ -2516,7 +2542,7 @@ UI.act.game = async k => { APP.push('games'); await GM.play(k, { free: true }); 
 (function () {
 'use strict';
 const APP = window.APP = {}, { $, $$, el } = UI, I = ART.i, esc = TH.esc, A = UI.act, shuffle = SV.shuffle;
-APP.VER = '1.0';
+APP.VER = '1.1';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 APP.nice = d => { const [y, m, q] = d.split('-').map(Number), t = new Date(y, m - 1, q); return `${DAYS[t.getDay()]}, ${q} ${MON[m - 1]}`; };
 /* where "back" leads */
@@ -2532,7 +2558,9 @@ const face = () => { const n = EX.NAMES.find(x => x[0] === SV.d.me.name); return
 APP.start = async () => {
   const L = UI.show(`<main class="startp"><div class="st-sky">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 61.8 + (i % 5) * 13) % 98}%;top:${(i * i * 7.3 + i * 11) % 58}%;animation-delay:${(i % 7) * 0.4}s"></i>`).join('')}</div><h1 class="logo"><span>Typo</span><span>Hunters</span></h1><p class="tagl">Catch the spelling mistakes. Light up the city.</p>
     <div class="st-cast"><div class="st-a">${ART.agent('s', 'point')}</div><div class="st-t">${ART.typo('copycat', 0, 'shock', 'bob')}</div><div class="st-a flip">${ART.agent('r', 'cheer')}</div></div><div class="st-line skyr">${ART.skyline.repeat(3)}</div><button class="btn big start" id="start">${I('play')} Start</button></main>`, 'startv');
-  UI.leave = null; await L.tap('#start'); SFX.ok(); VO.fetch(['core']); AI.init();
+  // no star stands on a letter: a dot over the h would be a spelling mistake
+  const sky = () => { const T = $$('.logo span,.tagl').map(e => e.getBoundingClientRect()); $$('.st-sky i').forEach(i => { const r = i.getBoundingClientRect(); i.style.visibility = T.some(t => r.right > t.left - 6 && r.left < t.right + 6 && r.bottom > t.top - 6 && r.top < t.bottom + 6) ? 'hidden' : ''; }); }; sky(); if (document.fonts) document.fonts.ready.then(sky); window.addEventListener('resize', sky);
+  UI.leave = null; await L.tap('#start'); window.removeEventListener('resize', sky); SFX.ok(); VO.fetch(['core']); AI.init();
   if (!SV.d.me.name) { await EX.intro(); await EX.name(); return APP.home(); }
   APP.home();
 };
@@ -2679,7 +2707,7 @@ A.usecode = async () => { const t = $('.cpy').value; if (!/^TYPO1:/.test(t.trim(
 A.wipe = async () => { if (await UI.ask('Start all over?', 'All signs, coins, words and writings are deleted. They cannot come back.', 'Delete all')) if (await UI.ask('Are you sure?', 'This is the last question.', 'Yes, delete')) { SV.wipe(); apply(); APP.start(); } };
 
 /* the page fits above the device's keyboard when that is open */
-const fit = () => { const v = window.visualViewport, h = v ? Math.round(v.height * v.scale) : window.innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('short', h < 560); if (v && v.offsetTop && v.scale < 1.02) window.scrollTo(0, 0); };
+const fit = () => { const v = window.visualViewport, h = v ? Math.round(v.height * v.scale) : window.innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('short', h < 560); document.body.classList.toggle('side', h >= 560 && h < 790 && window.innerWidth >= 900); if (v && v.offsetTop && v.scale < 1.02) window.scrollTo(0, 0); UI.seek(); };
 /* a page left open overnight shows the new day's mission in the morning */
 const morning = () => { if ($('#app.homev') && APP.day0 !== SV.date()) APP.home(); };
 APP.boot = book => {

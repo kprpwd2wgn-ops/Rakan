@@ -7,7 +7,7 @@
 //   parts: first days lessons1-4 bosses write window games1-4 voices, turn (the iPad is turned all the time), quiet (the three levels
 //   of the voices), sound (after the lock screen, on a slow net), enter (a real keyboard
 //   alone), pencil and device (a lesson written that way), the pages at five sizes (pages small tablet wide low) and the
-//   exercises at four sizes (s360 s820 s1180 s780); all of them when no part is named
+//   exercises at five sizes (s360 s820 s1180 s1133 s780), or at any size named like 1080x704; all of the named ones when no part is given
 const path = require('path'), fs = require('fs'), http = require('http'), { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..'), args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 const SHOTS = opt('--shots'), SIZE = (opt('--size') || '390x780').split('x').map(Number), only = args.filter((a, i) => !a.startsWith('--') && !['--shots', '--size'].includes(args[i - 1]));
@@ -15,7 +15,8 @@ if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
 /* ---------- the bot, inside the page ---------- */
 function bot() {
-  const $ = UI.$, $$ = UI.$$, B = window.BOT = { rate: 0.85, on: false, last: performance.now(), log: [], miss: [], lay: [], seen: {}, own: 'My frend has a big dog. he likes to play with me evry day.', n: { words: 0, wrong: 0, taps: 0 }, tries: 0, tk: '' };
+  const $ = UI.$, $$ = UI.$$, B = window.BOT = { rate: 0.85, on: false, last: performance.now(), log: [], miss: [], lay: [], seen: {}, own: 'My frend has a big dog. he likes to play with me evry day.',
+    long: 'Yesterday I went to the park with my father and my little sister. We played football near the big trees and I scored two goals. Then we sat on the grass and ate some bread and cheese. My sister saw a small brown rabbit behind the bushes. She wanted to catch it but it was very fast. After that we walked home becaus it was late. My mother made a hot soup for us. I told my frend about it. i want to go there again next weak', n: { words: 0, wrong: 0, taps: 0 }, tries: 0, tk: '' };
   UI.fast = true; const R = Math.random, vis = e => { if (!e || !e.isConnected || e.disabled) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   // the voices: only looked up, never waited for
   const find = VO.find.bind(VO); VO.play = (k, o = {}) => { if (o.at) { o.at(0, 1); setTimeout(() => o.at(1e9, 1), 1); } return new Promise(r => setTimeout(() => r(k ? 'end' : 'none'), 1)); };
@@ -93,6 +94,12 @@ function bot() {
     // (it is measured after the next frame: the page learns its new size there, as the iPad is turned)
     const pad = $('.pad canvas'), odd = () => { if (!vis(pad) || !UI.kbd || !UI.kbd.pad || UI.kbd.pad.c !== pad) return ''; const r = pad.getBoundingClientRect(), q = UI.kbd.pad; return Math.abs(r.width - q.W) > 1.5 || Math.abs(r.height - q.H) > 1.5 ? `the drawing area is ${q.W}x${q.H} inside and ${Math.round(r.width)}x${Math.round(r.height)} on the screen` : ''; };
     if (odd()) requestAnimationFrame(() => setTimeout(() => { const m = odd(); if (m && !B.seen[m]) { B.seen[m] = 1; B.lay.push(m); } }, 0));
+    // the question itself is seen whole: while there is no remark under it, nothing of it is hidden above or below
+    // (measured two frames later, when the layout has settled; a page that is long by itself, such as the newspaper or his own writing, is left out)
+    const cut = () => { const s = $('.ex .st-in'); if (!vis(s) || $('.nw,.page-copy,.ideas', s) || $$('.fb', s).some(f => f.childNodes.length)) return ''; return s.scrollHeight > s.clientHeight + 6 ? `the question is cut: ${s.scrollHeight - s.clientHeight} px do not fit in ${s.clientHeight} (${innerWidth}x${innerHeight}, ${s.firstElementChild ? String(s.firstElementChild.className) : ''})` : ''; };
+    if (cut()) requestAnimationFrame(() => requestAnimationFrame(() => { const m = cut(), t = m.replace(/\d+ px/, ''); if (m && !B.seen[t]) { B.seen[t] = 1; B.lay.push(m); } }));
+    // the marked word of a long text is in sight
+    const mk = $('.sheet .cur'); if (vis(mk)) { const r = mk.getBoundingClientRect(), a = mk.closest('.sheet').getBoundingClientRect(), b = mk.closest('.st-in').getBoundingClientRect(); if (r.top < Math.max(a.top, b.top) - 2 || r.bottom > Math.min(a.bottom, b.bottom) + 2) say(`the marked word is out of sight (${W}x${H})`, mk); }
     // the main button can be reached
     for (const s of ['[data-next]', '[data-cover]', '[data-go]', '[data-self]', '#start', '[data-a=mission]']) for (const e of $$('#app ' + s)) { if (!vis(e)) continue; const r = e.getBoundingClientRect(); if (r.bottom > H + 1 || r.top < -1) { let p = e.parentElement, ok = false; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if (/auto|scroll/.test(o) && p.scrollHeight > p.clientHeight + 1) { ok = true; break; } p = p.parentElement; } if (!ok) say('a button out of reach', e); } }
     B.lay.push(...out); return out;
@@ -224,7 +231,7 @@ const bad = [], note = [];
       await T.close();
     },
     /* a lesson, a boss, a sentence and a text at one size */
-    size: async (size, name) => { const T = await open(name, size); await seed(T, 14); await T.ev(() => { BOT.rate = 0.75; }); for (const [c, w] of [["EX.secret({s:'tch-dge',free:true})", 'a lesson'], ["EX.boss({z:'harbor',free:true})", 'a boss'], ['WR.sent({free:true,n:3})', 'sentences'], ['WR.free({free:true})', 'free writing'], ['WR.paper({free:true,n:3})', 'on paper'], ["GM.play('spy',{free:true})", 'spy'], ["GM.play('bee',{free:true})", 'show'], ["GM.play('code',{free:true})", 'code'], ["GM.play('detective',{free:true})", 'detective'], ["GM.play('cross',{free:true})", 'cross']]) { if (!await free(T, c, w, 60000)) await seed(T, 14); } await T.close(); },
+    size: async (size, name) => { const T = await open(name, size); await seed(T, 14); await T.ev(() => { BOT.rate = 0.75; BOT.own = BOT.long; }); for (const [c, w] of [["EX.secret({s:'tch-dge',free:true})", 'a lesson'], ["EX.boss({z:'harbor',free:true})", 'a boss'], ['WR.sent({free:true,n:3})', 'sentences'], ['WR.story({free:true})', 'a story'], ['WR.own({free:true,n:1})', 'his sentence'], ['WR.free({free:true})', 'free writing'], ['WR.paper({free:true,n:3})', 'on paper'], ["GM.play('spy',{free:true})", 'spy'], ["GM.play('bee',{free:true})", 'show'], ["GM.play('code',{free:true})", 'code'], ["GM.play('detective',{free:true})", 'detective'], ["GM.play('cross',{free:true})", 'cross']]) { if (!await free(T, c, w, 60000)) await seed(T, 14); } await T.close(); },
     /* every pack loads and every clip can be played */
     voices: async () => {
       const T = await open('voices', SIZE, { bot: false }); await T.p.click('#start'); const r = await T.ev(async () => {
@@ -241,7 +248,8 @@ const bad = [], note = [];
   };
   [['invasion', 'race'], ['snake', 'cross'], ['code', 'detective'], ['spy', 'bee']].forEach((ks, q) => { PARTS['games' + (q + 1)] = async () => { const T = await open('games' + (q + 1)); await seed(T, 15); for (const k of ks) for (const lazy of [false, true, false]) { await T.ev(z => { BOT.lazy = z; BOT.rate = z ? 0.3 : 0.9; }, lazy); const r = await free(T, `GM.play('${k}',{free:true})`, k + (lazy ? ' (badly)' : ''), 60000, 15000); if (!r) { await seed(T, 15); continue; } note.push(`${k}${lazy ? ' badly' : ''}: ${r.score} points, ${r.stars} stars`); T.ok(r.stars >= 1 && r.stars <= 3, k + ' gave ' + r.stars + ' stars'); } await T.close(); }; });
   PARTS.small = () => PARTS.pages([360, 640], 'small'); PARTS.tablet = async () => { await PARTS.pages([820, 1180], 'tablet'); }; PARTS.wide = () => PARTS.pages([1180, 820], 'wide'); PARTS.low = () => PARTS.pages([780, 360], 'low');
-  const size = PARTS.size; delete PARTS.size; for (const [k, a] of [['s360', [360, 640]], ['s820', [820, 1180]], ['s1180', [1180, 820]], ['s780', [780, 360]]]) PARTS[k] = () => size(a, k);
+  const size = PARTS.size; delete PARTS.size; for (const [k, a] of [['s360', [360, 640]], ['s820', [820, 1180]], ['s1180', [1180, 820]], ['s1133', [1133, 622]], ['s780', [780, 360]]]) PARTS[k] = () => size(a, k);
+  for (const k of only) if (/^\d+x\d+$/.test(k)) PARTS[k] = () => size(k.split('x').map(Number), k);
   const list = only.length ? only : Object.keys(PARTS), t0 = Date.now(), times = []; let at = 0;
   await Promise.all(Array.from({ length: Math.min(4, list.length) }, async () => { while (at < list.length) { const k = list[at++], t = Date.now(); if (!PARTS[k]) { bad.push('no part called ' + k); continue; } try { await PARTS[k](); } catch (e) { bad.push(`${k}: ${e.message.split('\n')[0]}`); } times.push(`${k} ${Math.round((Date.now() - t) / 1000)} s`); } }));
   await browser.close(); srv.close(); note.forEach(x => console.log('  ' + x)); console.log(times.join(', ')); const u = [...new Set(bad)]; if (u.length) { console.log(`PROBLEMS (${u.length}):\n` + u.map(x => '  ' + x).join('\n')); process.exit(1); } console.log(`OK: ${list.length} parts, ${Math.round((Date.now() - t0) / 1000)} s`);

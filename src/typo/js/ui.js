@@ -85,7 +85,7 @@ const ROWS = UI.ROWS = { qwerty: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], abc: ['
 UI.Writer = class {
   constructor(host, o = {}) {
     this.o = o; this.text = ''; this.at = 0; this.marks = null; this.up = false; this.locked = true; this.done = null; this.tiny = !!o.tiny;
-    this.el = el(`<div class="wr ${o.mode === 'text' ? 'wr-text' : 'wr-word'}">
+    this.el = el(`<div class="wr ${o.mode === 'text' ? 'wr-text' : 'wr-word'} ${o.enter ? 'wr-long' : ''}">
       <div class="wr-win"><div class="wr-line" tabindex="0" role="textbox" aria-label="Write here"></div></div>
       <div class="wr-tools"><div class="ways" role="group" aria-label="How to write">
         <button data-way="keys" aria-label="Keyboard">${I('key')}<span>Keys</span></button><button data-way="pen" aria-label="Pencil">${I('pen')}<span>Pencil</span></button><button data-way="dev" aria-label="Device keyboard">${I('keyoff')}<span>My keyboard</span></button></div>
@@ -157,7 +157,7 @@ UI.Writer = class {
     const r = e.target.closest('.ch').getBoundingClientRect(); this.at = e.clientX > r.left + r.width / 2 ? i + 1 : i; SFX.key(); this.draw();
   }
   draw() {
-    const t = this.text, m = this.marks, ch = i => { const x = m && m[i]; return `<span class="ch ${x && x.bad ? 'bad' : ''} ${x && x.gap ? 'gap' : ''} ${this.w === 'pen' && i >= this.base.length && this.letters && this.letters[i - this.base.length] && this.letters[i - this.base.length].p < 0.6 ? 'unsure' : ''}" data-i="${i}">${t[i] === ' ' ? ' ' : t[i] === '\n' ? '<br>' : esc(t[i])}</span>`; };
+    const t = this.text, m = this.marks, ch = i => { const x = m && m[i]; return `<span class="ch ${t[i] === ' ' ? 'spc' : ''} ${x && x.bad ? 'bad' : ''} ${x && x.gap ? 'gap' : ''} ${this.w === 'pen' && i >= this.base.length && this.letters && this.letters[i - this.base.length] && this.letters[i - this.base.length].p < 0.6 ? 'unsure' : ''}" data-i="${i}">${t[i] === ' ' ? ' ' : t[i] === '\n' ? '<br>' : esc(t[i])}</span>`; };
     let out = '';
     if (this.o.mode === 'text') {   // words stay whole at the end of a line
       let word = ''; const flush = () => { if (word) { out += `<span class="wd">${word}</span>`; word = ''; } };
@@ -280,7 +280,7 @@ UI.askWord = async o => {
 };
 /* look at the word, then it is covered */
 UI.cover = async (o, fb) => {
-  const { w, L, stage } = o; fb.innerHTML = `<div class="answer"><p class="aw ok big">${UI.teams(w)}</p><button class="btn go2" data-cover>${I('eye')} Cover it</button></div>`;
+  const { w, L, stage } = o; fb.innerHTML = `<div class="answer">${o.note ? `<p class="why">${o.note}</p>` : ''}<p class="aw ok big">${UI.teams(w)}</p><button class="btn go2" data-cover>${I('eye')} Cover it</button></div>`;
   UI.sayWord(w, fb); await L.tap('[data-cover]', stage); SFX.swish(); VO.stop(); fb.innerHTML = `<div class="cover">${I('eye')}<span>Covered! Write it.</span></div>`;
 };
 const SPN = { copycat: 'Copycat', nibbler: 'Nibbler', twinzy: 'Twinzy', swapper: 'Swapper', hush: 'Hush', snatch: 'E-Snatcher', wobbler: 'Wobbler', flipper: 'Flipper', tailer: 'Tailer', sticky: 'Sticky', shrinky: 'Shrinky', far: 'Look again' };
@@ -289,6 +289,11 @@ UI.SPT = { copycat: 'uses letters that only sound right', nibbler: 'eats letters
 
 /* ---------- a dictated sentence ----------
    o: L, stage, writer (text), text, who, find (word -> its data) ; resolves {ok, good, total, bad: [words]} */
+/* a text can be longer than its box: the marked word, or the last line of a story, is brought into sight */
+UI.seek = () => {
+  const m = $('.sheet .cur'), s = m && m.closest('.sheet'), p = $('.sofar');
+  if (s) s.scrollTop += m.getBoundingClientRect().top - s.getBoundingClientRect().top - (s.clientHeight - m.offsetHeight) / 2; if (p) p.scrollTop = p.scrollHeight;
+};
 UI.askLine = async o => {
   const { L, stage, writer, text, who } = o, W = w => SV.W[w] || SV.W[w.toLowerCase()] || SV.W[w[0].toUpperCase() + w.slice(1)] || null;
   const hear = (slow, self) => self && !SV.d.set.voice ? 0 : VO.say(who, text, { slow }), like = [...new Set(text.match(/[A-Za-z']+/g).map(x => x.toLowerCase()).flatMap(x => [x, ...TH.spoil(W(x) || { w: x }, 4).map(y => y.w)]))];
@@ -323,8 +328,8 @@ UI.askLine = async o => {
 UI.redo = async o => {
   const { L, stage, writer, w } = o; stage.innerHTML = `${o.head || ''}<div class="fb"></div>`; const fb = $('.fb', stage); stage.onclick = null;
   for (let n = 0; ; n++) {
-    await UI.cover({ w, L, stage }, fb); if (n) fb.innerHTML = `<div class="cover peek"><span class="aw ok">${UI.teams(w)}</span></div>`;
-    const t = (await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 10).map(x => x.w) }))).replace(/[.!?]$/, ''), r = TH.look(w, t); if (r.ok) { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(650); return; } SFX.no(); UI.toast('Look at it again.');
+    await UI.cover({ w, L, stage, note: n ? 'Look at it again.' : '' }, fb); if (n) fb.innerHTML = `<div class="cover peek"><span class="aw ok">${UI.teams(w)}</span></div>`;
+    const t = (await L.then1(writer.ask({ target: w.w, like: TH.spoil(w, 10).map(x => x.w) }))).replace(/[.!?]$/, ''), r = TH.look(w, t); if (r.ok) { SFX.ok(); fb.innerHTML = `<div class="good">${I('check')}<span>${UI.mark(w)}</span></div>`; await L.wait(650); return; } SFX.no();
   }
 };
 })();

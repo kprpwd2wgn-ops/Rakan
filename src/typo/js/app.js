@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const APP = window.APP = {}, { $, $$, el } = UI, I = ART.i, esc = TH.esc, A = UI.act, shuffle = SV.shuffle;
-APP.VER = '1.0';
+APP.VER = '1.1';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 APP.nice = d => { const [y, m, q] = d.split('-').map(Number), t = new Date(y, m - 1, q); return `${DAYS[t.getDay()]}, ${q} ${MON[m - 1]}`; };
 /* where "back" leads */
@@ -18,7 +18,9 @@ const face = () => { const n = EX.NAMES.find(x => x[0] === SV.d.me.name); return
 APP.start = async () => {
   const L = UI.show(`<main class="startp"><div class="st-sky">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 61.8 + (i % 5) * 13) % 98}%;top:${(i * i * 7.3 + i * 11) % 58}%;animation-delay:${(i % 7) * 0.4}s"></i>`).join('')}</div><h1 class="logo"><span>Typo</span><span>Hunters</span></h1><p class="tagl">Catch the spelling mistakes. Light up the city.</p>
     <div class="st-cast"><div class="st-a">${ART.agent('s', 'point')}</div><div class="st-t">${ART.typo('copycat', 0, 'shock', 'bob')}</div><div class="st-a flip">${ART.agent('r', 'cheer')}</div></div><div class="st-line skyr">${ART.skyline.repeat(3)}</div><button class="btn big start" id="start">${I('play')} Start</button></main>`, 'startv');
-  UI.leave = null; await L.tap('#start'); SFX.ok(); VO.fetch(['core']); AI.init();
+  // no star stands on a letter: a dot over the h would be a spelling mistake
+  const sky = () => { const T = $$('.logo span,.tagl').map(e => e.getBoundingClientRect()); $$('.st-sky i').forEach(i => { const r = i.getBoundingClientRect(); i.style.visibility = T.some(t => r.right > t.left - 6 && r.left < t.right + 6 && r.bottom > t.top - 6 && r.top < t.bottom + 6) ? 'hidden' : ''; }); }; sky(); if (document.fonts) document.fonts.ready.then(sky); window.addEventListener('resize', sky);
+  UI.leave = null; await L.tap('#start'); window.removeEventListener('resize', sky); SFX.ok(); VO.fetch(['core']); AI.init();
   if (!SV.d.me.name) { await EX.intro(); await EX.name(); return APP.home(); }
   APP.home();
 };
@@ -165,7 +167,7 @@ A.usecode = async () => { const t = $('.cpy').value; if (!/^TYPO1:/.test(t.trim(
 A.wipe = async () => { if (await UI.ask('Start all over?', 'All signs, coins, words and writings are deleted. They cannot come back.', 'Delete all')) if (await UI.ask('Are you sure?', 'This is the last question.', 'Yes, delete')) { SV.wipe(); apply(); APP.start(); } };
 
 /* the page fits above the device's keyboard when that is open */
-const fit = () => { const v = window.visualViewport, h = v ? Math.round(v.height * v.scale) : window.innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('short', h < 560); if (v && v.offsetTop && v.scale < 1.02) window.scrollTo(0, 0); };
+const fit = () => { const v = window.visualViewport, h = v ? Math.round(v.height * v.scale) : window.innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('short', h < 560); document.body.classList.toggle('side', h >= 560 && h < 790 && window.innerWidth >= 900); if (v && v.offsetTop && v.scale < 1.02) window.scrollTo(0, 0); UI.seek(); };
 /* a page left open overnight shows the new day's mission in the morning */
 const morning = () => { if ($('#app.homev') && APP.day0 !== SV.date()) APP.home(); };
 APP.boot = book => {

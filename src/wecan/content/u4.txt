@@ -30,8 +30,8 @@ qg She [folds] the laundry. | fold, folding
 qa What chores do you do? | I feed the fish. | I'm a fish. | I like fish.
 qa Does she vacuum the floor, too? | Yes, she does sometimes. | Yes, I do sometimes. | Yes, she is.
 t Small Talk | حَدِيثٌ قَصِيرٌ
-you What chores do you do? | I ____. | مَا الْأَعْمَالُ الْمَنْزِلِيَّةُ الَّتِي تَقُومُ بِهَا؟
-you Do you set the table, too? | Yes, I do sometimes. | هَلْ تُجَهِّزُ الْمَائِدَةَ أَيْضًا؟ | Yes, I do (sometimes). / No, I don't.
+you What chores do you do? | I set the table. | مَا الْأَعْمَالُ الْمَنْزِلِيَّةُ الَّتِي تَقُومُ بِهَا؟ | I ____.
+you Do you set the table, too? | Yes, I do sometimes. | هَلْ تُجَهِّزُ الْمَائِدَةَ أَيْضًا؟ | Yes, I do (sometimes). / No, I don't. / Yes, I set the table *.
 t Challenge Time! | وَقْتُ التَّحَدِّي!
 tab ‹always›، ‹sometimes›، ‹never›
 r always | دَائِمًا
@@ -54,7 +54,7 @@ w helper | مُسَاعِدٌ | 🙌
 w great | رَائِعٌ | 🌟
 w average | مُتَوَسِّطٌ | 🆗
 w poor | ضَعِيفٌ | 😕
-you Are you a good helper at home? | I'm a great helper at home. | هَلْ أَنْتَ مُسَاعِدٌ جَيِّدٌ فِي الْبَيْتِ؟ | Yes, I am. / I'm a ____ helper (at home). / No, I'm not.
+you Are you a good helper at home? | I'm a great helper at home. | هَلْ أَنْتَ مُسَاعِدٌ جَيِّدٌ فِي الْبَيْتِ؟ | Yes, I am. / I'm a ____ helper (at home). / No, I'm not. / Yes, I help ____.
 w onion | بَصَلَةٌ | 🧅
 w cabbage | مَلْفُوفٌ | 🥬
 qa Which is bigger, an onion or a cabbage? | A cabbage. | An onion.

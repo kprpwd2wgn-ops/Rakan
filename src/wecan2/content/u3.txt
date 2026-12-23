@@ -40,9 +40,9 @@ r It starts at 8:00. | تَبْدَأُ السَّاعَةَ الثَّامِن�
 r It starts at 8:30. | تَبْدَأُ السَّاعَةَ الثَّامِنَةَ وَالنِّصْفَ.
 end
 qa What time does your school start? | It starts at 7:00. | It is a bus. | About 500.
-you Do you have a school uniform? | Yes, we do. | هَلْ عِنْدَكُمْ زِيٌّ مَدْرَسِيٌّ؟ | Yes, we do. / No, we don't. / Yes, I do. / No, I don't.
-you What time does your school start? | It starts at 7:00. | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟ | It starts at ____. / At ____. / ____ o'clock.
-you Does your school have a school bus? | Yes, it does. | هَلْ لِمَدْرَسَتِكَ حَافِلَةٌ؟ | Yes, it does. / No, it doesn't.
+you Do you have a school uniform? | Yes, we do. | هَلْ عِنْدَكُمْ زِيٌّ مَدْرَسِيٌّ؟ | Yes, we do. / No, we don't. / Yes, I do. / No, I don't. / Yes, we/I have a ____.
+you What time does your school start? | It starts at 7:00. | فِي أَيِّ سَاعَةٍ تَبْدَأُ مَدْرَسَتُكَ؟ | It starts at ____. / (My) school starts at ____. / Our school starts at ____. / At ____. / ____ o'clock.
+you Does your school have a school bus? | Yes, it does. | هَلْ لِمَدْرَسَتِكَ حَافِلَةٌ؟ | Yes, it does. / No, it doesn't. / Yes, it has a ____.
 t Let me introduce my school | أُعَرِّفُكُمْ بِمَدْرَسَتِي
 w introduce | يُعَرِّفُ بِشَيْءٍ أَوْ بِشَخْصٍ | 🙋
 s Hi! Let me introduce my school. | مَرْحَبًا! دَعُونِي أُعَرِّفْكُمْ بِمَدْرَسَتِي.
@@ -56,7 +56,7 @@ s Your school sounds cool! | تَبْدُو مَدْرَسَتُكَ رَائِ�
 s Wow! That's a lot of students! | يَا سَلَامُ! هَذَا عَدَدٌ كَبِيرٌ مِنَ الطُّلَّابِ! | الْكَلِمَاتُ ‹a lot of› مَعْنَاهَا الْكَثِيرُ مِنْ.
 qo Let me introduce my school.
 qg There [are] about 500 students in my school. | is, am
-you What is your school like? | It's a big school. | كَيْفَ هِيَ مَدْرَسَتُكَ؟ | It's ____. / My school is ____.
+you What is your school like? | It's a big school. | كَيْفَ هِيَ مَدْرَسَتُكَ؟ | It's ____. / My school is ____. / It has ____. / My school has ____.
 t About my school | أَشْيَاءُ أُحِبُّهَا فِي مَدْرَسَتِي
 s Jasmine's school has a big yellow bus. | لِمَدْرَسَةِ يَاسَمِينَ حَافِلَةٌ صَفْرَاءُ كَبِيرَةٌ.
 > أَلْقَابُ الْكِبَارِ: ‹Mr.› لِلرَّجُلِ، وَنَقُولُ ‹Mrs.› لِلْمَرْأَةِ الْمُتَزَوِّجَةِ، وَنَقُولُ ‹Miss› لِغَيْرِ الْمُتَزَوِّجَةِ.
@@ -143,9 +143,9 @@ s Ali is in the fifth grade this year. Last year he was in the fourth grade. | �
 s Amal is in the sixth grade this year. Last year she was in the fifth grade. | أَمَلُ فِي الصَّفِّ السَّادِسِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَتْ فِي الصَّفِّ الْخَامِسِ.
 qg Ali is in the fifth grade this year. Last year he was in the [fourth] grade. | sixth, five
 qg Aisha is in the fourth grade this year. Last year she [was] in the third grade. | is, were
-you Which grade are you in this year? | I am in the third grade. | مَا صَفُّكَ هَذِهِ السَّنَةَ؟ | (This year) I'm in the ____ (grade) (this year). / (This year) I'm in ____ (this year).
-you Which grade were you in last year? | I was in the second grade. | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟ | (Last year) I was in the ____ (grade) (last year). / (Last year) I was in ____ (last year).
-you Which subject do you like most? | I like science. | أَيَّ مَادَّةٍ تُحِبُّ أَكْثَرَ؟ | (This year) I like ____ (most).
+you Which grade are you in this year? | I am in the third grade. | مَا صَفُّكَ هَذِهِ السَّنَةَ؟ | (This year) I'm in ____ (this year). / (This year) I'm in the ____ (grade) (this year).
+you Which grade were you in last year? | I was in the second grade. | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟ | (Last year) I was in ____ (last year). / (Last year) I was in the ____ (grade) (last year).
+you Which subject do you like most? | I like science. | أَيَّ مَادَّةٍ تُحِبُّ أَكْثَرَ؟ | (This year) I like ____ (most). / My favorite subject is ____. / I love ____.
 t This year, last year | تَغَيَّرَ الْحَالُ!
 s This year Amal likes art. Last year she liked math. | هَذِهِ السَّنَةَ أَمَلُ تُحِبُّ الرَّسْمَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّتِ الرِّيَاضِيَّاتِ.
 s This year Hashim likes science. Last year he liked history. | هَذِهِ السَّنَةَ هَاشِمٌ يُحِبُّ الْعُلُومَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّ التَّارِيخَ.
@@ -234,7 +234,7 @@ qp homework | noise, rules
 s Can I see your pictures? Very nice! | هَلْ أَسْتَطِيعُ أَنْ أَرَى صُوَرَكَ؟ جَمِيلَةٌ جِدًّا!
 s Remember to clean your room. | تَذَكَّرْ أَنْ تُنَظِّفَ غُرْفَتَكَ.
 w poster | مُلْصَقٌ | 🪧
-you Tell me one class rule. | Listen to the teacher. | قُلْ لِي قَانُونًا مِنْ قَوَانِينِ الصَّفِّ. | Listen to the teacher. / Listen to your teacher. / Don't ____. / Stand up (when you present). / Speak ____. / Ask for help.
+you Tell me one class rule. | Listen to the teacher. | قُلْ لِي قَانُونًا مِنْ قَوَانِينِ الصَّفِّ. | Listen to the teacher. / Listen to your teacher. / Don't ____. / Stand up (when you present). / Speak ____. / Ask for help. / Raise your hand *. / Be ____. / Do ____. / Respect ____. / Come ____. / Keep ____. / Bring ____. / No ____. / Sit ____. / You/We should/must ____.
 s It's an animal. It lives in the sea. It has eight legs. | إِنَّهُ حَيَوَانٌ يَعِيشُ فِي الْبَحْرِ، وَلَهُ ثَمَانِي أَرْجُلٍ.
 w octopus | أُخْطُبُوطٌ | 🐙
 qa It lives in the sea. It has eight legs. What is it? | An octopus. | A sheep. | A frog.

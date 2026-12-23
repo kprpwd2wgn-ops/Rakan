@@ -64,8 +64,8 @@ s [B] It's only a few blocks. | بَعْدَ شَوَارِعَ قَلِيلَة
 qa Thank you. | You're welcome. | Excuse me. | Yes, please.
 qg It's [behind] you. Look back! | in front of, on
 qm opposite | بِجَانِبِ; خَلْفَ
-you Excuse me. Where's the school? | Go straight. It's on your right. | لَوْ سَمَحْتَ، أَيْنَ الْمَدْرَسَةُ؟ | Go straight. It's on your right. / Go straight. It's on your left. / Go straight and you'll find it on your right. / Go straight and you'll find it on your left. / It's on your right. / It's on your left. / Go straight. / It's near here. / It's ____.
-you Thank you. | You're welcome. | شُكْرًا لَكَ. | You're welcome.
+you Excuse me. Where's the school? | Go straight. It's on your right. | لَوْ سَمَحْتَ، أَيْنَ الْمَدْرَسَةُ؟ | Go straight. It's on your right. / Go straight. It's on your left. / Go straight and you'll find it on your right. / Go straight and you'll find it on your left. / It's on your right. / It's on your left. / Go straight. / It's near here. / It's near ____. / It's next to ____. / It's in ____. / It's on ____. / It's at ____. / It's behind ____. / It's between ____. / It's here *. / It's over there *. / It's far *. / It's straight *. / Go straight and ____. / Turn right/left *. / On your right/left *.
+you Thank you. | You're welcome. | شُكْرًا لَكَ. | You're welcome. / No problem *.
 t What is it? | مَا هُوَ؟
 s It's a store. It's usually very big. | إِنَّهُ مَتْجَرٌ، وَعَادَةً يَكُونُ كَبِيرًا جِدًّا.
 s There are many kinds of food in the store. | فِي الْمَتْجَرِ أَنْوَاعٌ كَثِيرَةٌ مِنَ الطَّعَامِ.
@@ -135,7 +135,7 @@ w chocolate | شُوكُولَاتَةٌ | 🍫
 qa I want some meat. Where am I going? | To the butcher shop. | To the bookstore. | To the bakery.
 qa I want a stapler. Where am I going? | To the stationery store. | To the flower store. | To the coffee shop.
 you You want some bread. Where are you going? | I'm going to the bakery. | تُرِيدُ خُبْزًا. إِلَى أَيْنَ أَنْتَ ذَاهِبٌ؟ | I'm going to the bakery. / To the bakery.
-you What do you want? | I want some candy. | مَاذَا تُرِيدُ؟ | I want ____.
+you What do you want? | I want some candy. | مَاذَا تُرِيدُ؟ | I want (some) ____. / I'd like (some) ____.
 qo I'm going to the bookstore.
 t What does it sell? | مَاذَا يَبِيعُ كُلُّ مَتْجَرٍ؟
 s A stationery store sells staplers and staples. | مَكْتَبَةُ الْقِرْطَاسِيَّةِ تَبِيعُ الدَّبَّاسَاتِ وَالدَّبَابِيسَ. | الْفِعْلُ ‹sell› مَعْنَاهُ يَبِيعُ، وَعَكْسُهُ ‹buy› أَيْ: يَشْتَرِي.
@@ -222,7 +222,7 @@ w kitchen | مَطْبَخٌ | 🍳
 qg There [were] two bedrooms on the second floor. | was, is
 qg On the first floor, there [was] a living room. | were, are
 qp living room | kitchen, bedroom
-you What is there in your house? | There is a living room. | مَاذَا يُوجَدُ فِي بَيْتِكَ؟ | There is a/an ____. / There are ____.
+you What is there in your house? | There is a living room. | مَاذَا يُوجَدُ فِي بَيْتِكَ؟ | There is a/an ____. / There are ____. / I/We have ____. / My house has ____.
 t Near my house | بِالْقُرْبِ مِنْ بَيْتِي
 s There's a park near my house. | يُوجَدُ مُنْتَزَهٌ بِالْقُرْبِ مِنْ بَيْتِي.
 s There are many stores in my town. | فِي مَدِينَتِي مَتَاجِرُ كَثِيرَةٌ.
@@ -306,7 +306,7 @@ s It's usually red and white. It means don't go! | عَادَةً تَكُونُ
 qa It's red and white. It means don't go! What is it? | A stop sign. | An exit sign. | A library.
 qm exit | مَدْخَلٌ; شُرْطَةٌ
 qm entrance | مَخْرَجٌ; مَكْتَبَةٌ
-you You see a sign: No Balls. What does it mean? | Don't play with balls. | تَرَى لَافِتَةً عَلَيْهَا كُرَةٌ مَمْنُوعَةٌ. مَا مَعْنَاهَا؟ | (It means) don't play with balls. / (It means) don't play with a ball. / (It means) don't play football. / No balls. / You can't play ____.
+you You see a sign: No Balls. What does it mean? | Don't play with balls. | تَرَى لَافِتَةً عَلَيْهَا كُرَةٌ مَمْنُوعَةٌ. مَا مَعْنَاهَا؟ | (It means) don't play with balls. / (It means) don't play with a ball. / (It means) don't play football. / No balls. / You can't play ____. / Don't play with the ball *. / No football *.
 qk blue
 qk glue
 

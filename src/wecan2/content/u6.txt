@@ -33,8 +33,8 @@ qa How long does it take to get there? | It takes about six hours. | I'm going t
 qa What are you going to do there? | I'm going sightseeing. | It takes two hours. | It's 60 riyals.
 qg How [long] does it take to get there? | many, old
 qp skiing | diving, sightseeing
-you Where are you going? | I'm going to Abha. | إِلَى أَيْنَ سَتُسَافِرُ؟ | I'm going to ____.
-you What are you going to do there? | I'm going sightseeing. | مَاذَا سَتَفْعَلُ هُنَاكَ؟ | I'm going (to) ____.
+you Where are you going? | I'm going to Abha. | إِلَى أَيْنَ سَتُسَافِرُ؟ | I'm going to ____. / I'll go to ____. / We're going to ____. / I want to go to ____.
+you What are you going to do there? | I'm going sightseeing. | مَاذَا سَتَفْعَلُ هُنَاكَ؟ | I'm going (to) ____. / I'll ____. / We're going (to) ____.
 t Three trips | ثَلَاثُ رِحْلَاتٍ
 s I'm going to Makkah. It takes about four hours to get there. | سَأَذْهَبُ إِلَى مَكَّةَ الْمُكَرَّمَةِ. يَسْتَغْرِقُ الْوُصُولُ إِلَيْهَا نَحْوَ أَرْبَعِ سَاعَاتٍ.
 s I'm going to Sydney. It takes about sixteen hours to get there. I'm going sailing. | سَأَذْهَبُ إِلَى سِيدْنِي. يَسْتَغْرِقُ الْوُصُولُ سِتَّ عَشْرَةَ سَاعَةً. سَأُبْحِرُ بِالْقَارِبِ.
@@ -78,8 +78,8 @@ w fish | سَمَكٌ | 🐟
 w noodles | مَعْكَرُونَةٌ رَفِيعَةٌ | 🍜
 w coffee | قَهْوَةٌ | ☕
 w after | بَعْدَ | ⏩
-you What would you like to drink? | I'd like some juice, please. | مَاذَا تُحِبُّ أَنْ تَشْرَبَ؟ | I'd like (some) ____ (please). / I would like (some) ____ (please). / ____ please.
-you What would you like to eat? | I'd like fish and rice, please. | مَاذَا تُحِبُّ أَنْ تَأْكُلَ؟ | I'd like (some) ____ (please). / I would like (some) ____ (please). / ____ please.
+you What would you like to drink? | I'd like some juice, please. | مَاذَا تُحِبُّ أَنْ تَشْرَبَ؟ | I'd like (some) ____ (please). / ____ please. / Can I have (some) ____ (please)? / I'll have ____ (please).
+you What would you like to eat? | I'd like fish and rice, please. | مَاذَا تُحِبُّ أَنْ تَأْكُلَ؟ | I'd like (some) ____ (please). / ____ please. / Can I have (some) ____ (please)? / I'll have ____ (please).
 qa What would you like to eat? | Beef and rice, please. | Apple juice, please. | You're welcome.
 qg I'd [like] some green tea, please. | want, likes
 s When you see a red light, you should stop. | حِينَ تَرَى الْإِشَارَةَ الْحَمْرَاءَ، يَنْبَغِي أَنْ تَقِفَ.
@@ -150,7 +150,7 @@ w famous | مَشْهُورٌ | 🌟
 w beach | شَاطِئُ الْبَحْرِ | 🏖️
 qp swim | climb, ride
 qa What are you going to do in Oman? | I'm going to see the huge turtles. | I'm going to Oman. | It takes two hours.
-you What are you going to do on your trip? | I'm going to visit a museum. | مَاذَا سَتَفْعَلُ فِي رِحْلَتِكَ؟ | I'm going to ____.
+you What are you going to do on your trip? | I'm going to visit a museum. | مَاذَا سَتَفْعَلُ فِي رِحْلَتِكَ؟ | I'm going to ____. / I'll ____. / We're going to ____. / I want to ____. / I'd like to ____.
 t Little Red Riding Hood | ذَاتُ الرِّدَاءِ الْأَحْمَرِ
 s Little Red Riding Hood is going to visit Grandma. | ذَاتُ الرِّدَاءِ الْأَحْمَرِ سَتَزُورُ جَدَّتَهَا.
 s The big bad wolf is going to Grandma's house before Little Red Riding Hood. | الذِّئْبُ الشِّرِّيرُ ذَاهِبٌ إِلَى بَيْتِ الْجَدَّةِ قَبْلَهَا.
@@ -369,8 +369,8 @@ r cold, hot | بَارِدٌ، حَارٌّ
 r slow, fast | بَطِيءٌ، سَرِيعٌ
 r the beginning, the end | الْبِدَايَةُ، النِّهَايَةُ
 end
-you How are you? | I'm fine, thank you. | كَيْفَ حَالُكَ؟ | I'm fine/good/great/okay/happy. / I'm fine/good/great/okay/happy, thank you. / I'm fine/good/great/okay/happy, thanks. / Fine/Good/Great/Okay, thank you. / Fine/Good/Great/Okay, thanks.
-you Tell me about a trip. | I'm having a great time. | حَدِّثْنِي عَنْ رِحْلَةٍ. | I'm ____. / I went to ____. / It was ____.
+you How are you? | I'm fine, thank you. | كَيْفَ حَالُكَ؟ | I'm fine/good/great/okay/happy. / I'm fine/good/great/okay/happy, thank you. / I'm fine/good/great/okay/happy, thanks. / Fine/Good/Great/Okay, thank you. / Fine/Good/Great/Okay, thanks. / I'm (very) ____.
+you Tell me about a trip. | I'm having a great time. | حَدِّثْنِي عَنْ رِحْلَةٍ. | It was ____. / I went to ____. / We went to ____. / I'm ____. / I had ____. / We had ____. / It's ____. / I visited ____. / We visited ____. / My trip was ____. / The trip was ____.
 qo I'm having a great time.
 qk soon
 
@@ -433,7 +433,7 @@ w bell | جَرَسٌ | 🔔
 w necessary | ضَرُورِيٌّ | ❗
 qa Knock, knock! | Who's there? | Good night. | You're welcome.
 qg Lettuce in. It's [cold] out here! | knock, bell
-you Knock, knock! | Who's there? | أَحَدُهُمْ يَدُقُّ الْبَابَ! | Who's there?
+you Knock, knock! | Who's there? | أَحَدُهُمْ يَدُقُّ الْبَابَ! | Who's there? / Who is it *?
 qp knee | knife, knob
 qp needle | bubble, table
 qk night

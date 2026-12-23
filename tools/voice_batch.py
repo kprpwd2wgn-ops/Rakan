@@ -49,6 +49,7 @@ def named(text):
 
 def closed(pcm, keep=0.015):
     """The sound without the silence at a hyphen: its last inner silence of a tenth of a second or more, cut down to keep seconds."""
+    pcm = trim(pcm)   # or the silence after the last word, with a click in it, would be taken for the one inside
     x, n = array('h', pcm[:len(pcm) // 2 * 2]), RATE // 200
     quiet = [max(map(abs, x[i:i + n])) < 260 for i in range(0, len(x) - n, n)]   # 5 ms each, under -42 dB: the b dying away too
     runs, at = [], 0

@@ -27,6 +27,9 @@ The same for a word whose alif carries the tanween: «مُسْتَشْفًى» (
 words in «ًا» are right as they are: 8 of 240 were heard with an n).
 A word in «اة» keeps its t at a pause («حَيَاةٌ» came out as «ḥayāt», heard by both listeners), so there it goes as IPA with an h
 (AAH; elsewhere in a line its plain spelling is right). A line with one of these has a tag that ends in 'p:' ('p2:' with a word in «ًّا»).
+A word that ends in a doubled letter and ى («تَتَغَذَّى», «حَتَّى», «يُسَمَّى») loses its last long a («tatagaththa»: both listeners, in half of such
+lines, against one in ten for the same ending written with an alif), so it goes as «تَتَغَذَّا», wherever it stands, but not before «ال», where the a
+is short anyway. A verb in «ُوَ» at a pause («لِيَنْمُوَ», heard «ليَنموى») goes as «لِيَنْمُو» (ENDS). A line with one of these has a tag that ends in 'y:'.
 
 LINES (tools/brian-lines.json) holds whole lines that came out wrong and how each one is sent instead: {line: SSML}. On
 22 Dec 2026 she said that Robo gets many Arabic words wrong («هناك الكثير من الكلمات العربيه ينطقها بشكل خاطئ / تأكد من كل
@@ -70,6 +73,8 @@ SUN = {'ت': 't', 'ث': 'θ', 'د': 'd', 'ذ': 'ð', 'ر': 'r', 'ز': 'z', 'س':
 STOP = re.compile('(?:[\u0621-\u064a](?:\u0651[\u064c\u064d]|[\u064c\u064d]\u0651)|(?:\u0651\u064b|\u064b\u0651)ا|\u064bى|(?<=عَص)\u064bا|(?<![\u0621-\u0652])(?:و\u064e|ال)?(?:%s)[\u064c\u064d])%s'
                   % ('|'.join(WEAK), r'(?=\s*(?:$|[.،؟!:؛,?;…]))'))
 DOUBLE_AN = re.compile('(?:\u0651\u064b|\u064b\u0651)ا')
+ENDS = ((re.compile('(\u0651\u064e|\u064e\u0651)ى(?![\u0621-\u0652])(?!\\s+[\u0627\u0671])'), r'\1ا'),
+        (re.compile('(?<![\u0621-\u0652])(?!(?:[وف]\u064e)?ه\u064fو\u064e)([\u0621-\u0652]+\u064f)و\u064e' + r'(?=\s*(?:$|[.،؟!:؛,?;…]))'), r'\1و'))
 PARSE = re.compile('(%s)?(ال)?(%s)(ا)?' % ('|'.join(PREFIX), '|'.join(sorted(STEMS, key=len, reverse=True))))
 
 
@@ -129,6 +134,13 @@ def stops(text):
     return STOP.sub(lambda m: re.sub('[\u064b-\u064d]', lambda t: TANWEEN[t.group()], m.group()).replace('ى', 'ا'), text)
 
 
+def ends(text):
+    """The text with its last long vowels written so that he holds them: «تَتَغَذَّا», «لِيَنْمُو»."""
+    for r, to in ENDS:
+        text = r.sub(to, text)
+    return text
+
+
 def ssml(text):
     """The text escaped for SSML, with these words inside <phoneme>; a line of LINES as it is sent there."""
     if text in LINES:
@@ -138,7 +150,7 @@ def ssml(text):
 
 def plain(text):
     """As ssml(), without looking in LINES."""
-    text = stops(text)
+    text = ends(stops(text))
     parts, at = [], 0
     for m, first, last in _words(text):
         ipa = sound(m.group(), first, last) if _has_stem(m.group()) else aah(m.group(), first) if last else None
@@ -157,7 +169,7 @@ def tag(text):
     held = [(m.group(), last) for m, _, last in _words(text) if _has_stem(m.group())]
     paused = stops(text) != text or any(last and aah(m.group(), first) for m, first, last in _words(text))
     doubled = any(DOUBLE_AN.search(m.group()) for m in STOP.finditer(text))
-    return ('' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:') + ('p2:' if doubled else 'p:' if paused else '')
+    return ('' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:') + ('p2:' if doubled else 'p:' if paused else '') + ('y:' if ends(text) != text else '')
 
 
 def unknown(text):

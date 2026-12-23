@@ -394,7 +394,7 @@ ql [kn]ife | n, k
 ql n[igh]t | ie, y
 ql [wr]ite | r, w
 snd le | فِي آخِرِ الْكَلِمَةِ نَسْمَعُ لَامًا خَفِيفَةً: ‹/ul/›. | bubble table needle bottle
-w bubble | فُقَّاعَةٌ | svg:bubble
+w bubble | فُقَّاعَةُ صَابُونٍ | svg:bubble
 w table | طَاوِلَةٌ | svg:table
 w needle | إِبْرَةٌ | 🪡
 w bottle | زُجَاجَةٌ | 🍼

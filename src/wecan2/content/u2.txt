@@ -231,7 +231,7 @@ w holding | يَحْمِلُ بِيَدِهِ | 🤲
 w poor | مِسْكِينٌ | 🥺
 s Khaled wasn't happy. | خَالِدٌ لَمْ يَكُنْ سَعِيدًا.
 s He didn't get any food. | لَمْ يَحْصُلْ عَلَى أَيِّ طَعَامٍ.
-s There was nothing in the cupboard. | لَمْ يَكُنْ فِي الْخِزَانَةِ شَيْءٌ.
+s There was nothing in the cupboard. | لَمْ يَكُنْ هُنَاكَ شَيْءٌ فِي الْخِزَانَةِ.
 qa What was in the cupboard? | Nothing. | Fruit and milk. | A brown bag.
 qa What was Khaled holding? | An empty brown bag. | Some fruit and milk. | A cupboard.
 qg The cupboard was [bare]. | bear, bag

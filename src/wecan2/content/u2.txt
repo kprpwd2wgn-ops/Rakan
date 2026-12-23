@@ -198,7 +198,7 @@ s A fish has no legs. | لَيْسَ لِلسَّمَكَةِ أَرْجُلٌ.
 s A house has some windows. | لِلْبَيْتِ بَعْضُ النَّوَافِذِ.
 qg My brother [got] a trophy. | get, getted
 qg Dad [broke] a window. | break, breaked
-qt A rainbow has seven colors. | T | أَحْمَرُ وَبُرْتُقَالِيٌّ وَأَصْفَرُ وَأَخْضَرُ وَأَزْرَقُ وَنِيلِيٌّ وَبَنَفْسَجِيٌّ.
+qt A rainbow has seven colors. | T | أَحْمَرُ، وَبُرْتُقَالِيٌّ، وَأَصْفَرُ، وَأَخْضَرُ، وَأَزْرَقُ، وَنِيلِيٌّ، وَبَنَفْسَجِيٌّ.
 qt A fish has two legs. | F | السَّمَكَةُ لَهَا زَعَانِفُ، وَلَيْسَ لَهَا أَرْجُلٌ.
 qo I got 200 points in a computer game.
 qk saw
@@ -231,7 +231,7 @@ w holding | يَحْمِلُ بِيَدِهِ | 🤲
 w poor | مِسْكِينٌ | 🥺
 s Khaled wasn't happy. | خَالِدٌ لَمْ يَكُنْ سَعِيدًا.
 s He didn't get any food. | لَمْ يَحْصُلْ عَلَى أَيِّ طَعَامٍ.
-s There was nothing in the cupboard. | لَمْ يَكُنْ فِي الْخِزَانَةِ شَيْءٌ.
+s There was nothing in the cupboard. | لَمْ يَكُنْ هُنَاكَ شَيْءٌ فِي الْخِزَانَةِ.
 qa What was in the cupboard? | Nothing. | Fruit and milk. | A brown bag.
 qa What was Khaled holding? | An empty brown bag. | Some fruit and milk. | A cupboard.
 qg The cupboard was [bare]. | bear, bag
@@ -445,4 +445,4 @@ qp donkey | monkey, goat
 qk goat
 qk green
 qk tie
-you Say it: a goat, a boat, a coat. | A goat, a boat, a coat. | مَاعِزٌ، قَارِبٌ، مِعْطَفٌ. | A goat (a) boat (a) coat.
+you Say it: a goat, a boat, a coat. | A goat, a boat, a coat. | مَاعِزٌ، قَارِبٌ، مِعْطَفٌ. | A goat, (a!) boat, (a!) coat.

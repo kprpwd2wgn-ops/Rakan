@@ -234,7 +234,7 @@ qp homework | noise, rules
 s Can I see your pictures? Very nice! | هَلْ أَسْتَطِيعُ أَنْ أَرَى صُوَرَكَ؟ جَمِيلَةٌ جِدًّا!
 s Remember to clean your room. | تَذَكَّرْ أَنْ تُنَظِّفَ غُرْفَتَكَ.
 w poster | مُلْصَقٌ | 🪧
-you Tell me one class rule. | Listen to the teacher. | قُلْ لِي قَانُونًا مِنْ قَوَانِينِ الصَّفِّ. | Listen (to) (the) teacher. / Don't ____. / Stand up (when you present). / Speak ____. / Ask for help.
+you Tell me one class rule. | Listen to the teacher. | قُلْ لِي قَانُونًا مِنْ قَوَانِينِ الصَّفِّ. | Listen to the teacher. / Listen to your teacher. / Don't ____. / Stand up (when you present). / Speak ____. / Ask for help.
 s It's an animal. It lives in the sea. It has eight legs. | إِنَّهُ حَيَوَانٌ يَعِيشُ فِي الْبَحْرِ، وَلَهُ ثَمَانِي أَرْجُلٍ.
 w octopus | أُخْطُبُوطٌ | 🐙
 qa It lives in the sea. It has eight legs. What is it? | An octopus. | A sheep. | A frog.
@@ -387,4 +387,4 @@ qp hamster | nurse, corn
 qk moon
 qk bird
 qk farm
-you Say it: a bird, a turtle, a nurse. | A bird, a turtle, a nurse. | طَائِرٌ، سُلَحْفَاةٌ، مُمَرِّضَةٌ. | A bird (a) turtle (a) nurse.
+you Say it: a bird, a turtle, a nurse. | A bird, a turtle, a nurse. | طَائِرٌ، سُلَحْفَاةٌ، مُمَرِّضَةٌ. | A bird, (a!) turtle, (a!) nurse.

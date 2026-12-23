@@ -56,6 +56,8 @@ gv = ev.gv
 EN_DIR, SP_DIR, AR_DIR = ROOT / 'sara/voices', ROOT / 'sara/spell', ROOT / 'brian/voices'
 OUT = ROOT / 'we-can-3-explain/voices'
 EN_VOICE, AR_VOICE, AR_LANG = 'en-US-SaraNeural', 'en-US-BrianMultilingualNeural', 'ar-SA'
+# a word said alone the way the lessons mean it: as plain text «lives» came out as in «nine lives» (found on 23 Dec 2026)
+ALONE = {'live': 'ˈlɪv', 'lives': 'ˈlɪvz'}
 
 
 def sha(text):
@@ -95,6 +97,10 @@ def clip_path(kind, text):
     if kind == 'x':
         return ROOT / 'sara/sounds' / f'{text}.mp3'
     return AR_DIR / f'{sha(bs.tag(text) + text)}.mp3'
+
+
+def alone(text):
+    return f'<phoneme alphabet="ipa" ph="{ALONE[text]}">{text}</phoneme>' if text in ALONE else escape(text)
 
 
 def collect():
@@ -164,7 +170,7 @@ def speak(key, region, voice, items):
     """One Azure request for several lines; items are (kind, text), 'p' spelled letter by letter."""
     lang = AR_LANG if voice == AR_VOICE else '-'.join(voice.split('-')[:2])
     say = lambda k, t: (f'<say-as interpret-as="characters">{escape(t)}</say-as>' if k == 'p'
-                        else bs.ssml(t) if voice == AR_VOICE else escape(t))
+                        else bs.ssml(t) if voice == AR_VOICE else alone(t))
     body = f'<break time="{ev.GAP_MS}ms"/>'.join(say(k, t) for k, t in items)
     if voice == AR_VOICE:   # a multilingual voice: say which language, or it guesses from the text
         body = f"<lang xml:lang='{AR_LANG}'>{body}</lang>"
@@ -209,7 +215,7 @@ def record_missing(lines):
     for i in range(0, len(spelled), ev.BATCH):
         record(key, region, EN_VOICE, spelled[i:i + ev.BATCH], lambda n: None)
     for group, kind, voice, lufs in (('en', 'e', EN_VOICE, -16.0), ('ar', 'r', AR_VOICE, -14.5)):
-        items = [(t, bs.ssml(t) if kind == 'r' else escape(t)) for k, t in todo[group] if k == kind]
+        items = [(t, bs.ssml(t) if kind == 'r' else alone(t)) for k, t in todo[group] if k == kind]
         if not items:
             continue
         print(f'recording {len(items)} {group} lines ({sum(len(x) for _, x in items)} characters) with {voice}', flush=True)
@@ -258,6 +264,11 @@ def main():
         out = [[t, str(clip_path(k, t))] for pk, k, t in lines if k == 'r' and clip_path(k, t).exists()]
         Path(sys.argv[sys.argv.index('--hear') + 1]).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
         print(len(out), 'Arabic clips listed')
+        return
+    if '--hear-en' in sys.argv:   # for tools/arabic-ear/english.py
+        out = [[t, str(clip_path(k, t))] for pk, k, t in lines if k == 'e' and clip_path(k, t).exists()]
+        Path(sys.argv[sys.argv.index('--hear-en') + 1]).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+        print(len(out), 'English clips listed')
         return
     kinds = {}
     for pk, k, t in lines:

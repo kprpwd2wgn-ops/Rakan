@@ -358,7 +358,7 @@ end
 snd a_e | حَرْفُ ‹#a› يَقُولُ اسْمَهُ: ‹/ay/›. | tape snake cane gate bake name cake vase
 w tape | شَرِيطٌ لَاصِقٌ | svg:tape
 w snake | ثُعْبَانٌ | 🐍
-w cane | عَصًا | 🦯
+w cane | عَصَا الْمَشْيِ | 🦯
 w gate | بَوَّابَةٌ | svg:gate
 w bake | يَخْبِزُ | 🥖
 w name | اِسْمٌ | 🏷️
@@ -408,4 +408,4 @@ qp bike | pipe, gate
 qk cake
 qk five
 qk home
-you Say it: a cake, a bike, a rose. | A cake, a bike, a rose. | كَعْكَةٌ، دَرَّاجَةٌ، وَرْدَةٌ. | A cake (a) bike (a) rose.
+you Say it: a cake, a bike, a rose. | A cake, a bike, a rose. | كَعْكَةٌ، دَرَّاجَةٌ، وَرْدَةٌ. | A cake, (a!) bike, (a!) rose.

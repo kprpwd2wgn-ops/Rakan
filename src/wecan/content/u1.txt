@@ -273,7 +273,7 @@ qa Do you have a smartphone? | Yes, I do. | Yes, I am. | I go by taxi.
 snd ee | ‹/ee/› طَوِيلَةٌ. | sleep cheese sheep meet
 snd ea | غَالِبًا ‹/ee/› طَوِيلَةٌ. | read beach meat seal
 snd ie | ‹/eye/›. | tie pie
-w beach | شَاطِئٌ | 🏖️
+w beach | شَاطِئُ الْبَحْرِ | 🏖️
 ql b[ea]ch | ee, ai
 ql ch[ee]se | ea, ie
 ql m[ea]t | ee, ai
@@ -281,7 +281,7 @@ ql p[ie] | ea, ay
 > ‹#ea› لَا تُنْطَقُ دَائِمًا ‹/ee/›.
 > أَحْيَانًا تُنْطَقُ ‹/eh/› قَصِيرَةً، مِثْلَ ‹head›. وَأَحْيَانًا ‹/ay/›، مِثْلَ ‹steak›.
 chant Piece of Cake! | قَصِيدَةُ: سَهْلَةٌ جِدًّا!
-l B-e-a-c-h says beach. | حُرُوفُ ‹#beach› تَقُولُ: ‹beach›، أَيْ: شَاطِئٌ.
+l B-e-a-c-h says beach. | حُرُوفُ ‹#beach› تَقُولُ: ‹beach›، أَيْ: شَاطِئُ الْبَحْرِ.
 l But head says head. | لَكِنَّ ‹head› تَقُولُ: ‹head›، أَيْ: رَأْسٌ.
 l Sneaker says sneaker. | ‹sneaker› تَقُولُ: ‹sneaker›، أَيْ: حِذَاءٌ رِيَاضِيٌّ.
 l But sweater, sweater! | لَكِنَّ ‹sweater›، أَيْ: كَنْزَةُ صُوفٍ.

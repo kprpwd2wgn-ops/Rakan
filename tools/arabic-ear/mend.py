@@ -11,6 +11,7 @@ out.json it goes on: only parts that are still wrong are asked for, and only in 
 ipa, again, spell, bang, strong, compact, sukun, ipa3, whole, stress, firm, gap, beat).
 A line with no pause inside is one part, and is asked for whole.
 --hand hand.json tries what is written there and nothing else: {the text of a part: [SSML, ...]} (it prints what was heard each time).
+--want want.json names the words to mend, {line: [word numbers]}; judged.json is then heard.json of twice.py, and both listeners judge every try.
 """
 import argparse
 import json
@@ -124,15 +125,56 @@ def part_text(text, a, b):
     return text[W[a]['at'] if a else 0:end].strip()
 
 
+def cut(clip, s0, s1):
+    """a part of a clip as a clip of its own"""
+    f = fix.take_file(f'{clip}|{s0}|{s1}', 'part')
+    if not f.exists():
+        x, edge = sound(clip), int(EDGE * RATE)
+        x = x[max(0, int(s0 * RATE) - edge):int(s1 * RATE) + edge]
+        vb.level((np.clip(fade(x), -1, 1) * 32767).astype('int16').tobytes(), f, fix.LUFS, fix.KBPS)
+    return f
+
+
+def both(rows):
+    """both listeners' judgement in one score (twice.py)"""
+    import twice
+    K = twice.listen(rows)
+    for e in K:
+        e['score'] = twice.total(e)
+    return K
+
+
+def named(a, state, judge):
+    """the lines of --want, their parts, and how the parts with the named words sound now"""
+    want, heard = (json.loads(Path(f).read_text(encoding='utf-8')) for f in (a.want, a.judged))
+    import twice
+    fresh = [heard[t] for t in want if t not in state and t in heard]
+    rows = []
+    for e, parts in zip(fresh, find(fresh)):
+        if not parts:
+            print('not placed: ' + e['text'][:80])
+            continue
+        ps = [dict(words=[w0, w1], at=[s0, s1], text=part_text(e['text'], w0, w1), wrong=[k - w0 for k in want[e['text']] if w0 <= k <= w1],
+                   best=0, ssml=None, take=None, form='old', tried=[]) for w0, w1, s0, s1 in parts]
+        state[e['text']] = dict(old=e['clip'], was=twice.total(e), best=twice.total(e), ssml=None, take=None, form='old', words=e['words'], wrong=[], parts=ps)
+        rows += [(p, e['clip'] if len(ps) == 1 else cut(e['clip'], *p['at'])) for p in ps if p['wrong']]
+    for (p, _), e in zip(rows, judge([(p['text'], f) for p, f in rows])):
+        p.update(best=e['score'], was=e['score'], pen=e['pen'])
+
+
 def forms(text, wrong):
-    return {name: s for r in (5, 4, 3, 2, 1) for name, s in fix.forms(text, wrong, r)}
+    return {name: s for r in (7, 6, 5, 4, 3, 2, 1) for name, s in fix.forms(text, wrong, r)}
 
 
 def run(a):
     out_file = Path(a.out)
     state = json.loads(out_file.read_text(encoding='utf-8')) if out_file.exists() else {}
-    fresh = [e for e in json.loads(Path(a.judged).read_text(encoding='utf-8'))
-             if e['text'] not in state and e['score'] >= a.min and any(w['bad'] for w in e['words'])]
+    judge = both if a.want else ear.listen
+    if a.want:
+        named(a, state, judge)
+        out_file.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
+    fresh = [] if a.want else [e for e in json.loads(Path(a.judged).read_text(encoding='utf-8'))
+                               if e['text'] not in state and e['score'] >= a.min and any(w['bad'] for w in e['words'])]
     for e, parts in zip(fresh, find(fresh)):
         if not parts:
             print('not placed: ' + e['text'][:80])
@@ -172,14 +214,14 @@ def run(a):
         for batch in vb.batches(need, 20, 900):
             vb.record(batch, vb.BRIAN, lambda i, pcm: vb.level(pcm, fix.take_file(jobs[i][2], way), fix.LUFS, fix.KBPS))
         print(f'  recorded, {vb.usage()} characters billed so far', flush=True)
-        for (t, k, s), e in zip(jobs, ear.listen([(state[t]['parts'][k]['text'], fix.take_file(s, way)) for t, k, s in jobs])):
+        for (t, k, s), e in zip(jobs, judge([(state[t]['parts'][k]['text'], fix.take_file(s, way)) for t, k, s in jobs])):
             p = state[t]['parts'][k]
             p['tried'].append(s if hand else way)
             if hand:
                 print(f'  {e["score"]:5} (best {p["best"]}) {p["text"][:30]} | {s[:120]} | ' + ' '.join(f'{w["say"]}>{w["m"]}~{w["n"]}' for w in e['words'] if w['bad'] or w['one'] >= 1.5))
-            if e['score'] < p['best'] - (.05 if hand else .3):
-                p.update(best=e['score'], ssml=s, take=e['clip'], form=way)
-        settle(state, {t for t, _, _ in jobs})
+            if e['score'] < p['best'] - (.05 if hand else .8 if a.want else .3):
+                p.update(best=e['score'], ssml=s, take=e['clip'], form=way, **({'pen': e['pen']} if a.want else {}))
+        settle(state, {t for t, _, _ in jobs}, judge)
         out_file.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f'  right now: {sum(st["best"] < a.good for st in state.values())} of {len(state)} lines, '
               f'{sum(p["best"] < a.good for st in state.values() for p in st["parts"] if p["wrong"])} of {sum(bool(p["wrong"]) for st in state.values() for p in st["parts"])} parts', flush=True)
@@ -215,7 +257,7 @@ def fade(x):
     return x
 
 
-def settle(state, lines):
+def settle(state, lines, judge):
     """Put the best parts together, listen to each whole line, and keep it when it is better than the line was."""
     todo = []
     for t in lines:
@@ -228,7 +270,7 @@ def settle(state, lines):
         if len(st['parts']) > 1 and not f.exists():
             splice(st, f)
         todo.append((t, ssml, f))
-    for (t, ssml, f), e in zip(todo, ear.listen([(t, f) for t, _, f in todo])):
+    for (t, ssml, f), e in zip(todo, judge([(t, f) for t, _, f in todo])):
         st = state[t]
         if e['score'] < st['best'] - (0 if st['take'] else .3):
             st.update(best=e['score'], ssml=ssml, take=e['clip'], form='+'.join(p['form'] for p in st['parts'] if p['take']), words=e['words'], applied=False)
@@ -243,5 +285,6 @@ if __name__ == '__main__':
     p.add_argument('--good', type=float, default=1.0)
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--hand')
+    p.add_argument('--want')
     p.add_argument('--dry', action='store_true')
     run(p.parse_args())

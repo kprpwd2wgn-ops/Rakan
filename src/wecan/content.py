@@ -29,8 +29,8 @@ every line the page can say. One line is one scene; a few blocks (tab, chant) sp
   qa English | right | wrong | wrong          pick the right reply
 
 An answer pattern (or, without one, the hint) says what a right answer looks like: alternatives split by « / »;
-in each, ____ is the child's own words (one to five), * any words, (words) may be left out, and a/an is either
-word. «My name's ____. / I'm ____.» takes «My name is Ali»; «I'm Ali years» is shown «My name's Ali.» corrected.
+in each, ____ is the child's own words (one to five, up to twelve at the end), * any words, (words) may be left out, and a/an is either
+word; (a!) is a word the microphone may miss, always shown. «My name's ____. / I'm ____.» takes «My name is Ali»; «I'm Ali years» is shown «My name's Ali.» corrected.
 An alternative with no ____ or * («Yes, I can.») is a whole sentence: Ollie says it when the answer needs it.
 
 Arabic text is fully vowelled and may hold English that Ollie says: ‹English› is said as it is, ‹#abc› is spelled
@@ -177,12 +177,13 @@ PIECE = re.compile(r'\(([^)]*)\)([.,!?]*)|(\S+)')
 
 
 def answer_pieces(alt):
-    """[(kind, core, end mark)]: kind 'w' a word (a/an: either), 'opt' words that may be left out, 'slot' his own words
-    (____), 'star' any words (*)."""
+    """[(kind, core, end mark)]: kind 'w' a word (a/an: either), 'opt' words that may be left out, 'soft' words the
+    microphone may miss but always shown (a!), 'slot' his own words (____), 'star' any words (*)."""
     out = []
     for m in PIECE.finditer(alt):
         if m.group(1) is not None:
-            out.append(('opt', m.group(1).strip(), m.group(2)))
+            words = m.group(1).strip()
+            out.append(('soft', words[:-1], m.group(2)) if words.endswith('!') else ('opt', words, m.group(2)))
             continue
         raw = m.group(3)
         core = raw.rstrip('.,!?;:')

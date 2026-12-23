@@ -26,6 +26,11 @@ The ways of asking (she hears only the sound; the page shows the line as it is w
            firm    stress and strong together
            gap     stress, with a tiny break before a wrong word that begins with a hamza (Brian drops it: يَلْعَبُ أَلْعَابَ)
            beat    every word in IPA with the stress marked
+  round 6  lead    the wrong word and every word before it back to the last pause in one tag, the stress marked (joined() below)
+           one     the whole phrase with the wrong word, from pause to pause, in one tag: the best way for a short phrase, not for a long one
+           hah     the ة of a word before a stop as ه: الْقُمَامَهْ
+  round 7  tah     lead, with a light t before the ط of the wrong word: the second listener wrote «معقفا», «نشقة», «المحقة» for مِعْطَفًا, نَشِطَةً,
+                   الْمَحَطَّةِ, and the right word this way (the t is about 90 ms long then, not 60: far from a doubled one)
 What was learned by hand on 23 Dec 2026: a word that loses its hamza after another word (يَلْعَبُ أَلْعَابَ) keeps it after a comma or
 <break strength="weak"/>, and in no other way; ظ at the end wants a shadda (لَاحِظّْ).
 """
@@ -84,12 +89,16 @@ def beat(phones, word):
     return starts[at], P
 
 
+TA = re.compile('\u0629[\u064b-\u0652]*$')
+
+
 def say(phones, word, stop, mark=False, hold=False):
-    """The IPA of one word. stop: a pause comes after it, and its last a is held, since Brian drops a short one there (الْإِنْجِلِيزِيَّةُ, مَدْرَسَةٌ).
+    """The IPA of one word. stop: a pause comes after it, and its last a is held, since Brian drops a short one there; a word in ة ends in a clear ah
+    (الْقُمَامَةَ, مَدْرَسَةٌ), which both listeners hear better than a long a.
     mark: with the stress marked. hold: its last consonant before a stop is doubled, and a hamza there tripled: Brian swallows it."""
     at, P = beat(phones, word) if mark else (0, phones)
     last = phones[-1]
-    end = '' if not stop else 'ː' if last == 'a' else '' if not hold or last in ':aiuAIU' else IPA[last] * (2 if last == "'" else 1)
+    end = '' if not stop else ('h' if TA.search(word) else 'ː') if last == 'a' else '' if not hold or last in ':aiuAIU' else IPA[last] * (2 if last == "'" else 1)
     return ipa(P[:at]) + ('ˈ' if mark else '') + ipa(P[at:]) + end
 
 
@@ -107,6 +116,28 @@ def tagged(text, words, mark=False, hold=False, gap=False):
         rest = '<break strength="weak"/>' if gap and k in words and k and P[0] == "'" and W[k - 1]['pause'] is None else ''
         out.append(escape(text[at:w['at']]) + rest + f'<phoneme ph="{sound}">ا</phoneme>')   # ipa is the default alphabet: 15 characters less
         at = w['at'] + len(w['w'])
+    return ''.join(out) + escape(text[at:])
+
+
+def joined(text, words, whole=False):
+    """The line with these words said from IPA in one tag with every word before them back to the last pause (whole: to the next pause too), the
+    stress marked. A tag that begins in the middle of a phrase makes Brian stop before it and swallow the vowel there («نَرَى الْبَرَاكِينَ» was
+    «نرت البراكين»); one that begins after a pause does not, and a whole phrase in one tag comes out as it is written."""
+    W, out, at = g2p.phones(text), [], 0
+    g = {m.start(): bs.sound(m.group(), first, last) for m, first, last in bs._words(text) if bs._has_stem(m.group())}
+    k = 0
+    while k < len(W):
+        end = next(j for j in range(k, len(W)) if W[j]['pause'] is not None or j == len(W) - 1)
+        hit = [j for j in words if k <= j <= end]
+        if hit:
+            last = end if whole else max(hit)
+            said = []
+            for w in W[k:last + 1]:
+                stop = w['pause'] is not None
+                said.append(g.get(w['at']) or say(w['pause'] if stop else w['full'], w['w'], stop, True))
+            out.append(escape(text[at:W[k]['at']]) + f'<phoneme ph="{" ".join(said)}">ا</phoneme>')
+            at = W[last]['at'] + len(W[last]['w'])
+        k = end + 1
     return ''.join(out) + escape(text[at:])
 
 
@@ -130,6 +161,17 @@ def spell(t):
     return re.sub('\u0638[\u064b-\u0650\u0652]' + stop, '\u0638\u0651' + SUKUN, t)                   # -ظ
 
 
+def hah(t):
+    """the ة of a word before a stop as the ه it is there: الْقُمَامَهْ"""
+    return re.sub('\u0629[\u064b-\u0652]?(?=\\s*(?:$|[.،؟!:؛]))', '\u0647' + SUKUN, t)
+
+
+def tah(ssml):
+    """every ط of the IPA with a light t before it (a doubled one: the first half light)"""
+    ssml = re.sub('tˤ(ˈ?)tˤ', lambda m: 't' + m.group(1) + 'T', ssml)
+    return re.sub('(?<!t)(?<!tˈ)tˤ', 'tT', ssml).replace('T', 'tˤ')
+
+
 def bang(t):
     return t[:-1] + '.' if t.endswith('!') else t if t.endswith('؟') else re.sub(r'[\s.،:؛]+$', '', t) + '!'
 
@@ -145,6 +187,10 @@ def forms(text, wrong, rnd):
         out = [('compact', bs.plain(compact(text))), ('sukun', bs.plain(sukun(text))), ('ipa3', tagged(text, near))]
     elif rnd == 4:
         out = [('whole', tagged(text, set(range(len(W)))))]
+    elif rnd == 6:
+        out = [('lead', joined(text, wrong)), ('one', joined(text, wrong, True)), ('hah', bs.plain(hah(text)))]
+    elif rnd == 7:
+        out = [('tah', tah(joined(text, wrong)))] if any('\u0637' in W[k]['w'] for k in wrong) else []
     else:
         out = [('stress', tagged(text, wrong, True)), ('firm', tagged(text, wrong, True, True)), ('gap', tagged(text, wrong, True, gap=True)),
                ('beat', tagged(text, set(range(len(W))), True))]

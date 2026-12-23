@@ -18,6 +18,19 @@ and the last word before a pause (the end, or . ، ؟ ! : ؛) drops its case end
 final ة is given as a long one: from a short one Brian said «al-ingiliziyy», with no a at all (heard on 23 Dec 2026 by the checker
 and seen in a spectrogram), and from the long one he says it as he says «الْعَرَبِيَّةُ» from plain text.
 
+A word whose doubled last letter carries a tanween is said with it even at a pause: «قَوِيٌّ» came out as «qawiyyun», where Arabic
+stops («qawiyy»), as he does by himself with every other word («قَمَرٌ» = qamar). Found on 23 Dec 2026 by a second listener (what
+Whisper writes down: «قويون») and seen in a spectrogram. With one vowel in place of the tanween he stops as he should, so at a
+pause «قَوِيٌّ» is sent as «قَوِيُّ» and «صَفٍّ» as «صَفِّ» (STOP); WEAK holds the few words with two last consonants that need it too.
+The same for a word whose alif carries the tanween: «مُسْتَشْفًى» (heard «mustashfan») goes as «مُسْتَشْفَا»,
+«عَصًا» as «عَصَا», and «جِدًّا», «حَقًّا», «غَنِيًّا», which he ended in «jiddna» in 30 lines of 44, as «جِدَّا», «حَقَّا», «غَنِيَّا» (other
+words in «ًا» are right as they are: 8 of 240 were heard with an n).
+A word in «اة» keeps its t at a pause («حَيَاةٌ» came out as «ḥayāt», heard by both listeners), so there it goes as IPA with an h
+(AAH; elsewhere in a line its plain spelling is right). A line with one of these has a tag that ends in 'p:' ('p2:' with a word in «ًّا»).
+A word that ends in a doubled letter and ى («تَتَغَذَّى», «حَتَّى», «يُسَمَّى») loses its last long a («tatagaththa»: both listeners, in half of such
+lines, against one in ten for the same ending written with an alif), so it goes as «تَتَغَذَّا», wherever it stands, but not before «ال», where the a
+is short anyway. A verb in «ُوَ» at a pause («لِيَنْمُوَ», heard «ليَنموى») goes as «لِيَنْمُو» (ENDS). A line with one of these has a tag that ends in 'y:'.
+
 LINES (tools/brian-lines.json) holds whole lines that came out wrong and how each one is sent instead: {line: SSML}. On
 22 Dec 2026 she said that Robo gets many Arabic words wrong («هناك الكثير من الكلمات العربيه ينطقها بشكل خاطئ / تأكد من كل
 كلمه»), so every recorded line was listened to by a checker (tools/arabic-ear/, which writes this table): a wrong word is
@@ -52,7 +65,16 @@ PREFIX = {'ب': 'bi', 'و': 'wa', 'ف': 'fa', 'ك': 'ka'}
 ENDING = {'\u064f': 'u', '\u064e': 'a', '\u0650': 'i', '\u064c': 'un', '\u064b': 'an', '\u064d': 'in'}
 HARAKA = re.compile('[\u064b-\u0652\u0670]')
 WORD = re.compile('[\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+')
-PAUSE = re.compile(r'\s*(?:$|[.،؟!:؛,?;])')
+PAUSE = re.compile(r'\s*(?:$|[.،؟!:؛,?;…])')
+TANWEEN = {'\u064c': '\u064f', '\u064d': '\u0650', '\u064b': '\u064e'}
+WEAK = ('فِلْم', 'ضَخْم', 'شَخْص', 'جِسْم', 'عُشْب', 'لَحْم')
+AAH = {'مباراة': 'mubaːˈraːh', 'فرشاة': 'furʃaːh', 'حياة': 'ħaˈjaːh', 'سلحفاة': 'sulaħˈfaːh'}
+SUN = {'ت': 't', 'ث': 'θ', 'د': 'd', 'ذ': 'ð', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'ʃ', 'ص': 'sˤ', 'ض': 'dˤ', 'ط': 'tˤ', 'ظ': 'ðˤ', 'ل': 'l', 'ن': 'n'}
+STOP = re.compile('(?:[\u0621-\u064a](?:\u0651[\u064c\u064d]|[\u064c\u064d]\u0651)|(?:\u0651\u064b|\u064b\u0651)ا|\u064bى|(?<=عَص)\u064bا|(?<![\u0621-\u0652])(?:و\u064e|ال)?(?:%s)[\u064c\u064d])%s'
+                  % ('|'.join(WEAK), r'(?=\s*(?:$|[.،؟!:؛,?;…]))'))
+DOUBLE_AN = re.compile('(?:\u0651\u064b|\u064b\u0651)ا')
+ENDS = ((re.compile('(\u0651\u064e|\u064e\u0651)ى(?![\u0621-\u0652])(?!\\s+[\u0627\u0671])'), r'\1ا'),
+        (re.compile('(?<![\u0621-\u0652])(?!(?:[وف]\u064e)?ه\u064fو\u064e)([\u0621-\u0652]+\u064f)و\u064e' + r'(?=\s*(?:$|[.،؟!:؛,?;…]))'), r'\1و'))
 PARSE = re.compile('(%s)?(ال)?(%s)(ا)?' % ('|'.join(PREFIX), '|'.join(sorted(STEMS, key=len, reverse=True))))
 
 
@@ -86,6 +108,18 @@ def sound(word, first, last):
     return head + base + end
 
 
+def aah(word, first):
+    """The IPA of a word in «اة» before a pause («الْحَيَاةِ» = lħaˈjaːh), or None."""
+    m = re.fullmatch('(%s)?(ال)?(%s)' % ('|'.join(PREFIX), '|'.join(AAH)), _bare(unicodedata.normalize('NFC', word)))
+    if not m:
+        return None
+    pre, al, stem = m.groups()
+    head = PREFIX.get(pre, '')
+    if al:
+        head += ('' if head or not first else 'a') + SUN.get(stem[0], 'l')
+    return head + AAH[stem]
+
+
 def _words(text):
     out = []
     ms = list(WORD.finditer(text))
@@ -93,6 +127,18 @@ def _words(text):
         last = bool(PAUSE.match(text, m.end()))
         out.append((m, i == 0, last))
     return out
+
+
+def stops(text):
+    """The text with one vowel in place of the tanween where he would say it at a pause."""
+    return STOP.sub(lambda m: re.sub('[\u064b-\u064d]', lambda t: TANWEEN[t.group()], m.group()).replace('ى', 'ا'), text)
+
+
+def ends(text):
+    """The text with its last long vowels written so that he holds them: «تَتَغَذَّا», «لِيَنْمُو»."""
+    for r, to in ENDS:
+        text = r.sub(to, text)
+    return text
 
 
 def ssml(text):
@@ -104,9 +150,10 @@ def ssml(text):
 
 def plain(text):
     """As ssml(), without looking in LINES."""
+    text = ends(stops(text))
     parts, at = [], 0
     for m, first, last in _words(text):
-        ipa = sound(m.group(), first, last) if _has_stem(m.group()) else None
+        ipa = sound(m.group(), first, last) if _has_stem(m.group()) else aah(m.group(), first) if last else None
         if ipa is None:
             continue
         parts.append(escape(text[at:m.start()]))
@@ -120,13 +167,16 @@ def tag(text):
     if text in LINES:
         return 'l' + hashlib.sha1(LINES[text].encode()).hexdigest()[:8] + ':'
     held = [(m.group(), last) for m, _, last in _words(text) if _has_stem(m.group())]
-    return '' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:'
+    paused = stops(text) != text or any(last and aah(m.group(), first) for m, first, last in _words(text))
+    doubled = any(DOUBLE_AN.search(m.group()) for m in STOP.finditer(text))
+    return ('' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:') + ('p2:' if doubled else 'p:' if paused else '') + ('y:' if ends(text) != text else '')
 
 
 def unknown(text):
     if text in LINES:
         return []
-    return [m.group() for m, first, last in _words(text) if _has_stem(m.group()) and sound(m.group(), first, last) is None]
+    return [m.group() for m, first, last in _words(text)
+            if (sound(m.group(), first, last) is None if _has_stem(m.group()) else last and _bare(m.group()).endswith('اة') and aah(m.group(), first) is None)]
 
 
 if __name__ == '__main__':

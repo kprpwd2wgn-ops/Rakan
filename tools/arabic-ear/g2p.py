@@ -149,6 +149,7 @@ def also(word, P, paused):
     """Other right ways to say a word: they are not mistakes."""
     out, plain, last = [], bare(word), letters(word)[-1:]
     if P[-2:] == ['i', 'y']: out.append(P[:-2] + ['I'])                         # الْمَاضِيَ at a stop
+    if P[-2:] == ['u', 'w']: out.append(P[:-2] + ['U'])                         # لِيَنْمُوَ at a stop
     if P[-3:] == ['i', 'y', ':']: out += [P[:-3] + ['I'], P[:-1]]               # صِحِّيٌّ at a stop
     if paused and P[-1:] == ['I']: out += [P[:-1] + ['i', 'y']]
     if paused and P[-1:] == ['y'] and P[-2:-1] in (['a'], ['A']): out.append(P + [':'])  # دُبَيْ
@@ -157,6 +158,7 @@ def also(word, P, paused):
     for k in range(len(P) - 2):
         if P[k] == 'A' and P[k + 1] in 'yw' and P[k + 2] in 'aiuAIU': out.append(P[:k + 2] + [':'] + P[k + 2:])    # شَايٌ
     if paused and plain.endswith('ة') and P[-1:] == ['a']: out.append(P + ['h'])         # مَدْرَسَهْ, the older reading of ة at a stop
+    if paused and plain.endswith('اة') and P[-1:] == ['A']: out += [P + ['h'], P[:-1] + ['a', 'h']]      # حَيَاهْ; before the h the nets hear the a short, a spectrogram shows it long
     if not paused and P[-3:] == ['i', 'y', 'a'] and plain.endswith('ي'): out.append(P[:-3] + ['I'])     # الثَّانِيَ عَشَرَ
     if not paused and P[-2:] == ['a', 'n'] and last and last[0][0] in 'اى': out.append(P[:-2] + ['A'])   # جِدًّا as before a stop
     for a, b in (('t', 'j'), ('d', 'j'), ('d', 't'), ('T', 't')):                # مَتْجَر، عُدْتُ: the first runs into the second
@@ -164,6 +166,9 @@ def also(word, P, paused):
             if P[k] == a and P[k + 1] == b: out.append(P[:k] + [b, ':'] + P[k + 2:])
     for k in range(len(P) - 1):
         if P[k] == 't' and P[k + 1] == 'b': out.append(P[:k] + ['d'] + P[k + 1:])            # يَتْبَعُ
+    for k in range(len(P) - 1):
+        if P[k] == 's' and 'T' in P[k + 1:k + 4]:                                             # السَّطْحِيَّة: the s turns heavy before a ṭ
+            out.append(P[:k] + ['S'] + P[k + 1:])
     if 'iliktir' in ''.join(P): out.append(' '.join(P).replace('k t i r', 'k t r').split())   # إِلِكْتِرُونِيّ
     return out
 

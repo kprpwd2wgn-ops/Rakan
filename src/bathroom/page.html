@@ -144,7 +144,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     <tbody>
       <tr><th scope="row">عرض الباب</th><td><span class="num">{{rdoor.w}} سم</span></td><td><span class="num">{{door.w}} سم</span></td><td><span class="num">{{door.w}} سم</span></td></tr>
       <tr><th scope="row">أمام المغسلة</th><td><span class="num">{{models.c.front}} سم</span></td><td><span class="num">{{models.b.front}} سم</span></td><td><span class="num">{{models.a.front|0}} سم</span> فقط، فتُستعمل من الجنب</td></tr>
-      <tr><th scope="row">بين المغسلة والكرسي</th><td><span class="num">{{models.c.to_wc|0}} سم</span></td><td><span class="num">{{models.b.to_wc|0}} سم</span></td><td><span class="num">{{models.a.to_wc|0}} سم</span></td></tr>
+      <tr><th scope="row">بين المغسلة والكرسي</th><td><span class="num">{{models.c.to_wc|0}} سم</span></td><td><span class="num">{{models.b.to_wc}} سم</span></td><td><span class="num">{{models.a.to_wc|0}} سم</span></td></tr>
       <tr><th scope="row">المدخل</th><td><span class="num">{{models.c.passage}} سم</span>، كله خالٍ</td><td><span class="num">{{models.b.passage}} سم</span> بجانب المغسلة</td><td><span class="num">{{models.a.passage}} سم</span>، كله خالٍ</td></tr>
       <tr><th scope="row">البناء</th><td>فتح جدار، وإغلاق الباب القديم</td><td>لا يلزم</td><td>لا يلزم</td></tr>
       <tr><th scope="row">مواسير المغسلة</th><td>في الجدار الجديد مكان الباب</td><td>تمديد جديد من مكان المروش</td><td>على جدارها، تنتقل <span class="num">{{basin_moves}} سم</span></td></tr>
@@ -170,7 +170,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
     <p>كل الأرقام بالسنتيمتر.</p>
     <div class="seg start" role="group" aria-label="شكل المخطط"><button type="button" id="asPhoto" aria-pressed="true">صورة</button><button type="button" id="asLines" aria-pressed="false">خطوط</button></div>
     <svg id="plan" role="img" aria-label="مخطط الحمام من فوق: عرضه {{W}} وطوله {{L}} سم. الجاكوزي {{tub.l}} في {{tub.w}}، والكرسي {{wc.w}} في {{wc.d}}"></svg>
-    <p class="soft">مركز الكرسي يبعد {{wc_side}} سم عن كل جهة. أقل المسموح في كود السباكة الدولي 38.1 من الجانبين، و53.3 من الأمام.</p>
+    <p class="soft">مركز الكرسي يبعد {{wc_side}} سم عن كل جهة. أقل المسموح في كود السباكة الدولي 38.1 من الجانبين، و53.3 من الأمام.<span data-m="c"> وطرف المغسلة يدخل في المساحة التي أمامه من الجنب.</span></p>
   </div>
 </section>
 
@@ -241,7 +241,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
       <tr data-m="a"><th scope="row">المغسلة</th><td>عرض {{models.a.basin.w}}، عمق {{models.a.basin.d}}</td><td>عرض {{models.a.max.0}}، عمق {{models.a.max.1}}</td></tr>
       <tr data-m="b"><th scope="row">المغسلة</th><td>عرض {{models.b.basin.w}}، عمق {{models.b.basin.d}}</td><td>عرض {{models.b.max.0}}، عمق {{models.b.max.1}}</td></tr>
       <tr data-m="c"><th scope="row">المغسلة</th><td>عرض {{models.c.basin.w}}، عمق {{models.c.basin.d}}</td><td>عرض {{models.c.max.0}}، عمق {{models.c.max.1}}</td></tr>
-      <tr><th scope="row">الكرسي</th><td>عرض {{wc.w}}، عمق {{wc.d}}</td><td>عمق {{wc_max}}</td></tr>
+      <tr><th scope="row">الكرسي</th><td>عرض {{wc.w}}، عمق {{wc.d}}</td><td><span data-m="ab">عمق {{wc_max}}</span><span data-m="c">عمق {{wc.d}}</span></td></tr>
       <tr><th scope="row">الشطاف</th><td>على ارتفاع {{shattaf.h}}</td><td></td></tr>
       <tr><th scope="row">المرآة</th><td>عرض {{mirror.w}}، ارتفاع {{mirror.h}}</td><td></td></tr>
       <tr data-m="ab"><th scope="row">الباب</th><td>عرض {{door.w}}، ارتفاع {{door.h}}</td><td></td></tr>
@@ -275,7 +275,7 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
   <ul class="check">
     <li data-m="c"><b>الجدار قبل فتحه</b>يتأكد المقاول أن زاويته السفلية ليس فيها عمود، وأن مكان الباب ليس فيه مواسير ولا كهرباء. وفوق الفتحة عتبة تحمل الجدار.</li>
     <li data-m="c"><b>الباب القديم</b>يُسدّ بالبلوك، وتُمدّ فيه مواسير المغسلة، ثم يُعزل ويُبلّط. ومفتاح الإنارة ينتقل إلى الغرفة.</li>
-    <li data-m="c"><b>حتى لا يصل الماء إلى الغرفة</b>أرضية الحمام أخفض من الغرفة سنتيمترين على الأقل، وتحت الباب عتبة رخام، والميل إلى الصفاية.</li>
+    <li data-m="c"><b>حتى لا يصل الماء والبخار إلى الغرفة</b>أرضية الحمام أخفض من الغرفة سنتيمترين على الأقل، وتحت الباب عتبة رخام، والميل إلى الصفاية. والشباك يُفتح قبل الباب ليخرج البخار.</li>
     <li data-m="c"><b>الباب يفتح على الغرفة، أو يكون سحّابًا</b>الدرفة تحتاج {{rdoor.w}} سم خالية في الغرفة، والسحّاب لا يحتاج. وجهة فتحها تُختار حسب أثاث الغرفة.</li>
     <li data-m="c"><b>الكرسي يقابل الباب</b>هو أول ما يُرى من الغرفة. مفصلات تُغلق الباب وحدها تحلّ ذلك.</li>
     <li data-m="ab"><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم، أقل من عرضه.</li>

@@ -75,7 +75,7 @@ drawWall($('wallR'), m, 'R', wall); if (m !== 'a') drawWall($('wallL'), m, 'L', 
 drawMini($('now'), 'now', { scale: px / 28 }); drawMini($('then'), m, { scale: px / 28 });
 $('pic').src = `bathroom/hero-${m}.webp`; $('pic').onload = () => drawHero($('dims'), m);
 const rows = [['الجاكوزي', `طول ${G.tub.l}، عرض ${G.tub.w}، ارتفاع ${G.tub.h}`, 'المقاس المطلوب'], ['الجهاز', `في خزانة عمقها ${G.ledge.d} وارتفاعها ${G.ledge.h}`, `طول ${G.device.w}، عمق ${G.device.d}، ارتفاع ${G.device.h}`],
-  ['المغسلة', `عرض ${b.basin.w}، عمق ${b.basin.d}`, `عرض ${b.max[0]}، عمق ${b.max[1]}`], ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${G.wc_max}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, ''], C ? ['باب الغرفة', `عرض ${G.rdoor.w}، ارتفاع ${G.rdoor.h}`, `عرض ${G.rdoor.w}`] : ['الباب', `عرض ${G.door.w}، ارتفاع ${G.door.h}`, '']]
+  ['المغسلة', `عرض ${b.basin.w}، عمق ${b.basin.d}`, `عرض ${b.max[0]}، عمق ${b.max[1]}`], ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${C ? G.wc.d : G.wc_max}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, ''], C ? ['باب الغرفة', `عرض ${G.rdoor.w}، ارتفاع ${G.rdoor.h}`, `عرض ${G.rdoor.w}`] : ['الباب', `عرض ${G.door.w}، ارتفاع ${G.door.h}`, '']]
   .map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 document.querySelectorAll('.rows').forEach(t => { t.innerHTML = rows; });
 }

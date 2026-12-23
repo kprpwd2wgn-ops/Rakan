@@ -44,7 +44,7 @@ const inspect = () => {
   const all = async p => p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 50)); } scrollTo({ top: 0, behavior: 'instant' }); await new Promise(r => setTimeout(r, 250)); });
   await Promise.all([[360, 740], [390, 844, 'dark'], [820, 1180], [1180, 820, 'dark'], [1440, 900]].map(async ([w, h, dark]) => {
     const p = await open(w, h, { colorScheme: dark || 'light' });
-    for (const m of ['b', 'a']) for (const lines of [false, true]) {
+    for (const m of ['c', 'b', 'a']) for (const lines of [false, true]) {
       await p.click(`.tabs [data-pick="${m}"]`); await p.click(lines ? '#asLines' : '#asPhoto'); await all(p);
       for (const e of await p.evaluate(inspect)) bad.push(`${w} ${m}${lines ? ' خطوط' : ''}: ${e}`); n++;
       if (out && !lines) await p.screenshot({ path: path.join(out, `bath-${w}-${m}.png`), fullPage: true });
@@ -53,8 +53,8 @@ const inspect = () => {
   }));
   // التصرف: على مقاس الجوال
   const p = await open(390, 844, { hasTouch: true });
-  ok(await p.evaluate(() => document.body.className) === 'b', 'الصفحة تبدأ بنموذج المغسلة خلف الباب');
-  ok(!await p.locator('h2:text-is("المغسلة فوق الجهاز")').isVisible(), 'نموذج واحد فقط يظهر');
+  ok(await p.evaluate(() => document.body.className) === 'c', 'الصفحة تبدأ بنموذج الباب من الغرفة');
+  ok(await p.locator('h2:text-is("الباب من الغرفة")').isVisible() && !await p.locator('h2:text-is("المغسلة فوق الجهاز")').isVisible() && !await p.locator('h2:text-is("المغسلة خلف الباب")').isVisible(), 'نموذج واحد فقط يظهر');
   await p.click('.pair [data-pick="a"]'); ok(await p.evaluate(() => document.body.className) === 'a', 'لمس الصورة العليا يختار نموذجها');
   await p.waitForTimeout(700); ok(await p.evaluate(() => Math.abs(document.getElementById('model').getBoundingClientRect().top)) < 90, 'لمس الصورة العليا ينزل إلى المقاسات');
   ok((await p.getAttribute('#heroPic', 'src')).includes('hero-a'), 'صورة المجسّم تتبع النموذج');

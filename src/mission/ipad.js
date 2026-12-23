@@ -1,6 +1,6 @@
 /* ===== الآيباد: ينتظر النداء، ويرنّ، ويقول المهمة، ثم يخبر الجوال متى بدأ الطفل ومتى أنهى ===== */
 let CFG = null, NET = null, NOW = null, WHERE = '', PANEL = null, LAMP = null, said = 0, saidSnd = false;
-const PREF = { lamp: WAKE ? 0 : 1, skip: 0 };              // بلا خدمة توقظه لا يرنّ إلا والشاشة مضاءة
+const PREF = { lamp: WAKE ? 0 : 1, skip: 0, dark: 0 };     // بلا خدمة توقظه لا يرنّ إلا والشاشة مضاءة. dark: شُرح القفل التلقائي
 const savePref = () => kv('pref', { ...PREF }).catch(() => {});
 const show = (cls, html) => { WHERE = cls.split(' ')[0]; app.innerHTML = `<section class="${cls}"><div class="stars"></div>${html}</section>`; };
 const setup = html => show('setup', `<div class="in">${html}</div>`);
@@ -36,25 +36,40 @@ async function turnOn() {
 }
 function tryView(ok) {
   setup(`${ROCKET('awake big', 1)}<h2>${ok || !WAKE ? 'الآيباد جاهز' : 'يعمل والبرنامج مفتوح'}</h2><p>${ok ? 'ارفعي صوت الآيباد، ثم اسمعي النداء.' : !WAKE ? 'يرنّ ما دام البرنامج مفتوحًا، فاتركيه على الشاشة، ومعه الشاحن. ارفعي الصوت، ثم اسمعي النداء.' : 'التنبيهات غير متاحة هنا، فاتركي البرنامج مفتوحًا حتى يرنّ. ارفعي الصوت، ثم اسمعي النداء.'}</p>
-<button class="btn go" data-a="tryring">${ICON.sound} اسمعي النداء</button>${ok ? `<button class="btn soft" data-a="tryclosed">جرّبي والبرنامج مغلق</button>` : ''}<button class="btn ok" data-a="ready">${ICON.check} تم، سلّميه لطفلك</button>`);
+<button class="btn go" data-a="tryring">${ICON.sound} اسمعي النداء</button>${ok ? `<button class="btn soft" data-a="tryclosed">جرّبي والبرنامج مغلق</button>` : ''}<button class="btn ok" data-a="ready">${ICON.check} تم، سلّميه لطفلك</button><button class="link" data-a="mute">لا أسمع شيئًا</button>`);
 }
+// الصوت لا يُسمع: النظام قد يُسكت البرامج المضافة إلى الشاشة الرئيسية بعد إغلاقها وفتحها، ولا تعرف الصفحة ذلك
+function muteView() {
+  closePanel(); setup(`<h2>لا يصدر صوت؟</h2><p>جرّبي هذه الخطوات بالترتيب، واضغطي «اسمعي النداء» بعد كل خطوة.</p><ol class="steps mute">
+<li><span>${ICON.sound}</span><span>ارفعي الصوت من الزر الذي في طرف الآيباد، وافصلي السماعة.</span></li>
+<li><span>${ICON.x}</span><span>أغلقي البرنامج تمامًا، ثم افتحيه والمسي الشاشة مرة.</span></li>
+<li><span>${ICON.gear}</span><span>حدّثي الآيباد: <b>الإعدادات</b>، ثم <b>عام</b>، ثم <b>تحديث البرامج</b>.</span></li>
+${INSTALLED ? `<li><span>${ICON.share}</span><span>شغّليه في سفاري بدل الأيقونة: صوّري المربع من جوالك مرة أخرى، ثم اختاري <b>أكمل هنا بدون إضافة</b>.</span></li>` : ''}</ol>
+<button class="btn go" data-a="tryring">${ICON.sound} اسمعي النداء</button><button class="btn ok" data-a="ready">${ICON.check} أسمعه الآن</button>`);
+}
+ACT.mute = () => muteView();
+// آيباد لا يسمح للبرنامج بإبقاء الشاشة مضاءة: نشرح الحل مرة واحدة
+function darkView() {
+  setup(`${ROCKET('big', 1)}<h2>شاشة هذا الآيباد تنطفئ وحدها</h2><p>إذا انطفأت لم يرنّ النداء. افتحي <b>الإعدادات</b>، ثم <b>شاشة العرض والإضاءة</b>، ثم <b>القفل التلقائي</b>، واختاري ألا ينقفل أبدًا.</p><button class="btn ok" data-a="dark">${ICON.check} فعلتُ ذلك</button>`);
+}
+ACT.dark = () => { PREF.dark = 1; savePref(); return idle(); };
 ACT.tryring = async () => { SND.hush(); await until(() => SND.ready, 1500); const s = SND.alarm('rattle'); await wait(s * 1000 + 150); await SND.say('test'); };
 ACT.tryclosed = async (v, b) => {
   b.disabled = true;
   try { await send(CFG, 'a', { t: 'go', id: newId(), x: '', e: '🔔', snd: 'rattle', test: 1 }, { delay: '15s', p: '5' }, [WAKE]); b.textContent = 'اخرجي من البرنامج الآن. يصل التنبيه بعد ١٥ ثانية.'; await wait(20000); if (b.isConnected) { b.disabled = false; b.textContent = 'جرّبي والبرنامج مغلق'; } }
   catch (e) { b.disabled = false; toast(netWord(e)); }
 };
-ACT.ready = () => { closePanel(); if (PREF.lamp && !LAMP) lamp(true); return idle(); };
-async function until(f, ms) { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait(40); return f(); }
+ACT.ready = async () => { closePanel(); if (PREF.lamp && !LAMP && !await lamp(true) && !WAKE && !PREF.dark) return darkView(); return idle(); };
 
 /* ---------- الانتظار ---------- */
 async function idle() {
-  NOW = null; SND.hush(); const all = await DB.all('calls'), open = all.sort((a, b) => b.at - a.at).find(isLive); if (open) return arrive(open.id, true);   // نداء لم يُردّ عليه بعد
+  NOW = null; SND.hush(); const all = await DB.all('calls'); if (NOW) return;   // وصل نداء أثناء القراءة، فلا نمسحه
+  const open = all.sort((a, b) => b.at - a.at).find(isLive); if (open) return arrive(open.id, true);   // نداء لم يُردّ عليه بعد
   const list = all.filter(c => !c.test && !c.stop && dayOf(c.at) === dayOf(Date.now())).sort((a, b) => a.at - b.at).slice(-6);
-  const face = c => c.th ? `<img src="${c.th}" alt="">` : esc(c.e || (c.aud ? '🎙️' : '🔔'));
+  const on = SND.sure, face = c => c.th ? `<img src="${c.th}" alt="">` : esc(c.e || (c.aud ? '🎙️' : '🔔'));
   show('idle', `<div class="ground"></div><header class="chips"><span class="chip" id="net"><i></i><span></span></span><div><button class="chip" data-a="lamp" aria-pressed="${!!LAMP}" aria-label="الشاشة مضاءة">${ICON.sun}<span class="lbl">الشاشة مضاءة</span></button><button class="round" data-a="settings" aria-label="الإعدادات">${ICON.gear}</button></div></header>
-<div class="clock"><time></time><span></span></div><div class="nap">${ROCKET(SND.ready ? '' : 'awake', 1)}${SND.ready ? '<div class="zz" aria-hidden="true"><b>ز</b><b>ز</b><b>ز</b></div>' : ''}</div>
-${SND.ready ? `<div class="today">${list.length ? list.map(c => `<button class="${c.done ? 'ok' : c.start ? 'run' : 'new'}" data-a="open" data-v="${c.id}"><em>${face(c)}<s>${c.done ? ICON.check : c.start ? ICON.play : ICON.bell}</s></em><span>${esc(c.x || 'رسالة')}</span></button>`).join('') : '<p>أنا نائم. سأستيقظ حين تأتي مهمة!</p>'}</div>` : `<div class="wake"><button class="btn go" data-a="awake">المس هنا لأستعد</button></div>`}`);
+<div class="clock"><time></time><span></span></div><div class="nap">${ROCKET(on ? '' : 'awake', 1)}${on ? '<div class="zz" aria-hidden="true"><b>ز</b><b>ز</b><b>ز</b></div>' : ''}</div>
+${on ? `<div class="today">${list.length ? list.map(c => `<button class="${c.done ? 'ok' : c.start ? 'run' : 'new'}" data-a="open" data-v="${c.id}"><em>${face(c)}<s>${c.done ? ICON.check : c.start ? ICON.play : ICON.bell}</s></em><span>${esc(c.x || 'رسالة')}</span></button>`).join('') : '<p>أنا نائم. سأستيقظ حين تأتي مهمة!</p>'}</div>` : `<div class="wake"><button class="btn go" data-a="awake">المس هنا لأستعد</button></div>`}`);
   tickClock(); paintNet(); beat(1);
 }
 function tickClock() {
@@ -63,9 +78,12 @@ function tickClock() {
 }
 function paintNet() {
   const n = $('#net'); if (!n) return; const on = NET && NET.state === 'on', p = pushState() === 'granted';
-  n.className = 'chip ' + (on ? 'ok' : 'bad'); n.lastChild.textContent = !on ? (navigator.onLine ? 'أتصل بالقيادة' : 'لا يوجد إنترنت') : !SND.ready ? 'ينتظر لمسة' : p ? 'جاهز للنداء' : 'جاهز وهو مفتوح';
+  n.className = 'chip ' + (on ? 'ok' : 'bad'); n.lastChild.textContent = !on ? (navigator.onLine ? 'أتصل بالقيادة' : 'لا يوجد إنترنت') : !SND.sure ? 'ينتظر لمسة' : p ? 'جاهز للنداء' : 'جاهز وهو مفتوح';
 }
-ACT.awake = async () => { if (PREF.lamp && !LAMP) lamp(true); await until(() => SND.ready, 1500); SND.pop(); hello(0); return idle(); };
+ACT.awake = async () => { if (PREF.lamp && !LAMP) lamp(true); if (await until(() => SND.sure, 1500)) hello(0); return reidle(); };
+// يعيد رسم الانتظار حين يتغيّر حال الصوت، ويُسمع إقلاع الصاروخ حين يستعد (فيُعرف أن الصوت يعمل)
+let _re = false;
+async function reidle() { if (_re) return; _re = true; try { const was = !!$('.wake'); await idle(); if (was && SND.sure && WHERE === 'idle') SND.whoosh(); } finally { _re = false; } }
 ACT.open = id => openCall(id);
 
 /* ---------- الشاشة مضاءة ---------- */
@@ -97,7 +115,11 @@ async function callView(c, live) {
     if (m === undefined) m = null; me.m = m; if (NOW === me && (c.img || m === null) && !quick) { const k = $('.call .card'); if (k) k.outerHTML = cardHTML(c, m); }
     if (m && m.img && !c.th) { const th = await thumb(m.img).catch(() => ''); if (th) { c.th = th; DB.change('calls', c.id, k => k && { ...k, th }); } }
   });
-  if (live) { lamp(true); if (SND.ctx) SND.unlock(); const on = await until(() => SND.ready, 250); if (NOW !== me || me.calm) return; if (on) ring(me); else { me.wait = true; paintCall(); } }
+  if (live) {
+    lamp(true); if (SND.ctx) SND.unlock(); const on = await until(() => SND.ready, 250); if (NOW !== me || me.calm) return;
+    // صوت غير أكيد (عاد إلى البرنامج ولم يلمس بعد): يرنّ، ويطلب لمسة أيضًا
+    if (!SND.sure) { me.wait = true; paintCall(); } if (on) ring(me);
+  }
 }
 function paintCall() {
   const { c, live, wait: w, m, done } = NOW, on = live && !NOW.calm, old = !live && !c.done && !NOW.seen;
@@ -157,9 +179,9 @@ async function thumb(img) { const im = new Image(); im.src = URL.createObjectURL
 
 /* ---------- الاتصال بالجوال ---------- */
 function online() { if (NET) NET.stop(); NET = listen(CFG, 'aq', onNet, s => { paintNet(); if (s === 'on') flushOut(CFG); }); }
-const mine = () => ({ push: pushState(), snd: SND.ready && !document.hidden });
+const mine = () => ({ push: pushState(), snd: SND.sure && !document.hidden });
 // «أنا هنا» للجوال: مرة عند الفتح (بعد لحظات، أو فور عمل الصوت)
-let _hi; function hello(ms) { clearTimeout(_hi); _hi = setTimeout(async () => { if (!CFG || Date.now() - said < 1500) return; said = Date.now(); saidSnd = SND.ready; await send(CFG, 'q', { t: 'hi', ...mine() }).catch(() => {}); }, ms || 60); }
+let _hi; function hello(ms) { clearTimeout(_hi); _hi = setTimeout(async () => { if (!CFG || Date.now() - said < 1500) return; said = Date.now(); saidSnd = SND.sure; await send(CFG, 'q', { t: 'hi', ...mine() }).catch(() => {}); }, ms || 60); }
 const report = o => post(CFG, 'b', { ...o, at: Date.now() });
 async function onNet(o, ch, at) {
   if (o.t === 'ping') return send(CFG, 'q', { t: 'pong', n: o.n, ...mine() }, { cache: 'no' });
@@ -185,7 +207,7 @@ ACT.closepanel = closePanel;
 ACT.settings = () => {
   closePanel(); const p = PANEL = document.createElement('div'); p.className = 'panel'; const s = pushState();
   p.innerHTML = `<div role="dialog" aria-modal="true" aria-label="إعدادات الوالدين"><header><h3>إعدادات الوالدين</h3><button class="round" data-a="closepanel" aria-label="إغلاق">${ICON.x}</button></header><p>رمز الربط</p>${codeHTML(CFG.code)}<p>${s === 'granted' ? 'التنبيهات مفعّلة: يصل النداء حتى والبرنامج مغلق.' : s === 'off' ? 'يرنّ ما دام البرنامج مفتوحًا على الشاشة.' : s === 'none' ? 'التنبيهات تعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'التنبيهات غير مفعّلة، فلا يرنّ إلا وهو مفتوح.'}</p>
-<button class="btn go" data-a="${s === 'granted' || s === 'off' ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' || s === 'off' ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
+<button class="btn go" data-a="${s === 'granted' || s === 'off' ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' || s === 'off' ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft" data-a="mute">لا يصدر صوت؟</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
   const h = $('[data-hold]', p); let t; const off = () => { clearTimeout(t); h.classList.remove('on'); }; h.onpointerdown = () => { h.classList.add('on'); t = setTimeout(unlink, 3000); }; h.onpointerup = h.onpointerleave = h.onpointercancel = off; h.oncontextmenu = e => e.preventDefault();
 };
 ACT.totry = () => { closePanel(); tryView(!!WAKE); }; ACT.toinstall = () => { closePanel(); installView(); }; ACT.enable2 = () => { closePanel(); enableView(); };
@@ -205,8 +227,11 @@ document.addEventListener('visibilitychange', async () => {
   if (['idle', 'call', 'run', 'fin'].includes(WHERE)) { if (NOW && NOW.live && !NOW.calm) { NOW.live = false; const id = NOW.id; NOW = null; shown.delete(id); await arrive(id, true); } else if (!await catchUp() && WHERE === 'idle') idle(); }
 });
 // ما دامت الصفحة ظاهرة وصوتها يعمل نكتب ذلك، فيبقى تنبيه النظام صامتًا وترنّ الصفحة وحدها
-let _beat = 0; const beat = now => { if (!document.hidden && CFG && SND.ready && !['setup', ''].includes(WHERE)) { if (now || Date.now() - _beat > 12000) { _beat = Date.now(); kv('live', _beat).catch(() => {}); } } else _beat = 0; };
-setInterval(() => { beat(); tickRun(); if (SND.ready && !saidSnd && CFG && !document.hidden) hello(0); }, 1000);
+let _beat = 0; const beat = now => { if (!document.hidden && CFG && SND.sure && !['setup', ''].includes(WHERE)) { if (now || Date.now() - _beat > 12000) { _beat = Date.now(); kv('live', _beat).catch(() => {}); } } else _beat = 0; };
+setInterval(() => {
+  SND.check(); beat(); tickRun(); if (!CFG || document.hidden) return; if (SND.sure !== saidSnd) hello(0);
+  if (WHERE === 'idle' && !!$('.wake') === SND.sure) reidle();
+}, 1000);
 let _flush = 0;
 setInterval(() => { if (document.hidden) return; tickClock(); paintNet(); if (CFG && NET && NET.state === 'on' && Date.now() - _flush > 15000) { _flush = Date.now(); flushOut(CFG); } if (SND.ctx && SND.ctx.state === 'interrupted') SND.unlock(); }, 5000);
 (async () => {
@@ -218,5 +243,5 @@ setInterval(() => { if (document.hidden) return; tickClock(); paintNet(); if (CF
   if (IOS && !INSTALLED && !PREF.skip) return installView(); if (!CFG) return codeView();
   online(); hello(4000); if (PREF.lamp) lamp(true); tidy().catch(() => {}); if (pushState() === 'granted') pushOn(CFG, 'a').catch(e => console.warn('push', e));
   if (pushState() === 'ask' && (!IOS || INSTALLED)) return enableView(); if (await catchUp()) return;
-  const r = (await DB.all('calls')).sort((a, b) => b.at - a.at)[0]; if (r && r.start && !r.done && Date.now() - r.start < 2 * 36e5) return running(r); return idle();
+  const r = (await DB.all('calls')).sort((a, b) => b.at - a.at)[0]; if (NOW) return; if (r && r.start && !r.done && Date.now() - r.start < 2 * 36e5) return running(r); return idle();
 })();

@@ -11,7 +11,8 @@ section>.stars{position:absolute}
 .setup{overflow:auto;-webkit-overflow-scrolling:touch}
 .setup .in{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:calc(28px + var(--safe-t)) 26px calc(28px + var(--safe-b));text-align:center}
 .setup h2{font-size:clamp(28px,5vmin,38px);font-weight:800;line-height:1.3}
-.setup p{font-size:20px;line-height:1.7;color:#dfe3ff}
+.setup p{font-size:20px;line-height:1.7;color:#dfe3ff;text-wrap:balance}
+.setup p b{white-space:nowrap}
 .setup .steps li{font-size:20px;grid-template-columns:56px 1fr;gap:16px}
 .setup .steps li>span:first-child{width:56px;height:56px;font-size:23px;border-radius:17px;color:var(--sky)}
 .setup .steps .rocket{height:44px}

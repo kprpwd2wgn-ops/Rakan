@@ -20,26 +20,36 @@ const UNMUTE = {
     } catch (e) {}
   },
   stop() { if (this.a) this.a.pause(); },
+  drop() { const a = this.a; this.a = null; if (a) { a.pause(); URL.revokeObjectURL(a.src); } },
 };
 
 const SND = {
   ctx: null, out: null, noise: null, clips: {}, live: new Set(),
-  // يُستدعى داخل لمسة. بعدها يستطيع النداء أن يرنّ وحده في أي وقت ما دامت الصفحة مفتوحة
-  unlock() {
-    UNMUTE.go();
+  // نظام الآيباد قد يُسكت الصوت بعد الخروج من البرنامج والعودة إليه وحالته ما زالت «يعمل»، ولا يصلحه إلا صوت جديد يُفتح داخل لمسة.
+  // stale: خرج من البرنامج منذ آخر لمسة، فلا نثق بالصوت حتى يلمس الشاشة
+  stale: false, still: 0, last: -1,
+  open() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = this.ctx = new AC(), lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
+    this.out = c.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(c.destination); this.still = 0; this.last = -1; if (this.noise) return;
+    const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    this.noise = b;
+  },
+  // tap: داخل لمسة. بعدها يستطيع النداء أن يرنّ وحده في أي وقت ما دامت الصفحة مفتوحة
+  unlock(tap) {
     try {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-        this.ctx = new AC();
-        const lim = this.ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
-        this.out = this.ctx.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(this.ctx.destination);
-        const n = this.ctx.sampleRate * 2, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-        this.noise = b;
-      }
+      if (tap && this.stale && !REC.on) { const old = this.ctx; this.hush(); this.ctx = null; this.stale = false; UNMUTE.drop(); if (old) { const p = old.close(); if (p && p.catch) p.catch(() => {}); } }
+      UNMUTE.go(); if (!this.ctx) this.open(); if (!this.ctx) return;
       if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
     } catch (e) {}
   },
   get ready() { return !!this.ctx && this.ctx.state === 'running'; },
+  get sure() { return this.ready && !this.stale; },
+  // كل ثانية في الآيباد: ساعة الصوت واقفة أو قطعه النظام (مكالمة أو منبّه)، فنطلب لمسة من جديد
+  check() {
+    if (!IOS || !this.ctx || this.stale || document.hidden || REC.on) return; const st = this.ctx.state, t = this.ctx.currentTime;
+    this.still = st === 'interrupted' || (st === 'running' && t === this.last) ? this.still + 1 : 0; this.last = t; if (this.still > 1) { this.stale = true; this.still = 0; }
+  },
   // نفخة ضجيج واحدة: t بعد كم ثانية، d طولها، f ترددها (وf2 إن تحرك)، q ضيقها، g قوتها، a زمن صعودها
   puff({ t = 0, d = .1, f = 1500, f2, q = .8, g = .6, a = .004, type = 'bandpass', hold = 0 }) {
     const c = this.ctx, s = c.createBufferSource(), k = c.createBiquadFilter(), v = c.createGain(), at = c.currentTime + t + .02;
@@ -87,8 +97,8 @@ const SND = {
   },
 };
 // سفاري القديم لا يعيد Promise من decodeAudioData
-const decode = b => new Promise((ok, no) => { const p = SND.ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) UNMUTE.stop(); else if (SND.ctx) SND.unlock(); });
+const decode = b => new Promise((ok, no) => { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, p = new C(1, 1, 48000).decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { UNMUTE.stop(); if (IOS && SND.ctx) SND.stale = true; } else if (SND.ctx) SND.unlock(); });
 
 /* ضغط بسيط للصوت (IMA ADPCM: ٤ بت لكل عينة) نفكّه بأنفسنا: صوت سجّله جوال أندرويد بصيغة لا يقرؤها الآيباد يصل بها */
 const ADPCM = {

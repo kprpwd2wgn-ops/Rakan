@@ -272,7 +272,7 @@ async function tidy() {
 
 /* عامل الخدمة: يستيقظ حين يصل تنبيه والبرنامج مغلق، ويحفظ ملفات البرنامج ليفتح بسرعة.
    يُبنى إلى mission/sw.js مع core.js في أوله (python3 src/build.py mission). */
-const SHELL = 'nida-ffcab997fa', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
+const SHELL = 'nida-2bc5279737', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);

@@ -23,7 +23,7 @@ forced alignment with pocketsphinx; the page lights the letters up in step with 
 
 usage: AZURE_SPEECH_KEY=dummy python3 tools/typo-voices.py --record   (the proxy of a cloud session puts the real key in)
        python3 tools/typo-voices.py                    (report what is missing, and pack)
-       <python with pocketsphinx> tools/typo-voices.py --check   (recognize every clip among its neighbours; list the doubtful)
+       <python with pocketsphinx> tools/typo-voices.py --check [--only x-]   (recognize every clip among its neighbours; list the doubtful)
        <python with pocketsphinx> tools/typo-voices.py --times   (align the words; writes typo-hunters/voices/times.json)
 """
 import concurrent.futures as cf
@@ -70,7 +70,7 @@ SAY = {
     'boxs': 'ˈbɑksss', 'swi': 'ˈswaɪ', 'brrr': 'ˈbɝ', 'ar': 'ˈɑr', 'min': 'ˈmɪn', 'ty': 'ˈti', 'ow': 'ˈaʊ', 'freind': 'ˈfrɛnd', 'dont': 'ˈdoʊnt',
 }
 SOUND = {'un': 'ʌn', 're': 'ri', 'dis': 'dɪs', 'mis': 'mɪs', 'ful': 'fəl', 'less': 'lɛs', 'ly': 'li', 'ing': 'ɪŋ'}
-LONE = {'excuse': 'ɪkˈskjuz', 'does': 'ˈdʌz', 'close': 'ˈkloʊz', 'using': 'ˈjuzɪŋ', 'to': 'ˈtu', 'a': 'ˈeɪ'}
+LONE = {'excuse': 'ɪkˈskjuz', 'does': 'ˈdʌz', 'close': 'ˈkloʊz', 'using': 'ˈjuzɪŋ', 'to': 'ˈtu', 'a': 'ˈeɪ', 'live': 'ˈlɪv', 'lives': 'ˈlɪvz', 'read': 'ˈrid', 'wind': 'ˈwɪnd'}
 PLACE = {   # whole phrases whose sound must be given
     'ch, ch, ch': '<phoneme alphabet="ipa" ph="tʃə">ch</phoneme>, <phoneme alphabet="ipa" ph="tʃə">ch</phoneme>, <phoneme alphabet="ipa" ph="tʃə">ch</phoneme>',
     'sounds like id': 'sounds like <phoneme alphabet="ipa" ph="ɪd">id</phoneme>', 'Veg, e, ta,': '<phoneme alphabet="ipa" ph="ˈvɛdʒ">Veg</phoneme>, <phoneme alphabet="ipa" ph="ˈɛ">e</phoneme>, <phoneme alphabet="ipa" ph="ˈtə">ta</phoneme>,',
@@ -456,8 +456,9 @@ def main():
         miss = [x for x in lines if not clip(x).exists()]
         print(len(miss), 'lines to record,', sum(len(body(x)) + len(KIND[x['kind']][1]) for x in miss), 'characters with their tags')
         return
-    if '--check' in sys.argv:
-        return check(lines)
+    if '--check' in sys.argv:   # --only x-: just the packs whose name starts like this
+        only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else ''
+        return check([x for x in lines if x['pack'].startswith(only)])
     if '--times' in sys.argv:
         times(book, lines)
     if '--record' in sys.argv:

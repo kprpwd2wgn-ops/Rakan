@@ -230,6 +230,9 @@ def tapped(secret, taught):
     return [x for x in dict.fromkeys(out) if x.lower() not in taught and x not in PIECES]
 
 
+NAMES = {'i', 'abha', 'ali', 'jeddah', 'lina', 'omar', 'riyadh', 'sara', 'ryan', 'english'}
+
+
 def lines(book):
     """Everything that is spoken: dicts with who (s Sara, r Ryan), t (the text; lesson talk keeps its {ck} marks),
     kind (word, sent, talk, ui, letter) and pack. The words of a lesson are said by one of the two and its sentences by
@@ -271,6 +274,19 @@ def lines(book):
             add(st['who'], t, 'sent', 'stories')
     for p in book['prompts']:
         add(p['who'], p['t'], 'sent', 'prompts')
+    # the other words of the sentences and stories, for the moment he writes one of them wrong (Sara, a pack per letter)
+    have = {x['t'].lower() for x in out if x['kind'] == 'word'}
+    texts = [w['s'] for z in book['zones'] for s in z['secrets'] for w in s['words']] + [t for st in book['stories'] for t in st['s']]
+    more = {}
+    for t in texts:
+        for m in re.finditer(r"[A-Za-z']+", t):
+            w = m.group(0).strip("'")
+            if w and w.lower() not in have:
+                start = m.start() == 0 or re.search(r'[.!?]\s*$', t[:m.start()])
+                more.setdefault(w.lower(), set()).add('' if start else w)
+    for k in sorted(more):
+        names = [w for w in more[k] if w]                      # a word seen with a capital inside a sentence is a name
+        add('s', names[0] if names and all(w[0].isupper() for w in names) else k.capitalize() if k in NAMES else k, 'word', 'x-' + k[0])
     return out
 
 

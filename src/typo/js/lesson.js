@@ -11,8 +11,10 @@ EX.frame = (o = {}) => {
   UI.leave = o.leave || (() => EX.leave(o));
   const F = { L, z, stage: $('#st'), desk: $('#desk'), writer: null, mode: '',
     /* the writing window, made once and kept, so the device's keyboard stays open */
-    write(mode = 'word', opt = {}) { if (this.mode !== mode) { this.writer = new UI.Writer(this.desk, { mode, ...opt }); this.mode = mode; } this.desk.classList.remove('hide'); return this.writer; },
-    noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; } };
+    write(mode = 'word', opt = {}) { if (this.mode !== mode) { this.writer = new UI.Writer(this.desk, { mode, ...opt }); this.mode = mode; } this.desk.classList.remove('hide'); UI.kbd = this.writer; return this.writer; },
+    noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; },
+    /* one word in the middle of a sentence exercise */
+    one: { ask: x => F.write('word').ask(x), lock() { } } };
   // a new remark or answer is always brought into view, above the keyboard
   new MutationObserver(l => { const s = F.stage; if (l.some(m => m.target.classList && m.target.classList.contains('fb')) && s.scrollHeight > s.clientHeight + 4) s.scrollTo({ top: s.scrollHeight, behavior: UI.fast ? 'auto' : 'smooth' }); }).observe(F.stage, { childList: true, subtree: true });
   return F;
@@ -81,7 +83,7 @@ Q.right = async (F, w) => {
   return choose(F, w, w.w, () => { });
 };
 async function choose(F, w, right, put) {
-  const { L, stage } = F, fb = $('.fb', stage), t0 = Date.now(); let first = true; L.wait(150).then(() => UI.sayWord(w, null, { force: true })); stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); };
+  UI.want = right; const { L, stage } = F, fb = $('.fb', stage), t0 = Date.now(); let first = true; L.wait(150).then(() => UI.sayWord(w, null, { force: true })); stage.onclick = e => { if (e.target.closest('[data-hear]')) UI.sayWord(w, null, { force: true }); };
   for (; ;) {
     const b = await L.tap('.opt:not(.off)', stage), v = b.dataset.o; SV.tick();
     if (v === right) { b.classList.add('yes'); put(v); $$('.opt', stage).forEach(x => { x.disabled = true; }); if (first) SV.mark(w.w, true, '', '', true); await praise(L, fb, w); return { ok: first, ms: Date.now() - t0 }; }
@@ -90,7 +92,7 @@ async function choose(F, w, right, put) {
 }
 /* build the word from letter tiles, two of them too many */
 Q.tiles = async (F, w) => {
-  F.noDesk(); const { L, stage } = F, W = [...w.w], extra = shuffle([...'aeioustnrlch'].filter(c => !w.w.toLowerCase().includes(c))).slice(0, w.w.length > 8 ? 1 : 2), tiles = shuffle([...W, ...extra]).map((c, i) => ({ c, i, at: -1 })), slots = W.map(() => -1); let tries = 0;
+  F.noDesk(); UI.want = w.w; const { L, stage } = F, W = [...w.w], extra = shuffle([...'aeioustnrlch'].filter(c => !w.w.toLowerCase().includes(c))).slice(0, w.w.length > 8 ? 1 : 2), tiles = shuffle([...W, ...extra]).map((c, i) => ({ c, i, at: -1 })), slots = W.map(() => -1); let tries = 0;
   stage.innerHTML = `<h2 class="ask">Build the word</h2><div class="qcard"><button class="bigsnd" data-hear aria-label="Hear the word">${I('sound')}</button><div class="qtext"><p class="qs">${esc(w.clue)}</p></div>${UI.pic(w)}</div><div class="slots"></div><div class="tiles"></div><div class="fb"></div>`;
   const S = $('.slots', stage), T = $('.tiles', stage), fb = $('.fb', stage), draw = bad => { S.innerHTML = slots.map((t, i) => `<button class="slot ${t < 0 ? '' : 'has'} ${bad && bad.includes(i) ? 'bad' : ''}" data-s="${i}" data-q>${t < 0 ? '' : esc(tiles[t].c)}</button>`).join(''); T.innerHTML = tiles.map(t => `<button class="tile ${t.at >= 0 ? 'gone' : ''}" data-t="${t.i}" ${t.at >= 0 ? 'disabled' : ''}>${esc(t.c)}</button>`).join(''); };
   draw(); L.wait(150).then(() => UI.sayWord(w, null, { force: true }));
@@ -232,14 +234,14 @@ EX.secret = async o => {
   }
   F.noDesk();
   if (r.won) { const first = SV.catch(s.id, stars); st[s.id] = 0; await EX.catch(F, s, stars, first); return { won: true, stars, first }; }
-  await EX.scene(L, stage, { who: 's', html: o.know ? "Not yet! Let's learn its secret first." : 'Good try! You know these words better now. We will catch it next time.', text: '', pose: 'cheer', show: `<div class="b-typo">${EX.typoOf(s, 'happy', 'bob')}</div>`, btn: o.know ? 'Learn it' : 'Next' });
+  await EX.scene(L, stage, { who: 's', id: o.know ? 'notyet' : 'nexttime', html: UI.line(o.know ? 'notyet' : 'nexttime'), pose: 'cheer', show: `<div class="b-typo">${EX.typoOf(s, 'happy', 'bob')}</div>`, btn: o.know ? 'Learn it' : 'Next' });
   if (o.know) return EX.secret({ ...o, know: false });
   SV.coins(10); return { won: false };
 };
 /* all secrets known: the hardest words of the whole city */
 EX.master = async () => {
   const words = SV.words(LEN().c + 2, { first: SV.hard(6) }), F = EX.frame({ z: 'tower' }), { L, stage } = F; F.desk.classList.add('hide');
-  await EX.scene(L, stage, { who: 'r', html: 'Master round! These are your hardest words.', text: '', show: `<div class="warmw">${words.slice(0, 5).map(w => UI.pic(w)).join('')}</div>`, btn: 'Start' });
+  await EX.scene(L, stage, { who: 'r', id: 'master', html: UI.line('master'), show: `<div class="warmw">${words.slice(0, 5).map(w => UI.pic(w)).join('')}</div>`, btn: 'Start' });
   let ok = 0, n = 0; for (const w of words) { UI.prog(n++ / words.length); const wr = F.write(); F.useDesk(); const r = await UI.askWord({ w, L, stage, writer: wr, see: n % 2 ? 'hear' : 'gap', quick: n % 3 > 0 }); if (r.ok) ok++; }
   SV.coins(20 + ok * 2); return { ok, n: words.length };
 };
@@ -263,7 +265,7 @@ EX.boss = async o => {
   }
   F.noDesk(); stage.innerHTML = paper(); await L.wait(900);
   const pool = zone.secrets.flatMap(s => s.words.filter(w => w.s && w.s.split(' ').length >= 5).map(w => ({ w, who: s.vs }))), pick = shuffle(pool).slice(0, 3); let lines = 0;
-  for (const [i, x] of pick.entries()) { UI.prog(0.7 + 0.1 * i); const wr = F.write('text'), r = await UI.askLine({ L, stage, writer: wr, text: x.w.s, who: x.who, head: `<div class="hpbar"><span class="hp-f">${ART.boss(o.z, hp < 5 ? 'shock' : 'sly')}</span><div class="hp"><i style="width:${hp / 11 * 100}%"></i></div></div>` }); hp--; if (r.ok) lines++; }
+  for (const [i, x] of pick.entries()) { UI.prog(0.7 + 0.1 * i); const wr = F.write('text'), r = await UI.askLine({ L, stage, writer: wr, text: x.w.s, who: x.who, word: F.one, head: `<div class="hpbar"><span class="hp-f">${ART.boss(o.z, hp < 5 ? 'shock' : 'sly')}</span><div class="hp"><i style="width:${hp / 11 * 100}%"></i></div></div>` }); hp--; if (r.ok) lines++; }
   const score = clean + lines, stars = score >= 9 ? 3 : score >= 6 ? 2 : 1; SV.beat(o.z, stars); F.noDesk(); UI.prog(1); stage.classList.add('wide');
   stage.innerHTML = `<div class="catch"><h1>${esc(N.boss)} gives up!</h1><div class="c-t">${ART.boss(o.z, 'shock')}<span class="c-net big">${ART.net}</span></div></div>`; SFX.catch(); UI.burst(60); await L.wait(900); await L.ui('boss-out'); await L.wait(200);
   stage.innerHTML = `<div class="catch"><h1>${esc(zone.name)} shines again</h1><div class="c-street" style="--s1:${ART.sky(o.z)[0]};--s2:${ART.sky(o.z)[1]}">${ART.back(o.z)}${zone.secrets.slice(0, 6).map(s => ART.shop({ zone: o.z, n: s.i, text: s.right, item: ART.GOODS[s.id], fixed: true })).join('')}</div><div class="c-res"><span class="won">${EX.zoneBadge(o.z, true)}</span>${UI.stars(stars)}<p class="coins">+80 ${ART.coin}</p><button class="btn next" data-next>Next ${I('next')}</button></div></div>`; SFX.light(); L.ui('zone'); UI.fly($('.coins', stage), 8);

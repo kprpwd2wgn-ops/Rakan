@@ -16,6 +16,9 @@ chase | r | There goes the Typo! Write the words and catch it.
 got | s | You got it! The sign is fixed.
 got-r | r | Caught! One more sign is fixed.
 away | r | It got away. Let's practice the hard words and try again.
+notyet | s | Not yet! Let's learn its secret first.
+nexttime | s | Good try! You know these words better now. We will catch it next time.
+master | r | Master round! These are your hardest words.
 end | s | Mission complete! See you tomorrow, agent.
 end-r | r | Good work today. The city is a little brighter.
 rank | s | You have a new rank, agent!

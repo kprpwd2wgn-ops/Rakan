@@ -27,10 +27,10 @@ const wordOf = x => SV.W[x] || SV.W[x.toLowerCase()] || SV.W[x[0].toUpperCase() 
 const same = (a, b) => a.toLowerCase().replace(/[^a-z' ]/g, '') === b.toLowerCase().replace(/[^a-z' ]/g, '');
 WR.fix = async (F, text, o = {}) => {
   const { L, stage } = F, skip = new Set(), note = []; let fixed = 0, W = F.write('text', { enter: true, go: 'Check' });
-  const find = t => { const r = TH.text(t); r.issues = r.issues.filter(x => !skip.has(x.x.toLowerCase() + x.kind)); return r; };
+  const find = t => { const r = TH.text(t); r.issues = r.issues.filter(x => !skip.has(x.x.toLowerCase() + x.kind) && (!o.word || x.kind === 'spell' || x.kind === 'apos')); return r; };
   let r = find(text), n0 = r.issues.length;
   const marked = (t, is, cur) => { let out = '', at = 0; is.forEach((x, i) => { out += esc(t.slice(at, x.a)); const s = t.slice(x.a, x.b); out += `<mark class="${i === cur ? 'cur' : ''} ${s.trim() ? '' : 'nil'}" data-i="${i}">${s.trim() ? esc(s) : '&nbsp;'}</mark>`; at = x.b; }); return (out + esc(t.slice(at))).replace(/\n/g, '<br>'); };
-  if (n0) {
+  if (n0 && !o.word) {
     // he is the detective: only the number is told
     stage.innerHTML = `${o.head || ''}${UI.bubble('r', `${UI.line('w-find')}<br><b class="many">${n0} ${n0 === 1 ? 'thing' : 'things'} to fix</b>`, 'hint')}<div class="row"><button class="btn ghost sm" data-show>${I('eye')} Show me</button></div><div class="fb"></div>`; L.ui('w-find');
     for (let k = 0; k < 4 && r.issues.length; k++) {
@@ -90,7 +90,7 @@ WR.window = async (o = {}) => {
   if (one) {   // a single word: is it right?
     const low = text.toLowerCase(), ok = TH.known(low) || !!wordOf(text) || !TH.text(text + '.').issues.some(i => i.kind === 'spell' || i.kind === 'apos'); F.noDesk();
     if (ok) { const d = wordOf(text); SFX.ok(); stage.innerHTML = `<div class="xray">${d ? UI.pic(d, 'xl') : ''}<p class="aw ok xl">${d ? UI.teams(d) : esc(text)}</p><p class="qs">${d ? esc(d.clue) : 'Yes, this word is right!'}</p><div class="row">${d ? `<button class="rb" data-hear aria-label="Hear the word">${I('sound')}</button>` : ''}<button class="btn" data-more>${I('key')} Write more</button></div></div>`; stage.onclick = e => { if (d && e.target.closest('[data-hear]')) UI.sayWord(d, stage, { force: true }); }; if (d) UI.sayWord(d, stage); else L.ui(UI.yes()); await L.tap('[data-more]', stage); SV.today().w++; return WR.window(o); }
-    const r = await WR.fix(F, text); stage.innerHTML = `<div class="xray"><p class="aw ok xl">${esc(r.text.replace(/[.]$/, ''))}</p><div class="row"><button class="btn" data-more>${I('key')} Write more</button></div></div>`; L.ui('fixed-1'); await L.tap('[data-more]', stage); return WR.window(o);
+    const r = await WR.fix(F, text, { word: true }); stage.innerHTML = `<div class="xray"><p class="aw ok xl">${esc(r.text.replace(/[.]$/, ''))}</p><div class="row"><button class="btn" data-more>${I('key')} Write more</button></div></div>`; L.ui('fixed-1'); await L.tap('[data-more]', stage); return WR.window(o);
   }
   const r = await WR.fix(F, text); await WR.done(F, r, { k: 'window', title: '', e: '⌨️', btn: 'Done' }); window.APP.back();
 };
@@ -100,7 +100,7 @@ WR.sent = async (o = {}) => {
   const n = o.n || [3, 4, 5][SV.d.set.len === undefined ? 1 : SV.d.set.len], words = SV.words(30, { test: w => w.s && w.sec && VO.find(w.sec.vs, w.s) || w.s && w.sec && !VO.idx }).filter(w => w.sec).slice(0, n), F = EX.frame({ free: o.free, r: '<span class="cnt2" id="cnt"></span>' }), { L, stage } = F; F.desk.classList.add('hide');
   await EX.scene(L, stage, { who: 's', id: 'w-sent', html: UI.line('w-sent'), show: `<div class="b-big sm">${ART.i('ear')}</div>`, btn: 'Start' });
   let ok = 0, good = 0, total = 0;
-  for (const [i, w] of words.entries()) { UI.prog(i / words.length); $('#cnt').textContent = `${i + 1} / ${words.length}`; const wr = F.write('text'); F.useDesk(); const r = await UI.askLine({ L, stage, writer: wr, text: w.s, who: w.sec.vs, word: { ask: x => { const q = F.write('word'); F.useDesk(); return q.ask(x); }, lock() { } } }); if (r.ok) ok++; good += r.good; total += r.total; await L.wait(250); }
+  for (const [i, w] of words.entries()) { UI.prog(i / words.length); $('#cnt').textContent = `${i + 1} / ${words.length}`; const wr = F.write('text'); F.useDesk(); const r = await UI.askLine({ L, stage, writer: wr, text: w.s, who: w.sec.vs, word: F.one }); if (r.ok) ok++; good += r.good; total += r.total; await L.wait(250); }
   UI.prog(1); F.noDesk(); SV.today().w++; SV.coins(5 + ok * 4); return { ok, n: words.length, good, total };
 };
 /* ---------- a story: listen, then write it line by line; it is kept in the notebook ---------- */
@@ -111,7 +111,7 @@ WR.story = async (o = {}) => {
   let run = 0; const play = async () => { const me = ++run, d = $$('.sdots i', stage); d.forEach(x => { x.className = ''; }); for (const [i, t] of st.s.entries()) { if (run !== me) return; d[i].className = 'on'; const r = await L.say(st.who, t); if (run !== me || r === 'stop') return; if (r === 'none') await L.wait(600); d[i].className = 'did'; await L.wait(260); } const b = $('[data-next]', stage); if (b) { b.disabled = false; b.classList.add('pulse'); } };
   stage.onclick = e => { if (e.target.closest('[data-play]')) play(); }; L.ui('w-story').then(() => L.wait(300)).then(() => { if (!run) play(); }); L.wait(12000).then(() => { const b = $('.story [data-next]', stage); if (b) b.disabled = false; });
   await L.tap('[data-next]', stage); run++; VO.stop(); let ok = 0, good = 0, total = 0; const page = [];
-  for (const [i, t] of st.s.entries()) { UI.prog(i / st.s.length); $('#cnt').textContent = `${i + 1} / ${st.s.length}`; const wr = F.write('text'); F.useDesk(); const r = await UI.askLine({ L, stage, writer: wr, text: t, who: st.who, head: page.length ? `<p class="sofar">${page.map(esc).join(' ')}</p>` : '', word: { ask: x => { const q = F.write('word'); F.useDesk(); return q.ask(x); }, lock() { } } }); page.push(t); if (r.ok) ok++; good += r.good; total += r.total; await L.wait(250); }
+  for (const [i, t] of st.s.entries()) { UI.prog(i / st.s.length); $('#cnt').textContent = `${i + 1} / ${st.s.length}`; const wr = F.write('text'); F.useDesk(); const r = await UI.askLine({ L, stage, writer: wr, text: t, who: st.who, head: page.length ? `<p class="sofar">${page.map(esc).join(' ')}</p>` : '', word: F.one }); page.push(t); if (r.ok) ok++; good += r.good; total += r.total; await L.wait(250); }
   UI.prog(1); F.noDesk(); SV.coins(10); await WR.done(F, { text: st.s.join(' '), found: total - good > 0.5 ? Math.round(total - good) : 0, note: [] }, { k: 'story', title: st.name, e: '📖' }); return { ok, n: st.s.length, good, total };
 };
 /* ---------- his own sentence with a word ---------- */

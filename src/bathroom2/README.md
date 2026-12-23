@@ -23,7 +23,7 @@
 1. إذا تغيّر مقاس: غيّره في `geom.py`، ثم `python geom.py geom.json` (يجب أن يقول «كل القطع تدخل بلا تصادم»)، ثم أعد الصور (أدناه).
 2. `python3 src/build.py bathroom2` يصنع `bathroom-2.html`.
 3. `node tools/bathroom-2-pdf.js` يصنع `bathroom-2/plan.pdf` (انظر إلى صفحاته الثلاث).
-4. `node tools/check-game.js bathroom-2.html`، و`node tools/bathroom-2-check.js <مجلد اللقطات>` (نصف دقيقة: خمسة مقاسات فاتحة وليلية، وسلاسل المقاسات تساوي طول الحمام وعرضه، وقائمة الشراء، والصورة الدائرية؛ وانظر إلى اللقطات)، ثم النشر مع كل صور `bathroom-2/` (ملف PDF على GitHub Pages فقط).
+4. `node tools/check-game.js bathroom-2.html`، و`node tools/bathroom-2-check.js <مجلد اللقطات>` (نصف دقيقة: خمسة مقاسات فاتحة وليلية، وسلاسل المقاسات تساوي طول الحمام وعرضه، وقائمة الشراء، والصورة الدائرية؛ والمشترك مع فحص الحمامين الآخرين في `tools/room-inspect.js`؛ وانظر إلى اللقطات)، ثم النشر مع كل صور `bathroom-2/` (ملف PDF على GitHub Pages فقط).
 
 ## الصور
 

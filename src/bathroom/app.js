@@ -1,11 +1,13 @@
 const $ = id => document.getElementById(id);
-let model = 'b', photo = true, shown = true;
+let model = 'c', photo = true, shown = true;
 
 const planPic = () => photo && `bathroom/plan-${model}.jpg`;
 function draw() {
   drawHero($('heroDims'), model, shown); drawPlan($('plan'), model, { photo: planPic() });
-  drawBack($('wallB')); drawWall($('wallR'), model, 'R'); if (model === 'b') drawWall($('wallL'), 'b', 'L');
-  drawMove($('way1'), 'door'); drawMove($('way2'), 'tilt'); drawMini($('now'), 'now'); drawMini($('then'), model);
+  drawBack($('wallB')); drawWall($('wallR'), model, 'R'); if (model !== 'a') drawWall($('wallL'), model, 'L');
+  drawMini($('now'), 'now'); drawMini($('then'), model);
+  if (model === 'c') { drawFront($('wallF')); drawChoice($('wayC'), false); drawChoice($('wayAlt'), true); drawMove($('way3'), 'door2'); drawMove($('way4'), 'tilt2'); }
+  else { drawMove($('way1'), 'door'); drawMove($('way2'), 'tilt'); }
 }
 function pick(m) {
   model = m; document.body.className = m;
@@ -13,7 +15,7 @@ function pick(m) {
   $('heroPic').src = `bathroom/hero-${m}.webp`; draw(); look(m);
 }
 for (const b of document.querySelectorAll('[data-pick]')) b.addEventListener('click', e => { pick(b.dataset.pick); try { history.replaceState(null, '', '#' + model); } catch {} if (b.tagName === 'A') { e.preventDefault(); $('model').scrollIntoView(); } });
-addEventListener('hashchange', () => { const m = location.hash.slice(1); if ((m === 'a' || m === 'b') && m !== model) pick(m); });
+addEventListener('hashchange', () => { const m = location.hash.slice(1); if (/^[abc]$/.test(m) && m !== model) pick(m); });
 let last = 0;
 new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== last) { last = w; draw(); } }).observe(document.documentElement);
 document.fonts && document.fonts.ready.then(draw);

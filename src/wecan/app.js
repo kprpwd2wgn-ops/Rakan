@@ -372,7 +372,7 @@ function step(d) {
   if (!P) return;
   const n = P.i + d;
   if (n >= P.scenes.length) return finish();
-  P.i = Math.max(0, n); show();
+  P.i = Math.max(0, n); window.scrollTo(0, 0); show();   // the last card may have been scrolled down to its answer
 }
 function score() { const el = document.getElementById('pscore'); if (el) el.textContent = '✔ ' + num(Object.keys(P.ans).filter(i => P.ans[i] && !P.scenes[i].re).length); }
 async function show() {

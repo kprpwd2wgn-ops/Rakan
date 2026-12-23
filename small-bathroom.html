@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمام بعرض متر</title>
+<meta name="claude:search" content="تصميم حمام جديد ضيق عرضه متر مع البلك وطوله 217.9&nbsp;سم: مروش تحت الشباك وحاجز شفاف وكرسي معلّق قصير بجانب المغسلة على جدار واحد. فيه مجسّم ومخطط بالمقاسات وارتفاعات الجدران ونقاط السباكة وصورة 360 من الداخل. Narrow bathroom design, 1 m wide with block wall, floor plan, plumbing points, wall-hung toilet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* أخت صفحة الحمام الأول (src/bathroom/page.html): الحمام أبيض يطفو على لون الماء، وخطوط القياس حمراء مثل خط جهاز القياس بالليزر */
+:root{--water:#B0DFE3;--ground:#FFFFFF;--pale:#EAF6F7;--ink:#0C3B42;--soft:#3F6167;--line:#C9DADC;--laser:#C4121D;--wall:#687073;--btn:#0C3B42;--btnink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}}
+:root[data-theme="dark"]{--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.75 Alexandria,'Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1{font-weight:700;font-size:clamp(34px,4.8vw,54px);line-height:1.2;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(23px,2.8vw,32px);line-height:1.35;text-wrap:balance}
+p,li{text-wrap:pretty}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+.num{color:var(--laser);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(36px,5.5vw,72px) max(16px,calc(50vw - 590px))}
+.soft{color:var(--soft);font-size:15px;line-height:1.7}
+button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--btn);color:var(--btnink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+[hidden]{display:none!important}
+.stack{display:grid;gap:14px;align-content:start}
+.start{justify-self:start}
+
+/* الواجهة: الحمام بمقاساته، ثم كما يُرى من الباب */
+.hero{background:var(--water);display:grid;gap:22px;padding-block:clamp(26px,3.6vw,52px) clamp(26px,3vw,44px)}
+.hero .say{display:grid;gap:10px;align-content:center}
+.hero .say p{font-size:clamp(16px,1.4vw,18px);max-width:36ch}
+.hero .cut{width:100%;max-width:330px;height:auto;justify-self:center}
+.shape{display:grid;gap:14px;justify-items:center}
+@media(min-width:600px) and (max-width:899px){.hero{grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:center}.hero .say{grid-column:1/-1}.hero .say p{max-width:none}.shape{order:1}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,30fr) minmax(0,26fr) minmax(0,44fr);gap:28px;align-items:center}.hero .say{gap:18px}.shape{order:1}}
+
+/* الرسوم */
+.seg{display:inline-flex;background:var(--pale);border-radius:24px;padding:3px}
+.seg button{background:none;color:var(--soft);min-height:44px;padding:0 20px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink)}
+.pale{background:var(--pale)}.pale .seg{background:var(--ground)}
+.draws{display:grid;gap:52px}
+.draws>*{display:grid;gap:14px;align-content:start}
+.draws svg:not(.over){width:100%;max-width:560px;justify-self:center}
+.model{position:relative;width:100%;max-width:560px;justify-self:center}
+.model img{width:100%;height:auto}
+.over{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(min-width:900px){.draws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+
+/* المتر: ما الذي يدخل فيه */
+.metre{display:grid;gap:26px}
+.metre svg{width:100%;max-width:560px;justify-self:center}
+.sets{display:grid;gap:14px;margin-top:8px;justify-items:start}
+.sets>div{display:grid;gap:6px}
+.sets .cap{font-weight:500;font-size:15px}
+.judge{font-weight:600;font-size:clamp(23px,2.8vw,32px);line-height:1.35}
+.out{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px;min-height:132px;align-content:start}
+@media(min-width:900px){.metre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}}
+
+/* الجدران */
+.walls{display:grid;grid-template-columns:1fr 1fr;gap:34px 10px;align-items:end;margin-top:6px}
+.walls figure:first-child{grid-column:1/-1;width:100%;max-width:570px;justify-self:center}.walls svg{width:100%}
+.walls figcaption{font-weight:600;font-size:18px;padding-bottom:6px}
+@media(min-width:900px){.walls{grid-template-columns:570fr 244fr 244fr;gap:0 52px}.walls figure:first-child{grid-column:auto}}
+
+/* الجداول */
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th{text-align:start;font-weight:600}
+thead th{font-size:14px;font-weight:500;color:var(--soft);padding:0 0 10px;padding-inline-end:10px;vertical-align:bottom}
+td,tbody th{border-top:1px solid var(--line);padding:11px 0;padding-inline-end:10px;vertical-align:baseline}
+tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+td .soft,th .soft{display:block;font-weight:400;font-size:14px}
+.pts td{font-variant-numeric:tabular-nums;white-space:nowrap}.pts thead th:nth-child(n+2){width:7.4em}
+.pts th i{font-style:normal;display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#C4121D;color:#fff;font-size:13px;margin-inline-end:8px}
+.points{display:grid;gap:26px;margin-top:22px}
+.points svg{width:100%;max-width:330px;justify-self:center}
+@media(min-width:900px){.points{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:60px;align-items:start}}
+@media(max-width:480px){table{font-size:15px}.pts thead th:nth-child(n+2){width:4.6em}.walls figcaption{font-size:16px}td,tbody th,thead th{padding-inline-end:8px}}
+
+/* داخل الحمام */
+.in{background:#07262B;color:#E4F4F5;--btn:#B0DFE3;--btnink:#07262B}
+.in .soft{color:#A5CACE}
+.view{position:relative;margin-top:20px;border-radius:14px;overflow:hidden;background:#DDE3E4;height:min(74vh,600px);touch-action:pan-y;cursor:grab}
+.view canvas{width:100%;height:100%}
+.view .wait{position:absolute;inset:0;background:#DDE3E4E0;display:grid;place-items:center;color:#0C3B42;font-weight:500;padding:20px;text-align:center}
+.view .big{position:absolute;inset-inline-end:12px;bottom:12px}
+.view.full{position:fixed;inset:0;height:100%;margin:0;border-radius:0;z-index:20;touch-action:none}
+.spots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spots button{background:none;color:#E4F4F5;box-shadow:inset 0 0 0 1.5px #3E767E;padding:0 16px}
+
+/* قبل البناء، والملف */
+.check{list-style:none;display:grid;gap:22px;margin-top:20px}
+.check b{display:block;font-size:18px;line-height:1.5;font-weight:600}
+.check li{max-width:62ch}
+.end{display:grid;gap:16px;justify-items:start}
+@media(min-width:900px){.check{grid-template-columns:1fr 1fr;gap:32px 60px}}
+
+/* ألوان الرسوم */
+/* ألوان الرسوم: مشتركة بين الصفحة وملف الطباعة */
+svg text{font-family:Alexandria,'Segoe UI',Tahoma,sans-serif;font-size:13px;font-weight:500;fill:var(--ink)}
+svg .s{font-size:12px}svg .i{fill:#0C3B42}svg .big{font-size:18px;font-weight:600;fill:#0C3B42}
+svg .n{fill:var(--laser);font-weight:600;font-variant-numeric:tabular-nums}svg .n.ink{fill:#0C3B42}
+svg .w{fill:#fff;font-size:12.5px}
+svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
+.dim line,.lev line{stroke:var(--laser);stroke-width:1.5}.dim circle,.lev circle{fill:var(--laser)}
+.lev line{stroke-dasharray:2 3;stroke-width:1.2}
+.tag{fill:var(--tag,var(--ground))}.pale{--tag:var(--pale)}
+.wall{fill:var(--wall)}.gap{fill:var(--tag,var(--ground))}
+.shut{fill:#34525B}
+.swing{fill:none;stroke:var(--soft);stroke-dasharray:4 4;stroke-width:1.2}.leaf{fill:var(--soft)}
+.leaf3 path{fill:#8B9598}.leaf3 .up path{fill:#DCE3E4}
+.floor{fill:#F2F5F5}.tile{fill:#F4F7F7}.grout{fill:none;stroke:#D3DCDD;stroke-width:1}
+.porc{fill:#fff;stroke:#8FA3A6;stroke-width:1.1}.porc .in{fill:#F6F9F9;stroke:#B9C7C9}
+.slab{fill:#E3EAEB;stroke:#8FA3A6;stroke-width:1.1}.water{fill:#B5E1E5;stroke:#7FBCC2;stroke-width:1}
+.glass2{fill:#D6ECF8;stroke:#8FA3A6;stroke-width:1}.pane{stroke:none}
+.mir{fill:#D5E9EB;stroke:#8FA3A6}.chr{fill:#A9B6B8;stroke:#7C8B8D}.tap{fill:none;stroke:#7C8B8D;stroke-width:3;stroke-linecap:round}
+.mini .tap{display:none}
+.hose{fill:none;stroke:#7C8B8D;stroke-width:1.6}.slat{fill:none;stroke:#A9B6B8;stroke-width:1.3}.ground{fill:none;stroke:#687073;stroke-width:3}
+.glass{fill:none;stroke:#5FA7AF;stroke-width:2}.axis{fill:none;stroke:var(--laser);stroke-dasharray:7 3 1.5 3;stroke-width:1}
+.dev{fill:none;stroke:var(--laser);stroke-width:1.6;stroke-dasharray:5 3}
+.ghost{fill:none;stroke:#0C3B42;stroke-width:1.2;stroke-dasharray:4 3}
+.mv path{fill:none;stroke:var(--laser);stroke-width:2.4}.mv .hd{fill:var(--laser);stroke:none}.mv circle{fill:var(--laser)}
+.lab line{stroke:var(--ink);stroke-width:1.3}.lab circle{fill:var(--ink)}.lab rect{fill:var(--btn)}.lab text{fill:var(--btnink)}
+
+/* زيادة على src/bathroom/svg.css: البلك واللياسة والمروش والشخص الجالس ونقاط السباك */
+.glass{stroke-width:3.2}.glass.thin{stroke-width:1.6;opacity:.7}
+.blk{fill:#B9BDB8;stroke:#8B908C;stroke-width:.8}.cell{fill:#737975}.joint{fill:none;stroke:#8B908C;stroke-width:1.2}
+.fin{fill:#D5DCDD}.frm{fill:#9AA7A9}.panel{fill:#F8FAFA;stroke:#B3BFC1;stroke-width:1}.slabc{fill:#8F9796}
+.wetl{fill:none;stroke:#98CDD3;stroke-width:.8}.wetw{fill:#DDF0F2}
+.head{fill:#FFFFFF90;stroke:#7C8B8D;stroke-width:1.2}.pipe{fill:none;stroke:#7C8B8D;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.niche{fill:#FFFFFF30;stroke:#fff;stroke-width:1.3;stroke-dasharray:4 3}
+.lev path{fill:none;stroke:var(--laser);stroke-dasharray:2 3;stroke-width:1.2}
+svg g.man path{fill:none;stroke:#79BFC7;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}.man circle{fill:#79BFC7}
+svg g.man.hit path{stroke:#E58A8D}.man.hit circle{fill:#E58A8D}
+.pt circle{fill:#C4121D;stroke:#fff;stroke-width:1.5}.pt path{fill:none;stroke:#C4121D;stroke-width:1.6}svg .pn{fill:#fff;font-size:12.5px;font-weight:600}
+.porc.hit{stroke:#C4121D}.porc.hit :is(path,rect){fill:#F8D9DA}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="say">
+    <h1>حمام بعرض متر</h1>
+    <p>كما في الرسمة: المروش تحت الشباك، ثم الحاجز الشفاف، ثم الكرسي بجانب المغسلة. كلها على جدار واحد.</p>
+    <p>بعد البلك والتلييس والبلاط يبقى من الداخل 85&nbsp;في&nbsp;212.9&nbsp;سم.</p>
+  </div>
+  <div class="shape">
+    <figure class="model">
+      <img src="small-bathroom/hero.webp" width="1360" height="1387" alt="الحمام من فوق بزاوية وجدار البلك مرفوع: المغسلة والكرسي والحاجز والمروش في صف واحد على الجدار الأيسر">
+      <svg id="heroDims" class="over" role="img" aria-label="العرض&nbsp;100&nbsp;سم مع البلك و85 صافيًا، والطول&nbsp;217.9. أمام الكرسي 37&nbsp;سم، وأمام المغسلة 63، وطول المروش 80"></svg>
+    </figure>
+    <button id="nums" type="button">إخفاء المقاسات</button>
+  </div>
+  <img class="cut" src="small-bathroom/door.webp" width="900" height="1068" alt="الحمام من جهة الباب: المغسلة والمرآة على اليسار، ثم الكرسي المعلّق، ثم الحاجز الشفاف والمروش تحت الشباك">
+</header>
+
+<main>
+<section class="band draws">
+  <div>
+    <h2>المخطط من فوق</h2>
+    <p>كل الأرقام بالسنتيمتر.</p>
+    <div class="seg start" role="group" aria-label="شكل المخطط"><button type="button" id="asPhoto" aria-pressed="true">صورة</button><button type="button" id="asLines" aria-pressed="false">خطوط</button></div>
+    <svg id="plan" role="img" aria-label="مخطط الحمام من فوق، من الشباك إلى الباب: المروش 85 في 80، ثم الزجاج وعرضه 35، ثم الكرسي 36 في 48، ثم المغسلة 40 في 22، والباب 70"></svg>
+    <p class="soft">من مركز الكرسي إلى الزجاج 38.2&nbsp;سم، وإلى المغسلة 38.5. أقل المطلوب في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> 38.1.</p>
+  </div>
+  <div>
+    <h2>مقاسات القطع</h2>
+    <table>
+      <thead><tr><th scope="col">القطعة</th><th scope="col">المقاس (سم)</th></tr></thead>
+      <!--SIZES--><tbody>
+        <tr><th scope="row">المروش</th><td>85 في 80، وأرضيته أنزل 2&nbsp;سم</td></tr>
+        <tr><th scope="row">الحاجز</th><td>زجاج ثابت سماكته 8 ملم، عرض&nbsp;35، ارتفاع&nbsp;200. والمدخل بجانبه 50</td></tr>
+        <tr><th scope="row">الكرسي</th><td>معلّق، عرض&nbsp;36، بروز 48<span class="soft">أكبر ما يدخل: عرض&nbsp;38، بروز 50</span></td></tr>
+        <tr><th scope="row">المغسلة</th><td>عرض&nbsp;40، عمق&nbsp;22<span class="soft">أكبر ما يدخل: عرض&nbsp;45، عمق&nbsp;25</span></td></tr>
+        <tr><th scope="row">المرآة</th><td>عرض&nbsp;40، ارتفاع&nbsp;80</td></tr>
+        <tr><th scope="row">الباب</th><td>درفة عرض&nbsp;70، ارتفاع&nbsp;205<span class="soft">فتحته في الجدار 80 في 210</span></td></tr>
+        <tr><th scope="row">الشباك</th><td>50 في 50، وحافته السفلى على ارتفاع&nbsp;175</td></tr>
+      </tbody><!--SIZES-->
+    </table>
+    <p class="soft"><!--NOTE-->من الرسمة: العرض&nbsp;100 مع البلك، والطول&nbsp;217.9 بدونه. والباقي مقترح يُراجع في الموقع: جدار بلك واحد على اليمين سماكته 10، والتلييس مع البلاط 2.5 لكل وجه، ومقاسات الباب والشباك.<!--NOTE--></p>
+  </div>
+</section>
+
+<section class="band pale metre">
+  <div class="stack">
+    <h2>الكرسي معلّق وقصير</h2>
+    <p>الكرسي العادي طوله 60&nbsp;سم، فيبقى أمامه 25 وتكاد الركبتان تلمسان الجدار. المعلّق القصير يبرز 48&nbsp;سم فقط، فيبقى أمامه <span class="num">37&nbsp;سم</span>. وصندوق مائه مخفي داخل الجدار.</p>
+    <p>هذه المسافة تكفي للجلوس، لكنها ضيقة: كود السباكة الدولي يطلب 53.3&nbsp;سم. للوصول إليها يلزم عرض&nbsp;117&nbsp;سم مع البلك.</p>
+    <div class="sets">
+      <div><span class="cap">الكرسي</span><div class="seg" role="group" aria-label="نوع الكرسي"><button type="button" data-set="std:false">معلّق قصير</button><button type="button" data-set="std:true">عادي</button></div></div>
+      <div><span class="cap">سماكة البلك (سم)</span><div class="seg" role="group" aria-label="سماكة البلك بالسنتيمتر"><button type="button" data-set="block:10">10</button><button type="button" data-set="block:15">15</button><button type="button" data-set="block:20">20</button></div></div>
+      <div><span class="cap">جدران البلك داخل المتر</span><div class="seg" role="group" aria-label="كم جدار بلك داخل المتر"><button type="button" data-set="sides:1">جدار واحد</button><button type="button" data-set="sides:2">جداران</button></div></div>
+    </div>
+    <div class="out" aria-live="polite"><p id="judge" class="judge"></p><p id="why"></p></div>
+  </div>
+  <svg id="meter" role="img" aria-label="مقطع بعرض متر عند الكرسي: شخص جالس، وأمامه المسافة الباقية حتى جدار البلك"></svg>
+</section>
+
+<section class="band stack">
+  <h2>ارتفاعات الجدران</h2>
+  <p>على الجانبين الارتفاع عن البلاط، وفي الأسفل المسافات بين مراكز القطع. الإطار الأحمر المتقطع مكان صندوق ماء الكرسي داخل الجدار.</p>
+  <div class="walls">
+    <figure><figcaption>الجدار الأيسر</figcaption><svg id="wallL" role="img" aria-label="الجدار الأيسر: حافة المغسلة على 85&nbsp;سم، والمرآة من 108&nbsp;سم، والشطاف على 65، ومقعد الكرسي على 42، وزر الدفع على 100، وخلاط المروش على 110، والدش على 205"></svg></figure>
+    <figure><figcaption>جدار الشباك</figcaption><svg id="wallN" role="img" aria-label="جدار الشباك: شباك 50 في 50&nbsp;سم، وحافته السفلى على 175&nbsp;سم"></svg></figure>
+    <figure><figcaption>جدار الباب</figcaption><svg id="wallD" role="img" aria-label="جدار الباب: فتحة عرضها 80 وارتفاعها&nbsp;210&nbsp;سم، ودرفة عرضها 70"></svg></figure>
+  </div>
+</section>
+
+<section class="band pale">
+  <h2>نقاط السباكة</h2>
+  <p>المسافات من وجه البلاط. من وجه البلك قبل التلييس يُضاف 2.5&nbsp;سم.</p>
+  <div class="points">
+    <svg id="pts" role="img" aria-label="المخطط وعليه أرقام نقاط السباكة الثماني، وتفاصيلها في الجدول"></svg>
+    <table class="pts">
+      <thead><tr><th scope="col">النقطة</th><th scope="col">عن الشباك</th><th scope="col">عن الأيسر</th><th scope="col">الارتفاع</th></tr></thead>
+      <tbody>
+<tr><th scope="row"><i>1</i>خلاط المروش<span class="soft">حار وبارد، بينهما 15</span></th><td>40</td><td>0</td><td>110</td></tr>
+<tr><th scope="row"><i>2</i>صفاية المروش<span class="soft">طولها 60</span></th><td>8</td><td>42.5</td><td>الأرض</td></tr>
+<tr><th scope="row"><i>3</i>صرف الكرسي<span class="soft">ماسورة 11 داخل الجدار</span></th><td>119</td><td>0</td><td>23</td></tr>
+<tr><th scope="row"><i>4</i>صندوق ماء الكرسي<span class="soft">زر الدفع؛ التجويف 50 × 115، وعمقه 12</span></th><td>119</td><td>0</td><td>100</td></tr>
+<tr><th scope="row"><i>5</i>الشطاف<span class="soft">بارد، ومقبضه على 65</span></th><td>150</td><td>0</td><td>28</td></tr>
+<tr><th scope="row"><i>6</i>الصفاية الثانية<span class="soft">لباقي الأرضية</span></th><td>150</td><td>60</td><td>الأرض</td></tr>
+<tr><th scope="row"><i>7</i>ماء المغسلة<span class="soft">حار وبارد، بينهما 15</span></th><td>177.5</td><td>0</td><td>60</td></tr>
+<tr><th scope="row"><i>8</i>صرف المغسلة</th><td>177.5</td><td>0</td><td>52</td></tr>
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band in">
+  <h2>من داخل الحمام</h2>
+  <p class="soft">السحب يمينًا ويسارًا يدير الصورة.</p>
+  <div class="view" id="view"><canvas id="pano" tabindex="0" role="img" aria-label="صورة دائرية من داخل الحمام، تُدار بالسحب أو بأسهم لوحة المفاتيح"></canvas><div class="wait" id="wait">تُفتح الصورة…</div><button class="big" id="big" type="button" hidden>تكبير</button></div>
+  <div class="spots" id="spots" hidden></div>
+</section>
+
+<section class="band pale">
+  <h2>قبل البناء</h2>
+  <ul class="check"><!--CHECK-->
+    <li><b>صرف الكرسي أولًا</b>ماسورته 11&nbsp;سم وتحتاج ميلًا حتى أقرب صرف رئيسي. يحدد السباك مكانه قبل بناء الجدار، والأقرب أسهل وأرخص.</li>
+    <li><b>تجويف في الجدار الأيسر</b>عرضه 50&nbsp;سم، وارتفاعه&nbsp;115، وعمقه 12، لصندوق ماء الكرسي. وللجدار الرفيع صندوق عمقه 8&nbsp;سم. بلا تجويف يبقى أمام الكرسي أقل من 30&nbsp;سم.</li>
+    <li><b>وزن الجدار</b>جدار البلك الطويل يزن أكثر من طن. إذا كان الحمام في دور علوي، يؤكد مهندس أن الأرضية تتحمله.</li>
+    <li><b>العزل قبل البلاط</b>تُعزل الأرضية كلها، وجدران المروش حتى 200&nbsp;سم. ثم تُغمر الأرضية بالماء <a href="https://store.astm.org/standards/d5957" target="_blank" rel="noopener">24 ساعة على الأقل</a> للتأكد أنه لا يتسرب.</li>
+    <li><b>ميل الأرضية</b>أرضية المروش تميل إلى صفايتها، وباقي الأرضية يميل إلى الصفاية الثانية. وعند الباب عتبة تمنع خروج الماء.</li>
+    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>إذا فُتح للداخل ضرب المغسلة.</li>
+    <li><b>القبلة</b>وجه الجالس يكون إلى جدار البلك الجديد. تُعرف جهة القبلة قبل تثبيت مكان الكرسي.</li>
+    <li><b>الشباك</b>زجاجه مصنفر، ويُفتح لإخراج البخار. وهو فوق المروش، فإطاره ألمنيوم أو بلاستيك لا يتأثر بالماء.</li>
+    <li><b>الكهرباء</b>لا مقابس داخل الحمام. الإضاءة والمرآة المضيئة من نوع يتحمّل رذاذ الماء (IP44)، على قاطع حماية من التسرب (30 ملي أمبير).</li>
+    <li><b>رخصة البناء</b>إذا كان العمل برخصة، يُسأل المكتب الهندسي عن المسافة أمام الكرسي لأنها أقل من الكود.</li>
+  <!--CHECK--></ul>
+</section>
+
+<section class="band end">
+  <h2>للمقاول والسباك</h2>
+  <p>المخطط بمقياس 1:15، وارتفاعات الجدران، ونقاط السباكة، في ملف للطباعة على ورق A4.</p>
+  <a class="go" href="https://kprpwd2wgn-ops.github.io/Rakan/small-bathroom/plan.pdf" target="_blank" rel="noopener">ملف الطباعة (PDF)</a>
+</section>
+</main>
+
+<script>
+{
+const G = {"OUT_W":100.0,"IN_L":217.9,"BLOCK":10.0,"FIN":2.5,"W":85.0,"L":212.9,"H":250.0,"shower":{"l":80.0,"drop":2.0,"set_y":40.0,"mixer":110.0,"head":205.0,"head_x":42.0,"drain_w":60.0,"drain_d":7.0,"drain_y":6.0},"glass":{"w":35.0,"t":0.8,"h":200.0},"gy":80.0,"open":50.0,"hung":{"w":36.0,"d":48.0,"seat":42.0,"lid":44.4,"low":9.0,"plate":100.0,"outlet":23.0,"niche_w":50.0,"niche_h":115.0,"niche_d":12.0},"wc":{"w":36.0,"d":60.0,"seat":42.0,"tank":80.0,"tank_d":16.5,"valve":20.0,"setout":25.0},"basin":{"w":40.0,"d":22.0,"h":13.0,"rim":85.0,"water":60.0,"waste":52.0},"mirror":{"w":40.0,"h":80.0,"bottom":108.0},"window":{"w":50.0,"h":50.0,"z":175.0,"x":42.5},"door":{"w":70.0,"h":205.0,"frame":5.0},"shat":{"h":65.0,"valve":28.0},"min":{"side":38.1,"front":53.3},"drain":{"a":[60.0,150.0],"b":[11.0,151.0],"w":10.0},"eye":{"a":[52.0,172.0,150.0],"b":[50.0,128.0,150.0]},"models":{"a":{"wc":{"face":"E","c":119.0,"y0":101.0,"y1":137.0},"basin":{"y0":157.5,"y1":197.5,"c":177.5},"door":{"wall":"S","p0":10.0,"p1":80.0},"shat":{"wall":"L","p":147.0},"paper":{"wall":"L","p":91.0},"use":{"front":37.0,"side":38.2,"knee":18.0,"sink":63.0,"elbow":35.400000000000006,"entry":58.0}},"b":{"wc":{"face":"N","c":42.5,"y0":152.9,"y1":212.9},"basin":{"y0":99.0,"y1":139.0,"c":119.0},"door":{"wall":"R","p0":92.0,"p1":162.0},"shat":{"wall":"S","p":69.5},"paper":{"wall":"L","p":163.0},"use":{"front":72.10000000000001,"side":42.5,"sink":63.0,"elbow":38.2,"entry":60.900000000000006}}},"points":[{"n":"خلاط المروش","x":0.0,"y":40.0,"z":110.0,"t":"حار وبارد، بينهما 15"},{"n":"صفاية المروش","x":42.5,"y":8.0,"z":null,"t":"طولها 60"},{"n":"صرف الكرسي","x":0.0,"y":119.0,"z":23.0,"t":"ماسورة 11 داخل الجدار"},{"n":"صندوق ماء الكرسي","x":0.0,"y":119.0,"z":100.0,"t":"زر الدفع؛ التجويف 50 × 115، وعمقه 12"},{"n":"الشطاف","x":0.0,"y":150.0,"z":28.0,"t":"بارد، ومقبضه على 65"},{"n":"الصفاية الثانية","x":60.0,"y":150.0,"z":null,"t":"لباقي الأرضية"},{"n":"ماء المغسلة","x":0.0,"y":177.5,"z":60.0,"t":"حار وبارد، بينهما 15"},{"n":"صرف المغسلة","x":0.0,"y":177.5,"z":52.0,"t":""}],"fits":{"wc":[38.0,50.0],"basin":[45.0,25.0]},"choices":[{"block":10.0,"sides":1,"w":85.0,"front":37.0,"knee":18.0,"leaf":70.0,"need":100.0,"ok":"good"},{"block":15.0,"sides":1,"w":80.0,"front":32.0,"knee":13.0,"leaf":65.0,"need":105.0,"ok":"tight"},{"block":20.0,"sides":1,"w":75.0,"front":27.0,"knee":8.0,"leaf":60.0,"need":110.0,"ok":"edge"},{"block":10.0,"sides":2,"w":75.0,"front":27.0,"knee":8.0,"leaf":60.0,"need":110.0,"ok":"edge"},{"block":15.0,"sides":2,"w":65.0,"front":17.0,"knee":-2.0,"leaf":50.0,"need":120.0,"ok":"no"},{"block":20.0,"sides":2,"w":55.0,"front":7.0,"knee":-12.0,"leaf":40.0,"need":130.0,"ok":"no"}],"needs":116.3,"std":{"front":25.0,"knee":2.5},"knee":67.0,"side_glass":38.2,"side_sink":38.5,"needs_up":117,"hole":[80.0,210.0]}, A = {"W0":[0.7804,0.0193],"W1":[0.9864,0.1156],"L0":[0.6843,0.0134],"L1":[0.1063,0.1602],"N0":[0.233,0.7815],"N1":[0.3523,0.9211],"S0":[0.8186,0.6934],"S1":[0.6497,0.7705],"F0":[0.5126,0.7635],"F1":[0.5711,0.8203],"P0":[0.337,0.7837],"P1":[0.43,0.8853],"glass":[0.5532,0.3053],"shat":[0.3796,0.5851],"plate":[0.4381,0.4808],"leaf0t":[0.2008,0.8049],"leaf1t":[0.206,0.8112],"leaf2t":[0.0184,0.8896],"leaf3t":[0.0136,0.8827],"leaf0b":[0.2046,0.8356],"leaf1b":[0.2097,0.842],"leaf2b":[0.0246,0.9207],"leaf3b":[0.0199,0.9138],"arc00":[0.3007,0.954],"arc01":[0.2756,0.9641],"arc02":[0.249,0.972],"arc03":[0.2214,0.9773],"arc04":[0.1933,0.9801],"arc05":[0.1654,0.9802],"arc06":[0.1383,0.9776],"arc07":[0.1125,0.9724],"arc08":[0.0886,0.9647],"arc09":[0.067,0.9548],"arc10":[0.0481,0.9428],"arc11":[0.0324,0.929],"arc12":[0.0199,0.9138]};
+// رسوم الحمام الجديد من المقاسات (G من geom.py): تستعملها الصفحة وملف الطباعة. الوحدة سنتيمتر، والنص بحجم ثابت بالبكسل.
+// المرسوم كله رسمة الأم (النموذج a: الكرسي على الجدار الأيسر بجانب المغسلة). النموذج b في geom.py فكرة ثانية لم تطلبها، فليست في الصفحة.
+const n1 = v => String(Math.round(v * 10) / 10);
+const W = G.W, L = G.L, F = G.FIN, T = G.BLOCK + G.FIN, TL = 20 + F, GY = G.gy, GL = G.glass, SH = G.shower, HU = G.hung, BA = G.basin, MI = G.mirror, WI = G.window, DO = G.door, M = G.models.a;
+const loop = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+
+function txt(x, y, s, o = {}) {        // نص عربي داخل SVG: يُكتب من اليمين، ويُدار إذا لزم
+  const r = o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : '';
+  return `<text x="${x}" y="${y}" dy="${o.dy ?? '.36em'}" text-anchor="${o.at || 'middle'}" direction="${/[؀-ۿ]/.test(s) ? 'rtl' : 'ltr'}" class="${o.c || 't'}"${r}>${s}</text>`;
+}
+// خط قياس: طرفاه نقطتان مثل نقطة جهاز القياس بالليزر، والرقم على بطاقة في وسطه (أو في المكان o.x وo.y)
+function dim(x1, y1, x2, y2, s, o = {}) {
+  const v = Math.abs(x2 - x1) < Math.abs(y2 - y1), fs = 13, w = s.length * fs * .6 + 8, h = fs + 5;
+  const mx = o.x ?? (x1 + x2) / 2, my = o.y ?? (y1 + y2) / 2, rot = v && w > 20 && !o.flat, [bw, bh] = rot ? [h, w] : [w, h];
+  return `<g class="dim"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="2.4"/><circle cx="${x2}" cy="${y2}" r="2.4"/><rect x="${mx - bw / 2}" y="${my - bh / 2}" width="${bw}" height="${bh}" rx="3" class="tag"/>${txt(mx, my, s, { rot: rot ? -90 : 0, c: 'n' })}</g>`;
+}
+// سلسلة قياسات متتالية: pts = [[المكان على الرسم، المقاس]…]؛ الرقم الأعرض من مسافته يخرج بجانب الخط (side: إزاحته)
+const chain = (pts, at, horiz, side = 16) => pts.slice(1).map((p, i) => {
+  const a = pts[i][0], b = p[0], s = n1(p[1] - pts[i][1]), tight = Math.abs(b - a) < s.length * 7.8 + 14;
+  return horiz ? dim(a, at, b, at, s, tight ? { y: at + side } : {}) : dim(at, a, at, b, s, tight ? { x: at + side, flat: 1 } : {});
+}).join('');
+const size = (svg, w, h, o) => { svg.setAttribute('viewBox', `0 0 ${w} ${h}`); if (o.scale) { svg.setAttribute('width', w); svg.setAttribute('height', h); } };
+const R = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ''}${c ? ` class="${c}"` : ''}/>`;
+
+// ---------------------------------------------------------------- القطع من فوق (بالسنتيمتر داخل <g scale>)
+const wcTop = `<g class="porc"><path d="M0 ${M.wc.y0}H22A26 18 0 0 1 22 ${M.wc.y1}H0Z"/><path d="M4.2 ${M.wc.y0 + 3.4}H22A22.6 14.6 0 0 1 22 ${M.wc.y1 - 3.4}H4.2Z" class="in"/></g>`;
+const basinTop = `<g class="porc">${R(0, M.basin.y0, BA.d, BA.w, '', 4.5)}${R(7.7, M.basin.y0 + 2, BA.d - 9.5, BA.w - 4, 'in', 4)}</g><path d="M4 ${M.basin.c}h8.5" class="tap"/>`;
+const showerTop = R(0, 0, W, GY, 'water') + `<path d="${loop(8, i => `M${i * 10 + 10} 0V${GY}`)}${loop(7, i => `M0 ${i * 10 + 10}H${W}`)}" class="wetl"/>` + R(W / 2 - SH.drain_w / 2, SH.drain_y - 1.5, SH.drain_w, SH.drain_d, 'chr', 1)
+  + `<circle cx="${SH.head_x}" cy="${SH.set_y}" r="12" class="head"/><path d="M6.5 ${SH.set_y}H${SH.head_x - 12}" class="pipe"/>${R(4.4, SH.set_y - 13.5, 4.2, 27, 'chr', 1.6)}<path d="M0 ${GY + .4}H${GL.w}" class="glass"/>`;
+const drainTop = R(G.drain.a[0] - 5, G.drain.a[1] - 5, 10, 10, 'chr', 1);
+const shatTop = `<path d="M0 ${M.shat.p}h7" class="pipe"/><circle cx="7" cy="${M.shat.p}" r="2" class="chr"/>`;
+const niche = `<rect x="${-F - HU.niche_d}" y="${M.wc.c - HU.niche_w / 2}" width="${HU.niche_d}" height="${HU.niche_w}" class="niche"/>`;
+const floor = R(0, 0, W, L, 'floor') + `<path d="${loop(4, i => `M0 ${GY + 30 * i + 30}H${W}`)}${loop(2, i => `M${30 * i + 30} ${GY}V${L}`)}" class="grout"/>`;
+// جدار بلك من فوق: كل بلكة 40 سم وفيها ثلاث فتحات
+const blocks = (x, y0, y1, w) => { let s = ''; for (let y = y0; y < y1 - 2; y += 40) { const h = Math.min(39, y1 - y), n = Math.max(1, Math.round(h / 13)), c = h / n; s += R(x, y, w, h, 'blk') + loop(n, i => R(x + 2, y + i * c + 1.6, w - 4, c - 3.2, 'cell')); } return s; };
+// الجدران والشباك وفتحة الباب ودرفته المفتوحة للخارج
+function shell(swing = true) {
+  const e = DO.frame, d = DO.w, p = M.door.p0, q = M.door.p1;
+  return `<path d="M${-TL} ${-T}H${W + F}V${L + T}H${-TL}ZM${-F} ${-F}V${L + F}H${W + F}V${-F}Z" fill-rule="evenodd" class="wall"/>` + blocks(W + F, -T, L + T, G.BLOCK)
+    + `<path d="M${-F} ${-F}H${W + F}V${L + F}H${-F}ZM0 0V${L}H${W}V0Z" fill-rule="evenodd" class="fin"/>` + R(WI.x - WI.w / 2, -T - .3, WI.w, T + .6, 'glass2')
+    + R(p - e, L - .3, d + 2 * e, T + .9, 'gap') + R(p - e, L, e, T, 'frm') + R(q, L, e, T, 'frm') + (swing ? `<path d="M${p} ${L + T + d}A${d} ${d} 0 0 0 ${q} ${L + T}" class="swing"/>` + R(p, L + T, 3.6, d, 'leaf') : '');
+}
+
+// ---------------------------------------------------------------- المخطط من فوق
+function drawPlan(svg, o = {}) {
+  if (!o.scale && svg.clientWidth < 40) return;
+  const cw = svg.clientWidth, mL = 58, mR = 30, mT = 50, wide = TL + W + T, k = o.scale || Math.min((cw - mL - mR) / wide, 2.35), w = o.scale ? mL + mR + wide * k : cw, x0 = (w - mL - mR - wide * k) / 2;
+  const X = x => x0 + mL + (x + TL) * k, Y = y => mT + (y + T) * k, h = Y(L + T + DO.w) + 8, d = M.door, b = M.basin, q = M.wc; size(svg, w, h, o);
+  const side = (y, s) => txt(X(-F - (y === q.c ? HU.niche_d / 2 : 10)), Y(y), s, { rot: -90, c: 'w' }), stops = [0, GY, q.y0, q.y1, b.y0, b.y1, L];
+  svg.innerHTML = `<g transform="translate(${X(0)} ${Y(0)}) scale(${k})">${shell()}${o.photo ? `<image href="${o.photo}" width="${W}" height="${L}" preserveAspectRatio="none"/>` : floor + showerTop + drainTop + wcTop + basinTop + shatTop}${niche}</g>`
+    + side(SH.set_y, 'خلاط') + side(q.c, 'صندوق الماء') + side(b.c, 'مغسلة') + txt(X(WI.x), Y(-F - G.BLOCK / 2), 'شباك', { c: 's i' }) + txt(X(W / 2 + 8), Y(GY - 25), 'مروش', { c: 'big' }) + txt(X(24), Y(q.c), 'كرسي', { c: 't i' })
+    + txt(X(d.p0 + DO.w / 2), Y(L + T / 2), 'الباب ' + n1(DO.w)) + txt(X(d.p0 + 26), Y(L + T + 20), 'يفتح', { c: 's' }) + txt(X(d.p0 + 26), Y(L + T + 20) + 15, 'للخارج', { c: 's' }) + txt(X(W + T) + 14, Y(GY + 45), 'جدار البلك الجديد', { rot: -90, c: 's' })
+    // العرض مع البلك ثم الصافي، والطول بدون البلك ثم مكان كل قطعة
+    + dim(X(-F), 14, X(W + T), 14, n1(G.OUT_W)) + dim(X(0), 37, X(W), 37, n1(W)) + dim(X(W + F), 37, X(W + T), 37, n1(G.BLOCK), { x: X(W + T) + 15 })
+    + dim(x0 + 10, Y(-F), x0 + 10, Y(L + F), n1(G.IN_L)) + chain(stops.map(y => [Y(y), y]), x0 + 34, false, 14)
+    + chain([0, GL.w, W].map(x => [X(x), x]), Y(GY - 8), true) + dim(X(HU.d), Y(q.c), X(W), Y(q.c), n1(M.use.front)) + dim(X(BA.d), Y(b.c), X(W), Y(b.c), n1(M.use.sink));
+}
+
+// ---------------------------------------------------------------- الجدران كما يراها من في الداخل. wall: L الأيسر · N جدار الشباك · D جدار الباب
+function drawWall(svg, wall, o = {}) {
+  if (!o.scale && svg.clientWidth < 40) return;
+  const long = wall === 'L', len = long ? L : W, top = 240, e = DO.frame, mS = 40, mE = long ? mS : 8, mT = 8, mB = 46, cw = svg.clientWidth, k = o.scale || Math.min((cw - mS - mE) / len, 2.3), w = o.scale ? mS + mE + len * k : cw, x0 = mS + (w - mS - mE - len * k) / 2;
+  const X = u => x0 + u * k, Y = z => mT + (top - z) * k, h = Y(0) + mB, z = v => top - v, by = Y(0) + 20; size(svg, w, h, o);
+  // أرقام الارتفاع على الجانبين؛ المتقاربة تتباعد حتى لا تتداخل
+  const levels = (list, right) => { let last = -1e9; return list.sort((p, r) => r[0] - p[0]).map(([v, u]) => { const y = Y(v), ty = Math.max(y, last + 15), ex = right ? X(len) + 6 : X(0) - 6; last = ty;
+    return `<g class="lev"><path d="M${right ? ex + 3 : ex - 3} ${ty}L${ex} ${y}H${X(u)}"/><circle cx="${X(u)}" cy="${y}" r="2.2"/></g>${txt(right ? ex + 7 : ex - 7, ty, n1(v), { at: right ? 'start' : 'end', c: 'n' })}`; }).join(''); };
+  let art, over, stops, axes = [];
+  if (long) {
+    const U = y => L - y, bc = U(M.basin.c), su = U(SH.set_y), gu = U(GY), wu = U(M.wc.c), hu = U(M.shat.p), r = MI.w / 2, pz = HU.plate + 8.2;
+    art = R(gu, 0, GY, top, 'wetw') + `<path d="M${L - 120} 0V${top}" class="grout"/><path d="M${su} ${z(SH.mixer)}V${z(SH.head + 9)}" class="pipe"/><ellipse cx="${su}" cy="${z(SH.head)}" rx="12" ry="1.6" class="chr"/>${R(su - 13.5, z(SH.mixer + 2.2), 27, 4.4, 'chr', 2)}<path d="M${gu} ${z(0)}V${z(GL.h)}" class="glass"/>`
+      + `<rect x="${wu - HU.niche_w / 2}" y="${z(HU.niche_h)}" width="${HU.niche_w}" height="${HU.niche_h}" class="dev"/>` + R(wu - 12.3, z(pz), 24.6, 16.4, 'chr', 1.6) + R(wu - 10.6, z(pz - 1.7), 12.2, 13, 'porc', 1) + R(wu + 2.3, z(pz - 1.7), 8.3, 13, 'porc', 1)
+      + `<g class="porc"><path d="M${wu - 9} ${z(HU.low)}C${wu - 14} ${z(16)} ${wu - 17.6} ${z(27)} ${wu - 17.6} ${z(39)}H${wu + 17.6}C${wu + 17.6} ${z(27)} ${wu + 14} ${z(16)} ${wu + 9} ${z(HU.low)}Z"/>${R(wu - 18, z(HU.lid), 36, 5.2, '', 2.4)}</g>` + R(U(M.paper.p) - 5, z(77), 10, 10, 'porc', 2)
+      + `<path d="M${hu} ${z(G.shat.h + 8)}V${z(G.shat.h - 3)}" class="tap"/><path d="M${hu} ${z(G.shat.h - 3)}C${hu + 3.6} ${z(30)} ${hu + 3.6} ${z(9)} ${hu} ${z(9)}S${hu - 3} ${z(18)} ${hu - 3} ${z(G.shat.valve)}" class="hose"/><circle cx="${hu}" cy="${z(G.shat.h)}" r="1.8" class="chr"/><circle cx="${hu - 3}" cy="${z(G.shat.valve)}" r="1.8" class="chr"/>`
+      + R(bc - r, z(MI.bottom + MI.h), MI.w, MI.h, 'mir', r) + `<path d="M${bc} ${z(BA.waste)}V${z(BA.rim - BA.h)}" class="tap"/><path d="M${bc - 20} ${z(BA.rim)}h40v4q0 9 -9 9h-22q-9 0 -9 -9Z" class="porc"/><path d="M${bc} ${z(BA.rim)}v-11" class="tap"/>`;
+    over = txt(X(su + 14), Y(160), 'مروش', { c: 't i' }) + txt(X(bc), Y(MI.bottom + MI.h / 2), 'مرآة', { c: 't i' }) + txt(X(bc), Y(MI.bottom + MI.h / 2) + 17, `${MI.w} × ${MI.h}`, { c: 'n ink' }) + txt(X(bc), Y(BA.rim - 6.4), 'مغسلة', { c: 's i' })
+      + txt(X(wu), Y(26), 'كرسي', { c: 's i' }) + txt(X(hu - 6) - 4, Y(40), 'شطاف', { c: 's i', at: 'start' }) + txt(X(wu), Y(HU.niche_h) - 10, 'صندوق الماء', { c: 's i' }) + txt(X(0) + 5, Y(top - 8), 'جهة الباب', { c: 's i', at: 'end' }) + txt(X(L) - 5, Y(top - 8), 'جهة الشباك', { c: 's i', at: 'start' })
+      + levels([[GL.h, gu], [MI.bottom + MI.h, bc], [MI.bottom, bc], [BA.rim, bc - 20], [G.shat.h, hu]], false) + levels([[SH.head, su + 12], [SH.mixer, su + 13], [HU.plate, wu + 12], [HU.seat, wu + 18]], true);
+    stops = [0, bc, hu, wu, gu, su, L]; axes = [bc, hu, wu, su];
+  } else if (wall === 'N') {
+    const x1 = WI.x - WI.w / 2; art = R(0, 0, W, top, 'wetw') + R(x1, z(WI.z + WI.h), WI.w, WI.h, 'glass2') + R(x1 + 4, z(WI.z + WI.h - 4), WI.w - 8, WI.h - 8, 'glass2') + R(W / 2 - SH.drain_w / 2, z(1.6), SH.drain_w, 1.6, 'chr');
+    over = txt(X(WI.x), Y(WI.z + WI.h / 2), 'شباك', { c: 't i' }) + txt(X(W / 2), Y(11), 'صفاية', { c: 's i' }) + levels([[WI.z, x1], [WI.z + WI.h, x1]], false); stops = [0, x1, x1 + WI.w, W];
+  } else {
+    const o1 = DO.w + 2 * e, oh = DO.h + e; art = R(0, z(oh), o1, oh, 'frm') + R(e, z(DO.h), DO.w, DO.h, 'panel') + R(e + 11, z(DO.h - 13), DO.w - 22, 88, 'panel') + R(e + 11, z(92), DO.w - 22, 74, 'panel') + `<path d="M${e + 7} ${z(100)}h11" class="tap"/>`;
+    over = txt(X(o1 / 2), Y(150), 'الباب', { c: 't i' }) + txt(X(o1 / 2), Y(150) + 17, `${DO.w} × ${DO.h}`, { c: 'n ink' }) + levels([[oh, 2]], false); stops = [0, o1, W];
+  }
+  svg.innerHTML = `<g transform="translate(${X(0)} ${mT}) scale(${k})">${R(0, 0, len, top, 'tile')}<path d="${loop(3, i => `M0 ${z(60 * i + 60)}H${len}`)}" class="grout"/>${art}<path d="M-1 ${top}H${len + 1}" class="ground"/></g>${over}`
+    + chain(stops.map(u => [X(u), u]), by, true) + axes.map(u => `<path d="M${X(u)} ${Y(0)}V${by}" class="axis"/>`).join('');
+}
+
+// ---------------------------------------------------------------- المتر: مقطع عند الكرسي. c = {block, sides, std}: سماكة البلك، وعدد جدرانه داخل المتر، وهل الكرسي عادي
+function meter(c) {
+  const w = G.OUT_W - c.block * c.sides - 2 * F, d = c.std ? G.wc.d : HU.d, knee = w - (c.std ? W - G.std.knee : G.knee);
+  return { w, d, knee, front: w - d, leaf: Math.min(70, w - 15), ok: knee >= 17 ? 'good' : knee >= 12 ? 'tight' : knee >= 7 ? 'edge' : 'no' };
+}
+function drawMeter(svg, c, o = {}) {
+  if (!o.scale && svg.clientWidth < 40) return;
+  const m = meter(c), mS = 4, mT = 52, mB = 32, top = 138, lw = 17, all = 100 + lw, cw = Math.min(svg.clientWidth || 1e9, 560), k = o.scale || (cw - 2 * mS) / all, w = o.scale ? 2 * mS + all * k : svg.clientWidth, x0 = (w - all * k) / 2 + lw * k;
+  const X = x => x0 + x * k, Y = z => mT + (top - z) * k, h = Y(-7) + mB, z = v => top - v, two = c.sides === 2, n0 = (two ? c.block : 0) + F, n9 = n0 + m.w, bad = m.ok === 'no', s = c.std ? 15.5 : 0, out = m.front <= 0, leg = 64.6 + s; size(svg, w, h, o);
+  const cut = x => R(x, 0, c.block, top, 'blk') + loop(7, i => R(x + 2.2, Math.max(0, z(20 * i + 17.4)), c.block - 4.4, i === 6 ? 15.4 : 14.8, 'cell') + `<path d="M${x} ${z(20 * i)}h${c.block}" class="joint"/>`);
+  const wc = c.std ? `<path d="M4 ${top}H44C47 ${z(20)} 58 ${z(28)} 59 ${z(39.6)}H4Z"/>${R(0, z(80), 16.5, 46, '', 1.6)}<path d="M18 ${z(39.8)}H58Q60 ${z(39.8)} 60 ${z(42.3)}T57 ${z(44.6)}H18Z"/>`
+    : `<path d="M0 ${z(39.4)}V${z(9)}H18C30 ${z(12)} 45 ${z(24)} 47 ${z(39.4)}Z"/><path d="M4 ${z(39.6)}H46Q48 ${z(39.6)} 48 ${z(42)}T45 ${z(44.4)}H4Z"/>`;
+  const nd = two ? Math.min(HU.niche_d, c.block - 1) : HU.niche_d, tank = c.std ? '' : `<rect x="${-F - nd}" y="${z(HU.niche_h)}" width="${nd}" height="${HU.niche_h - 4}" class="niche"/>` + R(0, z(HU.plate + 8.2), 1.4, 16.4, 'chr');
+  // شخص جالس من الجنب: خطوط سميكة مدوّرة، وركبته على مسافة G.knee من الجدار
+  const man = `<g transform="translate(${s} 0)" class="man${bad ? ' hit' : ''}"><circle cx="21" cy="${z(122)}" r="9.5"/><path d="M17 ${z(57)}L19 ${z(98)}" stroke-width="20"/><path d="M18 ${z(54)}L60 ${z(53)}" stroke-width="14"/><path d="M61.5 ${z(51)}L58 ${z(8)}" stroke-width="10"/><path d="M58 ${z(4)}H70" stroke-width="7"/><path d="M21 ${z(96)}L25 ${z(72)}L46 ${z(64)}" stroke-width="7.5"/></g>`;
+  svg.innerHTML = `<g transform="translate(${X(0)} ${mT}) scale(${k})">${two ? '' : R(-lw, 0, lw, top, 'wall')}${R(n0, 0, m.w, top, 'tile')}<path d="M${n0} ${z(60)}H${n9}M${n0} ${z(120)}H${n9}" class="grout"/>${R(n0 - F, 0, F, top, 'fin')}${R(n9, 0, F, top, 'fin')}${(two ? [0, 100 - c.block] : [100 - c.block]).map(cut).join('')}`
+    + `<g transform="translate(${n0} 0)">${tank}<g class="porc${out ? ' hit' : ''}">${wc}</g>${out ? '' : man}</g>${R(-lw, top, all, 7, 'slabc')}</g>` + dim(X(0), 13, X(100), 13, n1(G.OUT_W)) + dim(X(n0), 37, X(n9), 37, n1(m.w)) + (two ? [0, 100 - c.block] : [100 - c.block]).map(x => dim(X(x), Y(-7) + 14, X(x + c.block), Y(-7) + 14, n1(c.block))).join('')
+    + (out ? '' : dim(X(n0 + m.d), Y(28), X(n9), Y(28), n1(m.front), (m.w - leg) * k > 28 ? { x: X(n0 + (leg + m.w) / 2) } : {})) + txt(X(n0 + (c.std ? 34 : 24)), Y(c.std ? 20 : 28), 'كرسي', { c: 's i' });
+}
+
+// ---------------------------------------------------------------- نقاط السباك على المخطط، بالأرقام نفسها التي في الجدول
+function drawPoints(svg, o = {}) {
+  if (!o.scale && svg.clientWidth < 40) return;
+  const e = 4, wide = TL + W + T, k = o.scale || Math.min((svg.clientWidth - 2 * e) / wide, 2.6), w = o.scale ? 2 * e + wide * k : svg.clientWidth, x0 = (w - wide * k) / 2, X = x => x0 + (x + TL) * k, Y = y => e + (y + T) * k, h = Y(L + T) + e; size(svg, w, h, o);
+  const at = G.points.map((p, i) => ({ i: i + 1, x: X(p.x), y: Y(p.y), px: X(p.x === 0 ? -F - 10 : p.x), py: Y(p.y) }));
+  for (const [a, b] of [[2, 3], [6, 7]]) { at[a].py -= 10.5; at[b].py += 10.5; }      // نقطتان في المكان نفسه بارتفاعين مختلفين
+  svg.innerHTML = `<g transform="translate(${X(0)} ${Y(0)}) scale(${k})">${shell(false)}${floor + showerTop + drainTop + wcTop + basinTop + shatTop}</g>`
+    + at.map(p => `<g class="pt"><path d="M${p.px} ${p.py}L${p.x} ${p.y}"/><circle cx="${p.px}" cy="${p.py}" r="10"/>${txt(p.px, p.py, String(p.i), { c: 'pn' })}</g>`).join('') + txt(X(W / 2), Y(L + T / 2), 'الباب', { c: 's' }) + txt(X(WI.x), Y(-F - G.BLOCK / 2), 'شباك', { c: 's i' });
+}
+
+// ---------------------------------------------------------------- المقاسات على الصورة المجسّمة (A: مواضع النقاط على الصورة من الكاميرا نفسها)
+function drawHero(svg, shown = true) {
+  const w = svg.clientWidth, h = svg.clientHeight, fs = w < 520 ? 13 : 15, p = k => [A[k][0] * w, A[k][1] * h], pt = k => p(k).map(v => v.toFixed(1)).join(' '), u = M.use; if (w < 40) return;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const slant = (a, b, s) => {
+    const [x1, y1] = p(a), [x2, y2] = p(b), bw = s.length * fs * .62 + 10, bh = fs + 7; let r = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; if (r > 90) r -= 180; if (r < -90) r += 180;
+    return `<g class="dim"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="3"/><circle cx="${x2}" cy="${y2}" r="3"/><g transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${r})"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="4" class="tag"/><text class="n" text-anchor="middle" dy=".36em" style="font-size:${fs}px">${s}</text></g></g>`;
+  };
+  const name = (k, dx, dy, s) => {
+    const [x, y] = p(k), lx = x + dx * w, ly = y + dy * h, bw = s.length * fs * .56 + 26, bh = fs + 11;
+    return `<g class="lab"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="3"/><rect x="${lx - bw / 2}" y="${ly - bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}"/><text x="${lx}" y="${ly}" dy=".36em" text-anchor="middle" direction="rtl" style="font-size:${fs}px">${s}</text></g>`;
+  };
+  // درفة الباب مفتوحة للخارج، وقوس فتحها
+  const face = (...k) => `<path d="M${k.map(pt).join('L')}Z"/>`;
+  const leaf = `<path d="M${Array.from({ length: 13 }, (_, i) => pt('arc' + String(i).padStart(2, '0'))).join('L')}" class="swing"/><g class="leaf3">${[[0, 3], [3, 2], [2, 1], [0, 1]].map(([i, j]) => face(`leaf${i}t`, `leaf${j}t`, `leaf${j}b`, `leaf${i}b`)).join('')}<g class="up">${face('leaf0t', 'leaf1t', 'leaf2t', 'leaf3t')}</g></g>`;
+  svg.innerHTML = leaf + (!shown ? '' : slant('L0', 'L1', n1(G.IN_L)) + slant('W0', 'W1', n1(G.OUT_W)) + slant('N0', 'N1', n1(W)) + slant('F0', 'F1', n1(u.front)) + slant('P0', 'P1', n1(u.sink)) + slant('S0', 'S1', n1(GY))
+    + name('shat', -.17, .10, 'شطاف') + name('glass', -.15, -.09, 'زجاج') + name('plate', -.13, -.10, 'زر الدفع'));
+}
+
+const $ = id => document.getElementById(id), DIR = 'small-bathroom/';
+let photo = true, shown = true; const pick = { block: 10, sides: 1, std: false };
+
+// المتر: السماكة وعدد الجدران ونوع الكرسي، والحكم بجملة
+function metre() {
+  drawMeter($('meter'), pick); const m = meter(pick), sm = v => `<span class="num">${n1(v)} سم</span>`, need = G.W + pick.block * pick.sides + 2 * G.FIN;
+  $('judge').textContent = { good: 'يكفي للجلوس', tight: 'يكفي بصعوبة', edge: 'ضيق جدًا', no: 'لا يصلح' }[m.ok]; $('judge').className = 'judge ' + m.ok;
+  $('why').innerHTML = (m.front > 0 ? `أمام الكرسي ${sm(m.front)}. ` : `الكرسي أطول من العرض الصافي (${sm(m.w)}).`) + (m.front <= 0 ? '' : m.knee > 0 ? `وتبعد ركبتا البالغ عن الجدار حوالي ${sm(Math.round(m.knee))}.` : 'وتصل ركبتا البالغ إلى الجدار.')
+    + (m.w < G.W ? ` حتى يعود الصافي ${n1(G.W)} يكون العرض مع البلك ${sm(need)}.` : '');
+  for (const b of document.querySelectorAll('[data-set]')) { const [k, v] = b.dataset.set.split(':'); b.setAttribute('aria-pressed', String(pick[k]) === v); }
+}
+for (const b of document.querySelectorAll('[data-set]')) b.addEventListener('click', () => { const [k, v] = b.dataset.set.split(':'); pick[k] = k === 'std' ? v === 'true' : +v; metre(); });
+
+const plan = () => { drawPlan($('plan'), { photo: photo && DIR + 'plan.jpg' }); $('asPhoto').setAttribute('aria-pressed', photo); $('asLines').setAttribute('aria-pressed', !photo); };
+$('asPhoto').onclick = () => { photo = true; plan(); }; $('asLines').onclick = () => { photo = false; plan(); };
+$('nums').onclick = e => { shown = !shown; e.currentTarget.textContent = shown ? 'إخفاء المقاسات' : 'إظهار المقاسات'; drawHero($('heroDims'), shown); };
+function draw() { drawHero($('heroDims'), shown); plan(); for (const w of 'LND') drawWall($('wall' + w), w); drawPoints($('pts')); metre(); }
+let last = 0;
+new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== last) { last = w; draw(); } }).observe(document.documentElement);
+document.fonts && document.fonts.ready.then(draw);
+
+// ---- الصورة الدائرية: مُظلِّل صغير يحسب اتجاه النظر لكل نقطة ----
+const cv = $('pano'), box = $('view'), eye = G.eye.a, still = matchMedia('(prefers-reduced-motion: reduce)');
+const at = (x, y, z) => [Math.atan2(x - eye[0], eye[1] - y), Math.max(-.95, Math.atan2(z - eye[2], Math.hypot(x - eye[0], y - eye[1])))];
+let [yaw, pit] = [-.32, -.42], zoom = 1, gl, U, img, queued = 0, anim = 0;
+function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع صورة النموذج المختار
+  gl = gl || cv.getContext('webgl'); if (!gl) return false;
+  if (!U) {
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 r,a;
+      void main(){vec3 d=normalize(vec3(v*a,-1.));float c=cos(r.y),s=sin(r.y);d=vec3(d.x,c*d.y-s*d.z,s*d.y+c*d.z);c=cos(r.x);s=sin(r.x);
+      d=vec3(c*d.x-s*d.z,d.y,s*d.x+c*d.z);gl_FragColor=texture2D(t,vec2(.5+atan(d.x,-d.z)/6.2831853,.5-asin(clamp(d.y,-1.,1.))/3.1415927));}`));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    U = { r: gl.getUniformLocation(pr, 'r'), a: gl.getUniformLocation(pr, 'a') };
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  let src = img; const m = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  if ((img.naturalWidth || img.width) > m) { src = document.createElement('canvas'); src.width = m; src.height = m / 2; src.getContext('2d').drawImage(img, 0, 0, m, m / 2); }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+  return true;
+}
+function paint() {
+  queued = 0; if (!gl || gl.isContextLost()) return;
+  const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h); const t = Math.tan(.80 / zoom), m = Math.max(w, h);
+  gl.uniform2f(U.r, yaw, pit); gl.uniform2f(U.a, t * w / m, t * h / m); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const again = () => { queued = queued || requestAnimationFrame(paint); };
+const turn = (dx, dy) => { cancelAnimationFrame(anim); yaw += dx; pit = Math.max(-1.35, Math.min(1.1, pit + dy)); again(); };
+function goTo([y, p]) {
+  cancelAnimationFrame(anim); const y0 = yaw, p0 = pit, t0 = performance.now(), dy = Math.atan2(Math.sin(y - y0), Math.cos(y - y0));
+  if (still.matches) { yaw = y; pit = p; return again(); }
+  const step = t => { const s = Math.min(1, (t - t0) / 700), e = s * s * (3 - 2 * s); yaw = y0 + dy * e; pit = p0 + (p - p0) * e; paint(); if (s < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+const pts = new Map(); let gap = 0;
+box.addEventListener('pointerdown', e => { if (e.target !== cv) return; pts.set(e.pointerId, [e.clientX, e.clientY]); try { cv.setPointerCapture(e.pointerId); } catch {} gap = 0; });
+box.addEventListener('pointermove', e => {
+  const o = pts.get(e.pointerId); if (!o) return;
+  const k = 1.6 / zoom / Math.max(cv.clientWidth, cv.clientHeight);
+  if (pts.size === 1) turn((o[0] - e.clientX) * k, (e.clientY - o[1]) * k);
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) { zoom = Math.max(.8, Math.min(2.5, zoom * g / gap)); again(); } gap = g; }
+});
+for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, e => { pts.delete(e.pointerId); gap = 0; });
+cv.addEventListener('keydown', e => { const d = { ArrowRight: [.12, 0], ArrowLeft: [-.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (d) { e.preventDefault(); turn(...d); } });
+const full = on => { box.classList.toggle('full', on); $('big').textContent = on ? 'إغلاق' : 'تكبير'; document.body.style.overflow = on ? 'hidden' : ''; paint(); };
+$('big').onclick = () => full(!box.classList.contains('full'));
+addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
+// تُحضر الصورة ملفًا ثم تُفك، فتعمل داخل رابط التشغيل أيضًا
+const load = async u => { try { return await createImageBitmap(await (await fetch(u)).blob()); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
+for (const [s, ...p] of [['المروش', 30, 40, 120], ['الشباك', G.window.x, 0, G.window.z + 14], ['الكرسي', 26, G.models.a.wc.c, 48], ['المغسلة', 0, G.models.a.basin.c, 112], ['الباب', 45, G.L, 112]]) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => goTo(at(...p)); $('spots').append(b);
+}
+function look() {
+  load(DIR + 'pano.jpg').then(i => { img = i; if (!setup()) throw 0; $('wait').hidden = true; $('big').hidden = $('spots').hidden = false; paint(); })
+    .catch(() => { $('wait').textContent = 'لم تُفتح الصورة الدائرية هنا. الصور في أول الصفحة تبيّن الحمام من الداخل.'; $('big').hidden = $('spots').hidden = true; });
+}
+// لا تُطلب الصورة إلا حين يقترب القارئ من مكانها
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); look(); } }, { rootMargin: '900px' }).observe(box);
+new ResizeObserver(again).observe(cv);
+cv.addEventListener('webglcontextlost', e => e.preventDefault());
+cv.addEventListener('webglcontextrestored', () => { U = null; if (img) { setup(); paint(); } });
+
+}
+</script>
+</body>
+</html>

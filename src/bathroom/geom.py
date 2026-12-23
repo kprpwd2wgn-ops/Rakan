@@ -1,8 +1,9 @@
 """مقاسات الحمام كلها في مكان واحد (بالسنتيمتر): منها الرسمة والصور والجدول، فلا يختلف رقم عن رقم.
 
-نموذجان يختلفان في مكان المغسلة فقط:
+ثلاثة نماذج يختلف فيها الباب والمغسلة، والباقي في مكانه:
   a  نموذج كلود: المغسلة على الجدار الأيمن فوق خزانة الجهاز
   b  فكرة الأم: المغسلة خلف الباب (على الجدار الأيسر بين الجاكوزي والباب)، والباب يفتح جهة الكرسي
+  c  فكرة الأم الثانية (رسمتها الرابعة): يُغلق الباب الحالي، ويُفتح باب من الغرفة في أسفل الجدار الأيسر، والمغسلة على جدار الباب القديم
 
 الأصل (0,0) هو الزاوية العلوية اليسرى في رسمة الأم (زاوية الجاكوزي)، وx إلى اليمين، وy إلى جهة الباب، وz الارتفاع.
 python3 src/bathroom/geom.py [ملف json]   يفحص أن كل قطعة تدخل، ويكتب المقاسات للصفحة.
@@ -18,15 +19,17 @@ H = 250.0                        # ارتفاع السقف
 TUB_H = 58.0                     # ارتفاع حافة الجاكوزي
 TUB_A = TUB_B = 60.0             # الجزء المستقيم من كل طرف قبل الواجهة المنحنية
 TUB_SAG = 15.0                   # بروز الواجهة المنحنية
-DOOR = dict(x=5.0, w=70.0, h=205.0)
+DOOR = dict(x=5.0, w=70.0, h=205.0)               # الباب الحالي (في a وb)
+RDOOR = dict(y=TUB_L + 4.4, w=60.0, h=205.0)      # باب الغرفة (في c): كل ما بقي من الجدار الأيسر بعد الجاكوزي، بعد إطار 4.4 و4.5
 LEDGE_D, LEDGE_END, LEDGE_H = 30.0, 141.5, 58.0      # الدكّة التي تخفي الجهاز
 WC = dict(w=36.0, d=60.0, seat=42.0, tank=80.0, tank_d=16.5)
 MIRROR = dict(w=40.0, h=80.0, bottom=108.0)
 SHAT_H, VALVE_H = 65.0, 28.0
 
-BASINS = dict(a=dict(side='R', w=40.0, d=25.0, y1=LEDGE_END), b=dict(side='L', w=45.0, d=22.0, y1=TUB_L + 3 + 45.0))
+# المغسلة: side جدارها (R الأيمن، L الأيسر، F جدار الباب الحالي)، وy0 وy1 وc طرفاها ومركزها على امتداد جدارها (في F تُقاس من الجدار الأيسر)
+BASINS = dict(a=dict(side='R', w=40.0, d=25.0, y1=LEDGE_END), b=dict(side='L', w=45.0, d=22.0, y1=TUB_L + 3 + 45.0), c=dict(side='F', w=40.0, d=20.0, y1=92.0))
 for _b in BASINS.values(): _b.update(h=13.0, rim=85.0, y0=_b['y1'] - _b['w'], c=_b['y1'] - _b['w'] / 2)
-HINGE = dict(a='L', b='R')       # مفصلة الباب من الداخل؛ في النموذجين يفتح للخارج
+HINGE = dict(a='L', b='R', c='T')      # مفصلة الباب من الداخل (T من جهة الجاكوزي)؛ في النماذج كلها يفتح للخارج
 WC['c'] = (LEDGE_END + L) / 2     # في منتصف المسافة بين الدكّة وجدار الباب
 WC['y0'], WC['y1'] = WC['c'] - WC['w'] / 2, WC['c'] + WC['w'] / 2
 SHAT_Y = (LEDGE_END + WC['y0']) / 2
@@ -90,12 +93,17 @@ def wc_outline(n=60):
 
 # مكان الجهاز داخل الخزانة، وأكبر مقاس يدخل من كل قطعة تُشترى
 DEVICE = dict(d=25.0, w=40.0, h=50.0, x=W - 25.0, y=LEDGE_END - 2 - 40.0)
-MAXI = dict(a=[40, math.floor(W - arc_x(BASINS['a']['y0']))], b=[50, 25], wc_d=math.floor((W - DOOR['x'] - DOOR['w'] - 5) / 5) * 5)
+MAXI = dict(a=[40, math.floor(W - arc_x(BASINS['a']['y0']))], b=[50, 25], c=[45, 20], wc_d=math.floor((W - DOOR['x'] - DOOR['w'] - 5) / 5) * 5)
+
+
+# خيار باب أوسع في c: الجاكوزي نفسه يُدار ربع دورة إلى الزاوية اليمنى، فيصير طوله مع عرض الحمام، والجهاز على الجدار الأيسر بينه وبين الباب
+ALT = dict(end=143.6, door=65.0, basin=dict(w=45.0, d=22.0, c=45.0), gap=W - TUB_L, wc=(TUB_W + L) / 2, wc_side=(L - TUB_W) / 2, d=LEDGE_D, ly=arc_x(W - LEDGE_D))
+ALT.update(y=ALT['end'] + 4.4, front=L - ALT['basin']['d'] - arc_x(W - ALT['basin']['c']))
 
 
 def basin_box(k):
     from shapely.geometry import box
-    b = BASINS[k]; return box(W - b['d'], b['y0'], W, b['y1']) if b['side'] == 'R' else box(0, b['y0'], b['d'], b['y1'])
+    b = BASINS[k]; return dict(R=lambda: box(W - b['d'], b['y0'], W, b['y1']), L=lambda: box(0, b['y0'], b['d'], b['y1']), F=lambda: box(b['y0'], L - b['d'], b['y1'], L))[b['side']]()
 
 
 def use(k):
@@ -103,34 +111,40 @@ def use(k):
     from shapely.geometry import Polygon, box, Point
     b, bb = BASINS[k], basin_box(k)
     free = box(0, 0, W, L).difference(Polygon(tub_outline())).difference(Polygon(ledge_outline())).difference(Polygon(wc_outline()))
-    if b['side'] == 'L': free = free.difference(bb)
+    if b['side'] != 'R': free = free.difference(bb)
     grid = [Point(x / 2, y / 2) for x in range(0, 302, 2) for y in range(180, 436, 2)]
     grid = [(p, free.boundary.distance(p)) for p in grid if free.contains(p)]
     right = DOOR['x'] + DOOR['w']
+    if k == 'c':      # من باب الغرفة: المدخل بعرض الباب، ولا شيء بجانبه حتى طرف المغسلة
+        return dict(front=L - b['d'] - arc_y(b['c']), front_to='الجاكوزي', stand=20, passage=RDOOR['w'], clear=b['y0'], circle=2 * max(r for _, r in grid))
     return dict(front=W - WC['d'] - b['d'] if b['side'] == 'L' else W - b['d'] - arc_x(b['c']), front_to='الكرسي' if b['side'] == 'L' else 'الجاكوزي',
                 stand=round(min(p.distance(bb) for p, r in grid if r >= 20)), passage=right - max(DOOR['x'], b['d'] if b['side'] == 'L' else 0),
                 circle=2 * max(r for _, r in grid))
 
 
 def data():
+    from shapely.geometry import Polygon
     cx, cy, r, a1, a2 = arc()
     return dict(W=W, L=L, H=H, tub=dict(w=TUB_W, l=TUB_L, h=TUB_H, a=TUB_A, b=TUB_B, arc=[cx, cy, r, a1, a2]),
-                door=DOOR, ledge=dict(x=LEDGE_X, y0=LEDGE_Y0, end=LEDGE_END, d=LEDGE_D, h=LEDGE_H),
-                models={k: dict(basin=BASINS[k], hinge=HINGE[k], max=MAXI[k], **use(k)) for k in 'ab'}, wc=WC, window=WINDOW, mirror=MIRROR, shattaf=dict(y=SHAT_Y, h=SHAT_H, valve=VALVE_H), now=NOW,
+                door=DOOR, rdoor=RDOOR, alt=ALT, diag=math.hypot(TUB_L, TUB_H), ledge=dict(x=LEDGE_X, y0=LEDGE_Y0, end=LEDGE_END, d=LEDGE_D, h=LEDGE_H),
+                models={k: dict(basin=BASINS[k], hinge=HINGE[k], max=MAXI[k], to_wc=basin_box(k).distance(Polygon(wc_outline())), **use(k)) for k in 'abc'}, wc=WC, window=WINDOW, mirror=MIRROR, shattaf=dict(y=SHAT_Y, h=SHAT_H, valve=VALVE_H), now=NOW,
                 tilt=int(W),            # الخط المائل من حافة الجاكوزي إلى طرف قاعدته المقابل: لا يزيد عن عرض الحمام، وإلا لم يُنزَّل مكانه (انظر README)
                 device=DEVICE, wc_max=MAXI['wc_d'], wc_moves=int(WC['c'] - NOW['wc']['c'] + .5), basin_moves=int(NOW['basin']['c'] - BASINS['a']['c'] + .5),
                 gap=W - TUB_W, front=L - TUB_L, wc_side=WC['c'] - LEDGE_END, wc_front=W - WC['d'])
 
 
 def check():
+    from shapely import affinity
     from shapely.geometry import Polygon, box, Point
     room, tub, ledge, wc = box(0, 0, W, L), Polygon(tub_outline()), Polygon(ledge_outline()), Polygon(wc_outline())
-    basin, basin2 = basin_box('a'), basin_box('b')
+    basin, basin2, basin3 = basin_box('a'), basin_box('b'), basin_box('c')
+    way = box(0, RDOOR['y'], basin3.bounds[0], RDOOR['y'] + RDOOR['w'])      # ما يمشي فيه الداخل من باب الغرفة
     bad = []
-    for n, p in dict(tub=tub, ledge=ledge, wc=wc, basin=basin, basin2=basin2).items():
+    for n, p in dict(tub=tub, ledge=ledge, wc=wc, basin=basin, basin2=basin2, basin3=basin3).items():
         if p.difference(room.buffer(1e-6)).area > 1e-6: bad.append(n + ' خارج الحمام')
     for (n, p), (m, q) in [(('tub', tub), ('ledge', ledge)), (('tub', tub), ('basin', basin)), (('tub', tub), ('wc', wc)),
-                           (('wc', wc), ('ledge', ledge)), (('wc', wc), ('basin', basin)), (('tub', tub), ('basin2', basin2)), (('wc', wc), ('basin2', basin2))]:
+                           (('wc', wc), ('ledge', ledge)), (('wc', wc), ('basin', basin)), (('tub', tub), ('basin2', basin2)), (('wc', wc), ('basin2', basin2)), (('tub', tub), ('basin3', basin3)), (('wc', wc), ('basin3', basin3)),
+                           (('way', way), ('tub', tub)), (('way', way), ('wc', wc)), (('way', way), ('basin3', basin3))]:
         if p.intersection(q).area > .5: bad.append(f'{n} يصطدم بـ {m}: {p.intersection(q).area:.1f} سم²')
     # أكبر جهاز مستطيل يدخل تحت الدكّة، لكل عمق (٢ سم لسماكة الغطاء)
     fits = {}
@@ -156,9 +170,18 @@ def check():
     dv = box(DEVICE['x'], DEVICE['y'], W, DEVICE['y'] + DEVICE['w'])
     if dv.intersection(tub).area > .2 or dv.difference(ledge.buffer(.01)).area > .2: bad.append('الجهاز لا يدخل في الخزانة')
     r.update(MAXI)
-    for k in 'ab':
+    for k in 'abc':
         for n, v in use(k).items(): r[f'{k}_{n}'] = v
-    if r['b_front'] < 53.3: bad.append('أمام المغسلة في النموذج b أقل من 53.3 سم')
+    for k in 'bc':
+        if r[k + '_front'] < 53.3: bad.append(f'أمام المغسلة في النموذج {k} أقل من 53.3 سم')
+    if RDOOR['y'] + RDOOR['w'] > L - 4.4: bad.append('باب الغرفة لا يتسع له الجدار')
+    # الخيار الأوسع: كل القطع بعد إدارة الجاكوزي (x, y) -> (W - y, x)
+    t2, q, e = Polygon([(W - y, x) for x, y in tub_outline()]), ALT['basin'], ALT['end']
+    dv2, b2, w2 = box(0, e - 2 - DEVICE['w'], DEVICE['d'], e - 2), box(q['c'] - q['w'] / 2, L - q['d'], q['c'] + q['w'] / 2, L), affinity.translate(wc, 0, ALT['wc'] - WC['c'])
+    if t2.difference(room.buffer(1e-6)).area > 1e-6 or ALT['y'] + ALT['door'] > L - 4.4: bad.append('الخيار الأوسع خارج الحمام')
+    for n, p in dict(dv2=dv2, b2=b2, w2=w2).items():
+        if p.intersection(t2).area > .5 or (n != 'b2' and p.intersection(b2).area > .5): bad.append('الخيار الأوسع: ' + n)
+    r.update({'alt_' + k: v for k, v in ALT.items() if k != 'basin'}, alt_wc_to_tub=w2.distance(t2))
     if r['wc_side'] < 38.1: bad.append('مركز الكرسي أقرب من 38.1 سم')
     if r['wc_front'] < 53.3: bad.append('أمام الكرسي أقل من 53.3 سم')
     return r, bad

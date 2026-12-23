@@ -1,0 +1,679 @@
+# Answers a child may really give on the your-turn cards, written the way the microphone writes them, each with what the card must
+# show (read one by one on 23 Dec 2026). `node tools/wecan-mic-check.js` checks them together with its own list.
+#   1 | What does your dad do      the part of the book, and the start of the question
+#   ✔ he has a shop                right, and shown whole
+#   ✔ it is very nice → It's very nice.      right, shown this way
+#   ✘ he drive a taxi → He drives a taxi.    wrong, and this is the sentence shown as the right one
+
+1 | What's your name
+✔ my name is sad → My name's Saad.
+✔ my name is Mohammed bin Fahad → My name's Mohammed bin Fahad.
+✘ Noura → My name's Noura.
+✘ my name is happy → My name's ….
+✘ it is Omar → My name's Omar.
+✔ my name is Abdullah and I am nine years old → My name's Abdullah and I am nine years old.
+✔ my name is Rakan I am in grade three → My name's Rakan. I am in grade three.
+✔ I am Rakan and I like football → I'm Rakan and I like football.
+
+1 | Where do you live
+✘ Unaizah → I live in Unaizah.
+✘ I leave in Riyadh → I live in Riyadh.
+✘ in a small house → I live in a small house.
+✘ police → I live in ….
+✔ I live in Riyadh in Saudi Arabia
+✔ I live in Riyadh with my family
+✔ I live in a big house in Riyadh
+✘ I live in apartment with my mom → I live in an apartment with my mom.
+✘ in Saudi Arabia → I live in Saudi Arabia.
+
+1 | Tell me about your family
+✔ we are a big family
+✔ I have a sister and her name is Sarah
+✘ my father his name is sad → This is my father. His name's Saad.
+✔ my dad's name is Khalid and my mom's name is Noura
+✔ I have two brothers and one sister
+✘ I have one brother and two sister → I have one brother and two sisters.
+✔ this is my father his name is Ahmed and he is a doctor → This is my father. His name's Ahmed and he is a doctor.
+✔ my family is big
+✔ I have a small family
+✔ this is my sister her name is Sara she is five → This is my sister. Her name's Sara. She is five.
+✔ my family is big and happy
+✘ we are five people → There are five people in my family.
+✔ there are six people in my family
+✔ I have a brother his name is Saad
+✔ my father is tall
+✘ this is my mom → This is my mother. Her name is ….
+✘ my mom name is Huda → This is my mom. Her name's Huda.
+✔ my mom's name is Huda
+✔ I love my family
+✘ I have two sister and one brothers → I have two sisters and one brother.
+✘ my name is Rakan → This is my mother. Her name is ….
+
+1 | How do you go to school
+✔ I go to school by car with my father
+✔ I go with my dad in his car
+✘ my father take me to school → My father takes me to school.
+✘ by bus → I go by bus.
+✘ I go to school by the bus → I go to school by bus.
+✔ I walk to school
+✔ my dad drives me to school
+
+1 | What's that? It's a shark
+✔ I think it is scary and big → I think it's scary and big.
+✔ I think it is very scary → I think it's very scary.
+✘ I think he is scary → I think it's scary.
+✘ it's so cool → I think it's so cool.
+✘ scary → I think it's scary.
+✘ it is dangerous → I think it's dangerous.
+✔ I think it is a dangerous animal → I think it's a dangerous animal.
+
+1 | What sport or activity do you like
+✔ I like football because it is fun
+✔ I like football and swimming
+✔ I like to play football with my friends
+✔ I like playing football and basketball
+✘ football and basketball → I like football and basketball.
+✔ my favorite sport is football
+✘ I like swim and football → I like swimming and football.
+✔ I love football
+✘ I like to swimming → I like to swim.
+✘ I like play football and swim → I like playing football and swimming.
+✔ I like football but I love swimming
+✔ I like riding my bike
+✘ I like ride bike → I like riding a bike.
+✔ I like horse riding
+✘ I am like football → I like football.
+✘ football I like it → I like it.
+
+1 | What sport does your brother like
+✔ he likes football and swimming
+✔ my brother likes to play football
+✔ I don't have a brother
+✔ I have no brother
+✘ he like playing football → He likes playing football.
+✘ my brother like swim → My brother likes swimming.
+
+1 | What's the most exciting sport
+✔ football is the most exciting sport for me
+✔ I think football is the most exciting
+✔ the most exciting sport is football
+✘ swimming → Swimming is the most exciting.
+✘ football because it is fast → Football is the most exciting.
+
+1 | What chores do you do
+✔ I wash the dishes and clean my room
+✔ I clean my room
+✔ I help my mom in the kitchen
+✔ I make my bed every day
+✘ I washing the dishes → I wash the dishes.
+✔ I cleaned my room
+✘ clean my room → I clean my room.
+✔ I do the dishes and I set the table
+✔ I take out the trash
+✔ I water the plants
+✔ I sweep the floor
+✔ I help my mother clean the house
+✘ I helps my mother → I help my mother.
+✘ I am help my mother → I help my mother.
+✘ nothing → I set the table.
+✔ I do my homework
+✔ I wash the car with my father
+✔ I feed the cat
+✘ dishes → I set the table.
+✘ wash the dishes → I wash the dishes.
+✔ I tidy my room and make my bed
+✔ I put the plates on the table
+✘ I like clean my room → I set the table.
+✔ I don't do chores
+
+1 | What time do you get up
+✔ I get up at six in the morning
+✔ I get up at 6 a.m.
+✔ I wake up at 5:30
+✔ I usually wake up at six
+✘ at 6:30 in the morning → I get up at 6:30 in the morning.
+✔ I get up at half past five
+
+1 | What do you do at half past twelve
+✔ I pray and eat lunch
+✔ I eat my lunch at school
+✔ at half past twelve I pray
+✔ I study math
+✔ I come back home
+✔ I am at school
+✔ I have lunch
+✘ I playing with my brother → I play with my brother.
+✔ I am eating lunch
+✘ I eating lunch and watching TV → I eat lunch and watch TV.
+✔ I go home and eat lunch
+✔ I pray dhuhr
+✘ I eats lunch → I eat lunch.
+✘ eat lunch → I eat lunch.
+✘ lunch → At half past twelve, I eat lunch.
+✘ at school → At half past twelve, I eat lunch.
+✔ I ate lunch
+
+1 | What does your dad do
+✔ he is a teacher at school → He's a teacher at school.
+✔ my dad is an engineer
+✔ he works in a company
+✘ he is engineer → He's an engineer.
+✔ my father is a police officer
+✔ he works at a hospital
+✔ he is a doctor in the hospital → He's a doctor in the hospital.
+✔ he teaches math
+✘ he teach math → He teaches math.
+✘ he drive a taxi → He drives a taxi.
+✘ he driving taxi → He drives a taxi.
+✔ he has a shop
+✔ he helps people
+✘ he fix cars → He fixes cars.
+✘ my dad works a doctor → My dad is a doctor.
+✘ he works doctor → He works as a doctor.
+✘ he work in hospital → He works in a hospital.
+✘ he works in company → He works in a company.
+✔ he works in the army
+✘ he good → He's a ….
+✘ he is good → He's a ….
+✘ my dad is teacher and he works in a school → My dad is a teacher and he works in a school.
+✔ he makes food
+✘ he is work in a bank → He works in a bank.
+✔ he sells cars
+✔ he is retired → He's retired.
+✘ my father he is a teacher → My father is a teacher.
+✔ he doesn't work
+✔ he flies planes
+✔ my dad is a manager in a company
+✘ police → He's a ….
+✔ he builds houses
+
+1 | What do you want to be
+✔ I want to be a football player
+✔ I want to be a pilot because I like planes
+✔ when I grow up I want to be a doctor
+✘ I want to be doctor → I want to be a doctor.
+✘ I want be a pilot → I want to be a pilot.
+✘ a pilot → I want to be a pilot.
+✔ I want to become an engineer
+✔ I would like to be a scientist → I'd like to be a scientist.
+
+2 | What did you do over the weekend
+✔ I played football with my friends
+✔ I went to the park and played football
+✘ I go to my grandmother house → I went to my grandmother's house.
+✔ I visited my grandmother's house
+✔ I watched a movie and ate pizza
+✔ I stayed at home
+✘ I play video games → I played video games.
+✘ I sleep → I slept.
+✘ I goed to the mall → I went to the mall.
+✔ I was at home
+✔ we went to the beach
+✘ I eated pizza → I ate pizza.
+✘ I swimming in the pool → I swam in the pool.
+✘ nothing → I played computer games.
+
+2 | What would you like
+✔ I'd like a burger and fries please
+✘ I want pizza please → I'd like pizza, please.
+✔ I would like chicken and rice → I'd like chicken and rice.
+✔ I'd like some water please
+✔ can I have pizza please
+✘ pizza and juice → I'd like pizza and juice.
+
+2 | What happened to you last week
+✔ I got a new bike
+✔ I fell off my bike
+✔ I broke my arm
+✔ I was sick
+✔ I lost my bag
+✔ my grandfather was sick
+✘ I win a game → I won a game.
+✘ I get a new game → I got a new game.
+✔ I won the football game
+✔ I went to the hospital
+✘ I fall down → I fell down.
+
+2 | You won a game. How did you feel
+✔ I felt happy
+✔ I was very happy
+✘ I feel happy → I was happy.
+✘ happy → I was happy.
+✔ I was so excited
+✘ I am happy → I was happy.
+✔ I felt proud
+
+2 | Where did you go last week
+✔ I went to the park and I played with my friends
+✘ I went to my uncle house → I went to my uncle's house.
+✘ I went to swimming → I went swimming.
+✘ to the sea → I went to the sea.
+✘ the zoo → I went to the zoo.
+✔ I went to the mall with my mom
+✘ I went to my grandfather house → I went to my grandfather's house.
+✔ I went to my grandfather's house
+✔ I went to Jeddah and Makkah
+✘ I go to the beach with my family → I went to the beach with my family.
+✔ we went to Riyadh park
+✔ I went to the football stadium
+✘ the mall → I went to the mall.
+✔ I went to a restaurant
+✘ nowhere → I went to the park.
+
+2 | What is your school like
+✔ my school is big
+✔ it is big and beautiful → It's big and beautiful.
+✔ it has a big playground
+✔ it's a big school with a library
+✔ my school has two floors
+✔ it is very nice → It's very nice.
+✘ I like my school → It's a big school.
+✘ it's nice school → It's a nice school.
+
+2 | Which subject do you like most
+✔ I like math the most
+✔ I like English because it is easy
+✘ math and science → I like math and science.
+✔ my favorite subject is math
+✘ I like most math → I like math most.
+✔ my favorite subject is PE
+✔ I like PE
+✔ I love English
+
+2 | Tell me one class rule
+✔ don't run in the class
+✔ listen to the teacher
+✔ raise your hand
+✔ be quiet
+✔ don't eat in class
+✔ do your homework
+✘ don't talking → Don't talk.
+✔ no running
+✔ respect your teacher
+
+2 | How many students
+✔ there are twenty five students in my class
+✘ 25 → There are 25 students.
+✔ thirty students
+✘ there is 20 students → There are 20 students.
+✘ we are 20 → There are 20 students.
+✔ there are 30 students in my class
+✔ I think there are 20 students → There are 20 students.
+✔ 25 students
+
+2 | What should you do to live
+✔ I should drink water and eat fruit
+✔ I should eat vegetables
+✔ I should sleep early
+✔ I should exercise every day
+✘ eat healthy food → I should eat healthy food.
+✔ I should not eat candy → I shouldn't eat candy.
+✔ I shouldn't eat a lot of candy
+✔ you should drink water
+✘ I should eating fruit → I should eat fruit.
+✘ I should drinking milk → I should drink milk.
+✔ I should play sports
+✔ I should do exercise
+✔ I should brush my teeth
+
+2 | What's the matter
+✔ I have a headache and a fever
+✔ I have a stomachache
+✔ my head hurts
+✔ my tooth hurts
+✔ I am sick → I'm sick.
+✘ I have fever → I have a fever.
+✔ I have a cold
+✔ I feel sick
+✘ I have headache → I have a headache.
+
+2 | What is there in your house
+✔ there is a kitchen and a living room
+✔ there are three bedrooms
+✔ there is a big garden
+✔ there is a kitchen and bathroom
+✔ there are many rooms
+✔ I have a big house
+✘ there is bed → There is a bed.
+✘ there is my room → There is a living room.
+✘ a garden → There is a garden.
+✘ there is kitchen → There is a kitchen.
+
+2 | What are you going to do on your trip
+✔ I am going to visit my grandmother → I'm going to visit my grandmother.
+✔ I am going to swim in the sea → I'm going to swim in the sea.
+✘ I'm going to visit museum → I'm going to visit a museum.
+✔ I will swim → I'll swim.
+✔ I am going to eat ice cream → I'm going to eat ice cream.
+✔ I want to go to the beach
+✔ I'm going to take pictures
+✘ I going to swim → I'm going to swim.
+✘ swim in the sea → I'm going to swim in the sea.
+✔ I'm going to ride a camel
+
+2 | Why do you like ice cream
+✔ because it is sweet and cold → Because it's sweet and cold.
+✔ because it's delicious
+✘ it is yummy → Because it's yummy.
+✘ it's cold → Because it's cold.
+✔ because I like chocolate
+✔ because it tastes good
+✔ because it is very very good → Because it's very very good.
+✘ because yummy → Because it's yummy.
+
+2 | Tell me about a trip
+✔ I went to Abha with my family
+✔ I am having a great time in Abha → I'm having a great time in Abha.
+✔ I went to Dubai last year
+✔ it was fun
+✔ we went to the desert
+✔ I visited Makkah
+✔ it was a great trip
+✔ my trip was great
+
+1 | What does your mom do
+✔ she is a teacher → She's a teacher.
+✔ she cooks
+✘ she cook food → She cooks food.
+✘ she is housewife → She's a housewife.
+✔ my mom works at school
+✔ she takes care of us
+✔ she stays at home
+✘ she stay at home → She stays at home.
+✔ my mother is a doctor
+✘ he is a teacher → She's a teacher.
+✘ teacher → She's a teacher.
+✔ she doesn't work
+✘ my mom teach English → My mom teaches English.
+
+1 | Make your own sentence
+✔ a cat is as small as a rabbit
+✔ my brother is as tall as my father
+✔ the elephant is as big as a house
+✘ a shark is big → It is as big as a whale.
+✘ a lion is as strong as tiger → A lion is as strong as a tiger.
+✔ sharks are as big as cars
+✘ whale is as big as bus → A whale is as big as a bus.
+
+1 | Tell me what you think about a sea animal
+✔ I think sharks are scary
+✔ I think the shark is scary
+✔ I think a dolphin is cute and smart
+✘ I think dolphins is cute → I think dolphins are cute.
+✘ I think whale big → I think a whale is big.
+✔ I think the octopus is so funny
+✘ dolphins are cute → I think dolphins are cute.
+✔ I think a shark is dangerous
+
+1 | What would you like to try
+✔ I would like to try skiing → I'd like to try skiing.
+✔ I'd like to try horse riding
+✘ I want to try skiing → I'd like to try skiing.
+✘ skiing → I'd like to try skiing.
+✘ I like to try skiing → I'd like to try skiing.
+✘ I'd like try skiing → I'd like to try skiing.
+✘ I would like to ride a horse → I'd like to try riding a horse.
+✔ I'd like to try to swim
+
+2 | He watched a film about sharks
+✔ that's so scary
+✔ that's cool
+✘ I like sharks → That's scary!
+✘ scary → That's scary.
+✔ that is very scary → That's very scary.
+✘ wow that's scary → That's scary.
+✘ really → That's scary!
+✘ it is scary → That's scary.
+✔ that's interesting
+✘ that's bored → That's boring.
+✔ that's nice
+
+2 | Ali watched a film
+✔ so did I
+✔ me too
+✔ I didn't
+✘ I watched a film too → So did I.
+✘ so do I → So did I.
+✘ so did me → So did I.
+✔ me too I watched a film
+
+2 | Did you play outside yesterday
+✔ yes I did
+✔ no I didn't
+✔ yes I played football with my friends
+✘ yes I play football → Yes, I played football.
+✘ no → No, I didn't.
+✘ yes → Yes, I did.
+✘ yes I do → Yes, I did.
+✔ no I did not → No, I didn't.
+✘ no I don't → No, I didn't.
+
+2 | How much milk
+✔ I drink one cup
+✔ one cup
+✔ I drink a cup of milk
+✔ two cups of milk
+✘ I drink two cup → I drink two cups.
+✔ I don't drink milk
+✔ a lot of milk
+✔ I drink a lot of milk
+✔ half a cup
+✘ one → One cup.
+✘ I don't like milk → I don't drink milk.
+✔ I drink a glass of milk every morning → I drink a glass of milk.
+
+2 | I got first place
+✔ congratulations
+✔ that's great
+✔ well done
+✔ good job
+✔ wow
+✔ wow that is great
+✔ how nice
+✔ great job
+✔ amazing
+✔ you are the best → You're the best!
+✘ mabrook → Congratulations!
+✔ I'm happy for you
+✔ excellent
+
+2 | My dad had an operation
+✔ sorry about that
+✔ I'm sorry to hear that
+✔ I am sorry → I'm sorry.
+✘ sorry → Sorry about that.
+✔ I hope he gets better soon
+✔ I hope he is fine
+✔ I hope he is okay
+✘ is he okay → Sorry about that.
+✘ I hope he get better → I hope he gets better.
+✘ oh no → Sorry about that.
+
+2 | What do you think of this chant
+✔ it's funny
+✔ I think it is very nice → I think it's very nice.
+✔ I like it
+✔ I like it very much
+✔ I love it
+✔ it is boring → It's boring.
+✔ I think it is easy and funny → I think it's easy and funny.
+✘ nice → I think it's funny.
+✘ I think bored → I think it's boring.
+✔ I don't like it
+
+2 | What time does your school start
+✔ my school starts at 6:45
+✔ it starts at 7
+✔ at seven in the morning
+✘ seven → It starts at seven.
+✘ 7 a.m. → It starts at 7:00.
+✘ it start at seven → It starts at seven.
+✔ our school starts at seven
+✔ at seven thirty
+✘ half past six → It starts at half past six.
+
+2 | Which grade are you in this year
+✘ I am going to swim in the sea → I am in the third grade.
+✔ I'm in grade three
+✔ I am in the third grade → I'm in the third grade.
+✘ third grade → I'm in the third grade.
+✘ grade three → I'm in grade three.
+✔ I'm in third grade
+✘ I am in three grade → I'm in grade three.
+✘ I am grade three → I'm in grade three.
+✘ three → I am in the third grade.
+✘ the third grade → I'm in the third grade.
+
+2 | Which grade were you in last year
+✔ I was in grade two
+✔ I was in the second grade
+✘ I am in grade two → I was in grade two.
+✘ second grade → I was in the second grade.
+✔ I was in second grade
+✘ grade two → I was in grade two.
+✘ I were in the second grade → I was in the second grade.
+
+2 | Can I help you
+✔ yes please I want a shirt
+✔ I want a blue shirt
+✔ I want shoes
+✔ yes I need a new bag
+✔ I am looking for a jacket → I'm looking for a jacket.
+✔ no thank you I'm just looking
+✘ yes I want buy a jacket → Yes, I want to buy a jacket.
+✘ yes please → Yes, please. I want a jacket.
+✔ I would like a red jacket please → I'd like a red jacket please.
+
+2 | How much is it
+✔ it's 50 riyals
+✘ fifty riyals → It's fifty riyals.
+✘ it's fifty → It's fifty riyals.
+✘ 50 → It's 50 riyals.
+✔ it's 100 riyals
+✔ it is one hundred riyals → It's one hundred riyals.
+✘ fifty riyal → It's fifty riyals.
+✘ it's 20 riyal → It's 20 riyals.
+
+2 | Excuse me. Where's the school
+✔ it's behind the park
+✔ it's between the bank and the park
+✔ it's here
+✔ turn left then go straight
+✘ next to the bank → It's next to the bank.
+✔ it's on your right
+✔ go straight and turn left
+✔ it's next to the bank
+✔ turn right
+✔ it's near the park
+✔ go straight it's on your left
+✔ it's over there
+✔ it is in front of the mosque → It's in front of the mosque.
+✔ on your right
+✘ I don't know → Go straight. It's on your right.
+
+2 | You see a sign
+✔ don't play football
+✔ don't play with the ball
+✔ no football
+✘ don't play with ball → Don't play with balls.
+✔ you can not play football → You can't play football.
+✔ you can't play with balls here
+✘ no ball → No balls.
+✔ it means don't play with balls
+✘ don't play → Don't play with balls.
+
+2 | Where are you going
+✔ I'm going to Jeddah
+✔ I will go to Abha → I'll go to Abha.
+✔ I'm going to the beach with my family
+✘ to Abha → I'm going to Abha.
+✘ Abha → I'm going to Abha.
+✘ I going to Abha → I'm going to Abha.
+✘ I go to Abha → I'm going to Abha.
+✔ we're going to Taif
+✔ I am going to school → I'm going to school.
+✔ I want to go to Abha
+✔ I'm going to travel to Egypt
+
+2 | What are you going to do there
+✔ I'm going sightseeing
+✔ I'm going to swim
+✔ I will play → I'll play.
+✔ I'm going to eat and play
+✘ swim → I'm going to swim.
+✘ I'm going to visiting my uncle → I'm going to visit my uncle.
+✔ I'm going to the zoo
+✔ I'm going camping with my family
+✘ I play with my cousins → I'm going to play with my cousins.
+
+2 | What would you like to drink
+✔ orange juice please
+✔ I'd like water please
+✔ I would like some orange juice → I'd like some orange juice.
+✘ water → I'd like water.
+✘ I want juice → I'd like juice.
+✔ can I have some juice please
+✔ juice please
+✔ some water please
+✔ I'd like to drink juice
+✘ I like juice → I'd like juice.
+✔ can I have a glass of water
+
+2 | What would you like to eat
+✔ I would like a sandwich → I'd like a sandwich.
+✔ I'd like a burger
+✘ burger → I'd like a burger.
+✔ a burger please
+✔ I'd like chicken and rice please
+✔ I'd like to eat pizza
+✘ I want eat pizza → I'd like to eat pizza.
+✘ I like pizza → I'd like pizza.
+✔ can I have a burger
+✔ I'll have the fish please
+
+2 | How are you
+✔ I'm fine
+✔ I'm fine thank you
+✘ fine → I'm fine.
+✘ good → I'm good.
+✔ I am good thanks → I'm good, thanks.
+✔ I'm very happy
+✔ I'm great
+✔ I'm fine and you
+✘ not bad → I'm fine, thank you.
+✔ I'm tired
+✔ fine thank you and you → Fine, thank you.
+✔ I'm not good
+✘ alhamdulillah → I'm fine, thank you.
+
+2 | Knock, knock
+✔ who's there
+✔ who is there → Who's there?
+✔ who is it
+✘ who are you → Who's there?
+✘ come in → Who's there?
+✘ who there → Who's there?
+
+2 | What do you want
+✔ I want some candy
+✔ I want candy
+✔ I want a toy
+✘ I want toy → I want a toy.
+✘ I want go home → I want to go home.
+✔ I want to play
+✘ candy → I want candy.
+✔ I'd like some chocolate
+✔ I want ice cream
+✘ I want a ice cream → I want an ice cream.
+✔ I want an apple
+✘ I want apple → I want an apple.
+
+2 | Make a new line
+✔ there was a little cat
+✔ there was a little red car
+✘ there was little cat → There was a little cat.
+✔ there was a big house
+✘ little cat → There was a little cat.
+✔ there was a little old man
+✘ there is a little cat → There was a little cat.
+✔ there was a little mouse in the house

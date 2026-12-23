@@ -1,37 +1,11 @@
 // يجرّب صفحة الحمام الثاني في متصفح: node tools/bathroom-2-check.js [مجلد اللقطات]
 // على خمسة مقاسات، فاتحًا وليليًا، والمخطط صورة وخطوطًا: لا أخطاء، ولا تمرير أفقي، وكل الصور محمّلة، ولا كتابة فوق كتابة أو خارج الرسم، والأزرار تكفي للإصبع؛
 // ثم سلاسل المقاسات تساوي طول الحمام وعرضه، وقائمة الشراء كاملة، وإخفاء المقاسات، والصورة الدائرية بالأزرار والسحب ولوحة المفاتيح، وداخل إطار معزول مثل رابط التشغيل.
-const fs = require('fs'), http = require('http'), path = require('path');
-const { chromium } = require('playwright');
-const root = path.join(__dirname, '..'), out = process.argv[2], bad = [], T = { html: 'text/html; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
-const server = http.createServer((q, r) => {
-  if (q.url === '/frame') { r.writeHead(200, { 'content-type': T.html }); return r.end('<body style="margin:0"><iframe sandbox="allow-scripts" src="/bathroom-2.html" style="border:0;width:390px;height:840px"></iframe>'); }      // إطار معزول مثل رابط التشغيل
-  const f = path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', 'access-control-allow-origin': '*' }); fs.createReadStream(f).pipe(r);
-});
-
-const inspect = () => {
-  const err = [], W = document.documentElement.clientWidth;
-  if (document.documentElement.scrollWidth > W) err.push('تمرير أفقي ' + document.documentElement.scrollWidth);
-  for (const i of document.images) if (i.offsetParent && !i.naturalWidth) err.push('صورة لم تُحمّل ' + i.getAttribute('src'));
-  for (const i of document.images) if (i.offsetParent && i.naturalWidth && Math.abs(i.naturalWidth / i.naturalHeight - i.getAttribute('width') / i.getAttribute('height')) > .01) err.push('مقاس الصورة لا يطابق المكتوب ' + i.getAttribute('src'));
-  for (const b of document.querySelectorAll('button,.go')) { const r = b.getBoundingClientRect(); if (r.width && (r.height < 43.5 || r.width < 43.5)) err.push('زر صغير ' + b.textContent.trim()); }
-  for (const e of document.querySelectorAll('body *')) if (!e.closest('svg') && e.getClientRects().length && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13) err.push('كتابة صغيرة ' + e.textContent.trim().slice(0, 20));
-  if (/undefined|NaN|\{\{/.test(document.body.innerText)) err.push('قيمة ناقصة في النص');
-  // زوايا كل كتابة في الرسوم كما تظهر على الشاشة (حتى المائلة)، ثم هل تتقاطع اثنتان
-  const quad = t => { const b = t.getBBox(), m = t.getScreenCTM(), p = 1.5; return [[b.x + p, b.y + p * 2], [b.x + b.width - p, b.y + p * 2], [b.x + b.width - p, b.y + b.height - p * 2], [b.x + p, b.y + b.height - p * 2]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]); };
-  const cross = (a, b) => { for (const q of [a, b]) for (let i = 0; i < 2; i++) { const n = [q[i + 1][1] - q[i][1], q[i][0] - q[i + 1][0]], s = z => z.map(v => v[0] * n[0] + v[1] * n[1]), A = s(a), B = s(b); if (Math.max(...A) <= Math.min(...B) || Math.max(...B) <= Math.min(...A)) return false; } return true; };
-  for (const g of document.querySelectorAll('svg')) {
-    const r = g.getBoundingClientRect(); if (!r.width) continue; const over = g.classList.contains('over'), q = [...g.querySelectorAll('text')].map(t => [t.textContent, quad(t)]);
-    if (!q.length) err.push('رسم فارغ ' + g.id);
-    if (/undefined|NaN/.test(g.innerHTML)) err.push('قيمة ناقصة في ' + g.id);
-    q.forEach(([s, a], i) => {
-      if (a.some(([x, y]) => x < (over ? 0 : r.left) - 1 || x > (over ? W : r.right) + 1 || y < r.top - 2 || y > r.bottom + 2)) err.push(`خارج الرسم ${g.id}: ${s}`);
-      for (const [s2, b] of q.slice(i + 1)) if (cross(a, b)) err.push(`كتابة فوق كتابة ${g.id}: ${s} / ${s2}`);
-    });
-  }
-  return err;
-};
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright'), { serve, inspect } = require('./room-inspect');
+const out = process.argv[2], bad = [], server = serve('bathroom-2.html'), G = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/bathroom2/geom.json'), 'utf8'));
+// مقاس كل صورة هو المكتوب لها في الصفحة، فلا تقفز الصفحة وهي تُفتح
+const shapes = () => [...document.images].filter(i => i.offsetParent && i.naturalWidth && Math.abs(i.naturalWidth / i.naturalHeight - i.getAttribute('width') / i.getAttribute('height')) > .01).map(i => 'مقاس الصورة لا يطابق المكتوب ' + i.getAttribute('src'));
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${server.address().port}/bathroom-2.html`;
@@ -39,7 +13,7 @@ const inspect = () => {
   const open = async (w, h, o = {}) => {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...o }), at = `${w}${o.colorScheme === 'dark' ? ' ليلي' : ''}`;
     page.on('pageerror', e => bad.push(`${at}: ${e.message}`)); page.on('console', m => m.type() === 'error' && bad.push(`${at}: ${m.text()}`));
-    await page.goto(url + (o.hash || '')); await page.evaluate(() => document.fonts.ready); return page;
+    await page.goto(url); await page.evaluate(() => document.fonts.ready); return page;
   };
   const ok = (v, s) => { n++; if (!v) bad.push(s); };
   const scrollAll = async p => p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 50)); } scrollTo({ top: 0, behavior: 'instant' }); await new Promise(r => setTimeout(r, 250)); });
@@ -47,13 +21,13 @@ const inspect = () => {
     const p = await open(w, h, { colorScheme: dark || 'light' });
     for (const lines of [false, true]) {
       await p.click(lines ? '#asLines' : '#asPhoto'); await scrollAll(p);
-      for (const e of await p.evaluate(inspect)) bad.push(`${w}${lines ? ' خطوط' : ''}: ${e}`); n++;
+      for (const e of [...await p.evaluate(inspect), ...await p.evaluate(shapes)]) bad.push(`${w}${lines ? ' خطوط' : ''}: ${e}`); n++;
       if (out) await p.screenshot({ path: path.join(out, `bath2-${w}${lines ? '-lines' : ''}.png`), fullPage: true });
     }
     await p.close();
   }));
   // المقاسات: كل سلسلة تجمع إلى طول الحمام أو عرضه
-  const p = await open(390, 844, { hasTouch: true }), G = JSON.parse(fs.readFileSync(path.join(root, 'src/bathroom2/geom.json')));
+  const p = await open(390, 844, { hasTouch: true });
   const sums = await p.evaluate(() => {
     const o = {}; for (const id of ['plan', 'wallW', 'wallS']) { const rows = {}; for (const g of document.querySelectorAll(`#${id} .dim`)) { const l = g.querySelector('line'), v = (a) => +l.getAttribute(a), hz = Math.abs(v('y1') - v('y2')) < 1; (rows[(hz ? 'h' : 'v') + Math.round(hz ? v('y1') : v('x1'))] ||= []).push(+g.querySelector('text').textContent); } o[id] = rows; } return o;
   });

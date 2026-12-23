@@ -1,8 +1,8 @@
 """نموذج الحمام ثلاثي الأبعاد من مقاسات geom.py، وصوره (Blender / Cycles).
 
 python scene.py <منظر>[:نموذج] <ملف الصورة> [العرض بالبكسل] [العينات]      (نحو ٢٥ دقيقة للصور الخمس النهائية لكل نموذج على ٤ أنوية)
-النموذجان (geom.py): a المغسلة فوق خزانة الجهاز · b المغسلة خلف الباب، مثل hero:b
-المناظر: hero من فوق بزاوية · door من الباب · tub من الجاكوزي إلى الباب · plan من فوق تمامًا · pano صورة 360
+النماذج (geom.py): a المغسلة فوق خزانة الجهاز · b المغسلة خلف الباب · c الباب من الغرفة والمغسلة مكان الباب القديم، مثل hero:b
+المناظر: hero من فوق بزاوية · door من الباب (في c من باب الغرفة) · tub من الجاكوزي إلى الباب · plan من فوق تمامًا · pano صورة 360
 يحتاج بيئة فيها: bpy==5.2.6 shapely numpy pillow
 """
 import json, math, os, sys
@@ -142,6 +142,17 @@ def water_mat():
     return t.done(mx)
 
 
+def wood(name, tw=.14, tl=1.2):
+    """أرضية الغرفة خارج الباب: ألواح خشب فاتحة."""
+    t = NT(name); sp = t.n('ShaderNodeSeparateXYZ'); t.set(sp.inputs[0], t.n('ShaderNodeTexCoord').outputs['UV'])
+    v = t.math('DIVIDE', sp.outputs[1], tw); row = t.math('FLOOR', v); f = t.math('FRACT', v)
+    wn = t.n('ShaderNodeTexWhiteNoise', noise_dimensions='1D'); t.set(wn.inputs['W'], row)
+    cv = t.n('ShaderNodeCombineXYZ'); t.set(cv.inputs[0], t.math('MULTIPLY', sp.outputs[0], 1.6)); t.set(cv.inputs[1], t.math('MULTIPLY', sp.outputs[1], 26.)); t.set(cv.inputs[2], t.math('MULTIPLY', row, 7.3))
+    k = t.math('ADD', t.math('MULTIPLY', t.noise(cv.outputs[0], 2.2, 5., .6, .4), .7), t.math('MULTIPLY', wn.outputs['Value'], .3))
+    edge = t.rng(t.math('MINIMUM', f, t.math('SUBTRACT', 1., f)), .006, .016, 1., 0.)
+    return t.done(t.pbr(Base_Color=t.mix(edge, t.mix(k, col((.50, .37, .25)), col((.66, .52, .38))), col((.30, .22, .15))), Roughness=.45))
+
+
 def glow(name, c, power):
     t = NT(name); e = t.n('ShaderNodeEmission'); e.inputs[0].default_value = col(c); e.inputs[1].default_value = power
     return t.done(e)
@@ -167,9 +178,10 @@ M = dict(
     water=water_mat(),
     wall_t=tile('wall_t', .60, 1.20, W * .005 - .30, 0., seed=1.),
     wall_r=tile('wall_r', .60, 1.20, L * .01 - .60, 0., seed=2.),
-    wall_l=tile('wall_l', .60, 1.20, L * .01 - .60, 0., seed=3.),
-    wall_f=tile('wall_f', .60, 1.20, .75, 0., seed=4.),
+    wall_l=tile('wall_l', .60, 1.20, L * .01 - .60, 0., seed=12. if MD == 'c' else 3.),
+    wall_f=tile('wall_f', .60, 1.20, .75, 0., seed=9. if MD == 'c' else 4.),
     floor=tile('floor', .30, .30, W * .01 - .30, -L * .01, grout=.003, base=.80, vein=(.62, .625, .64), veins=.45, rough=.42, groutc=.60, seed=5.),
+    wood=wood('wood'),
     led=glow('led', (1., .90, .78), 9. if VIEW in ('hero', 'plan') else 4.),
     lamp=glow('lamp', (1., .95, .88), 6.),
 )
@@ -370,7 +382,7 @@ def ledge():
     for a in (y0 - .9, y1): cube('fr', x - 1.1, x + .1, a, a + .9, 9.1, zt - 7.1, 'panel', .12)
     for a in (9.1, zt - 8.): cube('fr', x - 1.05, x + .08, y0 + .01, y1 - .01, a, a + .9, 'panel', .12)
     cube('pan', G.LEDGE_X + 3.6, W - 2.6, G.LEDGE_END - 1.02, G.LEDGE_END - .55, 9.1, zt - 7.1, 'panel', .2)
-    if G.BASINS[MD]['side'] == 'L':
+    if G.BASINS[MD]['side'] != 'R':
         for i, (a, b) in enumerate(((0, 0), (.7, -.5), (-.4, .6))):
             for j in (0, 1): cube('fold', 123.6 + a, 148.4 + a, 109.6 + b, 137.4 + b - .5 * j, zt + i * 5. + j * 2.45, zt + i * 5. + (j + 1) * 2.45 - .05, 'towel', 1.1, seg=5)
     # نبتة صغيرة
@@ -421,8 +433,9 @@ def toilet():
 
 # ---------------------------------------------------------------- المغسلة والمرآة
 def basin():
-    B = G.BASINS[MD]; c = B['c']; X = (lambda u: u) if B['side'] == 'L' else (lambda u: W - u)      # u: البعد عن جدار المغسلة
-    xf = lambda u, v, z: P(X(u), c + v, z); d, hw, z = B['d'], B['w'] / 2, B['rim']; C = (d / 2 + 3.05, 0.); k = (d - 9.1) / 15.9
+    B = G.BASINS[MD]; c = B['c']
+    at = dict(L=lambda u, q, z: P(u, q, z), R=lambda u, q, z: P(W - u, q, z), F=lambda u, q, z: P(q, L - u, z))[B['side']]      # u: البعد عن جدار المغسلة، q: على امتداده
+    xf = lambda u, v, z: at(u, c + v, z); d, hw, z = B['d'], B['w'] / 2, B['rim']; C = (d / 2 + 3.05, 0.); k = (d - 9.1) / 15.9
     def R(u0, u1, h, r): return rnd(sbox(u0, -h, u1, h), r)
     b = z - B['h']
     lv = [(R(1., d - 7, hw - 7, 4.), b), (R(.3, d - 5.6, hw - 5.6, 4.6), b + .5), (R(.1, d - 3.2, hw - 3.4, 5.), b + 2.6), (R(0, d - 1.0, hw - 1.2, 5.2), b + 6.4), (R(0, d - .25, hw - .25, 5.2), z - 3.6), (R(0, d, hw, 5.2), z - .7)]
@@ -442,16 +455,16 @@ def basin():
     else:                     # سيفون ظاهر يدخل في الجدار
         t = C[0]; rod('trap', xf(t, 0, b - 9.), xf(t, 0, b + .5), 1.5, 'chrome')
         lathe('bottle', [(1.4, 0), (2.9, .5), (3.1, 1.4), (3.1, 9.6), (2.7, 10.4), (1.6, 10.8)], xf(t, 0, b - 18.), (0, 0, 1), 'chrome')
-        rod('trout', xf(t, 0, b - 10.4), xf(.3, 0, b - 10.4), 1.5, 'chrome'); lathe('trf', [(3.2, 0), (3.2, .4), (2., .7)], xf(0., 0, b - 10.4), (1, 0, 0), 'chrome')
+        rod('trout', xf(t, 0, b - 10.4), xf(.3, 0, b - 10.4), 1.5, 'chrome'); lathe('trf', [(3.2, 0), (3.2, .4), (2., .7)], xf(0., 0, b - 10.4), (0, 1, 0) if B['side'] == 'F' else (1, 0, 0), 'chrome')
     # صابونة
-    lathe('soap', [(2.6, 0), (2.8, .3), (2.8, 9.), (2.2, 10.2), (.9, 10.6), (.9, 12.2)], P(X(5.4), B['y0'] + 5.7, z), (0, 0, 1), 'pot')
+    lathe('soap', [(2.6, 0), (2.8, .3), (2.8, 9.), (2.2, 10.2), (.9, 10.6), (.9, 12.2)], at(5.4, B['y0'] + 5.7, z), (0, 0, 1), 'pot')
     # المرآة: لوح مدوّر الطرفين خلفه ضوء
     mr = G.MIRROR; r = mr['w'] / 2; z0, z1 = mr['bottom'], mr['bottom'] + mr['h']
     def pill(k, x0, x1, mat, nm):
         pts = [(c + (r - k) * math.cos(a), z1 - r + (r - k) * math.sin(a)) for a in np.linspace(0, math.pi, 48)] + [(c + (r - k) * math.cos(a), z0 + r + (r - k) * math.sin(a)) for a in np.linspace(math.pi, 2 * math.pi, 48)]
-        n = len(pts); vs = [P(x0, y, zz) for y, zz in pts] + [P(x1, y, zz) for y, zz in pts]
+        n = len(pts); vs = [at(x0, y, zz) for y, zz in pts] + [at(x1, y, zz) for y, zz in pts]
         return mesh(nm, vs, [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mat, angle=30)
-    pill(3.2, X(2.2), X(.3), 'led', 'halo'); pill(0, X(3.2), X(2.2), 'panel', 'mframe'); pill(.5, X(3.35), X(3.1), 'mirror', 'mirror')
+    pill(3.2, 2.2, .3, 'led', 'halo'); pill(0, 3.2, 2.2, 'panel', 'mframe'); pill(.5, 3.35, 3.1, 'mirror', 'mirror')
 
 
 # ---------------------------------------------------------------- الشطاف
@@ -508,12 +521,8 @@ def window():
 
 # ---------------------------------------------------------------- الغرفة
 FRONT, LEFT, RIGHT, TOPW, CEIL = [], [], [], [], []
-def room():
-    T = 12.
-    H = 212. if VIEW == 'hero' else G.H
-    cube('floor', 0, W, 0, L, -10, 0, 'floor')
-    RIGHT.append(cube('right', W, W + T, -T, L + (0 if VIEW in ('hero', 'door') else T), -10, H, 'wall_r'))
-    g = G.WINDOW; TOPW.append(wall_hole('top', -T, W, -T, 0, -10, H, g['x'], g['z'], g['d'] / 2, 'wall_t')); window()
+def wall_door(T, H):
+    """الباب الحالي في الجدار السفلي (a وb)."""
     LEFT.append(cube('left', -T, 0, 0, L, -10, H, 'wall_l'))
     d = G.DOOR; a, b = d['x'], d['x'] + d['w']
     FRONT.extend([cube('f1', -T, a, L, L + T, -10, H, 'wall_f'), cube('f2', b, W, L, L + T, -10, H, 'wall_f'), cube('f3', a, b, L, L + T, d['h'], H, 'wall_f'),
@@ -524,6 +533,35 @@ def room():
     for z0, z1 in ((18, 92), (104, 192)): FRONT.append(cube('dp', a + 12, b - 12, L + 6.1, L + 6.6, z0, z1, fr, .3))
     hx, hs = (a + 9, 1) if MD == 'b' else (b - 9, -1)      # المقبض على الجهة المقابلة للمفصلات: في b المفصلات جهة الكرسي
     FRONT.extend([lathe('hr', [(2.6, 0), (2.6, .7), (1.1, 1.), (1.1, 4.6)], P(hx, L + 6.5, 100), (0, 1, 0), 'chrome'), rod('hh', P(hx - .6 * hs, L + 2.4, 100), P(hx + 11.5 * hs, L + 2.4, 100), .95, 'chrome')])
+
+
+def room_door(T, H):
+    """باب الغرفة في أسفل الجدار الأيسر (c)، ومكان الباب القديم جدار كامل. يُفتح على الغرفة."""
+    d = G.RDOOR; a, b, h, j, fr = d['y'], d['y'] + d['w'], d['h'], G.TUB_L, 'paint'
+    FRONT.append(cube('f1', 0 if VIEW == 'door' else -T, W, L, L + T, -10, H, 'wall_f'))
+    LEFT.extend([cube('left', -T, 0, 0, j, -10, H, 'wall_l'), cube('left', -T, 0, j, L, h + 4.4, H, 'wall_l'), cube('lsill', -T, 0, j, L, -10, 0, 'slab'),
+                 cube('jam1', -T - 1, 1.2, j + .02, a, 0, h + 4.4, fr, .2), cube('jam2', -T - 1, 1.2, b, L - .02, 0, h + 4.4, fr, .2), cube('jam3', -T - 1, 1.2, a, b, h, h + 4.4, fr, .2),
+                 ])
+    if VIEW in ('hero', 'door'): cube('room', -T - (66 if VIEW == 'hero' else 30), -T, j, L + (T if VIEW == 'hero' else 0), -10, -.6, 'wood')      # أول أرضية الغرفة
+    x0 = -T + 1.5; w = d['w'] - .4; hy = b - 7      # المفصلات جهة الجاكوزي، والمقبض على الجهة المقابلة
+    if VIEW == 'hero':
+        y = a + .2; LEFT.append(cube('leaf_', x0 - w, x0, y, y + 4., .8, h - .3, fr, .2)); hx = x0 - w + 7
+        for z0, z1 in ((18, 92), (104, 192)): LEFT.append(cube('dp', x0 - w + 10, x0 - 10, y + 3.9, y + 4.4, z0, z1, fr, .3))
+        LEFT.extend([lathe('hr', [(2.6, 0), (2.6, .7), (1.1, 1.), (1.1, 4.6)], P(hx, y + 4., 100), (0, -1, 0), 'chrome'), rod('hh', P(hx - .6, y + 8.1, 100), P(hx + 11.5, y + 8.1, 100), .95, 'chrome')])
+        return
+    LEFT.append(cube('leaf_', x0, x0 + 4, a + .2, b - .2, .8, h - .3, fr, .2))
+    for z0, z1 in ((18, 92), (104, 192)): LEFT.append(cube('dp', x0 + 3.9, x0 + 4.4, a + 10, b - 10, z0, z1, fr, .3))
+    LEFT.extend([lathe('hr', [(2.6, 0), (2.6, .7), (1.1, 1.), (1.1, 4.6)], P(x0 + 4., hy, 100), (1, 0, 0), 'chrome'), rod('hh', P(x0 + 8.1, hy + .6, 100), P(x0 + 8.1, hy - 11.5, 100), .95, 'chrome')])
+
+
+def room():
+    T = 12.
+    H = 212. if VIEW == 'hero' else G.H
+    cube('floor', 0, W, 0, L, -10, 0, 'floor')
+    RIGHT.append(cube('right', W, W + T, -T, L + (0 if VIEW in ('hero', 'door') else T), -10, H, 'wall_r'))
+    g = G.WINDOW; TOPW.append(wall_hole('top', 0 if VIEW == 'door' and MD == 'c' else -T, W, -T, 0, -10, H, g['x'], g['z'], g['d'] / 2, 'wall_t')); window()
+    if MD == 'c': room_door(T, H)
+    else: wall_door(T, H)
     # حامل المناديل
     x, z = 104., 70.
     FRONT.extend([lathe('tpb', [(2.3, 0), (2.3, .5), (.8, .8), (.8, 6.6)], P(x + 8.4, L, z), (0, 1, 0), 'chrome'), rod('tpr', P(x + 9., L - 6.8, z), P(x - 7.4, L - 6.8, z), .7, 'chrome'),
@@ -599,7 +637,21 @@ def light_inside(k=1.):
 
 R = S.render; R.engine = 'CYCLES'; C = S.cycles
 asp = 1.
-if VIEW == 'hero':          # الجداران القريبان من الكاميرا مقطوعان: الأيسر وجدار الباب في a، والأيمن وجدار الباب في b
+if VIEW == 'hero' and MD == 'c':      # من مكان الكاميرا في b: يُرى باب الغرفة مفتوحًا والشباك؛ والجدار الأيمن وجدار الباب القديم مقطوعان
+    ghost(RIGHT + FRONT); hide(CEIL + [o for o in bpy.data.objects if o.name.startswith(('halo', 'mframe', 'mirror'))])
+    for yy, zz in ((G.SHAT_Y, G.SHAT_H), (G.SHAT_Y + 2.6, G.VALVE_H)): lathe('cap', [(2.5, 0), (2.5, .4)], P(W + .5, yy, zz), (-1, 0, 0), 'panel')
+    lathe('cap', [(3.2, 0), (3.2, .4)], P(G.BASINS['c']['c'], L + .5, 61.6), (0, 1, 0), 'panel')
+    cube('k1', W, W + 12, -12, L + 12, -10, 5., 'cut'); cube('k2', -12, W, L, L + 12, -10, 5., 'cut')
+    for o in LEFT + TOPW:         # رأس الجدار المقطوع وظهره بلون غامق، ووجهه الداخلي بلاط
+        if not o.name.startswith(('left', 'top')): continue
+        ci = len(o.data.materials); o.data.materials.append(M['cut'])
+        for f in o.data.polygons:
+            n, q = f.normal, f.center
+            if (n.z > .9 and q.z > 2.1) or q.y > .11 or (o in LEFT and (n.y < -.9 and q.y < -L * .01 + .01 or q.x < -.11)) or (o in TOPW and n.x > .9 and q.x > W * .01 - .01): f.material_index = ci
+    world((1., 1., 1.), .50); az = math.radians(float(os.environ.get('AZ', 33)))
+    area('key', (3.4, -3.4, 4.6), (.8, -1., .5), 1.5, 1.5, 200., (1., .985, .96)); area('fill', (1.0, -5.6, 3.0), (.8, -1., .6), 3., 2., 30., (.96, .98, 1.))
+    camera((.80 + 5.81 * math.sin(az), -1.10 - 5.81 * math.cos(az), 4.55), (.74, -1.10, .72), 58.); R.film_transparent = True
+elif VIEW == 'hero':        # الجداران القريبان من الكاميرا مقطوعان: الأيسر وجدار الباب في a، والأيمن وجدار الباب في b
     mir = MD == 'b'; near = RIGHT if mir else LEFT
     ghost(near + FRONT); hide(CEIL + ([] if mir else [o for o in bpy.data.objects if o.name.startswith('end')]))
     if mir:                 # ظهر قاعدتي الشطاف يُرى من خلف الجدار المقطوع: غطاء أبيض
@@ -617,6 +669,17 @@ if VIEW == 'hero':          # الجداران القريبان من الكام�
     area('key', (m(-1.9), -3.4, 4.6), (.8, -1., .5), 1.5, 1.5, 200., (1., .985, .96)); area('fill', (1.0, -5.6, 3.0), (.8, -1., .6), 3., 2., 30., (.96, .98, 1.))
     az = math.radians(float(os.environ.get('AZ', 33 if mir else -54.8)))
     camera((.80 + 5.81 * math.sin(az), -1.10 - 5.81 * math.cos(az), 4.55), (.80 if not mir else .74, -1.10, .72), 58.); R.film_transparent = True
+elif VIEW == 'door' and MD == 'c':      # من باب الغرفة، والجدار الأيسر لا تراه الكاميرا
+    j = G.TUB_L
+    for o in LEFT: o.visible_camera = o.name.startswith('lsill')
+    o = cube('side', -.5, -.03, .3, j - .3, 0, G.TUB_H - .4, glow('side', (.74, .75, .755), 1.))      # جانب الجاكوزي الملاصق للجدار المرفوع
+    o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = False
+    hide([o for o in LEFT if o.name.startswith(('jam', 'leaf_', 'dp', 'hr', 'hh'))]); area('room', P(-150, 184, 230), P(-45, 184, 0), 1.2, 1.2, 14.)
+    for x0, x1, y0, y1, z0, z1 in ((-.6, -.02, -12, 0, -10, H), (-.6, -.02, L, L + 12, -10, H), (-.6, -.02, 0, j, -10, 0), (-12, -.6, j - .5, j - .02, -10, 0)):
+        o = cube('sec', x0, x1, y0, y1, z0, z1, glow('cutface', (.17, .18, .185), 1.)); o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = False
+    world((1., 1., 1.), .25); light_inside(1.); asp = 1.; R.film_transparent = True
+    e = [float(v) for v in os.environ.get('EYE', '-96,112,172,90,112,46,17').split(',')]
+    camera(P(*e[:3]), P(*e[3:6]), e[6])
 elif VIEW == 'door':      # من جهة الباب، وجدار الباب لا تراه الكاميرا: المكان نفسه في النموذجين حتى يُقارنا
     for o in FRONT: o.visible_camera = False
     hide([o for o in FRONT if o.name.startswith(('fr1', 'fr2', 'fr3'))])
@@ -636,7 +699,8 @@ elif VIEW == 'plan':
     S.camera.rotation_euler = (0, 0, 0)
 elif VIEW == 'pano':
     world((1., 1., 1.), .3); light_inside(1.25); asp = .5
-    o = camera(P(60, 180, 150), P(60, 0, 150), 20.); o.data.type = 'PANO'; o.data.panorama_type = 'EQUIRECTANGULAR'
+    ex, ey = (46, 178) if MD == 'c' else (60, 180)      # مكان العين: مثله في pano.js
+    o = camera(P(ex, ey, 150), P(ex, 0, 150), 20.); o.data.type = 'PANO'; o.data.panorama_type = 'EQUIRECTANGULAR'
 
 R.resolution_x = PX; R.resolution_y = round(PX * asp); R.resolution_percentage = 100
 C.device = 'CPU'; C.samples = SPP; C.use_adaptive_sampling = True; C.adaptive_threshold = .02 if SPP > 100 else .05

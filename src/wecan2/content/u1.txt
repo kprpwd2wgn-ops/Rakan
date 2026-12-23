@@ -69,8 +69,8 @@ qm fantastic | مُمِلٌّ; لَا بَأْسَ
 s [A] What did you do over the weekend? | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟
 s [B] I cooked a big breakfast. | طَبَخْتُ فَطُورًا كَبِيرًا.
 s [A] That's fantastic! | هَذَا مُدْهِشٌ!
-you What did you do over the weekend? | I played computer games. | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟ | I ____.
-you He watched a film about sharks. | That's scary! | شَاهَدَ فِلْمًا عَنْ أَسْمَاكِ الْقِرْشِ. | That's scary/great/fantastic/okay/boring.
+you What did you do over the weekend? | I played computer games. | مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟ | I ____. / We ____.
+you He watched a film about sharks. | That's scary! | شَاهَدَ فِلْمًا عَنْ أَسْمَاكِ الْقِرْشِ. | That's scary/great/fantastic/okay/boring. / That's ____.
 t Workbook | أَخْبَارُ الْأَصْدِقَاءِ
 s I spoke to my friend on the phone. | تَكَلَّمْتُ مَعَ صَدِيقِي بِالْهَاتِفِ. | الْفِعْلُ ‹speak› لَا يَأْخُذُ ‹#ed›، بَلْ يَتَغَيَّرُ مِنَ الدَّاخِلِ فَيَصِيرُ ‹spoke›.
 w documentary | فِلْمٌ وَثَائِقِيٌّ | 🎥 | يَعْرِضُ أَشْيَاءَ حَقِيقِيَّةً، لَا قِصَّةً خَيَالِيَّةً.
@@ -152,8 +152,8 @@ s Mohammed kicked his new football. | رَكَلَ مُحَمَّدٌ كُرَت
 s Fatimah cooked dinner last night. | فَاطِمَةُ طَبَخَتِ الْعَشَاءَ اللَّيْلَةَ الْمَاضِيَةَ.
 w skating | التَّزَلُّجُ | ⛸️
 w dinner | الْعَشَاءُ | 🍽️
-you Ali watched a film over the weekend. | So did I. | شَاهَدَ عَلِيٌّ فِلْمًا فِي نِهَايَةِ الْأُسْبُوعِ. | So did I. / I didn't.
-you Did you play outside yesterday? | Yes, I did. | هَلْ لَعِبْتَ فِي الْخَارِجِ أَمْسِ؟ | Yes, I did. / No, I didn't.
+you Ali watched a film over the weekend. | So did I. | شَاهَدَ عَلِيٌّ فِلْمًا فِي نِهَايَةِ الْأُسْبُوعِ. | So did I. / I didn't. / Me, too *.
+you Did you play outside yesterday? | Yes, I did. | هَلْ لَعِبْتَ فِي الْخَارِجِ أَمْسِ؟ | Yes, I did. / No, I didn't. / Yes, I played ____.
 t Because | لِأَنَّ
 > كَلِمَةُ ‹because› مَعْنَاهَا لِأَنَّ. نَقُولُهَا لِنَذْكُرَ السَّبَبَ.
 s Pete cooked breakfast because he was hungry. | طَبَخَ بِيتْ الْفَطُورَ لِأَنَّهُ كَانَ جَائِعًا.
@@ -222,7 +222,7 @@ s How much cheese do we need? | كَمْ نَحْتَاجُ مِنَ الْجُ�
 w eggs | بَيْضٌ | 🥚
 w fridge | ثَلَّاجَةٌ | svg:fridge
 w apple pie | فَطِيرَةُ التُّفَّاحِ | 🥧
-you How much milk do you drink in the morning? | I drink two cups. | كَمْ تَشْرَبُ مِنَ الْحَلِيبِ فِي الصَّبَاحِ؟ | (I drink) (about) ____ cups/cup (of milk). / I don't drink milk.
+you How much milk do you drink in the morning? | I drink two cups. | كَمْ تَشْرَبُ مِنَ الْحَلِيبِ فِي الصَّبَاحِ؟ | (I drink) (about) ____ cups/cup/glasses/glass (of milk). / I drink ____ milk. / I don't drink milk. / A lot *.
 t The menu | قَائِمَةُ الطَّعَامِ
 w menu | قَائِمَةُ الطَّعَامِ | 📜
 w restaurant | مَطْعَمٌ | 🍽️
@@ -253,7 +253,7 @@ s [Saeed] I'd like leek soup and spaghetti, please. | أُرِيدُ حَسَا�
 s [Waiter] Sure. Just a moment. | حَاضِرٌ. لَحْظَةً وَاحِدَةً.
 s [Waiter] Just a minute. | دَقِيقَةً وَاحِدَةً.
 s [Noura] I'd like ice cream and honey tea, please. | أُرِيدُ مُثَلَّجَاتٍ وَشَايًا بِالْعَسَلِ، مِنْ فَضْلِكَ.
-you What would you like? | I'd like pizza, please. | مَاذَا تُحِبُّ أَنْ تَطْلُبَ؟ | I'd like ____ (please). / I would like ____ (please).
+you What would you like? | I'd like pizza, please. | مَاذَا تُحِبُّ أَنْ تَطْلُبَ؟ | I'd like ____ (please). / ____ please. / Can I have ____ (please)? / I'll have ____ (please).
 qa What would you like? | I'd like green salad, please. | I like you. | Yes, I do.
 qo I'd like some ice cream, please.
 w round | دَائِرِيٌّ | ⚪
@@ -341,7 +341,7 @@ w vegetables | خُضَارٌ | 🥕
 w sandwiches | شَطَائِرُ | 🥪
 qg You can buy [mangos] at a fruit store. | sandals, books
 qg You can buy a snowboard at a [sports] store. | shoe, fruit
-you Where can I get some shoes? | Right over there. | أَيْنَ أَجِدُ أَحْذِيَةً؟ | Right over there. / Over there.
+you Where can I get some shoes? | Right over there. | أَيْنَ أَجِدُ أَحْذِيَةً؟ | Right over there. / Over there. / (Right) over there *. / At/In the ____.
 qk sand
 qk tent
 

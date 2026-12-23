@@ -1,0 +1,18 @@
+{
+  // «اقرأ مع سارا ورايان» في Cloudflare: https://read.almuhimma.workers.dev
+  // الخدمة هي ملف خدمة روبو نفسه (../robo/worker.js، والشرح في أعلاه)، ولها مخزنها وحارسها ومتغير LIST: الفهرس الذي تأخذ به البرنامج من نسخة GitHub Pages.
+  // هذا الملف سجلّ لإعداداتها. يلزم الرفع حين يتغير worker.js أو هذا الملف فقط (كما في HANDOFF.md، المهمة ع). أما البرنامج وأصواته فتأخذها بنفسها
+  "name": "read",
+  "main": "../robo/worker.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "LIST": "read-with-sara-brian/site.json" },
+  // سجلّ لما تكتبه الخدمة بنفسها فقط (النسخ وأخطاؤه)، بلا سجلّ الطلبات: فلا تُحفظ عناوين الأجهزة
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
+  // مخزن الملفات: اسمه في الحساب read-site، ورقمه يُكتب هنا (id) عند الرفع بـ wrangler
+  "kv_namespaces": [{ "binding": "SITE" }],
+  "durable_objects": { "bindings": [{ "name": "KEEPER", "class_name": "Keeper" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Keeper"] }],
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

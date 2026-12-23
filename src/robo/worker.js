@@ -6,6 +6,9 @@
    وفيه بصمة كل ملف، ويُدفع كل شيء إلى GitHub كالمعتاد. وتنظر الخدمة كل خمس دقائق في فهرس نسخة GitHub Pages: إذا تغيّر أخذ «الحارس» (Keeper) الملفات
    الجديدة وحدها، وتأكد من بصمة كل ملف، ثم بدّل الإصدار كله مرة واحدة. فلا يظهر إصدار ناقص، ولا ملف قديم مع ملف جديد.
 
+   ومن هذا الملف نفسه خدمة ثانية وحدها اسمها read، لبرنامج «اقرأ مع سارا ورايان» (https://read.almuhimma.workers.dev): لها مخزنها وحارسها،
+   والفرق المتغير LIST فقط (src/read/wrangler.jsonc)، وهو اسم الفهرس الذي تنظر فيه. بلا هذا المتغير تعمل كما كانت لبرامج روبو.
+
      /            صفحة البداية (robo/index.html)       /1  /2  /science    البرامج الثلاثة (الأسماء القصيرة من «go» في الفهرس)
      /status      أي إصدار يُعرض، وهل يُنسخ إصدار جديد  /update             انظر الآن هل صدر جديد (node tools/robo-cloud.js) */
 import { DurableObject } from 'cloudflare:workers';
@@ -22,9 +25,9 @@ const keeper = env => env.KEEPER.get(env.KEEPER.idFromName('robo'));
 
 // فهرس نسخة GitHub، ولا يُقبل إلا إذا كان كاملًا صحيح الشكل
 async function list(env) {
-  const s = await (await git(env, LIST)).json(), all = Object.entries(s.files || {}), go = Object.values(s.go || {});
+  const s = await (await git(env, env.LIST || LIST)).json(), all = Object.entries(s.files || {}), go = Object.values(s.go || {});
   if (!/^[0-9a-f]{12}$/.test(s.id) || !all.length || all.length > 400 || !go.length || !own(s.go, '') || !go.every(f => own(s.files, f)) ||
-    !all.every(([f, h]) => /^[\w-]+(\/[\w-]+)*\.(html|json|png|mp3)$/.test(f) && /^[0-9a-f]{64}$/.test(h))) throw new Error('bad ' + LIST);
+    !all.every(([f, h]) => /^[\w-]+(\/[\w-]+)*\.(html|json|png|mp3)$/.test(f) && /^[0-9a-f]{64}$/.test(h))) throw new Error('bad ' + (env.LIST || LIST));
   return s;
 }
 

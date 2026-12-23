@@ -292,6 +292,8 @@ def build_read():
     assert n==9,n
     open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
     print('built read-with-sara-brian.html',len(html))
+    # the list for its Cloudflare copy, https://read.almuhimma.workers.dev (src/read/wrangler.jsonc); node tools/read-cloud.js asks the copy to look at once and checks what it shows
+    p='read-with-sara-brian'; cloud_list(p+'/site.json',{'':p+'.html'},[p])
 # ---- روبو يشرح العلوم: python3 src/build.py science  ->  science-3-explain.html ----
 # The lessons are src/science/content/*.txt (read and checked by src/science/content.py); the page is page.html with
 # style.css, art.js, app.js and stations.js. Its voices: tools/science-voices.py (Brian, packed per lesson).
@@ -346,16 +348,18 @@ def build_mission():
 # voice packs alone, run it by itself. node tools/robo-cloud.js asks the copy to look at once and checks what it shows.
 ROBO={'1':'we-can-3-explain','2':'we-can-3-explain-2','science':'science-3-explain'}
 def build_robo():
+    cloud_list('robo/site.json',{'':'robo/index.html',**{k:p+'.html' for k,p in ROBO.items()}},ROBO.values(),['robo/index.html'])
+# the list a Cloudflare copy takes its programs by (robo and read): out the list, go the short names, progs the programs (page, icons, voice packs), names other files
+def cloud_list(out,go,progs,names=()):
     import hashlib
-    rd=lambda f:open(os.path.join(O,f),'rb').read(); files={}; v={}
-    names=['robo/index.html']
-    for p in ROBO.values():
+    rd=lambda f:open(os.path.join(O,f),'rb').read(); files={}; v={}; names=list(names)
+    for p in progs:
         names+=[p+'.html',p+'-icon-v2.png',p+'-icon-192.png']+[f'{p}/voices/{f}' for f in sorted(os.listdir(os.path.join(O,p,'voices'))) if f.endswith(('.mp3','.json'))]
         for a in json.loads(rd(f'{p}/voices/packs.json'))['packs'].values():
             f,ver=a.split('?v='); f=f'{p}/voices/{f}'; assert hashlib.sha1(rd(f)).hexdigest()[:8]==ver,(f,'is not the pack packs.json tells of: pack the voices again'); v[f]=ver
     for f in names: files[f]=hashlib.sha256(rd(f)).hexdigest()
-    go={'':'robo/index.html',**{k:p+'.html' for k,p in ROBO.items()}}; cid=hashlib.sha256(json.dumps([go,files,v]).encode()).hexdigest()[:12]
-    open(os.path.join(O,'robo','site.json'),'w',encoding='utf-8').write(json.dumps({'id':cid,'go':go,'files':files,'v':v},indent=1)+'\n'); print('built robo/site.json',cid,len(files),'files')
+    cid=hashlib.sha256(json.dumps([go,files,v]).encode()).hexdigest()[:12]
+    open(os.path.join(O,out),'w',encoding='utf-8').write(json.dumps({'id':cid,'go':go,'files':files,'v':v},indent=1)+'\n'); print('built',out,cid,len(files),'files')
 # ---- صائدو الأخطاء Typo Hunters (برنامج الإملاء): python3 src/build.py typo  ->  typo-hunters.html ----
 # Lessons and words: src/typo/content/*.txt, read and checked by src/typo/content.py. The page is page.html with style.css, the
 # scripts of src/typo/js/ and the fonts of src/typo/fonts/ (Lilita One, Lexend, Andika, all under the Open Font License), all inline.

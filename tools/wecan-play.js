@@ -90,8 +90,11 @@ const { chromium } = require('playwright');
           if (s.k === 'cha') { const ls = CHANTS[s.c].lines.map(l => l[0]); return (bad ? ls.slice(0, Math.ceil(ls.length / 2)) : ls).join(' '); }
           const ps = answerPieces(answerAlts(s)[0]);
           const ws = ps.map(p => ({ t: p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0], must: p.k !== 'slot' && p.k !== 'star' && p.k !== 'opt' })).filter(w => w.t);
-          let drop = bad ? (ws.length >= 7 ? 2 : 1) : 0;   // a wrong answer leaves out the last word or two that must be there
-          return ws.reverse().filter(w => !(w.must && drop > 0 && drop--)).reverse().map(w => w.t).join(' ');
+          const without = (list, n) => { let k = n; return list.filter(w => !(w.must && k > 0 && k--)); };
+          if (!bad) return ws.map(w => w.t).join(' ');
+          // a wrong answer leaves out the last words that must be there, or the first ones: as few as the card still corrects
+          for (const n of [1, 2, 3]) for (const c of [without(ws.slice().reverse(), n).reverse(), without(ws, n)]) { const t = c.map(w => w.t).join(' '); if (t && !checkAnswer(s, t).ok) return t; }
+          return 'banana';
         }, bad);
         await page.evaluate(t => { EAR.fake = () => t; }, said);
         if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }

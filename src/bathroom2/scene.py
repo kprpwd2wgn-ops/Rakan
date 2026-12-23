@@ -2,7 +2,7 @@
 
 python scene.py <منظر>[:لون] <ملف الصورة> [العرض بالبكسل] [العينات]
 الألوان: w أبيض رخامي · b بيج دافئ · g رمادي هادئ
-المناظر: door من الباب · in من المروش إلى الباب · hero من فوق بزاوية · long المقطع الطولي (جدار الشباكين كله) · plan من فوق تمامًا · pano صورة 360
+المناظر: door من الباب · in من المروش إلى الباب · hero من فوق بزاوية · long المقطع الطولي (جدار الشباكين كله) · plan من فوق تمامًا · pano صورة 360 · wall وfloor وwood وmetal صور قريبة للخامات
 يحتاج بيئة فيها: bpy==5.2.6 shapely numpy pillow
 """
 import json, math, os, sys
@@ -226,7 +226,7 @@ def linen():
     path = lambda dz: [(5.0, z - 40 + dz), (5.1, z - 26), (5.3, z - 8), (5.5, z + .2), (6.6, z + 1.4), (7.7, z + .2), (8.2, z - 8), (8.6, z - 30), (8.8, z - 58 + dz)]
     o += [cloth('towel', path(0), y0 + 6, y0 + 40, 'towel'), cloth('towel2', [(a, b if i < 7 else b + 22) for i, (a, b) in enumerate(path(0))], y0 + 43, y1 - 5, 'mat', .3)]
     LEFT.extend(o)
-    prism('rug', rnd(sbox(7, 127, 53, 192), 3), 0, 1.5, 'mat', .6, seg=4)
+    if VIEW != 'floor': prism('rug', rnd(sbox(7, 127, 53, 192), 3), 0, 1.5, 'mat', .6, seg=4)
 
 
 room(); shower(); vanity(); toilet(); linen()
@@ -281,6 +281,10 @@ elif VIEW == 'plan':
     hide(CEIL + FRONT + LEFT); world((1., 1., 1.), .75); asp = L / W
     area('key', (-1.6, .9, 5.2), (.75, -1.9, .3), 1.8, 1.8, 260.)
     camera((W * .005, -L * .005, 7.), (W * .005, -L * .005, 0), ortho=max(W, L) * .01); S.camera.rotation_euler = (0, 0, 0)
+elif VIEW in ('wall', 'floor', 'wood', 'metal'):          # صور قريبة للخامات: من أين، وإلى أين، والعدسة
+    world((1., 1., 1.), .0); light_inside(1.); q = G.BASIN
+    a, b, f = dict(wall=(P(28, 128, 150), P(47, 0, 141), 53.), floor=(P(30, 190, 86), P(70, 108, 0), 36.), wood=(P(44, 268, 92), P(W - q['d'] + 6, q['y1'] - 16, 62), 42.), metal=(P(W - 74, q['c'] + 34, 122), P(W - 14, q['c'] - 1, 91), 50.))[VIEW]
+    camera(a, b, f); S.camera.data.dof.use_dof = True; S.camera.data.dof.focus_distance = (Vector(b) - Vector(a)).length; S.camera.data.dof.aperture_fstop = dict(metal=5.6, wood=6.).get(VIEW, 8.)
 elif VIEW == 'pano':
     world((1., 1., 1.), .0); light_inside(1.1); asp = .5
     o = camera(P(55, 232, 150), P(55, 0, 150), 20.); o.data.type = 'PANO'; o.data.panorama_type = 'EQUIRECTANGULAR'

@@ -117,11 +117,11 @@ def room():
     # السقف: إنارة غائرة ومروحة شفط
     CEIL.append(cube('ceil', 0 if VIEW == 'long' else -T, W + T, -T, L + T, H, H + 6, 'paint'))
     for x, y in LAMPS: CEIL.extend([lathe('dl', [(4.6, 0), (4.6, .3), (3.8, .5)], P(x, y, H), (0, 0, -1), 'paint'), lathe('dle', [(3.5, 0), (3.5, .56)], P(x, y, H), (0, 0, -1), 'lamp')])
-    CEIL.append(cube('fan', 68, 92, 208, 232, H - 1.4, H, 'paint', .4))
-    for i in range(7): CEIL.append(cube('fs', 71, 89, 212 + i * 2.6, 213.1 + i * 2.6, H - 1.5, H - 1.35, 'dark'))
+    f = G.FAN; CEIL.append(cube('fan', f['x0'], f['x1'], f['y0'], f['y1'], H - 1.4, H, 'paint', .4))
+    for i in range(7): CEIL.append(cube('fs', f['x0'] + 3, f['x1'] - 3, f['y0'] + 4 + i * 2.6, f['y0'] + 5.1 + i * 2.6, H - 1.5, H - 1.35, 'dark'))
 
 
-LAMPS = ((52, 62), (110, 62), (52, 168), (110, 168), (52, 262), (110, 262), (52, 345), (110, 345))
+LAMPS = G.LAMPS
 
 
 # ---------------------------------------------------------------- المروش والحاجز الزجاجي

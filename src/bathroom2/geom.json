@@ -147,6 +147,10 @@
   "walls10": 27
  },
  "slope": 2.0,
+ "lamps": 8,
+ "lamps_wet": 2,
+ "fan": 24,
+ "air": 120,
  "drop": 2.4,
  "opening": 59.599999999999994,
  "basin_front": 114.6,

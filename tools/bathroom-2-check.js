@@ -35,7 +35,7 @@ const shapes = () => [...document.images].filter(i => i.offsetParent && i.natura
   ok(has('plan', G.L, 1) === 1 && has('plan', G.L, 6) === 1, 'سلسلة الطول في المخطط لا تساوي طول الحمام'); ok(has('plan', G.W, 1) === 1 && has('plan', G.W, 2) === 1, 'سلسلة العرض في المخطط');
   ok(has('wallW', G.L, 5) === 2, 'سلسلتا جدار الشباكين لا تساويان طول الحمام ' + JSON.stringify(sums.wallW)); ok(has('wallS', G.W, 2) === 2, 'سلسلتا جدار المروش لا تساويان عرض الحمام');
   // التصرف: على مقاس الجوال
-  ok(await p.locator('#items tr').count() === 14 && !(await p.locator('#items').innerText()).includes('undefined'), 'قائمة الشراء 14 قطعة'); ok(await p.locator('.mats img').count() === 4, 'صور الخامات');
+  ok(await p.locator('#items tr').count() === 17 && !(await p.locator('#items').innerText()).includes('undefined') && G.lamps_wet === 2, 'قائمة الشراء 17 قطعة، واثنان من السبوتات فوق المروش'); ok(await p.locator('.mats img').count() === 4, 'صور الخامات');
   ok(await p.locator('#plan image').count() === 1, 'المخطط صورة'); await p.click('#asLines'); ok(await p.locator('#plan image').count() === 0, 'المخطط خطوط'); await p.click('#asPhoto');
   await p.locator('.nums').first().click(); ok(await p.locator('.over text').count() === 0, 'إخفاء المقاسات'); await p.locator('.nums').last().click(); ok(await p.locator('#longDims text').count() === 6 && await p.locator('#heroDims text').count() === 6, 'إظهار المقاسات');
   await p.locator('#view').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.getElementById('wait').hidden, null, { timeout: 15000 });

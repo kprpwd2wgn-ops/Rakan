@@ -39,6 +39,8 @@ SHATTAF = dict(y=WC['y0'] - 11.0, h=65.0, valve=28.0)
 PAPER = dict(y=WC['y1'] + 12.0, h=70.0)
 TOWEL = dict(y0=132.0, y1=192.0, h=140.0)               # على الجدار الأيسر، قريبة من مدخل المروش
 FLOOR_DRAIN = dict(x=146.0, y=L - 30.0, s=10.0)
+LAMPS = [(x, y) for y in (62, 168, 262, 345) for x in (52, 110)]       # إنارة السقف الغائرة
+FAN = dict(x0=68, x1=92, y0=208, y1=232)                # مروحة الشفط
 
 # ---- الحمام الآن، من رسمتها الأولى بالتقريب ----
 NOW = dict(deck=170.0,                                  # نهاية منصة الجاكوزي
@@ -61,6 +63,7 @@ def tiles():
 def data():
     return dict(W=W, L=L, H=H, windows=WINDOWS, door=DOOR, wc=WC, glass=GLASS, head=HEAD, mixer=MIXER_Z, hand=HAND_Z, drain=DRAIN, niche=NICHE, tile=TILE, basin=BASIN,
                 mirror=MIRROR, shattaf=SHATTAF, paper=PAPER, towel=TOWEL, fdrain=FLOOR_DRAIN, now=NOW, max=MAXI, code=CODE, tiles=tiles(), slope=SLOPE,
+                lamps=len(LAMPS), lamps_wet=sum(y < GLASS['y'] for _, y in LAMPS), fan=FAN['x1'] - FAN['x0'], air=math.ceil(W * L * H / 1e6 * 8 / 10) * 10,      # المروحة: تبدّل هواء الحمام 8 مرات في الساعة
                 drop=GLASS['y'] * SLOPE / 100,
                 opening=W - GLASS['w'],                 # مدخل المروش
                 basin_front=W - BASIN['d'],             # أمام المغسلة حتى الجدار الأيسر

@@ -15,6 +15,7 @@ const PAGES = ['https://kprpwd2wgn-ops.github.io'];        // الصفحات ا�
 const KEEP = 12 * 3600;                                    // تبقى الرسالة والملف ١٢ ساعة ثم يُمسحان
 const TEXT = 4096, FILE = 2 * 1048576, PART = 1048576;     // أكبر رسالة، وأكبر ملف، وحجم القطعة في المخزن
 const BURST = 120, PER_SEC = 2;                            // طلبات الجهاز الواحد: ١٢٠ دفعة ثم اثنان في الثانية
+const MSGS = 2000, PARTS = 300, LATER = 500;                // أكثر ما يُحفظ معًا: الرسائل، وقطع الملفات (نحو ٣٠٠ ميغابايت)، والمؤجَّلات
 const TOPIC = /^nm[0-9a-f]{32}$/;
 // عناوين التنبيهات المعروفة فقط، حتى لا يستعمل أحد الخدمة ليرسل إلى مواقع أخرى
 const PUSH = /^https:\/\/(([\w-]+\.)*push\.apple\.com|fcm\.googleapis\.com|jmt17\.google\.com|([\w-]+\.)*push\.services\.mozilla\.com|([\w-]+\.)*notify\.windows\.com)\//;
@@ -76,19 +77,20 @@ export class Postman extends DurableObject {
   async publish(topic, b, { f, keep, delay }, origin) {
     const m = { id: newId(), time: now(), ...(keep && { expires: now() + KEEP }), event: 'message', topic };
     if (f || b.length > TEXT) {
-      if (b.length > FILE) return no(413, 41301, 'attachment too large');
+      if (b.length > FILE || this.one('SELECT COUNT(*) AS n FROM file').n >= PARTS) return no(413, 41301, 'attachment too large, or the store is full');
       const id = m.id + '.bin';
       for (let i = 0; i * PART < Math.max(1, b.length); i++) this.sql.exec('INSERT INTO file VALUES (?, ?, ?, ?)', id, i, now() + KEEP, b.slice(i * PART, (i + 1) * PART).buffer);
       m.message = 'You received a file: ' + (f || id); m.attachment = { name: f || id, type: 'application/octet-stream', size: b.length, expires: now() + KEEP, url: origin + '/file/' + id };
     } else m.message = new TextDecoder().decode(b) || 'triggered';
     const wait = delay ? parseInt(delay) : 0;
     if (delay && !(wait >= 1 && wait <= 3 * 86400)) return no(400, 40004, 'bad delay');
+    if (wait && this.one('SELECT COUNT(*) AS n FROM due').n >= LATER) return no(429, 42901, 'limit reached: too many delayed messages');
     if (wait) { m.time += wait; this.sql.exec('INSERT INTO due (at, keep, body) VALUES (?, ?, ?)', Date.now() + wait * 1000 / (+this.env.FAST || 1), keep ? 1 : 0, JSON.stringify(m)); }
     else this.deliver(m, keep);
     await this.plan(); return json(m);
   }
   deliver(m, keep) {
-    if (keep) this.sql.exec('INSERT INTO msg (id, topic, ends, body) VALUES (?, ?, ?, ?)', m.id, m.topic, m.expires, JSON.stringify(m));
+    if (keep) { this.sql.exec('INSERT INTO msg (id, topic, ends, body) VALUES (?, ?, ?, ?)', m.id, m.topic, m.expires, JSON.stringify(m)); this.sql.exec('DELETE FROM msg WHERE n <= (SELECT MAX(n) FROM msg) - ?', MSGS); }
     for (const l of this.live) if (l.topics.includes(m.topic)) l.send(m);
     for (const s of this.sql.exec('SELECT * FROM sub').toArray()) if (JSON.parse(s.topics).includes(m.topic)) this.ctx.waitUntil(this.push(s, JSON.stringify({ event: 'message', subscription_id: s.id, message: m })));
   }
@@ -168,10 +170,10 @@ export class Postman extends DurableObject {
     for (let i = 1; i <= 3; i++) {
       let r = null;
       try {
-        const { pub } = await this.vapid(), t = await this.token(new URL(s.endpoint).origin);
+        const { pub } = await this.vapid(), at = new URL(s.endpoint), t = await this.token(at.origin);
         r = await fetch(s.endpoint, { method: 'POST', body: await this.seal(s, text), headers: { TTL: String(KEEP), Urgency: 'high', 'Content-Type': 'application/octet-stream', 'Content-Encoding': 'aes128gcm', Authorization: `vapid t=${t}, k=${pub}` } });
-        const say = r.ok ? '' : (await r.text()).slice(0, 200); if (r.ok) { if (r.body) await r.body.cancel(); return; }
-        console.log('push', r.status, say);
+        const say = r.ok ? '' : (await r.text()).slice(0, 200); console.log('push', at.host, r.status, say);      // في سجلّ الحساب: من ردّ وبماذا، ولا شيء عن المهمة ولا الجهاز
+        if (r.ok) { if (r.body) await r.body.cancel(); return; }
         if (r.status === 404 || r.status === 410) { this.sql.exec('DELETE FROM sub WHERE endpoint = ?', s.endpoint); return; }   // الجهاز ألغى التنبيهات أو حذف البرنامج
         if (r.status < 500 && r.status !== 429) return;
       } catch (e) { console.log('push', e && e.message); }

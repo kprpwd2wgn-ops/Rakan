@@ -27,18 +27,34 @@ def bare(t):
     return re.sub('[إأآٱ]', 'ا', t).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
 
 
+PEN = []
+
+
 def pen(clips):
-    from faster_whisper import WhisperModel
-    w = WhisperModel(ear.MODEL, device='cpu', compute_type='int8', cpu_threads=1)
-    return [' '.join(s.text.strip() for s in w.transcribe(ear.load_audio(str(c)), language='ar', beam_size=5, temperature=0,
-                                                          condition_on_previous_text=False)[0]) for c in clips]
+    """what Whisper writes when it hears each clip, one clip at a time; a short clip gets a short window, five times as fast as 30 s"""
+    import ctranslate2
+    import numpy as np
+    if not PEN:
+        from faster_whisper import WhisperModel
+        from faster_whisper.tokenizer import Tokenizer
+        w = WhisperModel(ear.MODEL, device='cpu', compute_type='int8', cpu_threads=1)
+        PEN.extend([w, Tokenizer(w.hf_tokenizer, True, task='transcribe', language='ar')])
+    w, tok = PEN
+    out = []
+    for c in clips:
+        x = ear.load_audio(str(c))[:480000]
+        n = min(3000, max(500, (len(x) // 160 + 299) // 200 * 200))        # its length and a second or more of silence
+        f = w.feature_extractor(np.pad(x, (0, n * 160 - len(x))) if n * 160 > len(x) else x[:n * 160], padding=0)[:, :n].astype('float32')
+        r = w.model.generate(ctranslate2.StorageView.from_array(np.ascontiguousarray(f[None])),
+                             [list(tok.sot_sequence) + [tok.no_timestamps]], beam_size=2, max_length=200)
+        out.append(tok.decode(r[0].sequences_ids[0]).strip())
+    return out
 
 
 def write(clips, workers=4):
-    parts = [list(range(k, len(clips), workers)) for k in range(workers)]
+    parts = [clips[k:k + 8] for k in range(0, len(clips), 8)]
     with ProcessPoolExecutor(workers) as ex:
-        got = list(ex.map(pen, [[clips[i] for i in p] for p in parts]))
-    return [t for _, t in sorted((i, t) for p, g in zip(parts, got) for i, t in zip(p, g))]
+        return [t for g in ex.map(pen, parts) for t in g]
 
 
 def heard(e):

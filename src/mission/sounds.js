@@ -27,11 +27,11 @@ const SND = {
   ctx: null, out: null, noise: null, clips: {}, live: new Set(),
   // نظام الآيباد قد يُسكت الصوت بعد الخروج من البرنامج والعودة إليه وحالته ما زالت «يعمل»، ولا يصلحه إلا صوت جديد يُفتح داخل لمسة.
   // stale: خرج من البرنامج منذ آخر لمسة، فلا نثق بالصوت حتى يلمس الشاشة
-  stale: false, still: 0, last: -1,
+  stale: false, still: 0, last: -1, born: 0, blind: false,
   open() {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const c = this.ctx = new AC(), lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
-    this.out = c.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(c.destination); this.still = 0; this.last = -1; if (this.noise) return;
+    this.out = c.createGain(); this.out.gain.value = 1; this.out.connect(lim); lim.connect(c.destination); this.still = 0; this.last = -1; this.born = Date.now(); if (this.noise) return;
     const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
     this.noise = b;
   },
@@ -45,10 +45,12 @@ const SND = {
   },
   get ready() { return !!this.ctx && this.ctx.state === 'running'; },
   get sure() { return this.ready && !this.stale; },
-  // كل ثانية في الآيباد: ساعة الصوت واقفة أو قطعه النظام (مكالمة أو منبّه)، فنطلب لمسة من جديد
+  // كل ثانية في الآيباد: ساعة الصوت واقفة أو قطعه النظام (مكالمة أو منبّه)، فنطلب لمسة من جديد.
+  // وإذا وقف صوت فُتح للتو فلمسة ثانية لا تنفع، فلا نكرر الطلب (blind)
   check() {
-    if (!IOS || !this.ctx || this.stale || document.hidden || REC.on) return; const st = this.ctx.state, t = this.ctx.currentTime;
-    this.still = st === 'interrupted' || (st === 'running' && t === this.last) ? this.still + 1 : 0; this.last = t; if (this.still > 1) { this.stale = true; this.still = 0; }
+    if (!IOS || !this.ctx || this.stale || this.blind || document.hidden || REC.on) return; const st = this.ctx.state, t = this.ctx.currentTime;
+    this.still = st === 'interrupted' || (st === 'running' && t === this.last) ? this.still + 1 : 0; this.last = t; if (this.still < 2) return;
+    this.still = 0; if (Date.now() - this.born < 20000) this.blind = true; else this.stale = true;
   },
   // نفخة ضجيج واحدة: t بعد كم ثانية، d طولها، f ترددها (وf2 إن تحرك)، q ضيقها، g قوتها، a زمن صعودها
   puff({ t = 0, d = .1, f = 1500, f2, q = .8, g = .6, a = .004, type = 'bandpass', hold = 0 }) {

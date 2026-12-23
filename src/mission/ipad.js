@@ -87,11 +87,19 @@ async function reidle() { if (_re) return; _re = true; try { const was = !!$('.w
 ACT.open = id => openCall(id);
 
 /* ---------- الشاشة مضاءة ---------- */
-async function lamp(on) {
-  try { if (on && !LAMP) { LAMP = await navigator.wakeLock.request('screen'); LAMP.addEventListener('release', () => { LAMP = null; const b = $('[data-a=lamp]'); if (b) b.setAttribute('aria-pressed', 'false'); }); } else if (!on && LAMP) await LAMP.release(); } catch (e) { LAMP = null; return false; }
-  return true;
+// سفاري لا يسمح به أول مرة إلا داخل لمسة، فنطلبه عند كل لمسة ما دام مطلوبًا ولم يُضأ
+let _lit = null;
+const lampBtn = () => { const b = $('[data-a=lamp]'); if (b) b.setAttribute('aria-pressed', !!LAMP); };
+async function light() {
+  try { const l = LAMP = await navigator.wakeLock.request('screen'); l.addEventListener('release', () => { if (LAMP === l) LAMP = null; lampBtn(); }); } catch (e) { LAMP = null; }
+  lampBtn(); return !!LAMP;
 }
-ACT.lamp = async (v, b) => { PREF.lamp = LAMP ? 0 : 1; savePref(); const ok = 'wakeLock' in navigator && await lamp(PREF.lamp); b.setAttribute('aria-pressed', !!LAMP); toast(!ok ? 'هذا الآيباد لا يسمح بذلك. اجعلي «القفل التلقائي» أطول من الإعدادات.' : PREF.lamp ? 'الشاشة ستبقى مضاءة. أبقِ الشاحن موصولًا.' : 'ستنطفئ الشاشة وحدها.'); };
+async function lamp(on) {
+  if (on) return !!LAMP || _lit || (_lit = light().finally(() => { _lit = null; }));
+  if (_lit) await _lit; if (LAMP) await LAMP.release().catch(() => {}); return true;
+}
+document.addEventListener('click', () => { if (CFG && PREF.lamp && !LAMP && WHERE !== 'setup') lamp(true); });
+ACT.lamp = async (v, b) => { PREF.lamp = LAMP ? 0 : 1; savePref(); const ok = await lamp(PREF.lamp); lampBtn(); toast(!ok ? 'هذا الآيباد لا يسمح بذلك. اجعلي «القفل التلقائي» أطول من الإعدادات.' : PREF.lamp ? 'الشاشة ستبقى مضاءة. أبقِ الشاحن موصولًا.' : 'ستنطفئ الشاشة وحدها.'); };
 
 /* ---------- النداء ---------- */
 const size = x => { const n = Array.from(x).length; return n < 26 ? '' : n < 80 ? 'm' : 'l'; };

@@ -37,8 +37,9 @@ billed = [0]
 
 
 def sentences(ssml):
-    """The sentences of a line, each ending in a mark. Tags are never cut: a line that holds <break> stays one."""
-    text = ssml.strip()
+    """The sentences of a line, each ending in a mark. Tags are never cut: a line that holds <break> stays one. A line that is the
+    rest of a sentence (after an English word) may begin with a mark: that mark has no sound and would be a sentence of its own."""
+    text = re.sub(r'^[\s.،,:؛;!؟?…]+', '', ssml.strip())
     parts, at = [], 0
     if '<break' not in text:
         for m in SPLIT.finditer(text):
@@ -49,10 +50,11 @@ def sentences(ssml):
     return [p if MARK.search(p) else re.sub(r'[\s،,:؛;]+$', '', p) + '.' for p in parts if p]
 
 
-def request(inner, voice, key_region):
+def request(body, voice, key_region, head=''):
     lang = 'ar-SA' if voice == BRIAN else 'en-US'
     if voice == BRIAN:   # a multilingual voice: say which language, or it guesses
-        inner = f"<lang xml:lang='ar-SA'>{inner}</lang>"
+        body = f"<lang xml:lang='ar-SA'>{body}</lang>"
+    inner = head + body
     ssml = (f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts' "
             f"xml:lang='{lang}'><voice name='{voice}'>{inner}</voice></speak>")
     for attempt in range(4):
@@ -101,7 +103,7 @@ def record(items, voice, save, key_region=None):
     key_region = key_region or gv.credentials()
     asked = [sentences(s) for _, s in items]
     body = '\n'.join(p for a in asked for p in a)
-    pcm = request(f"<mstts:silence type='Sentenceboundary-exact' value='{GAP_MS}ms'/>" + body, voice, key_region)
+    pcm = request(body, voice, key_region, f"<mstts:silence type='Sentenceboundary-exact' value='{GAP_MS}ms'/>")
     got = cut(pcm) if pcm else []
     if len(got) == sum(map(len, asked)):
         at = 0

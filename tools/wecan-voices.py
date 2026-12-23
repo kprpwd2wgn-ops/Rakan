@@ -254,6 +254,11 @@ def pack(lines):
 
 def main():
     lines = collect()
+    if '--hear' in sys.argv:   # for tools/arabic-ear/ear.py
+        out = [[t, str(clip_path(k, t))] for pk, k, t in lines if k == 'r' and clip_path(k, t).exists()]
+        Path(sys.argv[sys.argv.index('--hear') + 1]).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+        print(len(out), 'Arabic clips listed')
+        return
     kinds = {}
     for pk, k, t in lines:
         if pk is None:

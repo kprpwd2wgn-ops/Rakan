@@ -22,7 +22,7 @@ import content  # noqa: E402
 pieces, spoken_lines = content.pieces, content.spoken
 TOKEN = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*(?:'(?![A-Za-z]))?|\d[\d:,]*(?:st|nd|rd|th)?")
 # letters and letter teams that appear in titles and explanations: not words
-LETTERS = set('b c d e f g h j k l m n o p q r s t u v w x y z ed nd nt ph gh sh th ch ck ng nk ir ur ar er or ea ee ue sc sk sq '
+LETTERS = set('b c d e f g h j k l m n o p q r s t u v w x y z ed nd nt ph gh sh th ch ck ng nk ir ur ar er ea ee ue sc sk sq '
               'ai ay oa ow ou oy oi oo ew kn wr igh le tion ture tch dge spr str'.split())
 
 

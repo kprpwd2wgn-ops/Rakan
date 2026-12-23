@@ -20,7 +20,9 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import numpy as np
+for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):   # one thread each: the clips are shared out among processes
+    os.environ.setdefault(v, '1')
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -213,7 +215,6 @@ def judge(text, lp):
     H = [c for c, _ in hyp]
     own = [k for k, w in enumerate(q) for p in w if p in ID]
     ed, sp = edits(lab, H), align(lp, lab)
-    path = np.zeros(len(lp))
     along = np.zeros(len(lp), int)
     for u, (a, b) in enumerate(sp):
         along[a:b + 1] = lab[u]
@@ -255,7 +256,6 @@ def merge(text, clip, M, N):
 
 
 def shard(items):
-    os.environ['OMP_NUM_THREADS'] = '1'
     P, out = nets(), []
     for i, x in frames([(i, c) for i, (_, c) in items]):
         text, clip = dict(items)[i]

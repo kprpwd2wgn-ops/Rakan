@@ -62,7 +62,7 @@ const { chromium } = require('playwright');
             const s = P.scenes[P.i]; const bs = [...document.querySelectorAll('.opt')];
             const txt = b => b.textContent.trim();
             let want = null;
-            if (s.t === 'p') { const w = WORDS[s.e.toLowerCase()]; return bs.findIndex(b => b.innerHTML.includes(w.p.startsWith('svg:') ? 'svg' : w.p)); }
+            if (s.t === 'p') { const d = document.createElement('div'); d.innerHTML = pic(WORDS[s.e.toLowerCase()].p); return bs.findIndex(b => b.innerHTML.includes(d.innerHTML)); }
             if (s.t === 'g') want = s.e.match(/\[([^\]]+)\]/)[1];
             if (s.t === 'l') want = s.e.match(/\[([^\]]+)\]/g).map(x => x.slice(1, -1)).join('_');
             if (s.t === 'a') want = s.ok;
@@ -86,8 +86,9 @@ const { chromium } = require('playwright');
           const s = P.scenes[P.i];
           if (s.k === 'cha') { const ls = CHANTS[s.c].lines.map(l => l[0]); return (bad ? ls.slice(0, Math.ceil(ls.length / 2)) : ls).join(' '); }
           const ps = answerPieces(answerAlts(s)[0]);
-          const ws = ps.map(p => p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0]).filter(Boolean);
-          return ws.slice(bad ? (ws.length >= 7 ? 2 : 1) : 0).join(' ');
+          const ws = ps.map(p => ({ t: p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0], must: p.k !== 'slot' && p.k !== 'star' && p.k !== 'opt' })).filter(w => w.t);
+          let drop = bad ? (ws.length >= 7 ? 2 : 1) : 0;   // a wrong answer leaves out the first word or two that must be there
+          return ws.filter(w => !(w.must && drop > 0 && drop--)).map(w => w.t).join(' ');
         }, bad);
         await page.evaluate(t => { EAR.fake = () => t; }, said);
         if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }

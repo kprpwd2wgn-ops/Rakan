@@ -18,6 +18,7 @@ import math
 import re
 import sys
 import time
+from array import array
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('ev', Path(__file__).with_name('english-voices.py'))
@@ -34,6 +35,34 @@ MARK = re.compile(r'[.!?؟…](?:["”’»]|</[a-z]+>)*$')
 # a sentence ends at . ! ? ؟ before a space, but not after Mr. and the like
 SPLIT = re.compile(r'(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<=[.!?؟])(["”]?)\s+(?=\S)')
 billed = [0]
+# names Sara reads wrongly from plain text (found on 23 Dec 2026): «Abha» came out as «Abba», and from IPA as «Apa». With a hyphen its h is
+# there, after a fifth of a second of silence that closed() takes out.
+NAMES = {'Abha': 'Ab-ha'}
+
+
+def named(text):
+    """An English line with those names written the way Sara says them right."""
+    for name, way in NAMES.items():
+        text = re.sub(rf'\b{name}\b', way, text)
+    return text
+
+
+def closed(pcm, keep=0.015):
+    """The sound without the silence at a hyphen: its last inner silence of a tenth of a second or more, cut down to keep seconds."""
+    x, n = array('h', pcm[:len(pcm) // 2 * 2]), RATE // 200
+    quiet = [max(map(abs, x[i:i + n])) < 260 for i in range(0, len(x) - n, n)]   # 5 ms each, under -42 dB: the b dying away too
+    runs, at = [], 0
+    while at < len(quiet):
+        end = at
+        while end < len(quiet) and quiet[end]:
+            end += 1
+        if end - at >= 20 and at and end < len(quiet):
+            runs.append((at * n, end * n))
+        at = max(end, at + 1)
+    if not runs:
+        return pcm
+    a, b = runs[-1]
+    return x[:a + int(keep * RATE)].tobytes() + x[b:].tobytes()
 
 
 def sentences(ssml):
@@ -107,8 +136,9 @@ def record(items, voice, save, key_region=None):
     got = cut(pcm) if pcm else []
     if len(got) == sum(map(len, asked)):
         at = 0
-        for (i, _), a in zip(items, asked):
-            save(i, join(got[at:at + len(a)]))
+        for (i, ssml), a in zip(items, asked):
+            whole = join(got[at:at + len(a)])
+            save(i, closed(whole) if any(w in ssml for w in NAMES.values()) else whole)
             at += len(a)
         return
     if len(items) > 1:

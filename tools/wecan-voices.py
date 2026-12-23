@@ -100,7 +100,7 @@ def clip_path(kind, text):
 
 
 def alone(text):
-    return f'<phoneme alphabet="ipa" ph="{ALONE[text]}">{text}</phoneme>' if text in ALONE else escape(text)
+    return f'<phoneme alphabet="ipa" ph="{ALONE[text]}">{text}</phoneme>' if text in ALONE else vb.named(escape(text))
 
 
 def collect():

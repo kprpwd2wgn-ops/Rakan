@@ -53,6 +53,7 @@ LUFS = {'e': -16.0, 'r': -14.5}
 LINES, CHARS = {'e': 40, 'r': 20}, {'e': 1000, 'r': 900}   # one request (longer Arabic ones stalled on 19 Dec 2026)
 WORDS = {'0': 'zero', '05:45': 'five forty-five', '06:30': 'six thirty', '09:45': 'nine forty-five', '11:00': "eleven o'clock",
          '12:30': 'twelve thirty', '14:30': 'fourteen thirty', '16:00': 'sixteen hundred', '21:15': 'twenty-one fifteen',
+         'earache': 'ear ache',   # as one word it was heard as «a rake»
          '23:00': 'twenty-three hundred', '7:00': "seven o'clock", '7:30': 'seven thirty', '8:00': "eight o'clock", '8:30': 'eight thirty'}
 # a word said alone the way the lessons mean it (Azure has to guess from no context), and what the word is given as
 ALONE = {'live': 'ˈlɪv', 'lives': 'ˈlɪvz', 'does': 'ˈdʌz', 'bow': 'ˈboʊ', 'close': 'ˈkloʊz', 'use': 'ˈjuːz', 'read': 'ˈriːd', 'house': 'ˈhaʊs',
@@ -85,8 +86,8 @@ def sent(kind, text):
         return f'<phoneme alphabet="ipa" ph="{ALONE[text.lower()]}">{escape(text)}</phoneme>'
     m = re.match(r'\d\d?:\d\d', text)
     if m and m.group() in WORDS:
-        return WORDS[m.group()] + escape(',' * (m.end() < len(text)) + text[m.end():])
-    return WORDS.get(text) or escape(re.sub(r'\d\d?:\d\d', lambda m: WORDS.get(m.group(), m.group()), text))
+        return vb.named(WORDS[m.group()] + escape(',' * (m.end() < len(text)) + text[m.end():]))
+    return WORDS.get(text) or vb.named(escape(re.sub(r'\d\d?:\d\d', lambda m: WORDS.get(m.group(), m.group()), text)))
 
 
 def tag(kind, text):

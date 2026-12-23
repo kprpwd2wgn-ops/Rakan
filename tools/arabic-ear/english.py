@@ -8,8 +8,8 @@ their sounds (a pronouncing dictionary), so «flour» for «flower» or «2» fo
 their text are heard twice more, among other neighbours, and only those wrong every time are printed. It cannot tell the two
 sounds of a word such as «read», «wind» or «live»: record each sound in IPA and compare (HETERO below lists such words).
 
-Setup: bash tools/arabic-ear/setup.sh (the same Whisper model, EAR_MODEL), then pip install cmudict num2words in that venv.
-usage: python3 tools/arabic-ear/english.py list.json heard.json [processes]      list.json: [[text, clip], ...]
+Setup (once a session): bash tools/arabic-ear/setup.sh
+usage: .ear/venv/bin/python3 tools/arabic-ear/english.py list.json heard.json [processes]      list.json: [[text, clip], ...]
        (tools/wecan2-voices.py --hear e list.json and tools/wecan-voices.py --hear-en list.json write one)
 """
 import json
@@ -24,6 +24,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np  # noqa: E402
 
+MODEL = os.environ.get('EAR_MODEL') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.ear/whisper-small')
 RATE, GAP, SLACK, FAR = 16000, 0.9, 0.45, 0.25
 HETERO = set('live lives read wind house close use does bow row tear minute desert present subject object record lead excuse '
              'entrance second learned blessed august content perfect a the'.split())
@@ -41,7 +42,7 @@ def listen(paths):
     global _model
     from faster_whisper import WhisperModel
     if _model is None:
-        _model = WhisperModel(os.environ['EAR_MODEL'], device='cpu', compute_type='int8', cpu_threads=1)
+        _model = WhisperModel(MODEL, device='cpu', compute_type='int8', cpu_threads=1)
     wins, win, at, out, gap = [], [], RATE // 2, {}, int(RATE * GAP)
     for p in paths:
         a = load(p)

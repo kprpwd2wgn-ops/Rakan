@@ -24,7 +24,8 @@ t: {key: tag} for an Arabic line sent in a special way, done: nothing is missing
 After recording, listen: tools/arabic-ear/ checks every Arabic clip's sounds, and --hear here lists the clips for it.
 
 usage: python3 tools/wecan2-voices.py                     (report what is missing, pack what exists)
-       AZURE_SPEECH_KEY=dummy python3 tools/wecan2-voices.py --record [e|r] [--limit characters]
+       AZURE_SPEECH_KEY=dummy python3 tools/wecan2-voices.py --record [e|r] [--limit characters] [--back]
+                                                            (--back: from the last line up, beside another run from the first)
        python3 tools/wecan2-voices.py --hear r out.json   ([[text, clip], ...] of every Arabic (or e: English) clip)
 """
 import hashlib
@@ -175,7 +176,7 @@ def unpack_old(lines):
     return got
 
 
-def record_missing(lines, kinds, limit):
+def record_missing(lines, kinds, limit, back=False):
     bad = sorted({w for _, k, t in lines if k == 'r' for w in bs.unknown(t)})
     if bad:
         sys.exit('words tools/brian_sounds.py cannot read: ' + ' '.join(bad))
@@ -185,7 +186,11 @@ def record_missing(lines, kinds, limit):
             continue
         voice, done, t0 = vb.SARA if kind == 'e' else vb.BRIAN, [0], time.time()
         print(f'recording {len(todo)} {kind} lines ({sum(len(sent(kind, t)) for t in todo)} characters) with {voice}', flush=True)
-        for batch in vb.batches([(t, sent(kind, t)) for t in todo], LINES[kind], CHARS[kind]):
+        all_batches = vb.batches([(t, sent(kind, t)) for t in todo], LINES[kind], CHARS[kind])
+        for batch in reversed(all_batches) if back else all_batches:
+            batch = [x for x in batch if not clip(kind, x[0]).exists()]   # another run of this tool, coming from the other end
+            if not batch:
+                continue
             if limit and vb.usage() > limit:
                 print('stopped at the limit')
                 break
@@ -237,7 +242,7 @@ def main():
     if '--record' in sys.argv:
         after = sys.argv[sys.argv.index('--record') + 1:]
         limit = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else 0
-        record_missing(lines, after[0] if after and after[0] in ('e', 'r') else 'er', limit)
+        record_missing(lines, after[0] if after and after[0] in ('e', 'r') else 'er', limit, '--back' in sys.argv)
     packs, missing = pack(lines)
     n = {}
     for _, k, _ in lines:

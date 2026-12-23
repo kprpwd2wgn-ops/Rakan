@@ -175,7 +175,7 @@ w fork | شَوْكَةٌ | 🍴
 w corn | ذُرَةٌ | 🌽
 w teacher | مُعَلِّمٌ | 👨‍🏫
 w doctor | طَبِيبٌ | 👨‍⚕️
-s He is playing with a toy car. | إِنَّهُ يَلْعَبُ بِسَيَّارَةِ أَلْعَابٍ.
+s He is playing with a toy car. | إِنَّهُ يَلْعَبُ بِسَيَّارَةٍ لُعْبَةٍ.
 s There is a horse on the farm. | يُوجَدُ حِصَانٌ فِي الْمَزْرَعَةِ.
 s She is a doctor. | إِنَّهَا طَبِيبَةٌ.
 s Judy has three brothers. | لِجُودِي ثَلَاثَةُ إِخْوَةٍ.
@@ -237,7 +237,7 @@ ql t[ur]tle | ir, or
 s There is a horse and a purple turtle on the farm. | فِي الْمَزْرَعَةِ حِصَانٌ وَسُلَحْفَاةٌ بَنَفْسَجِيَّةٌ.
 s The bird in the park is wearing a shirt. | الطَّائِرُ الَّذِي فِي الْحَدِيقَةِ يَلْبَسُ قَمِيصًا.
 s [Horse] Hello! | مَرْحَبًا!
-s [Bird] Chirp, chirp! | زَقْزَقْ، زَقْزَقْ!
+s [Bird] Chirp, chirp! | زَقْزَقَةٌ، زَقْزَقَةٌ!
 s [Turtle] Do you like corn? | هَلْ تُحِبُّ الذُّرَةَ؟
 s [Horse] Yes, I do. | نَعَمْ، أُحِبُّهَا.
 > وَفِي الْجُمَلِ الْخَاطِئَةِ كَلِمَاتٌ تُشْبِهُ الصَّحِيحَةَ: ‹horse› وَ‹house› وَ‹hose›، ‹bird› وَ‹bard›. اِقْرَأْ كُلَّ حَرْفٍ بِانْتِبَاهٍ!

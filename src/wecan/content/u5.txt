@@ -169,7 +169,7 @@ ql I have a cute c[a]t as a pet. | u, o
 > حَرْفَانِ فِي الْآخِرِ يَصْنَعَانِ صَوْتًا وَاحِدًا.
 snd ng | ‹#ng› نُونٌ تَخْرُجُ مِنَ الْأَنْفِ، وَحَرْفُ ‹#g› فِيهَا لَا يُنْطَقُ وَاضِحًا. | ring spring swing wing
 snd nk | ‹#nk› تُنْطَقُ ‹/nk/›. | think drink ink
-snd ck | ‹#ck› تُنْطَقُ ‹/k/› وَاحِدَةً، مَعَ أَنَّهُمَا حَرْفَانِ. | rock clock back thick
+snd ck | ‹#ck› تُنْطَقُ ‹/k/› وَاحِدَةً، وَهُمَا حَرْفَانِ. | rock clock back thick
 w think | يُفَكِّرُ | 🤔
 w ring | خَاتَمٌ | 💍
 w spring | الرَّبِيعُ | 🌷

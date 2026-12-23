@@ -54,7 +54,7 @@ const { chromium } = require('playwright');
           // build questions: tap the tiles in the right order (tile data-i is the place in the answer)
           const n = await page.$$eval('.tile', ts => ts.length);
           const order = [...Array(n).keys()];
-          if (bad) order.reverse();
+          if (bad) order.push(order.shift());   // the first tile last (a word such as «did» reads the same backwards)
           for (const i of order) await page.click(`.tile[data-i="${i}"]`);
         } else if (await page.$('.opt')) {
           const right = await page.evaluate(() => {
@@ -67,14 +67,17 @@ const { chromium } = require('playwright');
             if (s.t === 'l') want = s.e.match(/\[([^\]]+)\]/g).map(x => x.slice(1, -1)).join('_');
             if (s.t === 'a') want = s.ok;
             if (s.t === 't') return s.ok ? 0 : 1;
-            if (s.t === 'm') { const w = WORDS[s.e.toLowerCase()]; want = w ? w.a.replace(/[\u064B-\u0652\u0670]/g, '') : null; }
+            if (s.t === 'm') { const w = wordOf(s.e); want = w ? w.a.replace(/[\u064B-\u0652\u0670]/g, '') : null; }
             if (s.t === 'c') { const q = chantGap(s.c, s.n); want = q ? q.ans : null; }
-            return want == null ? 0 : Math.max(0, bs.findIndex(b => txt(b) === want));
+            return want == null ? -1 : bs.findIndex(b => txt(b) === want);
           });
+          if (right < 0) { errors.push(`${label}: the right answer is not among the choices of ${await page.evaluate(() => JSON.stringify(P.scenes[P.i]) + ' ' + [...document.querySelectorAll('.opt')].map(b => b.textContent.trim()).join(' / '))}`); await page.evaluate(() => step(1)); continue; }
           const opts = await page.$$('.opt');
           await opts[bad ? (right + 1) % opts.length : right].click();
         }
         await page.waitForTimeout(80);
+        const took = await page.evaluate(() => ({ ok: P.ans[P.i], q: JSON.stringify(P.scenes[P.i]), opts: [...document.querySelectorAll('.opt')].map(b => b.className + ':' + b.textContent.trim()).join(' / ') }));
+        if (took.ok !== !bad) errors.push(`${label}: answered ${bad ? 'wrong' : 'right'}, taken as ${took.ok}: ${took.q} ${took.opts}`);
         await page.evaluate(() => step(1));
       } else if (st.k === 'you' || st.k === 'cha') {
         // the pretend microphone hears a right answer made from the card's pattern (or the whole chant), or a wrong one
@@ -87,8 +90,8 @@ const { chromium } = require('playwright');
           if (s.k === 'cha') { const ls = CHANTS[s.c].lines.map(l => l[0]); return (bad ? ls.slice(0, Math.ceil(ls.length / 2)) : ls).join(' '); }
           const ps = answerPieces(answerAlts(s)[0]);
           const ws = ps.map(p => ({ t: p.k === 'slot' ? 'football' : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0], must: p.k !== 'slot' && p.k !== 'star' && p.k !== 'opt' })).filter(w => w.t);
-          let drop = bad ? (ws.length >= 7 ? 2 : 1) : 0;   // a wrong answer leaves out the first word or two that must be there
-          return ws.filter(w => !(w.must && drop > 0 && drop--)).map(w => w.t).join(' ');
+          let drop = bad ? (ws.length >= 7 ? 2 : 1) : 0;   // a wrong answer leaves out the last word or two that must be there
+          return ws.reverse().filter(w => !(w.must && drop > 0 && drop--)).reverse().map(w => w.t).join(' ');
         }, bad);
         await page.evaluate(t => { EAR.fake = () => t; }, said);
         if (!(await page.$('#mic:not([hidden])'))) { errors.push(`${label}: no microphone on the ${st.k} card`); await page.evaluate(() => step(1)); continue; }
@@ -208,7 +211,7 @@ const { chromium } = require('playwright');
       const n = await page.evaluate(() => P.scenes.length); if (n < 6) errors.push(`${id}: the challenge has ${n} questions`);
       const end = await playOn(`${id} challenge`, 'right'); if (end !== 'end') errors.push(`${id}: the challenge ended at ${end}`);
       await shot('challenge-end');
-      const best = await page.evaluate(id => lsOf(id).c, id); if (!best || best[0] !== best[1]) errors.push(`${id}: the challenge's result is ${JSON.stringify(best)}`);
+      const best = await page.evaluate(id => lsOf(id).c, id); if (!best || best[0] !== best[1]) errors.push(`${id}: the challenge's result is ${JSON.stringify(best)}: ${await page.evaluate(() => JSON.stringify(P.scenes.map((s, i) => [i, s.t, s.e, s.re, P.ans[i]])))}`);
     }
     // the word card's microphone and its slow, spelled and example buttons
     await page.evaluate(() => { nav.length = 0; go('home', null, false); go('window', LESSONS[0]); go('lwords', LESSONS[0]); }); await page.waitForTimeout(80);

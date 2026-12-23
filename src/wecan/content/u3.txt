@@ -96,7 +96,7 @@ t Individual Sports | رِيَاضَاتٌ فَرْدِيَّةٌ
 w ski | يَتَزَلَّجُ عَلَى الثَّلْجِ | ⛷️
 w snowboard | يَتَزَلَّجُ عَلَى اللَّوْحِ | 🏂
 w ride a horse | يَرْكَبُ الْحِصَانَ | 🏇
-w jog | يَجْرِي بِبُطْءٍ | 🏃
+w jog | يَجْرِي جَرْيًا خَفِيفًا | 🏃
 t Other Activities | أَنْشِطَةٌ أُخْرَى
 > وَمَعَ الْأَنْشِطَةِ الْأُخْرَى نَقُولُ ‹do› أَوْ ‹play›.
 tab ‹do› أَوْ ‹play›
@@ -305,15 +305,15 @@ chant If You're Happy | قَصِيدَةُ: إِذَا كُنْتَ سَعِيد
 l If you're happy and you know it, | إِذَا كُنْتَ سَعِيدًا وَتَعْرِفُ ذَلِكَ،
 l clap your hands. Clap, clap! | فَصَفِّقْ بِيَدَيْكَ!
 l If you're happy and you know it, | إِذَا كُنْتَ سَعِيدًا وَتَعْرِفُ ذَلِكَ،
-l then your face will surely show it. | فَسَيُظْهِرُهُ وَجْهُكَ بِالتَّأْكِيدِ.
+l then your face will surely show it. | فَسَيُبَيِّنُهُ وَجْهُكَ بِالتَّأْكِيدِ.
 l If you're sad and you know it, | إِذَا كُنْتَ حَزِينًا وَتَعْرِفُ ذَلِكَ،
 l cry and cry. Wah, wah! | فَابْكِ وَابْكِ!
 l If you're sad and you know it, | إِذَا كُنْتَ حَزِينًا وَتَعْرِفُ ذَلِكَ،
-l then your face will surely show it. | فَسَيُظْهِرُهُ وَجْهُكَ بِالتَّأْكِيدِ.
+l then your face will surely show it. | فَسَيُبَيِّنُهُ وَجْهُكَ بِالتَّأْكِيدِ.
 end
 w face | وَجْهٌ | 🙂
 w surely | بِالتَّأْكِيدِ | ✔️
-w show | يُظْهِرُ | 👀
+w show | يُبَيِّنُ | 👀
 act Clap your hands! | صَفِّقْ بِيَدَيْكَ مَرَّتَيْنِ! | 👏
 qg If you're happy and you know it, [clap] your hands. | cry, crab
 qg If you're sad and you know it, [cry] and cry. | clap, cloud

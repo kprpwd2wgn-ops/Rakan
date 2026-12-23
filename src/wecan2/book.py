@@ -26,6 +26,10 @@ LETTERS = set('b c d e f g h j k l m n o p q r s t u v w x y z ed nd nt ph gh sh
               'ai ay oa ow ou oy oi oo ew kn wr igh le tion ture tch dge spr str'.split())
 
 
+def bare(text):
+    return re.sub('[\u064b-\u0652\u0670]', '', text)
+
+
 def clean(word):
     return word.replace('’', "'").strip('-')
 
@@ -124,6 +128,17 @@ def load(checked=True):
             L['ws'] = ws
             if wa:
                 L['wa'] = wa
+    # a question «what does it mean» shows the word's meaning among the wrong ones: the word needs one, and no wrong one may equal it
+    for u in book['units']:
+        for L in u['lessons']:
+            for s in L['scenes']:
+                if s['k'] == 'q' and s['t'] == 'm':
+                    k = s['e'].lower()
+                    right = (book['words'].get(k) or lex.get(k) or {}).get('a')
+                    if not right:
+                        missing.append(f'{s["e"]} ({L["id"]}: a meaning question)')
+                    elif bare(right) in map(bare, s.get('no', [])):
+                        raise SystemExit(f'{L["id"]}: a wrong meaning of {s["e"]} is its meaning')
     if missing:
         raise SystemExit(f'{len(missing)} words with no meaning; add them to words.txt:\n  ' + '\n  '.join(missing))
     idle = [k for k in lex if k not in used] + [f'{w}@{at}' for at, w in own if f'{w}@{at}' not in used]

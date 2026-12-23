@@ -3,6 +3,7 @@
 
   AZURE_SPEECH_KEY=dummy .ear/venv/bin/python3 tools/arabic-ear/fix.py judged.json out.json [--rounds 1,2] [--min 2] [--also list.json]
   .ear/venv/bin/python3 tools/arabic-ear/fix.py judged.json out.json --hand hand.json     hand.json: {line: [SSML to try, ...]}
+  .ear/venv/bin/python3 tools/arabic-ear/fix.py out.json --choose mine.json                mine.json: {line: SSML already tried}, kept whatever it scored
   .ear/venv/bin/python3 tools/arabic-ear/fix.py --apply out.json
 
 judged.json is what ear.py wrote for the clips there are now. Every line of it with a wrong word and a score of at least --min, or that
@@ -13,11 +14,16 @@ tools/brian-lines.json (nothing there when the plain line came right this time).
 
 The ways of asking (she hears only the sound; the page shows the line as it is written):
   round 1  again   the line as it is: Azure does not always read a line the same way among other lines
-           ipa     the wrong words in <phoneme alphabet="ipa"> (as g2p.py reads them)
-  round 2  compact no short vowel before its own long letter: خُبْزي for خُبْزِي
+           ipa     the wrong words in <phoneme> (as g2p.py reads them)
+  round 2  spell   the endings Brian swallows before a stop, spelled out (spell() below): الْأَذْكَا for الْأَذْكَى, هَادِئْءْ for هَادِئٌ
+           bang    ! at the end in place of . (or . in place of !)
+           strong  as ipa, with the consonant at the end of a word before a stop doubled, and a hamza there tripled
+  round 3  compact no short vowel before its own long letter: خُبْزي for خُبْزِي
            sukun   the last word before a stop ends in a sukun
            ipa3    the wrong words and the ones beside them in IPA
-  round 3  whole   every word in IPA
+  round 4  whole   every word in IPA
+What was learned by hand on 23 Dec 2026: a word that loses its hamza after another word (يَلْعَبُ أَلْعَابَ) keeps it after a comma or
+<break strength="weak"/>, and in no other way; ظ at the end wants a shadda (لَاحِظّْ).
 """
 import argparse
 import hashlib
@@ -52,15 +58,21 @@ def ipa(phones):
     return ''.join(out)
 
 
-def tagged(text, words):
+def strong(phones):
+    """the sound of a word before a stop, its last consonant held: Brian swallows it"""
+    last = phones[-1]
+    return ipa(phones) + ('' if last in ':aiuAIU' else IPA[last] * (2 if last == "'" else 1))
+
+
+def tagged(text, words, say=ipa):
     """The line with these words (by number) said from IPA, and the g-words of brian_sounds.py as always."""
     W, out, at = g2p.phones(text), [], 0
     g = {m.start(): bs.sound(m.group(), first, last) for m, first, last in bs._words(text) if bs._has_stem(m.group())}
     for k, w in enumerate(W):
-        sound = g.get(w['at']) or (ipa(w['pause'] if w['pause'] is not None else w['full']) if k in words else None)
+        sound = g.get(w['at']) or ((ipa if w['pause'] is None else say)(w['pause'] if w['pause'] is not None else w['full']) if k in words else None)
         if sound is None:
             continue
-        out.append(escape(text[at:w['at']]) + f'<phoneme alphabet="ipa" ph="{sound}">ا</phoneme>')
+        out.append(escape(text[at:w['at']]) + f'<phoneme ph="{sound}">ا</phoneme>')   # ipa is the default alphabet: 15 characters less
         at = w['at'] + len(w['w'])
     return ''.join(out) + escape(text[at:])
 
@@ -77,16 +89,30 @@ def sukun(t):
     return re.sub('[\u064c\u064d\u064e\u064f\u0650](?=\\s*(?:$|[.،؟!:؛]))', SUKUN, t)
 
 
+def spell(t):
+    """the endings Brian swallows before a stop, spelled out"""
+    stop = '(?=\\s*(?:$|[.،؟!:؛]))'
+    t = re.sub('(?:\u064e\u0649|\u064b\u0649|\u0649\u064b)' + stop, '\u064e\u0627', t)            # -ى, and -ًى
+    t = re.sub('\u0626[\u064b-\u0650]' + stop, '\u0626' + SUKUN + '\u0621' + SUKUN, t)              # -ئٌ
+    return re.sub('\u0638[\u064b-\u0650\u0652]' + stop, '\u0638\u0651' + SUKUN, t)                   # -ظ
+
+
+def bang(t):
+    return t[:-1] + '.' if t.endswith('!') else t if t.endswith('؟') else re.sub(r'[\s.،:؛]+$', '', t) + '!'
+
+
 def forms(text, wrong, rnd):
     W = g2p.phones(text)
     near = {k + d for k in wrong for d in (-1, 0, 1) if 0 <= k + d < len(W)}
     if rnd == 1:
         out = [('again', bs.plain(text)), ('ipa', tagged(text, wrong))]
     elif rnd == 2:
+        out = [('spell', bs.plain(spell(text))), ('bang', bs.plain(bang(text))), ('strong', tagged(text, wrong, strong))]
+    elif rnd == 3:
         out = [('compact', bs.plain(compact(text))), ('sukun', bs.plain(sukun(text))), ('ipa3', tagged(text, near))]
     else:
         out = [('whole', tagged(text, set(range(len(W)))))]
-    seen, uniq = {bs.plain(text)} if rnd > 1 else set(), []
+    seen, uniq = {s for r in range(1, rnd) for _, s in forms(text, wrong, r)}, []   # what an earlier round has sent already
     for name, s in out:
         if s not in seen:
             seen.add(s)
@@ -105,10 +131,10 @@ def wrong_words(entry):
 def run(a):
     out_file = Path(a.out)
     state = json.loads(out_file.read_text(encoding='utf-8')) if out_file.exists() else {}
-    if not state:
+    if a.judged != a.out:
         also = {t: set(ws) for t, ws in json.loads(Path(a.also).read_text(encoding='utf-8'))} if a.also else {}
         for e in json.loads(Path(a.judged).read_text(encoding='utf-8')):
-            if e['text'] in also or e['score'] >= a.min and any(w['bad'] for w in e['words']):
+            if e['text'] not in state and (e['text'] in also or e['score'] >= a.min and any(w['bad'] for w in e['words'])):
                 state[e['text']] = dict(old=e['clip'], was=e['score'], best=e['score'], ssml=None, take=None, form='old', tried=[],
                                         wrong=sorted(wrong_words(e) | also.get(e['text'], set())), words=e['words'])
     hand = json.loads(Path(a.hand).read_text(encoding='utf-8')) if a.hand else None
@@ -163,6 +189,17 @@ def apply(a):
     print(f'{n} clips replaced; {len(lines)} lines in {bs.LINES_FILE.name}')
 
 
+def choose(a):
+    state = json.loads(Path(a.judged).read_text(encoding='utf-8'))
+    for t, s in json.loads(Path(a.choose).read_text(encoding='utf-8')).items():
+        name = 'hand-' + hashlib.sha1(s.encode()).hexdigest()[:6]
+        f = take_file(s, name)
+        if not f.exists():
+            sys.exit(f'not tried yet: {t} | {s}')
+        state[t].update(ssml=s, take=str(f), form=name, best=0, words=[])
+    Path(a.judged).write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('judged')
@@ -172,7 +209,8 @@ if __name__ == '__main__':
     p.add_argument('--good', type=float, default=1.0)
     p.add_argument('--also')
     p.add_argument('--hand')
+    p.add_argument('--choose')
     p.add_argument('--dry', action='store_true')
     p.add_argument('--apply', action='store_true')
     a = p.parse_args()
-    apply(a) if a.apply else run(a)
+    apply(a) if a.apply else choose(a) if a.choose else run(a)

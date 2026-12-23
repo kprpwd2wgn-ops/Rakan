@@ -243,7 +243,7 @@ UNITS.forEach(u => {
 });
 const LESSON = {}; UNITS.forEach(u => u.lessons.forEach(L => { LESSON[L.id] = L; }));
 const KIND_ICON = { key: '🗝️', talk: '🔍', grammar: '🧠', rhythm: '📚', phonics: '🔤', practice: '🅰️', quiz: '🏆' };
-const wordOf = e => WORDS[String(e).toLowerCase()];
+const wordOf = e => { const k = String(e).toLowerCase(); return WORDS[k] || (BOOK.lex || {})[k]; };   // the second part's book has a meaning for every word (lex)
 const unitWords = u => Object.values(WORDS).filter(w => w.u === u.n);
 const totalStars = () => Object.values(ST.ls).reduce((a, l) => a + (l.s || 0), 0);
 const starRow = (n, max = 3) => `<span class="stars">${Array.from({ length: max }, (_, k) => `<span class="${k < n ? '' : 'off'}">⭐</span>`).join('')}</span>`;

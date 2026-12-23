@@ -163,9 +163,9 @@ qa Which is the fastest, a tiger, a giraffe, or an elephant? | A tiger. | A gira
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ar› ‹#or› ‹#er› | 32-33
 > حَرْفُ ‹#r› يُغَيِّرُ صَوْتَ الْحَرْفِ الَّذِي قَبْلَهُ.
-snd ar | ‹#ar› تُنْطَقُ «آرْ» طَوِيلَةً. | car farm park dark
-snd or | ‹#or› تُنْطَقُ «أُورْ». | fork horse corn
-snd er | ‹#er› فِي آخِرِ الْكَلِمَةِ صَوْتُهَا قَصِيرٌ خَفِيفٌ: «أَرْ». | teacher sister brothers
+snd ar | ‹#ar› تُنْطَقُ ‹/ar/› طَوِيلَةً. | car farm park dark
+snd or | ‹#or› تُنْطَقُ ‹/or/›. | fork horse corn
+snd er | ‹#er› فِي آخِرِ الْكَلِمَةِ صَوْتُهَا قَصِيرٌ خَفِيفٌ: ‹/er/›. | teacher sister brothers
 > وَفِي آخِرِ ‹doctor› تُنْطَقُ ‹#or› خَفِيفَةً، مِثْلَ ‹#er›.
 w car | سَيَّارَةٌ | 🚗
 w farm | مَزْرَعَةٌ | 🚜
@@ -214,9 +214,9 @@ w hotter | أَسْخَنُ | 🌡️
 qa Which is hotter, a volcano or soup? | A volcano. | Soup.
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 56-57
-snd ar | «آرْ». | scarf car shark star
-snd or | «أُورْ». | horse corn fork
-snd er | «أَرْ» خَفِيفَةٌ. | sister brothers tiger
+snd ar | ‹/ar/›. | scarf car shark star
+snd or | ‹/or/›. | horse corn fork
+snd er | ‹/er/› خَفِيفَةٌ. | sister brothers tiger
 > وَانْتَبِهْ: فِي ‹doctor› وَ‹work› يُنْطَقُ ‹#or› خَفِيفًا، مِثْلَ ‹#er›.
 w scarf | وِشَاحٌ | 🧣
 w work | يَعْمَلُ | 💼
@@ -226,8 +226,8 @@ ql h[or]se | ar, er
 ql tig[er] | ar, or
 ql st[ar] | or, er
 > ‹#ur› ‹#ir›. وَكِلَاهُمَا يُنْطَقُ مِثْلَ ‹#er›.
-snd ur | «أَرْ». | purple turtle
-snd ir | «أَرْ» أَيْضًا. | bird shirt
+snd ur | ‹/er/›. | purple turtle
+snd ir | ‹/er/› أَيْضًا. | bird shirt
 w purple | بَنَفْسَجِيٌّ | 💜
 w bird | طَائِرٌ | 🐦
 ql p[ur]ple | ir, ar

@@ -71,7 +71,7 @@ l Does she? Yes, she does. No, she doesn't. | هَلْ تَفْعَلُ هِيَ
 l Do we? Yes, you do. No, you don't. | هَلْ نَفْعَلُ؟ نَعَمْ، تَفْعَلُونَ. لَا، لَا تَفْعَلُونَ.
 l Do they? Yes, they do. No, they don't. | هَلْ يَفْعَلُونَ؟ نَعَمْ، يَفْعَلُونَ. لَا، لَا يَفْعَلُونَ.
 end
-> الْقَاعِدَةُ: ‹Does› مَعَ ‹he› وَ‹she› فَقَطْ، وَ‹Do› مَعَ الْبَاقِي.
+> الْقَاعِدَةُ: ‹Does› مَعَ ‹he› وَ‹she› فَقَطْ. أَمَّا ‹Do› فَمَعَ الْبَاقِي.
 > وَفِي الْجَوَابِ الْقَصِيرِ نُكَرِّرُ الْكَلِمَةَ الْمُسَاعِدَةَ: ‹Yes, he does›، ‹No, I don't›.
 w don't | لَا، لِلنَّفْيِ | 🚫 | ‹don't› هِيَ ‹do not› مُخْتَصَرَةً.
 w doesn't | لَا، لِلنَّفْيِ مَعَ هُوَ وَهِيَ | ⛔ | ‹doesn't› هِيَ ‹does not› مُخْتَصَرَةً.
@@ -136,7 +136,7 @@ qa Which is faster, a jet or a train? | A jet. | A train.
 
 @lesson rhythm | Rhythms and Reading | إِيقَاعٌ وَقِرَاءَةٌ: أَكْثَرُ وَالْأَكْثَرُ | 22-23
 > فِي الْوَحْدَةِ الثَّانِيَةِ قُلْنَا: ‹faster›، ‹the fastest›. لَكِنَّ بَعْضَ الصِّفَاتِ طَوِيلَةٌ، فَلَا نُضِيفُ إِلَيْهَا حُرُوفًا.
-> مَعَ الصِّفَاتِ الطَّوِيلَةِ نَقُولُ قَبْلَهَا ‹more›، أَيْ: أَكْثَرُ. وَنَقُولُ ‹the most›، أَيِ: الْأَكْثَرُ.
+> مَعَ الصِّفَاتِ الطَّوِيلَةِ نَقُولُ قَبْلَهَا ‹more›، أَيْ: أَكْثَرُ. وَنَقُولُ ‹the most›، أَيْ: الْأَكْثَرُ.
 tab ‹more› وَ‹the most›
 r exciting, more exciting, the most exciting | مُثِيرٌ، أَكْثَرُ إِثَارَةً، الْأَكْثَرُ إِثَارَةً
 r boring, more boring, the most boring | مُمِلٌّ، أَكْثَرُ مَلَلًا، الْأَكْثَرُ مَلَلًا
@@ -207,8 +207,8 @@ w orange | بُرْتُقَالٌ | 🍊
 qa Which one is yellow, a lemon or an orange? | A lemon. | An orange.
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#oi› ‹#oy› ‹#air› ‹#ear› ‹#ere› | 24-25
-snd oi | ‹#oi› تُنْطَقُ «أُويْ»، وَتَأْتِي فِي وَسَطِ الْكَلِمَةِ. | coin point
-snd oy | ‹#oy› تُنْطَقُ «أُويْ» أَيْضًا، وَتَأْتِي فِي آخِرِ الْكَلِمَةِ. | toy boy
+snd oi | ‹#oi› تُنْطَقُ ‹/oy/›، وَتَأْتِي فِي وَسَطِ الْكَلِمَةِ. | coin point
+snd oy | ‹#oy› تُنْطَقُ ‹/oy/› أَيْضًا، وَتَأْتِي فِي آخِرِ الْكَلِمَةِ. | toy boy
 w coin | قِطْعَةٌ نَقْدِيَّةٌ | 🪙
 w point | يُشِيرُ | 👉
 w toy | لُعْبَةٌ | 🧸
@@ -217,10 +217,10 @@ ql c[oi]n | oy, ou
 ql t[oy] | oi, ow
 ql b[oy] | oi, oa
 ql p[oi]nt | oy, ow
-> وَالصَّوْتُ الثَّانِي «إِيرْ»، مِثْلُ ‹where›. وَلَهُ ثَلَاثُ كِتَابَاتٍ.
-snd ere | ‹#ere› تُنْطَقُ «إِيرْ». | where there
-snd air | ‹#air› تُنْطَقُ «إِيرْ» أَيْضًا. | hair chair pair
-snd ear | ‹#ear› تُنْطَقُ «إِيرْ» فِي هَذِهِ الْكَلِمَاتِ. | bear pear wearing
+> وَالصَّوْتُ الثَّانِي ‹/air/›، مِثْلُ ‹where›. وَلَهُ ثَلَاثُ كِتَابَاتٍ.
+snd ere | ‹#ere› تُنْطَقُ ‹/air/›. | where there
+snd air | ‹#air› تُنْطَقُ ‹/air/› أَيْضًا. | hair chair pair
+snd ear | ‹#ear› تُنْطَقُ ‹/air/› فِي هَذِهِ الْكَلِمَاتِ. | bear pear wearing
 w where | أَيْنَ | 🗺️
 w there | هُنَاكَ | 📍
 w hair | شَعْرٌ | 💇
@@ -228,7 +228,7 @@ w chair | كُرْسِيٌّ | 🪑
 w pair | زَوْجٌ | 👞
 w pear | كُمَّثْرَى | 🍐
 w wearing | يَلْبَسُ | 👚
-> لَاحِظْ: ‹#ear› لَيْسَتْ دَائِمًا «إِيرْ». فِي ‹ear›، أَيْ: أُذُنٌ، صَوْتُهَا مُخْتَلِفٌ قَلِيلًا.
+> لَاحِظْ: ‹#ear› لَيْسَتْ دَائِمًا ‹/air/›. فِي ‹ear›، أَيْ: أُذُنٌ، صَوْتُهَا مُخْتَلِفٌ قَلِيلًا.
 s I want to eat a pear. | أُرِيدُ أَنْ آكُلَ كُمَّثْرَى.
 s Look at this pair of shoes. | اُنْظُرْ إِلَى هَذَا الزَّوْجِ مِنَ الْأَحْذِيَةِ.
 s I'd like to sit on that chair. | أَوَدُّ أَنْ أَجْلِسَ عَلَى ذَلِكَ الْكُرْسِيِّ. | ‹I'd like to› تَعْنِي: أَوَدُّ أَنْ.
@@ -274,10 +274,10 @@ qa Which is bigger, a melon or a cherry? | A melon. | A cherry.
 qa Which is bigger, nine or three? | Nine. | Three.
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 54-55
-snd ow | «آوْ». | cow flower clown brown
-snd ou | «آوْ» أَيْضًا. | house mouth thousand cloud
-snd oi | «أُويْ». | coin point boil
-snd oy | «أُويْ» أَيْضًا. | toy boy
+snd ow | ‹/ow/›. | cow flower clown brown
+snd ou | ‹/ow/› أَيْضًا. | house mouth thousand cloud
+snd oi | ‹/oy/›. | coin point boil
+snd oy | ‹/oy/› أَيْضًا. | toy boy
 w flower | زَهْرَةٌ | 🌼
 w mouth | فَمٌ | 👄
 w thousand | أَلْفٌ | 1000
@@ -291,8 +291,8 @@ ql cl[ou]d | ow, oa
 ql b[oi]l | oy, ou
 > اِنْتَبِهْ لِلْكَلِمَاتِ الْمُتَشَابِهَةِ فِي تَمْرِينِ الْكِتَابِ: ‹mouth› وَ‹mouse›، ‹cloud› وَ‹clone›، ‹boy› وَ‹boil›. حَرْفٌ وَاحِدٌ يُغَيِّرُ الْكَلِمَةَ!
 > ‹#cl› ‹#cr›. حَرْفَانِ نَنْطِقُهُمَا مَعًا بِسُرْعَةٍ.
-snd cl | ‹#cl›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: «كْلْ». | cloud clothes clown
-snd cr | ‹#cr›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: «كْرْ». | crab crayon cry
+snd cl | ‹#cl›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: ‹/kl/›. | cloud clothes clown
+snd cr | ‹#cr›: نَنْطِقُ الْحَرْفَيْنِ مَعًا: ‹/kr/›. | crab crayon cry
 w cry | يَبْكِي | 😢
 w clap | يُصَفِّقُ | 👏
 w happy | سَعِيدٌ | 😀

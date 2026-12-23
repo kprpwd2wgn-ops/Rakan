@@ -9,19 +9,23 @@ voice, told to speak Saudi Arabic with <lang xml:lang="ar-SA">) and, for Ollie's
   English (Ollie, en-US-SaraNeural)         sara/voices/<sha1(text)[:12]>.mp3, shared with the We Can! 3 test;
                                             <id>-slow.mp3 is the same clip at 75% speed, for 🐢 and lines of 2+ words
   spelled (Sara, letter by letter)          sara/spell/<sha1('spell:'+text)[:12]>.mp3
+  one sound, ‹/sh/› (Sara)                  sara/sounds/<key>.mp3, made by hand on 22 Dec 2026 (see tools/wecan2-voices.py).
+                                            Before that Robo said such sounds from Arabic letters («أُويْ», «نْغْ»), mostly garbled
   Arabic (Robo, en-US-BrianMultilingualNeural in ar-SA)   brian/voices/<sha1(text)[:12]>.mp3, or <sha1('g:'+text)[:12]>.mp3
                                             for a line with a word of tools/brian_sounds.py (الإنجليزية, الجولف ...),
-                                            which Azure is given with its sound, since Brian reads ج as in «جمل»
+                                            which Azure is given with its sound, since Brian reads ج as in «جمل»; a line
+                                            that came out wrong is in tools/brian-lines.json with the way it is sent instead
 Before that they were Ava (ollie/voices/, we-can-3-explain/sp/) and Hamed (we-can-3-explain/ar/, word-falcon/arw/).
 Clips nothing else uses were removed at each change (we-can-3-explain/ar/ and sp/, then Ana's ana/; all are in the git
 history), while ollie/voices/ and word-falcon/arw/ stay for the other games. To change a voice: set it below with a
 new folder, record with --record (only the missing lines, so the whole book in the new voice), then point the test's
 clipUrl and tools/wecan-test-check.js at the new English folder.
-Lines are recorded in batches like tools/english-voices.py (one request for up to 24 lines, cut at long pauses).
+Missing lines are recorded in cheap batches by tools/voice_batch.py; spelled words as before (one request for up to 24, cut at
+long pauses). Then tools/arabic-ear/ listens to every new Arabic clip.
 
 The packs: pack-core (Ollie's praise, True and False), pack-u<N>l<M> (clips first heard in lesson M of unit N), pack-u<N>q (the
 words the unit challenge may spell), pack-z<N> (slow copies of unit N).
-packs.json maps 'e'|'r'|'p'|'z' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length]; each pack's
+packs.json maps 'e'|'r'|'p'|'z'|'x' + FNV-1a hash of the text (as fnv() in app.js) to [pack, start, length]; each pack's
 address carries ?v=<hash of its bytes>, so a phone never mixes a new packs.json with an old pack it kept.
 
 usage: python3 tools/wecan-voices.py            (report what is missing, pack what exists)
@@ -42,6 +46,7 @@ import content  # noqa: E402
 
 sys.path.insert(0, str(ROOT / 'tools'))
 import brian_sounds as bs  # noqa: E402
+import voice_batch as vb  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('ev', Path(__file__).with_name('english-voices.py'))
 ev = importlib.util.module_from_spec(spec)
@@ -87,6 +92,8 @@ def clip_path(kind, text):
         return EN_DIR / f'{sha(text)}-slow.mp3'
     if kind == 'p':
         return SP_DIR / f'{sha("spell:" + text)}.mp3'
+    if kind == 'x':
+        return ROOT / 'sara/sounds' / f'{text}.mp3'
     return AR_DIR / f'{sha(bs.tag(text) + text)}.mp3'
 
 
@@ -125,9 +132,9 @@ def collect():
                 for key in ('a', 'x'):
                     if s.get('k') != 'q' and isinstance(s.get(key), str):
                         ar(pk, s[key])
-            for k in ('e', 'p', 'r'):
+            for k in ('e', 'p', 'r', 'x'):
                 for t in sorted(sp[k]):
-                    add(pk, k, t)
+                    add('core' if k == 'x' else pk, k, t)
             for s in L['scenes']:
                 if s.get('k') == 'q' and s['t'] == 'k':
                     add(pk, 'p', re.sub('[^A-Za-z]', '', s['e']))
@@ -198,22 +205,17 @@ def record_missing(lines):
     for d in (SP_DIR, AR_DIR, EN_DIR):
         d.mkdir(parents=True, exist_ok=True)
     key, region = gv.credentials()
-    for group, voice, lufs in (('en', EN_VOICE, -16.0), ('ar', AR_VOICE, -14.5)):
-        items = todo[group]
+    spelled = [i for i in todo['en'] if i[0] == 'p']
+    for i in range(0, len(spelled), ev.BATCH):
+        record(key, region, EN_VOICE, spelled[i:i + ev.BATCH], lambda n: None)
+    for group, kind, voice, lufs in (('en', 'e', EN_VOICE, -16.0), ('ar', 'r', AR_VOICE, -14.5)):
+        items = [(t, bs.ssml(t) if kind == 'r' else escape(t)) for k, t in todo[group] if k == kind]
         if not items:
             continue
-        ev.TARGET_LUFS = lufs
-        chars = sum(len(t) for _, t in items)
-        print(f'recording {len(items)} {group} lines ({chars} characters) with {voice}', flush=True)
-        done = [0]
-
-        def log(n):
-            done[0] += n
-            if done[0] % 100 < n or done[0] == len(items):
-                print(f'  {done[0]}/{len(items)}', flush=True)
-
-        for i in range(0, len(items), ev.BATCH):
-            record(key, region, voice, items[i:i + ev.BATCH], log)
+        print(f'recording {len(items)} {group} lines ({sum(len(x) for _, x in items)} characters) with {voice}', flush=True)
+        for batch in vb.batches(items, 20, 900):
+            vb.record(batch, voice, lambda t, pcm: vb.level(pcm, clip_path(kind, t), lufs, 48), (key, region))
+        print(f'  done, {vb.usage()} characters billed', flush=True)
     # slow copies, made from the recorded clips
     made = 0
     for pack, kind, text in lines:

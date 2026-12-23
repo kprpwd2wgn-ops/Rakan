@@ -6,7 +6,7 @@ s It's Nice to Meet You! | سَعِيدٌ بِلِقَائِكَ! | نَقُول
 s [Jack] Hi. | مَرْحَبًا. | ‹Hi› تَحِيَّةٌ سَرِيعَةٌ بَيْنَ الْأَصْدِقَاءِ، مِثْلُ ‹Hello›.
 s [Jack] I'm Jack. | أَنَا جَاك. | ‹I'm› هِيَ ‹I am› مُخْتَصَرَةً، وَمَعْنَاهَا: أَنَا.
 s [Jack] What's your name? | مَا اسْمُكَ؟ | ‹What's› هِيَ ‹What is› مُخْتَصَرَةً. ‹your› تَعْنِي: لَكَ.
-s [Hashim] My name's Hashim. | اِسْمِي هَاشِمٌ. | ‹My name's› هِيَ ‹My name is›، أَيِ: اسْمِي.
+s [Hashim] My name's Hashim. | اِسْمِي هَاشِمٌ. | ‹My name's› هِيَ ‹My name is›، أَيْ: اِسْمِي.
 s [Jack] Where do you live? | أَيْنَ تَسْكُنُ؟ | ‹Where› تَعْنِي: أَيْنَ. ‹live› تَعْنِي: يَسْكُنُ.
 s [Hashim] I live in Jeddah. | أَسْكُنُ فِي جُدَّةَ. | ‹in› تَعْنِي: فِي.
 s [Jack] How old are you? | كَمْ عُمْرُكَ؟ | ‹How old› سُؤَالٌ عَنِ الْعُمْرِ.
@@ -62,7 +62,7 @@ qo I'm eleven years old.
 @lesson grammar | Grammar in Action | الْقَوَاعِدُ: لِمَنْ هَذَا؟ | 4-5
 s [Kim] Hello. | مَرْحَبًا.
 s [Kim] My name is Kim. | اِسْمِي كِيم.
-s [Kim] I'm eleven years old and I live in New York. | عُمْرِي إِحْدَى عَشْرَةَ سَنَةً، وَأَسْكُنُ فِي مَدِينَةِ نِيُويُورْكَ. | ‹and› تَعْنِي: وَ. نَصِلُ بِهَا جُمْلَتَيْنِ.
+s [Kim] I'm eleven years old and I live in New York. | عُمْرِي إِحْدَى عَشْرَةَ سَنَةً، وَأَسْكُنُ فِي مَدِينَةِ نِيُويُورْكَ. | ‹and› تَعْنِي: وَاوَ الْعَطْفِ. نَصِلُ بِهَا جُمْلَتَيْنِ.
 s [Kim] This is my mother. | هَذِهِ أُمِّي. | ‹This is› لِشَخْصٍ وَاحِدٍ أَوْ شَيْءٍ وَاحِدٍ قَرِيبٍ.
 s [Kim] Her name is Jasmine. | اِسْمُهَا يَاسْمِينُ. | ‹Her› تَعْنِي: لَهَا، لِأَنَّ الْأُمَّ أُنْثَى.
 s [Kim] These are my sisters. | هَاتَانِ أُخْتَايَ. | ‹These are› لِأَكْثَرَ مِنْ وَاحِدٍ، قَرِيبٍ مِنَّا.
@@ -216,8 +216,8 @@ qa Can you draw? | Yes, I can. | Yes, I am. | Yes, I have.
 
 @lesson phonics | Phonics | الْأَصْوَاتُ: ‹#ee› ‹#ea› ‹#ie› ‹#ai› | 8-9
 > قَاعِدَةٌ ذَهَبِيَّةٌ: إِذَا مَشَى حَرْفَا عِلَّةٍ مَعًا، تَكَلَّمَ الْأَوَّلُ بِاسْمِهِ، وَسَكَتَ الثَّانِي!
-snd ee | ‹#ee› تُنْطَقُ يَاءً طَوِيلَةً: «إِي». | meet cheese sleep sheep
-snd ea | ‹#ea› تُنْطَقُ «إِي» أَيْضًا. الْحَرْفُ ‹#e› يَتَكَلَّمُ، وَحَرْفُ ‹#a› سَاكِتٌ. | meat read seal peach
+snd ee | ‹#ee› تُنْطَقُ يَاءً طَوِيلَةً: ‹/ee/›. | meet cheese sleep sheep
+snd ea | ‹#ea› تُنْطَقُ ‹/ee/› أَيْضًا. الْحَرْفُ ‹#e› يَتَكَلَّمُ، وَحَرْفُ ‹#a› سَاكِتٌ. | meat read seal peach
 w meat | لَحْمٌ | 🥩
 w read | يَقْرَأُ | 📖
 w meet | يُقَابِلُ | 🤝 | ‹meet› وَ‹meat› لَهُمَا الصَّوْتُ نَفْسُهُ، لَكِنَّ الْمَعْنَى مُخْتَلِفٌ. فَانْتَبِهْ لِلْكِتَابَةِ!
@@ -230,14 +230,14 @@ ql s[ea]l | ee, ai
 ql sl[ee]p | ea, ay
 ql sh[ee]p | ea, ie
 ql p[ea]ch | ee, ai
-snd i_e | حَرْفُ ‹#i›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› صَامِتَةٌ فِي الْآخِرِ. هَذَا الْحَرْفُ ‹#e› سِحْرِيٌّ: يَجْعَلُ ‹#i› يُنْطَقُ بِاسْمِهِ «آيْ». | rice pine
-snd ie | ‹#ie› تُنْطَقُ «آيْ» أَيْضًا. | pie tie
+snd i_e | حَرْفُ ‹#i›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› صَامِتَةٌ فِي الْآخِرِ. هَذَا الْحَرْفُ ‹#e› سِحْرِيٌّ: يَجْعَلُ ‹#i› يُنْطَقُ بِاسْمِهِ ‹/eye/›. | rice pine
+snd ie | ‹#ie› تُنْطَقُ ‹/eye/› أَيْضًا. | pie tie
 w rice | أَرُزٌّ | 🍚
 w pine | شَجَرَةُ صَنَوْبَرٍ | 🌲
 w pie | فَطِيرَةٌ | 🥧
 w tie | رَبْطَةُ عُنُقٍ | 👔
-snd ai | ‹#ai› تُنْطَقُ «إِيه»، مِثْلَ اسْمِ الْحَرْفِ ‹#a›. | rain train
-snd ay | ‹#ay› تُنْطَقُ «إِيه» أَيْضًا، وَتَأْتِي غَالِبًا فِي آخِرِ الْكَلِمَةِ. | play day
+snd ai | ‹#ai› تُنْطَقُ ‹/ay/›، مِثْلَ اسْمِ الْحَرْفِ ‹#a›. | rain train
+snd ay | ‹#ay› تُنْطَقُ ‹/ay/› أَيْضًا، وَتَأْتِي غَالِبًا فِي آخِرِ الْكَلِمَةِ. | play day
 w rain | مَطَرٌ | 🌧️
 w train | قِطَارٌ | 🚆
 w play | يَلْعَبُ | ⚽
@@ -270,16 +270,16 @@ qo It is raining today.
 qa Do you have a smartphone? | Yes, I do. | Yes, I am. | I go by taxi.
 
 @lesson practice | Phonics Practice | تَدْرِيبُ الْأَصْوَاتِ | 50-51
-snd ee | «إِي» طَوِيلَةٌ. | sleep cheese sheep meet
-snd ea | غَالِبًا «إِي» طَوِيلَةٌ. | read beach meat seal
-snd ie | «آيْ». | tie pie
+snd ee | ‹/ee/› طَوِيلَةٌ. | sleep cheese sheep meet
+snd ea | غَالِبًا ‹/ee/› طَوِيلَةٌ. | read beach meat seal
+snd ie | ‹/eye/›. | tie pie
 w beach | شَاطِئٌ | 🏖️
 ql b[ea]ch | ee, ai
 ql ch[ee]se | ea, ie
 ql m[ea]t | ee, ai
 ql p[ie] | ea, ay
-> ‹#ea› لَا تُنْطَقُ دَائِمًا «إِي».
-> أَحْيَانًا تُنْطَقُ «إِ» قَصِيرَةً، مِثْلَ ‹head›. وَأَحْيَانًا «إِيه»، مِثْلَ ‹steak›.
+> ‹#ea› لَا تُنْطَقُ دَائِمًا ‹/ee/›.
+> أَحْيَانًا تُنْطَقُ ‹/eh/› قَصِيرَةً، مِثْلَ ‹head›. وَأَحْيَانًا ‹/ay/›، مِثْلَ ‹steak›.
 chant Piece of Cake! | قَصِيدَةُ: سَهْلَةٌ جِدًّا!
 l B-e-a-c-h says beach. | حُرُوفُ ‹#beach› تَقُولُ: ‹beach›، أَيْ: شَاطِئٌ.
 l But head says head. | لَكِنَّ ‹head› تَقُولُ: ‹head›، أَيْ: رَأْسٌ.
@@ -301,10 +301,10 @@ w steak | شَرِيحَةُ لَحْمٍ | 🥩
 w break | يَكْسِرُ | 🔨
 w mistake | خَطَأٌ | ❌
 w piece of cake | قِطْعَةُ كَعْكٍ | 🍰 | الْإِنْجِلِيزُ يَقُولُونَهَا عَنِ الشَّيْءِ السَّهْلِ جِدًّا، كَأَنَّهُ قِطْعَةُ كَعْكٍ!
-> ‹#ai› وَ‹#ay›، وَ‹#a› مَعَ ‹#e› فِي الْآخِرِ. الثَّلَاثَةُ تُنْطَقُ «إِيه».
-snd ai | «إِيه» فِي وَسَطِ الْكَلِمَةِ. | train snail chain raincoat tail
-snd ay | «إِيه» فِي آخِرِ الْكَلِمَةِ. | day May crayon play
-snd a_e | حَرْفُ ‹#a›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› سِحْرِيَّةٌ صَامِتَةٌ تَجْعَلُ ‹#a› تُنْطَقُ «إِيه». | tape cake
+> ‹#ai› وَ‹#ay›، وَ‹#a› مَعَ ‹#e› فِي الْآخِرِ. الثَّلَاثَةُ تُنْطَقُ ‹/ay/›.
+snd ai | ‹/ay/› فِي وَسَطِ الْكَلِمَةِ. | train snail chain raincoat tail
+snd ay | ‹/ay/› فِي آخِرِ الْكَلِمَةِ. | day May crayon play
+snd a_e | حَرْفُ ‹#a›، ثُمَّ حَرْفٌ، ثُمَّ ‹#e› سِحْرِيَّةٌ صَامِتَةٌ تَجْعَلُ ‹#a› تُنْطَقُ ‹/ay/›. | tape cake
 w snail | حَلَزُونٌ | 🐌
 w May | شَهْرُ مَايُو | 🗓️
 w crayon | قَلَمُ تَلْوِينٍ | 🖍️

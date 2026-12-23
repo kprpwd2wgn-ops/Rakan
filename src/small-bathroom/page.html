@@ -36,6 +36,7 @@ button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46
 .hero .say p{font-size:clamp(16px,1.4vw,18px);max-width:36ch}
 .hero .cut{width:100%;max-width:330px;height:auto;justify-self:center}
 .shape{display:grid;gap:14px;justify-items:center}
+@media(min-width:600px) and (max-width:899px){.hero{grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:center}.hero .say{grid-column:1/-1}.hero .say p{max-width:none}.shape{order:1}}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,30fr) minmax(0,26fr) minmax(0,44fr);gap:28px;align-items:center}.hero .say{gap:18px}.shape{order:1}}
 
 /* الرسوم */
@@ -74,12 +75,12 @@ thead th{font-size:14px;font-weight:500;color:var(--soft);padding:0 0 10px;paddi
 td,tbody th{border-top:1px solid var(--line);padding:11px 0;padding-inline-end:10px;vertical-align:baseline}
 tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 td .soft,th .soft{display:block;font-weight:400;font-size:14px}
-.pts td{font-variant-numeric:tabular-nums;white-space:nowrap}.pts thead th:nth-child(n+2){width:4.6em}
+.pts td{font-variant-numeric:tabular-nums;white-space:nowrap}.pts thead th:nth-child(n+2){width:7.4em}
 .pts th i{font-style:normal;display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#C4121D;color:#fff;font-size:13px;margin-inline-end:8px}
 .points{display:grid;gap:26px;margin-top:22px}
 .points svg{width:100%;max-width:330px;justify-self:center}
 @media(min-width:900px){.points{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:60px;align-items:start}}
-@media(max-width:480px){table{font-size:15px}.walls figcaption{font-size:16px}td,tbody th,thead th{padding-inline-end:8px}}
+@media(max-width:480px){table{font-size:15px}.pts thead th:nth-child(n+2){width:4.6em}.walls figcaption{font-size:16px}td,tbody th,thead th{padding-inline-end:8px}}
 
 /* داخل الحمام */
 .in{background:#07262B;color:#E4F4F5;--btn:#B0DFE3;--btnink:#07262B}
@@ -110,7 +111,7 @@ td .soft,th .soft{display:block;font-weight:400;font-size:14px}
   <div class="say">
     <h1>حمام بعرض متر</h1>
     <p>كما في الرسمة: المروش تحت الشباك، ثم الحاجز الشفاف، ثم الكرسي بجانب المغسلة. كلها على جدار واحد.</p>
-    <p>بعد البلك والتلييس والبلاط يبقى من الداخل {{W}} في {{L}} سم.</p>
+    <p>بعد البلك والتلييس والبلاط يبقى من الداخل {{W}}&nbsp;في&nbsp;{{L}}&nbsp;سم.</p>
   </div>
   <div class="shape">
     <figure class="model">

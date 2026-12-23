@@ -6,11 +6,20 @@
 #   ✘ he drive a taxi → He drives a taxi.    wrong, and this is the sentence shown as the right one
 
 1 | What's your name
+✔ my name is sad → My name's Saad.
+✔ my name is Mohammed bin Fahad → My name's Mohammed bin Fahad.
+✘ Noura → My name's Noura.
+✘ my name is happy → My name's ….
+✘ it is Omar → My name's Omar.
 ✔ my name is Abdullah and I am nine years old → My name's Abdullah and I am nine years old.
 ✔ my name is Rakan I am in grade three → My name's Rakan. I am in grade three.
 ✔ I am Rakan and I like football → I'm Rakan and I like football.
 
 1 | Where do you live
+✘ Unaizah → I live in Unaizah.
+✘ I leave in Riyadh → I live in Riyadh.
+✘ in a small house → I live in a small house.
+✘ police → I live in ….
 ✔ I live in Riyadh in Saudi Arabia
 ✔ I live in Riyadh with my family
 ✔ I live in a big house in Riyadh
@@ -18,6 +27,10 @@
 ✘ in Saudi Arabia → I live in Saudi Arabia.
 
 1 | Tell me about your family
+✔ we are a big family
+✔ I have a sister and her name is Sarah
+✘ my father his name is sad → This is my father. His name's Saad.
+✔ my dad's name is Khalid and my mom's name is Noura
 ✔ I have two brothers and one sister
 ✘ I have one brother and two sister → I have one brother and two sisters.
 ✔ this is my father his name is Ahmed and he is a doctor → This is my father. His name's Ahmed and he is a doctor.
@@ -231,6 +244,11 @@
 ✔ I felt proud
 
 2 | Where did you go last week
+✔ I went to the park and I played with my friends
+✘ I went to my uncle house → I went to my uncle's house.
+✘ I went to swimming → I went swimming.
+✘ to the sea → I went to the sea.
+✘ the zoo → I went to the zoo.
 ✔ I went to the mall with my mom
 ✘ I went to my grandfather house → I went to my grandfather's house.
 ✔ I went to my grandfather's house
@@ -257,7 +275,8 @@
 ✔ I like English because it is easy
 ✘ math and science → I like math and science.
 ✔ my favorite subject is math
-✔ I like most math
+✘ I like most math → I like math most.
+✔ my favorite subject is PE
 ✔ I like PE
 ✔ I love English
 
@@ -494,6 +513,7 @@
 ✘ half past six → It starts at half past six.
 
 2 | Which grade are you in this year
+✘ I am going to swim in the sea → I am in the third grade.
 ✔ I'm in grade three
 ✔ I am in the third grade → I'm in the third grade.
 ✘ third grade → I'm in the third grade.
@@ -535,6 +555,11 @@
 ✘ it's 20 riyal → It's 20 riyals.
 
 2 | Excuse me. Where's the school
+✔ it's behind the park
+✔ it's between the bank and the park
+✔ it's here
+✔ turn left then go straight
+✘ next to the bank → It's next to the bank.
 ✔ it's on your right
 ✔ go straight and turn left
 ✔ it's next to the bank

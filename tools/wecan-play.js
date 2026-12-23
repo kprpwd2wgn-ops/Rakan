@@ -91,7 +91,7 @@ const { chromium } = require('playwright');
           // the first pattern of the card, its ____ filled with words of several kinds until the checker takes them («I'm nine years old», not «I'm football years old»)
           const ps = answerPieces(answerAlts(s)[0]);
           const fill = x => ps.map(p => ({ t: p.k === 'slot' ? x : p.k === 'star' ? '' : p.k === 'opt' ? p.core : p.core.split('/')[0], must: p.k !== 'slot' && p.k !== 'star' && p.k !== 'opt' })).filter(w => w.t);
-          const FILL = ['football', 'play football', 'nine', 'happy', 'six thirty', 'Omar', 'Riyadh', 'doctor', 'big house', 'a big house', 'water', 'third'];
+          const FILL = ['football', 'play football', 'nine', 'happy', 'six thirty', 'Omar', 'Riyadh', 'doctor', 'big house', 'a big house', 'water', 'third', 'grade three'];
           const x = ps.some(p => p.k === 'slot') ? FILL.find(x => checkAnswer(s, fill(x).map(w => w.t).join(' ')).ok) || 'football' : '', ws = fill(x);
           const without = (list, n) => { let k = n; return list.filter(w => !(w.must && k > 0 && k--)); };
           if (!bad) return ws.map(w => w.t).join(' ');

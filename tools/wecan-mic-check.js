@@ -1,7 +1,7 @@
 // The microphone's corrections in «روبو يشرح We Can! 3» (both parts), checked in the built pages: for every your-turn card,
 // answers a child may give, written the way the microphone writes them. A right one must be taken and shown whole; a wrong one
 // must be refused, and the sentence shown as the right one must be exactly the one written here.
-// Run it after every change to src/wecan/mic.js or to an answer pattern (about 2 seconds):  node tools/wecan-mic-check.js [--all]
+// Run it after every change to src/wecan/mic.js or to an answer pattern (about 15 seconds):  node tools/wecan-mic-check.js [--all]
 //   --all prints every answer with what the card shows
 // More answers, longer ones and with more kinds of mistakes, are in tools/wecan-mic-answers.txt (its first lines say how to read it).
 const fs = require('fs'), path = require('path');
@@ -110,12 +110,14 @@ const more = part => fs.readFileSync(path.join(__dirname, 'wecan-mic-answers.txt
   .map(([q, ...says]) => [q.slice(4), says.map(l => { const [said, shown] = l.slice(2).split(' → '); return [said, l[0] === '✔', shown || null]; })]);
 
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 780 } }), all = process.argv.includes('--all'), bad = [];
-  p.on('pageerror', e => bad.push('page error: ' + e.message));
-  let n = 0, cards = 0;
-  for (const [file, list, extra] of [['we-can-3-explain.html', PART1, more('1')], ['we-can-3-explain-2.html', PART2, more('2')]]) {
+  const b = await chromium.launch(), all = process.argv.includes('--all'), bad = [];
+  const everything = [...more('1'), ...more('2')].flatMap(([, says]) => says.map(x => x[0])).concat([...PART1, ...PART2].flatMap(([, right, wrong]) => [...right.map(r => Array.isArray(r) ? r[0] : r), ...Object.keys(wrong)]));
+  let n = 0, cards = 0, cross = 0;
+  // the two parts at once, each in its own page
+  const parts = await Promise.all([['we-can-3-explain.html', PART1, more('1')], ['we-can-3-explain-2.html', PART2, more('2')]].map(async ([file, list, extra]) => {
+    const p = await b.newPage({ viewport: { width: 390, height: 780 } }); p.on('pageerror', e => bad.push('page error: ' + e.message));
     await p.goto('file://' + path.resolve(__dirname, '..', file)); await p.waitForFunction(() => typeof LESSON !== 'undefined');
-    const res = await p.evaluate(([list, extra]) => {
+    return [file, await p.evaluate(([list, extra, everything]) => {
       const you = Object.values(LESSON).flatMap(L => L.scenes).filter(s => s.k === 'you'), norm = t => spoken(t).map(h => h.w).join(' '), used = new Set(), out = [];
       for (const [q, right, wrong] of list) {
         const s = you.find(s => s.e.startsWith(q)); if (!s) { out.push({ q, none: true }); continue; }
@@ -128,9 +130,18 @@ const more = part => fs.readFileSync(path.join(__dirname, 'wecan-mic-answers.txt
         const s = you.find(s => s.e.startsWith(q)); if (!s) { out.push({ q, none: true }); continue; }
         for (const [t, ok, shown] of says) { const c = checkAnswer(s, t); out.push({ q, t, ok: c.ok, fix: c.fix, good: c.ok === ok && (shown ? c.fix === shown : norm(t) === norm(c.fix)), want: (ok ? '✔ ' : '✘ ') + (shown || 'all of it') }); }
       }
-      return { out, left: [...new Set(you.map(s => s.e).filter(e => !used.has(e)))], cards: new Set(you.map(s => s.e)).size };
-    }, [list, extra]);
-    cards += res.cards;
+      // every answer said on every card, whatever its question: nothing odd may be shown, and the right sentence said back must be taken
+      const said = [...new Set(everything)], odd = []; let cross = 0;
+      for (const s of [...new Map(you.map(s => [s.e, s])).values()]) for (const t of said) {
+        const f = checkAnswer(s, t).fix, back = /…/.test(f) ? null : checkAnswer(s, f); cross++;
+        if (!f || /undefined|null|NaN|\s\s| [.,!?]|\.\.|[?!,]\.|^\s|[*(_]/.test(f) || !/^["'A-Z0-9…]/.test(f)) odd.push(`${s.e} | «${t}» → odd: ${f}`);
+        else if (back && (!back.ok || norm(back.fix) !== norm(f))) odd.push(`${s.e} | «${t}» → ${f}, but said back it gives: ${back.fix}`);
+      }
+      return { out, odd, cross, left: [...new Set(you.map(s => s.e).filter(e => !used.has(e)))], cards: new Set(you.map(s => s.e)).size };
+    }, [list, extra, everything])];
+  }));
+  for (const [file, res] of parts) {
+    cards += res.cards; cross += res.cross; bad.push(...res.odd);
     res.left.forEach(e => bad.push(`${file}: no answers here for the card «${e}»`));
     for (const r of res.out) {
       if (r.none) { bad.push(`${file}: no card «${r.q}»`); continue; }
@@ -140,7 +151,7 @@ const more = part => fs.readFileSync(path.join(__dirname, 'wecan-mic-answers.txt
     }
   }
   await b.close();
-  console.log(`${cards} cards, ${n} answers`);
+  console.log(`${cards} cards, ${n} answers, and ${cross} answers to other questions`);
   if (bad.length) { console.log(`${bad.length} not as wanted:\n  ` + bad.join('\n  ')); process.exit(1); }
   console.log('OK: every right answer is taken, every wrong one is put right');
 })();

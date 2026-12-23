@@ -209,6 +209,7 @@ const PAST = {}, BASE = {};
  'have had|do did|feel felt|fall fell|break broke|lose lost|find found|meet met|draw drew|sit sat|stand stood|speak spoke|tell told|say said|wear wore|' +
  'drive drove|fly flew|catch caught|throw threw|build built|grow grew|wake woke|feed fed|sweep swept|bring brought|study studied|tidy tidied|try tried|' +
  'carry carried|shop shopped|stop stopped|travel traveled|play|watch|visit|walk|help|clean|wash|cook|stay|learn|jump|climb|paint|pray|fast|start|finish|open|use|' +
+ 'live|think thought|hope|know knew|raise|respect|count|move|smile|laugh|cry cried|enjoy|exercise|practice|practise|share|send sent|pay paid|spend spent|keep kept|hold held|bake|' +
  'call|talk|listen|look|camp|fish|work|brush|plant|water|teach taught|sell sold|fix|treat|save|repair|design|own|protect|fight fought')
   .split('|').forEach(p => { const [a, b] = p.split(' '); PAST[a] = b || a.replace(/e$/, '') + 'ed'; });
 const ing = w => (/^(swim|run|get|win|sit|shop|stop)$/.test(w) ? w + w.slice(-1) : /[^e]e$/.test(w) ? w.slice(0, -1) : w) + 'ing';
@@ -219,11 +220,11 @@ Object.keys(PAST).forEach(v => { if (!/ed$/.test(PAST[v])) [v + 'ed', v + 'd', v
 ['feed', 'need', 'seed', 'fed', 'red', 'bed'].forEach(x => { delete NO_PAST[x]; });
 Object.assign(PAST, { am: 'was', is: 'was', are: 'were' });
 const VERB = WS('go play eat drink swim run read write watch visit see buy make take sleep walk ride study get give come travel cook learn draw have');
-const VERB_S = new Set([...VERB, 'work', 'do'].map(sForm));
-const OWN = WS('i you he she it we they yes no not am is are was were do does did can will would like want');   // a sentence of its own: «It's I like it.»
+const VERB_S = new Set([...VERB, 'work', 'do'].map(sForm)), S_OF = Object.fromEntries([...VERB, ...'work do like love want need know have'.split(' ')].map(v => [sForm(v), v]));
+const OWN = WS('i you he she it we they yes no not am is are was were do does did can will would should like want');   // a sentence of its own: «It's I like it.»
 const ADJ = WS('happy sad sick tired hungry thirsty bored excited interested scared proud angry afraid nervous surprised busy good bad great fine okay big small tall short nice beautiful ' +
   'pretty funny scary cute lovely delicious yummy tasty sweet cold hot fresh warm long new old huge tiny little cool easy difficult hard boring exciting interesting amazing awesome ' +
-  'wonderful fantastic terrible dangerous smart clever strong weak quiet loud noisy dirty kind friendly healthy sunny rainy cloudy important different fun fast slow clean free dry');
+  'excellent perfect brilliant super best better worse famous careful wonderful fantastic terrible dangerous smart clever strong weak quiet loud noisy dirty kind friendly healthy sunny rainy cloudy important different fun fast slow clean free dry');
 const COLOUR = WS('red blue green yellow black white brown orange pink purple gray grey');
 // not a verb: «I happy», «I to the park», «I football»
 const NO_VERB = new Set([...ADJ, ...COLOUR, ...('a an the my your his her our their this that some very nothing in on at to for from with by football basketball volleyball tennis golf soccer ' +
@@ -252,20 +253,21 @@ const anFor = w => /^(hour|honest)/i.test(w) || (/^[aeiou]/i.test(w) && !/^(uni|
 
 /* What kind of words he said: 'adj' (big, very good), 'num' (two, six thirty), 'many' (two brothers), 'doing' (swimming), 'verb' (go home), 'place' (in the
    park), 'noun' (football, my mother, names and every word not known here) or 'odd' (hello, because, what is this). */
-const ODD = WS('hello hi hey bye goodbye thank thanks welcome what who where when why how because if or but morning nothing nowhere nobody'), DET = WS('a an the my your his her our their this that some'),
+const ODD = WS('hello hi hey bye goodbye thank thanks welcome what who where when why how because if or but morning nothing nowhere nobody just sorry wow ooh yay congratulations alhamdulillah inshallah mashallah mabrook mabrouk'), DET = WS('a an the my your his her our their this that some'),
   SMALL = WS('i you he she it we they am is are was were do does did not the a an my your his her have would to');   // small words, heard in any answer
 const VEHICLE = WS('car bus bike bicycle taxi train plane boat ship van metro truck motorcycle motorbike scooter foot horse camel subway airplane');
 const PERSON = WS('mother father mom dad brother sister friend boy girl uncle aunt cousin grandmother grandfather grandma grandpa baby family');
 const JOB = WS('doctor teacher policeman nurse pilot engineer dentist fireman firefighter driver farmer cook chef vet scientist astronaut player officer housewife manager soldier writer artist builder baker lawyer');
-const isJob = w => JOB.has(w) || (/[a-z]{2}(er|or|ist|ian|man|woman|eer|ant|ent|ect|ic)$/.test(w) && !wordOf(w) && !PERSON.has(w)) || /^(boss|guard|judge|king)$/.test(w);
+const isJob = w => JOB.has(w) || (/[a-z]{2}(er|or|ist|ian|man|woman|eer|ant|ent|ect|ic)$/.test(w) && !wordOf(w) && !PERSON.has(w) && !THING.has(w) && !ADJ.has(w)
+  && !/^(water|paper|flower|dinner|number|computer|river|summer|winter|weather|colou?r|door|floor|letter|finger|shoulder|ruler|sweater|never|ever|after|under|over|other|another|together|remember|elephant|plant|restaurant|present|tent|parent|went|sent|want|picnic|plastic|traffic|.*(bigg|small|fast|tall|slow|strong|long|short|old)er)$/.test(w)) || /^(boss|guard|judge|king)$/.test(w);
 const ACHE = WS('headache toothache stomachache earache fever cold cough flu throat arm leg pain');
 const NOUN_TOO = WS('water fish work watch help call look paint brush plant shop camp'), PASTS = new Set(Object.values(PAST)), S_FORMS = new Set(Object.keys(PAST).map(sForm));
-const isVerb = w => VERB.has(w) || !!PAST[w] || PASTS.has(w) || S_FORMS.has(w) || /^(like|love|want|need|set|put|be|let|likes|loves|wants)$/.test(w);
+const isVerb = w => VERB.has(w) || !!PAST[w] || PASTS.has(w) || S_FORMS.has(w) || /^(like|love|want|need|set|put|be|let|cut|hit|hurt|likes|loves|wants|needs|sets|puts|cuts|hits|hurts)$/.test(w);
 function kindOf(ws) {
   const a = ws[0], z = ws[ws.length - 1], plain = w => ADJ.has(w) || COLOUR.has(w) || /^(very|so|and|too|really|not)$/.test(w);
   if (!a || ws.some(w => ODD.has(w)) || DET.has(z) || /^(and|or|very|so|too|to|in|at|of|with)$/.test(z)) return 'odd';
   if (isNum(a) || /^(half|quarter)$/.test(a)) return ws.every(w => isNum(w) || /^(half|quarter|past|to|o'clock|oclock|am|pm|in|at|the|morning|evening|night)$/.test(w)) ? 'num' : 'many';
-  if (ws.every(plain)) return 'adj';
+  if (ws.every(plain)) return ws.some(w => ADJ.has(w) || COLOUR.has(w)) ? 'adj' : 'odd';
   if (/^(many|some|lots)$/.test(a) || (a === 'a' && /^(lot|few)$/.test(ws[1]))) return 'many';
   if (DOING.has(a) || DOING.has(z) || (/ing$/.test(a) && !wordOf(a))) return 'doing';
   if (PREP.has(a) || /^(next|behind|under|over|between|there|here|home|outside)$/.test(a)) return 'place';
@@ -278,30 +280,35 @@ function mayFill(L, prev, prev2, prev3, nx) {
   const to = L.findIndex((x, k) => k && AFTER_NOUN.has(x.w)), ws = (to > 0 ? L.slice(0, to) : L).map(x => x.w), name = !!L[ws.length - 1].name;
   const k = kindOf(ws), z = ws[ws.length - 1], who = ws.some(w => PERSON.has(w)), is = (...ks) => ks.includes(k), after = s => s.split(' ').some(w => prev.has(w)), known = w => !!wordOf(w) || ADJ.has(w) || THING.has(w) || PLACE.has(w) || PERSON.has(w) || isVerb(w);
   if (k === 'odd') return false;
-  if (prev2.has('name')) return is('noun') && ws.length < 4 && ws.every(w => !known(w));
+  if (prev2.has('name')) return is('noun') && ws.length < 4 && ws.every(w => !known(w)) && L.slice(0, ws.length).every(x => /^[A-Z]/.test(x.t));
   if (nx.has('grade') || (after('in') && (prev2.has('am') || prev2.has('was')))) return ws[0] === 'grade' || ws.some(w => ORDW.includes(w) || /^\d+(st|nd|rd|th)$/.test(w));
   if (after('at')) return is('num') || /^(about|around|noon|night|midnight|dawn|sunrise|sunset|fajr)$/.test(ws[0]);
-  if (after('in') && prev2.has('live')) return is('noun') && !who && (PLACE.has(z) || CITY.has(ws[0]) || /^(house|home|apartment|flat|villa|city|village|town|street)$/.test(z) || !known(z));
-  if (after('by') || (after('in on') && prev2.has('go'))) return VEHICLE.has(z);
-  if (after('with')) return who || (is('noun') && !known(z));
+  if (after('in') && prev2.has('live')) return is('noun') && !who && (PLACE.has(z) || CITY.has(ws[0]) || /^(house|home|apartment|flat|villa|city|village|town|street)$/.test(z) || (!known(z) && /^[A-Z]/.test(L[ws.length - 1].t) && !/^(english|arabic|pe|tv|i|islam)$/.test(z)));
+  if (after('by') || (after('in on') && prev2.has('go'))) return is('noun') && VEHICLE.has(z);
+  if (after('with')) return is('noun') && (who || !known(z));
+  if (after('my') && prev2.has('love')) return who;
   if (after('a an') && (DET.has(ws[0]) || name)) return false;
-  if (after('a an') && prev2.has('have') && prev3.has('i') && !prev3.has('we')) return ACHE.has(z);   // «What's the matter?»
-  if (after('a an') && (prev2.has('be') || prev3.has('he') || prev3.has('she'))) return is('noun') && isJob(z);
-  if (after('a an my little')) return nx.has('helper') ? is('adj') : is('noun') && !DET.has(ws[0]) && !name;
-  if (after('the')) return is('noun') && !DET.has(ws[0]);
+  if (after('a an') && prev2.has('have') && prev3.has('i') && !prev3.has('we')) return is('noun') && ACHE.has(z) && !ws.some(w => DET.has(w)) && (ws.length > 1 || !/^(arm|leg|throat)$/.test(z));   // «What's the matter?»
+  if (after('a an') && (prev2.has('be') || prev2.has('become') || prev3.has('he') || prev3.has('she'))) return is('noun') && isJob(z) && !ws.some(w => DET.has(w));
+  if (after('a an my little')) return nx.has('helper') ? is('adj') : is('noun') && !DET.has(ws[0]) && !name && !(prev2.has('is') && prev3.has('there') && (isJob(z) || who || /^(football|basketball|volleyball|tennis|soccer|golf|math|science|english|trip|time|day|week)$/.test(z)));
+  if (after('the')) return is('noun') && !DET.has(ws[0]) && !name;
   if (after('are') && prev2.has('there')) return is('many') || (is('noun') && /s$/.test(z)) || (is('num') && !nx.has('cup'));
   if (after('are')) return is('adj');
   if (after('am')) return is('adj', 'doing');
   if (after('is was')) return is('adj') || ((prev2.has('sport') || prev2.has('subject')) && (is('doing') || (is('noun') && !!wordOf(z)))) || (is('noun') && !who && (prev2.has('it') || prev2.has('that')) && (DET.has(ws[0]) || THING.has(z) || (z === 'school' && ws.length > 1)));
   if (after('felt feel be')) return is('adj');
-  if (after('to')) return (is('noun') && !(who && ws[0] !== 'my') && !VEHICLE.has(z) && (PLACE.has(z) || CITY.has(z) || DET.has(ws[0]) || !known(z) || /^(school|bed|work)$/.test(z))) || (is('verb') && prev2.has('going'));
+  if (after('to')) return (is('noun') && !(who && ws[0] !== 'my') && !VEHICLE.has(z) && (PLACE.has(z) || CITY.has(z) || (DET.has(ws[0]) && (!THING.has(z) || /^(house|room|garden|villa|building|mountain|tent|apartment|flat)$/.test(z))) || !known(z) || /^(school|bed|work)$/.test(z)) && !isJob(z)) || (is('verb') && prev2.has('going'));
   if (after('going')) return is('doing') || ws[0] === 'to';
   if (after('i we should not will can you')) return is('verb') && !(/^ha(ve|s|d)$/.test(ws[0]) && who);
-  if (after('has') && prev2.has('it') && who) return false;
+  if (after('has') && prev2.has('it') && (who || ACHE.has(z))) return false;
+  if (after('up')) return /^(early|late|at|on|before|after)$/.test(ws[0]);
+  if (after('play played') && DET.has(ws[0])) return /^(game|match|ball)s?$/.test(z);
+  if (after('and') && prev2.has('straight')) return /^(turn|go|you|it|then|left|right|cross|walk|take)$/.test(ws[0]);
+  if (after('he') && prev2.has('is')) return is('adj') || /^(okay|ok|fine|better|well|alright|at|in)$/.test(ws[0]);
   if (after('try')) return is('doing') || (is('noun') && !who && !DET.has(ws[0]) && !PLACE.has(z) && !VEHICLE.has(z) && !THING.has(z) && !/^(school|work|home|water|it)$/.test(z));
   if (after('like likes want need')) return !who && (is('noun', 'doing', 'many') || (ws[0] === 'to' && isVerb(ws[1] || '')));
   if (after('have had has respect bring')) return is('noun', 'many');
-  if (nx.has('is') && !prev.size) return is('noun', 'doing') && !/^(name|this|that)$/.test(z);
+  if (nx.has('is') && !prev.size) return is('doing') || (is('noun') && !who && !DET.has(ws[0]) && !THING.has(z) && !PLACE.has(z) && !/^(name|this|that)$/.test(z));
   if (after('as')) return prev2.has('is') ? is('adj') : is('noun');
   if (after('works')) return is('place');
   return is('noun', 'many');
@@ -319,12 +326,15 @@ function mendGap(T, i, f, L, past, fits) {
   const del = k => { L.splice(k, 1); if (L[k]) L[k].c = 'need'; changed = true; };   // the word after the one that goes is shown in colour
   const w = k => (L[k] || {}).w || '', would = after('like') && prev2.has('would'), last = T.slice(i + 1).every(x => x.k === 'opt'), end = () => w(L.length - 1);
   const thingIs = prev2.has('it') || prev2.has('that'), own = () => { const to = L.findIndex((x, k) => k && AFTER_NOUN.has(x.w)); return (to > 0 && last ? L.slice(0, to) : L).some(x => spoken(x.t).some(h => OWN.has(h.w))); };   // «teacher and he works in a school» is no such sentence
+  L.forEach((x, k) => { if (NO_PAST[x.w]) put(k, NO_PAST[x.w]); });                                        // «I eated»
   // words of the pattern itself are no answer: «Yes, please. I want please.»
   if (!fits && L.every(x => spoken(x.t).every(h => T.some((t, k) => t.k === 'opt' && !f.hit(k) && t.acc.has(h.w))))) return { none: true };
   if (next('cup cups glass glasses riyals students oclock years')) {
     if (after('am') && w(0) === 'have' && isNum(w(1))) del(0);                                             // «I have nine years»
-    return !L.every(x => COUNT(x.w)) || /^(lots?|so|and|about|only|just|of)$/.test(end()) ? '' : changed ? { seq: L } : null;
+    return !L.every(x => COUNT(x.w)) || (next('riyals students') && /^(one|1|a|an)$/.test(end())) || /^(lots?|so|and|about|only|just|of)$/.test(end()) ? '' : changed ? { seq: L } : null;
   }
+  if (after('like') && w(0) === 'most' && L.length > 1) { L.shift(); L.push({ t: 'most', w: 'most', c: 'need' }); changed = true; }   // «I like most math»
+  if (!fits && L.length > 1 && end() === 'please' && !T.some(t => t.acc && t.acc.has('please'))) L.pop();
   if (next('milk') && !/^(of|some|little|no|much|any)$/.test(end())) return '';
   if (q < 0 && next('please') && own()) return '';                                                         // «I want pizza please» is no «____ please»
   const ORD = n => ORDW[NUMW.indexOf(n) >= 0 ? NUMW.indexOf(n) : +n];
@@ -332,7 +342,7 @@ function mendGap(T, i, f, L, past, fits) {
   else if (after('the') && next('grade') && f.hit(i + 1) && L.length === 1 && isNum(w(0)) && ORD(w(0))) put(0, ORD(w(0)));
   if (!fits && after('in') && L.length === 2 && ORDW.includes(w(0)) && w(1) === 'grade') ins(0, 'the');   // «third grade»
   if (after('the') && w(0) === 'grade') return '';                                                        // «in the grade three»
-  if (after('in') && !next('grade') && (prev2.has('am') || prev2.has('was')) && L.every(x => ORDW.includes(x.w) || isNum(x.w) || x.w === 'the')) return '';
+  if (after('in') && !next('grade') && (prev2.has('am') || prev2.has('was')) && !L.some(x => x.w === 'grade' || x.w === 'class')) return '';   // «I'm in third», «in the sea»
   if (after('because')) {
     if (/^(yes|no)$/.test(w(0))) return '';
     if (L.length === 1) { if (!ADJ.has(w(0))) return ''; ins(0, 'is'); ins(0, 'it'); }                    // «Because sweet»
@@ -355,7 +365,7 @@ function mendGap(T, i, f, L, past, fits) {
     const must = !after('i we');              // the verb as it is, after should, can, will and don't
     if (must && w(0) === 'to' && L.length > 1) del(0);                                                     // «I should to drink water»
     if (/^(am|is|are|was|were)$/.test(w(0)) && (VERB.has(w(1)) || (PAST[w(1)] && /^(my|the|a|an|your|his|her|our|their|some|with|at|to)$/.test(w(2))))) del(0);   // «I am play», «I was play»
-    if (NO_VERB.has(w(0)) || (!must && /^(want|like|love|need|know|can)$/.test(w(0))) || (!must && !past && w(0) === 'am' && ADJ.has(end()))) return '';   // «I like it» says nothing he did
+    if (NO_VERB.has(w(0)) || (!must && /^(be|not|sorry)$/.test(w(0))) || (!must && /^(want|like|love|need|know|can)$/.test(w(0))) || (!must && !past && w(0) === 'am' && ADJ.has(end()))) return '';   // «I like it» says nothing he did
     const b = BASE[w(0)];
     if (/ing$/.test(w(0)) && !ING_OK.has(w(0))) {                                                           // «I playing football and eating»
       if (!b) return '';
@@ -370,13 +380,14 @@ function mendGap(T, i, f, L, past, fits) {
   // «He teach math», «My dad is engineer» (that one is for «He's a ____»)
   if (after('he she') && prev2.has('hope')) { if (isVerb(w(0)) && !BASE[w(0)] && !/^(is|are|was|were|will|can)$/.test(w(0))) put(0, sForm(w(0))); }   // «I hope he get better»
   else if (after('he she dad father mom mother') && !next('name')) {
-    const b = isVerb(w(0)) && !BASE[w(0)] ? w(0) : BASE[w(0)];
+    const b = BASE[w(0)] || S_OF[w(0)] || (isVerb(w(0)) ? w(0) : undefined);
     if (/^(is|are|am|was|were|not|does|did|do|will|can)$/.test(w(0)) || (!b && (!/[^s]s$/.test(w(0)) || L.length < 2 || wordOf(w(0))))) return '';
     if (b && w(0) !== sForm(b)) put(0, sForm(b));
   }
   for (let k = 0; k < L.length; k++) if ((k ? w(k - 1) === 'works' : after('works')) && (JOB.has(w(k)) || (/^(a|an)$/.test(w(k)) && JOB.has(w(k + 1))))) { if (JOB.has(w(k))) ins(k, anFor(w(k))); ins(k, 'as'); }   // «He works doctor»
   if (after('want wants need going like likes try') && w(0) === 'to' && BASE[w(1)]) put(1, BASE[w(1)]);     // «I want to playing»
   if ((after('want wants need') || would) && /ing$/.test(w(0)) && BASE[w(0)]) put(0, BASE[w(0)]);          // «I want swimming»
+  if ((after('want wants need going') || would) && PASTS.has(w(0)) && BASE[w(0)]) put(0, BASE[w(0)]);      // «I want went home»
   if (after('want wants need going') || would) { if (VERB.has(w(0)) || (L[0].c === 'need' && isVerb(w(0)))) ins(0, 'to'); }   // «I want go»
   else if (after('am') && w(0) === 'have') return '';
   else if (after('like likes try am') && (VERB.has(w(0)) || DOING.has(w(0)))) L.forEach((x, k) => { if ((!k || w(k - 1) === 'and') && VERB.has(x.w)) put(k, ing(x.w)); });   // «I like swim and run», «I'm go»
@@ -399,7 +410,6 @@ function mendGap(T, i, f, L, past, fits) {
   if (after('a an') && last && (isNum(w(0)) || /^(some|lots|go)$/.test(w(0)) || VERB_S.has(w(0)) || (L.length < 3 && /[^aisu]s$/.test(end())) || (L.length === 1 && ADJ.has(w(0)) && w(0) !== 'cold'))) return '';
   L.forEach((x, k) => {
     if (/^an?$/.test(x.w) && L[k + 1] && x.w !== anFor(w(k + 1))) put(k, anFor(w(k + 1)));                   // «a ice cream»
-    if (NO_PAST[x.w]) put(k, NO_PAST[x.w]);                                                                 // «I eated»
     if (PERSON.has(x.w) && /^(house|home|car|room|farm|birthday|phone|bike|shop|school)$/.test(w(k + 1)) && k && DET.has(w(k - 1))) put(k, x.t + "'s");   // «my grandmother house»
     if (thingIs && after('is was') && FEEL[x.w]) put(k, FEEL[x.w]);                                         // «That's bored»
     if (FELT[x.w] && k === L.length - 1 && (after('felt feel') || (after('am was') && prev2.has('i')))) put(k, FELT[x.w]);   // «I was exciting»
@@ -421,16 +431,18 @@ function mendGap(T, i, f, L, past, fits) {
     else if (place && is('to in at')) ins(b, is('in at') && prev.has('works') ? 'a' : 'the');                  // «I went to park»
     else if (is('like likes') && !would) put(k, plural(w(k)));                                            // «I like banana»
     else if (b === 0 && is('are')) return '';
-    else if (thing && ((b === 0 && q < 0) || [...before].some(x => TAKES_A.has(x)) || (b === 0 && (would || is('is am as think in'))))) ins(b, anFor(w(b)));   // «I want jacket»
+    else if (thing && ((b === 0 && q < 0) || [...before].some(x => TAKES_A.has(x)) || (b > 0 && w(b - 1) === 'in' && /^(house|apartment|villa|flat|tent)$/.test(w(k))) || (b === 0 && (would || is('is am as think in'))))) ins(b, anFor(w(b)));   // «I want jacket»
   }
   if (!fits && !mayFill(L, at(1), at(2), at(3), (T[i + 1] || {}).acc || new Set())) return '';
+  if (next('name') && L.length > 1 && /^(his|her|their)$/.test(end())) L.pop();                            // «my father his name is Saad»
   if (next('name') && !/s['’]?$/.test(end())) { const x = L[L.length - 1]; put(L.length - 1, x.t + "'s"); }   // «my mother name is Nora»
   return changed || noTo ? { seq: L, noTo } : null;
 }
 
 // {ok, said, fix: the right sentence, html: it with what was missing in colour, clip: a recorded sentence Ollie can say}
 function checkAnswer(s, text) {
-  const said = String(text || '').trim(), H = spoken(text), raw = joined(text).split(/\s+/).filter(Boolean), alts = answerAlts(s);
+  text = String(text || '').replace(/\b(name is|name's|names)\s+sad\b/gi, '$1 Saad');                     // a name the microphone writes as a word
+  const said = text.trim(), H = spoken(text), raw = joined(text).split(/\s+/).filter(Boolean), alts = answerAlts(s);
   const past = /\b(did|happened|yesterday|last (week|year))\b/i.test(s.e);
   // his words in a ____ or a *, as the microphone wrote them
   const his = g => [...new Set(H.slice(g.a, g.b).map(h => h.r))].map(r => { let t = raw[r].replace(/[.,!?;:]+$/, '');
@@ -450,7 +462,8 @@ function checkAnswer(s, text) {
     // «I am like football», «He is likes»: the word after the extra one is shown in colour
     const over = new Set(f.inner.filter(j => /^(am|is|are|was|were|do|does|did|he|she|it|they)$/.test(H[j].w)).map(j => T.findIndex((t, i) => t.k === 'w' && got[i] && got[i].hit > j)));
     const ms = Object.values(mend), verb = x => VERB.has(x) || !!PAST[x], few = f.gaps.length && ((!fits && f.inner.length > 1) || (!f.hits && !f.near && f.gaps.length < T.filter(t => t.k === 'slot').length))
-      || f.inner.some(j => H[j].w === 'name')                                                                // «my mother name is Nora» is not «My mother is Nora»
+      || (fits && f.inner.length > 1 && f.inner.some(j => isVerb(H[j].w) || /^(because|and|but)$/.test(H[j].w)))   // «I am going to swim in the sea» is not «I'm in the sea»
+      || f.inner.some(j => /^(name|would)$/.test(H[j].w))                                                                // «my mother name is Nora» is not «My mother is Nora»
       || (f.gaps.length && f.inner.some(j => verb(H[j].w) && /^(am|is|are)$/.test((H[j - 1] || {}).w) && !/^(am|is|are)$/.test(H[j].w)));   // «He's work in a bank» is not «He's a bank»
     // an answer of the card that is not its first one: a word of its own must be heard, or its yes or no
     const noName = /^my name/i.test(alts[0]) && f.gaps.some(i => { const x = his(got[i])[0]; return ADJ.has(x.w) || isNum(x.w) || ODD.has(x.w); });   // «I'm happy» is no name
@@ -491,7 +504,7 @@ function checkAnswer(s, text) {
   const shown = ps.map((p, pi) => {
     const ts = T.map((t, i) => [t, i]).filter(([t]) => t.pi === pi), i0 = ts.length ? ts[0][1] : -1;
     if (p.k === 'slot') return { seq: stops(mend[i0].seq) };
-    if (p.k === 'star') { const g = got[i0]; return g && g.b > g.a && (ok || best.hits + best.near + best.filled >= units) ? { t: (/[.!?]$/.test(p.tail || (pi ? ps[pi - 1].tail : '')) ? stops(sentence(his(g), true)) : his(g)).map(x => x.t).join(' '), c: 'mine' } : null; }
+    if (p.k === 'star') { const g = got[i0]; return g && g.b > g.a && (ok || best.hits + best.near + best.filled >= units) ? { t: (pi && /[.!?]$/.test(ps[pi - 1].tail) ? stops(sentence(his(g), true)) : /[.!?]$/.test(p.tail) ? stops(sentence(his(g))) : his(g)).map(x => x.t).join(' '), c: 'mine' } : null; }
     const all = ts.every(([, i]) => best.hit(i)), c = all && !ts.some(([, i]) => best.over.has(i)) ? 'okw' : 'need';
     if (p.k === 'opt') return (mend[i0 + ts.length] || {}).noTo ? null : all || p.soft || (!ok && ts.some(([, i]) => best.hit(i))) ? { t: p.core, c: all && !(best.slip && ts.some(([t, i]) => !t.acc.has(best.word(i)))) || p.soft ? 'okw' : 'need' } : null;
     if (p.core.includes('/')) { const w = best.hit(i0) ? best.word(i0) : null, n = got[i0] && got[i0].near != null ? H[got[i0].near].w : null, of = x => spoken(x).map(y => y.w).join(' ');

@@ -64,7 +64,7 @@ s [B] It's only a few blocks. | بَعْدَ شَوَارِعَ قَلِيلَة
 qa Thank you. | You're welcome. | Excuse me. | Yes, please.
 qg It's [behind] you. Look back! | in front of, on
 qm opposite | بِجَانِبِ; خَلْفَ
-you Excuse me. Where's the school? | Go straight. It's on your right. | لَوْ سَمَحْتَ، أَيْنَ الْمَدْرَسَةُ؟ | Go straight. It's on your right. / Go straight. It's on your left. / Go straight and you'll find it on your right. / Go straight and you'll find it on your left. / It's on your right. / It's on your left. / Go straight. / It's near here. / It's near ____. / It's ____. / Go straight and ____. / Turn right/left *. / On your right/left *.
+you Excuse me. Where's the school? | Go straight. It's on your right. | لَوْ سَمَحْتَ، أَيْنَ الْمَدْرَسَةُ؟ | Go straight. It's on your right. / Go straight. It's on your left. / Go straight and you'll find it on your right. / Go straight and you'll find it on your left. / It's on your right. / It's on your left. / Go straight. / It's near here. / It's near ____. / It's next to ____. / It's in ____. / It's on ____. / It's at ____. / It's behind ____. / It's between ____. / It's here *. / It's over there *. / It's far *. / It's straight *. / Go straight and ____. / Turn right/left *. / On your right/left *.
 you Thank you. | You're welcome. | شُكْرًا لَكَ. | You're welcome. / No problem *.
 t What is it? | مَا هُوَ؟
 s It's a store. It's usually very big. | إِنَّهُ مَتْجَرٌ، وَعَادَةً يَكُونُ كَبِيرًا جِدًّا.

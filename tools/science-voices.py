@@ -8,8 +8,9 @@ no instructions, praise or headings (her rule since 17 Dec 2026), and no Quran v
 One voice, the Arabic one she chose on 18 Dec 2026 for روبو يشرح We Can! 3 and asked for here too («بنفس كل شيء /
 الطريقه والصوت العربي وكل شيء»): Brian (en-US-BrianMultilingualNeural) speaking Saudi Arabic inside <lang xml:lang='ar-SA'>,
 asked exactly as tools/wecan-voices.py asks him, levelled to -14.5 LUFS. A word of tools/brian_sounds.py (كيلوجرام ...)
-is sent with its sound, since Brian reads ج as in «جمل»; such a line's clip is named sha1('g:' + text), and packs.json
-lists its key under 'g', so a clip packed before that fix is not taken back out of the packs but recorded again.
+is sent with its sound, since Brian reads ج as in «جمل»; such a line's clip is named sha1('g:' + text). A line that came out
+wrong is sent in the way found by tools/arabic-ear/ (tools/brian-lines.json), its clip named sha1('l<hash>:' + text). packs.json
+keeps those tags under 'g' ({key: tag}), so a clip packed before such a fix is not taken back out of the packs but recorded again.
 
 Only the packs are kept in git (the site is near GitHub Pages' 1 GB). Single clips live in .voice-cache/science/ (not in
 git); in a new session the tool first takes each clip back out of the packs (packs.json says where), so only lines whose
@@ -26,6 +27,7 @@ usage: python3 tools/science-voices.py            (report what is missing, pack 
        AZURE_SPEECH_KEY=dummy python3 tools/science-voices.py --record
                                                   (record the missing lines first; "dummy" where the session's proxy
                                                    adds the key, see CLAUDE.md)
+       python3 tools/science-voices.py --hear out.json   ([[text, clip], ...] of every line, for tools/arabic-ear/)
 """
 import hashlib
 import importlib.util
@@ -90,10 +92,13 @@ def unpack_old(lines):
     except (OSError, ValueError):
         return 0
     data, got = {}, 0
+    tags = idx.get('g', {})
+    if isinstance(tags, list):   # until 23 Dec 2026: only the keys of the lines with a word said with g
+        tags = {k: 'g:' for k in tags}
     for _, text in lines:
         dest = clip(text)
         e = idx['c'].get('r' + fnv36(text))
-        if dest.exists() or not e or (bs.tag(text) and 'r' + fnv36(text) not in idx.get('g', [])):
+        if dest.exists() or not e or bs.tag(text) != tags.get('r' + fnv36(text), ''):
             continue
         name = e[0]
         if name not in data:
@@ -264,7 +269,7 @@ def pack(lines):
         (OUT / f'pack-{name}.mp3').write_bytes(bytes(buf))
     ver = {n: hashlib.sha1(bytes(packs[n])).hexdigest()[:8] for n in packs}
     (OUT / 'packs.json').write_text(json.dumps({'packs': {n: f'pack-{n}.mp3?v={ver[n]}' for n in sorted(packs)}, 'c': index,
-                                                'g': sorted('r' + fnv36(t) for _, t in lines if bs.tag(t) and clip(t).exists()),
+                                                'g': {'r' + fnv36(t): bs.tag(t) for _, t in sorted(lines) if bs.tag(t) and clip(t).exists()},
                                                 'done': not missing}, ensure_ascii=False, separators=(',', ':')) + '\n',
                                     encoding='utf-8')
     return packs, missing
@@ -282,6 +287,11 @@ def main():
     got = unpack_old(lines)
     if got:
         print(f'{got} clips taken back out of the packs')
+    if '--hear' in sys.argv:
+        have = [[t, str(clip(t))] for t in dict.fromkeys(t for _, t in lines) if clip(t).exists()]
+        Path(sys.argv[sys.argv.index('--hear') + 1]).write_text(json.dumps(have, ensure_ascii=False), encoding='utf-8')
+        print(f'{len(have)} clips listed')
+        return
     missing = [t for _, t in lines if not clip(t).exists()]
     print(f'lines: {len(lines)}, {len(missing)} without a clip ({sum(map(len, missing))} characters)')
     if '--record' in sys.argv:

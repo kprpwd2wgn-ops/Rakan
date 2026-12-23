@@ -263,7 +263,7 @@ const { chromium } = require('playwright');
   // a your-turn card where no microphone works: a note with the GitHub link (on the play link) and a button to go on
   await page.evaluate(() => { EAR.fake = null; const L = LESSON.u1l1, i = L.scenes.findIndex(x => x.k === 'you'), si = L.parts.findIndex(p => p.a <= i && i < p.b); go('player', { L, si }); P.i = i - L.parts[si].a; show(); });
   await page.waitForTimeout(150);
-  await page.$eval('#mic', b => b.click());   // it pulses, so it is never still enough for a normal click await page.waitForTimeout(150);
+  await page.$eval('#mic', b => b.click()); await page.waitForTimeout(150);   // it pulses, so it is never still enough for a normal click
   const nomic = await page.evaluate(() => ({ note: !!document.querySelector('.nomic'), btn: !!document.getElementById('mskip'), i: P.i }));
   if (!nomic.note || !nomic.btn) errors.push(`no microphone: ${JSON.stringify(nomic)}`);
   await shot('you-nomic');

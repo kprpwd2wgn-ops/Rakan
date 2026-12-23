@@ -1,0 +1,131 @@
+# Zone 3 · Twin Town
+@zone town | Twin Town | Short sounds and double letters
+
+@secret short | a, e, i, o, u | BID STORE > BED STORE | wobbler | Wobbles
+s Do you want to buy a bid? Or a bed? :: sign
+r Wobbles cannot sit still. He mixes up {i} and {e} all day long. :: typo
+s Look in a mirror and say these words. Pin. Pen. For {i}, you smile. For {e}, your mouth opens a little more. :: vs p[i]n / p[e]n
+r Pan. Now your mouth is wide open. That is {a}. :: vs p[e]n / p[a]n
+s So when you are not sure, say the word slowly and feel your mouth. :: cards l[e]m-on, p[i]c-nic, pl[a]s-tic
+sort e: pen, melon, dentist | i: picnic, big, insect
+w p[e]n | 🖊️ | You write with it. | My pen is blue.
+w b[i]g | 🐘 | Not small. | We have a big garden.
+w b[a]g | 🎒 | You carry your books in it. | My bag is under the desk.
+w c[u]p | ☕ | You drink tea from it. | The cup is full of tea.
+w b[a]s-ket | 🧺 | You put fruit or bread in it. | The basket is full of apples.
+w [i]n-sect | 🐞 | A very small animal with six legs. | An ant is a small insect.
+w l[e]m-on | 🍋 | A yellow fruit, not sweet. | I put lemon in my tea.
+w p[i]c-nic | 🧺 | You eat outside on the grass. | We had a picnic in the park.
+w pl[a]s-tic | 🥤 | Many bottles and toys are made of it. | Do not throw plastic in the sea.
+w m[e]l-on | 🍈 | A big sweet fruit with a lot of water. | This melon is very sweet.
+w c[a]c-tus | 🌵 | A plant in the desert. Do not touch it! | A cactus does not need much water.
+w d[e]n-tist | 🦷 | This doctor looks at your teeth. | The dentist looked at my teeth.
+w v[i]s-it | 🏠 | To go and see someone. | We visit my uncle on Friday.
+w pl[a]n-et | 🪐 | The Earth is one. | Mars is a red planet.
+
+@secret p-b-f-v | p or b, f or v | HOT BIZZA > HOT PIZZA | flipper | Flippo
+r Hot bizza! Yum. Wait. What is a bizza? :: sign
+s Flippo flips the letters {p} and {b}. He does it with {f} and {v} too. :: typo
+s Put your hand in front of your mouth. Say pizza. Do you feel the wind? That is {p}. :: cards [p]izza, [p]aper, [p]ilot
+r Now say zebra. No wind. That is {b}. :: cards ze-[b]ra, num-[b]er, ro-[b]ot
+s For {f} and {v}, bite your lip a little. {f} is only air. {v} buzzes like a bee! :: vs [f]an / [v]an
+sort p: pizza, paper, pilot | b: zebra, robot, number
+w [p]iz-za | 🍕 | Round food with cheese on top. | Can we have pizza tonight?
+w [p]a-per | 📄 | You write or draw on it. | I need a pen and paper.
+w [p]i-lot | 👨‍✈️ | This person flies a plane. | The pilot flies the plane.
+w s[p]i-der | 🕷️ | It has eight legs and makes a web. | A spider has eight legs.
+w ze-[b]ra | 🦓 | A horse with black and white lines. | The zebra is black and white.
+w ro-[b]ot | 🤖 | A machine that can move and work. | The robot can clean the house.
+w num-[b]er | 🔢 | Seven is one of these. | What is your phone number?
+w [v]er-y | ❗ | A word that makes other words stronger. | The soup is very hot.
+w e[v]-er-y | 💯 | All of them, one by one. | I read every night. | The word ever, then y.
+w ri[v]-er | 🏞️ | A long line of water that goes to the sea. | The river runs to the sea.
+w [v]an | 🚐 | Bigger than a car, smaller than a bus. | The van is full of boxes.
+w [v]id-e-o | 📹 | You watch it on a screen. | We made a video about birds.
+w ol-i[v]e | 🫒 | A small green or black fruit. We make oil from it. | The olive tree is very old. | O live! Olive.
+w [f]in-ger | ☝️ | You have ten on your hands. | I cut my finger.
+
+@secret blends | Two sounds side by side | TOY TUCKS > TOY TRUCKS | nibbler | Crumbs
+s I love toy tucks! Oh. It should be trucks. :: sign
+r Crumbs eats the second letter when two letters stand close together. :: typo
+s Say truck like a robot. {t}. {r}. {u}. {ck}. Did you hear the {r}? :: cards [tr]uck, [pl]ant, [cr]ab
+r It can happen at the end too. Hand. Jump. Nest. :: cards ha[nd], ju[mp], ne[st]
+s Count the sounds on your fingers. Then count your letters. Nobody is missing? Great! :: cards [fr]og, gi[ft], bla[nk]-et
+sort Two at the start: truck, frog, plant | Two at the end: hand, nest, gift
+w [tr]uck | 🚚 | A big car that carries things. | The truck is full of sand.
+w [pl]a[nt] | 🪴 | It grows and needs sun and water. | This plant needs water.
+w ha[nd] | ✋ | It has five fingers. | Give me your hand.
+w ju[mp] | 🤾 | To go up in the air with your feet. | Can you jump over the box?
+w la[mp] | 💡 | It gives light in a room. | The lamp is next to my bed.
+w ne[st] | 🐣 | A bird makes it for its eggs. | There are three eggs in the nest.
+w gi[ft] | 🎁 | You give it to someone you love. | This gift is for you.
+w he[lp] | 🤝 | To make work easier for someone. | I help my dad in the garden.
+w [cr]ab | 🦀 | It walks to the side and has claws. | The crab walks on the sand.
+w [fr]og | 🐸 | It is green and it jumps. | The frog can jump far.
+w [sw]im | 🏊 | To move in water. | I can swim like a fish.
+w [bl]an-ket | 🛌 | It keeps you warm in bed. | The baby has a soft blanket.
+w [sm]a[rt] | 🧠 | Good at learning. | My little sister is smart.
+
+@secret doubles | Twin letters | RABIT PARK > RABBIT PARK | twinzy | Uno
+r A rabit with one {b}? Where is his twin? :: sign
+s Uno took it. Uno wants everything to be one, one, one. :: typo
+s In rabbit, the first vowel is short. So the letter after it wants a twin. :: cards ra[bb]it, bu[tt]er, su[mm]er
+r The twins hold the vowel tight, so it stays short. Dinner, short. Diner, long. :: vs di[nn]er / di[n]er
+s Clap the word. Rab, bit. One twin in each clap! :: cards rab-bit, kit-ten, hap-py
+sort tt: butter, letter, kitten | mm, nn, pp: summer, dinner, happy
+w ra[b-b]it | 🐰 | It has long ears and eats carrots. | A rabbit has long ears.
+w bu[t-t]er | 🧈 | Yellow food you put on bread. | I like bread and butter.
+w bu[t-t]er-fly | 🦋 | An insect with big colorful wings. | The butterfly sits on a flower. | Butter plus fly.
+w ha[p-p]y | 😀 | Not sad. | I am happy to see you.
+w he[l-l]o | 👋 | You say this when you meet someone. | Say hello to your friend.
+w su[m-m]er | ☀️ | The hot season. | In summer we go to the sea.
+w di[n-n]er | 🍽️ | The meal in the evening. | Dinner is ready!
+w le[t-t]er | ✉️ | You write it and send it. | I got a letter from my cousin.
+w bu[t-t]on | 🔘 | It closes your shirt. | I lost a button from my coat.
+w ki[t-t]en | 🐱 | A baby cat. | The kitten drinks milk.
+w la[d-d]er | 🪜 | You climb up it. | The cat is on the ladder.
+w ca[r-r]ot | 🥕 | A long orange vegetable. | The carrot is orange and sweet.
+w te[n-n]is | 🎾 | You play it with a ball and a racket. | We play tennis on Saturday.
+w mi[r-r]or | 🪞 | You see your face in it. | Look at your face in the mirror.
+
+@secret tch-dge | tch and dge | FRIJ REPAIR > FRIDGE REPAIR | copycat | Judgy
+s Frij repair? Who fixes the sign? :: sign
+r Judgy writes the sound j with a {j}. But English words never end with {j}. Never! :: typo
+s After a short vowel, the sound j at the end is {dge}. Bridge. Badge. Fridge. :: cards bri[dge], ba[dge], fri[dge]
+r And after a short vowel, the sound ch is {tch}. Catch. Kitchen. Match. :: cards ca[tch], ki[tch]en, ma[tch]
+s The extra letter is a wall. It keeps the short vowel safe. :: vs ca[tch] / bea[ch]
+sort tch: catch, watch, scratch | dge: bridge, badge, edge
+w ca[tch] | 🧤 | To take a ball from the air with your hands. | Can you catch the ball?
+w ki[tch]-en | 🍳 | The room where we cook. | Mom is in the kitchen.
+w wa[tch] | ⌚ | To look at something for some time. | We watch the birds in the garden.
+w ma[tch] | ⚽ | A game between two teams. | Our team won the match.
+w scra[tch] | 🐾 | A cat can do this with its claws. | Do not scratch your arm.
+w stre[tch] | 🧘 | To make something longer, or to reach far. | Stand up and stretch your arms.
+w bri[dge] | 🌉 | It takes you over a river. | The bridge goes over the river.
+w ba[dge] | 📛 | A small sign you wear on your shirt. | The agent has a gold badge.
+w fri[dge] | 🧊 | It keeps your food cold. | The milk is in the fridge.
+w e[dge] | 📐 | The end or side of something. | Do not stand near the edge.
+w ju[dge] | ⚖️ | This person says who is right in a court. | The judge is fair to everyone.
+w he[dge]-hog | 🦔 | A small animal with a back full of needles. | The hedgehog sleeps all day.
+
+@secret rebels-2 | Rebel words 2 | OPEN TEN MINITS > OPEN TEN MINUTES | copycat | Laffy
+r Ten minits. I will wait, but my eyes hurt. :: sign
+s Laffy did it! He writes every word just as it sounds. Rebels hate that. :: typo
+s Could, should, would. Remember. Oh, you, lucky, duck! {ould}. :: cards c[ould], sh[ould], w[ould]
+r Laugh and enough end with {gh}, but they say f. Strange, but true. :: cards lau[gh], enou[gh]
+s Say it funny, and you will never forget. Min, ute. Is, land. An, swer. :: cards min-[ute], i[s]-land, an-s[w]er
+sort Ends with ould: could, should, would | A hidden letter: island, answer, laugh
+w c[ould] | 💪 | I ... swim when I was five. | I could see the sea from here. | Oh, you, lucky, duck: o-u-l-d.
+w sh[ould] | 👉 | You ... brush your teeth. | You should drink more water. | Oh, you, lucky, duck: o-u-l-d.
+w w[ould] | 🍨 | I ... like some ice cream. | I would like some tea, please. | Oh, you, lucky, duck: o-u-l-d.
+w e-n[ough] | ✅ | As much as you need. | We have enough food for everyone. | It ends with ough, but it says uff.
+w l[augh] | 😆 | You do this when something is funny. | Your joke made me laugh. | Laugh and u giggle happily: l-a-u-g-h.
+w h[ear]t | ❤️ | It beats in your chest. | My heart beats fast when I run. | You hear with your heart: hear-t.
+w [eye] | 👁️ | You see with it. | Close one eye. | It looks like a face: e-y-e.
+w b[u]s-y | 🐝 | With a lot of work to do. | Dad is busy today. | The bus is busy: bus-y.
+w min-[ute] | ⏱️ | It has sixty seconds. | Wait one minute, please. | Say it funny: min-ute.
+w an-s[w]er | 💬 | A question needs it. | I know the answer. | Say it funny: ans-wer.
+w i[s]-land | 🏝️ | Land with water all around it. | We went to the island by boat. | An island is land.
+w on[c]e | ☝️ | One time. | I saw a whale once. | On, then ce.
+w on-ly | 1️⃣ | Just this, no more. | I have only one brother.
+w m[a]-ny | 🐜 | A lot of. | How many books do you have? | A man and a y: man-y.

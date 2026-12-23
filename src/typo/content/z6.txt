@@ -1,0 +1,134 @@
+# Zone 6 · Quiet Castle
+@zone castle | Quiet Castle | Letters that hide
+
+@secret kn-wr-gn | kn, wr and gn | NIGHT SCHOOL > KNIGHT SCHOOL | hush | Shushu
+r Night school? No, no. This is a school for knights, with swords and horses. :: sign
+s Shushu hides quiet letters. She put the {k} under her pillow. :: typo
+s Long, long ago, people really said the {k}. Kuh, nee. Kuh, nife. Now it is quiet, but it still lives there. :: cards [k]nee, [k]nife, [k]night
+r In {wr}, the {w} is quiet. Wrong. Wrist. Wrap. :: cards [w]rong, [w]rist, [w]rap
+s And in {gn}, the {g} is quiet. Sign. Design. :: cards si[g]n, de-si[g]n
+r So say it the old way in your head. Kuh, nock. Then you will not forget. :: big kn
+sort kn: knee, knife, knock | wr: wrong, wrist, wrap
+w [k]nee | 🦵 | It is in the middle of your leg. | I fell and hurt my knee.
+w [k]nife | 🔪 | You cut food with it. | Cut the bread with a knife.
+w [k]nock | 🚪 | To hit a door with your hand. | Knock before you come in.
+w [k]not | 🪢 | You make one when you tie a rope. | There is a knot in my shoelace.
+w [k]n[igh]t | 🛡️ | A brave man on a horse, long ago. | The knight has a sword. | K plus night.
+w [k]neel | 🧎 | To go down on your knees. | Kneel down and look under the bed.
+w [w]rong | ❎ | Not right. | I took the wrong bus.
+w [w]rist | ⌚ | You wear a watch on it. | My watch is on my wrist.
+w [w]rap | 🎁 | To cover a gift with paper. | Can you wrap this gift?
+w [w]rin-kle | 👴 | A small line on old skin. | Grandpa has a wrinkle by his eye.
+w si[g]n | 🪧 | It tells you where to go or what to do. | The sign says stop.
+w de-si[g]n | 📐 | To draw a plan for something new. | I want to design cars. | De plus sign.
+
+@secret mb-t-l | Quiet b, t, l and h | CASLE GATE > CASTLE GATE | hush | Mumbo
+s Casle gate. Something is missing in this castle. :: sign
+r It is the {t}. Mumbo hides letters behind his back and says nothing. :: typo
+s After {m}, a {b} can be quiet. Thumb. Climb. Lamb. :: cards thum[b], clim[b], lam[b]
+r Between {s} and {le} or {en}, the {t} is quiet. Castle. Listen. :: cards cas[t]le, lis[t]en
+s Before {k}, {f} and {m}, the {l} can be quiet. Walk. Half. Calm. :: cards wa[l]k, ha[l]f, ca[l]m
+r And one more. Hour and honest start with a quiet {h}. :: cards [h]our, [h]onest
+sort Quiet b: thumb, climb, comb | Quiet l: walk, half, calm
+w thum[b] | 👍 | The short, fat finger. | I hurt my thumb. | Your thumb is a quiet b.
+w clim[b] | 🧗 | To go up with your hands and feet. | Monkeys climb very fast.
+w lam[b] | 🐑 | A baby sheep. | The little lamb is white.
+w com[b] | 💇 | You use it on your hair. | I comb my hair every morning.
+w crum[b] | 🍞 | A very small piece of bread. | The ant carries a crumb.
+w cas-[t]le | 🏰 | A king lives in this big stone house. | The old castle is on a hill. | Say it funny: cast-le.
+w lis-[t]en | 👂 | To use your ears. | Listen to your teacher. | Say it funny: list-en. Listen and silent have the same letters!
+w [wh]is-[t]le | 😗 | You blow it, and it makes a loud sound. | The coach has a loud whistle.
+w ha[l]f | 🌗 | One of two equal parts. | I ate half of the apple.
+w wa[l]k | 🚶 | To go on your feet, but not to run. | We walk to school together.
+w ta[l]k | 💬 | To say words to someone. | We talk on the phone.
+w ca[l]m | 🧘 | Quiet and not angry. | The sea is calm today.
+w [h]our | ⏳ | It has sixty minutes. | The trip takes one hour. | It is our h-our.
+w [h]on-est | 🤝 | This person always tells the truth. | An honest boy tells the truth.
+
+@secret ph-gh | ph and gh | FOTO SPOT > PHOTO SPOT | copycat | Fony
+r Foto spot. It sounds right. But my camera does not like it. :: sign
+s Fony writes {f} for every f sound. But some words use {ph}! :: typo
+s Many big words from old Greek use {ph}. Phone. Photo. Alphabet. Elephant. :: cards [ph]one, [ph]o-to, al-[ph]a-bet
+r Here is a trick. The elephant takes a photo with his phone. All of them have {ph}! :: cards el-e-[ph]ant, [ph]o-to, [ph]one
+s And a few rebels say f with {gh} at the end. Rough. Tough. Cough. :: cards rou[gh], tou[gh], cou[gh]
+sort ph: phone, dolphin, trophy | gh: cough, rough, tough
+w [ph]one | 📱 | You use it to call someone. | My phone is in my bag.
+w [ph]o-to | 📷 | A picture from a camera. | I took a photo of a bird.
+w el-e-[ph]ant | 🐘 | The biggest animal on land. | The elephant has big ears. | Say it in three claps: el-e-phant. An ant at the end!
+w dol-[ph]in | 🐬 | A smart sea animal that jumps. | The dolphin jumps out of the water.
+w al-[ph]a-bet | 🔤 | From A to Z. | There are 26 letters in the alphabet.
+w tro-[ph]y | 🏆 | The winner gets it. | Our team won a gold trophy.
+w ne[ph]-ew | 👦 | The son of your brother or sister. | My uncle has one nephew.
+w gra[ph] | 📈 | A picture that shows numbers. | We made a graph in math class.
+w par-a-gra[ph] | 📝 | Some sentences together about one idea. | Write one paragraph about your day.
+w c[ough] | 😷 | A loud noise from your throat when you are sick. | I have a bad cough.
+w r[ough] | 🧱 | Not smooth. | The rock is very rough.
+w t[ough] | 🥊 | Strong and hard to break. | The rope is very tough.
+
+@secret soft-c | c that says s | PENSIL SHOP > PENCIL SHOP | copycat | Sissel
+s Pensil shop. It sounds right, but it looks wrong. :: sign
+r Sissel wrote it with an {s}. She always does. :: typo
+s The letter {c} has two jobs. In cat, it says k. But before {e}, {i} or {y}, it says s. :: vs [c]at / [c]ity
+r City. Circle. Pencil. Face. Look at the letter after the {c}. :: cards [c]ity, [c]ir-cle, pen-[c]il
+s At the end of a word, we write {ce}. Rice. Race. Space. :: cards ri[ce], ra[ce], spa[ce]
+sort c says s: city, juice, space | c says k: cat, cook, class
+w [c]it-y | 🏙️ | A very big town. | Riyadh is a big city.
+w [c]ir-[c]le | ⭕ | A round shape. | Draw a circle on the paper. | The first c says s. The second c says k.
+w pen-[c]il | ✏️ | You write with it, and you can erase it. | My pencil is not sharp.
+w i[c]e | 🧊 | Water when it is very cold. | There is ice in my juice.
+w fa[c]e | 🙂 | Your eyes and nose are on it. | Wash your face and hands.
+w ri[c]e | 🍚 | Small white food. We eat it with meat. | We eat rice with chicken.
+w ra[c]e | 🏁 | Who is the fastest? | I won the race today.
+w spa[c]e | 🌌 | The stars and planets are there. | The rocket flies into space.
+w jui[c]e | 🧃 | A drink made from fruit. | I drink orange juice. | U and I like juice: j-u-i-ce.
+w pri[c]e | 🏷️ | How much money it is. | What is the price of this toy?
+w [c]en-ter | 🎯 | The middle. | The shop is in the center of the town.
+w [c]e-re-al | 🥣 | You eat it with milk in the morning. | I eat cereal with milk. | Is it real? Ce-real.
+w bi-[c]y-[c]le | 🚲 | You ride it, and it has two wheels. | My bicycle is new. | Bi, then cycle: bi-cycle.
+w po-li[c]e | 👮 | They help people and catch thieves. | The police car is very fast.
+
+@secret soft-g | g that says j | JIANT SLIDE > GIANT SLIDE | copycat | Jiggs
+r Jiant slide. It is a big slide with a big mistake. :: sign
+s Jiggs hears j, so he writes {j}. But look at {g}! It can do that job too. :: typo
+s In go and game, {g} is hard. But before {e}, {i} or {y}, it is often soft, and it says j. :: vs [g]o / [g]iant
+r Giant. Giraffe. Gym. Orange. Engine. :: cards [g]i-ant, [g]i-raffe, [g]ym
+s And at the end of a word, write {ge}. Page. Cage. Village. Never {j}! :: cards pa[ge], ca[ge], vil-la[ge]
+sort g says j: giraffe, page, orange | Hard g: goal, garden, green
+w [g]i-ant | 🏔️ | Very, very big. | There is a giant tree in our park. | An ant is in gi-ant!
+w [g]i-raffe | 🦒 | An animal with a very long neck. | The giraffe eats leaves from the tree. | One r, two f's.
+w pa[g]e | 📄 | A book has many. | Open your book at page ten.
+w ca[g]e | 🐦 | A bird or a hamster can live in it. | The door of the cage is open.
+w or-an[g]e | 🍊 | A fruit and a color. | I ate an orange after lunch. | Is there a range? O-range.
+w en-[g]ine | 🚂 | It makes a car move. | The engine is very loud.
+w vil-la[g]e | 🏘️ | It is smaller than a town. | My grandma lives in a village. | A villa and ge.
+w [g]ym | 🏋️ | You do sports there. | We run in the gym.
+w en-er-[g]y | 🔋 | You need it to run and play. | Fruit gives you energy.
+w dan-[g]er | ⚠️ | Something that can hurt you. | The sign says danger.
+w ban-da[g]e | 🩹 | You put it on a cut. | The nurse put a bandage on my arm.
+w pack-a[g]e | 📦 | A box that comes by mail. | A package came for you today.
+w [g]en-tle | 🕊️ | Soft and kind. | Be gentle with the kitten.
+
+@secret same-1 | Same sound, team one | TURN WRITE > TURN RIGHT | copycat | Echo
+s Turn write? How can I turn write? :: sign
+r Echo did it. He knows that some words sound the same, but mean different things. :: typo
+s So first ask, what does it mean? Then pick the letters. Write with a pencil. Turn right at the corner. :: vs [w]rite / r[igh]t
+r You see with two eyes, so see has {ee}. The sea has {ea}, like beach. :: vs s[ee] / s[ea]
+s You eat meat, so meat has eat inside. I meet people with two hands, two of the letter {e}. :: vs m[ee]t / m[ea]t
+r Know has a quiet {k}. It knows the secret, but it says nothing. :: vs [k]now / no
+sort You can do it: write, know, buy | You can see or touch it: sea, sun, meat
+w [w]rite | ✍️ | To put words on paper. | Write your name here. | The w is quiet, like wrong and wrist.
+w r[igh]t | 👉 | The opposite of left. | Turn right at the shop.
+w [k]now | 🧠 | To have it in your mind. | I know the answer.
+w n[o] | 🙅 | The opposite of yes. | There is no milk in the fridge.
+w b[uy] | 🛍️ | To get something with money. | I want to buy a new ball. | U buy it: b-u-y.
+w b[y] | 🚌 | Next to, or with the help of. | We go to school by bus.
+w m[ee]t | 🤝 | To see someone and say hello. | Meet me at the gate.
+w m[ea]t | 🥩 | Food from a cow or a sheep. | We eat meat and rice. | You eat m-eat.
+w w[ee]k | 🗓️ | It has seven days. | There are seven days in a week.
+w w[ea]k | 🥱 | Not strong. | I was sick, and I felt weak.
+w s[ea] | 🌊 | A lot of salty water. | The sea is blue and deep.
+w s[ee] | 👀 | What your eyes do. | I see a ship far away.
+w s[o]n | 👦 | A boy is the ... of his father. | Their son is nine years old.
+w s[u]n | ☀️ | It is hot and yellow in the sky. | The sun is hot today.
+w h[o]l[e] | 🕳️ | An empty place in something. | There is a hole in my sock.
+w [w]h[o]l[e] | 🍕 | All of it. | He ate the whole pizza.

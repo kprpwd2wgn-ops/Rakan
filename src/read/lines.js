@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Every fixed line «اقرأ مع سارا ورايان» (read-with-sara-brian.html) can say, with its voice and its pack.
    tools/read-voices.py runs this, records the missing lines with Azure and packs the clips.
-   It loads the page's own content and helpers (js/content.js, js/stories.js, js/engine.js), so the texts are built
+   It loads the page's own content and helpers (js/content.js, js/stories.js, js/lex.js, js/engine.js), so the texts are built
    exactly as the page builds them. When a new spoken line is added to the page, add it here too, or it is read by
    the fallback voice.
      who 'sara' -> en-US-SaraNeural, clips in sara/voices/ (shared with the We Can! 3 programs)
@@ -16,7 +16,7 @@ const store = {};
 const ctx = { console, Math, Date, JSON, setTimeout, clearTimeout, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } } };
 ctx.window = ctx; ctx.location = { protocol: 'file:' };
 vm.createContext(ctx);
-['content.js', 'stories.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, f), 'utf8'), ctx, { filename: f }));
+['content.js', 'stories.js', 'lex.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, f), 'utf8'), ctx, { filename: f }));
 const RS = ctx.RS, U = RS.u;
 
 const out = new Map(), words = new Set();
@@ -60,7 +60,7 @@ RS.stories.forEach(st => {
     if (w.x) both(w.x, pk, true);
     (w.s || w.ch || []).forEach(x => line('sara', x, pk));
   });
-  (st.build || []).forEach(it => line(RS.tx.builder(b++), it.p.map(p => p[0]).join(' ') + it.e, 'build', true));
+  (st.build || []).forEach(it => { const who = RS.tx.builder(b++); line(who, RS.tx.built(it), 'build', true); if (it.alt) line(who, RS.tx.built(it, true), 'build', true); });
 });
 
 /* ---- speed drills, sentence tips, the page's own lines ---- */
@@ -87,7 +87,7 @@ is it its jump just keep kind king kitchen knew know lake land large last late l
 lion listen little live long look looked lost lot love lunch made make man many may me mean meet milk mind minute money month moon
 more morning most mother mountain mouth move much must my name near need never new next nice night nine no noon nose not nothing now
 number of off often oh old on once one only open or orange other our out outside over own page paper park part people pick picture
-pink place plant play played please pocket point poor present pretty pull push put question quick quiet rabbit rain read ready real
+pig pink place plant play played please pocket point poor present pretty pull push put question quick quiet rabbit rain read ready real
 red remember rest ride right river road rock room round run sad said same sand sat saw say school sea see seen sell send seven shall
 she ship shoe shoes shop short should show sick side sing sister sit six sky sleep slow small smile snow so some someone something
 sometimes song soon sorry sound spring stand star start stay step still stop store story street strong student study summer sun

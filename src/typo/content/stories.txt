@@ -1,0 +1,112 @@
+# Dictation stories: @story id | zone | title, then one sentence a line. Each uses words taught in that zone or before it.
+@story ring | harbor | The Lost Ring
+My mother lost her ring in the sand.
+We looked under the chair and in my socks.
+Then a duck came out of the water.
+The ring was on its wing!
+My mother said thank you to the duck.
+
+@story monkey | harbor | The Hungry Monkey
+A hungry monkey went to see the king.
+The king gave it lunch and a pink drink.
+The monkey took his white socks and ran up the hill.
+The strong king ran after it.
+Now they are friends again.
+
+@story lake | lake | A Day at the Lake
+On Friday we went to the lake by train.
+We played a game on the beach.
+The wind broke my kite, but I did not cry.
+We ate toast and sat in the boat.
+Then we saw a rainbow in the sky.
+
+@story snail | lake | The Snail's Dream
+A small snail lived under a stone.
+One night it had a dream about a snake.
+The snail was afraid, so it stayed inside.
+In the morning it saw a rope, not a snake.
+What a funny mistake!
+
+@story robot | town | The Robot in the Kitchen
+We have a robot in our kitchen.
+It can make pizza and cut a lemon.
+Yesterday it put butter in my tea!
+The kitten ran up the ladder.
+Now the robot only washes the cups.
+
+@story spider | town | The Spider on the Bridge
+A spider made its home on a bridge.
+A happy frog came to visit it every day.
+They had a picnic with melon and carrots.
+Then a strong wind broke the spider's home.
+The frog helped, and they made it again.
+
+@story storm | road | The Storm
+It was a dark night, and the storm was loud.
+The horse on the farm was afraid.
+My sister took a light and went outside.
+She gave the horse some corn.
+Soon the sky was clear and the moon was bright.
+
+@story cook | road | The Cook and the Mouse
+A brown mouse lived in our school.
+It was thirsty, so it drank some milk.
+The cook saw the mouse and gave a shout!
+The mouse ran around the room and out of the window.
+Now the cook gives it a cookie every night.
+
+@story foxes | station | Four Little Foxes
+Two foxes lived near the train station.
+In spring they had four babies.
+The babies were running and jumping all day.
+They tried to take my lunch, but I stopped them.
+Then I shared it, and they were the happiest foxes.
+
+@story race | station | Omar's Race
+Omar wanted to win the swimming race.
+At first he was fifth, and then he was third.
+He was getting tired, but he never stopped.
+He came second, and he was smiling.
+His friends clapped and carried him home.
+
+@story knight | castle | The Quiet Knight
+A knight knocked on the castle door.
+No one came, so he climbed over the wall.
+He hurt his knee and his thumb.
+A gentle giant gave him a bandage.
+The knight and the giant are friends now.
+
+@story elephant | castle | The Elephant's Phone
+An elephant found a phone in the city.
+It took a photo of its face.
+The photo was half ear and half nose.
+The elephant laughed for one hour.
+Then it sent the photo to a dolphin.
+
+@story camel | market | The Little Camel
+A little camel was near the toy store.
+It was scared because it couldn't find its family.
+A boy gave it a pear and some water.
+They walked around the noisy market.
+There was its uncle, a tall camel with a beard!
+
+@story astronaut | market | Lunch in Space
+An astronaut is eating his lunch in space.
+He can't put the apple on the table.
+It flies around his hair and his ears.
+The sauce is in the air too!
+It isn't easy to eat up there.
+
+@story invention | tower | The Unusual Invention
+Our neighbor made an unusual invention.
+It is a backpack with a television inside.
+My grandmother thought it was wonderful.
+She bought one in her favorite color.
+Now she watches animals in the garden.
+
+@story dinosaur | tower | The Dinosaur in the Library
+A friendly dinosaur came to the library.
+Everyone was quiet and careful.
+It asked for an interesting book about vegetables.
+It read the whole book in eight minutes.
+Then it returned the book and disappeared.

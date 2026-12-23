@@ -1,0 +1,129 @@
+# Zone 2 · Silent Lake
+@zone lake | Silent Lake | Long vowels say their names
+
+@secret a_e-i_e | cake and bike | SNAK FARM > SNAKE FARM | snatch | Nabby
+s A snak farm? Great, I am hungry! Oh no. It is a snake farm! :: sign
+r Nabby stole the {e}. He thinks a quiet letter is a useless letter. :: typo
+s But this quiet {e} has a job. It makes the other vowel say its own name. :: sum cap + e = cape
+r Cap, cape. Kit, kite. Plan, plane. You cannot hear the {e}, but you can hear what it does. :: vs kit / kite
+s So when you hear a long {a} or a long {i}, look for a quiet {e} at the end. :: cards c[a]k[e], b[i]k[e]
+sort a_e: snake, plane, brave | i_e: smile, slide, nine
+w c[a]k[e] | 🎂 | Sweet food for a birthday. | My sister baked a cake.
+w g[a]m[e] | 🎮 | You play it for fun. | This game is fun.
+w pl[a]n[e] | 🛩️ | It flies in the sky with people. | The plane flies over the city.
+w sn[a]k[e] | 🐍 | A long animal with no legs. | The snake has no legs.
+w br[a]v[e] | 🦁 | Not afraid. | The brave boy helped the cat.
+w es-c[a]p[e] | 🏃 | To get out and run away. | The bird wants to escape.
+w mis-t[a]k[e] | ❌ | Something that is not right. | I made a small mistake.
+w b[i]k[e] | 🚲 | It has two wheels. | I ride my bike to school.
+w sm[i]l[e] | 😊 | A happy face does this. | Your smile is nice.
+w n[i]n[e] | 9️⃣ | The number after eight. | I am nine years old.
+w k[i]t[e] | 🪁 | It flies in the wind on a string. | My kite is high in the sky.
+w sl[i]d[e] | 🎢 | You go down it in the park. | The slide in the park is long.
+w in-s[i]d[e] | 📦 | Not outside. | The toys are inside the box.
+w w[i]d[e] | ↔️ | Not narrow. | The river is very wide.
+
+@secret o_e-u_e | home and cube | ICE CUB > ICE CUBE | snatch | Nibs
+r One ice cub, please. Is that a frozen baby bear? :: sign
+s Nibs took the {e}! Without it, cube turns into cub. :: typo
+s The quiet {e} works with {o} and {u} too. Hop, hope. Cub, cube. :: sum cub + e = cube
+r Listen for a long {o}, as in home. Listen for a long {u}, as in cute. :: cards h[o]m[e], c[u]t[e]
+s Then write the vowel, one letter, and the quiet {e}. Three in a row! :: big o_e
+sort o_e: nose, stone, rope | u_e: cube, huge, cute
+w h[o]m[e] | 🏠 | The place where you live. | We went home after school.
+w n[o]s[e] | 👃 | It is in the middle of your face. | My nose is cold.
+w st[o]n[e] | 🪨 | A small piece of rock. | He put a stone in the water.
+w r[o]p[e] | 🪢 | It is long, and you can pull it. | Hold the rope with two hands.
+w gl[o]b[e] | 🌍 | A round map of the world. | The globe is on the desk.
+w j[o]k[e] | 😂 | A funny little story. | Dad told us a funny joke.
+w br[o]k[e] | 💔 | Went into pieces. | The glass fell and broke.
+w al-[o]n[e] | 🧍 | With no other people. | The old man lives alone.
+w c[u]b[e] | 🧊 | A box shape with six sides. | I put an ice cube in my juice.
+w c[u]t[e] | 🐼 | Pretty and sweet, like a baby animal. | The baby panda is cute.
+w h[u]g[e] | 🐘 | Very, very big. | An elephant is a huge animal.
+w t[u]b[e] | 🧪 | A long round thing, open inside. | Put the paint back in the tube.
+w ex-c[u]s[e] | 🙋 | You say ... me when you want to pass. | Excuse me, where is the bank?
+
+@secret ai-ay | ai and ay | RANE COATS > RAINCOATS | copycat | Mayday
+s Rane coats? This shop needs a real raincoat! :: sign
+r Mayday did it. He copies the sound, but he picks the wrong letters. :: typo
+s {ai} and {ay} say the same thing. The name of the letter {a}. So which one do we write? :: vs tr[ai]n / pl[ay]
+r Look where the sound is. In the middle, write {ai}. Rain, train, paint. :: cards r[ai]n, tr[ai]n, p[ai]nt
+s At the end, write {ay}. Play, day, away. Middle {ai}, end {ay}! :: cards pl[ay], st[ay], a-w[ay]
+sort ai (middle): rain, snail, brain | ay (end): play, away, crayon
+w r[ai]n | 🌧️ | Water that falls from the clouds. | The rain is good for plants.
+w tr[ai]n | 🚆 | It goes on rails and stops at stations. | The train is very fast.
+w sn[ai]l | 🐌 | A slow animal with a shell. | The snail is very slow.
+w p[ai]nt | 🎨 | You make a picture with it. | We paint the wall blue.
+w w[ai]t | ⏳ | To stay until something happens. | Wait for me at the gate.
+w br[ai]n | 🧠 | You think with it. | Your brain is like a computer.
+w ch[ai]n | ⛓️ | Metal rings joined in a line. | The bike chain is broken.
+w a-fr[ai]d | 😨 | Feeling fear. | The cat is afraid of dogs.
+w pl[ay] | ⚽ | To have fun with a game. | We play football after school.
+w st[ay] | 🏡 | To not go away. | Stay here with your brother.
+w cr[ay]-on | 🖍️ | You color with it. | The red crayon is broken.
+w hol-i-d[ay] | 🏖️ | A time with no school. | We go to the sea on holiday.
+w a-w[ay] | 🛫 | Not here. | The bird flew away.
+w gr[ay] | 🐘 | Black and white make this color. | The gray clouds bring rain.
+
+@secret ee-ea | ee and ea | BEECH CAFE > BEACH CAFE | copycat | Eekster
+r Beach cafe. With two of the letter {e}? Something is fishy. :: sign
+s Eekster loves to say eeek! He writes {ee} everywhere. :: typo
+s {ee} and {ea} have the same sound. Your ears cannot help you. Your eyes must remember! :: vs sh[ee]p / b[ea]ch
+r So make a picture. Two eyes to see the green sheep in the street. That is {ee}. :: cards sh[ee]p, gr[ee]n, str[ee]t
+s You eat a peach at the beach. The word eat is inside. That is {ea}. :: cards b[ea]ch, dr[ea]m, l[ea]f
+sort ee: sheep, sleep, sweet | ea: beach, dream, clean
+w sh[ee]p | 🐑 | We get wool from this animal. | The sheep eat grass.
+w gr[ee]n | 🟢 | The color of grass. | The door is green.
+w sl[ee]p | 😴 | You do this at night in bed. | I sleep for nine hours.
+w str[ee]t | 🛣️ | Cars drive on it in the city. | Look before you cross the street.
+w sw[ee]t | 🍬 | The taste of sugar. | Dates are sweet and good.
+w be-tw[ee]n | 🪟 | In the middle of two things. | Sit between Ali and Omar.
+w b[ea]ch | 🏖️ | Sand next to the sea. | We play ball on the beach.
+w dr[ea]m | 💭 | You see it when you sleep. | I had a funny dream.
+w cl[ea]n | 🧼 | Not dirty. | My room is clean now.
+w l[ea]f | 🍃 | It grows on a tree. | A leaf fell from the tree.
+w sea-son | 🍂 | Winter is one of the four. | Which season do you like? | You see the sea in every sea-son.
+w r[ea]ch | 🙆 | To get to a place. | I cannot reach the top.
+w p[ea]-nut | 🥜 | A small nut in a shell. | The elephant ate a peanut. | A pea and a nut.
+
+@secret oa-ow | oa and ow | BOTE RIDES > BOAT RIDES | copycat | Oatso
+s Bote rides! I hope the boat is better than the spelling. :: sign
+r Oatso wrote it. He forgets that {oa} is a team. :: typo
+s When you hear a long {o} in the middle, try {oa}. Boat, road, soap. :: cards b[oa]t, r[oa]d, s[oa]p
+r When you hear it at the end, try {ow}. Snow, yellow, window. :: cards sn[ow], yel-l[ow], win-d[ow]
+s Middle {oa}, end {ow}. Look at rainbow. The {ow} is at the end! :: cards rain-b[ow]
+sort oa (middle): boat, goal, toast | ow (end): snow, pillow, window
+w b[oa]t | ⛵ | It carries people on water. | The boat is on the lake.
+w c[oa]t | 🧥 | You wear it when it is cold. | Put on your coat, it is cold.
+w r[oa]d | 🛣️ | Cars and buses drive on it. | The road to the farm is long.
+w s[oa]p | 🧼 | You wash your hands with it. | Wash your hands with soap.
+w g[oa]l | 🥅 | The ball goes in, and everyone shouts this. | Our team got the first goal.
+w t[oa]st | 🍞 | Hot brown bread. | I had toast and eggs.
+w sn[ow] | ❄️ | It is white and cold, and it falls. | The snow is white and cold.
+w yel-l[ow] | 💛 | The color of the sun and a banana. | The school bus is yellow.
+w win-d[ow] | 🪟 | You look outside through it. | Open the window, please.
+w gr[ow] | 🌱 | To get bigger. | Plants need water to grow.
+w pil-l[ow] | 🛏️ | Your head sleeps on it. | My pillow is very soft.
+w rain-b[ow] | 🌈 | Seven colors in the sky after rain. | I saw a rainbow after the rain.
+w fol-l[ow] | 👣 | To walk behind someone. | The ducks follow their mother.
+
+@secret days | Days and time | OPEN WENSDAY > OPEN WEDNESDAY | hush | Hidey
+r Open Wensday. Hmm. One letter is hiding in this word. :: sign
+s It is the quiet {d}! Hidey put it in his pocket. :: typo
+s Say Wednesday in a funny way. Wed. Nes. Day. Now you can hear every letter! :: big Wed-nes-day
+r Tuesday has a {ue}. Thursday has a {ur}. Saturday has a {ur} too. :: cards T[ue]s-day, Th[ur]s-day, Sat-[ur]-day
+s And days are names. So each one starts with a capital letter. Always! :: cards [M]onday, [F]riday, [S]unday
+sort Day names (capital): Monday, Friday, Sunday | Other time words: today, tomorrow, yesterday
+w [M]on-day | 📅 | The day after Sunday. | Monday is a busy day.
+w T[ue]s-day | 📅 | The day after Monday. | We have art on Tuesday.
+w We[d]n[e]s-day | 📅 | The day in the middle of the week. | Our test is on Wednesday. | Say it funny: Wed-nes-day.
+w Th[ur]s-day | 📅 | The day before Friday. | On Thursday we visit Grandma. | Thurs, not Thirs.
+w [F]ri-day | 🕌 | The day of the big prayer at the mosque. | We go to the mosque on Friday.
+w Sat-[ur]-day | 📅 | The day after Friday. | On Saturday we sleep late. | Sat-ur-day: I sat on Saturday.
+w [S]un-day | 📅 | The day before Monday. | School starts on Sunday.
+w to-d[ay] | 📍 | This day, now. | Today is a sunny day.
+w to-mor-row | ➡️ | The day after today. | See you tomorrow! | Tom or row: one m, two r's.
+w yes-ter-d[ay] | ⬅️ | The day before today. | It was hot yesterday.
+w week-end | 🎉 | Friday and Saturday. | I ride my bike on the weekend. | The end of the week.
+w birth-d[ay] | 🎈 | The day you were born. | When is your birthday?

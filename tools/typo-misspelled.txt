@@ -1,0 +1,100 @@
+# How children really write: the word they wrote, then the word they meant. tools/typo-check.js asks the checker for its
+# suggestions: the right word should nearly always come first, and always among the three.
+scool school, skool school, schol school, scholl school, shcool school, freind friend, frend friend, frind friend, frends friends, freinds friends, becuse because, becaus because, becose because
+becos because, becase because, beacuse because, becuase because, bcause because, wich which, whitch which, whith with, wiht with, wif with, thay they, tey they, dey they, sed said, siad said
+saed said, sayd said, peple people, peopel people, poeple people, pepl people, peepl people, peeple people, hav have, haev have, hous house, howse house, houss house, moter mother, muther mother
+mothr mother, mudder mother, fater father, fathr father, fathar father, farther father, brouther brother, brothr brother, brather brother, brader brother, sistr sister, sistar sister, sester sister
+siter sister, techer teacher, teatcher teacher, teacer teacher, teachr teacher, ticher teacher, beutiful beautiful, beautifull beautiful, butiful beautiful, beatiful beautiful, buetiful beautiful
+beautful beautiful, byutiful beautiful, favorit favorite, faverite favorite, favrite favorite, favourit favorite, favret favorite, tomorow tomorrow, tommorow tomorrow, tommorrow tomorrow
+tomorro tomorrow, tumoro tomorrow, yesturday yesterday, yestarday yesterday, yesterdy yesterday, yestrday yesterday, yasterday yesterday, libary library, librery library, libray library
+liberry library, restarant restaurant, resturant restaurant, restorant restaurant, restrant restaurant, resterant restaurant, diffrent different, diferent different, difrent different
+deferent different, intresting interesting, intersting interesting, interisting interesting, intrested interested, realy really, realley really, relly really, reely really, rilly really
+stoped stopped, swiming swimming, swimmin swimming, runing running, geting getting, writting writing, writeing writing, comming coming, comeing coming, makeing making, hopeing hoping, hapy happy
+happi happy, hppy happy, happey happy, haby happy, finaly finally, finely finally, finnaly finally, wos was, woz was, whas was, wsa was, wuz was, wher where, whare where, whear where, thier their
+theyr their, ther there, thare there, theer there, footbal football, fotball football, futball football, foodball football, basketbal basketball, basktball basketball, baskitball basketball
+breakfest breakfast, brekfast breakfast, brakfast breakfast, breckfast breakfast, brekfest breakfast, lunsh lunch, luch lunch, lanch lunch, chiken chicken, chikcen chicken, chickin chicken
+cheken chicken, checken chicken, choclate chocolate, choclet chocolate, chocolat chocolate, choklat chocolate, chocklate chocolate, vegtables vegetables, vegetabels vegetables, vejtables vegetables
+vegitables vegetables, banan banana, bananna banana, strawbery strawberry, stroberry strawberry, strawberrys strawberries, elefant elephant, elephent elephant, elifant elephant, elphant elephant
+monky monkey, munkey monkey, monkye monkey, girafe giraffe, jiraffe giraffe, giraf giraffe, tigar tiger, tiget tiger, tigr tiger, lian lion, lyon lion, rabit rabbit, rabet rabbit, rabitt rabbit
+buterfly butterfly, butterfley butterfly, butrfly butterfly, batterfly butterfly, birthdy birthday, brithday birthday, birtday birthday, berthday birthday, burthday birthday, happend happened
+hapened happened, befor before, befour before, bifore before, befoor before, afer after, aftr after, aftar after, agen again, agian again, agin again, allways always, alwas always, alwayes always
+somtimes sometimes, sumtimes sometimes, sometims sometimes, sometime sometimes, usualy usually, usally usually, yousually usually, evry every, evrey every, evrything everything, everthing everything
+evreything everything, evryday everyday, anather another, anuther another, anothr another, enogh enough, enuf enough, enouf enough, thru through, throgh through, throug through, thot thought
+thougt thought, thout thought, brot brought, brougt brought, bougt bought, tought taught, lisen listen, lissen listen, lisn listen, litle little, littel little, liitle little, litel little, nife knife
+knif knife, nite night, nihgt night, nigt night, lite light, ligt light, wite white, whit white, gren green, grean green, yelow yellow, yalow yellow, yello yellow, purpel purple, perple purple
+purpul purple, oringe orange, ornge orange, orang orange, colur color, coler color, culer color, watar water, wotar water, woter water, wheather weather, wether weather, wather weather
+whether weather, rane rain, rian rain, snou snow, clowd cloud, clawd cloud, flawer flower, flowrs flowers, flowar flower, flouer flower, gardin garden, gardan garden, gardn garden, kichen kitchen
+kitchin kitchen, kitshen kitchen, kechen kitchen, windo window, wendow window, wndow window, dore door, dor door, flor floor, flour floor, chare chair, chiar chair, cher chair, tabel table, tabl table
+teble table, picher picture, pictur picture, pikture picture, pictrue picture, compter computer, computr computer, komputer computer, conputer computer, tablat tablet, tablit tablet, gaem game
+gam game, playd played, plaied played, plaed played, wached watched, whatched watched, watcht watched, walkt walked, walkd walked, jumpt jumped, jumpd jumped, wantid wanted, wantd wanted, helpt helped
+cleend cleaned, trane train, tren train, trian train, airplain airplane, arplane airplane, areplane airplane, bycicle bicycle, bicicle bicycle, bicycel bicycle, bisicle bicycle, bysicle bicycle
+tuth tooth, theeth teeth, teth teeth, fingr finger, fingir finger, sholder shoulder, shoulder shoulder, stomack stomach, stumach stomach, hart heart, hed head, hare hair, nees knees, ere ear, eie eye
+noze nose, mouf mouth, moth mouth, mauth mouth, wensday Wednesday, wendesday Wednesday, wednsday Wednesday, wedensday Wednesday, thirsday Thursday, thersday Thursday, tuseday Tuesday, tusday Tuesday
+satarday Saturday, saterday Saturday, sundy Sunday, fryday Friday, munday Monday, febuary February, januery January, agust August, septembar September, octobar October, novembr November
+desember December, sience science, sciense science, scinece science, siense science, inglish English, englesh English, arabik Arabic, mathe math, mathes math, speling spelling, spellling spelling
+lerning learning, lern learn, laern learn, remeber remember, rember remember, remembr remember, forgeted forgot, exited excited, exsited excited, ecxited excited, suprise surprise, surprize surprise
+presant present, prezent present, importent important, inportant important, importnt important, dificult difficult, difficalt difficult, dificalt difficult, dangeros dangerous, dangeres dangerous
+dangerus dangerous, famos famous, famus famous, delishus delicious, delicous delicious, delicius delicious, dilicious delicious, tristed tasted, yumy yummy, nabor neighbor, neighbur neighbor
+nieghbor neighbor, neibor neighbor, ilands island, iland island, iseland island, castel castle, casle castle, quean queen, qeen queen, kween queen, kwick quick, quik quick, quite quiet, qiet quiet
+qwiet quiet, question question, qestion question, queston question, questoin question, anser answer, answr answer, ansewr answer, awnser answer, wright write, rite right, rong wrong, wrog wrong
+roning running, cookys cookies, cookes cookies, storys stories, storyes stories, babys babies, babyes babies, partys parties, leafs leaves, knifes knives, wolfs wolves, tomatos tomatoes
+potatos potatoes, boxs boxes, busses buses, wishs wishes, watchs watches, carryed carried, studyed studied, cryed cried, tryed tried, trys tries, crys cries, flys flies, beleive believe
+belive believe, recieve receive, peice piece, peace peace, pece piece, feild field, feeld field, frute fruit, friut fruit, froot fruit, juse juice, juce juice, jous juice, suger sugar, shugar sugar
+shuger sugar, moskito mosquito, misquito mosquito, umbrela umbrella, ambrella umbrella, umberella umbrella, camra camera, kamera camera, camara camera, telefone telephone, telephon telephone
+fone phone, foto photo, fotos photos, alfabet alphabet, dolfin dolphin, dolphen dolphin, turtel turtle, tertle turtle, tertel turtle, spidar spider, spyder spider, dinasaur dinosaur, dinosor dinosaur
+dinosour dinosaur, dinosar dinosaur, dynosaur dinosaur, croccodile crocodile, crocodil crocodile, penguen penguin, pengwin penguin, pinguin penguin, hospitel hospital, hospetal hospital
+hosbital hospital, docter doctor, doktor doctor, doctar doctor, polise police, polece police, plise police, plese please, pleese please, pleas please, plees please, thanx thanks, thenks thanks
+thankyou thank, welcom welcome, welcam welcome, sory sorry, sorrry sorry, sorey sorry, excus excuse, excuze excuse, holliday holiday, holeday holiday, holaday holiday, vaccation vacation
+vacasion vacation, vacashun vacation, beech beach, beche beach, montain mountain, mountin mountain, mowntain mountain, mountan mountain, desart desert, dezert desert, foriest forest, forist forest
+rivar river, revir river, bilding building, beilding building, bulding building, bildin building, brige bridge, bridg bridge, strret street, streat street, stret street, stait straight
+strait straight, togeather together, togather together, togther together, togethar together, frist first, ferst first, furst first, thrid third, secand second, secend second, sekond second
+minit minute, minuts minutes, ours hours, howers hours, munth month, mounth month, yeer year, yer year, wek week, weak week, todya today, tooday today, morrning morning, moring morning, mornin morning
+evning evening, evening evening, nihgts nights, midel middle, middel middle, midle middle, betwen between, bitween between, betwean between, besid beside, infront front, behinde behind, bihind behind
+undar under, arond around, araund around, aruond around, acros across, accross across, abuot about, abowt about, abaut about, wont want, wantt want, nead need, ned need, neeed need, shoud should
+shud should, shold should, shuld should, coud could, cud could, cood could, culd could, woud would, wud would, wold would, wuld would, migth might, mite might, mitght might, thingk think, thinck think
+tink think, fink think, thikn think, knowe know, nkow know, knwo know, noe know, undrstand understand, understend understand, unterstand understand, speek speak, speack speak, spek speak, tak take
+tayk take, giv give, gife give, mack make, maik make, mak make, luv love, lov love, lif life, lafe laugh, laf laugh, laff laugh, laghed laughed, laught laughed, larf laugh, smil smile, smail smile
+slep sleep, sleap sleep, sleeped slept, dreem dream, draem dream, drem dream, brethe breathe, breth breath, eet eat, eatting eating, drinck drink, dirnk drink, wach watch, wotch watch, whatch watch
+cach catch, catsh catch, kach catch, cooll cool, kool cool, funy funny, fanny funny, funnny funny, sadd sad, angery angry, angre angry, hungrey hungry, hangry hungry, hungrry hungry, thersty thirsty
+thirsy thirsty, tirsty thirsty, tierd tired, tird tired, taierd tired, scarry scary, scarey scary, skary scary, scaird scared, afraed afraid, afrade afraid, afriad afraid, brav brave, strog strong
+srtong strong, stong strong, fastr faster, bigist biggest, bigest biggest, biger bigger, smalest smallest, tallist tallest, niser nicer, nise nice, nic nice, hevy heavy, heavey heavy, empti empty
+emty empty, durty dirty, derty dirty, clen clean, klean clean, cleen clean, bicture picture, bencil pencil, blay play, beoble people, bark park, bizza pizza, haabby happy, abble apple, jumb jump
+sleeb sleep, helb help, shob shop, fery very, lofe love, elefen eleven, fan van, lif live, shair chair, shicken chicken, sheese cheese, tisher teacher, watsh watch, kitshin kitchen, brazer brother
+zis this, sank thank, sink think, burfday birthday, togezer together, gril girl, brids birds, ferend friend, frinds friends, skule school, scole school, homwork homework, homewark homework
+classrom classroom, tichers teachers, studant student, studint student, pensil pencil, pinsil pencil, erazer eraser, rular ruler, ruller ruler, notbook notebook, noutbook notebook, langwage language
+languge language, englis English, arabick Arabic, leson lesson, lessen lesson, gread grade, exame exam, mothar mother, muzzer mother, sun son, dauhter daughter, grandmothr grandmother
+granfather grandfather, unkle uncle, onkel uncle, ante aunt, cosin cousin, cuzin cousin, famely family, familly family, babby baby, bady baby, parants parents, parentes parents, rice rice, meet meat
+fishs fish, egs eggs, aggs eggs, bred bread, braed bread, buter butter, botter butter, suop soup, soop soup, salade salad, tomato tomato, tomatoe tomato, potatoe potato, carot carrot, carrote carrot
+aple apple, appel apple, orenge orange, grapse grapes, lemmon lemon, mangoe mango, cofe coffee, sanwich sandwich, sandwitch sandwich, burgur burger, pitza pizza, piza pizza, spagety spaghetti
+sugger sugar, sault salt, papper pepper, biskit biscuit, cooky cookie, donat donut, cammel camel, kamel camel, hors horse, horce horse, shep sheep, sheeb sheep, gote goat, cou cow, dack duck
+snaik snake, snack snake, spidder spider, zibra zebra, zepra zebra, parot parrot, parret parrot, pengiun penguin, krokodile crocodile, shurk shark, sharck shark, wale whale, octapus octopus
+pupy puppy, kiten kitten, mous mouse, mowse mouse, falcan falcon, haus house, appartment apartment, kitchn kitchen, bathrom bathroom, badroom bedroom, bedrom bedroom, liveing living, gardun garden
+garage garage, sopha sofa, bedd bed, lampe lamp, televition television, telivision television, refrigrator refrigerator, mirorr mirror, mirrer mirror, towl towel, brosh brush, shouer shower
+trafic traffic, trafick traffic, truk truck, trukc truck, buss bus, taxy taxi, aeroplan airplane, airoplane airplane, shipe ship, boate boat, bote boat, rockit rocket, roket rocket
+helecopter helicopter, hellicopter helicopter, ambulence ambulance, ambulans ambulance, stetion station, stashun station, ticet ticket, tikit ticket, snowe snow, rayn rain, raine rain, clouwd cloud
+clouds clouds, sunney sunny, windey windy, storme storm, wintar winter, winer winner, summar summer, sumer summer, spreng spring, autum autumn, tempreture temperature, temperture temperature
+rainbo rainbow, ranbow rainbow, ocian ocean, oshan ocean, desrt desert, forrest forest, rivr river, lak lake, runned ran, plaing playing, plying playing, playng playing, wotching watching
+wacthing watching, readding reading, reding reading, wrighting writing, riting writing, talkin talking, sleping sleeping, slepping sleeping, wakling walking, laffing laughing, lafing laughing
+cring crying, criyng crying, singging singing, openned opened, opend opened, closd closed, arived arrived, arraived arrived, askt asked, askd asked, ansered answered, visted visited, visitted visited
+traveld traveled, finishd finished, finisht finished, likd liked, lovd loved, luvd loved, liveed lived, movd moved, stopt stopped, droped dropped, dropd dropped, huged hugged, planed planned
+smild smiled, bigger bigger, beger bigger, happyest happiest, happer happier, funnyer funnier, easyer easier, esier easier, nicest nicest, beter better, bettr better, worsed worst
+imposible impossible, impossable impossible, posible possible, possable possible, probebly probably, probly probably, defenitly definitely, definately definitely, definitly definitely
+seperate separate, necesary necessary, neccesary necessary, embarased embarrassed, goverment government, enviroment environment, intelegent intelligent, inteligent intelligent, expencive expensive
+expinsive expensive, cheep cheap, danjerous dangerous, poluton pollution, polution pollution, planit planet, planat planet, univers universe, galexy galaxy, astronot astronaut, astronout astronaut
+sientist scientist, scientest scientist, experement experiment, expiriment experiment, finde find, fined find, findd find, lookd looked, loocked looked, wanna want_to, shuold should, shoul should
+coudl could, cloud could, woudl would, wouldent wouldn't, cudnt couldn't, dident didn't, didint didn't, dosent doesn't, doesent doesn't, isent isn't, wasent wasn't, havent haven't, becouse because
+becuas because, bicause because, bcoz because, bicos because, alwys always, alweys always, neverr never, nevar never, somtime sometime, oftin often, offen often, sudenly suddenly, suddenley suddenly
+suddently suddenly, quikly quickly, quickley quickly, slowley slowly, carefuly carefully, carfully carefully, loudley loudly, happilly happily, happyly happily, excitting exciting, exiting exciting
+excitedd excited, surprized surprised, suprised surprised, surprisd surprised, woried worried, worryed worried, scard scared, hungery hungry, thursty thirsty, sleapy sleepy, boaring boring, bord bored
+lonley lonely, lonly lonely, jelous jealous, jelus jealous, nervus nervous, prowd proud, kinde kind, strongg strong, briliant brilliant, brillient brilliant, wondrful wonderful, wonderfull wonderful
+amzing amazing, amazeing amazing, amasing amazing, fantastik fantastic, fantastick fantastic, awsome awesome, awesom awesome, terible terrible, terrable terrible, horible horrible, moskque mosque
+mosk mosque, moske mosque, prayr prayer, prayar prayer, praied prayed, ramadhan Ramadan, vication vacation, vacaton vacation, weekand weekend, weeknd weekend, wekend weekend, partie party
+balons balloons, baloon balloon, ballon balloon, presint present, presants presents, giftt gift, candls candles, muney money, mony money, monney money, shoping shopping, shooping shopping
+markit market, marcket market, supermarkit supermarket, resterunt restaurant, hospitle hospital, ners nurse, nurce nurse, medcine medicine, medicin medicine, stomache stomach, headake headache
+hedache headache, toothake toothache, feaver fever, feever fever, colth cloth, cloths clothes, cloaths clothes, shert shirt, shurt shirt, trowsers trousers, trawsers trousers, jaket jacket
+jackit jacket, sox socks, shooes shoes, numbar number, numbr number, nomber number, therd third, forth fourth, fith fifth, fifht fifth, fourty forty, ninty ninety, hunderd hundred, hundrid hundred
+thousend thousand, thowsand thousand, milion million, millon million, cercle circle, sircle circle, squar square, skware square, triangel triangle, rectangel rectangle, questons questions
+qustion question, qwestion question, storie story, storey story, stoiry story, butifully beautifully, bookes books, bok book, boks books, pag page, paje page, sentense sentence, sentance sentence
+senctence sentence, wrod word, wird word, wurd word, werd word, wordes words, lettar letter, leter letter, spel spell, exampel example, egzample example, exersise exercise, excercise exercise
+exersice exercise, moovie movie, movei movie, cartton cartoon, cartoun cartoon, vidoe video, vedio video, gamez games, pleyer player, playr player, socer soccer, soccor soccer, teem team, goel goal
+gool goal, championn champion, chempion champion, winnar winner, computar computer, labtop laptop, laptob laptop, mobil mobile, internat internet, robbot robot, roboot robot

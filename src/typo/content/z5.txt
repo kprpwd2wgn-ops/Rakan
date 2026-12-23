@@ -1,0 +1,132 @@
+# Zone 5 · Ending Station
+@zone station | Ending Station | How words change at the end
+
+@secret plurals | s, es and ies | LUNCH BOXS > LUNCH BOXES | tailer | Essie
+r Lunch boxs. Try to say it. Boxs. My tongue hurts! :: sign
+s Essie is lazy. She always adds just one {s}. :: typo
+s When a word ends with {s}, {x}, {sh} or {ch}, we need {es}. Box, boxes. Dish, dishes. :: sum box + es = boxes
+r You can hear it. Boxes has one more clap. Box, es. :: cards box-[es], dish-[es], watch-[es]
+s When a word ends with a consonant and {y}, the {y} turns into {i}. Then add {es}. Baby, babies. :: sum baby + es = babies
+r But a vowel before {y} keeps it safe. Toy, toys. Day, days. :: cards toy[s], day[s], key[s]
+sort es: boxes, buses, dishes | ies: babies, cities, stories
+w box-[es] | 📦 | You put things in them and close them. | The boxes are full of toys.
+w bus-[es] | 🚌 | They take many people to work. | Two buses stop at our street.
+w fox-[es] | 🦊 | Red animals with big tails. | Two foxes live in the forest.
+w dish-[es] | 🍽️ | Plates and bowls. | I wash the dishes with my sister.
+w watch-[es] | ⌚ | Small clocks for your arm. | My uncle has two watches.
+w glass-[es] | 👓 | They help your eyes see better. | Grandpa lost his glasses.
+w bab-[ies] | 👶 | Very, very young children. | The babies are asleep.
+w cit-[ies] | 🏙️ | Riyadh and Jeddah are two of these. | Riyadh and Jeddah are big cities.
+w stor-[ies] | 📚 | You read or tell them at bedtime. | Grandma tells us funny stories.
+w fam-i-l[ies] | 👨‍👩‍👧‍👦 | Moms, dads and their children. | Many families come to the park.
+w coun-tr[ies] | 🗺️ | Oman and Egypt are two of these. | How many countries can you name?
+w ber-r[ies] | 🫐 | Small, round, sweet fruits. | The bear eats red berries.
+w lea[ves] | 🍂 | They grow on trees and fall in autumn. | The leaves are yellow and red. | One leaf, two leaves: f turns into v.
+
+@secret ed | The ending ed | WASHT CARS > WASHED CARS | tailer | Eddy T
+s We washt your car. Thank you, but can you wash your sign? :: sign
+r Eddy writes what he hears. Washt. Playd. Oh, Eddy. :: typo
+s This ending has three sounds. Listen. Jumped. It sounds like t. :: cards jump[ed], wash[ed], look[ed]
+r Played. It sounds like d. :: cards play[ed], open[ed], clean[ed]
+s Wanted. It sounds like id. :: cards want[ed], paint[ed], vis-it-[ed]
+r Three sounds, but only one spelling. {ed}. Every time! :: big ed
+sort Sounds like t: jumped, washed, looked | Sounds like id: wanted, painted, started
+w jump[ed] | 🤾 | Went up in the air. | The frog jumped into the lake.
+w help[ed] | 🤝 | Did some work for someone. | I helped my mom cook.
+w wash[ed] | 🧽 | Made something clean with water. | Dad washed the car.
+w look[ed] | 👀 | Used your eyes. | We looked at the stars.
+w play[ed] | ⚽ | Had fun with a game. | We played tennis yesterday.
+w o-pen[ed] | 🚪 | Not closed any more. | He opened the big box.
+w clean[ed] | 🧹 | Took all the dirt away. | I cleaned my room today.
+w call[ed] | 📞 | Spoke to someone on the phone. | Grandma called us last night.
+w want-[ed] | 🍦 | Wished to have something. | I wanted an ice cream.
+w paint-[ed] | 🎨 | Made a picture with colors. | She painted a green bird.
+w start-[ed] | ▶️ | Began. | The match started at six.
+w vis-it-[ed] | 🏛️ | Went to see a place or a person. | We visited a farm last week.
+w need-[ed] | 🔑 | Could not do without something. | The plant needed some water.
+
+@secret double-ing | Double, then add | SWIMING POOL > SWIMMING POOL | twinzy | Hoppo
+r Swiming pool. With one {m}, that says swy, ming. :: sign
+s Hoppo hopped away with the other one! :: typo
+s Look at the end of the word. One short vowel, then one letter? Double that letter, and add the ending. :: sum swim + ing = swimming
+r Run, running. Stop, stopped. Big, bigger. :: sum stop + ed = stopped
+s Two vowels? Two letters at the end? Then do not double. Rain, raining. Jump, jumping. :: vs run-[n]ing / rain-ing
+sort Double it: running, sitting, stopped | Just add: raining, jumping, helping
+w ru[n-n]ing | 🏃 | Moving very fast on your feet. | The boys are running home.
+w swi[m-m]ing | 🏊 | Moving in the water. | We are swimming in the pool.
+w si[t-t]ing | 🪑 | Not standing. | The cat is sitting on my book.
+w sho[p-p]ing | 🛍️ | Going to buy things. | We go shopping on Saturday.
+w wi[n-n]ing | 🏆 | Coming first in a game. | Our team is winning!
+w ge[t-t]ing | 🎒 | Taking or becoming. | It is getting cold outside.
+w cu[t-t]ing | ✂️ | What you do with scissors. | Dad is cutting the bread.
+w sto[p-p]ed | 🛑 | Did not go any more. | The bus stopped at the gate.
+w pla[n-n]ed | 🗓️ | Thought about what to do before doing it. | We planned a trip to Abha.
+w cla[p-p]ed | 👏 | Hit two hands together. | Everyone clapped for the team.
+w bi[g-g]er | 🐘 | More than big. | A whale is bigger than a shark.
+w ho[t-t]est | 🥵 | More hot than all the others. | July is the hottest month.
+w be-gi[n-n]ing | 🎬 | The first part. | I like the beginning of the story.
+
+@secret drop-e | Drop the e | BIKE RIDEING > BIKE RIDING | snatch | Stucky
+s Bike rideing? That {e} should jump off the bike! :: sign
+r Stucky glues the {e} to the word. He never lets it go. :: typo
+s When a word ends with a quiet {e}, and the ending starts with a vowel, the {e} goes home. :: sum ride + ing = riding
+r Make, making. Smile, smiling. Close, closed. :: sum smile + ing = smiling
+s Only one {e} is left in closed. Not two! :: sum close + ed = closed
+sort Drop the e: riding, making, driving | Double the letter: running, sitting, cutting
+w mak-[ing] | 🧁 | Creating something. | We are making a cake.
+w rid-[ing] | 🚴 | Sitting on a bike or a horse. | Omar is riding his bike.
+w writ-[ing] | ✍️ | Putting words on paper. | I am writing a letter.
+w smil-[ing] | 😄 | Showing a happy face. | The baby is smiling at me.
+w hid-[ing] | 🙈 | Staying where no one can see you. | The cat is hiding under the bed.
+w tak-[ing] | 📸 | The opposite of giving. | She is taking a photo.
+w us-[ing] | 💻 | Working with a tool. | Dad is using his computer.
+w bak-[ing] | 🍞 | Making bread in the oven. | They are baking bread.
+w driv-[ing] | 🚗 | Moving a car. | My uncle is driving the van.
+w clos[ed] | 🔒 | Not open. | The shop is closed today.
+w sav[ed] | 🚒 | Took someone out of danger. | He saved the little cat.
+w saf-[er] | 🦺 | With less danger. | It is safer to walk here.
+w larg-[est] | 🐋 | Bigger than all the others. | The whale is the largest animal.
+
+@secret y-to-i | y turns into i | HAPPYEST SHOP > HAPPIEST SHOP | tailer | Yoyo
+r The happyest shop. It does not look happy to me. :: sign
+s Yoyo wants to keep his {y}. But {y} is shy. It hides when an ending comes! :: typo
+s If there is a consonant before {y}, change {y} to {i}. Then add the ending. :: sum happy + er = happier
+r Cry, cried. Easy, easily. Funny, funniest. :: sum cry + ed = cried
+s But with {ing}, the {y} stays. Crying. Studying. We never want two of the letter {i} together! :: vs cr[ied] / cry[ing]
+sort y turns into i: cried, happier, easily | y stays: crying, playing, enjoyed
+w hap-p[i]-er | 😁 | More glad than before. | I am happier with my friends.
+w fun-n[i]-est | 🤣 | It makes you laugh more than all the others. | That is the funniest joke.
+w eas-[i]-er | 👌 | Not so hard. | This game is easier.
+w cr[i]ed | 😭 | Had tears in the eyes. | The baby cried all night.
+w tr[i]ed | 🧗 | Did your best to do it. | I tried to climb the tree.
+w car-r[i]ed | 🧳 | Took something in your arms. | Dad carried my heavy bag.
+w hur-r[i]ed | 🏃 | Went very quickly. | We hurried to catch the bus.
+w dr[i]ed | 🌬️ | Took the water away. | I washed and dried my hands.
+w cop-[i]ed | 📋 | Wrote the same thing again. | I copied the words from the board.
+w stud-[i]ed | 📚 | Learned from a book. | She studied for the test.
+w hap-p[i]-ly | 🥰 | In a glad way. | The children played happily.
+w eas-[i]-ly | 🪶 | With no trouble. | He opened the box easily.
+w wor-r[i]ed | 😟 | Thinking that something bad may happen. | Mom was worried about me.
+
+@secret numbers | Number words | FOURTY FLAVORS > FORTY FLAVORS | sticky | Digit
+s Forty flavors of ice cream! But look at forty. :: sign
+r Digit put a {u} in it. Four has a {u}. Fourteen has a {u}. Forty does not! :: typo
+s Five changes too. Five, but fifteen, fifty, and fifth. :: cards five, fi[f]-teen, fi[f]th
+r Twelve ends with {ve}. And ninety keeps its {e}. Nine, ninety. :: cards twel[ve], nin[e]-ty
+s Teen, or ty? Listen to the end. Thirteen. Thirty. :: vs thir-[teen] / thir-[ty]
+sort Ends with teen: thirteen, fifteen, sixteen | Ends with ty: twenty, forty, ninety
+w f[our] | 4️⃣ | A car has this many wheels. | A cat has four legs.
+w [one] | 1️⃣ | The first number. | There is one apple left.
+w e-lev-[en] | 🕚 | The number after ten. | There are eleven players in a team.
+w twel[ve] | 🕛 | The number of months in a year. | A year has twelve months.
+w thir-[teen] | 🔢 | Ten and three more. | My brother is thirteen.
+w fi[f]-teen | 🔢 | Ten and five more. | The bus comes in fifteen minutes.
+w twen-[ty] | 🔢 | Two times ten. | I can count to twenty.
+w f[or]-ty | 🔢 | Four times ten. | It is forty degrees today. | Four loses its u in forty.
+w nin[e]-ty | 🔢 | Nine times ten. | My grandpa is ninety years old. | Keep the word nine, then ty.
+w hun-dr[ed] | 💯 | Ten times ten. | There are a hundred birds. | Hund-red ends with red.
+w th[ou]-sand | 🔢 | Ten times a hundred. | I can see a thousand stars. | There is sand in thousand.
+w f[ir]st | 🥇 | Before all the others. | My team came first.
+w sec-[ond] | 🥈 | After number one. | I live on the second floor.
+w th[ir]d | 🥉 | After number two. | This is my third book.
+w fi[f]th | 🖐️ | After number four. | My class is on the fifth floor.

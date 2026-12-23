@@ -45,14 +45,23 @@ const VO = RS.vo = {
       .catch(() => { });
   },
   onReady(f) { this.fns.push(f); },
-  /* inside the first tap: an AudioContext made there is allowed to play on iPhone */
+  /* inside a tap: an AudioContext made there is allowed to play on iPhone. One that will not start again after the
+     lock screen or a call (stuck) is replaced by a new one. */
   unlock() {
     UNMUTE.go();
+    if (this.ctx && (this.stuck || this.ctx.state === 'closed')) { try { const p = this.ctx.close(); if (p && p.catch) p.catch(() => { }); } catch (e) { } this.ctx = null; this.bufs = {}; this.order = []; }
+    this.stuck = false;
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       try { this.ctx = AC ? new AC() : null; } catch (e) { this.ctx = null; }
     }
-    if (this.ctx && this.ctx.state === 'suspended' && !this.paused) { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); }
+    this.wake();
+  },
+  /* start the sound again: 'suspended', or 'interrupted' on an iPhone after the lock screen, a call or the microphone */
+  wake() {
+    const c = this.ctx;
+    if (!c || this.paused || c.state === 'running' || c.state === 'closed') return;
+    try { const p = c.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { }
   },
   ok() { return !!(this.idx && this.ctx); },
   done() { return !!(this.idx && this.idx.done); },
@@ -93,13 +102,14 @@ const VO = RS.vo = {
     return p;
   },
   /* play parts of one line in a row: [{k, a, b}] where a..b are the characters of the line each clip says.
-     onPos(charIndex) follows the voice for word highlighting. Resolves 'end', 'stop' or 'none' (a clip failed). */
+     onPos(charIndex) follows the voice for word highlighting. Resolves 'end', 'stop', 'none' (a clip failed) or
+     'stuck' (the sound clock stands still and will not start again: the next tap makes a new context). */
   run(job, parts, onPos, gap) {
     const self = this;
     return new Promise(res => {
-      let i = 0, timer = 0;
-      const finish = r => { clearInterval(timer); if (job.vo === fin) job.vo = null; res(r); };
-      const fin = { stop() { clearInterval(timer); if (self.src) { try { self.src.onended = null; self.src.stop(); } catch (e) { } self.src = null; } finish('stop'); } };
+      let i = 0, timer = 0, watch = 0;
+      const finish = r => { clearInterval(timer); clearInterval(watch); if (job.vo === fin) job.vo = null; res(r); };
+      const fin = { stop() { clearInterval(timer); clearInterval(watch); if (self.src) { try { self.src.onended = null; self.src.stop(); } catch (e) { } self.src = null; } finish('stop'); } };
       job.vo = fin;
       const nextPart = () => {
         if (job.stopped) return finish('stop');
@@ -108,11 +118,20 @@ const VO = RS.vo = {
         self.clip(p.k).then(buf => {
           if (job.stopped || job.vo !== fin) return;
           if (!buf) return finish('none');
-          if (self.ctx.state === 'suspended' && !self.paused) { const q = self.ctx.resume(); if (q && q.catch) q.catch(() => { }); }
+          self.wake();
           const s = self.ctx.createBufferSource(); s.buffer = buf; s.connect(self.ctx.destination);
           const t0 = self.ctx.currentTime, dur = buf.duration || 0.01;
-          s.onended = () => { if (self.src === s) self.src = null; clearInterval(timer); if (job.stopped || job.vo !== fin) return; if (i < parts.length && gap) setTimeout(nextPart, gap); else nextPart(); };
+          s.onended = () => { if (self.src === s) self.src = null; clearInterval(timer); clearInterval(watch); if (job.stopped || job.vo !== fin) return; if (i < parts.length && gap) setTimeout(nextPart, gap); else nextPart(); };
           self.src = s; s.start();
+          let seen = t0, still = 0;
+          clearInterval(watch);
+          watch = setInterval(() => {
+            const t = self.ctx.currentTime;
+            if (self.paused || document.hidden || t > seen) { seen = t; still = 0; return; }
+            still += 500;
+            if (still % 1000 === 0) self.wake();
+            if (still >= 3500) { self.stuck = true; s.onended = null; if (self.src === s) self.src = null; try { s.stop(); } catch (e) { } finish('stuck'); }
+          }, 500);
           if (onPos) {
             onPos(p.a);
             timer = setInterval(() => { const f = Math.min(1, Math.max(0, (self.ctx.currentTime - t0) / dur)); onPos(Math.min(p.b - 1, Math.floor(p.a + f * (p.b - p.a)))); }, 50);
@@ -123,14 +142,14 @@ const VO = RS.vo = {
     });
   },
   pause() { this.paused = true; if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => { }); },
-  resume() { this.paused = false; if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => { }); },
+  resume() { this.paused = false; this.wake(); },
   /* while the microphone listens, the page holds its own sounds */
-  hold(on) { this.held = !!on; if (on && UNMUTE.a) { try { UNMUTE.a.pause(); } catch (e) { } } }
+  hold(on) { this.held = !!on; if (on && UNMUTE.a) { try { UNMUTE.a.pause(); } catch (e) { } } if (!on) this.wake(); }
 };
 
 if (typeof document !== 'undefined' && document.addEventListener) {
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => VO.unlock(), { capture: true, passive: true }));
-  document.addEventListener('visibilitychange', () => { if (UNMUTE.a) { if (document.hidden) UNMUTE.a.pause(); else UNMUTE.go(); } });
+  document.addEventListener('visibilitychange', () => { if (UNMUTE.a) { if (document.hidden) UNMUTE.a.pause(); else UNMUTE.go(); } if (!document.hidden && VO.src) VO.wake(); });
   VO.load();
 }
 })();

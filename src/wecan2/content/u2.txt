@@ -198,7 +198,7 @@ s A fish has no legs. | لَيْسَ لِلسَّمَكَةِ أَرْجُلٌ.
 s A house has some windows. | لِلْبَيْتِ بَعْضُ النَّوَافِذِ.
 qg My brother [got] a trophy. | get, getted
 qg Dad [broke] a window. | break, breaked
-qt A rainbow has seven colors. | T | أَحْمَرُ وَبُرْتُقَالِيٌّ وَأَصْفَرُ وَأَخْضَرُ وَأَزْرَقُ وَنِيلِيٌّ وَبَنَفْسَجِيٌّ.
+qt A rainbow has seven colors. | T | أَحْمَرُ، وَبُرْتُقَالِيٌّ، وَأَصْفَرُ، وَأَخْضَرُ، وَأَزْرَقُ، وَنِيلِيٌّ، وَبَنَفْسَجِيٌّ.
 qt A fish has two legs. | F | السَّمَكَةُ لَهَا زَعَانِفُ، وَلَيْسَ لَهَا أَرْجُلٌ.
 qo I got 200 points in a computer game.
 qk saw

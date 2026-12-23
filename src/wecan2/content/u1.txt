@@ -358,7 +358,7 @@ end
 snd a_e | حَرْفُ ‹#a› يَقُولُ اسْمَهُ: ‹/ay/›. | tape snake cane gate bake name cake vase
 w tape | شَرِيطٌ لَاصِقٌ | svg:tape
 w snake | ثُعْبَانٌ | 🐍
-w cane | عَصًا | 🦯
+w cane | عَصَا الْمَشْيِ | 🦯
 w gate | بَوَّابَةٌ | svg:gate
 w bake | يَخْبِزُ | 🥖
 w name | اِسْمٌ | 🏷️

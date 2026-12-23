@@ -27,6 +27,8 @@ const { chromium } = require('playwright');
   page.on('pageerror', e => errors.push(e.message + ' @ ' + (e.stack || '').split('\n').slice(1, 3).join(' | ')));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, (ms || 0) / 20, ...a); });
+  // a pretend speech recognition, used only by the check «a microphone that never ends» below: HEARS is what it hears
+  await page.addInitScript(() => { window.HEARS = null; window.SpeechRecognition = class { start() { const t = window.HEARS; if (t) setTimeout(() => this.onresult && this.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: t }], { isFinal: false })] }), 400); } stop() {} abort() {} }; });
   await page.goto('file://' + file);
   // every Arabic line Robo says, to check that none is an instruction (since 17 Dec 2026 he says only translations and explanations)
   await page.evaluate(() => { const play = VO.play.bind(VO); window.SAID = []; VO.play = (x, tok) => { if (x && x.k === 'r') SAID.push(x.t); return play(x, tok); }; });
@@ -277,6 +279,14 @@ const { chromium } = require('playwright');
   if (!nomic.note || !nomic.btn) errors.push(`no microphone: ${JSON.stringify(nomic)}`);
   await shot('you-nomic');
   if (nomic.btn) { await page.click('#mskip'); await page.waitForTimeout(100); if ((await page.evaluate(() => P.i)) === nomic.i) errors.push('no microphone: «التالي» did not go on'); }
+  // a microphone that never ends (some iPads give no answer and never say that listening has ended, WebKit bug 321436):
+  // the page must end it by itself, with the words it heard or with «لم أسمعك», and the next try must listen again
+  const ends = await page.evaluate(async () => {
+    EAR.fake = null; EAR.blocked = false;
+    const go = t => { window.HEARS = t; return Promise.race([EAR.listen(() => {}), new Promise(r => setTimeout(() => r({ err: 'hung' }), 400000))]); };
+    return [await go(null), await go('I like milk'), await go(null), !!EAR.cur];
+  });
+  if (JSON.stringify(ends) !== JSON.stringify([{ err: 'no_speech' }, { text: 'I like milk', alts: ['I like milk'] }, { err: 'no_speech' }, false])) errors.push(`a microphone that never ends: ${JSON.stringify(ends)}`);
   const selfCheck = await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => /قلتها|قرأتها/.test(b.textContent)).length);
   if (selfCheck) errors.push('a «قلتها» or «قرأتها» button is still there');
   // open one chant, one rule and one sound

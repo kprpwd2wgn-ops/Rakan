@@ -44,7 +44,8 @@ async function page(req, env, u) {
   if (!f) return req.headers.get('Sec-Fetch-Mode') === 'navigate' ? Response.redirect(u.origin + '/', 302) : json({ error: 'not found' }, 404);
   // حزمة الأصوات تُطلب ببصمتها (?v=): هي هي دائمًا، فيحفظها الجهاز ولا يسأل عنها. وصفحة بقيت مفتوحة على الإصدار السابق تأخذ حزمها هي (past)
   const v = u.searchParams.get('v'), old = v && own(s.past, f + '?v=' + v), h = old || s.files[f], fixed = v && (old || own(s.v, f) === v);
-  const tag = `"${h.slice(0, 32)}"`, head = { ...HEAD, 'Content-Type': TYPES[f.split('.').pop()] || 'application/octet-stream', 'Cache-Control': fixed ? 'public, max-age=31536000, immutable' : 'no-cache' };
+  // البصمة الضعيفة (W/) للصفحات والفهارس: تضغطها كلاودفلير في الطريق فتحذف القوية. تبقى مع الفهارس، أما صفحات HTML فتحذف كلاودفلير بصمتها في كل حال، فتُنزَّل الصفحة مضغوطة (نحو ١٠٠ إلى ٢٠٠ كيلوبايت) في كل فتح
+  const tag = (/\.(html|json)$/.test(f) ? 'W/' : '') + `"${h.slice(0, 32)}"`, head = { ...HEAD, 'Content-Type': TYPES[f.split('.').pop()] || 'application/octet-stream', 'Cache-Control': fixed ? 'public, max-age=31536000, immutable' : 'no-cache' };
   if ((req.headers.get('If-None-Match') || '').includes(h.slice(0, 32))) return new Response(null, { status: 304, headers: { ...head, ETag: tag } });
   const b = s.git ? null : await env.SITE.get('f:' + h, { type: 'stream', cacheTtl: 86400 }).catch(() => null);
   if (b) { if (req.method === 'HEAD') await b.cancel(); return new Response(req.method === 'HEAD' ? null : b, { headers: { ...head, ETag: tag } }); }

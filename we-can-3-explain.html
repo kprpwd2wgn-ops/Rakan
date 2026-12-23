@@ -1486,11 +1486,15 @@ const EAR = {
     return new Promise(res => {
       let r; try { r = new SR(); } catch (e) { this.blocked = true; return res({ err: 'unavailable' }); }
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = true;
-      const fin = [], alts = []; let live = '', done = false, idle = 0;
-      const stop = () => { try { r.stop(); } catch (e) {} };
+      const fin = [], alts = []; let live = '', done = false, idle = 0, late = 0;
+      // some iPads never say that listening has ended (WebKit bug 321436): after a stop the page waits two and a half
+      // seconds for that, then goes on with the words it has
+      const fine = () => { const t = (fin.filter(Boolean).join(' ') + ' ' + live).replace(/\s+/g, ' ').trim(), one = alts.filter(Boolean);
+        end(t ? { text: t, alts: one.length === 1 ? one[0] : [t] } : { err: 'no_speech' }); };
+      const stop = () => { if (done) return; try { r.stop(); } catch (e) {} clearTimeout(late); late = setTimeout(fine, 2500); };
       // iPhone and iPad: the page asks for media playback (UNMUTE); while he speaks it asks for recording instead
       const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
-      const end = x => { if (done) return; done = true; clearTimeout(idle); clearTimeout(cap); clearTimeout(quiet); this.cur = null; try { r.abort(); } catch (e) {} session('playback'); UNMUTE.go(); res(x); };
+      const end = x => { if (done) return; done = true; [idle, cap, quiet, late].forEach(clearTimeout); this.cur = null; try { r.abort(); } catch (e) {} session('playback'); UNMUTE.go(); res(x); };
       const settle = () => { clearTimeout(idle); idle = setTimeout(stop, settleMs); };
       r.onresult = e => { live = '';
         for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i];
@@ -1498,8 +1502,7 @@ const EAR = {
           else live += x[0].transcript; }
         onLive((fin.filter(Boolean).join(' ') + ' ' + live).trim()); settle(); };
       r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) { this.blocked = true; this.why = 'browser-' + e.error; end({ err: 'not_granted' }); } };
-      r.onend = () => { const t = (fin.filter(Boolean).join(' ') + ' ' + live).replace(/\s+/g, ' ').trim(), one = alts.filter(Boolean);
-        end(t ? { text: t, alts: one.length === 1 ? one[0] : [t] } : { err: 'no_speech' }); };
+      r.onend = fine;
       const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!fin.length && !live) stop(); }, 9000);
       this.cur = stop;
       if (UNMUTE.a) UNMUTE.a.pause(); session('play-and-record');
@@ -1998,11 +2001,11 @@ function micBox(st, tok, o) {
   const noMic = () => {
     mic.hidden = true; $('mlab').hidden = true; $('heard').hidden = true; $('fix').hidden = true; $('mrow').hidden = true;
     // in the play link the platform's dictation is offered only in Chrome on a computer; elsewhere the GitHub link works
-    const inLink = !!(window.claude && window.claude.use), msg = inLink
+    const inLink = !!(window.claude && window.claude.use), icon = navigator.standalone === true, msg = inLink
       ? (EAR.why === 'dict-not_granted' ? 'رُفض استعمال المايك في هذه الصفحة. اسمحوا به من الأذونات، أو افتحوا البرنامج من هذا الرابط في Safari أو Chrome:'
         : 'المايك لا يعمل في هذا الرابط على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari أو Chrome ليعمل المايك:')
-      : EAR.blocked ? 'لم يُسمح للصفحة باستعمال المايك. اسمحوا به من إعدادات المتصفح، وفي الآيباد والآيفون فعّلوا «الإملاء» (الإعدادات ← عام ← لوحة المفاتيح)، ثم افتحوا الصفحة من جديد.'
-      : 'هذا المتصفح لا يحوّل الكلام إلى كتابة. افتحوا البرنامج في Safari أو Chrome.';
+      : EAR.blocked ? 'لم يُسمح للصفحة باستعمال المايك. اسمحوا به من إعدادات المتصفح، وفي الآيباد والآيفون فعّلوا «الإملاء» (الإعدادات ← عام ← لوحة المفاتيح)، ثم افتحوا الصفحة من جديد.' + (icon ? ' وإن بقي المايك لا يعمل من أيقونة الشاشة الرئيسية، فافتحوا البرنامج في Safari نفسه.' : '')
+      : icon ? 'المايك لا يعمل من أيقونة الشاشة الرئيسية على هذا الجهاز. افتحوا البرنامج في Safari نفسه.' : 'هذا المتصفح لا يحوّل الكلام إلى كتابة. افتحوا البرنامج في Safari أو Chrome.';
     $('nomic').innerHTML = `<div class="nomic">🎤 ${esc(msg)}${inLink ? `<br><a class="en" href="${GH}" target="_blank" rel="noopener">${esc(GH.replace('https://', ''))}</a>` : ''}</div><button class="go-btn" id="mskip">التالي ⬅</button>`;
     $('mskip').onclick = next;
   };

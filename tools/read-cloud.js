@@ -5,13 +5,14 @@
 //   node tools/read-cloud.js local <مجلد فيه npm i miniflare> [الملف المضغوط قبل رفعه]     يشغّل الخدمة هنا ويفحصها قبل رفعها (نحو ربع دقيقة)
 // الثلاثة الأولى هي tools/robo-cloud.js بعنوان هذا البرنامج. وفحص بقية ما تفعله الخدمة (تأخر GitHub وتوقفها والفهرس المعطوب) في tools/robo-worker-check.js.
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
-const LIST = 'read-with-sara-brian/site.json', R = path.join(__dirname, '..');
+// PROGRAM برنامج آخر له خدمة مثلها (tools/typo-cloud.js)
+const NAME = process.env.PROGRAM || 'read-with-sara-brian', LIST = NAME + '/site.json', R = path.join(__dirname, '..');
 if (process.argv[2] !== 'local') { process.env.LIST = LIST; process.env.SITE = process.env.SITE || 'https://read.almuhimma.workers.dev'; require('./robo-cloud.js'); }
 else (async () => {
   const { Miniflare, convertV4MiniflareOptions: opts } = require(path.join(path.resolve(process.argv[3]), 'node_modules/miniflare'));
   const P = +process.env.PORT || 9331, B = 'http://127.0.0.1:' + P, sha = b => crypto.createHash('sha256').update(b).digest('hex'), sha1 = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 8), wait = ms => new Promise(r => setTimeout(r, ms));
   let bad = 0; const ok = (w, v, x) => { console.log((v ? '  ✓ ' : '  ✗ ') + w + (v || x === undefined ? '' : ' → ' + JSON.stringify(x))); if (!v) bad++; };
-  const site = JSON.parse(fs.readFileSync(path.join(R, LIST))), all = Object.entries(site.files), PAGE = 'read-with-sara-brian.html';
+  const site = JSON.parse(fs.readFileSync(path.join(R, LIST))), all = Object.entries(site.files), PAGE = NAME + '.html';
   // «GitHub» هنا خادم صغير يعطي ملفات هذا المجلد كما هي، ويمكن أن نبدّل ملفًا فيه أو نوقفه
   let over = {}, down = false, asked = [];
   const git = http.createServer((q, r) => { const f = q.url.split('?')[0].slice(1); asked.push(f); if (down) return q.socket.destroy(); const b = over[f] || (fs.existsSync(path.join(R, f)) ? fs.readFileSync(path.join(R, f)) : null); r.writeHead(b ? 200 : 404); r.end(b || 'no'); });
@@ -29,7 +30,7 @@ else (async () => {
   asked = []; down = true; const wrong = await compare(); r = await at('/'); const top = await body(r);
   ok('وGitHub متوقفة: كل ملف كما هو من المخزن، وحزم الأصوات تُحفظ في الجهاز', !wrong.length && sha(top) === site.files[PAGE] && r.headers.get('content-type') === 'text/html; charset=utf-8' && r.headers.get('cache-control') === 'no-cache', [r.status, wrong.slice(0, 3)]); down = false;
   ok('عنوان خطأ يعود إلى البرنامج', (await nav('/hello')).join() === [302, B + '/'].join() && (await at('/hello')).status === 404 && (await at('/' + LIST)).status === 404, await nav('/hello'));
-  ok('الصفحة تطلب أصواتها من جوار عنوانها', /dir: 'read-with-sara-brian\/voices'/.test(top) && !!site.files['read-with-sara-brian/voices/packs.json']);
+  ok('الصفحة تطلب أصواتها من جوار عنوانها', top.includes(`dir: '${NAME}/voices'`) && !!site.files[NAME + '/voices/packs.json']);
   // إصدار جديد: الصفحة وحدها تتبدّل، ولا تُنزَّل الأصوات من جديد
   const two = Buffer.from('<!DOCTYPE html>two'), n = JSON.parse(JSON.stringify(site)); n.id = 'aaaaaaaaaaa2'; n.files[PAGE] = sha(two); over = { [PAGE]: two, [LIST]: Buffer.from(JSON.stringify(n)) }; asked = [];
   await (await mf.getWorker()).scheduled({ cron: '*/5 * * * *' }); s = await until('aaaaaaaaaaa2'); await wait(500);

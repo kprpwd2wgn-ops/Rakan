@@ -349,12 +349,12 @@ def build_mission():
 ROBO={'1':'we-can-3-explain','2':'we-can-3-explain-2','science':'science-3-explain'}
 def build_robo():
     cloud_list('robo/site.json',{'':'robo/index.html',**{k:p+'.html' for k,p in ROBO.items()}},ROBO.values(),['robo/index.html'])
-# the list a Cloudflare copy takes its programs by (robo and read): out the list, go the short names, progs the programs (page, icons, voice packs), names other files
-def cloud_list(out,go,progs,names=()):
+# the list a Cloudflare copy takes its programs by (robo, read and typo): out the list, go the short names, progs the programs (page, icons, voice packs), names other files
+def cloud_list(out,go,progs,names=(),icons=('-icon-v2.png','-icon-192.png')):
     import hashlib
     rd=lambda f:open(os.path.join(O,f),'rb').read(); files={}; v={}; names=list(names)
     for p in progs:
-        names+=[p+'.html',p+'-icon-v2.png',p+'-icon-192.png']+[f'{p}/voices/{f}' for f in sorted(os.listdir(os.path.join(O,p,'voices'))) if f.endswith(('.mp3','.json'))]
+        names+=[p+'.html',*[p+i for i in icons]]+[f'{p}/voices/{f}' for f in sorted(os.listdir(os.path.join(O,p,'voices'))) if f.endswith(('.mp3','.json'))]
         for a in json.loads(rd(f'{p}/voices/packs.json'))['packs'].values():
             f,ver=a.split('?v='); f=f'{p}/voices/{f}'; assert hashlib.sha1(rd(f)).hexdigest()[:8]==ver,(f,'is not the pack packs.json tells of: pack the voices again'); v[f]=ver
     for f in names: files[f]=hashlib.sha256(rd(f)).hexdigest()
@@ -384,7 +384,7 @@ def build_typo():
     face=lambda name,w,f:"@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"%(name,w,base64.b64encode(open(os.path.join(S,'fonts',f),'rb').read()).decode())
     fonts='\n'.join([face('Lilita One',400,'lilita.woff2'),face('Lexend',400,'lexend-400.woff2'),face('Lexend',700,'lexend-700.woff2'),face('Andika',400,'andika-400.woff2'),face('Andika',700,'andika-700.woff2')])
     icon=''
-    if os.path.exists(os.path.join(O,'typo-hunters-icon.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="https://kprpwd2wgn-ops.github.io/Rakan/typo-hunters-icon.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%base64.b64encode(open(os.path.join(S,'fonts','favicon.png'),'rb').read()).decode()
+    if os.path.exists(os.path.join(O,'typo-hunters-icon.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="typo-hunters-icon.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%base64.b64encode(open(os.path.join(S,'fonts','favicon.png'),'rb').read()).decode()
     html=rd('page.html')
     parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':data.replace('<','\\u003c'),'/*DICT*/':d,'/*SND*/':rd('sounds.txt').strip(),'/*NET*/':rd('hand.json').strip()}
     for k in ('think','text','hand','voices','art','store','ui','lesson','write','games','app'): parts['/*%s*/'%k.upper()]=rd('js/%s.js'%k)
@@ -395,4 +395,6 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
+    # the list for its Cloudflare copy, https://typo.almuhimma.workers.dev (src/typo/wrangler.jsonc); node tools/typo-cloud.js asks the copy to look at once and checks what it shows
+    p='typo-hunters'; cloud_list(p+'/site.json',{'':p+'.html'},[p],icons=('-icon.png',))
 for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_robo() if n=='robo' else build(n)

@@ -12,7 +12,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms)), get = (u, o = {}) => fet
 const t0 = Date.now(), sec = () => Math.round((Date.now() - t0) / 1000) + ' ث', end = (bad, good) => { console.log(bad.length ? 'FAILED: ' + bad.slice(0, 12).join('، ') + (bad.length > 12 ? ' و' + (bad.length - 12) + ' غيرها' : '') : 'OK: ' + good); process.exit(bad.length ? 1 : 0); };
 (async () => {
   const off = all.filter(([f, h]) => !fs.existsSync(path.join(R, f)) || sha(fs.readFileSync(path.join(R, f))) !== h).map(([f]) => f + ' تغيّر بعد الفهرس');
-  if (off.length || how === 'index') end(off.length ? [...off, 'python3 src/build.py ' + (process.env.LIST ? 'read' : 'robo')] : [], `الفهرس ${want.id} يطابق ملفات هذا المجلد (${all.length})`);
+  if (off.length || how === 'index') end(off.length ? [...off, 'python3 src/build.py ' + (process.env.BUILD || (process.env.LIST ? 'read' : 'robo'))] : [], `الفهرس ${want.id} يطابق ملفات هذا المجلد (${all.length})`);
   let last = '';
   while (how !== 'check') {
     let now; try { now = await (await get('/update')).json(); } catch (e) { now = { error: e.cause ? e.cause.message : e.message }; }

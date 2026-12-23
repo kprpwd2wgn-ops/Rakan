@@ -15,15 +15,20 @@ SV.load = book => {
   book.zones.forEach((z, zi) => { Z[z.id] = z; z.i = zi; z.secrets.forEach((s, si) => { S[s.id] = s; s.z = z; s.i = si; s.n = LIST.length; LIST.push(s); s.words.forEach(w => { w.sp = s.sp; w.sec = s; W[w.w] = w; }); }); });
   // the same kind of Typo comes in several colours: number them
   const count = {}; LIST.forEach(s => { s.k = count[s.sp] = (count[s.sp] === undefined ? 0 : count[s.sp] + 1); });
-  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+  let d = null; seen = kept(); try { d = JSON.parse(seen || 'null'); } catch (e) { }
   SV.d = Object.assign(SV.fresh(), d || {}); SV.d.set = Object.assign(SV.fresh().set, SV.d.set);
   for (const w of SV.d.my) own(w);
   return SV.d;
 };
 SV.fresh = () => ({ v: 1, born: SV.date(), me: { name: '', col: 0 }, set: { voice: 1, sfx: 1, pad: 'keys', abc: 0, len: 1, auto: 1 }, t: null, w: {}, s: {}, b: {}, co: 0, pk: {}, day: null, log: [], er: [], sp: {}, nb: [], bs: {}, bg: {}, my: [], ui: {}, wr: 0, gm: 0 });
-let timer = 0;
-SV.save = now => { clearTimeout(timer); const go = () => { try { localStorage.setItem(KEY, JSON.stringify(SV.d)); } catch (e) { } }; if (now) go(); else timer = setTimeout(go, 150); };
-SV.wipe = () => { SV.d = SV.fresh(); SV.save(true); };
+/* The program can be open in two tabs (every link he taps opens a new one). The tab that wrote last is right: a tab that finds something
+   other than what it read or wrote itself saves nothing, and starts again from what is there (onstale), so an old tab never wipes out a
+   new day. must: his own wish to put something else in its place (start all over, or the game he brings) */
+let timer = 0, seen = null;
+const kept = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+SV.stale = () => { const s = kept(); return s !== null && s !== seen; };
+SV.save = (now, must) => { clearTimeout(timer); const go = () => { if (!must && SV.stale()) { if (SV.onstale) SV.onstale(); return; } try { const s = JSON.stringify(SV.d); localStorage.setItem(KEY, s); seen = s; } catch (e) { } }; if (now) go(); else timer = setTimeout(go, 150); };
+SV.wipe = () => { SV.d = SV.fresh(); SV.save(true, true); };
 
 /* a word of his own, from school or from his writing: no clip, no lesson */
 function own(w) { if (!W[w]) W[w] = { w, m: [], c: [w], p: '📝', clue: '', s: '', g: root.TH ? root.TH.sounds(w) : '', own: true, sec: null }; return W[w]; }
@@ -151,6 +156,21 @@ SV.newBadges = () => { const out = BADGES.filter(b => !SV.d.bg[b[0]] && b[4]());
 
 /* ---------- moving progress to another device ---------- */
 SV.pack = () => 'TYPO1:' + btoa(unescape(encodeURIComponent(JSON.stringify(SV.d))));
-SV.unpack = s => { try { const j = JSON.parse(decodeURIComponent(escape(atob(String(s).trim().replace(/^TYPO1:/, ''))))); if (!j || !j.w || !j.s || !j.set) return false; SV.d = Object.assign(SV.fresh(), j); for (const w of SV.d.my) own(w); SV.save(true); return true; } catch (e) { return false; } };
+/* A code can come from anywhere, in a link too, so only what this program itself would write is taken from it: the parts it knows, each of
+   its own kind, and no < > & " in them, except in his own texts, which are always shown through esc() */
+const HIS = /^\.(nb\.\d+\.[xt]|er\.\d+\.2|t\.ans\.\d+\.2|ui\.draft)$/;
+const clean = (v, at) => typeof v === 'string' ? (HIS.test(at) ? v : v.replace(/[<>&"]/g, '')) : Array.isArray(v) ? v.map((x, i) => clean(x, at + '.' + i)) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).filter(k => !/[<>&"]|^__proto__$/.test(k)).map(k => [k, clean(v[k], at + '.' + k)])) : v;
+SV.read = s => {
+  try {
+    const obj = x => !!x && typeof x === 'object', j = JSON.parse(decodeURIComponent(escape(atob(String(s).trim().replace(/^TYPO1:/, ''))))), d = SV.fresh(); if (!obj(j) || !obj(j.w) || !obj(j.s) || !obj(j.set)) return null;
+    for (const k in d) if (d[k] === null ? obj(j[k]) : typeof j[k] === typeof d[k] && j[k] !== null && Array.isArray(j[k]) === Array.isArray(d[k])) d[k] = clean(j[k], '.' + k);
+    d.set = Object.assign(SV.fresh().set, d.set); d.my = d.my.filter(x => typeof x === 'string'); for (const k of ['nb', 'log', 'er']) d[k] = d[k].filter(obj); for (const k of ['w', 's', 'b', 'sp']) for (const x in d[k]) if (!obj(d[k][x])) delete d[k][x];
+    return d;
+  } catch (e) { return null; }
+};
+/* a game in a few numbers, to choose between two */
+SV.tell = d => ({ name: d.me.name || '', signs: LIST.filter(s => d.s[s.id] && d.s[s.id].st).length, coins: Math.round(+d.co) || 0, words: Object.keys(d.w).filter(w => d.w[w][0] >= 3).length, any: Object.keys(d.w).length + d.nb.length + d.my.length > 0 });
+SV.take = d => { SV.d = d; for (const w of d.my) own(w); SV.save(true, true); };
+SV.unpack = s => { const d = SV.read(s); if (d) SV.take(d); return !!d; };
 if (typeof module !== 'undefined' && module.exports) module.exports = SV;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const APP = window.APP = {}, { $, $$, el } = UI, I = ART.i, esc = TH.esc, A = UI.act, shuffle = SV.shuffle;
-APP.VER = '1.1';
+APP.VER = '1.2';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 APP.nice = d => { const [y, m, q] = d.split('-').map(Number), t = new Date(y, m - 1, q); return `${DAYS[t.getDay()]}, ${q} ${MON[m - 1]}`; };
 /* where "back" leads */
@@ -17,12 +17,40 @@ const face = () => { const n = EX.NAMES.find(x => x[0] === SV.d.me.name); return
 /* ---------- the start: the first tap also wakes the sound ---------- */
 APP.start = async () => {
   const L = UI.show(`<main class="startp"><div class="st-sky">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 61.8 + (i % 5) * 13) % 98}%;top:${(i * i * 7.3 + i * 11) % 58}%;animation-delay:${(i % 7) * 0.4}s"></i>`).join('')}</div><h1 class="logo"><span>Typo</span><span>Hunters</span></h1><p class="tagl">Catch the spelling mistakes. Light up the city.</p>
-    <div class="st-cast"><div class="st-a">${ART.agent('s', 'point')}</div><div class="st-t">${ART.typo('copycat', 0, 'shock', 'bob')}</div><div class="st-a flip">${ART.agent('r', 'cheer')}</div></div><div class="st-line skyr">${ART.skyline.repeat(3)}</div><button class="btn big start" id="start">${I('play')} Start</button></main>`, 'startv');
+    <div class="st-cast"><div class="st-a">${ART.agent('s', 'point')}</div><div class="st-t">${ART.typo('copycat', 0, 'shock', 'bob')}</div><div class="st-a flip">${ART.agent('r', 'cheer')}</div></div><div class="st-line skyr">${ART.skyline.repeat(3)}</div><div class="st-go"><button class="btn big start" id="start">${I('play')} Start</button>${SV.d.me.name ? '' : '<button class="lnk before" data-a="before">I played before</button>'}</div></main>`, 'startv');
   // no star stands on a letter: a dot over the h would be a spelling mistake
   const sky = () => { const T = $$('.logo span,.tagl').map(e => e.getBoundingClientRect()); $$('.st-sky i').forEach(i => { const r = i.getBoundingClientRect(); i.style.visibility = T.some(t => r.right > t.left - 6 && r.left < t.right + 6 && r.bottom > t.top - 6 && r.top < t.bottom + 6) ? 'hidden' : ''; }); }; sky(); if (document.fonts) document.fonts.ready.then(sky); window.addEventListener('resize', sky);
   UI.leave = null; await L.tap('#start'); window.removeEventListener('resize', sky); SFX.ok(); VO.fetch(['core']); AI.init();
-  if (!SV.d.me.name) { await EX.intro(); await EX.name(); return APP.home(); }
-  APP.home();
+  if (!SV.d.me.name) { await EX.intro(); await EX.name(); }
+  APP.home(); newHome();
+};
+
+/* ---------- his game moves with him ----------
+   Since 23 Dec 2026 the program has an address of its own (HOME). A browser keeps what he has done for one address only, so at the old one
+   (GitHub Pages) a card offers to take his game along. It travels behind the # of the link: a browser sends that part to nobody. The new
+   page can fetch the game too: it opens the old page with #move, which comes straight back with the game (#TYPO0: there is none).
+   A page that was opened from its icon on the Home Screen has a memory of its own, apart from Safari's: there the game goes as a code. */
+const HOME = 'https://typo.almuhimma.workers.dev/', WAS = 'https://kprpwd2wgn-ops.github.io/Rakan/typo-hunters.html', OLD = WAS.startsWith(location.origin + '/'), NEW = HOME.startsWith(location.origin + '/'), ICON = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const duo = () => `<div class="duo">${ART.agent('s', 'point')}${ART.agent('r', 'cheer')}</div>`, gone = () => { SV.d.ui.gone = SV.date(); SV.save(true); };
+const newHome = must => {
+  const u = SV.d.ui.gone; if (!OLD || (!must && !u && SV.d.ui.later === SV.day())) return;
+  if (u) UI.pop(`${duo()}<h2>Your game has moved</h2><p>You moved it to the new address on ${APP.nice(u)}.</p><div class="row wrap"><button class="btn ghost" data-a="close">Play here</button><button class="btn" data-a="gonew">Open it ${I('next')}</button></div>`);
+  else if (ICON) UI.pop(`<h2>We have a new home!</h2><p>Your signs, coins and words come with you:</p><ol class="todo"><li>Press Copy my code.</li><li>Open Safari and go to <b>${HOME.slice(8, -1)}</b></li><li>Press <b>I played before</b> and paste the code.</li></ol><div class="row wrap"><button class="btn ghost" data-a="later">Later</button><button class="btn" data-a="copycode">${I('copy')} Copy my code</button></div>`);
+  else UI.pop(`${duo()}<h2>We have a new home!</h2><p>Typo Hunters has moved to a new address. Your signs, coins, words and writings come with you.</p><div class="row wrap"><button class="btn ghost" data-a="later">Later</button><button class="btn" data-a="move">Move my game ${I('next')}</button></div>`);
+};
+A.newhome = () => newHome(true); A.later = () => { SV.d.ui.later = SV.day(); SV.save(true); UI.close(); }; A.gonew = () => { location.href = HOME; }; A.move = () => { const code = SV.pack(); gone(); location.href = HOME + '#' + code; };
+/* the new address asks for the game */
+const bring = none => UI.pop(`<h2>Bring your game</h2>${none ? '<p>There is no game at the old address in this browser.</p>' : NEW && !ICON ? `<p>Did you play in this browser before? One tap brings your game here.</p><button class="btn" data-a="fetch">Look for it ${I('next')}</button><p class="mini">Or bring it from another iPad, phone or app:</p>` : ''}<p>In your old game, press Me, Settings, <b>Copy my code</b>. Then paste the code here.</p><textarea class="cpy" rows="3" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="TYPO1:..." aria-label="The code"></textarea><div class="row"><button class="btn ghost" data-a="close">Cancel</button><button class="btn ${NEW && !ICON && !none ? 'ghost' : ''}" data-a="usecode">Use it</button></div>`);
+A.before = A.paste = () => { bring(); }; A.fetch = () => { location.href = WAS + '#move'; };
+A.usecode = () => { const t = $('.cpy').value.trim(); if (/^TYPO1:/.test(t)) arrive(t); else UI.toast('This is not the right code.'); };
+/* a game has come. It is taken at once when there is none here; of two games he keeps the one he likes */
+const nums = g => `<span class="nums"><i><b>${g.signs}</b> signs</i><i><b>${g.coins}</b> coins</i><i><b>${g.words}</b> words</i></span>`;
+const which = (a, b) => new Promise(r => { const p = UI.pop(`<h2>Two games!</h2><p>Which one do you want to keep?</p>${[[a, 'The game here'], [b, 'The other game']].map(([g, t], i) => `<button class="two" data-i="${i}"><small>${t}</small><b>${g.name ? 'Agent ' + esc(g.name) : 'New agent'}</b>${nums(g)}</button>`).join('')}<p class="mini">Only one game can live on this device.</p>`, 'stay'); p.addEventListener('click', e => { const t = e.target.closest('[data-i]'); if (t) { UI.close(); r(t.dataset.i === '1'); } }); });
+const arrive = async code => {
+  if (code === 'TYPO0') { bring(true); return; } const d = SV.read(code); if (!d) { UI.pop(`<h2>Sorry!</h2><p>This code does not work. Please copy it once more.</p><button class="btn" data-a="close">OK</button>`); return; }
+  const a = SV.tell(SV.d), b = SV.tell(d); if (a.any && !await which(a, b)) return;
+  SV.take(d); apply(); if ($('.startp')) { if (d.me.name && $('.before')) $('.before').remove(); UI.close(); } else APP.home();
+  if (b.any) { UI.pop(`${duo()}<h2>Welcome back${b.name ? `, Agent ${esc(b.name)}` : ''}!</h2><p>Your game is here.</p>${nums(b)}<button class="btn" data-a="close">Great</button>`); UI.burst(40); }
 };
 
 /* ---------- home ---------- */
@@ -157,21 +185,23 @@ A.copyrep = () => copy(APP.report());
 /* ---------- settings ---------- */
 const sw = (k, t, d) => `<button class="setr" data-a="tog" data-v="${k}" role="switch" aria-checked="${!!SV.d.set[k]}"><span><b>${t}</b><small>${d}</small></span><i class="sw ${SV.d.set[k] ? 'on' : ''}"></i></button>`, seg = (k, t, l, d) => `<div class="setr"><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><span class="seg">${l.map(([v, n]) => `<button class="${SV.d.set[k] === v ? 'on' : ''}" data-a="seg" data-v="${k}|${v}">${n}</button>`).join('')}</span></div>`;
 APP.set = () => { UI.show(`${APP.head('Settings', true)}<main class="hub par"><section class="card">${seg('voice', 'Voices', [[1, 'All'], [2, 'Words'], [0, 'Off']], 'Words: Sara and Ryan say only what he writes.')}${sw('sfx', 'Sounds', 'Small noises, no music')}${seg('len', 'Mission', [[0, 'Short'], [1, 'Normal'], [2, 'Long']])}${seg('abc', 'Keyboard', [[0, 'QWERTY'], [1, 'ABC']])}${seg('pad', 'I write with', [['keys', 'Keys'], ['pen', 'Pencil'], ['dev', 'My keyboard']])}<button class="setr" data-a="all" role="switch" aria-checked="${!!SV.d.ui.all}"><span><b>Open all signs</b><small>He can choose any sign in the city</small></span><i class="sw ${SV.d.ui.all ? 'on' : ''}"></i></button><button class="setr" data-a="rename"><span><b>Agent name</b><small>${esc(SV.d.me.name)}</small></span>${I('next')}</button><button class="setr" data-a="story"><span><b>Watch the story again</b></span>${I('play')}</button></section>
-  <section class="card"><h2>Another iPad or phone</h2><p class="mini">Everything is kept only in this browser. To go on somewhere else, copy the code here and paste it there.</p><div class="row wrap"><button class="btn ghost" data-a="copycode">${I('copy')} Copy my code</button><button class="btn ghost" data-a="paste">${I('enter')} I have a code</button></div></section><section class="card"><button class="btn red" data-a="wipe">${I('trash')} Start all over</button><p class="mini">Typo Hunters ${APP.VER}</p></section></main>`, 'hubs'); };
+  <section class="card"><h2>Another iPad or phone</h2><p class="mini">Everything is kept only in this browser. To go on somewhere else, copy the code here and paste it there.</p><div class="row wrap">${OLD ? `<button class="btn" data-a="newhome">Our new home ${I('next')}</button>` : ''}<button class="btn ghost" data-a="copycode">${I('copy')} Copy my code</button><button class="btn ghost" data-a="paste">${I('enter')} I have a code</button></div></section><section class="card"><button class="btn red" data-a="wipe">${I('trash')} Start all over</button><p class="mini">Typo Hunters ${APP.VER}</p></section></main>`, 'hubs'); };
 /* with the voices off nothing is said by itself, but a sound button and a dictated sentence still speak */
 const apply = () => { SFX.on = !!SV.d.set.sfx; };
 A.tog = k => { SV.d.set[k] = SV.d.set[k] ? 0 : 1; SV.save(true); apply(); APP.set(); }; A.seg = v => { const [k, x] = v.split('|'); SV.d.set[k] = /^\d$/.test(x) ? +x : x; SV.save(true); APP.set(); }; A.all = () => { SV.d.ui.all = SV.d.ui.all ? 0 : 1; SV.save(true); APP.set(); };
 A.rename = async () => { await EX.name(); APP.set(); }; A.story = async () => { await EX.intro(); APP.set(); }; A.copycode = () => copy(SV.pack());
-A.paste = () => { const p = UI.pop(`<h2>Paste the code</h2><textarea class="cpy" rows="5" autocomplete="off" spellcheck="false" placeholder="TYPO1:..."></textarea><div class="row"><button class="btn ghost" data-a="close">Cancel</button><button class="btn" data-a="usecode">Use it</button></div>`); $('.cpy', p).focus(); };
-A.usecode = async () => { const t = $('.cpy').value; if (!/^TYPO1:/.test(t.trim())) { UI.toast('This is not the right code.'); return; } if (!await UI.ask('Use this code?', 'It takes the place of everything on this device.', 'Use it')) return; if (SV.unpack(t)) { apply(); UI.toast(`${I('check')} Done`); APP.home(); } else UI.toast('This code did not work.'); };
 A.wipe = async () => { if (await UI.ask('Start all over?', 'All signs, coins, words and writings are deleted. They cannot come back.', 'Delete all')) if (await UI.ask('Are you sure?', 'This is the last question.', 'Yes, delete')) { SV.wipe(); apply(); APP.start(); } };
 
 /* the page fits above the device's keyboard when that is open */
 const fit = () => { const v = window.visualViewport, h = v ? Math.round(v.height * v.scale) : window.innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('short', h < 560); document.body.classList.toggle('side', h >= 560 && h < 790 && window.innerWidth >= 900); if (v && v.offsetTop && v.scale < 1.02) window.scrollTo(0, 0); UI.seek(); };
 /* a page left open overnight shows the new day's mission in the morning */
 const morning = () => { if ($('#app.homev') && APP.day0 !== SV.date()) APP.home(); };
+let asleep = false; SV.onstale = () => { if (!asleep && !document.hidden) location.reload(); };
 APP.boot = book => {
-  SV.load(book); apply(); fit(); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); window.addEventListener('resize', fit); window.addEventListener('pagehide', () => SV.save(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) SV.save(true); else morning(); }); setInterval(morning, 60000);
-  document.addEventListener('dblclick', e => e.preventDefault()); APP.start();
+  SV.load(book); const code = location.hash.slice(1), came = /^TYPO(0$|1:)/.test(code);
+  if (OLD && code === 'move') { const c = SV.tell(SV.d).any ? SV.pack() : 'TYPO0'; if (c !== 'TYPO0') gone(); location.replace(HOME + '#' + c); return; }
+  if (came) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  apply(); fit(); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); window.addEventListener('resize', fit); window.addEventListener('pagehide', () => { asleep = true; SV.save(true); }); window.addEventListener('pageshow', () => { asleep = false; if (SV.stale()) location.reload(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) SV.save(true); else if (SV.stale()) location.reload(); else morning(); }); setInterval(morning, 60000);
+  document.addEventListener('dblclick', e => e.preventDefault()); APP.start(); if (came) arrive(code);
 };
 })();

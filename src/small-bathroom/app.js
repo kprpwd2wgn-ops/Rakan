@@ -4,7 +4,7 @@ let photo = true, shown = true; const pick = { block: 10, sides: 1, std: false }
 // المتر: السماكة وعدد الجدران ونوع الكرسي، والحكم بجملة
 function metre() {
   drawMeter($('meter'), pick); const m = meter(pick), sm = v => `<span class="num">${n1(v)} سم</span>`, need = G.W + pick.block * pick.sides + 2 * G.FIN;
-  $('judge').textContent = { good: 'يصلح', tight: 'يصلح وهو ضيق', edge: 'ضيق جدًا', no: 'لا يصلح' }[m.ok]; $('judge').className = 'judge ' + m.ok;
+  $('judge').textContent = { good: 'يكفي للجلوس', tight: 'يكفي بصعوبة', edge: 'ضيق جدًا', no: 'لا يصلح' }[m.ok]; $('judge').className = 'judge ' + m.ok;
   $('why').innerHTML = (m.front > 0 ? `أمام الكرسي ${sm(m.front)}. ` : `الكرسي أطول من العرض الصافي (${sm(m.w)}).`) + (m.front <= 0 ? '' : m.knee > 0 ? `وتبعد ركبتا البالغ عن الجدار حوالي ${sm(Math.round(m.knee))}.` : 'وتصل ركبتا البالغ إلى الجدار.')
     + (m.w < G.W ? ` حتى يعود الصافي ${n1(G.W)} يكون العرض مع البلك ${sm(need)}.` : '');
   for (const b of document.querySelectorAll('[data-set]')) { const [k, v] = b.dataset.set.split(':'); b.setAttribute('aria-pressed', String(pick[k]) === v); }

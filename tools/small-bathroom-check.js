@@ -28,7 +28,7 @@ const out = process.argv[2], bad = [], server = serve('small-bathroom.html'), G 
       for (const e of await p.evaluate(inspect)) if (/meter/.test(e) || !/رسم|كتابة فوق/.test(e)) bad.push(`${w} بلك ${block}×${sides}${std ? ' عادي' : ''}: ${e}`);
       const wide = G.OUT_W - block * sides - 2 * G.FIN, front = wide - (std ? G.wc.d : G.hung.d), t = await p.evaluate(() => [document.getElementById('why').textContent, [...document.querySelectorAll('#meter .n')].map(e => e.textContent), document.getElementById('judge').textContent]);
       ok(front > 0 ? t[0].includes(`أمام الكرسي ${front} سم`) && t[1].includes(String(front)) && t[1].includes(String(wide)) : t[0].includes('أطول من العرض الصافي') && !/-\d/.test(t[0] + t[1]), `${w} بلك ${block}×${sides}${std ? ' عادي' : ''}: الأرقام ${front} و${wide} لا تظهر: ${t[0]} / ${t[1]}`);
-      ok((front >= 30) === /^يصلح/.test(t[2]), `${w} بلك ${block}×${sides}${std ? ' عادي' : ''}: الحكم «${t[2]}» وأمام الكرسي ${front}`);
+      ok((front >= 30) === /^يكفي/.test(t[2]), `${w} بلك ${block}×${sides}${std ? ' عادي' : ''}: الحكم «${t[2]}» وأمام الكرسي ${front}`);
       if (out && (w === 360 || w === 1180)) await p.locator('.metre').screenshot({ path: path.join(out, `metre-${w}-${block}x${sides}${std ? '-std' : ''}.png`) });
     }
     await p.close();

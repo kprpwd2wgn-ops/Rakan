@@ -269,9 +269,9 @@ def small_bath():        # المقاسات والرسوم التي تشترك �
 def build_smallbath():
     G,I,rd,parts=small_bath()
     page=rd('page.html'); room_page(G,I,page,{**parts,'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'small-bathroom.html')
-    if os.environ.get('PRINT_OUT'):     # ورقة الطباعة، يطلبها tools/small-bathroom-pdf.js: جدول المقاسات وقائمة «قبل البناء» من الصفحة نفسها
+    if os.environ.get('PRINT_OUT'):     # ورقة الطباعة، يطلبها tools/small-bathroom-pdf.js: جدول المقاسات وملاحظته وقائمة «قبل البناء» من الصفحة نفسها
         part=lambda k:page.split('<!--%s-->'%k)[1]
-        room_page(G,I,rd('print.html'),{**parts,'/*BASE*/':'file://'+os.path.abspath(O)+'/','/*SIZES*/':part('SIZES'),'/*CHECK*/':part('CHECK')},os.environ['PRINT_OUT'])
+        room_page(G,I,rd('print.html'),{**parts,'/*BASE*/':'file://'+os.path.abspath(O)+'/','/*SIZES*/':part('SIZES'),'/*NOTE*/':part('NOTE'),'/*CHECK*/':part('CHECK')},os.environ['PRINT_OUT'])
 # ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
 # The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
 # Its voices: tools/read-voices.py (the lines come from src/read/lines.js).

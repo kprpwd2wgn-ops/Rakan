@@ -1,13 +1,13 @@
 // يفحص خدمة الإيصال الخاصة بنداء المهمة (src/mission/relay/worker.js) وحدها في برنامج Cloudflare المحلي:
 // الرفض، والحدود، والملفات، والاستماع، والتأجيل، وصحة توقيع التنبيه.
-// usage: node tools/mission-worker-check.js <مجلد فيه npm i miniflare>
+// usage: node tools/mission-worker-check.js <مجلد فيه npm i miniflare> [ملف الخدمة المضغوط قبل نشره]
 const path = require('path'), crypto = require('crypto'), http = require('http');
 const { Miniflare, convertV4MiniflareOptions: opts } = require(path.join(path.resolve(process.argv[2]), 'node_modules/miniflare'));
 const P = 9301, B = 'http://127.0.0.1:' + P, O = { Origin: 'https://kprpwd2wgn-ops.github.io' }, T = c => 'nm' + crypto.randomBytes(16).toString('hex'); let bad = 0;
 const ok = (w, v, x) => { console.log((v ? '  ✓ ' : '  ✗ ') + w + (v || x === undefined ? '' : ' → ' + JSON.stringify(x))); if (!v) bad++; };
 const get = (u, h = {}, o = {}) => fetch(B + u, { ...o, headers: { ...O, ...h } });
 (async () => {
-  const mf = new Miniflare(opts({ host: '127.0.0.1', port: P, modules: true, script: require('fs').readFileSync(path.join(__dirname, '../src/mission/relay/worker.js'), 'utf8'), compatibilityDate: '2026-12-01', durableObjects: { POSTMAN: { className: 'Postman', useSQLite: true } }, bindings: { LOCAL: '1', FAST: '10' } })); await mf.ready;
+  const mf = new Miniflare(opts({ host: '127.0.0.1', port: P, modules: true, script: require('fs').readFileSync(process.argv[3] || path.join(__dirname, '../src/mission/relay/worker.js'), 'utf8'), compatibilityDate: '2026-12-01', durableObjects: { POSTMAN: { className: 'Postman', useSQLite: true } }, bindings: { LOCAL: '1', FAST: '10' } })); await mf.ready;
   // خدمة تنبيهات وهمية تسجّل العناوين والتوقيع وتردّ بما نطلب
   const got = []; let answer = 201; const ps = http.createServer((q, r) => { const a = []; q.on('data', d => a.push(d)); q.on('end', () => { got.push({ h: q.headers, n: Buffer.concat(a).length, u: q.url }); r.writeHead(typeof answer === 'function' ? answer(got.length) : answer); r.end('{"reason":"x"}'); }); }).listen(P + 1, '127.0.0.1');
   let r = await fetch(B + '/'); ok('الصفحة الأولى تقول إنه يعمل', r.status === 200 && /يعمل/.test(await r.text()));
@@ -35,5 +35,10 @@ const get = (u, h = {}, o = {}) => fetch(B + u, { ...o, headers: { ...O, ...h } 
   got.length = 0; answer = n => n < 2 ? 503 : 201; await get('/' + a, {}, { method: 'POST', body: 'again' }); await new Promise(r => setTimeout(r, 1700)); ok('خدمة التنبيهات مشغولة: يعيد المحاولة', got.length === 2, got.length);
   got.length = 0; answer = 410; await get('/' + a, {}, { method: 'POST', body: 'gone' }); await new Promise(r => setTimeout(r, 400)); answer = 201; await get('/' + a, {}, { method: 'POST', body: 'gone2' }); await new Promise(r => setTimeout(r, 400)); ok('الجهاز حذف البرنامج: يُمسح ولا يُرسل إليه', got.length === 1, got.length);
   const st = await Promise.all(Array.from({ length: 150 }, () => get('/v1/config').then(r => r.json().then(j => [r.status, j.code])))), n429 = st.filter(x => x[0] === 429); ok('طلبات كثيرة في لحظة: يهدّئ برقم 42901', n429.length > 10 && n429.every(x => x[1] === 42901), n429.length);
+  // الحدود التي تحمي الخدمة: لكل طلب عنوان مختلف حتى لا يوقفه حد السرعة
+  let ip = 0; const many = async (n, u, o) => { const out = []; for (let i = 0; i < n; i += 50) out.push(...await Promise.all(Array.from({ length: Math.min(50, n - i) }, () => get(u, { 'cf-connecting-ip': '10.0.' + (ip >> 8 & 255) + '.' + (ip++ & 255) }, o).then(r => r.status)))); return out; };
+  const fs1 = await many(320, '/' + T() + '?f=a', { method: 'POST', body: 'x' }), kept = fs1.filter(x => x === 200).length; ok('امتلأ مخزن الملفات: يرفض برقم 413 ولا يتوقف', kept >= 290 && kept <= 300 && fs1.at(-1) === 413 && fs1.every(x => x === 200 || x === 413), [kept, fs1.at(-1)]);
+  const lt = await many(520, '/' + T() + '?delay=3d&cache=no', { method: 'POST', body: 'x' }), ds = await many(520, '/' + T() + '?delay=86400s', { method: 'POST', body: 'x' }), dk = ds.filter(x => x === 200).length; ok('المؤجلات: ٥٠٠ على الأكثر', dk <= 500 && ds.at(-1) === 429 && lt.length === 520, [dk, ds.at(-1)]);
+  const b = T(), ms1 = await many(2010, '/' + b, { method: 'POST', body: 'x' }); r = await fetch(B + '/' + b + '/sse?since=all', { headers: { ...O, 'cf-connecting-ip': '10.9.9.9' }, signal: AbortSignal.timeout(2500) }); let all = ''; try { for await (const c of r.body) all += Buffer.from(c); } catch (e) {} const nm = all.split('"event":"message"').length - 1; ok('الرسائل: تبقى آخر ألفين', ms1.every(x => x === 200) && nm === 2000, [ms1.filter(x => x !== 200).length, nm]);
   console.log(bad ? 'FAILED ' + bad : 'OK'); ps.close(); await mf.dispose(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('STOP', e); process.exit(1); });

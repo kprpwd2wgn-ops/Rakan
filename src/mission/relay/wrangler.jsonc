@@ -4,6 +4,8 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // سجلّ لما تكتبه الخدمة بنفسها فقط (ردّ Apple على التنبيه)، بلا سجلّ الطلبات: فلا تُحفظ القنوات ولا عناوين الأجهزة
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
   "durable_objects": { "bindings": [{ "name": "POSTMAN", "class_name": "Postman" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Postman"] }]
 }

@@ -3,13 +3,14 @@
 
    كيف تصل المهمة: الجوال يرسل رسالة مشفّرة إلى خدمات الإيصال كلها معًا (SRVS)، والآيباد يستمع إليها كلها ويأخذ أول نسخة تصل،
    فلا يتوقف البرنامج إذا توقفت واحدة منها. هذا والصفحة مفتوحة (listen). أما والبرنامج مغلق فتوقظه خدمة البيت وحدها (HOME) بتنبيه من
-   نظام الآيباد (pushOn ثم حدث push في sw.js)، وما دام عنوانها فارغًا لا يرنّ الآيباد إلا والبرنامج مفتوح، وتقول الشاشات ذلك.
+   نظام الآيباد (pushOn ثم حدث push في sw.js)، ولو كان عنوانها فارغًا لم يرنّ الآيباد إلا والبرنامج مفتوح، وتقول الشاشات ذلك.
    رمز الربط (١٢ رقمًا) يصنع المفتاح وأسماء القنوات، فلا تقرأ الخدمة شيئًا من المهمة: لا النص ولا الصورة ولا الصوت.
 
    القنوات:  a إلى الآيباد (تنبّهه)  ·  b إلى الجوال: بدأ وأنهى (تنبّهه)  ·  q بين الجهازين بلا تنبيه: وصل، أنا هنا
              r تذكير الآيباد لنفسه حتى يردّ الطفل  ·  m ملفات الصورة والصوت (تُحذف من الخدمة بعد ٣ ساعات) */
-// خدمة البيت (src/mission/relay/worker.js في Cloudflare): يُكتب عنوانها هنا بعد تشغيلها، مثل 'https://nida.اسم.workers.dev'
-const HOME = '';
+// خدمة البيت (src/mission/relay/worker.js في Cloudflare، حساب الأم المجاني)، تعمل منذ ٢٣ ديسمبر ٢٠٢٦. لا تقبل إلا صفحات موقعنا (PAGES في
+// worker.js)، فلا نطرقها من غيره، كملف مفتوح من الجهاز. وإذا فُرّغ عنوانها عاد البرنامج يعمل وهو مفتوح فقط
+const HOME = self.location.origin === 'https://kprpwd2wgn-ops.github.io' ? 'https://nida.almuhimma.workers.dev' : '';
 // خدمتان عامتان مجانيتان من نوع ntfy، بلا حساب، تقبلان الإرسال من صفحات الويب وليس فيهما تنبيهات ويب (فُحصتا يوم ٢٢ ديسمبر ٢٠٢٦).
 // أما ntfy.sh فترفض منذ ١٦ ديسمبر ٢٠٢٦ كل إرسال من صفحة في موقع آخر، فلا تُستعمل ولا يُلتف على رفضها
 const PUBLIC = ['https://ntfy.adminforge.de', 'https://ntfy.hostux.net'];
@@ -272,7 +273,7 @@ async function tidy() {
 
 /* عامل الخدمة: يستيقظ حين يصل تنبيه والبرنامج مغلق، ويحفظ ملفات البرنامج ليفتح بسرعة.
    يُبنى إلى mission/sw.js مع core.js في أوله (python3 src/build.py mission). */
-const SHELL = 'nida-82abf145b4', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
+const SHELL = 'nida-62c38b6737', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);

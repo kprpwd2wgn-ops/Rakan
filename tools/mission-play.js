@@ -5,30 +5,32 @@
 // ومع خدمة ntfy حقيقية تعمل على PORT+1000: NTFY=1 node tools/mission-play.js
 // ومع خدمتنا نفسها (src/mission/relay/worker.js) في برنامج Cloudflare المحلي: WORKER=<مجلد فيه npm i miniflare> node tools/mission-play.js
 // والصفحة المنشورة نفسها مع الخدمات الحقيقية (بلا تنبيهات الويب): LIVE=1 node tools/mission-play.js ring media cancel
-// ومثلها قبل النشر، من الملفات المحلية: PUBLIC=1 node tools/mission-play.js ring media cancel
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
+// ومثلها قبل النشر: PUBLIC=1 node tools/mission-play.js ring media cancel (الملفات المحلية بعنوان الموقع الحقيقي، لأن خدمة البيت لا تقبل صفحة من غيره)
+// والانتقال من نسخة منشورة إلى هذه: PUBLIC=1 FROM=<commit> node tools/mission-play.js update
+const http = require('http'), https = require('https'), fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), { execFileSync: run } = require('child_process'), { chromium } = require('playwright');
 const { relay, pushService } = require('./mission-relay.js');
-const ROOT = path.join(__dirname, '..'), PORT = +(process.env.PORT || 8090), PUB = !!process.env.PUBLIC, LIVE = !!process.env.LIVE || PUB, OWN = process.env.WORKER, REAL = LIVE || !!OWN || !!process.env.NTFY, WAKE = !LIVE && PORT % 2 === 0, args = process.argv.slice(2);
+const ROOT = path.join(__dirname, '..'), PORT = +(process.env.PORT || 8090), PUB = !!process.env.PUBLIC, LIVE = !!process.env.LIVE || PUB, OWN = process.env.WORKER, REAL = LIVE || !!OWN || !!process.env.NTFY, WAKE = !LIVE && PORT % 2 === 0, FROM = process.env.FROM || '', HOST = 'kprpwd2wgn-ops.github.io', args = process.argv.slice(2);
 const si = args.indexOf('--shots'), SHOTS = si >= 0 ? args.splice(si, 2)[1] : ''; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const SITE = PUB ? 'http://nida.localhost:' + PORT + '/mission/' : LIVE ? 'https://kprpwd2wgn-ops.github.io/Rakan/mission/' : 'http://127.0.0.1:' + PORT + '/mission/';
+const SITE = LIVE ? 'https://' + HOST + '/Rakan/mission/' : 'http://127.0.0.1:' + PORT + '/mission/';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (Linux; Android 14; Phone) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36' };
 const IPAD = { viewport: { width: 1180, height: 820 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Tablet) AppleWebKit/537.36 Chrome/140 Safari/537.36' };
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', IPAD_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
 
-let web, rel, rel2, own, ps, browser, n = 0; const dev = {}, results = [], wire = [];
+let web, rel, rel2, own, ps, browser, n = 0, files = ROOT; const dev = {}, results = [], wire = [];
 async function device(kind, opt = {}, o = {}) {
   const id = kind + (++n), ctx = await browser.newContext({ locale: 'ar', timezoneId: 'Asia/Riyadh', hasTouch: true, ...(kind === 'phone' ? PHONE : IPAD), ...opt, permissions: o.perms || ['notifications', 'microphone', 'clipboard-read', 'clipboard-write', 'screen-wake-lock'] });
-  const sub = ps && ps.make(id);
-  await ctx.addInitScript(({ sub, home }) => {
+  const sub = o.nopush ? null : ps ? ps.make(id) : o.sub ? { endpoint: 'https://fcm.googleapis.com/fcm/send/' + crypto.randomBytes(8).toString('base64url') + ':APA91b' + crypto.randomBytes(100).toString('base64url'), keys: { auth: crypto.randomBytes(16).toString('base64url'), p256dh: crypto.createECDH('prime256v1').generateKeys('base64url') } } : null;
+  await ctx.addInitScript(({ sub, home, ask }) => {
     if (!sub) delete self.PushManager;
+    if (ask) { Object.defineProperty(Notification, 'permission', { get: () => localStorage.getItem('fakeperm') || 'default' }); Notification.requestPermission = async () => { localStorage.setItem('fakeperm', 'granted'); return 'granted'; }; }
     if (home) { Object.defineProperty(navigator, 'standalone', { get: () => home === 2 }); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }); } window.__played = []; window.__noise = 0; const P = AudioBufferSourceNode.prototype, st = P.start;
     P.start = function (...a) { if (this.buffer && !this.loop) window.__played.push(+this.buffer.duration.toFixed(2)); else window.__noise++; return st.apply(this, a); };
     if (!self.PushManager) return;
     const S = () => ({ endpoint: sub.endpoint, toJSON: () => ({ endpoint: sub.endpoint, keys: sub.keys }), unsubscribe: async () => { localStorage.removeItem('fakesub'); return true; } });
     PushManager.prototype.subscribe = async () => { localStorage.setItem('fakesub', '1'); return S(); }; PushManager.prototype.getSubscription = async () => localStorage.getItem('fakesub') ? S() : null;
-  }, { sub, home: o.home || 0 });
+  }, { sub, home: o.home || 0, ask: !!o.sub });
   const d = dev[id] = { id, ctx, errors: [], got: [] }, base = await ctx.newPage(), cdp = await ctx.newCDPSession(base), regs = new Map();
   cdp.on('ServiceWorker.workerRegistrationUpdated', e => e.registrations.forEach(r => r.isDeleted ? regs.delete(r.registrationId) : regs.set(r.registrationId, r))); await cdp.send('ServiceWorker.enable');
   d.push = async text => { d.got.push(text.length); const r = [...regs.values()].find(r => r.scopeURL.includes('/mission/')); if (r) await cdp.send('ServiceWorker.deliverPushMessage', { origin: 'http://127.0.0.1:' + PORT, registrationId: r.registrationId, data: text }).catch(() => {}); };
@@ -98,13 +100,15 @@ const T = {
   // البرنامج مغلق في الآيباد: تنبيه النظام بصوته، ثم يعود، ثم يفتحه الطفل
   async closed(ok) {
     if (!WAKE) return []; const { phone, ipad, p, q } = await pair(); await q.close(); await pick(p, 'food'); const ns = await until(async () => { const n = await ipad.notes(); return n.length && n; }); ok('التنبيه: العنوان والنص والصوت', ns && /بدأت المهمة الآن/.test(ns[0].t) && /الطعام جاهز/.test(ns[0].b) && !ns[0].silent); ok('الجوال: وصل وهو مغلق', await until(async () => /وصل النداء/.test(await text(phone, '.sheet h3'))));
-    await ipad.worker(() => { self.__n = 0; const f = self.registration.showNotification.bind(self.registration); ServiceWorkerRegistration.prototype.showNotification = function (...a) { self.__n++; return f(...a); }; }).catch(() => {});
-    if (!REAL || OWN) { ok('تذكير بعد دقيقة (سُرّعت) لأنه لم يردّ', await until(async () => (await ipad.notes()).some(n => /ما زالت بانتظارك/.test(n.t)), 14000)); ok('التنبيهات لا تتراكم', (await ipad.notes()).length === 1); }
+    // كل تنبيه ظهر، ولو أُغلق بعد لحظة (التسريع عشر مرات يقرّب بعضها من بعض)
+    const rec = d => d.worker(() => { self.__shown = []; const f = self.registration.showNotification.bind(self.registration); ServiceWorkerRegistration.prototype.showNotification = function (...a) { self.__shown.push([a[0], !!(a[1] || {}).silent]); return f(...a); }; }), shown = (d, re, ms) => until(async () => (await d.worker(() => self.__shown)).find(x => re.test(x[0])), ms); await rec(ipad);
+    if (!REAL || OWN) { ok('تذكير بعد دقيقة (سُرّعت) لأنه لم يردّ', await shown(ipad, /ما زالت بانتظارك/, 14000)); await wait(2500); ok('التنبيهات لا تتراكم', await until(async () => (await ipad.notes()).length === 1)); }
     await ipad.worker(async () => { const [n] = await self.registration.getNotifications(); self.dispatchEvent(new NotificationEvent('notificationclick', { notification: n })); }); await wait(300);
     const q2 = await ipad.open('ipad.html'); await q2.waitForSelector('.call'); ok('الضغط على التنبيه يفتح المهمة', /الطعام جاهز/.test(await text(ipad, '.card'))); ok('ويطلب لمسة ليسمع (نظام الآيباد)', await until(async () => /المس الشاشة لتسمع/.test(await text(ipad, '.touch')))); await ipad.shot('ipad-touch');
     const food = await q2.evaluate(async () => { const r = await fetch('voices/food.mp3'); return (await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await r.arrayBuffer())).duration; }); await q2.mouse.click(590, 60); ok('اللمسة الأولى تُسمعه المهمة', await until(() => q2.evaluate(d => __played.some(x => Math.abs(x - d) < .06), food))); ok('التنبيه أُزيل', await until(async () => (await ipad.notes()).length === 0));
     ok('التذكير توقف', await until(async () => (await ipad.db('kv', 'subOn')).chans === 'a')); await q2.click('[data-a=start]'); ok('الجوال: بدأ', await until(async () => /بدأ المهمة/.test(await text(phone, '.sheet h3')))); ok('التنبيه أصغر من ٤ كيلوبايت', Math.max(...ipad.got) < 3900);
-    return [phone, ipad];
+    const t = await device('ipad'), k = await t.open('ipad.html#' + String(crypto.randomInt(1e12)).padStart(12, '0')); await k.waitForSelector('[data-a=tryclosed]'); await rec(t); await k.click('[data-a=tryclosed]'); await until(async () => /اخرجي من البرنامج الآن/.test(await text(t, '[data-a=tryclosed]'))); await k.close(); const tr = await shown(t, /تجربة/, 9000); ok('«جرّبي والبرنامج مغلق»: يصل تنبيه التجربة بصوت', !!tr && !tr[1]); const k2 = await t.open('ipad.html'); await k2.waitForSelector('.call'); ok('ويُفتح على نداء التجربة، والشاشة تبقى مضاءة', /تجربة/.test(await text(t, 'h1')) && await k2.evaluate(() => PREF.lamp) === 1);
+    return [phone, ipad, t];
   },
   // الأم تلغي، وتنادي مرة أخرى
   async cancel(ok) {
@@ -169,7 +173,7 @@ const T = {
     if (!WAKE) return []; const { phone, ipad, p, q } = await pair(); await q.evaluate(async () => { const o = { id: 'old1', at: Date.now() - 40 * 60000, x: 'مهمة قديمة', e: '📖', rv: '', snd: 'knock', rep: 1, url: '', img: 0, aud: 0, test: 0 }; await DB.put('calls', 'old1', o); }); await q.reload(); await q.waitForSelector('.idle'); ok('مهمة عمرها ٤٠ دقيقة لا ترنّ', true); await q.click('[data-a=awake]', { force: true }); await q.click('.today .new'); ok('وتُفتح من الشاشة', await until(async () => /قبل ٤٠ دقيقة/.test(await text(ipad, 'h1')))); await q.click('[data-a=start]'); await q.click('.run [data-a=ready]'); ok('«لاحقًا» يبقيها جارية', await until(async () => await q.locator('.today .run').count() === 1));
     await p.click('[data-a=settings]'); await p.click('[data-a=push]'); ok('تنبيهات الجوال تعمل', await until(async () => (await p.getAttribute('.switch', 'aria-checked')) === 'true')); await phone.shot('phone-settings'); await p.click('[data-a=test]'); await q.waitForSelector('.call.ring'); ok('نداء التجربة', /تجربة/.test(await text(ipad, 'h1'))); await q.click('[data-a=teston]'); ok('الجوال: سمعه', await until(async () => /سمعه/.test(await text(phone, '.trail li.on:last-child')))); await p.click('.sheet .btn[data-a=close]');
     await pick(p, 'sleep'); await q.waitForSelector('.call.ring'); await until(async () => (await last(phone)).got); await p.close(); await q.click('[data-a=start]'); ok('الجوال المغلق: تنبيه «بدأ المهمة»', await until(async () => (await phone.notes()).some(n => /بدأ المهمة/.test(n.t) && /وقت النوم/.test(n.b)))); await q.click('[data-a=done]'); ok('الجوال المغلق: تنبيه «أنهى المهمة»', await until(async () => (await phone.notes()).some(n => /أنهى المهمة/.test(n.t)))); const p2 = await phone.open(''); await p2.waitForSelector('#log'); ok('والسجل محدّث عند الفتح', await until(async () => /وقت النوم[\s\S]*أنهاها/.test(await text(phone, 'main'))));
-    await q.click('[data-a=ready]'); await q.click('[data-a=settings]'); await q.waitForSelector('.panel'); await ipad.shot('ipad-settings'); const b = await q.locator('[data-hold]').boundingBox(); await q.mouse.move(b.x + 50, b.y + 20); await q.mouse.down(); await wait(900); await q.mouse.up(); await wait(300); ok('ضغطة قصيرة لا تفك الربط', !!(await ipad.db('kv', 'cfg'))); await q.mouse.down(); await q.waitForSelector('.keys'); await q.mouse.up(); ok('ثلاث ثوانٍ تفك الربط', !(await ipad.db('kv', 'cfg'))); await p2.click('[data-a=settings]'); await p2.click('[data-a=help]'); await phone.shot('phone-help'); await p2.click('.sheet .round'); await p2.click('[data-a=settings]'); await p2.click('[data-a=unlink]'); await p2.click('[data-a=unlink]'); await p2.waitForSelector('[data-a=mine]'); ok('الجوال يبدأ من جديد', !(await phone.db('kv', 'cfg')) && (await phone.db('calls')).length === 0);
+    await q.click('[data-a=ready]'); await q.click('[data-a=settings]'); await q.waitForSelector('.panel'); await ipad.shot('ipad-settings'); const b = await q.locator('[data-hold]').boundingBox(); await q.mouse.move(b.x + 50, b.y + 20); await q.mouse.down(); await wait(900); await q.mouse.up(); await wait(300); ok('ضغطة قصيرة لا تفك الربط', !!(await ipad.db('kv', 'cfg'))); await q.mouse.down(); await q.waitForSelector('.keys'); await q.mouse.up(); ok('ثلاث ثوانٍ تفك الربط', !(await ipad.db('kv', 'cfg'))); await p2.click('[data-a=settings]'); await p2.click('[data-a=help]'); ok('المساعدة: المفتوح والمغلق والمقفل، وحلّ الصمت في كل حال', /أو الآيباد مقفل/.test(await text(phone, '.help')) && /لا أسمع شيئًا والبرنامج مفتوح/.test(await text(phone, '.help')) && !/ntfy|undefined|\$\{/.test(await text(phone, '.help'))); await phone.shot('phone-help'); await p2.click('.sheet .round'); await p2.click('[data-a=settings]'); await p2.click('[data-a=unlink]'); await p2.click('[data-a=unlink]'); await p2.waitForSelector('[data-a=mine]'); ok('الجوال يبدأ من جديد', !(await phone.db('kv', 'cfg')) && (await phone.db('calls')).length === 0);
     return [phone, ipad];
   },
   // أحجام الشاشات: لا شيء يخرج عن العرض، والأزرار المهمة ظاهرة، ومهمة طويلة
@@ -189,7 +193,21 @@ const T = {
     const b = await device('phone', { userAgent: IPHONE_UA }, { home: 2 }), r = await b.open(''); await r.click('[data-a=mine]'); await r.waitForSelector('.qr'); ok('الآيفون من الشاشة الرئيسية: مباشرة إلى الربط', true); const code = (await b.db('kv', 'cfg')).code;
     const c = await device('ipad', { userAgent: IPAD_UA }, { home: 1 }), q = await c.open('ipad.html#' + code); await q.waitForSelector('.steps'); ok('الآيباد في سفاري: خطوات الإضافة ومعها الرمز', /شاشة الآيباد/.test(await text(c, 'h2')) && (await q.getAttribute('.code', 'aria-label')).replace(/\D/g, '') === code); await c.shot('ipad-install'); ok('الرمز باقٍ في عنوان الصفحة (تحفظه أيقونة الشاشة)', q.url().endsWith('#' + code)); ok('الجوال يقول: فُتح الرابط، أكملي على الآيباد', await until(async () => /أكملي الخطوات/.test(await text(b, '.wait')))); await q.reload(); await q.waitForSelector('.steps'); ok('إعادة فتح الرابط في سفاري: الخطوات نفسها', true);
     const d = await device('ipad', { userAgent: IPAD_UA }, { home: 2, perms: ['microphone'] }), s = await d.open('ipad.html#' + code); await s.waitForSelector('[data-a=enable]'); ok('التنبيهات ممنوعة: يشرح كيف تُفعّل', /ممنوعة|فعّلي النداء/.test(await text(d, 'h2'))); await d.shot('ipad-denied'); const later = s.locator('[data-a=tryview]'); if (await later.count()) { await later.click(); await s.click('[data-a=ready]'); await s.waitForSelector('.idle'); ok('ويعمل وهو مفتوح فقط', await until(async () => /وهو مفتوح/.test(await text(d, '#net')))); }
-    ok('الجوال يعرف أن التنبيهات غير مفعّلة', await until(async () => (await b.db('kv', 'peer') || {}).push === 'denied')); return [a, b, c, d];
+    const e = await device('ipad', { userAgent: IPAD_UA }, { home: 2, nopush: 1 }), u = await e.open('ipad.html#' + code); await u.click('[data-a=ready]'); await u.click('[data-a=settings]'); ok('نظام قديم بلا تنبيهات: يقول «حدّثي الآيباد» لا «أضيفيه»', /تحديث البرامج/.test(await text(e, '.panel')) && await u.locator('.panel [data-a=toinstall]').count() === 0); await e.shot('ipad-old'); await u.click('.panel [data-a=totry]'); ok('ولا يعرض تجربة لا تصل', /وهو مفتوح|البرنامج مفتوح/.test(await text(e, 'h2')) && await u.locator('[data-a=tryclosed]').count() === 0); await u.close();
+    ok('الجوال يعرف أن التنبيهات غير مفعّلة', await until(async () => ['denied', 'none'].includes((await b.db('kv', 'peer') || {}).push))); return [a, b, c, d, e];
+  },
+  // جوال وآيباد رُبطا والنسخة FROM هي المنشورة، ثم نُشرت هذه: يبقى الربط والسجل، وتظهر خطوة التنبيهات وحدها، وتعمل النسختان معًا في أثناء ذلك
+  async update(ok) {
+    files = fs.mkdtempSync(path.join(os.tmpdir(), 'nida-from-')); const old = files; run('sh', ['-c', 'git archive "$1" mission | tar -x -C "$2"', 'sh', FROM, files], { cwd: ROOT });
+    const { phone, ipad, p, q, code } = await pair({ ipad: { sub: 1 } }), ver = pg => pg.evaluate(() => VER.n), shell = pg => pg.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('nida-')).join()); const v0 = await ver(q), s0 = await until(() => shell(q));
+    await pick(p, 'food'); await q.waitForSelector('.call.ring'); await q.click('[data-a=start]'); await q.click('[data-a=done]'); await until(async () => /أنهى/.test(await text(phone, '.sheet h3'))); await p.click('.sheet .round');
+    files = ROOT; await q.reload(); await q.waitForSelector('[data-a=enable]'); const v1 = await ver(q); ok(`الآيباد: من الإصدار ${v0} إلى ${v1}، وتظهر خطوة «فعّلي النداء» وحدها`, v1 > v0 && /فعّلي النداء/.test(await text(ipad, 'h2'))); ok('ولم يتغير الربط', (await ipad.db('kv', 'cfg')).code === code); await ipad.shot('update-enable');
+    await q.click('[data-a=enable]'); await q.waitForSelector('[data-a=tryclosed]'); ok('خدمة البيت سجّلت الآيباد', ((await ipad.db('kv', 'subOn')) || {}).chans === 'a' && /الآيباد جاهز/.test(await text(ipad, 'h2'))); await ipad.shot('update-ready'); await q.click('[data-a=ready]'); await q.waitForSelector('.idle'); await q.touchscreen.tap(60, 300); await q.waitForSelector('.idle .today');
+    ok('الجوال القديم يصل إلى الآيباد الجديد', await ver(p) === v0 && await (async () => { await pick(p, 'water'); await q.waitForSelector('.call.ring'); await q.click('[data-a=start]'); await q.click('[data-a=done]'); return until(async () => /أنهى/.test(await text(phone, '.sheet h3'))); })());
+    await p.reload(); await p.waitForSelector('#log'); ok('الجوال: الإصدار الجديد، والربط نفسه، والسجل باقٍ', await ver(p) === v1 && (await phone.db('kv', 'cfg')).code === code && (await phone.db('calls')).length === 2); ok('ويعرف أن الآيباد مفتوح', await until(async () => /مفتوح في الآيباد/.test(await text(phone, '.dock'))));
+    await q.click('[data-a=ready]'); await q.waitForSelector('.idle .today'); await q.click('[data-a=settings]'); ok('إعدادات الآيباد: التنبيهات مفعّلة', /يصل النداء حتى والبرنامج مغلق/.test(await text(ipad, '.panel'))); await q.click('[data-a=closepanel]'); await q.close(); await p.evaluate(() => { LINK.open = 0; LINK.last = 0; }); await p.click('[data-a=dock]'); ok('الآيباد مغلق: «سيصله تنبيه»', await until(async () => /سيصله تنبيه/.test(await text(phone, '.dock')), 12000)); await phone.shot('update-dock');
+    await pick(p, 'food'); ok('والمهمة أُرسلت', await until(async () => /أُرسل النداء/.test(await text(phone, '.sheet h3')))); const q2 = await ipad.open('ipad.html'); await q2.waitForSelector('.call'); ok('وتنتظره حين يُفتح', /الطعام جاهز/.test(await text(ipad, '.card'))); ok('الملفات المحفوظة: النسخة الجديدة وحدها', await until(async () => { const s = await shell(q2); return s && s !== s0 && !s.includes(','); }));
+    fs.rmSync(old, { recursive: true }); return [phone, ipad];
   },
   // معالجة الصوت: ملف mp3 يتحول إلى صيغتنا بلا تشويه، وبصوت عالٍ
   async sound(ok) {
@@ -206,6 +224,12 @@ const T = {
   },
 };
 
+// شهادة مؤقتة لعنوان الموقع، تُصنع وتُمحى هنا
+function selfCert() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nida-cert-')), k = path.join(d, 'k'), c = path.join(d, 'c'); run('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-keyout', k, '-out', c, '-days', '2', '-subj', '/CN=' + HOST, '-addext', 'subjectAltName=DNS:' + HOST], { stdio: 'ignore' });
+  const key = fs.readFileSync(k), cert = fs.readFileSync(c); fs.rmSync(d, { recursive: true }); return { key, cert, pin: crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' })).digest('base64') };
+}
+
 // خدمتنا في برنامج Cloudflare المحلي، والتأجيل فيها أسرع عشر مرات (FAST)
 async function ownRelay() {
   const { Miniflare, convertV4MiniflareOptions: opts } = require(path.join(path.resolve(OWN), 'node_modules/miniflare'));
@@ -214,10 +238,11 @@ async function ownRelay() {
 }
 
 (async () => {
-  web = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r); });
-  await new Promise(ok => web.listen(PORT, '127.0.0.1', ok)); relay.fast = 10; if (!REAL) rel = await relay(PORT + 1000, wire); if (!LIVE) rel2 = await relay(PORT + 1500, wire); if (OWN) own = await ownRelay(); if (!LIVE) ps = await pushService(PORT + 2000, (id, t) => dev[id] && dev[id].push(t));
-  browser = await chromium.launch({ channel: 'chromium', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=user-gesture-required'] });
-  const names = args.length ? args : Object.keys(T), queue = [...names], t0 = Date.now(); let bad = 0;
+  const site = (q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (PUB) p = p.replace(/^\/Rakan/, ''); if (p.endsWith('/')) p += 'index.html'; const f = path.join(files, p); if (!f.startsWith(files) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r); }, cert = PUB && selfCert();
+  web = PUB ? https.createServer(cert, site) : http.createServer(site); await new Promise(ok => web.listen(PORT, '127.0.0.1', ok)); relay.fast = 10; if (!REAL) rel = await relay(PORT + 1000, wire); if (!LIVE) rel2 = await relay(PORT + 1500, wire); if (OWN) own = await ownRelay(); if (!LIVE) ps = await pushService(PORT + 2000, (id, t) => dev[id] && dev[id].push(t));
+  // PUBLIC: هذا المتصفح وحده يفتح عنوان الموقع من هذا الجهاز، ويقبل له شهادتنا وحدها. وبقية العناوين كما هي
+  browser = await chromium.launch({ channel: 'chromium', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=user-gesture-required', ...(PUB ? [`--host-resolver-rules=MAP ${HOST}:443 127.0.0.1:${PORT}`, '--ignore-certificate-errors-spki-list=' + cert.pin] : [])], ...(PUB && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: HOST } } : {}) });
+  const names = args.length ? args : Object.keys(T).filter(k => k !== 'update'), queue = [...names], t0 = Date.now(); let bad = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) {
       const name = queue.shift(), out = [], ok = (w, v) => { out.push((v ? '  ✓ ' : '  ✗ ') + w); if (!v) bad++; }; let ds = [], s = Date.now();

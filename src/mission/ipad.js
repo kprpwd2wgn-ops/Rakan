@@ -1,6 +1,6 @@
 /* ===== الآيباد: ينتظر النداء، ويرنّ، ويقول المهمة، ثم يخبر الجوال متى بدأ الطفل ومتى أنهى ===== */
 let CFG = null, NET = null, NOW = null, WHERE = '', PANEL = null, LAMP = null, said = 0, saidSnd = false;
-const PREF = { lamp: WAKE ? 0 : 1, skip: 0, dark: 0 };     // بلا خدمة توقظه لا يرنّ إلا والشاشة مضاءة. dark: شُرح القفل التلقائي
+const PREF = { lamp: 1, skip: 0, dark: 0 };                // lamp: الرنين العالي يحتاج شاشة مضاءة (والمقفل يصله التنبيه العادي). dark: شُرح القفل التلقائي
 const savePref = () => kv('pref', { ...PREF }).catch(() => {});
 const show = (cls, html) => { WHERE = cls.split(' ')[0]; app.innerHTML = `<section class="${cls}"><div class="stars"></div>${html}</section>`; };
 const setup = html => show('setup', `<div class="in">${html}</div>`);
@@ -213,12 +213,12 @@ async function catchUp() {
 function closePanel() { if (PANEL) { PANEL.remove(); PANEL = null; } }
 ACT.closepanel = closePanel;
 ACT.settings = () => {
-  closePanel(); const p = PANEL = document.createElement('div'); p.className = 'panel'; const s = pushState();
-  p.innerHTML = `<div role="dialog" aria-modal="true" aria-label="إعدادات الوالدين"><header><h3>إعدادات الوالدين</h3><button class="round" data-a="closepanel" aria-label="إغلاق">${ICON.x}</button></header><p>رمز الربط</p>${codeHTML(CFG.code)}<p>${s === 'granted' ? 'التنبيهات مفعّلة: يصل النداء حتى والبرنامج مغلق.' : s === 'off' ? 'يرنّ ما دام البرنامج مفتوحًا على الشاشة.' : s === 'none' ? 'التنبيهات تعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'التنبيهات غير مفعّلة، فلا يرنّ إلا وهو مفتوح.'}</p>
-<button class="btn go" data-a="${s === 'granted' || s === 'off' ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' || s === 'off' ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft" data-a="mute">لا يصدر صوت؟</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
+  closePanel(); const p = PANEL = document.createElement('div'); p.className = 'panel'; const s = pushState(), old = s === 'none' && INSTALLED;   // مضاف إلى الشاشة وبلا تنبيهات: نظام أقدم من 16.4
+  p.innerHTML = `<div role="dialog" aria-modal="true" aria-label="إعدادات الوالدين"><header><h3>إعدادات الوالدين</h3><button class="round" data-a="closepanel" aria-label="إغلاق">${ICON.x}</button></header><p>رمز الربط</p>${codeHTML(CFG.code)}<p>${s === 'granted' ? 'التنبيهات مفعّلة: يصل النداء حتى والبرنامج مغلق.' : s === 'off' ? 'يرنّ ما دام البرنامج مفتوحًا على الشاشة.' : old ? 'يرنّ ما دام مفتوحًا. وحتى يرنّ وهو مغلق حدّثي الآيباد: الإعدادات، ثم عام، ثم تحديث البرامج (16.4 أو أحدث).' : s === 'none' ? 'التنبيهات تعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'التنبيهات غير مفعّلة، فلا يرنّ إلا وهو مفتوح.'}</p>
+<button class="btn go" data-a="${s === 'granted' || s === 'off' || old ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' || s === 'off' || old ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft" data-a="mute">لا يصدر صوت؟</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
   const h = $('[data-hold]', p); let t; const off = () => { clearTimeout(t); h.classList.remove('on'); }; h.onpointerdown = () => { h.classList.add('on'); t = setTimeout(unlink, 3000); }; h.onpointerup = h.onpointerleave = h.onpointercancel = off; h.oncontextmenu = e => e.preventDefault();
 };
-ACT.totry = () => { closePanel(); tryView(!!WAKE); }; ACT.toinstall = () => { closePanel(); installView(); }; ACT.enable2 = () => { closePanel(); enableView(); };
+ACT.totry = () => { closePanel(); tryView(pushState() === 'granted'); }; ACT.toinstall = () => { closePanel(); installView(); }; ACT.enable2 = () => { closePanel(); enableView(); };
 async function unlink() {
   closePanel(); if (NET) NET.stop(); NET = null; await pushTopics(CFG, '').catch(() => {}); await forgetSince(); for (const k of ['cfg', 'subOn', 'outbox']) await DB.del('kv', k); for (const c of await DB.all('calls')) { await DB.del('calls', c.id); await DB.del('media', c.id); } CFG = null; codeView();
 }

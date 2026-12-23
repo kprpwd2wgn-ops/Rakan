@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/*BASE*/">
+<title>مقاسات الحمام للطباعة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* ثلاث صفحات A4: المخطط 1:20، ثم الجدران 1:25، ثم الجدول وترتيب العمل والألوان الثلاثة. يصنعها tools/bathroom-2-pdf.js */
+@page{size:A4;margin:12mm 13mm 14mm}
+:root{--ground:#fff;--pale:#EDF6F2;--ink:#12352D;--soft:#456159;--line:#C6DAD2;--laser:#C4121D;--wall:#64736D}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 13px/1.65 Alexandria,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,p,ul,ol{margin:0;padding:0}
+h1{font-size:25px;line-height:1.3;font-weight:700}h2{font-size:17px;font-weight:600;margin-bottom:4px}
+.page{break-after:page;display:grid;gap:14px;align-content:start}.page:last-child{break-after:auto}
+.soft{color:var(--soft);font-size:12.5px}
+svg{display:block}
+.side{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.side li{list-style:none;padding:7px 0;border-top:1px solid var(--line)}.side b{font-weight:600}
+.row{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.minis{display:grid;grid-template-columns:auto auto;gap:22px;justify-content:start;font-weight:600;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:3.5px 0;border-top:1px solid var(--line);vertical-align:baseline;padding-inline-end:8px}
+thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+ol{padding-inline-start:20px;columns:2;column-gap:28px}ol li{padding:2px 0;break-inside:avoid}ol b{font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.three img{width:100%;height:262px;object-fit:cover;object-position:50% 45%;display:block}
+.three span{display:flex;gap:7px;align-items:center;padding-top:5px;font-weight:600}.three i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px}
+/*SVG*/
+</style>
+</head>
+<body>
+<section class="page">
+  <div><h1>الحمام: مروش مكان الجاكوزي</h1>
+  <p>المخطط من فوق بمقياس 1:20 (كل سنتيمتر على الورق 20 سم في الحمام). الأرقام بالسنتيمتر.</p></div>
+  <div class="side"><svg id="plan"></svg>
+  <ul>
+    <li><b>الحمام:</b> طول {{L}}، عرض {{W}}.</li>
+    <li><b>المروش:</b> {{glass.y}} سم من آخر الحمام، بعرضه كله، بلا عتبة.</li>
+    <li><b>حاجز الزجاج:</b> عرض {{glass.w}} وارتفاع {{glass.h}}، مثبت في جدار الشباكين بعد الشباك بـ {{win_glass}} سم، ومن أعلاه قضيب إلى الجدار الأيسر.</li>
+    <li><b>مدخل المروش:</b> {{opening}} سم بلا باب.</li>
+    <li><b>الصفاية:</b> طول {{drain_w}} عند جدار آخر الحمام، والميل إليها {{slope}}٪ ({{drop}} سم).</li>
+    <li><b>المغسلة:</b> عرض {{basin.w}} وعمق {{basin.d}}، وأمامها {{basin_front}} سم.</li>
+    <li><b>الكرسي:</b> في مكانه، مركزه على {{wc_door}} سم من جدار الباب، وأمامه {{wc_front}} سم.</li>
+    <li><b>الباب:</b> عرض {{door.w}}، يفتح للداخل على الجدار الأيسر.</li>
+    <li class="soft">أماكن الشباكين والباب والكرسي وعرضها، وارتفاع السقف، مقدّرة من رسمة باليد. تُقاس في الموقع قبل العمل.</li>
+  </ul></div>
+</section>
+<section class="page">
+  <div><h1>ارتفاعات الجدران</h1><p>بمقياس 1:25. على الجانبين الارتفاع عن الأرض، وفي الأعلى مكان الشباكين، وفي الأسفل المسافات بين مراكز القطع.</p></div>
+  <div><h2>جدار الشباكين</h2><svg id="wallW"></svg></div>
+  <div class="row"><div><h2>جدار المروش</h2><svg id="wallS"></svg></div>
+  <div><h2>الآن وبعد</h2><div class="minis"><div>الآن<svg id="now"></svg></div><div>بعد<svg id="then"></svg></div></div>
+  <p class="soft" style="margin-top:8px">يُزال الجاكوزي والمنصة والدرج. المروش يأخذ ماء الجاكوزي وصرفه، والمغسلة تلتف ربع دورة إلى جدار الشباكين، والكرسي في مكانه.</p></div></div>
+</section>
+<section class="page">
+  <h1>القطع وترتيب العمل</h1>
+  <table><thead><tr><th>القطعة</th><th>في التصميم (سم)</th><th>أكبر ما يدخل</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="soft">بلاط الجدران {{tiles.walls}} متر مربع، والأرض {{tiles.floor}}، منها {{tiles.shower}} للمروش. مع 10٪ للقص: {{tiles.walls10}} و{{tiles.floor10}}.</p>
+  <div><h2>ترتيب العمل</h2><ol>
+    <li>يُقفل الماء، ويفصل كهربائي خط الجاكوزي من القاطع.</li>
+    <li>إزالة الجاكوزي والمنصة والدرج، وفحص المواسير والرطوبة تحتها.</li>
+    <li>فحص عمق الصفاية: نحو 9 سم تحت البلاط (المنخفضة 6.5). إذا لم يكفِ ترتفع أرض المروش عتبة واحدة بقدر ما ينقص.</li>
+    <li>السباكة وأسلاك الكهرباء على المراكز في صفحة الجدران.</li>
+    <li>عزل الأرض كلها وجدران المروش إلى فوق رأسه، ثم يبقى الماء على العزل يومًا كاملًا.</li>
+    <li>البلاط: أرض المروش من بلاط صغير لا ينزلق، وحافة الشباك داخل المروش تميل إلى الداخل.</li>
+    <li>قياس الزجاج بعد البلاط: مقسّى 8 أو 10 ملم، مع قضيب التثبيت.</li>
+    <li>تركيب القطع. إنارة المروش IP65، والمرآة المضيئة IP44، ولا مقابس كهرباء داخل الحمام.</li>
+  </ol></div>
+  <div><h2>اللون المختار</h2><div class="three"><div><img src="bathroom-2/door-w.webp" alt=""><span><i></i>أبيض: رخام وخلاطات فضية</span></div><div><img src="bathroom-2/door-b.webp" alt=""><span><i></i>بيج: حجر وخلاطات ذهبية</span></div><div><img src="bathroom-2/door-g.webp" alt=""><span><i></i>رمادي: حجر وخلاطات سوداء</span></div></div></div>
+</section>
+<script>
+{
+const G = /*GEOM*/null, A = null;
+/*DRAW*/
+const $ = id => document.getElementById(id), px = 96 / 2.54;
+drawPlan($('plan'), { scale: px / 20 }); drawWall($('wallW'), { scale: px / 25 }); drawShower($('wallS'), { scale: px / 25 });
+drawMini($('now'), 'now', { scale: px / 54 }); drawMini($('then'), 'then', { scale: px / 54 });
+$('rows').innerHTML = [['حاجز الزجاج', `عرض ${G.glass.w}، ارتفاع ${G.glass.h}، سماكة 1`, `عرض ${G.max.glass}`], ['المغسلة وخزانتها', `عرض ${G.basin.w}، عمق ${G.basin.d}، على ارتفاع ${G.basin.rim}`, `عرض ${G.max.basin[0]}، عمق ${G.max.basin[1]}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, `عرض ${G.max.mirror[0]}`],
+  ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${G.max.wc_d}`], ['رأس المروش والخلاط', `قطر الرأس ${G.head.d} على ارتفاع ${G.head.z}، والخلاط على ${G.mixer}`, ''], ['صفاية المروش', `طول ${G.drain_w}، عرض ${G.drain.w}`, ''], ['الرف في الجدار', `عرض ${G.niche_w}، ارتفاع ${G.niche_h}، عمق ${G.niche.d}`, ''], ['الشطاف', `على ارتفاع ${G.shattaf.h}`, ''], ['قضيب المناشف', `طول ${G.towel_w}، على ارتفاع ${G.towel.h}، على الجدار الأيسر`, '']]
+  .map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

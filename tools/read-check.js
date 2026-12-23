@@ -79,13 +79,13 @@ const { chromium } = require('playwright');
   await shot('05-sheet');
   await page.click('#shX');
 
-  // 6. no microphone: a help box with the GitHub link (as in the Claude app)
+  // 6. no microphone: a help box with the program's address (as in the Claude app)
   await page.evaluate(() => { RS.ear.fake = null; window.claude = { use: () => Promise.resolve(null) }; });
   await page.click('#shX').catch(() => { });
   await page.click('.wchip[data-ww=stick]'); await page.waitForTimeout(300);
   await page.click('#shMic'); await page.waitForTimeout(300);
   const help = await page.textContent('#mIn');
-  ok(/Safari/.test(help) && /github\.io\/Rakan\/read-with-sara-brian\.html/.test(help) && /الميكروفون/.test(help), 'help box: ' + help.replace(/\s+/g, ' ').slice(0, 80));
+  ok(/Safari/.test(help) && /https:\/\/read\.almuhimma\.workers\.dev\//.test(help) && /الميكروفون/.test(help), 'help box: ' + help.replace(/\s+/g, ' ').slice(0, 80));
   await shot('06-help');
 
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'no page errors');

@@ -6,7 +6,7 @@
 // Speech is a stand-in that waits to be moved on line by line; the microphone is a pretend SpeechRecognition.
 // usage: python3 src/build.py read && node tools/read-fixes-check.js
 const fs = require('fs'), http = require('http'), path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'), LOOK = require('./read-look.js');
 const ROOT = path.resolve(__dirname, '..');
 let bad = 0;
 const lines = {};
@@ -35,8 +35,8 @@ const MIC = () => {
   window.__mic = { on: 0, starts: 0, cur: null, say(ps) { const c = this.cur; if (c && c.onresult) c.onresult({ resultIndex: 0, results: ps.map(p => Object.assign([{ transcript: p }], { isFinal: true })) }); } };
   window.SpeechRecognition = window.webkitSpeechRecognition = class {
     start() { __mic.on = 1; __mic.starts++; __mic.cur = this; }
-    stop() { if (!__mic.on) return; __mic.on = 0; setTimeout(() => this.onend && this.onend(), 10); }
-    abort() { if (!__mic.on) return; __mic.on = 0; setTimeout(() => this.onend && this.onend(), 10); }
+    stop() { if (!__mic.on) return; __mic.on = 0; if (!__mic.deaf) setTimeout(() => this.onend && this.onend(), 10); }   // deaf: an iPad that never says it has ended
+    abort() { if (!__mic.on) return; __mic.on = 0; if (!__mic.deaf) setTimeout(() => this.onend && this.onend(), 10); }
   };
 };
 const day = () => { const d = new Date(2027, 0, 5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -133,6 +133,9 @@ const GO = over => Object.assign({ sid: 'ball', sd: 1, d: day(), done: {}, n: 0,
       await pg.evaluate(() => __mic.say(['hi', 'hi sara', 'hi sara look', 'hi sara look at this'])); await tap(pg, '#ctl [data-c=mic]');
       await pg.waitForSelector('.rl[data-i="0"] .heard'); ok(/I heard: hi sara look at this$/.test(await pg.textContent('.rl[data-i="0"] .heard')), 'pieces that repeat are heard once: ' + await pg.textContent('.rl[data-i="0"] .heard'));
       ok(/All 5 words right|Perfect|every word/i.test(await pg.textContent('#ctl .mres')) || await pg.$$eval('.rl[data-i="0"] .mk-ok', w => w.length) === 5, 'and all five words are right');
+      await pg.evaluate(() => { __mic.deaf = 1; }); await pg.waitForFunction(() => !RS.ear.on); await tap(pg, '#ctl [data-c=mic]'); await pg.evaluate(() => __mic.say(['banana'])); const t0 = Date.now(); await tap(pg, '#ctl [data-c=mic]');
+      await pg.waitForFunction(() => [...document.querySelectorAll('.rl .heard')].some(e => /banana/.test(e.textContent))); ok(Date.now() - t0 > 2000 && !(await mic()).ear, 'an iPad that never says it has ended: the page goes on by itself after two and a half seconds');
+      await tap(pg, '#ctl [data-c=mic]'); await tap(pg, '.tabs a[data-tab=secrets]'); await pg.waitForTimeout(80); ok(!(await mic()).ear, 'and leaving the screen stops it at once'); await pg.evaluate(() => { __mic.deaf = 0; });
       const like = await pg.evaluate(() => [['Their dog is here.', 'there dog is hear'], ['I\'m at the zoo.', 'i am at the zoo'], ['We\'re ready.', 'were ready'], ['I have 3 cats.', 'i have three cats']].map(([a, b]) => { const r = RS.check(a, b); return r.right === r.total; }));
       ok(like.every(Boolean), 'words that sound the same count as right');
       const wrong = await pg.evaluate(() => { const r = RS.check('The ship is big.', 'the sheep is big'); return r.total - r.right; }); ok(wrong === 1, 'ship read as sheep is still wrong');
@@ -218,26 +221,6 @@ const GO = over => Object.assign({ sid: 'ball', sd: 1, d: day(), done: {}, n: 0,
   ];
 
   /* the look: every main screen at two widths, light and dark */
-  const LOOK = () => {
-    const out = { wide: document.documentElement.scrollWidth > innerWidth ? document.documentElement.scrollWidth : 0, tiny: [], pale: [], small: [] };
-    const cv = document.createElement('canvas'); cv.width = cv.height = 1; const cx = cv.getContext('2d', { willReadFrequently: true });
-    const rgb = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
-    const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
-    const over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
-    const back = el => { const st = []; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (/url|gradient/.test(s.backgroundImage) && !e.classList.contains('w')) return null; const c = rgb(s.backgroundColor); if (c[3] > 0) { st.push(c); if (c[3] === 1) break; } } let r = rgb(getComputedStyle(document.body).backgroundColor); for (let i = st.length - 1; i >= 0; i--) r = over(st[i], r); return r; };
-    const seen = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) {
-      const t = walk.currentNode, el = t.parentElement, tx = t.textContent.trim(); if (!tx || !el || /^(SCRIPT|STYLE|OPTION|TITLE)$/.test(el.tagName) || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
-      const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
-      const s = getComputedStyle(el), px = parseFloat(s.fontSize), k = el.className + '|' + s.color + '|' + px; if (seen.has(k)) continue; seen.add(k);
-      if (px < 13) out.tiny.push(tx.slice(0, 20) + ' ' + px + 'px');
-      if (el.closest('button:disabled,[aria-hidden=true],svg,.jst.k-soon')) continue;
-      const bg = back(el); if (!bg) continue; const fg = over(rgb(s.color), bg), a = lum(fg), b = lum(bg), c = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), big = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700);
-      if (c < (big ? 3 : 4.5)) out.pale.push(tx.slice(0, 24) + ' ' + c.toFixed(1));
-    }
-    document.querySelectorAll('button,a[href],select,input,textarea').forEach(b => { if (!b.checkVisibility({ checkVisibilityCSS: true })) return; const r = b.getBoundingClientRect(); if (r.width && (r.height < 43.5 || r.width < 36)) out.small.push((b.textContent.trim() || b.getAttribute('aria-label') || b.id).slice(0, 20) + ' ' + Math.round(r.width) + '×' + Math.round(r.height)); });
-    return out;
-  };
   const seed = { stars: 57, sec: { short: 1, sh: 1, ch: 1, th: 1 }, st: { ball: { runs: [{ d: '2027-01-01', s: 40, w: 61, c: 61, a: 100, e: 0 }], listen: 1, echo: 1, turns: 1, solo: 1, q: 3 } }, bld: { 'ball-0': 1 }, certs: [{ id: 'ball@2027-01-02', sid: 'ball', t: 'A New Ball', lv: 1, d: '2027-01-02', show: 3, wpm: 72 }], go: GO({ sid: 'lunch', sd: 3, done: { secret: 1, words: 1 }, n: 7, jm: 7 }) };
   for (const [w, h, dark] of [[360, 740, false], [390, 844, true], [820, 1180, false], [1180, 820, true]]) parts.push(part('look ' + w + (dark ? ' dark' : ' light'), async ok => {
     const pg = await open({ view: { width: w, height: h }, dark, seed }), see = {}, look = async n => { see[n] = await pg.evaluate(LOOK); };

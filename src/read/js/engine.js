@@ -54,7 +54,8 @@ RS.tx = {
 /* ---------------- saved data ---------------- */
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
+  raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 };
 const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {}, certs: [], bg: {} };
 RS.P = Object.assign({}, P0, LS.get('rs-p', {}));
@@ -66,8 +67,14 @@ const S0 = { engine: 'auto', cv: { sara: 'airy', ryan: 'rounded' }, wv: { sara: 
 RS.S = Object.assign({}, S0, LS.get('rs-s', {}));
 // the boy was called Brian until 18 Dec 2026, when she chose Azure's Ryan voice: carry his saved voice picks over
 for (const k of ['cv', 'wv']) { const o = RS.S[k] = Object.assign({}, S0[k], RS.S[k] || {}); if (o['bri' + 'an'] != null) { if (!o.ryan || o.ryan === S0[k].ryan) o.ryan = o['bri' + 'an']; delete o['bri' + 'an']; } }
-RS.save = () => LS.set('rs-p', RS.P);
-RS.saveS = () => LS.set('rs-s', RS.S);
+/* The page may be open in two tabs. One that comes back to the screen first looks whether the other has saved since: then it
+   starts again from what is saved, and never writes its older copy over it (his stars may just have arrived there).
+   Nothing saved at all means that the browser threw it away: then this copy is the only one, and it stays. */
+let mine = LS.raw('rs-p'), old = false;
+RS.save = () => { if (old) return; LS.set('rs-p', RS.P); mine = LS.raw('rs-p'); };
+RS.saveS = () => { if (!old) LS.set('rs-s', RS.S); };
+const back = () => { const now = LS.raw('rs-p'); if (old || document.visibilityState === 'hidden' || now === mine || now === null) return; old = true; location.reload(); };
+document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back);
 RS.markDay = () => { const t = U.today(); if (RS.P.days[RS.P.days.length - 1] !== t) { RS.P.days.push(t); if (RS.P.days.length > 400) RS.P.days.shift(); } };
 RS.streak = () => {
   const d = RS.P.days; if (!d.length) return 0;

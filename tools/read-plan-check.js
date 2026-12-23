@@ -58,9 +58,13 @@ const STUB = () => {
   }
   async function day(n) { // the morning of day n: a new date, the page opened afresh
     await pg.clock.setFixedTime(new Date(2027, 0, n, 9, 0, 0));
+    if (/^file/.test(pg.url())) await moves(pg);
     await pg.goto('about:blank'); await pg.goto(FILE + '#home'); await pg.waitForTimeout(600);
     await ev(STUB);
   }
+  // whatever is saved must pass a move to another address unchanged (src/read/js/move.js knows every part of it)
+  let moved = 0; const lost = new Set();
+  const moves = async p => { moved++; (await p.evaluate(() => { const n = RS.move.clean({ p: RS.P }).p, L = []; const go = (a, b, at) => { if (RS.move.same(a, b)) return; if (a && b && typeof a === 'object' && typeof b === 'object') new Set(Object.keys(a).concat(Object.keys(b))).forEach(k => go(a[k], b[k], at + '.' + k)); else L.push(at + ': ' + JSON.stringify(a) + ' → ' + JSON.stringify(b)); }; go(JSON.parse(JSON.stringify(RS.P)), n, 'P'); return L; })).forEach(x => lost.add(x)); };
   const go = () => ev(() => JSON.parse(JSON.stringify(RS.P.go)));
 
   // ---- the steps ----
@@ -368,6 +372,9 @@ const STUB = () => {
   const gb = await pb.evaluate(() => RS.P.go);
   ok(/The Space Trip/.test(await pb.textContent('#storyIn h1')) && /^g/.test(gb.sid) && (await pb.$$eval('.gotasks button', b => b.length)) === 2, 'Claude\'s story opens on day 1 with Listen and Echo');
   await pb.screenshot({ path: path.join(os.tmpdir(), 'read-plan-09-new-story.png') });
+
+  await moves(pg); await moves(pa); await moves(pb);
+  ok(moved > 8 && !lost.size, 'all that is saved, looked at ' + moved + ' times over these days, passes a move to another address unchanged ' + [...lost].slice(0, 5).join('; '));
 
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'no page errors');
   if (errs.length) process.exitCode = 1;

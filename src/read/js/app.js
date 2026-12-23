@@ -1,7 +1,7 @@
 /* Read with Sara & Ryan — screens and interaction. */
 (function () {
 'use strict';
-const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai, VO = RS.vo, EAR = RS.ear;
+const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai, VO = RS.vo, EAR = RS.ear, MV = RS.move;
 const esc = U.esc;
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -62,7 +62,7 @@ function show(v) {
   if (after) { const f = after; after = null; f(); }
 }
 function goTo(v, fn) { if (cur === v) { if (fn) fn(); return; } after = fn || null; location.hash = '#' + v; }
-window.addEventListener('hashchange', () => show((location.hash || '').slice(1)));
+window.addEventListener('hashchange', () => { if (!moveIn()) show((location.hash || '').slice(1)); });
 $$('.tabs a').forEach(a => a.addEventListener('click', e => {
   if (a.dataset.tab !== cur) return;
   e.preventDefault(); stopAll();
@@ -149,17 +149,17 @@ function openSettings() {
 $('#setBtn').addEventListener('click', openSettings);
 /* the Arabic hints setting: the notes of the secrets and the word card on the screen follow it at once */
 function arUI() { document.body.classList.toggle('ar-on', !!S.ar); if (WQ && cur === 'read' && !$('#rdWords').hidden) drawCard(); }
-/* start again from zero: whatever is open closes first, or it would write into the old progress */
-function resetAll() {
+/* another progress takes the place of this one: whatever is open closes first, or it would write into the old one */
+function swapP(p) {
   goLeave(); closeModal(); certClose(false); celeClose(false); if (!$('#sheet').hidden) closeSheet();
   stopAll(); closeStory(true); openSec = null; secMic = false; WQ = null; rdTab = 'stories';
   bFilter = 'all'; bIdx = 0; bCur = null; bPlaced = [];
   $('#secHead').hidden = false; $('#secList').hidden = false; $('#secDetail').hidden = true;
   $('#myIn').value = ''; $('#myOutIn').innerHTML = ''; $('#myOut').hidden = true; $('#myMsg').textContent = ''; $('#myRecent').innerHTML = '';
-  const zero = RS.fresh(); Object.keys(P).forEach(k => { P[k] = zero[k]; }); Object.assign(P, zero); RS.save(); updateStars();
+  Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, p); RS.save(); updateStars();
   if (cur === 'home') { R_.home(); window.scrollTo(0, 0); } else goTo('home');
-  RS.toast('Progress deleted.');
 }
+function resetAll() { S.nomv = true; RS.saveS(); swapP(RS.fresh()); RS.toast('Progress deleted.'); }
 
 /* ---------- word sheet ---------- */
 function wordInfo(lw) {
@@ -274,7 +274,8 @@ function micHelp() {
   const h = RS.micHelp();
   openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">The microphone</h2><p>' + esc(h.en) + '</p>' +
     '<p class="ar" lang="ar" dir="rtl" style="font-size:17px">' + esc(h.ar) + '</p>' +
-    (h.link ? '<p class="helpbox" dir="ltr"><a href="' + RS.GH + '" target="_blank" rel="noopener">' + esc(RS.GH) + '</a></p>' : '') +
+    (h.link ? '<p class="helpbox" dir="ltr"><a href="' + MV.HOME + '" target="_blank" rel="noopener">' + esc(MV.HOME) + '</a></p>' : '') +
+    (h.link && !MV.blank(P) ? '<p class="ar" lang="ar" dir="rtl" style="font-size:16px">ولتنتقل نجومه معه: دليل الوالدين، ثم «نسخ رابط نجومه».</p>' : '') +
     '<div class="row c"><button class="btn pri" data-mx>OK</button></div>');
 }
 /* Listen once, then check what he said against target. o.word: a single word; o.onLive(text) as he speaks.
@@ -735,10 +736,71 @@ function drawBadges() {
   }).join('');
   if (fresh) RS.save();
 }
+/* ---------- a new address (move.js): his stars come along ----------
+   On the old address (GitHub Pages) a strip above today's story leads to the new one with his stars. On the new address
+   the strip brings them from the old one, which opens with #move and comes straight back; it stays until he has them or
+   says that he is new. An icon on the home screen keeps its own copy of everything, apart from Safari: there the link
+   that carries his stars is copied and pasted. */
+const ICON = navigator.standalone === true;
+const HOUSE = '<svg class="mv-pic" viewBox="0 0 72 72" aria-hidden="true"><rect x="15" y="33" width="42" height="30" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="3"/><path d="M8 37L36 11l28 26" fill="none" stroke="#1b1b1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 37L36 11l28 26" fill="none" stroke="#e8473a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path d="M30 63V50a6 6 0 0 1 12 0v13z" fill="#2350f5" stroke="#1b1b1b" stroke-width="3"/><svg x="27" y="25" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#f5b301"/></svg></svg>';
+let mvLink = '';                                               // made before the tap that copies it: a copy must happen in the tap itself
+const mvReady = () => MV.link().then(u => { mvLink = u; });
+function moveGo() { (MV.blank(P) ? Promise.resolve(MV.HOME) : MV.link()).then(u => { location.href = u; }); }
+/* the address changes each time, so that no older copy of the old page answers */
+function moveFetch() { if (ICON) moveBox(); else location.replace(MV.OLD + '?' + Date.now() + '#move'); }
+async function moveCopy() {
+  try { await navigator.clipboard.writeText(mvLink); RS.toast('Copied!'); return; } catch (e) { }
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">My link</h2><p class="ar" lang="ar" dir="rtl">اضغطوا مطوّلًا على الرابط، ثم «تحديد الكل»، ثم «نسخ».</p><textarea id="mvOut" readonly dir="ltr" rows="4">' + esc(mvLink) + '</textarea>',
+    m => { const t = $('#mvOut', m); t.onfocus = () => t.select(); });
+}
+function moveBox(why) {
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">Bring my stars</h2>' +
+    (why ? '<p>' + (why === 'none' ? 'I did not find your stars there.' : 'This link is not whole. Copy it again, please.') + '</p>' : '') +
+    '<div class="ar" lang="ar" dir="rtl">' + (why === 'none' ? '<p>لا توجد نجوم في الرابط القديم على هذا الجهاز. ربما كان يقرأ من جهاز آخر، أو من أيقونة، أو من داخل تطبيق Claude.</p>' : '') +
+    '<ol class="mv-ol"><li>افتحوا البرنامج في المكان الذي فيه نجومه.</li><li>من «دليل الوالدين» اضغطوا «نسخ رابط نجومه».</li><li>الصقوه هنا:</li></ol></div>' +
+    '<textarea id="mvPst" dir="ltr" rows="3" aria-label="My link" placeholder="https://…"></textarea><p class="mute" id="mvMsg"></p>' +
+    '<div class="row c"><button class="btn pri" id="mvPstGo">' + ico('star') + 'Bring my stars</button></div>',
+  m => { $('#mvPstGo', m).onclick = () => { const c = MV.code($('#mvPst', m).value); if (c) moveTake(c); else $('#mvMsg', m).textContent = 'Paste the link first.'; }; });
+}
+/* a link that carries stars was opened here; true when there was one */
+function moveIn() {
+  const c = MV.code(location.hash); if (!c) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  show('home'); moveTake(c); return true;
+}
+async function moveTake(c) {
+  if (c === 'none') { moveBox('none'); return; }
+  const x = await MV.open(c); if (!x) { moveBox('bad'); return; }
+  if (MV.blank(x.p)) { moveBox('none'); return; }
+  const here = MV.clean({ p: P }).p, first = MV.blank(here), p = first ? x.p : MV.join(here, x.p);
+  S.nomv = true; if (first) Object.assign(S, x.s); RS.saveS();
+  if (MV.same(here, p)) { closeModal(); R_.home(); RS.toast('Your stars are here already!'); return; }
+  try { localStorage.setItem('rs-p-old', JSON.stringify(P)); } catch (e) { }
+  swapP(p); soundUI(); arUI();
+  const n = (k, w) => k + ' ' + w + (k === 1 ? '' : 's'), L = [n(p.stars, 'star')], sec = Object.keys(p.sec).length;
+  if (sec) L.push(n(sec, 'secret')); if (p.certs.length) L.push(n(p.certs.length, 'certificate'));
+  $('#ceT').textContent = 'Your stars are here!'; $('#ceP').textContent = (L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : L[0]) + '.';
+  $('#ceN').hidden = true; $('#ceOk').textContent = 'Let\'s read!'; celeAfter = () => { if (canSpeak() && !S.mute) say(RS.ui.ready, 'sara'); };
+  $('#cele').hidden = false; $('#ceOk').focus();
+}
+function moveStrip() {
+  const box = $('#mvBox'), old = MV.at === 'old', none = MV.blank(P);
+  box.hidden = !(old || (MV.at === 'new' && !S.nomv)); if (box.hidden) { box.innerHTML = ''; return; }
+  const copy = old && ICON && !none;
+  box.innerHTML = '<div class="mv-in">' + HOUSE + '<div class="mv-t"><h2>' + (old ? 'We have a new home!' : 'Did you read with us before?') + '</h2><p>' + (old ? (none ? 'Come and read with us there.' : 'Your stars and stories come with you.') : 'Your stars and stories can come here.') + '</p></div>' +
+    '<div class="row"><button class="btn pri" id="mvYes">' + ico('star') + (copy ? 'Copy my link' : old ? (none ? 'Go to our new home' : 'Take my stars there') : 'Bring my stars') + '</button>' + (old ? '' : '<button class="btn mv-no" id="mvNo">I am new</button>') + '</div>' +
+    '<p class="ar" lang="ar">' + (copy ? 'للوالدين: للبرنامج رابط جديد. انسخوا رابط نجومه، ثم افتحوا Safari والصقوه في خانة العنوان.' : old ? 'للوالدين: للبرنامج رابط جديد' + (none ? '، وهذا الزر يفتحه.' : '. ضغطة واحدة على الزر تنقل إليه نجومه وقصصه وشهاداته.') : 'للوالدين: إذا كان يقرأ على هذا الجهاز من رابط GitHub القديم، فهذا الزر يحضر نجومه وقصصه وشهاداته.') + '</p></div>';
+  if (copy) mvReady();
+  $('#mvYes').onclick = copy ? moveCopy : old ? moveGo : moveFetch;
+  if (!old) $('#mvNo').onclick = () => { S.nomv = true; RS.saveS(); moveStrip(); };
+}
+
 let homeDay = '';
 R_.home = function () {
   goLeave();
   updateStars();
+  moveStrip();
   $('#stDays').textContent = RS.streak();
   const b = bestWpm(); $('#stBest').textContent = b || '–';
   homeSetup();
@@ -772,6 +834,8 @@ R_.home = function () {
 /* the parents' page: where he is, and the days he finished */
 R_.parents = function () {
   const g = goDay(), st = goStory(), el = $('#goLog'); if (!el) return;
+  const mg = $('#mvGo'); mg.hidden = !MV.at; mg.textContent = MV.at === 'old' ? 'الانتقال إلى الرابط الجديد' : 'إحضار نجومه من الرابط القديم'; mg.onclick = MV.at === 'old' ? moveGo : moveFetch;
+  mvReady(); $('#mvCopy').onclick = moveCopy; $('#mvPaste').onclick = () => moveBox();
   const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const fd = s => { const [y, m, d] = s.split('-').map(Number); try { return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return s; } };
   const stars = n => n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتان' : ar(n) + (n >= 3 && n <= 10 ? ' نجوم' : ' نجمة');
@@ -1723,11 +1787,15 @@ function onAI() { if (cur === 'my-text') $('#myPhotoL').hidden = !(AI.ok() && AI
 
 /* ---------- boot ---------- */
 function start() {
+  // the old address, opened by the new one: his stars go there at once
+  if (MV.at === 'old' && location.hash === '#move') {
+    RS.toast('Bringing your stars…'); (MV.blank(P) ? Promise.resolve(MV.HOME + '#take=none') : MV.link()).then(u => location.replace(u)); return;
+  }
   SP.on(ev => { if (ev === 'engine' || ev === 'sound') soundUI(); if (ev === 'voices' && cur === 'home') homeSetup(); if (ev === 'ai') onAI(); });
   SP.init($('#soundSlot'));
   AI.init(); EAR.init();
   updateStars(); soundUI(); arUI(); $('#cePic').innerHTML = ART.cheer;
-  show((location.hash || '').slice(1) || 'home');
+  if (!moveIn()) show((location.hash || '').slice(1) || 'home');
 }
 try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ v: cur })); } catch (e) { }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(d => { if (d && d.v && !location.hash) history.replaceState(null, '', '#' + d.v); start(); });

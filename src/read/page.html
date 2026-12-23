@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read with Sara &amp; Ryan</title>
 <meta name="claude:search" content="A daily English reading practice app for a child, with two friendly characters, Sara and Ryan, and recorded voices. Each day leads him through five short steps: a phonics secret, word cards, a story, sentences and a speed challenge. Six illustrated dialogue stories are each read on five days (listen, take turns, alone, beat the clock, show day), then earn a certificate on a journey map. Also a phonics lab, a microphone that marks each word he reads, a sentence builder, and a reader for his own school text.">
+<link rel="apple-touch-icon" sizes="180x180" href="read-with-sara-brian-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="read-with-sara-brian-icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sara &amp; Ryan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -221,7 +224,23 @@ body.ctl-on .view{padding-bottom:230px}
 .jme svg{width:44px;height:52px;display:block;animation:jbob 1.600s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
 @keyframes jbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
+<style>
+/* the program has a new address: a strip above today's story brings his stars along (app.js, "a new address") */
+.mv{background:var(--hl);color:#1b1b1b;padding:14px max(16px,4vw) 16px;border-bottom:4px solid #d9b400}
+.mv-in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
+.mv-pic{width:66px;height:66px;display:block}
+.mv h2{margin:0 0 2px;font-size:23px;line-height:1.15}.mv p{margin:0;font-size:17px}
+.mv .row,.mv p.ar{grid-column:1/-1}.mv p.ar{font-size:15px;line-height:1.55}
+.mv .btn.pri{background:#1a3cc2;color:#fff}.mv .btn.mv-no{background:rgba(27,27,27,.1);color:#1b1b1b}
+@media (max-width:520px){.mv .row .btn{flex:1 1 auto}}
+@media (min-width:760px){.mv-in{grid-template-columns:auto minmax(0,1fr) auto}.mv .row{grid-column:auto}}
+.mv-ol{margin:6px 0 10px;padding-inline-start:26px;list-style-type:arabic-indic}.mv-ol li{margin:4px 0}
+#mvPst,#mvOut{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--fb);padding:10px 12px;resize:vertical;word-break:break-all}
+#mvMsg:empty{display:none}
+.pg .card a.adr{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0;white-space:nowrap;word-break:normal}
+</style>
 <section class="view" id="v-home" aria-labelledby="hTitle">
+  <div class="mv" id="mvBox" hidden></div>
   <div class="hero" id="today">
     <div class="td-pic" id="tdPic"></div>
     <div class="td-in">
@@ -583,7 +602,7 @@ textarea{min-height:120px;line-height:1.5;resize:vertical}
           </ol>
           <p>لا ينتقل البرنامج إلى اليوم التالي من القصة إلا في يوم جديد، وبعد أن يُنهي خطوة القصة. إذا لم يُنهها يُعاد اليوم نفسه غدًا.</p>
           <p>إذا توقّف في وسط القصة، أو ضغط على كلمة ليسمعها، يضغط <bdi dir="ltr">Go on</bdi> فيكمل من السطر نفسه. وزر <bdi dir="ltr">Aa</bdi> فوق القصة لتكبير الخط، وألوان الأسرار، وتقطيع الكلمات.</p>
-          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي رابط GitHub تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
+          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي الرابط الآخر (كلودفلير) تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
           <p>بعد يوم العرض تظهر له <b>شهادة</b> باسم القصة، فيها نجوم العرض التي أعطيتموه، وأسرع قراءة له بالكلمات في الدقيقة. وفي الصفحة الرئيسية <b>خريطة الرحلة</b> (<bdi>My reading journey</bdi>): كل يوم حجر يتقدّم إليه، وكل قصة محطة يصلها في يومها الخامس. إذا ضغط على محطة أنهاها تُفتح شهادتها من جديد.</p>
         </div>
         <div class="card"><h3>سجل التمرين</h3><div id="goLog"></div></div>
@@ -596,7 +615,14 @@ textarea{min-height:120px;line-height:1.5;resize:vertical}
         </div>
         <div class="card"><h3>الميكروفون: يقرأ ويصحّح له</h3>
           <p>اضغط زر الميكروفون الأخضر <bdi dir="ltr">Read to me</bdi> ثم يقرأ السطر بصوته. البرنامج يكتب ما سمعه، ويلوّن كل كلمة: خط أخضر للصحيحة، وأحمر للخطأ أو الناقصة، ثم تنطق سارا الكلمات الخطأ. يوجد في القصص (<bdi>Echo</bdi> و<bdi>Turns</bdi> و<bdi>You read</bdi>)، وفي كلمات الأسرار وجملها، وعند الضغط على أي كلمة (<bdi dir="ltr">Say it</bdi>)، وفي بطاقات الكلمات.</p>
-          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a dir="ltr" href="https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html" target="_blank" rel="noopener" style="word-break:break-all">kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html</a></p>
+          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a class="adr" dir="ltr" href="https://read.almuhimma.workers.dev/" target="_blank" rel="noopener">read.almuhimma.workers.dev</a></p>
+        </div>
+        <div class="card"><h3>رابط البرنامج، ونقل نجومه</h3>
+          <p>الرابط الأساسي هو <a class="adr" dir="ltr" href="https://read.almuhimma.workers.dev/" target="_blank" rel="noopener">read.almuhimma.workers.dev</a>، ورابط GitHub القديم يبقى احتياطًا.</p>
+          <p>كل جهاز وكل رابط يحفظ نجومه وحده. لتنقلوها إلى جهاز آخر: اضغطوا «نسخ رابط نجومه» في المكان الذي فيه نجومه، ثم افتحوا الرابط المنسوخ في الجهاز الآخر. وإذا كان عنده نجوم هناك أيضًا يجمعها البرنامج معًا، فلا يضيع شيء.</p>
+          <div class="row"><button class="btn pri" id="mvGo" hidden></button><button class="btn" id="mvCopy">نسخ رابط نجومه</button><button class="btn" id="mvPaste">لصق رابط نجومه</button></div>
+          <p style="margin-top:12px">احفظوا الرابط المنسوخ في الملاحظات من وقت إلى آخر: إذا مرّ أسبوع بلا قراءة فقد يحذف Safari نجومه، وهذا الرابط يعيدها كما كانت يوم نسخه.</p>
+          <p>لوضع أيقونته على شاشة الآيباد: من زر المشاركة في Safari اختاروا «إضافة إلى الشاشة الرئيسية»، وإذا ظهر خيار «فتح كتطبيق ويب» (<bdi dir="ltr">Open as Web App</bdi>) فأطفئوه، حتى يفتح في Safari نفسه: فيعمل الميكروفون، وتبقى نجومه معه.</p>
         </div>
         <div class="card"><h3>كتابه المدرسي</h3>
           <p>افتح <b dir="ltr">My text</b> والصق السطور (أو صوّر الصفحة إن ظهر زر الصورة). ابدأ بكلمات الإحماء، ثم القراءة. في المؤقّت، اضغط على الكلمات التي أخطأ فيها لتظهر نسبة الدقة: ٩٥٪ فأكثر تعني أن النص مناسب له.</p>
@@ -789,6 +815,7 @@ body.go-on #rdHead,body.go-on #storyIn .nextrow,body.go-on [data-dback],body.go-
 <script src="js/lex.js"></script>
 <script src="js/art.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/move.js"></script>
 <script src="js/mic.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -289,7 +289,7 @@ def build_read():
         assert '</script' not in js.lower(), m.group(1)
         return '<script>\n/* '+m.group(1)+' */\n'+js+'\n</script>'
     html,n=re.subn(r'<script src="(js/[a-z]+\.js)"></script>',inline,html)
-    assert n==9,n
+    assert n==10,n
     open(os.path.join(O,'read-with-sara-brian.html'),'w',encoding='utf-8').write(html)
     print('built read-with-sara-brian.html',len(html))
     # the list for its Cloudflare copy, https://read.almuhimma.workers.dev (src/read/wrangler.jsonc); node tools/read-cloud.js asks the copy to look at once and checks what it shows

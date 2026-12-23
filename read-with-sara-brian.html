@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read with Sara &amp; Ryan</title>
 <meta name="claude:search" content="A daily English reading practice app for a child, with two friendly characters, Sara and Ryan, and recorded voices. Each day leads him through five short steps: a phonics secret, word cards, a story, sentences and a speed challenge. Six illustrated dialogue stories are each read on five days (listen, take turns, alone, beat the clock, show day), then earn a certificate on a journey map. Also a phonics lab, a microphone that marks each word he reads, a sentence builder, and a reader for his own school text.">
+<link rel="apple-touch-icon" sizes="180x180" href="read-with-sara-brian-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="read-with-sara-brian-icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sara &amp; Ryan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -221,7 +224,23 @@ body.ctl-on .view{padding-bottom:230px}
 .jme svg{width:44px;height:52px;display:block;animation:jbob 1.600s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
 @keyframes jbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
+<style>
+/* the program has a new address: a strip above today's story brings his stars along (app.js, "a new address") */
+.mv{background:var(--hl);color:#1b1b1b;padding:14px max(16px,4vw) 16px;border-bottom:4px solid #d9b400}
+.mv-in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
+.mv-pic{width:66px;height:66px;display:block}
+.mv h2{margin:0 0 2px;font-size:23px;line-height:1.15}.mv p{margin:0;font-size:17px}
+.mv .row,.mv p.ar{grid-column:1/-1}.mv p.ar{font-size:15px;line-height:1.55}
+.mv .btn.pri{background:#1a3cc2;color:#fff}.mv .btn.mv-no{background:rgba(27,27,27,.1);color:#1b1b1b}
+@media (max-width:520px){.mv .row .btn{flex:1 1 auto}}
+@media (min-width:760px){.mv-in{grid-template-columns:auto minmax(0,1fr) auto}.mv .row{grid-column:auto}}
+.mv-ol{margin:6px 0 10px;padding-inline-start:26px;list-style-type:arabic-indic}.mv-ol li{margin:4px 0}
+#mvPst,#mvOut{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--fb);padding:10px 12px;resize:vertical;word-break:break-all}
+#mvMsg:empty{display:none}
+.pg .card a.adr{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0;white-space:nowrap;word-break:normal}
+</style>
 <section class="view" id="v-home" aria-labelledby="hTitle">
+  <div class="mv" id="mvBox" hidden></div>
   <div class="hero" id="today">
     <div class="td-pic" id="tdPic"></div>
     <div class="td-in">
@@ -583,7 +602,7 @@ textarea{min-height:120px;line-height:1.5;resize:vertical}
           </ol>
           <p>لا ينتقل البرنامج إلى اليوم التالي من القصة إلا في يوم جديد، وبعد أن يُنهي خطوة القصة. إذا لم يُنهها يُعاد اليوم نفسه غدًا.</p>
           <p>إذا توقّف في وسط القصة، أو ضغط على كلمة ليسمعها، يضغط <bdi dir="ltr">Go on</bdi> فيكمل من السطر نفسه. وزر <bdi dir="ltr">Aa</bdi> فوق القصة لتكبير الخط، وألوان الأسرار، وتقطيع الكلمات.</p>
-          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي رابط GitHub تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
+          <p>بعد القصص الست: في رابط اللعب داخل Claude يختار موضوعًا يحبه، ويكتب له Claude قصة جديدة تمشي على الأيام الخمسة نفسها. وفي الرابط الآخر (كلودفلير) تعود القصص الست من جديد، وسيقرؤها أسرع.</p>
           <p>بعد يوم العرض تظهر له <b>شهادة</b> باسم القصة، فيها نجوم العرض التي أعطيتموه، وأسرع قراءة له بالكلمات في الدقيقة. وفي الصفحة الرئيسية <b>خريطة الرحلة</b> (<bdi>My reading journey</bdi>): كل يوم حجر يتقدّم إليه، وكل قصة محطة يصلها في يومها الخامس. إذا ضغط على محطة أنهاها تُفتح شهادتها من جديد.</p>
         </div>
         <div class="card"><h3>سجل التمرين</h3><div id="goLog"></div></div>
@@ -596,7 +615,14 @@ textarea{min-height:120px;line-height:1.5;resize:vertical}
         </div>
         <div class="card"><h3>الميكروفون: يقرأ ويصحّح له</h3>
           <p>اضغط زر الميكروفون الأخضر <bdi dir="ltr">Read to me</bdi> ثم يقرأ السطر بصوته. البرنامج يكتب ما سمعه، ويلوّن كل كلمة: خط أخضر للصحيحة، وأحمر للخطأ أو الناقصة، ثم تنطق سارا الكلمات الخطأ. يوجد في القصص (<bdi>Echo</bdi> و<bdi>Turns</bdi> و<bdi>You read</bdi>)، وفي كلمات الأسرار وجملها، وعند الضغط على أي كلمة (<bdi dir="ltr">Say it</bdi>)، وفي بطاقات الكلمات.</p>
-          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a dir="ltr" href="https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html" target="_blank" rel="noopener" style="word-break:break-all">kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html</a></p>
+          <p>داخل تطبيق Claude على الآيفون لا يعمل الميكروفون. افتحوا البرنامج في Safari من هذا الرابط: <a class="adr" dir="ltr" href="https://read.almuhimma.workers.dev/" target="_blank" rel="noopener">read.almuhimma.workers.dev</a></p>
+        </div>
+        <div class="card"><h3>رابط البرنامج، ونقل نجومه</h3>
+          <p>الرابط الأساسي هو <a class="adr" dir="ltr" href="https://read.almuhimma.workers.dev/" target="_blank" rel="noopener">read.almuhimma.workers.dev</a>، ورابط GitHub القديم يبقى احتياطًا.</p>
+          <p>كل جهاز وكل رابط يحفظ نجومه وحده. لتنقلوها إلى جهاز آخر: اضغطوا «نسخ رابط نجومه» في المكان الذي فيه نجومه، ثم افتحوا الرابط المنسوخ في الجهاز الآخر. وإذا كان عنده نجوم هناك أيضًا يجمعها البرنامج معًا، فلا يضيع شيء.</p>
+          <div class="row"><button class="btn pri" id="mvGo" hidden></button><button class="btn" id="mvCopy">نسخ رابط نجومه</button><button class="btn" id="mvPaste">لصق رابط نجومه</button></div>
+          <p style="margin-top:12px">احفظوا الرابط المنسوخ في الملاحظات من وقت إلى آخر: إذا مرّ أسبوع بلا قراءة فقد يحذف Safari نجومه، وهذا الرابط يعيدها كما كانت يوم نسخه.</p>
+          <p>لوضع أيقونته على شاشة الآيباد: من زر المشاركة في Safari اختاروا «إضافة إلى الشاشة الرئيسية»، وإذا ظهر خيار «فتح كتطبيق ويب» (<bdi dir="ltr">Open as Web App</bdi>) فأطفئوه، حتى يفتح في Safari نفسه: فيعمل الميكروفون، وتبقى نجومه معه.</p>
         </div>
         <div class="card"><h3>كتابه المدرسي</h3>
           <p>افتح <b dir="ltr">My text</b> والصق السطور (أو صوّر الصفحة إن ظهر زر الصورة). ابدأ بكلمات الإحماء، ثم القراءة. في المؤقّت، اضغط على الكلمات التي أخطأ فيها لتظهر نسبة الدقة: ٩٥٪ فأكثر تعني أن النص مناسب له.</p>
@@ -2420,7 +2446,8 @@ RS.tx = {
 /* ---------------- saved data ---------------- */
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
+  raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 };
 const P0 = { v: 1, stars: 0, days: [], sec: {}, st: {}, bld: {}, tips: {}, drills: {}, words: {}, my: { text: '', runs: [] }, texts: [], go: null, gen: [], dict: {}, seen: {}, certs: [], bg: {} };
 RS.P = Object.assign({}, P0, LS.get('rs-p', {}));
@@ -2432,8 +2459,14 @@ const S0 = { engine: 'auto', cv: { sara: 'airy', ryan: 'rounded' }, wv: { sara: 
 RS.S = Object.assign({}, S0, LS.get('rs-s', {}));
 // the boy was called Brian until 18 Dec 2026, when she chose Azure's Ryan voice: carry his saved voice picks over
 for (const k of ['cv', 'wv']) { const o = RS.S[k] = Object.assign({}, S0[k], RS.S[k] || {}); if (o['bri' + 'an'] != null) { if (!o.ryan || o.ryan === S0[k].ryan) o.ryan = o['bri' + 'an']; delete o['bri' + 'an']; } }
-RS.save = () => LS.set('rs-p', RS.P);
-RS.saveS = () => LS.set('rs-s', RS.S);
+/* The page may be open in two tabs. One that comes back to the screen first looks whether the other has saved since: then it
+   starts again from what is saved, and never writes its older copy over it (his stars may just have arrived there).
+   Nothing saved at all means that the browser threw it away: then this copy is the only one, and it stays. */
+let mine = LS.raw('rs-p'), old = false;
+RS.save = () => { if (old) return; LS.set('rs-p', RS.P); mine = LS.raw('rs-p'); };
+RS.saveS = () => { if (!old) LS.set('rs-s', RS.S); };
+const back = () => { const now = LS.raw('rs-p'); if (old || document.visibilityState === 'hidden' || now === mine || now === null) return; old = true; location.reload(); };
+document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back);
 RS.markDay = () => { const t = U.today(); if (RS.P.days[RS.P.days.length - 1] !== t) { RS.P.days.push(t); if (RS.P.days.length > 400) RS.P.days.shift(); } };
 RS.streak = () => {
   const d = RS.P.days; if (!d.length) return 0;
@@ -3165,11 +3198,143 @@ AI.msg = e => ({ not_granted: 'Ask Claude is not allowed for this page.', rate_l
 
 </script>
 <script>
+/* js/move.js */
+/* A new address. Every web address keeps its own copy of his progress, so when the program got a new one (Cloudflare,
+   23 Dec 2026: «انقله الى كلودفلير») his stars could not follow by themselves. A link carries them: his progress, made
+   small, stands behind the # of the address (#take=…), the part a browser keeps to itself and sends to no server.
+   The page that opens such a link joins what it holds with what he has there, so nothing earned in either place is lost.
+   Anyone can write a link, so only what a progress may hold is taken from it: a new thing saved in RS.P or RS.S must be
+   added to clean() and join() too, or it stays behind (tools/read-move-check.js says so).
+   The strip on the home screen, the parents' card and the messages are in app.js, under "a new address". */
+window.RS = window.RS || {};
+(function () {
+'use strict';
+const HOME = 'https://read.almuhimma.workers.dev/', OLD = 'https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html';
+const keys = Object.keys;
+
+/* ---------------- only what a progress may hold ---------------- */
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const int = (x, hi, lo) => Math.min(hi, Math.max(lo || 0, typeof x === 'number' && isFinite(x) ? Math.round(x) : 0));
+const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
+const like = re => x => typeof x === 'string' && re.test(x);
+const isDay = like(/^20\d\d-[01]\d-[0-3]\d$/), isId = like(/^[a-z0-9][\w-]{0,39}$/i), isWord = like(/^[a-z][a-z' -]{0,39}$/i), isName = like(/^[a-z0-9][\w ]{0,29}$/i), isColor = like(/^#[0-9a-f]{6}$/i);
+/* the last n good ones of a list; the good ones among {name: value} */
+const list = (x, n, f) => (Array.isArray(x) ? x : []).map(f).filter(v => v != null).slice(-n);
+const dict = (x, ok, f) => { const o = {}; if (isObj(x)) keys(x).slice(0, 5000).forEach(k => { const v = ok(k) ? f(x[k]) : null; if (v != null) o[k] = v; }); return o; };
+const one = v => v ? 1 : null;
+
+const run = r => isObj(r) && isDay(r.d) ? { d: r.d, s: int(r.s, 99999), w: int(r.w, 999), c: int(r.c, 999), a: int(r.a, 100), e: int(r.e, 999) } : null;
+const reading = x => {                                             // what is kept for one story, or for one of his own texts
+  if (!isObj(x)) return null;
+  const o = { runs: list(x.runs, 30, run) };
+  ['listen', 'echo', 'turns', 'solo'].forEach(k => { if (x[k]) o[k] = 1; });
+  if (x.q != null) o.q = int(x.q, 9);
+  if (x.pb) o.pb = int(x.pb, 999);
+  return o;
+};
+const word = x => { if (!isObj(x)) return null; const o = { box: int(x.box, 3), seen: int(x.seen, 99999) }; if (x.add != null) o.add = x.add ? 1 : 0; return o; };
+const meaning = x => { if (!isObj(x) || !str(x.w, 30)) return null; const o = { w: str(x.w, 30), d: str(x.d, 160), x: str(x.x, 160), p: str(x.p, 8) }; if (x.ar != null) o.ar = str(x.ar, 40); return o; };
+const question = q => isObj(q) && str(q.q, 160) && str(q.a, 120) ? { q: str(q.q, 160), a: str(q.a, 120), o: list(q.o, 3, x => str(x, 120) || null) } : null;
+const newStory = s => {                                            // a story Claude wrote for him
+  if (!isObj(s) || !isId(s.id) || s.id[0] !== 'g') return null;
+  const lines = list(s.lines, 20, l => Array.isArray(l) && (l[0] === 'sara' || l[0] === 'ryan') && str(l[1], 300) ? [l[0], str(l[1], 300)] : null);
+  if (lines.length < 4) return null;
+  return { id: s.id, t: str(s.t, 60), lv: int(s.lv, 4, 1), c: isColor(s.c) ? s.c : '#6b4fd8', blurb: str(s.blurb, 200), lines, words: list(s.words, 10, meaning), qs: list(s.qs, 4, question), build: [], gen: 1 };
+};
+const cert = c => isObj(c) && isId(c.sid) && isDay(c.d) ? { id: c.sid + '@' + c.d, sid: c.sid, t: str(c.t, 60), lv: int(c.lv, 4, 1), col: isColor(c.col) ? c.col : '#6b4fd8', d: c.d, show: int(c.show, 3), wpm: int(c.wpm, 999) } : null;
+const plan = g => {                                                // P.go, the daily practice (app.js says what each part is)
+  if (!isObj(g)) return null;
+  const o = { sid: isId(g.sid) ? g.sid : '', sd: int(g.sd, 5, 1), d: isDay(g.d) ? g.d : '', done: {}, n: int(g.n, 9999) };
+  if (isObj(g.done)) ['secret', 'words', 'story', 'sent', 'speed'].forEach(k => { if (g.done[k]) o.done[k] = g.done[k] === 's' ? 's' : 1; });
+  o.hist = list(g.hist, 120, h => isObj(h) && isDay(h.d) ? { d: h.d, s: isId(h.s) ? h.s : '', sd: int(h.sd, 5, 1), k: int(h.k, 5), st: int(h.st, 999) } : null);
+  ['sec', 'tip', 'drill'].forEach(k => { if (isId(g[k])) o[k] = g[k]; });
+  if (g.secRv != null) o.secRv = !!g.secRv;
+  if (g.words) o.words = list(g.words, 8, w => isWord(w) ? w : null);
+  if (g.bt) o.bt = list(g.bt, 9, x => isId(x) ? x : null);
+  if (isDay(g.fin)) o.fin = g.fin;
+  ['s0', 'tries', 'show', 'rv', 'ri', 'past', 'lv', 'jm'].forEach(k => { if (g[k] != null) o[k] = int(g[k], 99999); });
+  if (g.tk !== undefined) o.tk = isObj(g.tk) && isId(g.tk.sid) ? { sid: g.tk.sid, sd: int(g.tk.sd, 5, 1), done: list(g.tk.done, 3, x => x ? 1 : 0) } : null;
+  return o;
+};
+/* {v: 1, p: a progress, s: settings} from anywhere → the same with only good parts, or null */
+function clean(x) {
+  if (!isObj(x) || !isObj(x.p)) return null;
+  const p = x.p, o = RS.fresh(), my = isObj(p.my) ? p.my : {}, s = isObj(x.s) ? x.s : {}, set = {};
+  o.stars = int(p.stars, 999999);
+  o.days = [...new Set(list(p.days, 400, d => isDay(d) ? d : null))].sort();
+  o.sec = dict(p.sec, isId, one); o.bld = dict(p.bld, isId, one); o.tips = dict(p.tips, isId, one); o.bg = dict(p.bg, isName, one);
+  o.st = dict(p.st, isId, reading);
+  o.drills = dict(p.drills, isId, d => { if (!isObj(d)) return null; const r = { n: int(d.n, 99999) }; if (d.best) r.best = int(d.best, 9999); return r; });
+  o.words = dict(p.words, isWord, word);
+  o.seen = dict(p.seen, isId, w => dict(w, isWord, one));
+  o.dict = dict(p.dict, isWord, meaning);
+  o.my = { text: str(my.text, 6000), runs: list(my.runs, 30, run) }; if (isObj(my.by)) o.my.by = dict(my.by, isId, reading);
+  o.texts = list(p.texts, 6, t => isObj(t) && str(t.x, 6000) ? { t: str(t.t, 40), x: str(t.x, 6000) } : null);
+  o.gen = list(p.gen, 20, newStory); o.certs = list(p.certs, 400, cert); o.go = plan(p.go);
+  ['ar', 'colors', 'chunks', 'phr', 'mute'].forEach(k => { if (typeof s[k] === 'boolean') set[k] = s[k]; });
+  if (s.size != null) set.size = int(s.size, 4, 1);
+  ['rate', 'r0'].forEach(k => { if (s[k] >= 0.7 && s[k] <= 1.2) set[k] = +s[k]; });
+  return { p: o, s: set };
+}
+
+/* ---------------- two progresses become one ---------------- */
+const blank = p => !p.stars && !p.days.length && !keys(p.st).length && !keys(p.words).length && !p.certs.length && !p.gen.length && !p.texts.length && !(p.go && p.go.n);
+const once = (L, id) => { const seen = new Set(); return L.filter(x => { const k = id(x); return seen.has(k) ? false : seen.add(k); }); };
+const byDay = (a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+const each = (a, b, f) => { const o = Object.assign({}, b, a); keys(a).forEach(k => { if (b[k]) o[k] = f(a[k], b[k]); }); return o; };
+const joinRuns = (a, b) => once((a.runs || []).concat(b.runs || []), JSON.stringify).sort(byDay).slice(-30);
+const joinReading = (a, b) => { const o = Object.assign({}, b, a, { runs: joinRuns(a, b) }); ['q', 'pb'].forEach(k => { if (a[k] != null && b[k] != null) o[k] = Math.max(a[k], b[k]); }); return o; };
+/* Both are clean. A day that is in both means that one began as a copy of the other, so its stars are not counted twice. */
+function join(a, b) {
+  const far = p => (p.go ? p.go.n : 0) * 1e6 + p.stars;
+  if (far(b) > far(a)) [a, b] = [b, a];                            // the plan that goes on is the one with more finished days
+  const o = RS.fresh();
+  o.stars = a.days.some(d => b.days.includes(d)) ? Math.max(a.stars, b.stars) : a.stars + b.stars;
+  o.days = [...new Set(a.days.concat(b.days))].sort().slice(-400);
+  ['sec', 'bld', 'tips', 'bg', 'dict'].forEach(k => { o[k] = Object.assign({}, b[k], a[k]); });
+  o.st = each(a.st, b.st, joinReading);
+  o.drills = each(a.drills, b.drills, (x, y) => { const r = { n: Math.max(x.n, y.n) }, t = [x.best, y.best].filter(Boolean); if (t.length) r.best = Math.min(...t); return r; });
+  o.words = each(a.words, b.words, (x, y) => { const r = { box: Math.max(x.box, y.box), seen: Math.max(x.seen, y.seen) }; if (x.add != null || y.add != null) r.add = x.add || y.add ? 1 : 0; return r; });
+  o.seen = each(a.seen, b.seen, (x, y) => Object.assign({}, y, x));
+  o.my = { text: a.my.text || b.my.text, runs: joinRuns(a.my, b.my) }; if (a.my.by || b.my.by) o.my.by = each(a.my.by || {}, b.my.by || {}, joinReading);
+  o.texts = once(a.texts.concat(b.texts), t => t.x).slice(0, 6);
+  o.gen = once(a.gen.concat(b.gen), s => s.id).slice(0, 20);
+  o.certs = once(a.certs.concat(b.certs), c => c.id).sort(byDay);
+  o.go = a.go || b.go;
+  if (a.go && b.go) { const h = once(a.go.hist.concat(b.go.hist), x => x.d).sort(byDay); o.go = Object.assign({}, a.go, { hist: h.slice(-120), n: Math.max(a.go.n, b.go.n, h.length) }); }
+  return o;
+}
+
+const flat = x => JSON.stringify(x, (k, v) => isObj(v) ? keys(v).sort().reduce((o, i) => { o[i] = v[i]; return o; }, {}) : v);
+const same = (a, b) => flat(a) === flat(b);
+
+/* ---------------- the link ---------------- */
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const un64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const through = async (u, t) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(t)).arrayBuffer());
+/* z… is packed small, p… is plain (a browser from before 2023 cannot pack) */
+async function link() {
+  const u = new TextEncoder().encode(JSON.stringify({ v: 1, p: RS.P, s: RS.S }));
+  let c; try { c = 'z' + b64(await through(u, new CompressionStream('deflate-raw'))); } catch (e) { c = 'p' + b64(u); }
+  return HOME + '#take=' + c;
+}
+/* the code in a link, in the page's own # or in what a parent pasted ('' when there is none) */
+const code = t => { const m = /(?:^|[#&?\s]|%23)take=([\w-]+)/.exec(t) || /^\s*([zp][\w-]{40,})\s*$/.exec(t); return m ? m[1] : ''; };
+/* what a code holds: {p, s}, or null when it is not whole */
+async function open(c) {
+  if (!/^[zp][\w-]{8,400000}$/.test(c)) return null;
+  try { const u = un64(c.slice(1)); return clean(JSON.parse(new TextDecoder().decode(c[0] === 'z' ? await through(u, new DecompressionStream('deflate-raw')) : u))); } catch (e) { return null; }
+}
+RS.move = { HOME, OLD, at: location.origin + '/' === HOME ? 'new' : OLD.startsWith(location.origin + '/') ? 'old' : '', clean, blank, join, same, link, code, open };
+})();
+
+</script>
+<script>
 /* js/mic.js */
 /* The microphone: he reads aloud, the page writes what it heard and marks every word right or wrong.
    On the play link the platform's dictation is used where it is offered (Chrome on a computer, the desktop app);
-   elsewhere the browser's own speech recognition (Safari on iPhone and iPad, Chrome), which is why the GitHub link
-   is the one to use on an iPhone. Only the words are kept for the moment, never the sound.
+   elsewhere the browser's own speech recognition (Safari on iPhone and iPad, Chrome), which is why the page's own
+   address (RS.move.HOME) is the one to use on an iPhone. Only the words are kept for the moment, never the sound.
    A word counts as right when the recognizer wrote the same word, a word that sounds the same (to, too, two), or,
    for a long word, the word with one letter off. */
 window.RS = window.RS || {};
@@ -3177,7 +3342,6 @@ window.RS = window.RS || {};
 'use strict';
 const U = RS.u;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-RS.GH = 'https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html';
 
 const EAR = RS.ear = {
   dict: null, asked: false, blocked: false, cur: null, fake: null, why: '', on: false, gone: false,
@@ -3226,7 +3390,7 @@ const EAR = RS.ear = {
     return new Promise(res => {
       let r; try { r = new SR(); } catch (e) { this.blocked = true; return res(done({ err: 'unavailable' })); }
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = !o.word;
-      const fin = [], alts = []; let live = '', ended = false, idle = 0;
+      const fin = [], alts = []; let live = '', ended = false, idle = 0, late = 0;
       /* Chrome on Android sends each longer guess as a new piece (I / I am / I am here): only the longest is kept */
       const pieces = () => {
         const t = [], a = [];
@@ -3237,10 +3401,16 @@ const EAR = RS.ear = {
         });
         return { t: t.join(' '), a: a.filter(Boolean) };
       };
-      const stop = () => { try { r.stop(); } catch (e) { } };
+      const fine = () => {
+        const p = pieces(), tail = live.trim(), t = (tail && p.t && tail.toLowerCase().startsWith(p.t.toLowerCase()) ? tail : p.t + ' ' + tail).replace(/\s+/g, ' ').trim();
+        end(t ? { text: t, alts: p.a } : { err: 'no_speech' });
+      };
+      // some iPads never say that listening has ended (WebKit bug 321436): after a stop the page waits two and a half
+      // seconds for that, then goes on with the words it has (and waits for nothing when he has left the screen)
+      const stop = () => { if (ended) return; try { r.stop(); } catch (e) { } clearTimeout(late); late = setTimeout(fine, this.gone ? 0 : 2500); };
       // iPhone: the page asks for media playback (UNMUTE); while he reads it asks for recording instead
       const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { } };
-      const end = x => { if (ended) return; ended = true; clearTimeout(idle); clearTimeout(cap); clearTimeout(quiet); this.cur = null; try { r.abort(); } catch (e) { } RS.vo.hold(false); session('playback'); RS.unmute.go(); res(done(x)); };
+      const end = x => { if (ended) return; ended = true; [idle, cap, quiet, late].forEach(clearTimeout); this.cur = null; try { r.abort(); } catch (e) { } RS.vo.hold(false); session('playback'); RS.unmute.go(); res(done(x)); };
       const settle = () => { clearTimeout(idle); idle = setTimeout(stop, idleMs); };
       r.onresult = e => {
         live = '';
@@ -3253,10 +3423,7 @@ const EAR = RS.ear = {
         onLive(tail.toLowerCase().startsWith(done0.toLowerCase()) ? tail : (done0 + ' ' + tail).trim()); settle();
       };
       r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) { this.blocked = true; this.why = 'browser-' + e.error; end({ err: 'not_granted' }); } };
-      r.onend = () => {
-        const p = pieces(), tail = live.trim(), t = (tail && p.t && tail.toLowerCase().startsWith(p.t.toLowerCase()) ? tail : p.t + ' ' + tail).replace(/\s+/g, ' ').trim();
-        end(t ? { text: t, alts: p.a } : { err: 'no_speech' });
-      };
+      r.onend = fine;
       const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!fin.length && !live) stop(); }, quietMs);
       this.cur = stop;
       RS.vo.hold(true); session('play-and-record');
@@ -3369,11 +3536,13 @@ RS.check = (target, heard, alts) => {
   if (!best) best = { byTok: toks.map(() => ({ st: 'miss' })), right: 0, heard: '' };
   return { words: toks.map((t, k) => ({ w: t.w, st: best.byTok[k].st, h: best.byTok[k].h || '' })), right: best.right, total: toks.length, heard: best.heard || heard || '' };
 };
-/* the GitHub page, for a phone where the microphone cannot be used inside the Claude app */
+/* what to do where the microphone does not work; link: the page's own address is shown too, for the Claude app on a phone
+   and for an icon on the home screen, where Safari often gives no microphone */
 RS.micHelp = () => {
-  const link = EAR.inLink();
-  const en = link ? 'The microphone works when this page is open in Safari or Chrome.' : EAR.blocked ? 'This page may not use the microphone yet.' : 'This browser cannot write what you say.';
-  const ar = link ? 'الميكروفون لا يعمل داخل تطبيق Claude على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari (آيفون وآيباد) أو Chrome، وسيكتب ما يقرؤه ويصحّحه:'
+  const icon = navigator.standalone === true, link = EAR.inLink() || icon;
+  const en = link ? 'The microphone works when this page is open in Safari' + (icon ? ' itself.' : ' or Chrome.') : EAR.blocked ? 'This page may not use the microphone yet.' : 'This browser cannot write what you say.';
+  const ar = icon ? 'من أيقونة الشاشة الرئيسية قد لا يعمل الميكروفون. افتحوا Safari نفسه واكتبوا فيه هذا العنوان:'
+    : link ? 'الميكروفون لا يعمل داخل تطبيق Claude على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari (آيفون وآيباد) أو Chrome، وسيكتب ما يقرؤه ويصحّحه:'
     : EAR.blocked ? 'لم يُسمح للصفحة باستعمال الميكروفون. اسمحوا به من إعدادات المتصفح، وفي الآيفون فعّلوا «الإملاء» (الإعدادات ← عام ← لوحة المفاتيح)، ثم افتحوا الصفحة من جديد.'
       : 'هذا المتصفح لا يكتب الكلام. افتحوا هذه الصفحة في Safari (آيفون وآيباد) أو Chrome.';
   return { en, ar, link };
@@ -3386,7 +3555,7 @@ RS.micHelp = () => {
 /* Read with Sara & Ryan — screens and interaction. */
 (function () {
 'use strict';
-const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai, VO = RS.vo, EAR = RS.ear;
+const U = RS.u, P = RS.P, S = RS.S, SP = RS.sp, PH = RS.ph, AI = RS.ai, VO = RS.vo, EAR = RS.ear, MV = RS.move;
 const esc = U.esc;
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -3447,7 +3616,7 @@ function show(v) {
   if (after) { const f = after; after = null; f(); }
 }
 function goTo(v, fn) { if (cur === v) { if (fn) fn(); return; } after = fn || null; location.hash = '#' + v; }
-window.addEventListener('hashchange', () => show((location.hash || '').slice(1)));
+window.addEventListener('hashchange', () => { if (!moveIn()) show((location.hash || '').slice(1)); });
 $$('.tabs a').forEach(a => a.addEventListener('click', e => {
   if (a.dataset.tab !== cur) return;
   e.preventDefault(); stopAll();
@@ -3534,17 +3703,17 @@ function openSettings() {
 $('#setBtn').addEventListener('click', openSettings);
 /* the Arabic hints setting: the notes of the secrets and the word card on the screen follow it at once */
 function arUI() { document.body.classList.toggle('ar-on', !!S.ar); if (WQ && cur === 'read' && !$('#rdWords').hidden) drawCard(); }
-/* start again from zero: whatever is open closes first, or it would write into the old progress */
-function resetAll() {
+/* another progress takes the place of this one: whatever is open closes first, or it would write into the old one */
+function swapP(p) {
   goLeave(); closeModal(); certClose(false); celeClose(false); if (!$('#sheet').hidden) closeSheet();
   stopAll(); closeStory(true); openSec = null; secMic = false; WQ = null; rdTab = 'stories';
   bFilter = 'all'; bIdx = 0; bCur = null; bPlaced = [];
   $('#secHead').hidden = false; $('#secList').hidden = false; $('#secDetail').hidden = true;
   $('#myIn').value = ''; $('#myOutIn').innerHTML = ''; $('#myOut').hidden = true; $('#myMsg').textContent = ''; $('#myRecent').innerHTML = '';
-  const zero = RS.fresh(); Object.keys(P).forEach(k => { P[k] = zero[k]; }); Object.assign(P, zero); RS.save(); updateStars();
+  Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, p); RS.save(); updateStars();
   if (cur === 'home') { R_.home(); window.scrollTo(0, 0); } else goTo('home');
-  RS.toast('Progress deleted.');
 }
+function resetAll() { S.nomv = true; RS.saveS(); swapP(RS.fresh()); RS.toast('Progress deleted.'); }
 
 /* ---------- word sheet ---------- */
 function wordInfo(lw) {
@@ -3659,7 +3828,8 @@ function micHelp() {
   const h = RS.micHelp();
   openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">The microphone</h2><p>' + esc(h.en) + '</p>' +
     '<p class="ar" lang="ar" dir="rtl" style="font-size:17px">' + esc(h.ar) + '</p>' +
-    (h.link ? '<p class="helpbox" dir="ltr"><a href="' + RS.GH + '" target="_blank" rel="noopener">' + esc(RS.GH) + '</a></p>' : '') +
+    (h.link ? '<p class="helpbox" dir="ltr"><a href="' + MV.HOME + '" target="_blank" rel="noopener">' + esc(MV.HOME) + '</a></p>' : '') +
+    (h.link && !MV.blank(P) ? '<p class="ar" lang="ar" dir="rtl" style="font-size:16px">ولتنتقل نجومه معه: دليل الوالدين، ثم «نسخ رابط نجومه».</p>' : '') +
     '<div class="row c"><button class="btn pri" data-mx>OK</button></div>');
 }
 /* Listen once, then check what he said against target. o.word: a single word; o.onLive(text) as he speaks.
@@ -4120,10 +4290,71 @@ function drawBadges() {
   }).join('');
   if (fresh) RS.save();
 }
+/* ---------- a new address (move.js): his stars come along ----------
+   On the old address (GitHub Pages) a strip above today's story leads to the new one with his stars. On the new address
+   the strip brings them from the old one, which opens with #move and comes straight back; it stays until he has them or
+   says that he is new. An icon on the home screen keeps its own copy of everything, apart from Safari: there the link
+   that carries his stars is copied and pasted. */
+const ICON = navigator.standalone === true;
+const HOUSE = '<svg class="mv-pic" viewBox="0 0 72 72" aria-hidden="true"><rect x="15" y="33" width="42" height="30" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="3"/><path d="M8 37L36 11l28 26" fill="none" stroke="#1b1b1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 37L36 11l28 26" fill="none" stroke="#e8473a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path d="M30 63V50a6 6 0 0 1 12 0v13z" fill="#2350f5" stroke="#1b1b1b" stroke-width="3"/><svg x="27" y="25" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#f5b301"/></svg></svg>';
+let mvLink = '';                                               // made before the tap that copies it: a copy must happen in the tap itself
+const mvReady = () => MV.link().then(u => { mvLink = u; });
+function moveGo() { (MV.blank(P) ? Promise.resolve(MV.HOME) : MV.link()).then(u => { location.href = u; }); }
+/* the address changes each time, so that no older copy of the old page answers */
+function moveFetch() { if (ICON) moveBox(); else location.replace(MV.OLD + '?' + Date.now() + '#move'); }
+async function moveCopy() {
+  try { await navigator.clipboard.writeText(mvLink); RS.toast('Copied!'); return; } catch (e) { }
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">My link</h2><p class="ar" lang="ar" dir="rtl">اضغطوا مطوّلًا على الرابط، ثم «تحديد الكل»، ثم «نسخ».</p><textarea id="mvOut" readonly dir="ltr" rows="4">' + esc(mvLink) + '</textarea>',
+    m => { const t = $('#mvOut', m); t.onfocus = () => t.select(); });
+}
+function moveBox(why) {
+  openModal('<button class="ibtn sh-x" data-mx aria-label="Close">' + ico('x') + '</button><h2 id="mTitle">Bring my stars</h2>' +
+    (why ? '<p>' + (why === 'none' ? 'I did not find your stars there.' : 'This link is not whole. Copy it again, please.') + '</p>' : '') +
+    '<div class="ar" lang="ar" dir="rtl">' + (why === 'none' ? '<p>لا توجد نجوم في الرابط القديم على هذا الجهاز. ربما كان يقرأ من جهاز آخر، أو من أيقونة، أو من داخل تطبيق Claude.</p>' : '') +
+    '<ol class="mv-ol"><li>افتحوا البرنامج في المكان الذي فيه نجومه.</li><li>من «دليل الوالدين» اضغطوا «نسخ رابط نجومه».</li><li>الصقوه هنا:</li></ol></div>' +
+    '<textarea id="mvPst" dir="ltr" rows="3" aria-label="My link" placeholder="https://…"></textarea><p class="mute" id="mvMsg"></p>' +
+    '<div class="row c"><button class="btn pri" id="mvPstGo">' + ico('star') + 'Bring my stars</button></div>',
+  m => { $('#mvPstGo', m).onclick = () => { const c = MV.code($('#mvPst', m).value); if (c) moveTake(c); else $('#mvMsg', m).textContent = 'Paste the link first.'; }; });
+}
+/* a link that carries stars was opened here; true when there was one */
+function moveIn() {
+  const c = MV.code(location.hash); if (!c) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  show('home'); moveTake(c); return true;
+}
+async function moveTake(c) {
+  if (c === 'none') { moveBox('none'); return; }
+  const x = await MV.open(c); if (!x) { moveBox('bad'); return; }
+  if (MV.blank(x.p)) { moveBox('none'); return; }
+  const here = MV.clean({ p: P }).p, first = MV.blank(here), p = first ? x.p : MV.join(here, x.p);
+  S.nomv = true; if (first) Object.assign(S, x.s); RS.saveS();
+  if (MV.same(here, p)) { closeModal(); R_.home(); RS.toast('Your stars are here already!'); return; }
+  try { localStorage.setItem('rs-p-old', JSON.stringify(P)); } catch (e) { }
+  swapP(p); soundUI(); arUI();
+  const n = (k, w) => k + ' ' + w + (k === 1 ? '' : 's'), L = [n(p.stars, 'star')], sec = Object.keys(p.sec).length;
+  if (sec) L.push(n(sec, 'secret')); if (p.certs.length) L.push(n(p.certs.length, 'certificate'));
+  $('#ceT').textContent = 'Your stars are here!'; $('#ceP').textContent = (L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : L[0]) + '.';
+  $('#ceN').hidden = true; $('#ceOk').textContent = 'Let\'s read!'; celeAfter = () => { if (canSpeak() && !S.mute) say(RS.ui.ready, 'sara'); };
+  $('#cele').hidden = false; $('#ceOk').focus();
+}
+function moveStrip() {
+  const box = $('#mvBox'), old = MV.at === 'old', none = MV.blank(P);
+  box.hidden = !(old || (MV.at === 'new' && !S.nomv)); if (box.hidden) { box.innerHTML = ''; return; }
+  const copy = old && ICON && !none;
+  box.innerHTML = '<div class="mv-in">' + HOUSE + '<div class="mv-t"><h2>' + (old ? 'We have a new home!' : 'Did you read with us before?') + '</h2><p>' + (old ? (none ? 'Come and read with us there.' : 'Your stars and stories come with you.') : 'Your stars and stories can come here.') + '</p></div>' +
+    '<div class="row"><button class="btn pri" id="mvYes">' + ico('star') + (copy ? 'Copy my link' : old ? (none ? 'Go to our new home' : 'Take my stars there') : 'Bring my stars') + '</button>' + (old ? '' : '<button class="btn mv-no" id="mvNo">I am new</button>') + '</div>' +
+    '<p class="ar" lang="ar">' + (copy ? 'للوالدين: للبرنامج رابط جديد. انسخوا رابط نجومه، ثم افتحوا Safari والصقوه في خانة العنوان.' : old ? 'للوالدين: للبرنامج رابط جديد' + (none ? '، وهذا الزر يفتحه.' : '. ضغطة واحدة على الزر تنقل إليه نجومه وقصصه وشهاداته.') : 'للوالدين: إذا كان يقرأ على هذا الجهاز من رابط GitHub القديم، فهذا الزر يحضر نجومه وقصصه وشهاداته.') + '</p></div>';
+  if (copy) mvReady();
+  $('#mvYes').onclick = copy ? moveCopy : old ? moveGo : moveFetch;
+  if (!old) $('#mvNo').onclick = () => { S.nomv = true; RS.saveS(); moveStrip(); };
+}
+
 let homeDay = '';
 R_.home = function () {
   goLeave();
   updateStars();
+  moveStrip();
   $('#stDays').textContent = RS.streak();
   const b = bestWpm(); $('#stBest').textContent = b || '–';
   homeSetup();
@@ -4157,6 +4388,8 @@ R_.home = function () {
 /* the parents' page: where he is, and the days he finished */
 R_.parents = function () {
   const g = goDay(), st = goStory(), el = $('#goLog'); if (!el) return;
+  const mg = $('#mvGo'); mg.hidden = !MV.at; mg.textContent = MV.at === 'old' ? 'الانتقال إلى الرابط الجديد' : 'إحضار نجومه من الرابط القديم'; mg.onclick = MV.at === 'old' ? moveGo : moveFetch;
+  mvReady(); $('#mvCopy').onclick = moveCopy; $('#mvPaste').onclick = () => moveBox();
   const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const fd = s => { const [y, m, d] = s.split('-').map(Number); try { return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return s; } };
   const stars = n => n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتان' : ar(n) + (n >= 3 && n <= 10 ? ' نجوم' : ' نجمة');
@@ -5108,11 +5341,15 @@ function onAI() { if (cur === 'my-text') $('#myPhotoL').hidden = !(AI.ok() && AI
 
 /* ---------- boot ---------- */
 function start() {
+  // the old address, opened by the new one: his stars go there at once
+  if (MV.at === 'old' && location.hash === '#move') {
+    RS.toast('Bringing your stars…'); (MV.blank(P) ? Promise.resolve(MV.HOME + '#take=none') : MV.link()).then(u => location.replace(u)); return;
+  }
   SP.on(ev => { if (ev === 'engine' || ev === 'sound') soundUI(); if (ev === 'voices' && cur === 'home') homeSetup(); if (ev === 'ai') onAI(); });
   SP.init($('#soundSlot'));
   AI.init(); EAR.init();
   updateStars(); soundUI(); arUI(); $('#cePic').innerHTML = ART.cheer;
-  show((location.hash || '').slice(1) || 'home');
+  if (!moveIn()) show((location.hash || '').slice(1) || 'home');
 }
 try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ v: cur })); } catch (e) { }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(d => { if (d && d.v && !location.hash) history.replaceState(null, '', '#' + d.v); start(); });

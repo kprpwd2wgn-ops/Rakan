@@ -1,7 +1,7 @@
 /* The microphone: he reads aloud, the page writes what it heard and marks every word right or wrong.
    On the play link the platform's dictation is used where it is offered (Chrome on a computer, the desktop app);
-   elsewhere the browser's own speech recognition (Safari on iPhone and iPad, Chrome), which is why the GitHub link
-   is the one to use on an iPhone. Only the words are kept for the moment, never the sound.
+   elsewhere the browser's own speech recognition (Safari on iPhone and iPad, Chrome), which is why the page's own
+   address (RS.move.HOME) is the one to use on an iPhone. Only the words are kept for the moment, never the sound.
    A word counts as right when the recognizer wrote the same word, a word that sounds the same (to, too, two), or,
    for a long word, the word with one letter off. */
 window.RS = window.RS || {};
@@ -9,7 +9,6 @@ window.RS = window.RS || {};
 'use strict';
 const U = RS.u;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-RS.GH = 'https://kprpwd2wgn-ops.github.io/Rakan/read-with-sara-brian.html';
 
 const EAR = RS.ear = {
   dict: null, asked: false, blocked: false, cur: null, fake: null, why: '', on: false, gone: false,
@@ -58,7 +57,7 @@ const EAR = RS.ear = {
     return new Promise(res => {
       let r; try { r = new SR(); } catch (e) { this.blocked = true; return res(done({ err: 'unavailable' })); }
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = !o.word;
-      const fin = [], alts = []; let live = '', ended = false, idle = 0;
+      const fin = [], alts = []; let live = '', ended = false, idle = 0, late = 0;
       /* Chrome on Android sends each longer guess as a new piece (I / I am / I am here): only the longest is kept */
       const pieces = () => {
         const t = [], a = [];
@@ -69,10 +68,16 @@ const EAR = RS.ear = {
         });
         return { t: t.join(' '), a: a.filter(Boolean) };
       };
-      const stop = () => { try { r.stop(); } catch (e) { } };
+      const fine = () => {
+        const p = pieces(), tail = live.trim(), t = (tail && p.t && tail.toLowerCase().startsWith(p.t.toLowerCase()) ? tail : p.t + ' ' + tail).replace(/\s+/g, ' ').trim();
+        end(t ? { text: t, alts: p.a } : { err: 'no_speech' });
+      };
+      // some iPads never say that listening has ended (WebKit bug 321436): after a stop the page waits two and a half
+      // seconds for that, then goes on with the words it has (and waits for nothing when he has left the screen)
+      const stop = () => { if (ended) return; try { r.stop(); } catch (e) { } clearTimeout(late); late = setTimeout(fine, this.gone ? 0 : 2500); };
       // iPhone: the page asks for media playback (UNMUTE); while he reads it asks for recording instead
       const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { } };
-      const end = x => { if (ended) return; ended = true; clearTimeout(idle); clearTimeout(cap); clearTimeout(quiet); this.cur = null; try { r.abort(); } catch (e) { } RS.vo.hold(false); session('playback'); RS.unmute.go(); res(done(x)); };
+      const end = x => { if (ended) return; ended = true; [idle, cap, quiet, late].forEach(clearTimeout); this.cur = null; try { r.abort(); } catch (e) { } RS.vo.hold(false); session('playback'); RS.unmute.go(); res(done(x)); };
       const settle = () => { clearTimeout(idle); idle = setTimeout(stop, idleMs); };
       r.onresult = e => {
         live = '';
@@ -85,10 +90,7 @@ const EAR = RS.ear = {
         onLive(tail.toLowerCase().startsWith(done0.toLowerCase()) ? tail : (done0 + ' ' + tail).trim()); settle();
       };
       r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) { this.blocked = true; this.why = 'browser-' + e.error; end({ err: 'not_granted' }); } };
-      r.onend = () => {
-        const p = pieces(), tail = live.trim(), t = (tail && p.t && tail.toLowerCase().startsWith(p.t.toLowerCase()) ? tail : p.t + ' ' + tail).replace(/\s+/g, ' ').trim();
-        end(t ? { text: t, alts: p.a } : { err: 'no_speech' });
-      };
+      r.onend = fine;
       const cap = setTimeout(stop, capMs), quiet = setTimeout(() => { if (!fin.length && !live) stop(); }, quietMs);
       this.cur = stop;
       RS.vo.hold(true); session('play-and-record');
@@ -201,11 +203,13 @@ RS.check = (target, heard, alts) => {
   if (!best) best = { byTok: toks.map(() => ({ st: 'miss' })), right: 0, heard: '' };
   return { words: toks.map((t, k) => ({ w: t.w, st: best.byTok[k].st, h: best.byTok[k].h || '' })), right: best.right, total: toks.length, heard: best.heard || heard || '' };
 };
-/* the GitHub page, for a phone where the microphone cannot be used inside the Claude app */
+/* what to do where the microphone does not work; link: the page's own address is shown too, for the Claude app on a phone
+   and for an icon on the home screen, where Safari often gives no microphone */
 RS.micHelp = () => {
-  const link = EAR.inLink();
-  const en = link ? 'The microphone works when this page is open in Safari or Chrome.' : EAR.blocked ? 'This page may not use the microphone yet.' : 'This browser cannot write what you say.';
-  const ar = link ? 'الميكروفون لا يعمل داخل تطبيق Claude على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari (آيفون وآيباد) أو Chrome، وسيكتب ما يقرؤه ويصحّحه:'
+  const icon = navigator.standalone === true, link = EAR.inLink() || icon;
+  const en = link ? 'The microphone works when this page is open in Safari' + (icon ? ' itself.' : ' or Chrome.') : EAR.blocked ? 'This page may not use the microphone yet.' : 'This browser cannot write what you say.';
+  const ar = icon ? 'من أيقونة الشاشة الرئيسية قد لا يعمل الميكروفون. افتحوا Safari نفسه واكتبوا فيه هذا العنوان:'
+    : link ? 'الميكروفون لا يعمل داخل تطبيق Claude على هذا الجهاز. افتحوا البرنامج من هذا الرابط في Safari (آيفون وآيباد) أو Chrome، وسيكتب ما يقرؤه ويصحّحه:'
     : EAR.blocked ? 'لم يُسمح للصفحة باستعمال الميكروفون. اسمحوا به من إعدادات المتصفح، وفي الآيفون فعّلوا «الإملاء» (الإعدادات ← عام ← لوحة المفاتيح)، ثم افتحوا الصفحة من جديد.'
       : 'هذا المتصفح لا يكتب الكلام. افتحوا هذه الصفحة في Safari (آيفون وآيباد) أو Chrome.';
   return { en, ar, link };

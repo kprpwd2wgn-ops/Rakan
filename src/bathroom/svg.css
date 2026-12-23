@@ -1,0 +1,24 @@
+/* ألوان الرسوم: مشتركة بين الصفحة وملف الطباعة */
+svg text{font-family:Alexandria,'Segoe UI',Tahoma,sans-serif;font-size:13px;font-weight:500;fill:var(--ink)}
+svg .s{font-size:12px}svg .i{fill:#0C3B42}svg .big{font-size:18px;font-weight:600;fill:#0C3B42}
+svg .n{fill:var(--laser);font-weight:600;font-variant-numeric:tabular-nums}svg .n.ink{fill:#0C3B42}
+svg .w{fill:#fff;font-size:12.5px}
+svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
+.dim line,.lev line{stroke:var(--laser);stroke-width:1.5}.dim circle,.lev circle{fill:var(--laser)}
+.lev line{stroke-dasharray:2 3;stroke-width:1.2}
+.tag{fill:var(--tag,var(--ground))}.pale{--tag:var(--pale)}
+.wall{fill:var(--wall)}.gap{fill:var(--tag,var(--ground))}
+.swing{fill:none;stroke:var(--soft);stroke-dasharray:4 4;stroke-width:1.2}.leaf{fill:var(--soft)}
+.leaf3 path{fill:#8B9598}.leaf3 .up path{fill:#DCE3E4}
+.floor{fill:#F2F5F5}.tile{fill:#F4F7F7}.grout{fill:none;stroke:#D3DCDD;stroke-width:1}
+.porc{fill:#fff;stroke:#8FA3A6;stroke-width:1.1}.porc .in{fill:#F6F9F9;stroke:#B9C7C9}
+.slab{fill:#E3EAEB;stroke:#8FA3A6;stroke-width:1.1}.water{fill:#B5E1E5;stroke:#7FBCC2;stroke-width:1}
+.glass2{fill:#D6ECF8;stroke:#8FA3A6;stroke-width:1}.pane{stroke:none}
+.mir{fill:#D5E9EB;stroke:#8FA3A6}.chr{fill:#A9B6B8;stroke:#7C8B8D}.tap{fill:none;stroke:#7C8B8D;stroke-width:3;stroke-linecap:round}
+.mini .tap{display:none}
+.hose{fill:none;stroke:#7C8B8D;stroke-width:1.6}.slat{fill:none;stroke:#A9B6B8;stroke-width:1.3}.ground{fill:none;stroke:#687073;stroke-width:3}
+.glass{fill:none;stroke:#5FA7AF;stroke-width:2}.axis{fill:none;stroke:var(--laser);stroke-dasharray:7 3 1.5 3;stroke-width:1}
+.dev{fill:none;stroke:var(--laser);stroke-width:1.6;stroke-dasharray:5 3}
+.ghost{fill:none;stroke:#0C3B42;stroke-width:1.2;stroke-dasharray:4 3}
+.mv path{fill:none;stroke:var(--laser);stroke-width:2.4}.mv .hd{fill:var(--laser);stroke:none}.mv circle{fill:var(--laser)}
+.lab line{stroke:var(--ink);stroke-width:1.3}.lab circle{fill:var(--ink)}.lab rect{fill:var(--btn)}.lab text{fill:var(--btnink)}

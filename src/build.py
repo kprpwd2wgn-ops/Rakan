@@ -234,6 +234,26 @@ def build_sciencepaper():
     html=page.replace('/*ART*/',art).replace('/*PAPER*/',rd('paper.js'))
     open(os.path.join(O,'science-3-paper-test.html'),'w',encoding='utf-8').write(html)
     print('built science-3-paper-test.html',len(html))
+# ---- تصميم الحمام: python3 src/build.py bathroom  ->  bathroom.html ----
+# الأرقام كلها من src/bathroom/geom.py (يكتبها في geom.json)، ومواضع القياس على الصور من assets.py (في images.json)،
+# فالصفحة لا تحتاج إلا هذين الملفين. طريقة صنع الصور وملف الطباعة في src/bathroom/README.md
+def build_bathroom():
+    import re
+    S=os.path.join(R,'bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; G['b_center']=G['L']-G['models']['b']['basin']['c']
+    def num(m):
+        v=G
+        for k in m[1].split('.'): v=v[int(k)] if isinstance(v,list) else v[k]
+        return str(round(v)) if m[2] else f'{v+1e-9:.1f}'.rstrip('0').rstrip('.') if isinstance(v,float) else str(v)
+    def fill(page,parts):
+        for k,v in parts.items():
+            assert page.count(k)==1,(k,page.count(k)); assert '</script' not in v.lower(),k; page=page.replace(k,v)
+        return re.sub(r'\{\{([\w.]+)(\|0)?\}\}',num,page)
+    js=dict(G); js.pop('img')
+    geo=json.dumps(js,ensure_ascii=False,separators=(',',':')); pts=json.dumps(I['pts'],separators=(',',':'))
+    glue=lambda t:re.sub(r'(عرض|عمق|طول|ارتفاع|عمقها|وارتفاعها|وارتفاعه|قطره|على ارتفاع) (?=[\d{])','\\1&nbsp;',re.sub(r'(?<=[\d}]) (?=سم)','&nbsp;',t))      # الرقم لا ينفصل عن كلمته عند نهاية السطر
+    html=fill(glue(rd('page.html')),{'/*SVG*/':rd('svg.css'),'/*GEOM*/null':geo,'/*ANCHORS*/null':pts,'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')})
+    open(os.path.join(O,'bathroom.html'),'w',encoding='utf-8').write(html); print('built bathroom.html',len(html))
 # ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
 # The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
 # Its voices: tools/read-voices.py (the lines come from src/read/lines.js).
@@ -331,4 +351,4 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo']): build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom']): build_bathroom() if n=='bathroom' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build(n)

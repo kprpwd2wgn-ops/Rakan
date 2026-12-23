@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصميم الحمام</title>
+<meta name="claude:search" content="نموذجان لحمام أبيض صغير فيه جاكوزي زاوية تحت الشباك وكرسي وشطاف: المغسلة فوق خزانة الجهاز، أو خلف الباب. فيه صور مجسّمة ومخطط من فوق وارتفاعات الجدران بالمقاسات، وصورة 360 من الداخل، ومقارنة بين النموذجين. Two bathroom layouts with dimensions, floor plan, 3D renders, corner jacuzzi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* الحمام أبيض: يطفو على لون ماء الجاكوزي، وخطوط القياس حمراء مثل خط جهاز القياس بالليزر */
+:root{--water:#B0DFE3;--ground:#FFFFFF;--pale:#EAF6F7;--ink:#0C3B42;--soft:#3F6167;--line:#C9DADC;--laser:#C4121D;--wall:#687073;--btn:#0C3B42;--btnink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}}
+:root[data-theme="dark"]{--water:#0E4A53;--ground:#07262B;--pale:#0B3238;--ink:#E4F4F5;--soft:#A5CACE;--line:#275057;--laser:#FF7A7E;--wall:#7C8588;--btn:#B0DFE3;--btnink:#07262B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.75 Alexandria,'Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1{font-weight:700;font-size:clamp(32px,4.6vw,50px);line-height:1.2;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(23px,2.8vw,32px);line-height:1.35;text-wrap:balance}
+h3{font-weight:600;font-size:18px;line-height:1.5}
+p{max-width:58ch;text-wrap:pretty}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+.num{color:var(--laser);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(36px,5.5vw,72px) max(16px,calc(50vw - 590px))}
+.soft{color:var(--soft);font-size:15px;line-height:1.7}
+button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--btn);color:var(--btnink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+[hidden],body.a [data-m="b"],body.b [data-m="a"]{display:none!important}
+
+/* الواجهة: النموذجان من المكان نفسه */
+.hero{background:var(--water);display:grid;gap:18px;padding-block:clamp(24px,3.4vw,44px) clamp(22px,3vw,40px)}
+.hero .say{display:grid;gap:10px;align-content:center}
+.hero .say p{font-size:clamp(16px,1.5vw,19px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,28px);margin-inline:-6px}
+.pair a{text-decoration:none;display:grid;gap:8px;align-content:start;-webkit-tap-highlight-color:transparent}
+.pair img{width:100%;height:auto}
+.pair b{font-weight:600;font-size:clamp(16px,1.6vw,20px);line-height:1.4;display:block}
+.pair span span{font-size:14px;line-height:1.5;display:block}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px}.hero .say{gap:18px}}
+
+/* الرأي والمقارنة */
+.opin{display:grid;gap:26px}
+.stack{display:grid;gap:14px;align-content:start}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th{text-align:start;font-weight:600}
+thead th{font-size:15px;padding:0 0 10px;padding-inline-end:10px;vertical-align:bottom}
+td,tbody th{border-top:1px solid var(--line);padding:12px 0;padding-inline-end:10px;vertical-align:baseline}
+tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.cmp tbody th,.cmp thead th:first-child{width:29%;font-weight:500;color:var(--soft)}
+@media(min-width:900px){.opin{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}}
+@media(max-width:480px){table{font-size:15px}td,tbody th,thead th{padding-inline-end:8px}}
+
+/* اختيار النموذج: يبقى ظاهرًا مع المقاسات */
+.tabs{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:9px max(16px,calc(50vw - 590px));display:flex;gap:12px;align-items:center}
+.seg{display:inline-flex;background:var(--pale);border-radius:24px;padding:3px}
+.seg button{background:none;color:var(--soft);min-height:44px;padding:0 20px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink)}
+.tabs .seg{flex:1;max-width:460px}.tabs .seg button{flex:1;padding:0 8px}
+
+/* الرسوم */
+.draws{display:grid;gap:52px}
+.draws>*{display:grid;gap:14px;align-content:start}
+.draws svg:not(.over){width:100%;max-width:560px;justify-self:center}
+.pale{background:var(--pale)}.pale .seg{background:var(--ground)}
+.model{position:relative;width:100%;max-width:600px;justify-self:center}
+.model img{width:100%;height:auto}
+.over{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.start{justify-self:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,36px)}
+.two figcaption{font-weight:600;padding-bottom:6px}
+.two svg{width:100%}
+.walls{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin-top:6px}
+.walls figure{flex:1 1 310px;max-width:440px}.walls svg{width:100%}
+.walls figcaption{font-weight:600;font-size:18px;padding-bottom:6px}
+.list{list-style:none;display:grid}
+.list li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{font-weight:600}
+@media(min-width:900px){.draws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+
+/* داخل الحمام */
+.in{background:#07262B;color:#E4F4F5;--btn:#B0DFE3;--btnink:#07262B}
+.in .soft{color:#A5CACE}
+.inside{display:grid;gap:22px;margin-top:20px}
+.view{position:relative;border-radius:14px;overflow:hidden;background:#DDE3E4;height:min(70vh,560px);touch-action:pan-y;cursor:grab}
+.view canvas{width:100%;height:100%}
+.view .wait{position:absolute;inset:0;display:grid;place-items:center;color:#0C3B42;font-weight:500;padding:20px;text-align:center}
+.view .big{position:absolute;inset-inline-end:12px;bottom:12px}
+.view.full{position:fixed;inset:0;height:100%;margin:0;border-radius:0;z-index:20;touch-action:none}
+.spots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spots button{background:none;color:#E4F4F5;box-shadow:inset 0 0 0 1.5px #3E767E;padding:0 16px}
+.inside img{width:100%;height:auto;border-radius:14px}
+.inside figcaption{padding-top:8px;font-size:15px}
+@media(min-width:900px){.inside{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}}
+
+/* قبل التنفيذ */
+.enter{display:grid;gap:22px;margin-block:20px 38px}.enter .two{max-width:560px}
+.check{list-style:none;display:grid;gap:22px;margin-top:20px}
+.check b{display:block;font-size:18px;line-height:1.5;font-weight:600}
+.check li{max-width:62ch}
+.end{display:grid;gap:16px;justify-items:start}
+@media(min-width:900px){.enter,.check{grid-template-columns:1fr 1fr;gap:32px 60px}}
+
+/* ألوان الرسوم */
+/*SVG*/
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="b">
+
+<header class="hero band">
+  <div class="say">
+    <h1>نموذجان للحمام</h1>
+    <p>الجاكوزي تحت الشباك، وجهازه بجواره، والكرسي والشطاف في المكان نفسه. الفرق هو مكان المغسلة.</p>
+  </div>
+  <div class="pair">
+    <a href="#model" data-pick="a"><img src="bathroom/door-a.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على الجدار الأيمن فوق خزانة الجهاز، قبل الكرسي"><span><b>المغسلة فوق الجهاز</b><span>اقتراح كلود</span></span></a>
+    <a href="#model" data-pick="b"><img src="bathroom/door-b.webp" width="{{img.door.0}}" height="{{img.door.1}}" alt="الحمام من جهة الباب: المغسلة والمرآة على الجدار الأيسر بين الجاكوزي والباب، ومناشف فوق خزانة الجهاز"><span><b>المغسلة خلف الباب</b><span>اقتراحك</span></span></a>
+  </div>
+</header>
+
+<main>
+<section class="band opin">
+  <div class="stack">
+    <h2>رأيي: خلف الباب أفضل</h2>
+    <p>الوقوف أمام المغسلة مريح، والمسافة أمامها <span class="num">{{models.b.front}} سم</span>. في النموذج الآخر تبعد حافة الجاكوزي عن المغسلة <span class="num">{{models.a.front|0}} سم</span> فقط، فتُستعمل من الجنب. أقل المسموح أمام المغسلة في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> <span class="num">53.3 سم</span>.</p>
+    <p>شرطه أن يفتح الباب للخارج، لأن الباب الذي يفتح للداخل يضرب المغسلة.</p>
+    <p class="soft">عرض الباب لم يُذكر، فهو هنا {{door.w}} سم. إذا كان أضيق ضاق المدخل بجانب المغسلة، وصار النموذج الأول أنسب.</p>
+  </div>
+  <table class="cmp">
+    <thead><tr><th></th><th scope="col">فوق الجهاز</th><th scope="col">خلف الباب</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">أمام المغسلة</th><td><span class="num">{{models.a.front|0}} سم</span> حتى الجاكوزي</td><td><span class="num">{{models.b.front}} سم</span> حتى الكرسي</td></tr>
+      <tr><th scope="row">مكان الوقوف</th><td>من الجنب، على بُعد <span class="num">{{models.a.stand}} سم</span></td><td>أمامها مباشرة</td></tr>
+      <tr><th scope="row">المدخل</th><td><span class="num">{{models.a.passage}} سم</span>، كله خالٍ</td><td><span class="num">{{models.b.passage}} سم</span> بجانب المغسلة</td></tr>
+      <tr><th scope="row">خزانة الجهاز</th><td>فوقها المغسلة</td><td>سطحها خالٍ للمناشف</td></tr>
+      <tr><th scope="row">مواسير المغسلة</th><td>على جدارها الحالي، تنتقل <span class="num">{{basin_moves}} سم</span></td><td>تمديد جديد من مكان المروش</td></tr>
+      <tr><th scope="row">الباب</th><td>يفتح للخارج</td><td>يفتح للخارج، جهة الكرسي</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="tabs" id="model"><div class="seg" role="group" aria-label="اختيار النموذج"><button type="button" data-pick="a">فوق الجهاز</button><button type="button" data-pick="b">خلف الباب</button></div></div>
+
+<section class="band draws">
+  <div>
+    <h2 data-m="a">المغسلة فوق الجهاز</h2><h2 data-m="b">المغسلة خلف الباب</h2>
+    <p data-m="a">المغسلة معلّقة فوق خزانة الجهاز، والمدخل كله خالٍ.</p><p data-m="b">المغسلة بين الجاكوزي والباب، والباب يفتح للخارج وعلى جهة الكرسي.</p>
+    <figure class="model">
+      <img id="heroPic" src="bathroom/hero-b.webp" width="{{img.hero.0}}" height="{{img.hero.1}}" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات">
+      <svg id="heroDims" class="over" role="img" aria-label="الحمام {{L}} في {{W}} سم، والجاكوزي {{tub.l}} في {{tub.w}} سم، وأمامه {{front}} سم"></svg>
+    </figure>
+    <button id="nums" class="start" type="button">إخفاء المقاسات</button>
+  </div>
+  <div>
+    <h2>المخطط من فوق</h2>
+    <p>كل الأرقام بالسنتيمتر.</p>
+    <div class="seg start" role="group" aria-label="شكل المخطط"><button type="button" id="asPhoto" aria-pressed="true">صورة</button><button type="button" id="asLines" aria-pressed="false">خطوط</button></div>
+    <svg id="plan" role="img" aria-label="مخطط الحمام من فوق: عرضه {{W}} وطوله {{L}} سم. الجاكوزي {{tub.l}} في {{tub.w}}، والكرسي {{wc.w}} في {{wc.d}}، والباب {{door.w}}"></svg>
+    <p class="soft">مركز الكرسي يبعد {{wc_side}} سم عن كل جهة. أقل المسموح في كود السباكة الدولي 38.1 من الجانبين، و53.3 من الأمام.</p>
+  </div>
+</section>
+
+<section class="band pale stack">
+  <h2>ارتفاعات الجدران</h2>
+  <p>على الجانبين ارتفاع كل قطعة عن الأرض، وفي الأسفل المسافات بين المراكز للسباك.</p>
+  <div class="walls">
+    <figure><figcaption>جدار الشباك</figcaption><svg id="wallB" role="img" aria-label="جدار الشباك: حافة الجاكوزي على {{tub.h}} سم، والشباك فوقها، قطره {{window.d}} سم تقريبًا"></svg></figure>
+    <figure data-m="b"><figcaption>الجدار الأيسر</figcaption><svg id="wallL" role="img" aria-label="الجدار الأيسر: حافة المغسلة على {{models.b.basin.rim}} سم، والمرآة من {{mirror.bottom}} سم، وحافة الجاكوزي على {{tub.h}} سم"></svg></figure>
+    <figure><figcaption>الجدار الأيمن</figcaption><svg id="wallR" role="img" aria-label="الجدار الأيمن: خزانة الجهاز {{ledge.h}} سم، والشطاف على {{shattaf.h}}، ومقعد الكرسي {{wc.seat}}، وخزانه {{wc.tank}}"></svg></figure>
+  </div>
+  <p class="soft">مكان الشباك وارتفاعه وقطره بالتقريب من الرسمة.</p>
+</section>
+
+<section class="band draws">
+  <div>
+    <h2>ما الذي ينتقل</h2>
+    <div class="two">
+      <figure><figcaption>الآن</figcaption><svg id="now" role="img" aria-label="الحمام الآن: المروش في الزاوية، والكرسي على الجدار الأيمن قريب من الأعلى، والمغسلة تحته"></svg></figure>
+      <figure><figcaption>بعد الجاكوزي</figcaption><svg id="then" role="img" aria-label="بعد الجاكوزي: الكرسي نزل {{wc_moves}} سم جهة الباب، ومكانه القديم تحت الجاكوزي"></svg></figure>
+    </div>
+    <p class="soft">أماكن الكرسي والمغسلة الآن مأخوذة من الرسمة بالتقريب.</p>
+  </div>
+  <ul class="list">
+    <li><b>الكرسي</b><span>ينزل حوالي <span class="num">{{wc_moves}} سم</span> جهة الباب، على الجدار نفسه. مكانه الحالي يغطيه الجاكوزي.</span></li>
+    <li data-m="a"><b>المغسلة</b><span>تطلع حوالي <span class="num">{{basin_moves}} سم</span> على الجدار نفسه.</span></li>
+    <li data-m="b"><b>المغسلة</b><span>تنتقل إلى الجدار الأيسر. مركزها على <span class="num">{{b_center}} سم</span> من جدار الباب.</span></li>
+    <li><b>الجاكوزي</b><span>في مكان المروش، فالماء والصرف قريبان منه.</span></li>
+    <li><b>الجهاز</b><span>في خزانة ملاصقة للجاكوزي على الجدار الأيمن. الزاوية التي كان مرسومًا فيها يبقى فيها <span class="num">{{gap}} سم</span> فقط.</span></li>
+  </ul>
+</section>
+
+<section class="band in">
+  <h2>من داخل الحمام</h2>
+  <p class="soft">السحب يمينًا ويسارًا يدير الصورة.</p>
+  <div class="inside">
+    <div>
+      <div class="view" id="view"><canvas id="pano" tabindex="0" role="img" aria-label="صورة دائرية من داخل الحمام، تُدار بالسحب أو بأسهم لوحة المفاتيح"></canvas><div class="wait" id="wait">تُفتح الصورة…</div><button class="big" id="big" type="button">تكبير</button></div>
+      <div class="spots" id="spots"></div>
+    </div>
+    <figure><img data-m="a" src="bathroom/tub-a.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من زاوية الجاكوزي باتجاه الباب: المغسلة فوق الخزانة ثم الكرسي"><img data-m="b" src="bathroom/tub-b.jpg" width="{{img.tub.0}}" height="{{img.tub.1}}" loading="lazy" alt="من فوق الجاكوزي باتجاه الباب: الكرسي على الجدار الأيمن والمغسلة على الجدار الأيسر"><figcaption>من تحت الشباك باتجاه الباب</figcaption></figure>
+  </div>
+</section>
+
+<section class="band stack">
+  <h2>مقاسات القطع</h2>
+  <table>
+    <thead><tr><th scope="col">القطعة</th><th scope="col">في التصميم (سم)</th><th scope="col">أكبر ما يدخل</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">الجاكوزي</th><td>طول {{tub.l}}، عرض {{tub.w}}، ارتفاع {{tub.h}}</td><td>هذا هو</td></tr>
+      <tr><th scope="row">الجهاز</th><td>في خزانة عمقها {{ledge.d}} وارتفاعها {{ledge.h}}</td><td>طول {{device.w}}، عمق {{device.d}}، ارتفاع {{device.h}}</td></tr>
+      <tr data-m="a"><th scope="row">المغسلة</th><td>عرض {{models.a.basin.w}}، عمق {{models.a.basin.d}}</td><td>عرض {{models.a.max.0}}، عمق {{models.a.max.1}}</td></tr>
+      <tr data-m="b"><th scope="row">المغسلة</th><td>عرض {{models.b.basin.w}}، عمق {{models.b.basin.d}}</td><td>عرض {{models.b.max.0}}، عمق {{models.b.max.1}}</td></tr>
+      <tr><th scope="row">الكرسي</th><td>عرض {{wc.w}}، عمق {{wc.d}}</td><td>عمق {{wc_max}}</td></tr>
+      <tr><th scope="row">الشطاف</th><td>على ارتفاع {{shattaf.h}}</td><td></td></tr>
+      <tr><th scope="row">المرآة</th><td>عرض {{mirror.w}}، ارتفاع {{mirror.h}}</td><td></td></tr>
+      <tr><th scope="row">الباب</th><td>عرض {{door.w}}، ارتفاع {{door.h}}</td><td></td></tr>
+      <tr><th scope="row">الشباك</th><td>قطره {{window.d}} تقريبًا</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="soft">مقاسات الحمام وطول الجاكوزي وعرضه كما أُرسلت. الباقي مقترح على المقاسات الدارجة.</p>
+</section>
+
+<section class="band pale">
+  <h2>قبل الشراء والتنفيذ</h2>
+  <div class="enter">
+    <div class="stack">
+      <h3>هل يدخل الجاكوزي؟</h3>
+      <p>يمر من الباب واقفًا على جنبه، فتكون فتحة الباب أوسع من ارتفاعه (حوالي {{tub.h}} سم).</p>
+      <p>ثم يُنزَّل داخل الحمام، والعرض {{W}} سم فقط. لذلك لا يزيد الخط المائل، من حافته العلوية إلى طرف قاعدته في الجهة الثانية، عن <span class="num">{{tilt}} سم</span>. يُسأل البائع عن هذا القياس قبل الشراء.</p>
+      <p>ويدخل قبل تركيب الكرسي والمغسلة.</p>
+    </div>
+    <div class="two">
+      <figure><figcaption>من الباب</figcaption><svg id="way1" role="img" aria-label="الجاكوزي واقف على جنبه في فتحة الباب: ارتفاعه {{tub.h}} سم والفتحة {{door.w}} سم"></svg></figure>
+      <figure><figcaption>داخل الحمام</figcaption><svg id="way2" role="img" aria-label="الجاكوزي مائل بين الجدارين وهو يُنزَّل: خطه المائل {{tilt}} سم على الأكثر، والعرض {{W}} سم"></svg></figure>
+    </div>
+  </div>
+  <ul class="check">
+    <li><b>الباب يفتح للخارج، أو يكون سحّابًا</b>المسافة بينه وبين الجاكوزي {{front}} سم فقط.</li>
+    <li><b>صرف الكرسي ينتقل حوالي متر</b>هذا أهم عمل في السباكة. يؤكد السباك إمكانه قبل شراء الجاكوزي.</li>
+    <li data-m="b"><b>مواسير المغسلة قبل الجاكوزي</b>تمتد على الجدار الأيسر من مكان المروش، ويخفيها الجاكوزي بعد تركيبه.</li>
+    <li><b>الشباك</b>زجاجه مصنفر حتى لا يُرى من في الجاكوزي، وعليه قفل أمان لأن الطفل يصل إليه إذا وقف على حافة الجاكوزي. وفتحه بعد الاستحمام يخرج البخار.</li>
+    <li><b>قياس الجهاز</b>أكبر مكان له {{device.w}} في {{device.d}} سم، وارتفاعه {{device.h}}. باب خزانته بفتحات تهوية، ويُفتح للصيانة.</li>
+    <li><b>الكهرباء</b>لا مقابس كهرباء داخل الحمام. خط الجهاز يركّبه كهربائي على قاطع حماية من التسرب (30 ملي أمبير) خارج الحمام.</li>
+    <li><b>البلاط</b>إذا رُكّب بلاط جديد فوق القديم ينقص العرض 2 إلى 3 سم، ويبقى الجاكوزي يدخل لأن الزيادة الآن {{gap}} سم.</li>
+  </ul>
+</section>
+
+<section class="band end">
+  <h2>للسباك والمقاول</h2>
+  <p>المخطط وارتفاعات الجدران والمقاسات في ثلاث صفحات A4، والمخطط بمقياس 1:15.</p>
+  <a class="go" data-m="a" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom/plan-a.pdf" target="_blank" rel="noopener">ملف «المغسلة فوق الجهاز» (PDF)</a>
+  <a class="go" data-m="b" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom/plan-b.pdf" target="_blank" rel="noopener">ملف «المغسلة خلف الباب» (PDF)</a>
+</section>
+</main>
+
+<script>
+{
+const G = /*GEOM*/null, A = /*ANCHORS*/null;
+/*DRAW*/
+/*APP*/
+/*PANO*/
+pick(location.hash === '#a' ? 'a' : 'b');
+}
+</script>
+</body>
+</html>

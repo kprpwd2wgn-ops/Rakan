@@ -220,15 +220,18 @@ textarea::placeholder{color:#767ca6;font-weight:500}
 
    القنوات:  a إلى الآيباد (تنبّهه)  ·  b إلى الجوال: بدأ وأنهى (تنبّهه)  ·  q بين الجهازين بلا تنبيه: وصل، أنا هنا
              r تذكير الآيباد لنفسه حتى يردّ الطفل  ·  m ملفات الصورة والصوت (تُحذف من الخدمة بعد ٣ ساعات) */
-// خدمة البيت (src/mission/relay/worker.js في Cloudflare، حساب الأم المجاني)، تعمل منذ ٢٣ ديسمبر ٢٠٢٦. لا تقبل إلا صفحات موقعنا (PAGES في
-// worker.js)، فلا نطرقها من غيره، كملف مفتوح من الجهاز. وإذا فُرّغ عنوانها عاد البرنامج يعمل وهو مفتوح فقط
-const HOME = self.location.origin === 'https://kprpwd2wgn-ops.github.io' ? 'https://nida.almuhimma.workers.dev' : '';
+// خدمة البيت (src/mission/relay/worker.js في Cloudflare، حساب الأم المجاني)، تعمل منذ ٢٣ ديسمبر ٢٠٢٦. ومنذ الإصدار ٥ تعرض البرنامج كله أيضًا،
+// فهو في عنوانين: عنوانها، ونسخة GitHub Pages، ويصل جهاز في أحدهما إلى جهاز في الآخر إذا كان الرمز نفسه. ولا تقبل الخدمة صفحة من موقع ثالث، فلا
+// نطرقها منه، كملف مفتوح من الجهاز. وإذا فُرّغ عنوانها عاد البرنامج يعمل وهو مفتوح فقط
+const CLOUD = 'https://nida.almuhimma.workers.dev';
+const HOME = [CLOUD, 'https://kprpwd2wgn-ops.github.io'].includes(self.location.origin) ? CLOUD : '';
 // خدمتان عامتان مجانيتان من نوع ntfy، بلا حساب، تقبلان الإرسال من صفحات الويب وليس فيهما تنبيهات ويب (فُحصتا يوم ٢٢ ديسمبر ٢٠٢٦).
 // أما ntfy.sh فترفض منذ ١٦ ديسمبر ٢٠٢٦ كل إرسال من صفحة في موقع آخر، فلا تُستعمل ولا يُلتف على رفضها
 const PUBLIC = ['https://ntfy.adminforge.de', 'https://ntfy.hostux.net'];
-// للتجربة: خدمتان محليتان على منفذ الصفحة + ١٠٠٠ و+ ١٥٠٠، والأولى فيها تنبيهات إلا إذا كان منفذ الصفحة فرديًا
-const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname), PORT = +self.location.port;
-const SRVS = LOCAL ? [1000, 1500].map(n => 'http://127.0.0.1:' + (PORT + n)) : [HOME, ...PUBLIC].filter(Boolean);
+// للتجربة: خدمتان محليتان على منفذ الصفحة + ١٠٠٠ و+ ١٥٠٠ (وإذا كانت الصفحة من خدمة البيت المحلية نفسها، ومنفذها فوق ٩٠٠٠، فهي الأولى)،
+// والأولى فيها تنبيهات إلا إذا كان منفذها فرديًا
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname), PORT = +self.location.port + (self.location.port < 9000 ? 1000 : 0);
+const SRVS = LOCAL ? [PORT, PORT + 500].map(n => 'http://127.0.0.1:' + n) : [HOME, ...PUBLIC].filter(Boolean);
 const WAKE = LOCAL ? (PORT % 2 ? '' : SRVS[0]) : HOME;
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -748,7 +751,7 @@ function qrSVG(text) {
 }
 
 /* ===== أدوات الشاشات المشتركة بين الجوال والآيباد ===== */
-const VER = { n: 4, day: '23 ديسمبر 2026' };
+const VER = { n: 5, day: '23 ديسمبر 2026' };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -1189,7 +1192,7 @@ function online() {
 async function ping(force) {
   if (!CFG || !PEER || (!force && Date.now() - LINK.last < 60000)) return; const n = LINK.n = newId(); LINK.last = Date.now(); LINK.wait = true; paintDock();
   try { await send(CFG, 'q', { t: 'ping', n }, { cache: 'no' }); LINK.err = undefined; } catch (e) { LINK.err = e.code; LINK.wait = false; return paintDock(); }
-  await wait(4500); if (LINK.n === n) { LINK.wait = false; paintDock(); }
+  await wait(4500); if (LINK.n === n) { LINK.wait = false; if (LINK.open < LINK.last) LINK.open = 0; paintDock(); }   // سألناه ولم يردّ: لم يعد مفتوحًا، ولو رأيناه قبل دقيقة
 }
 async function onNet(o, ch, at) {
   if (o.t === 'step') { const w = WHERE === 'pair' && Date.now() - at < 120000 && $('.wait'); if (w) { SND.pop(); w.innerHTML = '<span class="spin"></span> فُتح الرابط. أكملي الخطوات على شاشة الآيباد'; } return; }

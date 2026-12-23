@@ -305,7 +305,7 @@ function online() {
 async function ping(force) {
   if (!CFG || !PEER || (!force && Date.now() - LINK.last < 60000)) return; const n = LINK.n = newId(); LINK.last = Date.now(); LINK.wait = true; paintDock();
   try { await send(CFG, 'q', { t: 'ping', n }, { cache: 'no' }); LINK.err = undefined; } catch (e) { LINK.err = e.code; LINK.wait = false; return paintDock(); }
-  await wait(4500); if (LINK.n === n) { LINK.wait = false; paintDock(); }
+  await wait(4500); if (LINK.n === n) { LINK.wait = false; if (LINK.open < LINK.last) LINK.open = 0; paintDock(); }   // سألناه ولم يردّ: لم يعد مفتوحًا، ولو رأيناه قبل دقيقة
 }
 async function onNet(o, ch, at) {
   if (o.t === 'step') { const w = WHERE === 'pair' && Date.now() - at < 120000 && $('.wait'); if (w) { SND.pop(); w.innerHTML = '<span class="spin"></span> فُتح الرابط. أكملي الخطوات على شاشة الآيباد'; } return; }

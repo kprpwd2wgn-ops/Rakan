@@ -11,17 +11,18 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('nida-') && k !== SHELL) await caches.delete(k);
   await self.clients.claim();
 })()));
-// الصفحات من الشبكة أولًا (حتى يصل التحديث)، ومن المحفوظ إذا تأخرت الشبكة ثانيتين ونصفًا. وبقية الملفات من المحفوظ أولًا
+// الصفحات من الشبكة أولًا (حتى يصل التحديث)، ومن المحفوظ إذا تأخرت الشبكة ثانيتين ونصفًا أو ردّت بخطأ. وبقية الملفات من المحفوظ أولًا.
+// ولا يلمس العامل إلا ملفات البرنامج: في كلاودفلير تمرّ رسائل الساعي بالعنوان نفسه
+const ROOT = new URL('./', location).pathname, MINE = new Set(FILES.map(f => new URL(f, location).pathname));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(new URL('./', location).pathname)) return;
+  const u = new URL(e.request.url), p = u.pathname === ROOT ? ROOT + 'index.html' : u.pathname;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || !MINE.has(p)) return;
   e.respondWith((async () => {
-    const page = e.request.mode === 'navigate', c = await caches.open(SHELL);
-    const old = await c.match(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname, { ignoreSearch: true });
+    const page = e.request.mode === 'navigate', c = await caches.open(SHELL), old = await c.match(p);
     if (!page && old) return old;
-    const net = fetch(e.request).then(r => { if (r.ok && r.status === 200) c.put(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname, r.clone()); return r; });
+    const net = fetch(e.request).then(r => { if (r.ok && r.status === 200) c.put(p, r.clone()); return r; });
     if (!old) return net;
-    return Promise.race([net.catch(() => old), sleep(2500).then(() => old)]);
+    return Promise.race([net.then(r => r.ok ? r : old, () => old), sleep(2500).then(() => old)]);
   })());
 });
 

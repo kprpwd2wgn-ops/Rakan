@@ -263,12 +263,12 @@ def build_science():
     assert '</script' not in (rd('art.js')+rd('app.js')+rd('stations.js')+data).lower()
     open(os.path.join(O,'science-3-explain.html'),'w',encoding='utf-8').write(html)
     print('built science-3-explain.html',len(html),content.stats(book))
-# ---- نداء المهمة: python3 src/build.py mission  ->  mission/ (index.html للجوال، ipad.html للآيباد، sw.js، والملفان app.webmanifest وipad.webmanifest) ----
+# ---- نداء المهمة: python3 src/build.py mission  ->  mission/ (index.html للجوال، ipad.html للآيباد، sw.js، والملفان app.webmanifest وipad.webmanifest، وsite.json لنسخة كلاودفلير) ----
 # The two pages share page.html, base.css, core.js (storage, encryption, the relay), sounds.js, ready.js, art.js and ui.js; the phone adds qr.js,
 # phone-media.js, phone.js and phone.css, the iPad adds ipad.js and ipad.css. sw.js is core.js + src/mission/sw.js with the list of files to keep.
 # Its voices: tools/mission-lines.js then tools/game-voices.py; its icons: node tools/mission-icons.js. Its test: node tools/mission-play.js.
 def build_mission():
-    import base64,hashlib
+    import base64,hashlib,re
     S=os.path.join(R,'mission'); T=os.path.join(O,'mission'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
     b64=lambda f:base64.b64encode(open(os.path.join(S,'font',f),'rb').read()).decode()
     base=rd('base.css').replace('/*FONT_AR*/',b64('arabic.woff2')).replace('/*FONT_LA*/',b64('latin.woff2')); assert 'FONT_' not in base
@@ -291,6 +291,11 @@ def build_mission():
     sw=rd('sw.js'); assert sw.count('/*HASH*/')==1 and sw.count('/*FILES*/')==1
     sw=rd('core.js')+'\n'+sw.replace('/*HASH*/',h.hexdigest()[:10]).replace('/*FILES*/',','.join(f"'./{f}'" for f in keep))
     open(os.path.join(T,'sw.js'),'w',encoding='utf-8').write(sw); print('built mission/sw.js',len(sw),len(keep),'files kept')
+    # site.json: every file of the program with its SHA-256. The Cloudflare copy (src/mission/relay/worker.js) takes the program from GitHub Pages by this
+    # list and shows a file only when its hash is right; node tools/mission-cloud.js asks it to look at once and checks what it shows
+    files={f:hashlib.sha256(open(os.path.join(T,f),'rb').read()).hexdigest() for f in sorted(keep+['sw.js','icon-mask.png'])}
+    ver=int(re.search(r'const VER = \{ n: (\d+),',rd('ui.js')).group(1)); cid=hashlib.sha256(json.dumps(files).encode()).hexdigest()[:12]
+    open(os.path.join(T,'site.json'),'w',encoding='utf-8').write(json.dumps({'v':ver,'id':cid,'files':files},indent=1)); print('built mission/site.json version',ver,cid,len(files),'files')
 # ---- صائدو الأخطاء Typo Hunters (برنامج الإملاء): python3 src/build.py typo  ->  typo-hunters.html ----
 # Lessons and words: src/typo/content/*.txt, read and checked by src/typo/content.py. The page is page.html with style.css, the
 # scripts of src/typo/js/ and the fonts of src/typo/fonts/ (Lilita One, Lexend, Andika, all under the Open Font License), all inline.

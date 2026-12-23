@@ -4,14 +4,15 @@
 // منفذ فردي (PORT=8091): بلا خدمة توقظ الآيباد، فيعمل البرنامج وهو مفتوح فقط، وتعمل تجربة open بدل closed وrest وapple.
 // ومع خدمة ntfy حقيقية تعمل على PORT+1000: NTFY=1 node tools/mission-play.js
 // ومع خدمتنا نفسها (src/mission/relay/worker.js) في برنامج Cloudflare المحلي: WORKER=<مجلد فيه npm i miniflare> node tools/mission-play.js
-// والصفحة المنشورة نفسها مع الخدمات الحقيقية (بلا تنبيهات الويب): LIVE=1 node tools/mission-play.js ring media cancel
+// والبرنامج كله من كلاودفلير، كما يفتحه الجهازان من https://nida.almuhimma.workers.dev (الخدمة المحلية تأخذ الملفات من هذا المجلد وتعرضها): CLOUD=1 WORKER=... node tools/mission-play.js
+// والصفحة المنشورة نفسها مع الخدمات الحقيقية (بلا تنبيهات الويب): LIVE=1 node tools/mission-play.js ring media cancel، ومن كلاودفلير: LIVE=1 CLOUD=1
 // ومثلها قبل النشر: PUBLIC=1 node tools/mission-play.js ring media cancel (الملفات المحلية بعنوان الموقع الحقيقي، لأن خدمة البيت لا تقبل صفحة من غيره)
-// والانتقال من نسخة منشورة إلى هذه: PUBLIC=1 FROM=<commit> node tools/mission-play.js update
+// والانتقال من نسخة منشورة إلى هذه: PUBLIC=1 FROM=<commit> node tools/mission-play.js update، ووصول إصدار جديد إلى كلاودفلير: CLOUD=1 WORKER=... node tools/mission-play.js fresh
 const http = require('http'), https = require('https'), fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), { execFileSync: run } = require('child_process'), { chromium } = require('playwright');
 const { relay, pushService } = require('./mission-relay.js');
 const ROOT = path.join(__dirname, '..'), PORT = +(process.env.PORT || 8090), PUB = !!process.env.PUBLIC, LIVE = !!process.env.LIVE || PUB, OWN = process.env.WORKER, REAL = LIVE || !!OWN || !!process.env.NTFY, WAKE = !LIVE && PORT % 2 === 0, FROM = process.env.FROM || '', HOST = 'kprpwd2wgn-ops.github.io', args = process.argv.slice(2);
 const si = args.indexOf('--shots'), SHOTS = si >= 0 ? args.splice(si, 2)[1] : ''; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const SITE = LIVE ? 'https://' + HOST + '/Rakan/mission/' : 'http://127.0.0.1:' + PORT + '/mission/';
+const CLOUD = !!process.env.CLOUD, GITHUB = LIVE ? 'https://' + HOST + '/Rakan/mission/' : 'http://127.0.0.1:' + PORT + '/mission/', HOUSE = LIVE ? 'https://nida.almuhimma.workers.dev/' : 'http://127.0.0.1:' + (PORT + 1000) + '/', SITE = CLOUD ? HOUSE : GITHUB;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (Linux; Android 14; Phone) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36' };
@@ -31,12 +32,12 @@ async function device(kind, opt = {}, o = {}) {
     const S = () => ({ endpoint: sub.endpoint, toJSON: () => ({ endpoint: sub.endpoint, keys: sub.keys }), unsubscribe: async () => { localStorage.removeItem('fakesub'); return true; } });
     PushManager.prototype.subscribe = async () => { localStorage.setItem('fakesub', '1'); return S(); }; PushManager.prototype.getSubscription = async () => localStorage.getItem('fakesub') ? S() : null;
   }, { sub, home: o.home || 0, ask: !!o.sub });
-  const d = dev[id] = { id, ctx, errors: [], got: [] }, base = await ctx.newPage(), cdp = await ctx.newCDPSession(base), regs = new Map();
+  const from = o.site || SITE, d = dev[id] = { id, ctx, errors: [], got: [] }, base = await ctx.newPage(), cdp = await ctx.newCDPSession(base), regs = new Map();
   cdp.on('ServiceWorker.workerRegistrationUpdated', e => e.registrations.forEach(r => r.isDeleted ? regs.delete(r.registrationId) : regs.set(r.registrationId, r))); await cdp.send('ServiceWorker.enable');
-  d.push = async text => { d.got.push(text.length); const r = [...regs.values()].find(r => r.scopeURL.includes('/mission/')); if (r) await cdp.send('ServiceWorker.deliverPushMessage', { origin: 'http://127.0.0.1:' + PORT, registrationId: r.registrationId, data: text }).catch(() => {}); };
+  d.push = async text => { d.got.push(text.length); const r = [...regs.values()].find(r => r.scopeURL === from); if (r) await cdp.send('ServiceWorker.deliverPushMessage', { origin: new URL(from).origin, registrationId: r.registrationId, data: text }).catch(() => {}); };
   d.open = async url => {
     const p = d.page = await ctx.newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => d.errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') d.errors.push(m.type() + ': ' + m.text()); });
-    await p.goto(SITE + url); return p;
+    await p.goto(from + url); return p;
   };
   d.worker = f => { const w = ctx.serviceWorkers()[0]; return w ? w.evaluate(f) : null; };
   d.notes = () => d.worker(async () => (await self.registration.getNotifications()).map(n => ({ t: n.title, b: n.body, silent: !!n.silent })));
@@ -49,8 +50,8 @@ const text = (d, s) => d.page.evaluate(s => { const e = document.querySelector(s
 // جوال وآيباد مربوطان وجاهزان
 async function pair(o = {}) {
   const phone = await device('phone', {}, o.phone), p = await phone.open(''); await p.click('[data-a=mine]'); await p.waitForSelector('.qr'); const code = (await phone.db('kv', 'cfg')).code;
-  const ipad = await device('ipad', o.size || {}, o.ipad), q = await ipad.open('ipad.html#' + code); await q.waitForSelector('[data-a=ready]'); await q.click('[data-a=ready]'); await q.waitForSelector('.idle .today');
-  await p.waitForSelector('[data-a=test]'); await p.click('[data-a=home]'); await until(async () => /مفتوح/.test(await text(phone, '.dock b'))); return { phone, ipad, p, q, code };
+  const ipad = await device('ipad', o.size || {}, o.ipad), q = await ipad.open('ipad.html#' + code); await q.waitForSelector('[data-a=ready],[data-a=enable]'); const asked = await q.locator('[data-a=enable]').count() === 1; if (asked) { await q.click('[data-a=enable]'); await q.waitForSelector('[data-a=tryclosed]'); } await q.click('[data-a=ready]'); await q.waitForSelector('.idle .today');
+  await p.waitForSelector('[data-a=test]'); await p.click('[data-a=home]'); await until(async () => /مفتوح/.test(await text(phone, '.dock b'))); return { phone, ipad, p, q, code, asked };
 }
 const pick = async (p, id) => { if (!await p.locator(`[data-a=ready][data-v=${id}]`).count()) await p.click('[data-a=allready]'); await p.click(`[data-a=ready][data-v=${id}]`); await p.click('[data-a=send]'); };
 const last = async d => (await d.db('calls')).sort((a, b) => b.at - a.at)[0];
@@ -147,7 +148,7 @@ const T = {
     await q.click('[data-a=settings]'); ok('إعدادات الآيباد: يرنّ وهو مفتوح', /ما دام البرنامج مفتوحًا/.test(await text(ipad, '.panel')) && await q.locator('.panel [data-a=totry]').count() === 1); await ipad.shot('open-ipad-settings'); await q.click('[data-a=closepanel]');
     await p.click('[data-a=home]'); await p.click('[data-a=settings]'); ok('إعدادات الجوال بلا زر تنبيهات لا يعمل', await p.locator('[data-a=push]').count() === 0); await p.click('[data-a=help]'); ok('المساعدة تقول إنه لا يرنّ وهو مغلق', /لا يرنّ/.test(await text(phone, '.help')) && !/ntfy|undefined|\$\{/.test(await text(phone, '.help'))); await phone.shot('open-phone-help'); await p.click('.sheet .round'); await p.click('.tool[data-a=alarm]'); ok('صوت النداء: يعيده وهو مفتوح', /خمس دقائق/.test(await text(phone, '.switch small'))); await p.click('.sheet .round');
     const s = await device('ipad', { userAgent: IPAD_UA }, { home: 1 }), r = await s.open('ipad.html#' + code); await r.waitForSelector('.steps'); ok('الآيباد في سفاري: خطوات الإضافة وسببها', /يملأ الشاشة/.test(await text(s, '.setup p'))); await s.shot('open-ipad-install'); const h = await device('ipad', { userAgent: IPAD_UA }, { home: 2 }), k = await h.open('ipad.html#' + code); await k.waitForSelector('[data-a=ready]'); ok('ومن الشاشة الرئيسية: جاهز مباشرة', true); await r.close(); await k.close();
-    await q.close(); await p.evaluate(() => { LINK.open = 0; LINK.last = 0; }); await p.click('[data-a=dock]'); ok('الجوال يعرف أنه مغلق', await until(async () => /البرنامج مغلق في الآيباد/.test(await text(phone, '.dock')) && /افتحيه/.test(await text(phone, '.dock')))); await phone.shot('open-phone-shut');
+    await q.close(); await p.waitForTimeout(1200); await p.click('[data-a=dock]'); ok('الجوال يعرف أنه مغلق', await until(async () => /البرنامج مغلق في الآيباد/.test(await text(phone, '.dock')) && /افتحيه/.test(await text(phone, '.dock')))); await phone.shot('open-phone-shut');
     await pick(p, 'food'); await until(async () => /أُرسل النداء/.test(await text(phone, '.sheet h3'))); await p.evaluate(async () => { const c = (await DB.all('calls')).sort((a, b) => b.at - a.at)[0]; await DB.put('calls', c.id, { ...c, sent: Date.now() - 30000 }); await update(c.id); }); ok('ويقول ما العمل إذا لم يصل', /مفتوح على الآيباد/.test(await text(phone, '.warn'))); await phone.shot('open-phone-late');
     const q2 = await ipad.open('ipad.html'); await q2.waitForSelector('.call'); ok('تصل المهمة حين يُفتح', /الطعام جاهز/.test(await text(ipad, '.card'))); ok('الجوال: وصل', await until(async () => /وصل النداء/.test(await text(phone, '.sheet h3')))); await q2.touchscreen.tap(60, 60); ok('وتُسمع بأول لمسة', await until(() => q2.evaluate(() => __played.length > 1)));
     // لمسة أسرع من ربع ثانية، قبل أن تعرف الصفحة هل صوتها يعمل: تُسمعه المهمة ولا تُسكتها
@@ -196,18 +197,41 @@ const T = {
     const e = await device('ipad', { userAgent: IPAD_UA }, { home: 2, nopush: 1 }), u = await e.open('ipad.html#' + code); await u.click('[data-a=ready]'); await u.click('[data-a=settings]'); ok('نظام قديم بلا تنبيهات: يقول «حدّثي الآيباد» لا «أضيفيه»', /تحديث البرامج/.test(await text(e, '.panel')) && await u.locator('.panel [data-a=toinstall]').count() === 0); await e.shot('ipad-old'); await u.click('.panel [data-a=totry]'); ok('ولا يعرض تجربة لا تصل', /وهو مفتوح|البرنامج مفتوح/.test(await text(e, 'h2')) && await u.locator('[data-a=tryclosed]').count() === 0); await u.close();
     ok('الجوال يعرف أن التنبيهات غير مفعّلة', await until(async () => ['denied', 'none'].includes((await b.db('kv', 'peer') || {}).push))); return [a, b, c, d, e];
   },
-  // جوال وآيباد رُبطا والنسخة FROM هي المنشورة، ثم نُشرت هذه: يبقى الربط والسجل، وتظهر خطوة التنبيهات وحدها، وتعمل النسختان معًا في أثناء ذلك
+  // جوال وآيباد رُبطا والنسخة FROM هي المنشورة، ثم نُشرت هذه: يبقى الربط والسجل والتنبيهات (وتظهر خطوتها وحدها إذا كانت النسخة القديمة قبل الإصدار ٤)،
+  // وتعمل النسختان معًا في أثناء ذلك
   async update(ok) {
     files = fs.mkdtempSync(path.join(os.tmpdir(), 'nida-from-')); const old = files; run('sh', ['-c', 'git archive "$1" mission | tar -x -C "$2"', 'sh', FROM, files], { cwd: ROOT });
-    const { phone, ipad, p, q, code } = await pair({ ipad: { sub: 1 } }), ver = pg => pg.evaluate(() => VER.n), shell = pg => pg.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('nida-')).join()); const v0 = await ver(q), s0 = await until(() => shell(q));
+    const { phone, ipad, p, q, code, asked } = await pair({ ipad: { sub: 1 } }), ver = pg => pg.evaluate(() => VER.n), shell = pg => pg.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('nida-')).join()); const v0 = await ver(q), s0 = await until(() => shell(q));
     await pick(p, 'food'); await q.waitForSelector('.call.ring'); await q.click('[data-a=start]'); await q.click('[data-a=done]'); await until(async () => /أنهى/.test(await text(phone, '.sheet h3'))); await p.click('.sheet .round');
-    files = ROOT; await q.reload(); await q.waitForSelector('[data-a=enable]'); const v1 = await ver(q); ok(`الآيباد: من الإصدار ${v0} إلى ${v1}، وتظهر خطوة «فعّلي النداء» وحدها`, v1 > v0 && /فعّلي النداء/.test(await text(ipad, 'h2'))); ok('ولم يتغير الربط', (await ipad.db('kv', 'cfg')).code === code); await ipad.shot('update-enable');
-    await q.click('[data-a=enable]'); await q.waitForSelector('[data-a=tryclosed]'); ok('خدمة البيت سجّلت الآيباد', ((await ipad.db('kv', 'subOn')) || {}).chans === 'a' && /الآيباد جاهز/.test(await text(ipad, 'h2'))); await ipad.shot('update-ready'); await q.click('[data-a=ready]'); await q.waitForSelector('.idle'); await q.touchscreen.tap(60, 300); await q.waitForSelector('.idle .today');
+    files = ROOT; await q.reload(); await q.waitForSelector(asked ? '.idle' : '[data-a=enable]'); const v1 = await ver(q); ok(`الآيباد: من الإصدار ${v0} إلى ${v1}، ` + (asked ? 'بلا أي خطوة' : 'وتظهر خطوة «فعّلي النداء» وحدها'), v1 > v0 && (asked || /فعّلي النداء/.test(await text(ipad, 'h2')))); ok('ولم يتغير الربط', (await ipad.db('kv', 'cfg')).code === code); await ipad.shot('update-enable');
+    if (!asked) { await q.click('[data-a=enable]'); await q.waitForSelector('[data-a=tryclosed]'); await ipad.shot('update-ready'); } ok('خدمة البيت سجّلت الآيباد', ((await ipad.db('kv', 'subOn')) || {}).chans === 'a' && (asked || /الآيباد جاهز/.test(await text(ipad, 'h2')))); if (!asked) await q.click('[data-a=ready]'); await q.waitForSelector('.idle'); await q.touchscreen.tap(60, 300); await q.waitForSelector('.idle .today');
     ok('الجوال القديم يصل إلى الآيباد الجديد', await ver(p) === v0 && await (async () => { await pick(p, 'water'); await q.waitForSelector('.call.ring'); await q.click('[data-a=start]'); await q.click('[data-a=done]'); return until(async () => /أنهى/.test(await text(phone, '.sheet h3'))); })());
     await p.reload(); await p.waitForSelector('#log'); ok('الجوال: الإصدار الجديد، والربط نفسه، والسجل باقٍ', await ver(p) === v1 && (await phone.db('kv', 'cfg')).code === code && (await phone.db('calls')).length === 2); ok('ويعرف أن الآيباد مفتوح', await until(async () => /مفتوح في الآيباد/.test(await text(phone, '.dock'))));
-    await q.click('[data-a=ready]'); await q.waitForSelector('.idle .today'); await q.click('[data-a=settings]'); ok('إعدادات الآيباد: التنبيهات مفعّلة', /يصل النداء حتى والبرنامج مغلق/.test(await text(ipad, '.panel'))); await q.click('[data-a=closepanel]'); await q.close(); await p.evaluate(() => { LINK.open = 0; LINK.last = 0; }); await p.click('[data-a=dock]'); ok('الآيباد مغلق: «سيصله تنبيه»', await until(async () => /سيصله تنبيه/.test(await text(phone, '.dock')), 12000)); await phone.shot('update-dock');
+    await q.click('[data-a=ready]'); await q.waitForSelector('.idle .today'); await q.click('[data-a=settings]'); ok('إعدادات الآيباد: التنبيهات مفعّلة', /يصل النداء حتى والبرنامج مغلق/.test(await text(ipad, '.panel'))); await q.click('[data-a=closepanel]'); await q.close(); await p.waitForTimeout(1500); await p.click('[data-a=dock]'); ok('الآيباد مغلق: «سيصله تنبيه»', await until(async () => /سيصله تنبيه/.test(await text(phone, '.dock')), 12000)); await phone.shot('update-dock');
     await pick(p, 'food'); ok('والمهمة أُرسلت', await until(async () => /أُرسل النداء/.test(await text(phone, '.sheet h3')))); const q2 = await ipad.open('ipad.html'); await q2.waitForSelector('.call'); ok('وتنتظره حين يُفتح', /الطعام جاهز/.test(await text(ipad, '.card'))); ok('الملفات المحفوظة: النسخة الجديدة وحدها', await until(async () => { const s = await shell(q2); return s && s !== s0 && !s.includes(','); }));
     fs.rmSync(old, { recursive: true }); return [phone, ipad];
+  },
+  // البرنامج في عنوانين (كلاودفلير، ونسخة GitHub): الجوال في واحد والآيباد في الآخر بالرمز نفسه، ثم العكس
+  async twin(ok) {
+    if (!OWN && !LIVE) return []; const all = [];
+    for (const [a, b, w] of [[HOUSE, GITHUB, 'الجوال في كلاودفلير والآيباد في GitHub'], [GITHUB, HOUSE, 'الجوال في GitHub والآيباد في كلاودفلير']]) {
+      const { phone, ipad, p, q } = await pair({ phone: { site: a }, ipad: { site: b } }); all.push(phone, ipad); ok(w + ': ربط', p.url().startsWith(a) && q.url().startsWith(b)); await pick(p, 'water'); await q.waitForSelector('.call.ring'); ok('والنداء يصل', /شرب الماء/.test(await text(ipad, '.card'))); await q.click('[data-a=start]'); await q.click('[data-a=done]'); ok('والجوال يعرف أنه أنهى', await until(async () => /أنهى المهمة/.test(await text(phone, '.sheet h3'))));
+    }
+    return all;
+  },
+  // إصدار جديد من نسخة GitHub إلى كلاودفلير والجهازان مربوطان: يصل إليهما وحده بلا ربط جديد، ولا يتوقف البرنامج إذا توقفت GitHub أو ردّ الموقع بخطأ
+  async fresh(ok) {
+    if (!OWN || !CLOUD) return []; const { phone, ipad, p, q, code } = await pair(), ver = pg => pg.evaluate(() => VER.n), kept = pg => pg.evaluate(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) out.push(k + ' ' + new URL(r.url).pathname); return out; }), v0 = await ver(q);
+    await pick(p, 'food'); await q.waitForSelector('.call.ring'); await q.click('[data-a=start]'); await q.click('[data-a=done]'); await until(async () => /أنهى/.test(await text(phone, '.sheet h3'))); const k0 = await until(async () => { const k = await kept(q); return k.length === 33 && k; }); ok('لا يُحفظ في الجهاز إلا ملفات البرنامج، ولا شيء من الرسائل', !!k0 && !k0.some(f => / \/(nm|file|v1)/.test(f)));
+    const g = await device('ipad', {}, { site: GITHUB }), gp = await g.open('ipad.html'); await until(async () => (await kept(gp)).length === 33 && gp.evaluate(() => !!navigator.serviceWorker.controller));   // آيباد على نسخة GitHub، للفحص الأخير
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nida-next-')), m = path.join(dir, 'mission'), sha = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(m, f))).digest('hex'); fs.cpSync(path.join(ROOT, 'mission'), m, { recursive: true });
+    for (const [f, a, b] of [['index.html', `VER = { n: ${v0},`, `VER = { n: ${v0 + 1},`], ['ipad.html', `VER = { n: ${v0},`, `VER = { n: ${v0 + 1},`], ['sw.js', /'nida-[0-9a-f]{10}'/, "'nida-next'"]]) { const x = fs.readFileSync(path.join(m, f), 'utf8'), y = x.replace(a, b); if (x === y) throw new Error('no change in ' + f); fs.writeFileSync(path.join(m, f), y); }
+    const list = JSON.parse(fs.readFileSync(path.join(m, 'site.json'))); for (const f in list.files) list.files[f] = sha(f); list.v = v0 + 1; list.id = crypto.createHash('sha256').update(JSON.stringify(list.files)).digest('hex').slice(0, 12); fs.writeFileSync(path.join(m, 'site.json'), JSON.stringify(list));
+    files = dir; ok('أخذت كلاودفلير الإصدار الجديد', await until(async () => { const u = await (await fetch(HOUSE + 'v1/update', { method: 'POST', headers: { Origin: HOUSE.slice(0, -1) } })).json(); return u.v === v0 + 1 && u.id === list.id; }, 9000, 700));   // لا تسأل الخدمة GitHub أكثر من مرة كل ٣ ثوانٍ
+    await q.reload(); await q.waitForSelector('.idle'); ok('الآيباد يفتح الإصدار الجديد بلا ربط جديد', await ver(q) === v0 + 1 && (await ipad.db('kv', 'cfg')).code === code); await p.reload(); await p.waitForSelector('#log'); ok('والجوال أيضًا، وسجلّه باقٍ', await ver(p) === v0 + 1 && (await phone.db('kv', 'cfg')).code === code && (await phone.db('calls')).length === 1); ok('والملفات المحفوظة: الجديدة وحدها', await until(async () => { const k = await kept(q); return k.length === 33 && k.every(f => f.startsWith('nida-next ')); }));
+    files = path.join(dir, 'nothing'); await q.reload(); await q.waitForSelector('.idle'); await q.touchscreen.tap(60, 300); await q.waitForSelector('.idle .today'); const t = await device('phone'), n = await t.open(''); ok('نسخة GitHub توقفت: كلاودفلير تفتح البرنامج، ولجهاز جديد أيضًا', await n.waitForSelector('[data-a=mine]', { timeout: 6000 }).then(() => true, () => false) && await ver(n) === v0 + 1);
+    await until(async () => /مفتوح/.test(await text(phone, '.dock b'))); await pick(p, 'water'); await q.waitForSelector('.call.ring'); ok('والنداء يصل', /شرب الماء/.test(await text(ipad, '.card')));
+    await gp.reload(); ok('الموقع يردّ بخطأ: يُفتح البرنامج من المحفوظ في الجهاز', await gp.waitForSelector('.keys', { timeout: 6000 }).then(() => true, () => false)); g.errors = []; files = ROOT; fs.rmSync(dir, { recursive: true }); return [phone, ipad, t];
   },
   // معالجة الصوت: ملف mp3 يتحول إلى صيغتنا بلا تشويه، وبصوت عالٍ
   async sound(ok) {
@@ -233,7 +257,7 @@ function selfCert() {
 // خدمتنا في برنامج Cloudflare المحلي، والتأجيل فيها أسرع عشر مرات (FAST)
 async function ownRelay() {
   const { Miniflare, convertV4MiniflareOptions: opts } = require(path.join(path.resolve(OWN), 'node_modules/miniflare'));
-  const mf = new Miniflare(opts({ host: '127.0.0.1', port: PORT + 1000, modules: true, scriptPath: path.join(ROOT, 'src/mission/relay/worker.js'), compatibilityDate: '2026-12-01', durableObjects: { POSTMAN: { className: 'Postman', useSQLite: true } }, bindings: { LOCAL: '1', FAST: '10' } }));
+  const mf = new Miniflare(opts({ host: '127.0.0.1', port: PORT + 1000, modules: true, scriptPath: path.join(ROOT, 'src/mission/relay/worker.js'), compatibilityDate: '2026-12-01', durableObjects: { POSTMAN: { className: 'Postman', useSQLite: true } }, kvNamespaces: ['SITE'], bindings: { LOCAL: '1', FAST: '10', SRC: GITHUB } }));
   await mf.ready; return mf;
 }
 
@@ -242,7 +266,7 @@ async function ownRelay() {
   web = PUB ? https.createServer(cert, site) : http.createServer(site); await new Promise(ok => web.listen(PORT, '127.0.0.1', ok)); relay.fast = 10; if (!REAL) rel = await relay(PORT + 1000, wire); if (!LIVE) rel2 = await relay(PORT + 1500, wire); if (OWN) own = await ownRelay(); if (!LIVE) ps = await pushService(PORT + 2000, (id, t) => dev[id] && dev[id].push(t));
   // PUBLIC: هذا المتصفح وحده يفتح عنوان الموقع من هذا الجهاز، ويقبل له شهادتنا وحدها. وبقية العناوين كما هي
   browser = await chromium.launch({ channel: 'chromium', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=user-gesture-required', ...(PUB ? [`--host-resolver-rules=MAP ${HOST}:443 127.0.0.1:${PORT}`, '--ignore-certificate-errors-spki-list=' + cert.pin] : [])], ...(PUB && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: HOST } } : {}) });
-  const names = args.length ? args : Object.keys(T).filter(k => k !== 'update'), queue = [...names], t0 = Date.now(); let bad = 0;
+  const names = args.length ? args : Object.keys(T).filter(k => k !== 'update' && k !== 'fresh'), queue = [...names], t0 = Date.now(); let bad = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) {
       const name = queue.shift(), out = [], ok = (w, v) => { out.push((v ? '  ✓ ' : '  ✗ ') + w); if (!v) bad++; }; let ds = [], s = Date.now();

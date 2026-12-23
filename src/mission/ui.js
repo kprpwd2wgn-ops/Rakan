@@ -1,5 +1,5 @@
 /* ===== أدوات الشاشات المشتركة بين الجوال والآيباد ===== */
-const VER = { n: 4, day: '23 ديسمبر 2026' };
+const VER = { n: 5, day: '23 ديسمبر 2026' };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');

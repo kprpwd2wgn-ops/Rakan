@@ -12,7 +12,8 @@ function pick(m) {
   for (const b of document.querySelectorAll('button[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === m);
   $('heroPic').src = `bathroom/hero-${m}.webp`; draw(); look(m);
 }
-for (const b of document.querySelectorAll('[data-pick]')) b.addEventListener('click', () => pick(b.dataset.pick));
+for (const b of document.querySelectorAll('[data-pick]')) b.addEventListener('click', e => { pick(b.dataset.pick); try { history.replaceState(null, '', '#' + model); } catch {} if (b.tagName === 'A') { e.preventDefault(); $('model').scrollIntoView(); } });
+addEventListener('hashchange', () => { const m = location.hash.slice(1); if ((m === 'a' || m === 'b') && m !== model) pick(m); });
 let last = 0;
 new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== last) { last = w; draw(); } }).observe(document.documentElement);
 document.fonts && document.fonts.ready.then(draw);

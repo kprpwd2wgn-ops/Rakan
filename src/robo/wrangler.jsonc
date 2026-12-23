@@ -1,6 +1,6 @@
 {
   // «روبو يشرح» في Cloudflare: https://robo.almuhimma.workers.dev (الشرح في أعلى worker.js)
-  // يلزم رفعه حين يتغير worker.js أو هذا الملف فقط (كما في HANDOFF.md، المهمة م). أما البرامج وأصواتها فتأخذها الخدمة بنفسها من نسخة GitHub Pages
+  // يلزم رفعه حين يتغير worker.js أو هذا الملف فقط (كما في HANDOFF.md، المهمة ن). أما البرامج وأصواتها فتأخذها الخدمة بنفسها من نسخة GitHub Pages
   "name": "robo",
   "main": "worker.js",
   "compatibility_date": "2026-12-17",

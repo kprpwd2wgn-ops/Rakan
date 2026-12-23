@@ -1,10 +1,10 @@
 #!/bin/bash
-# Fetches what ear.py needs into .ear/ (not in git): a Python with faster-whisper, and Whisper small (CTranslate2, int8, 248 MB).
+# Fetches what ear.py and english.py need into .ear/ (not in git): a Python with faster-whisper, and Whisper small (CTranslate2, int8, 248 MB).
 # The model comes from npm in four packages, since a cloud session reaches package registries but not huggingface.
 set -e
 cd "$(dirname "$0")/../.."
 mkdir -p .ear/dl && cd .ear
-[ -x venv/bin/python3 ] || { python3 -m venv venv; venv/bin/pip -q install faster-whisper numpy; }
+[ -x venv/bin/python3 ] || { python3 -m venv venv; venv/bin/pip -q install faster-whisper numpy cmudict num2words; }
 if [ ! -s whisper-small/model.bin ]; then
   mkdir -p whisper-small
   for i in 0 1 2 3; do

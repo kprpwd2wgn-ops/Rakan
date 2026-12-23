@@ -45,7 +45,7 @@ function linked() {
   full(`<div class="scene">${TABLET('ok')}${ROCKET('awake')}</div><h2>ارتبط الآيباد بجوالك</h2><p id="lk"></p>
 <button class="btn go" data-a="test">أرسلي نداء تجربة</button><button class="link" data-a="home">إلى المهمات</button>`); WHERE = 'linked'; paintLinked();
 }
-function paintLinked() { const p = $('#lk'); if (p) p.textContent = PEER && PEER.push === 'granted' ? 'التنبيهات مفعّلة: يصله النداء حتى والبرنامج مغلق.' : 'أكملي الخطوات على الآيباد حتى تتفعّل التنبيهات.'; }
+function paintLinked() { const p = $('#lk'); if (p) p.textContent = !WAKE ? 'اتركي البرنامج مفتوحًا على شاشة الآيباد حتى يرنّ.' : PEER && PEER.push === 'granted' ? 'التنبيهات مفعّلة: يصله النداء حتى والبرنامج مغلق.' : 'أكملي الخطوات على الآيباد حتى تتفعّل التنبيهات.'; }
 
 /* ---------- الشاشة الرئيسية ---------- */
 function home() {
@@ -62,7 +62,7 @@ function dockState() {
   if (LINK.wait) return ['', 'أبحث عن الآيباد', 'لحظة واحدة'];
   const shut = LINK.last > LINK.open;                      // سألناه ولم يردّ
   if (PEER.push === 'granted') return ['ok', 'الآيباد جاهز للنداء', (shut ? 'البرنامج مغلق فيه: سيصله تنبيه. ' : 'يصله النداء ولو كان مغلقًا. ') + 'آخر اتصال ' + ago(PEER.at)];
-  return ['', shut ? 'البرنامج مغلق في الآيباد' : 'لا أرى الآيباد الآن', 'التنبيهات غير مفعّلة فيه، فلن يرنّ حتى يُفتح'];
+  return ['', shut ? 'البرنامج مغلق في الآيباد' : 'لا أرى الآيباد الآن', WAKE ? 'التنبيهات غير مفعّلة فيه، فلن يرنّ حتى يُفتح' : 'افتحيه حتى يرنّ. آخر اتصال ' + ago(PEER.at)];
 }
 function paintDock() { const d = $('#dock'); if (!d) return; const [c, a, b] = dockState(); d.innerHTML = `<button class="dock" data-a="dock">${TABLET(c)}<span><b>${a}</b>${b}</span></button>`; }
 ACT.dock = () => { if (!PEER) return pair(); LINK.err = undefined; if (NET && NET.state === 'on') return ping(true); online(); };
@@ -154,7 +154,7 @@ ACT.emoji = v => { draft.e = v; draft.img = null; draft.th = ''; closeSheet(); p
 ACT.alarm = () => paintAlarm(sheet('صوت النداء', ''));
 function paintAlarm(el) {
   el.innerHTML = `<div class="stack">${ALARMS.map(a => `<div class="opt ${draft.snd === a[0] ? 'on' : ''}"><em>${a[1]}</em><button data-a="setalarm" data-v="${a[0]}" aria-pressed="${draft.snd === a[0]}">${a[2]}</button><button class="hear" data-a="hear" data-v="${a[0]}" aria-label="اسمعي ${a[2]}">${ICON.play}</button></div>`).join('')}
-<button class="switch" role="switch" aria-checked="${!!draft.rep}" data-a="rep"><span>كرّري النداء حتى يردّ<small>إذا كان البرنامج مغلقًا يعود التنبيه بعد دقيقة، ثم ٣، ثم ٦، ثم ١١ دقيقة.</small></span><i></i></button><button class="btn" data-a="close">تم</button></div>`;
+<button class="switch" role="switch" aria-checked="${!!draft.rep}" data-a="rep"><span>كرّري النداء حتى يردّ<small>${WAKE ? 'إذا كان البرنامج مغلقًا يعود التنبيه بعد دقيقة، ثم ٣، ثم ٦، ثم ١١ دقيقة.' : 'يعيده حتى يلمس طفلك الشاشة، خمس دقائق على الأكثر.'}</small></span><i></i></button><button class="btn" data-a="close">تم</button></div>`;
 }
 ACT.setalarm = v => { draft.snd = PREF.snd = v; savePref(); SND.hush(); SND.alarm(v); paintAlarm($('.in')); const t = $('.tool[data-a=alarm]'); if (t) t.lastChild.textContent = alarmOf(v)[2]; };
 ACT.hear = v => { SND.hush(); SND.alarm(v); };
@@ -239,7 +239,7 @@ async function update(id) {
   const li = (on, now, w, t) => `<li class="${on ? 'on' : now ? 'now' : ''}"><i>${on ? ICON.check : ''}</i><span>${w}</span><small>${on && t ? clock(t) : ''}</small></li>`;
   const late = stage === 'sent' && Date.now() - c.sent > 25000, soon = stage === 'sent' && !late;
   el.innerHTML = `<div class="what"><span class="disc">${discIn(c)}</span><b>${esc(nameOf(c))}</b></div>
-${c.err ? `<p class="warn">${esc(c.err)}</p>` : ''}${late ? `<p class="warn">لم يصل بعد. تأكدي أن الآيباد متصل بالإنترنت، وسيصله النداء وحده حين يتصل.</p>` : ''}
+${c.err ? `<p class="warn">${esc(c.err)}</p>` : ''}${late ? `<p class="warn">لم يصل بعد. ${WAKE ? 'تأكدي أن الآيباد متصل بالإنترنت، وسيصله النداء وحده حين يتصل.' : 'تأكدي أن البرنامج مفتوح على الآيباد وأنه متصل بالإنترنت، وسيصله النداء وحده.'}</p>` : ''}
 <ol class="trail">${li(c.sent || c.got, !c.err, 'أُرسل من جوالك', c.sent)}${li(c.got || c.start, c.sent, 'وصل إلى الآيباد', c.got || c.start)}${li(c.start || c.done, c.got, c.test ? 'سمعه' : 'بدأ المهمة', c.start || c.done)}${c.test ? '' : li(c.done, c.start, 'أنهى المهمة' + (c.done && c.dur ? ' خلال ' + minutes(Math.round(c.dur / 60000)) : ''), c.done)}</ol>
 <div class="stack">${stage === 'err' ? `<button class="btn go" data-a="retry" data-v="${id}">أعيدي الإرسال</button>` : stage === 'up' ? '' : `<button class="btn" data-a="close">تم</button>`}
 ${stage === 'got' || late || stage === 'stop' || stage === 'done' ? `<button class="btn soft" data-a="recall" data-v="${id}">${ICON.repeat} ${stage === 'done' || stage === 'stop' ? 'أرسليها مرة ثانية' : 'نادِيه مرة أخرى'}</button>` : ''}
@@ -266,7 +266,7 @@ ACT.settings = () => paintSettings(sheet('الإعدادات', ''));
 function paintSettings(el) {
   const st = pushState(), on = !!PREF.push && st === 'granted';
   el.innerHTML = `<div class="stack">${PEER ? `<button class="btn soft" data-a="test">${ICON.bell} أرسلي نداء تجربة</button>` : ''}<button class="btn soft" data-a="pair">${ICON.pad} رمز الربط</button>
-<button class="switch" role="switch" aria-checked="${on}" data-a="push"><span>نبّهيني حين يبدأ وحين ينتهي<small>${st === 'denied' ? 'التنبيهات ممنوعة. اسمحي بها من إعدادات الجوال.' : st === 'none' ? (IOS && !INSTALLED ? 'يعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'هذا المتصفح لا يدعم التنبيهات.') : 'يصلك تنبيه حتى والبرنامج مغلق في جوالك.'}</small></span><i></i></button>
+${st === 'off' ? '' : `<button class="switch" role="switch" aria-checked="${on}" data-a="push"><span>نبّهيني حين يبدأ وحين ينتهي<small>${st === 'denied' ? 'التنبيهات ممنوعة. اسمحي بها من إعدادات الجوال.' : st === 'none' ? (IOS && !INSTALLED ? 'يعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'هذا المتصفح لا يدعم التنبيهات.') : 'يصلك تنبيه حتى والبرنامج مغلق في جوالك.'}</small></span><i></i></button>`}
 ${INSTALL ? `<button class="btn soft" data-a="install">${ICON.plusbox} أضيفي البرنامج إلى شاشة الجوال</button>` : ''}
 <button class="btn soft" data-a="help">كيف يعمل؟ ولماذا لا أسمع صوتًا؟</button><button class="link" data-a="unlink">فكّ الربط والبدء من جديد</button>
 <p class="ver">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`;
@@ -281,15 +281,17 @@ ACT.install = async () => { const p = INSTALL; INSTALL = null; closeSheet(); if 
 let _sure = 0;
 ACT.unlink = async (v, b) => {
   if (Date.now() - _sure > 5000) { _sure = Date.now(); b.textContent = 'اضغطي مرة ثانية للتأكيد'; b.style.color = 'var(--bad)'; return; }
-  if (NET) NET.stop(); NET = null; await pushTopics(CFG, '').catch(() => {}); for (const k of ['cfg', 'peer', 'since:bq', 'subOn']) await DB.del('kv', k); for (const c of await DB.all('calls')) { await DB.del('calls', c.id); await DB.del('media', c.id); } CFG = PEER = null; PREF.push = 0; savePref(); draft = blank(); welcome();
+  if (NET) NET.stop(); NET = null; await pushTopics(CFG, '').catch(() => {}); await forgetSince(); for (const k of ['cfg', 'peer', 'subOn']) await DB.del('kv', k); for (const c of await DB.all('calls')) { await DB.del('calls', c.id); await DB.del('media', c.id); } CFG = PEER = null; PREF.push = 0; savePref(); draft = blank(); welcome();
 };
 ACT.help = () => sheet('كيف يعمل؟', `<div class="help">
 <p><b>البرنامج مفتوح في الآيباد</b>يرنّ بصوت عالٍ ولو كان الآيباد صامتًا، ويقول «بدأت المهمة الآن!»، ثم يُسمعه صوتك ويُريه الصورة، ويكرّر حتى يلمس الشاشة.</p>
-<p><b>البرنامج مغلق في الآيباد</b>يصل تنبيه فيه نص المهمة، بصوت الآيباد العادي للتنبيهات. حين يضغطه يرى الصورة ويسمع صوتك. نظام الآيباد لا يسمح بأكثر من ذلك لبرنامج مغلق.</p>
+${WAKE ? `<p><b>البرنامج مغلق في الآيباد</b>يصل تنبيه فيه نص المهمة، بصوت الآيباد العادي للتنبيهات. حين يضغطه يرى الصورة ويسمع صوتك. نظام الآيباد لا يسمح بأكثر من ذلك لبرنامج مغلق.</p>
 <p><b>لا أسمع التنبيه والبرنامج مغلق</b>في الآيباد: ارفعي الصوت، وأوقفي الوضع الصامت و«عدم الإزعاج»، ثم الإعدادات، الإشعارات، «نداء المهمة»، وفعّلي الأصوات.</p>
-<p><b>أريد الصوت العالي دائمًا</b>اتركي البرنامج مفتوحًا على الآيباد واضغطي فيه «الشاشة مضاءة»، ويبقى الشاحن موصولًا.</p>
+<p><b>أريد الصوت العالي دائمًا</b>اتركي البرنامج مفتوحًا على الآيباد واضغطي فيه «الشاشة مضاءة»، ويبقى الشاحن موصولًا.</p>`
+: `<p><b>البرنامج مغلق في الآيباد</b>لا يرنّ. تنتظره المهمة ١٢ ساعة، وترنّ إذا فُتح خلال ربع ساعة. فاتركيه مفتوحًا، وزر «الشاشة مضاءة» مضغوط، والشاحن موصول.</p>
+<p><b>لا أسمع شيئًا</b>ارفعي صوت الآيباد من أزراره. وإذا كُتب «المس هنا لأستعد» فالمسي الشاشة مرة، فالآيباد لا يسمح بالصوت قبل أول لمسة.</p>`}
 <p><b>متى لا يصل النداء؟</b>إذا انقطع الإنترنت عن أحد الجهازين. يصل وحده حين يعود الاتصال، خلال ١٢ ساعة.</p>
-<p><b>لا تعتمدي عليه في الدواء أو الطوارئ</b>الإيصال يمر بخدمة مجانية اسمها ntfy، وقد تتأخر أو تتوقف.</p>
+<p><b>لا تعتمدي عليه في الدواء أو الطوارئ</b>الإيصال يمر بخدمات مجانية على الإنترنت، وقد تتأخر أو تتوقف.</p>
 <p><b>الخصوصية</b>النص والصورة والصوت مشفّرة برمز الربط، فلا تستطيع خدمة الإيصال قراءتها. لا تعطي الرمز لأحد.</p></div>`);
 
 /* ---------- الاتصال ---------- */

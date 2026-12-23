@@ -1,5 +1,5 @@
 /* ===== أدوات الشاشات المشتركة بين الجوال والآيباد ===== */
-const VER = { n: 1, day: '22 ديسمبر 2026' };
+const VER = { n: 2, day: '22 ديسمبر 2026' };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -56,4 +56,4 @@ async function startWorker(onMessage) {
 async function clearNotes(id) {
   try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); const r = await swReg(); if (r) for (const n of await r.getNotifications()) if (!id || (n.data && n.data.id === id)) n.close(); } catch (e) {}
 }
-const netWord = e => !navigator.onLine ? 'لا يوجد اتصال بالإنترنت.' : e.code === 0 ? 'لم أصل إلى خدمة الإيصال. تأكدي من الإنترنت، ثم جرّبي مرة أخرى.' : e.why === 42908 ? 'وصلنا إلى حد اليوم في خدمة الإيصال المجانية: ' + D(250) + ' رسالة. يتجدد الحد كل يوم.' : e.code === 429 ? 'خدمة الإيصال مشغولة الآن. جرّبي بعد نصف دقيقة.' : e.code === 413 ? 'الرسالة أكبر من المسموح. قصّري النص أو الصوت.' : 'خدمة الإيصال لا ترد الآن. جرّبي بعد دقيقة.';
+const netWord = e => !navigator.onLine ? 'لا يوجد اتصال بالإنترنت.' : e.code === 0 ? 'لم أصل إلى خدمة الإيصال. تأكدي من الإنترنت، ثم جرّبي مرة أخرى.' : e.why === 42908 ? 'وصلنا إلى حد اليوم في خدمة الإيصال المجانية. يتجدد الحد كل يوم.' : e.code === 429 ? 'خدمة الإيصال مشغولة الآن. جرّبي بعد نصف دقيقة.' : e.code === 413 ? 'الرسالة أكبر من المسموح. قصّري النص أو الصوت.' : 'خدمة الإيصال لا ترد الآن. جرّبي بعد دقيقة.';

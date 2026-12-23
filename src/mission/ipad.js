@@ -1,13 +1,13 @@
 /* ===== الآيباد: ينتظر النداء، ويرنّ، ويقول المهمة، ثم يخبر الجوال متى بدأ الطفل ومتى أنهى ===== */
 let CFG = null, NET = null, NOW = null, WHERE = '', PANEL = null, LAMP = null, said = 0, saidSnd = false;
-const PREF = { lamp: 0, skip: 0 };
+const PREF = { lamp: WAKE ? 0 : 1, skip: 0 };              // بلا خدمة توقظه لا يرنّ إلا والشاشة مضاءة
 const savePref = () => kv('pref', { ...PREF }).catch(() => {});
 const show = (cls, html) => { WHERE = cls.split(' ')[0]; app.innerHTML = `<section class="${cls}"><div class="stars"></div>${html}</section>`; };
 const setup = html => show('setup', `<div class="in">${html}</div>`);
 
 /* ---------- التجهيز (مرة واحدة) ---------- */
 function installView() {
-  setup(`${ROCKET('awake big', 1)}<h2>ضعي البرنامج في شاشة الآيباد</h2><p>بهذا يصل النداء بصوت حتى والبرنامج مغلق.</p>${installSteps}
+  setup(`${ROCKET('awake big', 1)}<h2>ضعي البرنامج في شاشة الآيباد</h2><p>${WAKE ? 'بهذا يصل النداء بصوت حتى والبرنامج مغلق.' : 'بهذا يملأ الشاشة، ويبقى مربوطًا بجوالك.'}</p>${installSteps}
 ${CFG ? `<div class="note">إذا طلب البرنامج رمزًا بعد فتحه، فهو:${codeHTML(CFG.code)}</div>` : ''}<button class="link" data-a="skipinstall">أكمل هنا بدون إضافة</button>`);
 }
 ACT.skipinstall = () => { PREF.skip = 1; savePref(); if (!CFG) return codeView(); online(); hello(0); return enableView(); };
@@ -15,14 +15,14 @@ function codeView(msg) {
   setup(`<h2>اكتبي رمز الربط</h2><p>${msg || 'الرمز في جوالك تحت المربع: اثنا عشر رقمًا.'}</p>${codeHTML('', 0)}${keysHTML}`); PAD.open(link);
 }
 async function link(code) {
-  if (NET) { NET.stop(); NET = null; } CFG = await makeCfg('ipad', code); await kv('cfg', CFG); for (const k of ['subOn', 'since:aq', 'outbox']) await DB.del('kv', k);
+  if (NET) { NET.stop(); NET = null; } CFG = await makeCfg('ipad', code); await kv('cfg', CFG); await forgetSince(); for (const k of ['subOn', 'outbox']) await DB.del('kv', k);
   // في سفاري قبل الإضافة: نخبر الجوال أن الرابط فُتح، ولا نعدّه مربوطًا حتى يُفتح البرنامج من الشاشة الرئيسية
   if (IOS && !INSTALLED && !PREF.skip) { send(CFG, 'q', { t: 'step' }).catch(() => {}); return installView(); }
   online(); hello(0); return enableView();
 }
 function enableView() {
   const s = pushState();
-  if (s === 'none') return tryView();
+  if (s === 'none' || s === 'off') return tryView();
   if (s === 'granted') return turnOn();
   setup(s === 'denied' ? `${ROCKET('big', 1)}<h2>التنبيهات ممنوعة</h2><p>افتحي في الآيباد: الإعدادات، ثم الإشعارات، ثم «نداء المهمة»، وفعّلي «السماح بالإشعارات» و«الأصوات».</p><button class="btn go" data-a="enable">فعّلتُها</button><button class="link" data-a="tryview">أكمل بدونها</button>`
     : `${ROCKET('awake big', 1)}<h2>فعّلي النداء</h2><p>اضغطي الزر، ثم اختاري «سماح» في الرسالة التي تظهر.</p><button class="btn go" data-a="enable">${ICON.bell} فعّلي النداء</button>`);
@@ -35,16 +35,16 @@ async function turnOn() {
   catch (e) { console.warn('push', e); setup(`${ROCKET('big', 1)}<h2>لم تتفعّل التنبيهات</h2><p>${netWord(e)}</p><button class="btn go" data-a="enable">جرّبي مرة أخرى</button><button class="link" data-a="tryview">أكمل بدونها</button>`); }
 }
 function tryView(ok) {
-  setup(`${ROCKET('awake big', 1)}<h2>${ok ? 'الآيباد جاهز' : 'يعمل والبرنامج مفتوح'}</h2><p>${ok ? 'ارفعي صوت الآيباد، ثم اسمعي النداء.' : 'التنبيهات غير متاحة هنا، فاتركي البرنامج مفتوحًا حتى يرنّ. ارفعي الصوت، ثم اسمعي النداء.'}</p>
+  setup(`${ROCKET('awake big', 1)}<h2>${ok || !WAKE ? 'الآيباد جاهز' : 'يعمل والبرنامج مفتوح'}</h2><p>${ok ? 'ارفعي صوت الآيباد، ثم اسمعي النداء.' : !WAKE ? 'يرنّ ما دام البرنامج مفتوحًا، فاتركيه على الشاشة، ومعه الشاحن. ارفعي الصوت، ثم اسمعي النداء.' : 'التنبيهات غير متاحة هنا، فاتركي البرنامج مفتوحًا حتى يرنّ. ارفعي الصوت، ثم اسمعي النداء.'}</p>
 <button class="btn go" data-a="tryring">${ICON.sound} اسمعي النداء</button>${ok ? `<button class="btn soft" data-a="tryclosed">جرّبي والبرنامج مغلق</button>` : ''}<button class="btn ok" data-a="ready">${ICON.check} تم، سلّميه لطفلك</button>`);
 }
 ACT.tryring = async () => { SND.hush(); await until(() => SND.ready, 1500); const s = SND.alarm('rattle'); await wait(s * 1000 + 150); await SND.say('test'); };
 ACT.tryclosed = async (v, b) => {
   b.disabled = true;
-  try { await send(CFG, 'a', { t: 'go', id: newId(), x: '', e: '🔔', snd: 'rattle', test: 1 }, { delay: '15s', p: '5' }); b.textContent = 'اخرجي من البرنامج الآن. يصل التنبيه بعد ١٥ ثانية.'; await wait(20000); if (b.isConnected) { b.disabled = false; b.textContent = 'جرّبي والبرنامج مغلق'; } }
+  try { await send(CFG, 'a', { t: 'go', id: newId(), x: '', e: '🔔', snd: 'rattle', test: 1 }, { delay: '15s', p: '5' }, [WAKE]); b.textContent = 'اخرجي من البرنامج الآن. يصل التنبيه بعد ١٥ ثانية.'; await wait(20000); if (b.isConnected) { b.disabled = false; b.textContent = 'جرّبي والبرنامج مغلق'; } }
   catch (e) { b.disabled = false; toast(netWord(e)); }
 };
-ACT.ready = () => { closePanel(); return idle(); };
+ACT.ready = () => { closePanel(); if (PREF.lamp && !LAMP) lamp(true); return idle(); };
 async function until(f, ms) { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait(40); return f(); }
 
 /* ---------- الانتظار ---------- */
@@ -65,7 +65,7 @@ function paintNet() {
   const n = $('#net'); if (!n) return; const on = NET && NET.state === 'on', p = pushState() === 'granted';
   n.className = 'chip ' + (on ? 'ok' : 'bad'); n.lastChild.textContent = !on ? (navigator.onLine ? 'أتصل بالقيادة' : 'لا يوجد إنترنت') : !SND.ready ? 'ينتظر لمسة' : p ? 'جاهز للنداء' : 'جاهز وهو مفتوح';
 }
-ACT.awake = async () => { await until(() => SND.ready, 1500); SND.pop(); hello(0); return idle(); };
+ACT.awake = async () => { if (PREF.lamp && !LAMP) lamp(true); await until(() => SND.ready, 1500); SND.pop(); hello(0); return idle(); };
 ACT.open = id => openCall(id);
 
 /* ---------- الشاشة مضاءة ---------- */
@@ -97,7 +97,7 @@ async function callView(c, live) {
     if (m === undefined) m = null; me.m = m; if (NOW === me && (c.img || m === null) && !quick) { const k = $('.call .card'); if (k) k.outerHTML = cardHTML(c, m); }
     if (m && m.img && !c.th) { const th = await thumb(m.img).catch(() => ''); if (th) { c.th = th; DB.change('calls', c.id, k => k && { ...k, th }); } }
   });
-  if (live) { lamp(true); if (SND.ctx) SND.unlock(); if (await until(() => SND.ready, 250)) ring(me); else { me.wait = true; paintCall(); } }
+  if (live) { lamp(true); if (SND.ctx) SND.unlock(); const on = await until(() => SND.ready, 250); if (NOW !== me || me.calm) return; if (on) ring(me); else { me.wait = true; paintCall(); } }
 }
 function paintCall() {
   const { c, live, wait: w, m, done } = NOW, on = live && !NOW.calm, old = !live && !c.done && !NOW.seen;
@@ -128,7 +128,7 @@ async function seen(me) {
 }
 // أول لمسة: توقف الرنين. وإذا كان الصوت مقفلًا (فُتح البرنامج من التنبيه) فهي تشغّله وتُسمعه المهمة
 ACT.touch = async () => {
-  const me = NOW; if (!me || !me.live) return; if (!me.wait) { if (!me.calm) { await seen(me); if (NOW === me) paintCall(); } return; }
+  const me = NOW; if (!me || !me.live) return; if (!me.wait && (me.run || me.calm)) { if (!me.calm) { await seen(me); if (NOW === me) paintCall(); } return; }
   await seen(me); paintCall(); if (await until(() => SND.ready, 1500) && NOW === me) { SND.pop(); await wait(200); await speak(me); }
 };
 ACT.hearcall = async () => { const me = NOW; if (!me) return; if (me.live && !me.told) { await seen(me); if (NOW === me && WHERE === 'call') paintCall(); } SND.hush(); if (await until(() => SND.ready, 1500)) await speak(me); };
@@ -184,13 +184,13 @@ function closePanel() { if (PANEL) { PANEL.remove(); PANEL = null; } }
 ACT.closepanel = closePanel;
 ACT.settings = () => {
   closePanel(); const p = PANEL = document.createElement('div'); p.className = 'panel'; const s = pushState();
-  p.innerHTML = `<div role="dialog" aria-modal="true" aria-label="إعدادات الوالدين"><header><h3>إعدادات الوالدين</h3><button class="round" data-a="closepanel" aria-label="إغلاق">${ICON.x}</button></header><p>رمز الربط</p>${codeHTML(CFG.code)}<p>${s === 'granted' ? 'التنبيهات مفعّلة: يصل النداء حتى والبرنامج مغلق.' : s === 'none' ? 'التنبيهات تعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'التنبيهات غير مفعّلة، فلا يرنّ إلا وهو مفتوح.'}</p>
-<button class="btn go" data-a="${s === 'granted' ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
+  p.innerHTML = `<div role="dialog" aria-modal="true" aria-label="إعدادات الوالدين"><header><h3>إعدادات الوالدين</h3><button class="round" data-a="closepanel" aria-label="إغلاق">${ICON.x}</button></header><p>رمز الربط</p>${codeHTML(CFG.code)}<p>${s === 'granted' ? 'التنبيهات مفعّلة: يصل النداء حتى والبرنامج مغلق.' : s === 'off' ? 'يرنّ ما دام البرنامج مفتوحًا على الشاشة.' : s === 'none' ? 'التنبيهات تعمل بعد إضافة البرنامج إلى الشاشة الرئيسية.' : 'التنبيهات غير مفعّلة، فلا يرنّ إلا وهو مفتوح.'}</p>
+<button class="btn go" data-a="${s === 'granted' || s === 'off' ? 'totry' : s === 'none' ? 'toinstall' : 'enable2'}">${s === 'granted' || s === 'off' ? 'جرّبي النداء' : s === 'none' ? 'كيف أضيفه؟' : 'فعّلي التنبيهات'}</button><button class="btn soft hold" data-hold><span>اضغطي ثلاث ثوانٍ لفكّ الربط</span></button><p style="font-size:15px">الإصدار ${D(VER.n)}، ${D(VER.day)}</p></div>`; document.body.append(p);
   const h = $('[data-hold]', p); let t; const off = () => { clearTimeout(t); h.classList.remove('on'); }; h.onpointerdown = () => { h.classList.add('on'); t = setTimeout(unlink, 3000); }; h.onpointerup = h.onpointerleave = h.onpointercancel = off; h.oncontextmenu = e => e.preventDefault();
 };
-ACT.totry = () => { closePanel(); tryView(true); }; ACT.toinstall = () => { closePanel(); installView(); }; ACT.enable2 = () => { closePanel(); enableView(); };
+ACT.totry = () => { closePanel(); tryView(!!WAKE); }; ACT.toinstall = () => { closePanel(); installView(); }; ACT.enable2 = () => { closePanel(); enableView(); };
 async function unlink() {
-  closePanel(); if (NET) NET.stop(); NET = null; await pushTopics(CFG, '').catch(() => {}); for (const k of ['cfg', 'subOn', 'since:aq', 'outbox']) await DB.del('kv', k); for (const c of await DB.all('calls')) { await DB.del('calls', c.id); await DB.del('media', c.id); } CFG = null; codeView();
+  closePanel(); if (NET) NET.stop(); NET = null; await pushTopics(CFG, '').catch(() => {}); await forgetSince(); for (const k of ['cfg', 'subOn', 'outbox']) await DB.del('kv', k); for (const c of await DB.all('calls')) { await DB.del('calls', c.id); await DB.del('media', c.id); } CFG = null; codeView();
 }
 // فُتح رابط الآيباد في جوال الأم نفسه
 function wrongDevice(code) {

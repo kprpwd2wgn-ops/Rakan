@@ -1,14 +1,22 @@
 /* ===== نداء المهمة: الأساس المشترك بين صفحة الجوال وصفحة الآيباد وعامل الخدمة sw.js =====
    يُدرَج هذا الملف في الثلاثة عند البناء (python3 src/build.py mission).
 
-   كيف تصل المهمة: الجوال يرسل رسالة مشفّرة إلى خدمة الإيصال المجانية ntfy (SRV)، والخدمة توصلها إلى الآيباد بطريقتين معًا:
-   مباشرة إذا كانت الصفحة مفتوحة (listen)، وبتنبيه من نظام الآيباد إذا كان البرنامج مغلقًا (pushOn ثم حدث push في sw.js).
+   كيف تصل المهمة: الجوال يرسل رسالة مشفّرة إلى خدمات الإيصال كلها معًا (SRVS)، والآيباد يستمع إليها كلها ويأخذ أول نسخة تصل،
+   فلا يتوقف البرنامج إذا توقفت واحدة منها. هذا والصفحة مفتوحة (listen). أما والبرنامج مغلق فتوقظه خدمة البيت وحدها (HOME) بتنبيه من
+   نظام الآيباد (pushOn ثم حدث push في sw.js)، وما دام عنوانها فارغًا لا يرنّ الآيباد إلا والبرنامج مفتوح، وتقول الشاشات ذلك.
    رمز الربط (١٢ رقمًا) يصنع المفتاح وأسماء القنوات، فلا تقرأ الخدمة شيئًا من المهمة: لا النص ولا الصورة ولا الصوت.
 
    القنوات:  a إلى الآيباد (تنبّهه)  ·  b إلى الجوال: بدأ وأنهى (تنبّهه)  ·  q بين الجهازين بلا تنبيه: وصل، أنا هنا
              r تذكير الآيباد لنفسه حتى يردّ الطفل  ·  m ملفات الصورة والصوت (تُحذف من الخدمة بعد ٣ ساعات) */
-const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname);
-const SRV = LOCAL ? 'http://127.0.0.1:' + (1000 + +self.location.port) : 'https://ntfy.sh';   // للتجربة: خدمة محلية على منفذ الصفحة + ١٠٠٠
+// خدمة البيت (src/mission/relay/worker.js في Cloudflare): يُكتب عنوانها هنا بعد تشغيلها، مثل 'https://nida.اسم.workers.dev'
+const HOME = '';
+// خدمتان عامتان مجانيتان من نوع ntfy، بلا حساب، تقبلان الإرسال من صفحات الويب وليس فيهما تنبيهات ويب (فُحصتا يوم ٢٢ ديسمبر ٢٠٢٦).
+// أما ntfy.sh فترفض منذ ١٦ ديسمبر ٢٠٢٦ كل إرسال من صفحة في موقع آخر، فلا تُستعمل ولا يُلتف على رفضها
+const PUBLIC = ['https://ntfy.adminforge.de', 'https://ntfy.hostux.net'];
+// للتجربة: خدمتان محليتان على منفذ الصفحة + ١٠٠٠ و+ ١٥٠٠، والأولى فيها تنبيهات إلا إذا كان منفذ الصفحة فرديًا
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname), PORT = +self.location.port;
+const SRVS = LOCAL ? [1000, 1500].map(n => 'http://127.0.0.1:' + (PORT + n)) : [HOME, ...PUBLIC].filter(Boolean);
+const WAKE = LOCAL ? (PORT % 2 ? '' : SRVS[0]) : HOME;
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const D = s => String(s).replace(/[0-9]/g, d => AR[d]);
@@ -86,25 +94,28 @@ const unseal = async (cfg, ch, s) => { try { return JSON.parse(TD.decode(await u
 /* ---------- الشبكة ---------- */
 // code: رقم HTTP (وصفر إذا انقطع الاتصال)، وwhy: رقم ntfy للسبب: 42901 طلبات كثيرة في لحظة، و42908 انتهى حد اليوم من الرسائل
 class NetError extends Error { constructor(code, msg, why) { super(msg || 'http ' + code + (why ? ' / ' + why : '')); this.code = code; this.why = why || 0; } }
-const busy = e => e.why === 42901;
-async function http(path, opt = {}, ms = 20000) {
+const busy = e => e.why === 42901, refused = e => e.code >= 400 && e.code < 500 && e.code !== 408 && !busy(e);
+async function http(url, opt = {}, ms = 20000) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try {
-    const r = await fetch(/^https?:/.test(path) ? path : SRV + path, { ...opt, signal: c.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const r = await fetch(url, { ...opt, signal: c.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!r.ok) throw new NetError(r.status, '', await r.json().then(j => j.code, () => 0));
     return { json: await (opt.bin ? null : r.json().catch(() => null)), bin: opt.bin ? await r.arrayBuffer() : null };
   } catch (e) { throw e instanceof NetError ? e : new NetError(0, e && e.message); } finally { clearTimeout(t); }
 }
 // يعيد المحاولة إذا انقطع الاتصال، أو كانت الخدمة مشغولة (تسمح بـ ٦٠ طلبًا دفعة ثم بواحد كل ٥ ثوانٍ)، ولا يعيدها إذا رفضت الطلب (٤٠٠ وما فوقها)
 async function retry(fn, n = 3) {
-  for (let i = 1; ; i++) try { return await fn(); } catch (e) { if (i >= n || (e.code >= 400 && e.code < 500 && e.code !== 408 && !busy(e))) throw e; await sleep(busy(e) ? 5200 * i : 600 * i * i); }
+  for (let i = 1; ; i++) try { return await fn(); } catch (e) { if (i >= n || refused(e)) throw e; await sleep(busy(e) ? 5200 * i : 600 * i * i); }
 }
+// الطلب نفسه إلى كل الخدمات معًا: ينجح إذا قبلته واحدة
+const any = a => Promise.any(a).catch(e => { throw e.errors.find(x => !refused(x)) || e.errors[0]; });
 const query = q => { const s = new URLSearchParams({ firebase: 'no', ...q }); return '?' + s; };
 // رسالة مشفّرة إلى قناة. الحد: تنبيه الآيباد لا يحمل أكثر من ٤ كيلوبايت، والرسالة الأكبر تُسقط اشتراكه، فلا نتجاوز ٢٦٠٠ حرف
-async function send(cfg, ch, o, q = {}) {
-  const body = await seal(cfg, ch, o);
+// k رقم الرسالة: تصل من كل خدمة نسخة، فيأخذ المستمع الأولى ويترك الباقي. to: الخدمات التي يُرسل إليها
+async function send(cfg, ch, o, q = {}, to = SRVS) {
+  const body = await seal(cfg, ch, { ...o, k: newId() });
   if (body.length > 2600) throw new NetError(413, 'message too long');
-  return (await retry(() => http('/' + cfg.t[ch] + query(q), { method: 'POST', body }))).json;
+  return (await retry(() => any(to.map(s => http(s + '/' + cfg.t[ch] + query(q), { method: 'POST', body }))))).json;
 }
 
 // خبر لا يجوز أن يضيع (وصل، بدأ، أنهى): إذا فشل إرساله يُحفظ في الجهاز، وترسله flushOut بالترتيب حين يعود الاتصال
@@ -135,63 +146,74 @@ async function unpackMedia(cfg, buf) {
 }
 async function upload(cfg, media) {
   const body = await packMedia(cfg, media);
-  const { json } = await retry(() => http('/' + cfg.t.m + query({ f: 'm.bin' }), { method: 'POST', body }, 60000));
-  if (!json || !json.attachment || !json.attachment.url) throw new NetError(500, 'no attachment');
-  return json.attachment.url;
+  // الملف كبير، فيُرسل إلى خدمة واحدة: الأولى، وإذا لم تقبله فالتي بعدها
+  return retry(async () => {
+    let err;
+    for (const s of SRVS) try { const { json } = await http(s + '/' + cfg.t.m + query({ f: 'm.bin' }), { method: 'POST', body }, 60000); if (json && json.attachment && json.attachment.url) return json.attachment.url; } catch (e) { err = e; }
+    throw err || new NetError(500, 'no attachment');
+  }, 2);
 }
 
 /* ---------- الاستماع المباشر والصفحة مفتوحة ----------
-   onMsg(رسالة مفكوكة, القناة, وقتها عند الخدمة). ما فات والصفحة مغلقة يأتي أولًا (تحفظه الخدمة ١٢ ساعة). */
+   onMsg(رسالة مفكوكة, القناة, وقتها عند الخدمة). ما فات والصفحة مغلقة يأتي أولًا (تحفظه الخدمة ١٢ ساعة).
+   اتصال بكل خدمة، والحالة «on» ما دام واحد منها يعمل. */
 function listen(cfg, chans, onMsg, onState) {
-  let es = null, dog = 0, again = 0, wait = 1000, off = false, state = null, gen = 0, skew = 0; const seen = new Set();
-  const byTopic = Object.fromEntries([...chans].map(c => [cfg.t[c], c]));
-  const say = s => { if (s !== state) { state = s; onState && onState(s); } };
-  const alive = () => { clearTimeout(dog); dog = setTimeout(() => connect(), 140000); };
-  function drop() { clearTimeout(dog); clearTimeout(again); if (es) { es.close(); es = null; } }
-  async function connect() {
-    if (off) return; drop(); const g = ++gen;
-    const since = await kv('since:' + chans).catch(() => null);
-    if (off || g !== gen) return;
-    const s = es = new EventSource(SRV + '/' + [...chans].map(c => cfg.t[c]).join(',') + '/sse?since=' + (since || 'all'));
-    alive();
-    s.onopen = () => { wait = 1000; say('on'); alive(); };
-    // ساعة الجهاز قد تكون خاطئة (طفل غيّرها مثلًا): نقيس فرقها عن ساعة الخدمة، ونحسب وقت كل رسالة بساعة الجهاز
-    s.addEventListener('open', e => { try { const d = Date.now() - JSON.parse(e.data).time * 1000; skew = Math.abs(d) > 90000 ? d : 0; kv('skew', skew).catch(() => {}); } catch (x) {} });
-    s.addEventListener('keepalive', alive);
-    s.onerror = () => { if (s !== es) return; say('off'); drop(); again = setTimeout(connect, wait); wait = Math.min(wait * 2, 30000); };
-    s.onmessage = async e => {
-      alive(); let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-      if (m.event !== 'message' || seen.has(m.id)) return; seen.add(m.id);
-      const ch = byTopic[m.topic], o = ch && await unseal(cfg, ch, m.message);
-      try { if (o) await onMsg(o, ch, m.time * 1000 + skew); } catch (x) { console.warn('message', x); }
-      if (m.expires) kv('since:' + chans, m.id).catch(() => {});
-    };
-  }
-  const wake = () => { if (!document.hidden) { wait = 1000; connect(); } else { drop(); say('off'); } };
-  document.addEventListener('visibilitychange', wake); addEventListener('online', wake); addEventListener('offline', () => say('off'));
-  connect();
-  return { stop() { off = true; drop(); document.removeEventListener('visibilitychange', wake); removeEventListener('online', wake); }, get state() { return state; } };
+  const byTopic = Object.fromEntries([...chans].map(c => [cfg.t[c], c])), seen = new Set(); let off = false, state = null;
+  const say = () => { const s = taps.some(t => t.on) ? 'on' : 'off'; if (s !== state) { state = s; onState && onState(s); } };
+  const tap = srv => {
+    let es = null, dog = 0, again = 0, wait = 1000, gen = 0, skew = 0; const key = 'since:' + chans + '@' + srv, me = { on: false, connect, drop };
+    const alive = () => { clearTimeout(dog); dog = setTimeout(connect, 140000); };
+    function drop() { clearTimeout(dog); clearTimeout(again); wait = 1000; if (es) { es.close(); es = null; } me.on = false; }
+    async function connect() {
+      if (off) return; clearTimeout(dog); clearTimeout(again); if (es) { es.close(); es = null; } const g = ++gen;
+      const since = await kv(key).catch(() => null);
+      if (off || g !== gen) return;
+      const s = es = new EventSource(srv + '/' + [...chans].map(c => cfg.t[c]).join(',') + '/sse?since=' + (since || 'all'));
+      alive();
+      s.onopen = () => { if (s !== es) return; wait = 1000; me.on = true; say(); alive(); };
+      // ساعة الجهاز قد تكون خاطئة (طفل غيّرها مثلًا): نقيس فرقها عن ساعة الخدمة، ونحسب وقت كل رسالة بساعة الجهاز
+      s.addEventListener('open', e => { try { const d = Date.now() - JSON.parse(e.data).time * 1000; skew = Math.abs(d) > 90000 ? d : 0; kv('skew', skew).catch(() => {}); } catch (x) {} });
+      s.addEventListener('keepalive', alive);
+      s.onerror = () => { if (s !== es) return; s.close(); es = null; clearTimeout(dog); me.on = false; say(); again = setTimeout(connect, wait); wait = Math.min(wait * 2, 30000); };
+      s.onmessage = async e => {
+        alive(); let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m.event !== 'message') return;
+        const ch = byTopic[m.topic], o = ch && await unseal(cfg, ch, m.message), id = o && (o.k || m.id);
+        if (o && !seen.has(id)) { seen.add(id); try { await onMsg(o, ch, m.time * 1000 + skew); } catch (x) { console.warn('message', x); } }
+        if (m.expires) kv(key, m.id).catch(() => {});
+      };
+    }
+    return me;
+  };
+  const taps = SRVS.map(tap), all = f => taps.forEach(t => t[f]());
+  const wake = () => { if (!document.hidden) all('connect'); else { all('drop'); say(); } };
+  document.addEventListener('visibilitychange', wake); addEventListener('online', wake); addEventListener('offline', () => { taps.forEach(t => { t.on = false; }); say(); });
+  all('connect');
+  return { stop() { off = true; all('drop'); document.removeEventListener('visibilitychange', wake); removeEventListener('online', wake); }, get state() { return state; } };
 }
+// ينسى مواضع الاستماع كلها (عند ربط جديد أو فكّ الربط)
+const forgetSince = () => DB.tx('kv', 'readwrite', o => { const r = o.getAllKeys(); r.onsuccess = () => r.result.filter(k => String(k).startsWith('since:')).forEach(k => o.delete(k)); });
 
 /* ---------- التنبيهات والبرنامج مغلق (Web Push) ----------
-   الآيباد والآيفون يسمحان بها لبرنامج مضاف إلى الشاشة الرئيسية فقط، من الإصدار 16.4. */
+   الآيباد والآيفون يسمحان بها لبرنامج مضاف إلى الشاشة الرئيسية فقط، من الإصدار 16.4. وتحتاج إلى خدمة البيت (WAKE). */
 const swReg = () => navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready, sleep(8000).then(() => null)]) : Promise.resolve(null);
 function pushState() {
+  if (!WAKE) return 'off';                                 // لا توجد خدمة توقظ الجهاز: يعمل البرنامج وهو مفتوح فقط
   if (!('serviceWorker' in navigator) || !('PushManager' in self) || !('Notification' in self)) return 'none';
   return Notification.permission === 'granted' ? 'granted' : Notification.permission === 'denied' ? 'denied' : 'ask';
 }
 const subJSON = s => { const j = s.toJSON(); return { endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh }; };
 // يخبر الخدمة أي القنوات تنبّه هذا الجهاز. تعمل من الصفحة ومن عامل الخدمة
 async function pushTopics(cfg, chans) {
-  const sub = await kv('sub'); if (!sub) return false;
-  await retry(() => http('/v1/webpush', { method: 'POST', body: JSON.stringify({ ...sub, topics: [...chans].map(c => cfg.t[c]) }) }), 2);
+  const sub = await kv('sub'); if (!sub || !WAKE) return false;
+  await retry(() => http(WAKE + '/v1/webpush', { method: 'POST', body: JSON.stringify({ ...sub, topics: [...chans].map(c => cfg.t[c]) }) }), 2);
   await kv('subOn', { at: Date.now(), chans }); return true;
 }
 // بعد إذن التنبيهات: يشترك عند Apple أو Google بمفتاح الخدمة ثم يسجّل نفسه عندها. يُستدعى عند كل فتح، فالخدمة تنسى من غاب ٦٠ يومًا
 async function pushOn(cfg, chans) {
   if (pushState() !== 'granted') return false;
   const reg = await swReg(); if (!reg) return false;
-  const { json } = await retry(() => http('/v1/config'), 2), pub = json && json.web_push_public_key;
+  const { json } = await retry(() => http(WAKE + '/v1/config'), 2), pub = json && json.web_push_public_key;
   if (!pub) throw new NetError(500, 'no push key');
   let sub = await reg.pushManager.getSubscription();
   if (sub && (await kv('subKey')) !== pub) { await sub.unsubscribe().catch(() => {}); sub = null; }
@@ -225,9 +247,9 @@ function getMedia(cfg, id) {
 // التذكير حتى يردّ: الآيباد يطلب من الخدمة أن تنبّهه بعد دقيقة، ثم دقيقتين، ثم ثلاث، ثم خمس. إذا ردّ ألغى سماع قناة r فلا يصله شيء
 const AGAIN = [60, 120, 180, 300];
 async function remindLater(cfg, c, n) {
-  if (n >= AGAIN.length) return;
+  if (n >= AGAIN.length || !WAKE) return;
   await pushTopics(cfg, 'ar');
-  await send(cfg, 'r', { t: 'again', id: c.id, n: n + 1, x: clip(c.x, 120), e: c.e }, { delay: AGAIN[n] + 's' });
+  await send(cfg, 'r', { t: 'again', id: c.id, n: n + 1, x: clip(c.x, 120), e: c.e }, { delay: AGAIN[n] + 's' }, [WAKE]);
 }
 const stopReminders = cfg => kv('subOn').then(s => s && s.chans !== 'a' ? pushTopics(cfg, 'a') : null).catch(() => {});
 

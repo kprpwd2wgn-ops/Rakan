@@ -207,7 +207,7 @@ w education | تَعْلِيمٌ | 🎓
 w population | سُكَّانٌ | 👥
 w globe | الْكُرَةُ الْأَرْضِيَّةُ | 🌍
 w business | عَمَلٌ، شَرِكَةٌ | 💼
-w leader | قَائِدٌ | 🥇
+w leader | الْقَائِدُ | 🥇
 > لَاحِظِ الْقَافِيَةَ: ‹nation›، ‹education›، ‹population›. كُلُّهَا تَنْتَهِي بِالصَّوْتِ نَفْسِهِ: ‹/shun/›.
 qp globe | ships, education
 qg The future [will] be strong and bright. | is, was
@@ -384,7 +384,7 @@ w knock | يَطْرُقُ الْبَابَ | 🚪
 w knee | رُكْبَةٌ | 🦵
 w knife | سِكِّينٌ | 🔪
 w night | لَيْلٌ | 🌙
-w light | ضَوْءٌ | 💡
+w light | نُورٌ | 💡
 w right | صَحِيحٌ، يَمِينٌ | ✅
 w write | يَكْتُبُ | ✍️ | صَوْتُهَا مِثْلُ كَلِمَةِ ‹right› تَمَامًا.
 w wrist | رُسْغٌ | ⌚
@@ -418,12 +418,12 @@ ql pic[ture] | tion, cher
 ql ca[tch] | ch, sh
 t Knock, knock! | نُكْتَةُ مَنْ بِالْبَابِ؟
 > هَذِهِ نُكْتَةٌ مَشْهُورَةٌ: يَقُولُ الزَّائِرُ اسْمًا، ثُمَّ يَتَحَوَّلُ الِاسْمُ إِلَى جُمْلَةٍ مُضْحِكَةٍ!
-s [A] Knock, knock! | طَقْ طَقْ!
+s [A] Knock, knock! | أَحَدُهُمْ يَدُقُّ الْبَابَ!
 s [B] Who's there? | مَنْ بِالْبَابِ؟
 s [A] Lettuce. | خَسٌّ!
 s [B] Lettuce who? | أَيُّ خَسٍّ؟
 s [A] Lettuce in. It's cold out here! | دَعُونَا نَدْخُلْ! الْجَوُّ بَارِدٌ فِي الْخَارِجِ. | سِرُّ النُّكْتَةِ: كَلِمَةُ ‹lettuce› صَوْتُهَا مِثْلُ ‹let us› أَيْ: دَعُونَا!
-s [A] Knock, knock! | طَقْ طَقْ!
+s [A] Knock, knock! | أَحَدُهُمْ يَدُقُّ الْبَابَ!
 s [B] Who's there? | مَنْ بِالْبَابِ؟
 s [A] Isabel. | إِيزَابِيلْ.
 s [B] Isabel who? | إِيزَابِيلْ مَنْ؟
@@ -433,7 +433,7 @@ w bell | جَرَسٌ | 🔔
 w necessary | ضَرُورِيٌّ | ❗
 qa Knock, knock! | Who's there? | Good night. | You're welcome.
 qg Lettuce in. It's [cold] out here! | knock, bell
-you Knock, knock! | Who's there? | طَقْ طَقْ! | Who's there?
+you Knock, knock! | Who's there? | أَحَدُهُمْ يَدُقُّ الْبَابَ! | Who's there?
 qp knee | knife, knob
 qp needle | bubble, table
 qk night

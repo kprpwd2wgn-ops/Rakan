@@ -4,7 +4,7 @@
 @lesson talk | Should and shouldn't | مَا يَنْبَغِي، وَمَا لَا يَنْبَغِي | 26-27 | 95-96 | 🥦
 > كَلِمَةُ ‹should› نَصِيحَةٌ، وَمَعْنَاهَا: يَنْبَغِي. وَكَلِمَةُ ‹shouldn't› مَعْنَاهَا: لَا يَنْبَغِي.
 > حَرْفُ ‹#l› فِي كَلِمَةِ ‹should› سَاكِتٌ. نَكْتُبُهُ وَلَا نَقُولُهُ.
-s What should you do to live a healthy life? | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتَعِيشَ حَيَاةً صِحِّيَّةً؟
+s What should you do to live a healthy life? | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتُحَافِظَ عَلَى صِحَّتِكَ؟
 w healthy | صِحِّيٌّ | 🥦
 t Good things I should do | أَشْيَاءُ يَنْبَغِي أَنْ أَفْعَلَهَا
 s I should get up early. | يَنْبَغِي أَنْ أَسْتَيْقِظَ مُبَكِّرًا.
@@ -15,7 +15,7 @@ s I should do some exercise. | يَنْبَغِي أَنْ أُمَارِسَ ا
 s I should go to bed early. | يَنْبَغِي أَنْ أَنَامَ مُبَكِّرًا.
 w get up | يَسْتَيْقِظُ | 🌄
 w early | مُبَكِّرًا | 🐓
-w water | مَاءٌ | 💧
+w water | الْمَاءُ | 💧
 w meals | وَجَبَاتٌ | 🍱
 w brush my teeth | أُنَظِّفُ أَسْنَانِي بِالْفُرْشَاةِ | 🪥
 w exercise | تَمَارِينُ رِيَاضِيَّةٌ | 🏋️
@@ -26,7 +26,7 @@ qg I should [drink] a lot of water. | drinks, drank
 qp exercise | water, go to bed
 qo I should get up early.
 t Bad things I shouldn't do | أَشْيَاءُ لَا يَنْبَغِي أَنْ أَفْعَلَهَا
-s I shouldn't eat too much junk food. | لَا يَنْبَغِي أَنْ آكُلَ الْكَثِيرَ مِنَ الْوَجَبَاتِ السَّرِيعَةِ. | الْكَلِمَةُ ‹junk› مَعْنَاهَا خُرْدَةٌ، فَهُوَ طَعَامٌ لَا يُفِيدُ الْجِسْمَ.
+s I shouldn't eat too much junk food. | لَا يَنْبَغِي أَنْ آكُلَ الْكَثِيرَ مِنَ الْوَجَبَاتِ السَّرِيعَةِ. | الْكَلِمَةُ ‹junk› مَعْنَاهَا خُرْدَةٌ، فَهُوَ طَعَامٌ لَا يُفِيدُكَ.
 s I shouldn't drink too much soda. | لَا يَنْبَغِي أَنْ أَشْرَبَ الْكَثِيرَ مِنَ الْمَشْرُوبَاتِ الْغَازِيَّةِ.
 s I shouldn't watch too much TV. | لَا يَنْبَغِي أَنْ أُشَاهِدَ التِّلْفَازَ كَثِيرًا.
 s I shouldn't stay up late. | لَا يَنْبَغِي أَنْ أَسْهَرَ.
@@ -43,7 +43,7 @@ qg I [shouldn't] skip breakfast. | should, can
 qt You should stay up late every night. | F | النَّوْمُ الْمُبَكِّرُ يُرِيحُ جِسْمَكَ وَيُقَوِّي عَقْلَكَ.
 qt You should drink a lot of water. | T | جِسْمُكَ يَحْتَاجُ إِلَى الْمَاءِ طُولَ الْيَوْمِ.
 qa What should you do to live a healthy life? | I should do some exercise. | I should eat junk food. | I should stay up late.
-you What should you do to live a healthy life? | I should get up early. | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتَعِيشَ حَيَاةً صِحِّيَّةً؟ | I should ____. / I shouldn't ____.
+you What should you do to live a healthy life? | I should get up early. | مَاذَا يَنْبَغِي أَنْ تَفْعَلَ لِتُحَافِظَ عَلَى صِحَّتِكَ؟ | I should ____. / I shouldn't ____.
 t Healthy Life Test | اِخْتَبِرْ حَيَاتَكَ
 tab كَمْ مَرَّةً تَفْعَلُهَا؟
 r I always do. | أَفْعَلُهَا دَائِمًا: عَشْرُ نِقَاطٍ
@@ -197,13 +197,13 @@ s [Doctor] What's the matter? | مَا بِكَ؟ مَاذَا يُؤْلِمُ�
 s [Saeed] I have a headache. | عِنْدِي صُدَاعٌ.
 s [Doctor] Did you play too many computer games? | هَلْ أَكْثَرْتَ مِنْ أَلْعَابِ الْحَاسُوبِ؟
 s [Saeed] Yes, I did. I know I shouldn't, but the new games were really exciting! | نَعَمْ. أَعْرِفُ أَنَّهُ لَا يَنْبَغِي، لَكِنَّ الْأَلْعَابَ الْجَدِيدَةَ كَانَتْ مُشَوِّقَةً جِدًّا!
-s [Omar] I have a toothache. | أَسْنَانِي تُؤْلِمُنِي.
+s [Omar] I have a toothache. | عِنْدِي أَلَمٌ فِي أَسْنَانِي.
 s [Doctor] Do you brush your teeth every day? | هَلْ تُنَظِّفُ أَسْنَانَكَ كُلَّ يَوْمٍ؟
 s [Omar] Well, usually. But sometimes I forget. | عَادَةً نَعَمْ. لَكِنَّنِي أَحْيَانًا أَنْسَى.
 s [Ken] I have a stomachache. | بَطْنِي يُؤْلِمُنِي.
 s [Doctor] Did you have breakfast in the morning? | هَلْ أَكَلْتَ الْفَطُورَ فِي الصَّبَاحِ؟
 s [Ken] No, I didn't. I know I should, but I wasn't hungry. | لَا. أَعْرِفُ أَنَّهُ يَنْبَغِي ذَلِكَ، لَكِنَّنِي لَمْ أَكُنْ جَائِعًا.
-s [Noura] I have an earache. | أُذُنِي تُؤْلِمُنِي.
+s [Noura] I have an earache. | عِنْدِي أَلَمٌ فِي أُذُنِي.
 s [Doctor] Do you clean your ears? | هَلْ تُنَظِّفِينَ أُذُنَيْكِ؟
 s [Noura] Well, I try. But sometimes I forget. | أُحَاوِلُ. لَكِنَّنِي أَحْيَانًا أَنْسَى.
 w headache | صُدَاعٌ | 🤕
@@ -218,8 +218,8 @@ you What's the matter? | I have a headache. | مَاذَا يُؤْلِمُكَ�
 qg I have an [earache]. | headache, toothache
 t Why? Because! | لِمَاذَا؟ لِأَنَّ!
 s He has a stomachache because he ate a whole pizza by himself. | بَطْنُهُ يُؤْلِمُهُ لِأَنَّهُ أَكَلَ بِيتْزَا كَامِلَةً وَحْدَهُ.
-s She has a toothache because she never goes to the dentist. | أَسْنَانُهَا تُؤْلِمُهَا لِأَنَّهَا لَا تَذْهَبُ أَبَدًا إِلَى طَبِيبِ الْأَسْنَانِ.
-s She has an earache because she has a bad cold. | أُذُنُهَا تُؤْلِمُهَا لِأَنَّ عِنْدَهَا زُكَامًا شَدِيدًا.
+s She has a toothache because she never goes to the dentist. | عِنْدَهَا أَلَمُ أَسْنَانٍ، لِأَنَّهَا لَا تَذْهَبُ أَبَدًا إِلَى عِيَادَةِ الْأَسْنَانِ.
+s She has an earache because she has a bad cold. | عِنْدَهَا أَلَمٌ فِي أُذُنِهَا، لِأَنَّهَا مُصَابَةٌ بِزُكَامٍ شَدِيدٍ.
 s I'm very tired because I went to sleep very late last night. | أَنَا مُتْعَبٌ جِدًّا لِأَنَّنِي نِمْتُ مُتَأَخِّرًا جِدًّا اللَّيْلَةَ الْمَاضِيَةَ.
 s He has a headache. He should wear glasses. | عِنْدَهُ صُدَاعٌ. يَنْبَغِي أَنْ يَلْبَسَ نَظَّارَةً.
 w dentist | طَبِيبُ الْأَسْنَانِ | 🦷

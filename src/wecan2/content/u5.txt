@@ -31,13 +31,13 @@ qo Where is the train station?
 t Showing the way | نَدُلُّ عَلَى الطَّرِيقِ
 w go straight | اِمْشِ إِلَى الْأَمَامِ | ⬆️
 w keep walking | اِسْتَمِرَّ فِي الْمَشْيِ | 🚶
-w turn right | اِنْعَطِفْ يَمِينًا | ➡️ | اُكْتُبْ بِيَدِكَ الْيُمْنَى! ‹right› هِيَ الْيَدُ الَّتِي يَكْتُبُ بِهَا مُعْظَمُ النَّاسِ.
-w turn left | اِنْعَطِفْ يَسَارًا | ⬅️ | مُدَّ إِبْهَامَ يَدِكَ الْيُسْرَى وَسَبَّابَتَهَا، وَسَتَرَى شَكْلَ الْحَرْفِ ‹#L›، وَهُوَ أَوَّلُ حَرْفٍ مِنْ ‹left›.
+w turn right | اِتَّجِهْ يَمِينًا | ➡️ | اُكْتُبْ بِيَدِكَ الْيُمْنَى! ‹right› هِيَ الْيَدُ الَّتِي يَكْتُبُ بِهَا مُعْظَمُ النَّاسِ.
+w turn left | اِتَّجِهْ يَسَارًا | ⬅️ | مُدَّ إِبْهَامَ يَدِكَ الْيُسْرَى وَسَبَّابَتَهَا، وَسَتَرَى شَكْلَ الْحَرْفِ ‹#L›، وَهُوَ أَوَّلُ حَرْفٍ مِنْ ‹left›.
 w signal | إِشَارَةُ الْمُرُورِ | 🚦
-tab أَيْنَ أَنْعَطِفُ؟
-r Turn right at the next signal. | اِنْعَطِفْ يَمِينًا عِنْدَ الْإِشَارَةِ التَّالِيَةِ.
-r Turn left at the next corner. | اِنْعَطِفْ يَسَارًا عِنْدَ الزَّاوِيَةِ التَّالِيَةِ.
-r Turn left at the second corner. | اِنْعَطِفْ يَسَارًا عِنْدَ الزَّاوِيَةِ الثَّانِيَةِ.
+tab مِنْ أَيْنَ أَذْهَبُ؟
+r Turn right at the next signal. | اِتَّجِهْ يَمِينًا عِنْدَ الْإِشَارَةِ التَّالِيَةِ.
+r Turn left at the next corner. | اِتَّجِهْ يَسَارًا عِنْدَ الزَّاوِيَةِ التَّالِيَةِ.
+r Turn left at the second corner. | اِتَّجِهْ يَسَارًا عِنْدَ الزَّاوِيَةِ الثَّانِيَةِ.
 end
 act Turn right! | قِفْ، وَاسْتَدِرْ إِلَى الْيَمِينِ! | ➡️
 act Turn left! | قِفْ، وَاسْتَدِرْ إِلَى الْيَسَارِ! | ⬅️
@@ -184,7 +184,7 @@ w red | أَحْمَرُ | 🔴
 qa What was in the little white house? | A little red heart. | A little green house. | A big brown bag.
 qg There [was] a little red heart. | were, are
 qt The heart was in the white house. | T | كَانَ الْقَلْبُ الْأَحْمَرُ فِي آخِرِ بَيْتٍ، وَهُوَ الْبَيْتُ الْأَبْيَضُ.
-> وَتَسْتَطِيعُ أَنْ تَصْنَعَ قَصِيدَتَكَ: ضَعْ كَلِمَةً أُخْرَى مَكَانَ ‹house›.
+> وَتَسْتَطِيعُ أَنْ تَصْنَعَ قَصِيدَتَكَ: ضَعْ كَلِمَةً جَدِيدَةً مَكَانَ ‹house›.
 tab كَلِمَاتٌ نَضَعُهَا مَكَانَ الْبَيْتِ
 r box | عُلْبَةٌ
 r bottle | زُجَاجَةٌ
@@ -202,7 +202,7 @@ w gold | ذَهَبِيٌّ | 🥇
 w black | أَسْوَدُ | ⚫
 w beige | بِيجْ، لَوْنُ الرَّمْلِ | 🐫
 w dark green | أَخْضَرُ غَامِقٌ | 🌲
-w light orange | بُرْتُقَالِيٌّ فَاتِحٌ | 🧡
+w light orange | اللَّوْنُ الْبُرْتُقَالِيُّ الْفَاتِحُ | 🧡
 w gray | رَمَادِيٌّ | 🐘
 w bright pink | وَرْدِيٌّ زَاهٍ | 🌸
 > كَلِمَةُ ‹dark› قَبْلَ اللَّوْنِ مَعْنَاهَا غَامِقٌ، وَكَلِمَةُ ‹light› قَبْلَ اللَّوْنِ مَعْنَاهَا فَاتِحٌ.
@@ -213,7 +213,7 @@ s There was a big white house, | كَانَ هُنَاكَ بَيْتٌ أَبْ
 s And in the big white house, there were two floors. | وَفِي الْبَيْتِ الْأَبْيَضِ الْكَبِيرِ، كَانَ هُنَاكَ طَابِقَانِ.
 s And on the first floor, there was a living room, | وَفِي الطَّابِقِ الْأَوَّلِ، كَانَتْ هُنَاكَ غُرْفَةُ جُلُوسٍ،
 s And next to the living room, there was a kitchen. | وَبِجَانِبِ غُرْفَةِ الْجُلُوسِ، كَانَ هُنَاكَ مَطْبَخٌ.
-s And on the second floor, there were two bedrooms, | وَفِي الطَّابِقِ الثَّانِي، كَانَتْ هُنَاكَ غُرْفَتَا نَوْمٍ،
+s And on the second floor, there were two bedrooms, | وَفِي الطَّابِقِ الثَّانِي، كَانَتْ هُنَاكَ غُرْفَتَانِ لِلنَّوْمِ،
 s And in the bedrooms, there were beds. | وَفِي غُرَفِ النَّوْمِ، كَانَتْ هُنَاكَ أَسِرَّةٌ.
 w floor | طَابِقٌ، أَرْضِيَّةٌ | 🏢
 w living room | غُرْفَةُ الْجُلُوسِ | 🛋️
@@ -231,7 +231,7 @@ s There were many cars in the street last night. | كَانَتْ فِي الش�
 w street | شَارِعٌ | 🛣️
 qg There [were] many cars in the street last night. | was, are
 s Everyone has one. We can't live without it. | كُلُّ إِنْسَانٍ عِنْدَهُ وَاحِدٌ. لَا نَسْتَطِيعُ أَنْ نَعِيشَ بِدُونِهِ.
-s It moves blood around your body. | يُحَرِّكُ الدَّمَ فِي جِسْمِكَ كُلِّهِ.
+s It moves blood around your body. | يُحَرِّكُ دَمَكَ فِي جِسْمِكَ كُلِّهِ.
 qa It moves blood around your body. What is it? | A heart. | A hand. | A house.
 s It's an animal with big jaws and sharp teeth. It lives in water. | إِنَّهُ حَيَوَانٌ لَهُ فَكَّانِ كَبِيرَانِ وَأَسْنَانٌ حَادَّةٌ، وَيَعِيشُ فِي الْمَاءِ.
 w jaws | فَكَّانِ | 🦈
@@ -245,7 +245,7 @@ qk house
 snd u_e | نَسْمَعُ ‹/yoo/›. | cube cute huge
 snd ue | وَالْحَرْفَانِ مَعًا فِي آخِرِ ‹barbecue› لَهُمَا الصَّوْتُ نَفْسُهُ: ‹/yoo/›. | barbecue
 snd ue | وَفِي هَذِهِ الْكَلِمَاتِ نَسْمَعُ ‹/oo/› فَقَطْ. | blue glue Tuesday
-w cube | مُكَعَّبٌ | 🧊
+w cube | شَكْلٌ مُكَعَّبٌ | 🧊
 w barbecue | شِوَاءٌ | 🍢
 w tissue | مِنْدِيلٌ وَرَقِيٌّ | 🧻 | هُنَا نَنْطِقُ ‹#ss› مِثْلَ ‹/sh/›.
 w Tuesday | يَوْمُ الثُّلَاثَاءِ | 🗓️
@@ -315,7 +315,7 @@ qk glue
 > وَانْتَبِهْ! لَا تَضَعْ بَيْنَهُمَا حَرَكَةً. قُلْ ‹black› وَلَا تَقُلْ: بِلَاكْ.
 snd bl | نَسْمَعُ ‹/bl/›. | block black blue blanket
 snd br | نَسْمَعُ ‹/br/›. | brush brick bread brown
-w block | مُكَعَّبُ بِنَاءٍ | 🧱
+w block | حَجَرُ بِنَاءٍ | 🧱
 w blanket | بَطَّانِيَّةٌ | svg:blanket
 w brush | فُرْشَاةٌ | 🖌️
 w brick | طُوبَةٌ | 🧱
@@ -361,7 +361,7 @@ w green | أَخْضَرُ | 💚
 w snake | ثُعْبَانٌ | 🐍
 w spring | الرَّبِيعُ | 🌷
 w stop | قِفْ | 🛑
-s Stop! A green frog and a snake! | قِفْ! ضِفْدَعٌ أَخْضَرُ وَثُعْبَانٌ!
+s Stop! A green frog and a snake! | تَوَقَّفْ! ضِفْدَعٌ أَخْضَرُ وَثُعْبَانٌ!
 ql [sn]ake | st, sm
 ql [fr]og | fl, gr
 ql [spr]ing | st, pr

@@ -6,8 +6,8 @@ s [A] What's the name of your school? | مَا اسْمُ مَدْرَسَتِك
 s [B] Littlerock Elementary School. | مَدْرَسَةُ لِيتِلْ رُوكْ الِابْتِدَائِيَّةُ.
 s [B] Bedrock Elementary School. | مَدْرَسَةُ بِيدْرُوكْ الِابْتِدَائِيَّةُ. | كَلِمَةُ ‹elementary› مَعْنَاهَا ابْتِدَائِيٌّ.
 s [A] How many students are there in your school? | كَمْ عَدَدُ الطُّلَّابِ فِي مَدْرَسَتِكَ؟
-s [B] About 1,000. | نَحْوُ أَلْفِ طَالِبٍ. | كَلِمَةُ ‹about› هُنَا مَعْنَاهَا تَقْرِيبًا.
-s [B] About 500. | نَحْوُ خَمْسِمِئَةِ طَالِبٍ.
+s [B] About 1,000. | أَلْفُ طَالِبٍ تَقْرِيبًا. | كَلِمَةُ ‹about› هُنَا مَعْنَاهَا تَقْرِيبًا.
+s [B] About 500. | خَمْسُمِئَةِ طَالِبٍ تَقْرِيبًا.
 s [B] I don't know. | لَا أَعْرِفُ.
 w students | طُلَّابٌ | 🧑‍🎓
 w elementary school | مَدْرَسَةٌ ابْتِدَائِيَّةٌ | 🏫
@@ -97,13 +97,13 @@ l Which subject do you like most this year? | أَيَّ مَادَّةٍ تُح
 l This year I like math. | هَذِهِ السَّنَةَ أُحِبُّ الرِّيَاضِيَّاتِ.
 l Which subject did you like most last year? | أَيَّ مَادَّةٍ أَحْبَبْتَ أَكْثَرَ السَّنَةَ الْمَاضِيَةَ؟
 l Last year I liked PE. | السَّنَةَ الْمَاضِيَةَ أَحْبَبْتُ التَّرْبِيَةَ الْبَدَنِيَّةَ.
-l Which grade are you in this year? | فِي أَيِّ صَفٍّ أَنْتَ هَذِهِ السَّنَةَ؟
+l Which grade are you in this year? | مَا صَفُّكَ هَذِهِ السَّنَةَ؟
 l This year I am in the 6th grade. | هَذِهِ السَّنَةَ أَنَا فِي الصَّفِّ السَّادِسِ.
 l Which grade were you in last year? | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟
 l Last year I was in the 5th grade. | السَّنَةَ الْمَاضِيَةَ كُنْتُ فِي الصَّفِّ الْخَامِسِ.
 l Which city do you live in? | فِي أَيِّ مَدِينَةٍ تَسْكُنُ؟
 l I live in Najran. | أَسْكُنُ فِي نَجْرَانَ.
-l Which city did you and your parents go to last year? | إِلَى أَيِّ مَدِينَةٍ ذَهَبْتَ أَنْتَ وَوَالِدَاكَ السَّنَةَ الْمَاضِيَةَ؟
+l Which city did you and your parents go to last year? | إِلَى أَيِّ مَدِينَةٍ ذَهَبْتَ مَعَ أَبِيكَ وَأُمِّكَ السَّنَةَ الْمَاضِيَةَ؟
 l Last year we went to Riyadh. | السَّنَةَ الْمَاضِيَةَ ذَهَبْنَا إِلَى الرِّيَاضِ.
 end
 > كَلِمَةُ ‹Which› مَعْنَاهَا أَيُّ. نَسْأَلُ بِهَا حِينَ نَخْتَارُ وَاحِدًا مِنْ عِدَّةِ أَشْيَاءَ.
@@ -143,13 +143,13 @@ s Ali is in the fifth grade this year. Last year he was in the fourth grade. | �
 s Amal is in the sixth grade this year. Last year she was in the fifth grade. | أَمَلُ فِي الصَّفِّ السَّادِسِ هَذِهِ السَّنَةَ. السَّنَةَ الْمَاضِيَةَ كَانَتْ فِي الصَّفِّ الْخَامِسِ.
 qg Ali is in the fifth grade this year. Last year he was in the [fourth] grade. | sixth, five
 qg Aisha is in the fourth grade this year. Last year she [was] in the third grade. | is, were
-you Which grade are you in this year? | I am in the third grade. | فِي أَيِّ صَفٍّ أَنْتَ هَذِهِ السَّنَةَ؟ | (This year) I'm in the ____ (grade) (this year). / (This year) I'm in ____ (this year).
+you Which grade are you in this year? | I am in the third grade. | مَا صَفُّكَ هَذِهِ السَّنَةَ؟ | (This year) I'm in the ____ (grade) (this year). / (This year) I'm in ____ (this year).
 you Which grade were you in last year? | I was in the second grade. | فِي أَيِّ صَفٍّ كُنْتَ السَّنَةَ الْمَاضِيَةَ؟ | (Last year) I was in the ____ (grade) (last year). / (Last year) I was in ____ (last year).
 you Which subject do you like most? | I like science. | أَيَّ مَادَّةٍ تُحِبُّ أَكْثَرَ؟ | (This year) I like ____ (most).
 t This year, last year | تَغَيَّرَ الْحَالُ!
 s This year Amal likes art. Last year she liked math. | هَذِهِ السَّنَةَ أَمَلُ تُحِبُّ الرَّسْمَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّتِ الرِّيَاضِيَّاتِ.
 s This year Hashim likes science. Last year he liked history. | هَذِهِ السَّنَةَ هَاشِمٌ يُحِبُّ الْعُلُومَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّ التَّارِيخَ.
-s My favorite subjects are PE and Arabic. | مَادَّتَايَ الْمُفَضَّلَتَانِ: التَّرْبِيَةُ الْبَدَنِيَّةُ، وَاللُّغَةُ الْعَرَبِيَّةُ.
+s My favorite subjects are PE and Arabic. | مَوَادِّي الْمُفَضَّلَةُ: التَّرْبِيَةُ الْبَدَنِيَّةُ، وَاللُّغَةُ الْعَرَبِيَّةُ.
 s Our family trip was great. | رِحْلَةُ عَائِلَتِنَا كَانَتْ رَائِعَةً.
 s What subject did you like most last year? | أَيَّ مَادَّةٍ أَحْبَبْتَ أَكْثَرَ السَّنَةَ الْمَاضِيَةَ؟
 w Arabic | اللُّغَةُ الْعَرَبِيَّةُ | 📖
@@ -283,7 +283,7 @@ t My school is really cool! | مَدْرَسَتِي رَائِعَةٌ حَقً
 s I live in a small town. | أَسْكُنُ فِي بَلْدَةٍ صَغِيرَةٍ.
 s I have a lot of friends and we all go to the same school. | عِنْدِي أَصْدِقَاءُ كَثِيرُونَ، وَكُلُّنَا نَذْهَبُ إِلَى الْمَدْرَسَةِ نَفْسِهَا.
 s Our school is really cool! | مَدْرَسَتُنَا رَائِعَةٌ حَقًّا!
-s There are about 20 classrooms, a library, a big yard, and an art workshop. | فِيهَا نَحْوُ عِشْرِينَ غُرْفَةَ صَفٍّ، وَمَكْتَبَةٌ، وَسَاحَةٌ كَبِيرَةٌ، وَوَرْشَةُ رَسْمٍ.
+s There are about 20 classrooms, a library, a big yard, and an art workshop. | فِيهَا عِشْرُونَ فَصْلًا تَقْرِيبًا، وَمَكْتَبَةٌ، وَسَاحَةٌ كَبِيرَةٌ، وَوَرْشَةُ رَسْمٍ.
 s The principal's office and the teachers' lounge are on the ground floor. | مَكْتَبُ الْمُدِيرِ وَاسْتِرَاحَةُ الْمُعَلِّمِينَ فِي الطَّابِقِ الْأَرْضِيِّ.
 s There are smart classrooms in our school with computers, projectors, and interactive boards! | فِي مَدْرَسَتِنَا فُصُولٌ ذَكِيَّةٌ، فِيهَا حَوَاسِيبُ، وَأَجْهِزَةُ عَرْضٍ، وَسَبُّورَاتٌ تَفَاعُلِيَّةٌ!
 s We really like using our smart classroom. | نُحِبُّ كَثِيرًا أَنْ نَسْتَعْمِلَ فَصْلَنَا الذَّكِيَّ.

@@ -17,7 +17,7 @@ w team captain | قَائِدُ الْفَرِيقِ | 🧢
 s I was team captain. | كُنْتُ قَائِدَ الْفَرِيقِ.
 w rocket | صَارُوخٌ | 🚀
 s I made a rocket. | صَنَعْتُ صَارُوخًا.
-w rainbow | قَوْسُ قُزَحَ | 🌈 | كَلِمَتَانِ الْتَصَقَتَا: الْأُولَى ‹rain› مَعْنَاهَا مَطَرٌ، وَالثَّانِيَةُ ‹bow› مَعْنَاهَا قَوْسٌ.
+w rainbow | قَوْسُ قُزَحَ | 🌈 | كَلِمَتَانِ مُلْتَصِقَتَانِ: الْأُولَى ‹rain› مَعْنَاهَا مَطَرٌ، وَالثَّانِيَةُ ‹bow› مَعْنَاهَا قَوْسٌ.
 s I saw a rainbow. | رَأَيْتُ قَوْسَ قُزَحَ.
 qp rainbow | rocket, race
 qp first place | table tennis, team captain
@@ -207,7 +207,7 @@ qk broke
 
 @lesson rhythm | My Brother Khaled | قِصَّةُ أَخِي خَالِدٍ الْجَائِعِ | 14-15 | 83-84 | 🍽️
 w cupboard | خِزَانَةُ الْمَطْبَخِ | svg:cupboard | حَرْفُ ‹#p› فِيهَا سَاكِتٌ! نَكْتُبُهُ وَلَا نَقُولُهُ.
-w bare | فَارِغٌ | svg:bare | صَوْتُهَا مِثْلُ كَلِمَةِ ‹bear› الَّتِي تَعْنِي الدُّبَّ. تَخَيَّلْ دُبًّا أَكَلَ كُلَّ شَيْءٍ، فَصَارَتِ الْخِزَانَةُ فَارِغَةً!
+w bare | فَارِغٌ | svg:bare | صَوْتُهَا مِثْلُ كَلِمَةِ ‹bear› الَّتِي تَعْنِي الدُّبَّ. تَخَيَّلِ الدُّبَّ يَأْكُلُ كُلَّ شَيْءٍ، فَتَصِيرُ الْخِزَانَةُ فَارِغَةً!
 w the grocer's | دُكَّانُ الْبَقَّالِ | 🏪
 w empty | فَارِغٌ | 🕳️
 w brown bag | كِيسٌ بُنِّيٌّ | 🛍️
@@ -244,7 +244,7 @@ r went, goes | ذَهَبَ، يَذْهَبُ
 r got, gets | وَصَلَ، يَصِلُ
 r was, is | كَانَ، يَكُونُ
 r had, has | كَانَ عِنْدَهُ، عِنْدَهُ
-r came, comes | جَاءَ، يَجِيءُ
+r came, comes | حَضَرَ، يَحْضُرُ
 end
 s My brother Khaled goes to the cupboard. | أَخِي خَالِدٌ يَذْهَبُ إِلَى الْخِزَانَةِ.
 s The cupboard is bare. | الْخِزَانَةُ فَارِغَةٌ.
@@ -256,7 +256,7 @@ t What did they cook? | مَاذَا طَبَخُوا؟
 s We had some chicken, but we didn't have any cheese. | كَانَ عِنْدَنَا دَجَاجٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا جُبْنٌ.
 s We had some meat, but we didn't have any butter. | كَانَ عِنْدَنَا لَحْمٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا زُبْدَةٌ.
 s We had some tomatoes, but we didn't have any macaroni. | كَانَ عِنْدَنَا طَمَاطِمُ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا مَعْكَرُونَةٌ.
-s We had some salad, but we didn't have any bread. | كَانَتْ عِنْدَنَا سَلَطَةٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا خُبْزٌ.
+s We had some salad, but we didn't have any bread. | كَانَ عِنْدَنَا سَلَطَةٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا خُبْزٌ.
 s We had some onions, but we didn't have any potatoes. | كَانَ عِنْدَنَا بَصَلٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا بَطَاطِسُ.
 s We had some carrots, but we didn't have any apples. | كَانَ عِنْدَنَا جَزَرٌ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا تُفَّاحٌ.
 s We had some rice, but we didn't have any eggs. | كَانَ عِنْدَنَا أَرُزٌّ، لَكِنْ لَمْ يَكُنْ عِنْدَنَا بَيْضٌ.
@@ -402,7 +402,7 @@ w read | يَقْرَأُ | 📖
 w week | أُسْبُوعٌ | 🗓️
 w green | أَخْضَرُ | 💚
 w sleep | يَنَامُ | 😴
-w monkey | قِرْدٌ | 🐒
+w monkey | الْقِرْدُ | 🐒
 w donkey | حِمَارٌ | svg:donkey
 w money | نُقُودٌ | 💵
 w honey | عَسَلٌ | 🍯

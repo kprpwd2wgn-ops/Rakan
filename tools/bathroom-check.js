@@ -5,8 +5,9 @@ const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..'), out = process.argv[2], bad = [], T = { html: 'text/html; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp', js: 'text/javascript' };
 const server = http.createServer((q, r) => {
+  if (q.url === '/frame') { r.writeHead(200, { 'content-type': T.html }); return r.end('<body style="margin:0"><iframe sandbox="allow-scripts" src="/bathroom.html" style="border:0;width:390px;height:840px"></iframe>'); }      // إطار معزول مثل رابط التشغيل
   const f = path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', 'access-control-allow-origin': '*' }); fs.createReadStream(f).pipe(r);
 });
 
 const inspect = () => {
@@ -66,6 +67,10 @@ const inspect = () => {
   const b = await p.locator('#view').boundingBox(); await p.mouse.move(b.x + 250, b.y + 200); await p.mouse.down(); await p.mouse.move(b.x + 90, b.y + 210, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(500);
   let now = await shot(); ok(now !== was, 'السحب يدير الصورة'); was = now; await p.focus('#pano'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(500); now = await shot(); ok(now !== was, 'الأسهم تدير الصورة');
   await p.click('#big'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.getElementById('view').getBoundingClientRect().height >= innerHeight - 1), 'التكبير يملأ الشاشة'); await p.click('#big'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.getElementById('view').getBoundingClientRect().height < innerHeight), 'والتصغير يعيدها');
+  // الصفحة في رابط التشغيل: داخل إطار معزول
+  const q = await browser.newPage({ viewport: { width: 390, height: 844 } }); q.on('pageerror', e => bad.push('في الإطار: ' + e.message)); await q.goto(url.replace('bathroom.html', 'frame'));
+  const f = q.frames()[1]; await f.waitForLoadState(); ok(await f.evaluate(() => !performance.getEntriesByType('resource').some(e => /pano-/.test(e.name))), 'الصورة الدائرية لا تُطلب قبل الاقتراب منها');
+  await f.evaluate(() => document.getElementById('view').scrollIntoView({ behavior: 'instant' })); ok(await f.waitForFunction(() => document.getElementById('wait').hidden, null, { timeout: 15000 }).then(() => true, () => false), 'الصورة الدائرية تعمل داخل الإطار');
   await browser.close(); server.close();
   if (bad.length) { console.log(`أخطاء (${bad.length}):\n  ` + [...new Set(bad)].join('\n  ')); process.exit(1); }
   console.log(`لا أخطاء (${n} فحصًا)`);

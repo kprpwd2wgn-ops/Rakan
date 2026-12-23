@@ -17,7 +17,9 @@ function bot() {
   UI.fast = true; const R = Math.random, vis = e => { if (!e || !e.isConnected || e.disabled) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   // the voices: only looked up, never waited for
   const find = VO.find.bind(VO); VO.play = (k, o = {}) => { if (o.at) { o.at(0, 1); setTimeout(() => o.at(1e9, 1), 1); } return new Promise(r => setTimeout(() => r(k ? 'end' : 'none'), 1)); };
-  VO.say = (who, text, o) => { const k = find(who, text); if (!k && !(SV.W[text] && SV.W[text].own) && !B.miss.includes(text)) B.miss.push(text); return VO.play(k || 'x', o); };
+  // a word from his own text may have no clip (the dictionary has 20,000 words); every word and line of the book must have one
+  const BOOKW = new Set(document.getElementById('book').textContent.match(/[A-Za-z']+/g).map(x => x.toLowerCase())), ours = t => (/^[A-Za-z']+$/.test(t) ? BOOKW.has(t.toLowerCase()) : true) && !(SV.W[t] && SV.W[t].own);
+  VO.say = (who, text, o) => { const k = find(who, text); if (!k && ours(text) && !B.miss.includes(text)) B.miss.push(text); return VO.play(k || 'x', o); };
   const did = (what, sig) => { B.last = performance.now(); B.n.taps++; if (what) { B.log.push(what); if (B.log.length > 60) B.log.shift(); } return true; };
   const click = (e, what) => { e.click(); return did(what); };
   const key = c => { if (c === '\n') return key2('enter'); const up = /[A-Z]/.test(c), k = c.toLowerCase(), f = x => { const b = $(`#desk .k[data-k="${x === "'" ? "\\'" : x}"]`); if (!b) throw new Error('no key ' + x); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); }; if (up) f('shift'); f(k); };
@@ -60,7 +62,7 @@ function bot() {
   };
   /* ---------- how each game is played: right most of the time ---------- */
   const code = {}, G = B.G = {
-    kb: c => { const b = $(`#desk .k[data-k="${c}"]`); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return did(''); },
+    kb: c => { const b = $(`#desk .k[data-k="${c}"]`); if (!b) return true; b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return did(''); },
     invasion: () => { const w = UI.want; if (!$('.inv') || !w || B.lazy) return !!$('.inv'); if (performance.now() - (B.t || 0) < 25) return true; B.t = performance.now(); return G.kb(R() < 0.93 ? w[0] : 'x'); },
     snake: () => {
       if (!$('.snk')) return false; const s = GM.snakeState && GM.snakeState(); if (!s || !s.want || !s.head) return true; const t = s.tiles.find(t => t.c === s.want); if (!t) return true; if (B.lazy) { if (!s.go || R() < 0.01) G.arrow(...[[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(R() * 4)]); return true; }
@@ -75,11 +77,12 @@ function bot() {
   };
   B.gm = () => ['invasion', 'snake', 'code', 'race', 'cross', 'detective'].some(k => G[k]());
   /* ---------- the layout of a screen ---------- */
+  const moving = e => { for (let p = e; p && p !== document.body; p = p.parentElement) if (p.getAnimations().some(a => a.playState === 'running')) return true; return false; };
   B.look = () => {
     const out = [], W = innerWidth, H = innerHeight, say = (m, e) => { const t = `${m}: <${e.tagName.toLowerCase()} class="${String(e.className && e.className.baseVal === undefined ? e.className : '')}"> «${(e.innerText || '').trim().slice(0, 40).replace(/\n/g, ' / ')}»`; if (!B.seen[t]) { B.seen[t] = 1; out.push(t); } };
     if (document.documentElement.scrollWidth > W + 1) say('the page is wider than the screen', document.documentElement);
     for (const e of $$('#app button, #app p, #app h1, #app h2, #app h3, #app small, #app b, #app .pill, #app .qcard, #app .answer, #app .card, .pop-in, .pop-in *')) {
-      if (e.closest('svg,.scene,.strip,.street,.run,.st-sky,.burst,.gc,.ch,.wr-line,.bee-c,.race,.parks,.inv,.snk-b') || !vis(e)) continue; const r = e.getBoundingClientRect(); if (r.right > W + 1.5 || r.left < -1.5) say('past the edge', e);
+      if (e.closest('svg,.scene,.strip,.street,.run,.st-sky,.burst,.gc,.ch,.wr-line,.bee-c,.race,.parks,.inv,.snk-b') || !vis(e)) continue; const r = e.getBoundingClientRect(); if (r.right > W + 1.5 || r.left < -1.5) { if (moving(e)) old = ''; else say(`past the edge (${Math.round(r.left)} to ${Math.round(r.right)} of ${W})`, e); }       // still popping in: look again
       if (/^(BUTTON)$/.test(e.tagName) && !e.classList.contains('zs') && !e.classList.contains('st-s') && e.scrollWidth > e.clientWidth + 2) say('text wider than its button', e);
     }
     // the main button can be reached

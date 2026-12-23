@@ -456,6 +456,12 @@ def main():
         miss = [x for x in lines if not clip(x).exists()]
         print(len(miss), 'lines to record,', sum(len(body(x)) + len(KIND[x['kind']][1]) for x in miss), 'characters with their tags')
         return
+    if '--missing' in sys.argv:   # only names the lines that have no clip in the packs; writes nothing
+        have = json.loads((OUT / 'packs.json').read_text())['c']
+        for x in lines:
+            if key_of(x) not in have:
+                print(x['who'], x['t'])
+        return
     if '--check' in sys.argv:   # --only x-: just the packs whose name starts like this
         only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else ''
         return check([x for x in lines if x['pack'].startswith(only)])

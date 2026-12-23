@@ -10,7 +10,7 @@ const el = UI.el = (html) => { const t = document.createElement('template'); t.i
 let life = 0;
 const never = new Promise(() => { });
 UI.show = (html, cls = '') => {
-  const me = ++life; VO.stop(); VO.turn = null; UI.kbd = null;
+  const me = ++life; VO.stop(); VO.turn = null; UI.kbd = null; UI.want = '';
   const app = $('#app'); app.className = cls; app.innerHTML = html; app.scrollTop = 0; window.scrollTo(0, 0);
   const ok = () => me === life;
   const L = {

@@ -408,4 +408,4 @@ qp bike | pipe, gate
 qk cake
 qk five
 qk home
-you Say it: a cake, a bike, a rose. | A cake, a bike, a rose. | كَعْكَةٌ، دَرَّاجَةٌ، وَرْدَةٌ. | A cake (a) bike (a) rose.
+you Say it: a cake, a bike, a rose. | A cake, a bike, a rose. | كَعْكَةٌ، دَرَّاجَةٌ، وَرْدَةٌ. | A cake, (a!) bike, (a!) rose.

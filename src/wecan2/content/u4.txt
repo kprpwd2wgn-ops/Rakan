@@ -364,4 +364,4 @@ qp thermos | bath, dish
 qk ship
 qk duck
 qk think
-you Say it: a ship, a duck, a ring. | A ship, a duck, a ring. | سَفِينَةٌ، بَطَّةٌ، خَاتَمٌ. | A ship (a) duck (a) ring.
+you Say it: a ship, a duck, a ring. | A ship, a duck, a ring. | سَفِينَةٌ، بَطَّةٌ، خَاتَمٌ. | A ship, (a!) duck, (a!) ring.

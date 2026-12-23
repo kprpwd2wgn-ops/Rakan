@@ -265,6 +265,11 @@ def main():
         Path(sys.argv[sys.argv.index('--hear') + 1]).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
         print(len(out), 'Arabic clips listed')
         return
+    if '--hear-en' in sys.argv:   # for tools/arabic-ear/english.py
+        out = [[t, str(clip_path(k, t))] for pk, k, t in lines if k == 'e' and clip_path(k, t).exists()]
+        Path(sys.argv[sys.argv.index('--hear-en') + 1]).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+        print(len(out), 'English clips listed')
+        return
     kinds = {}
     for pk, k, t in lines:
         if pk is None:

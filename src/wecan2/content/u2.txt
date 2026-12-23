@@ -445,4 +445,4 @@ qp donkey | monkey, goat
 qk goat
 qk green
 qk tie
-you Say it: a goat, a boat, a coat. | A goat, a boat, a coat. | مَاعِزٌ، قَارِبٌ، مِعْطَفٌ. | A goat (a) boat (a) coat.
+you Say it: a goat, a boat, a coat. | A goat, a boat, a coat. | مَاعِزٌ، قَارِبٌ، مِعْطَفٌ. | A goat, (a!) boat, (a!) coat.

@@ -105,7 +105,8 @@ function spoken(text) {
 function answerPieces(alt) {
   const out = [], re = /\(([^)]*)\)([.,!?]*)|(\S+)/g; let m;
   while ((m = re.exec(alt))) {
-    if (m[1] != null) { out.push({ k: 'opt', core: m[1].trim(), tail: m[2] }); continue; }
+    // (words) may be left out; (words!) are shown even when the microphone missed them, such as the small «a» in «a bike, a rose»
+    if (m[1] != null) { const w = m[1].trim(), soft = w.endsWith('!'); out.push({ k: 'opt', core: soft ? w.slice(0, -1) : w, tail: m[2], soft }); continue; }
     const raw = m[3], core = raw.replace(/[.,!?;:]+$/, ''), tail = raw.slice(core.length);
     out.push(/^_+$/.test(core) ? { k: 'slot', core: '', tail } : core === '*' ? { k: 'star', core: '', tail } : { k: 'w', core, tail });
   }
@@ -140,12 +141,14 @@ function fitAlt(ps, H) {
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
     const v = dp[i][j];
     if (v === NEG) continue;
-    if (j < m) relax(i, j + 1, v - (i === 0 || i === n ? 0 : .3), [i, j, 'x']);   // a word of his that is not in the pattern
+    // a word of his that is not in the pattern: nearly free before and after the sentence, but dearer than one more word in a
+    // ____ there, or «I get up at six thirty» would be shown as «I get up at six.»
+    if (j < m) relax(i, j + 1, v - (i === 0 || i === n ? .02 : .3), [i, j, 'x']);
     if (i === n) continue;
     const t = T[i];
     if (t.k === 'w') { if (j < m && t.acc.has(H[j].w)) relax(i + 1, j + 1, v + 1, [i, j, 'hit']); relax(i + 1, j, v, [i, j, 'miss']); }
     else if (t.k === 'opt') { if (j < m && t.acc.has(H[j].w)) relax(i + 1, j + 1, v + .05, [i, j, 'hit']); relax(i + 1, j, v, [i, j, 'miss']); }
-    else if (t.k === 'slot') { relax(i + 1, j, v, [i, j, 'miss']); for (let k = 1; k <= 5 && j + k <= m; k++) relax(i + 1, j + k, v + 1 - k * .01, [i, j, 'span']); }
+    else if (t.k === 'slot') { relax(i + 1, j, v, [i, j, 'miss']); const most = T.slice(i + 1).every(x => x.k === 'opt') ? 12 : 5; for (let k = 1; k <= most && j + k <= m; k++) relax(i + 1, j + k, v + 1 - k * .01, [i, j, 'span']); }
     else for (let k = 0; k <= 10 && j + k <= m; k++) relax(i + 1, j + k, v - k * .01, [i, j, 'span']);
   }
   // back from the end: what each word of the pattern got
@@ -181,7 +184,7 @@ function checkAnswer(s, text) {
     if (p.k === 'slot') { const g = got[ts[0][1]]; return g && g.b > g.a ? { t: his(g), c: 'mine' } : { t: '…', c: 'need' }; }
     if (p.k === 'star') { const g = got[ts[0][1]]; return g && g.b > g.a ? { t: his(g), c: 'mine' } : null; }
     const all = ts.every(([, i]) => got[i] && got[i].hit != null);
-    if (p.k === 'opt') return all ? { t: p.core, c: 'okw' } : null;
+    if (p.k === 'opt') return all || p.soft ? { t: p.core, c: 'okw' } : null;
     if (p.core.includes('/')) { const g = got[ts[0][1]]; const said = g && g.hit != null ? H[g.hit].w : null;
       return { t: p.core.split('/').find(x => spoken(x).map(y => y.w).join(' ') === said) || null, c: all ? 'okw' : 'need', opts: p.core.split('/') }; }
     return { t: p.core, c: all ? 'okw' : 'need' };

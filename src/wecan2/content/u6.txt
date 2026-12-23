@@ -369,7 +369,7 @@ r cold, hot | بَارِدٌ، حَارٌّ
 r slow, fast | بَطِيءٌ، سَرِيعٌ
 r the beginning, the end | الْبِدَايَةُ، النِّهَايَةُ
 end
-you How are you? | I'm fine, thank you. | كَيْفَ حَالُكَ؟ | I'm fine/good/great/okay/happy (thank you) (thanks).
+you How are you? | I'm fine, thank you. | كَيْفَ حَالُكَ؟ | I'm fine/good/great/okay/happy. / I'm fine/good/great/okay/happy, thank you. / I'm fine/good/great/okay/happy, thanks. / Fine/Good/Great/Okay, thank you. / Fine/Good/Great/Okay, thanks.
 you Tell me about a trip. | I'm having a great time. | حَدِّثْنِي عَنْ رِحْلَةٍ. | I'm ____. / I went to ____. / It was ____.
 qo I'm having a great time.
 qk soon
@@ -438,4 +438,4 @@ qp knee | knife, knob
 qp needle | bubble, table
 qk night
 qk catch
-you Say it: a knee, a table, a picture. | A knee, a table, a picture. | رُكْبَةٌ، طَاوِلَةٌ، صُورَةٌ. | A knee (a) table (a) picture.
+you Say it: a knee, a table, a picture. | A knee, a table, a picture. | رُكْبَةٌ، طَاوِلَةٌ، صُورَةٌ. | A knee, (a!) table, (a!) picture.

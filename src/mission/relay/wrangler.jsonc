@@ -1,11 +1,15 @@
 {
-  // ساعي «نداء المهمة» في Cloudflare: npx wrangler deploy (من هذا المجلد)
+  // «نداء المهمة» في Cloudflare: الساعي الذي يوصل المهمات، ومعه البرنامج نفسه كما يُفتح من https://nida.almuhimma.workers.dev
+  // يلزم رفعه حين يتغير worker.js فقط (npx wrangler deploy من هذا المجلد، أو كما في HANDOFF.md، المهمة ز).
+  // أما صفحات البرنامج وأصواته فتأخذها الخدمة بنفسها من نسخة GitHub بعد كل إصدار: node tools/mission-cloud.js
   "name": "nida",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   // سجلّ لما تكتبه الخدمة بنفسها فقط (ردّ Apple على التنبيه)، بلا سجلّ الطلبات: فلا تُحفظ القنوات ولا عناوين الأجهزة
   "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
+  // مخزن ملفات البرنامج: اسمه في الحساب nida-site، ورقمه يُكتب هنا (id) عند الرفع بـ wrangler
+  "kv_namespaces": [{ "binding": "SITE" }],
   "durable_objects": { "bindings": [{ "name": "POSTMAN", "class_name": "Postman" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Postman"] }]
 }

@@ -8,15 +8,18 @@
 
    القنوات:  a إلى الآيباد (تنبّهه)  ·  b إلى الجوال: بدأ وأنهى (تنبّهه)  ·  q بين الجهازين بلا تنبيه: وصل، أنا هنا
              r تذكير الآيباد لنفسه حتى يردّ الطفل  ·  m ملفات الصورة والصوت (تُحذف من الخدمة بعد ٣ ساعات) */
-// خدمة البيت (src/mission/relay/worker.js في Cloudflare، حساب الأم المجاني)، تعمل منذ ٢٣ ديسمبر ٢٠٢٦. لا تقبل إلا صفحات موقعنا (PAGES في
-// worker.js)، فلا نطرقها من غيره، كملف مفتوح من الجهاز. وإذا فُرّغ عنوانها عاد البرنامج يعمل وهو مفتوح فقط
-const HOME = self.location.origin === 'https://kprpwd2wgn-ops.github.io' ? 'https://nida.almuhimma.workers.dev' : '';
+// خدمة البيت (src/mission/relay/worker.js في Cloudflare، حساب الأم المجاني)، تعمل منذ ٢٣ ديسمبر ٢٠٢٦. ومنذ الإصدار ٥ تعرض البرنامج كله أيضًا،
+// فهو في عنوانين: عنوانها، ونسخة GitHub Pages، ويصل جهاز في أحدهما إلى جهاز في الآخر إذا كان الرمز نفسه. ولا تقبل الخدمة صفحة من موقع ثالث، فلا
+// نطرقها منه، كملف مفتوح من الجهاز. وإذا فُرّغ عنوانها عاد البرنامج يعمل وهو مفتوح فقط
+const CLOUD = 'https://nida.almuhimma.workers.dev';
+const HOME = [CLOUD, 'https://kprpwd2wgn-ops.github.io'].includes(self.location.origin) ? CLOUD : '';
 // خدمتان عامتان مجانيتان من نوع ntfy، بلا حساب، تقبلان الإرسال من صفحات الويب وليس فيهما تنبيهات ويب (فُحصتا يوم ٢٢ ديسمبر ٢٠٢٦).
 // أما ntfy.sh فترفض منذ ١٦ ديسمبر ٢٠٢٦ كل إرسال من صفحة في موقع آخر، فلا تُستعمل ولا يُلتف على رفضها
 const PUBLIC = ['https://ntfy.adminforge.de', 'https://ntfy.hostux.net'];
-// للتجربة: خدمتان محليتان على منفذ الصفحة + ١٠٠٠ و+ ١٥٠٠، والأولى فيها تنبيهات إلا إذا كان منفذ الصفحة فرديًا
-const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname), PORT = +self.location.port;
-const SRVS = LOCAL ? [1000, 1500].map(n => 'http://127.0.0.1:' + (PORT + n)) : [HOME, ...PUBLIC].filter(Boolean);
+// للتجربة: خدمتان محليتان على منفذ الصفحة + ١٠٠٠ و+ ١٥٠٠ (وإذا كانت الصفحة من خدمة البيت المحلية نفسها، ومنفذها فوق ٩٠٠٠، فهي الأولى)،
+// والأولى فيها تنبيهات إلا إذا كان منفذها فرديًا
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(self.location.hostname), PORT = +self.location.port + (self.location.port < 9000 ? 1000 : 0);
+const SRVS = LOCAL ? [PORT, PORT + 500].map(n => 'http://127.0.0.1:' + n) : [HOME, ...PUBLIC].filter(Boolean);
 const WAKE = LOCAL ? (PORT % 2 ? '' : SRVS[0]) : HOME;
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -273,7 +276,7 @@ async function tidy() {
 
 /* عامل الخدمة: يستيقظ حين يصل تنبيه والبرنامج مغلق، ويحفظ ملفات البرنامج ليفتح بسرعة.
    يُبنى إلى mission/sw.js مع core.js في أوله (python3 src/build.py mission). */
-const SHELL = 'nida-62c38b6737', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
+const SHELL = 'nida-e0fda53ae1', FILES = ['./index.html','./ipad.html','./app.webmanifest','./ipad.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./voices/baba.mp3','./voices/bag.mp3','./voices/bath.mp3','./voices/class.mp3','./voices/dress.mp3','./voices/food.mp3','./voices/help.mp3','./voices/homework.mp3','./voices/mama.mp3','./voices/now.mp3','./voices/out.mp3','./voices/plants.mp3','./voices/play.mp3','./voices/pray.mp3','./voices/quran.mp3','./voices/read.mp3','./voices/review.mp3','./voices/room.mp3','./voices/screen.mp3','./voices/sleep.mp3','./voices/sport.mp3','./voices/teeth.mp3','./voices/test.mp3','./voices/toys.mp3','./voices/wake.mp3','./voices/water.mp3'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);
@@ -284,17 +287,18 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('nida-') && k !== SHELL) await caches.delete(k);
   await self.clients.claim();
 })()));
-// الصفحات من الشبكة أولًا (حتى يصل التحديث)، ومن المحفوظ إذا تأخرت الشبكة ثانيتين ونصفًا. وبقية الملفات من المحفوظ أولًا
+// الصفحات من الشبكة أولًا (حتى يصل التحديث)، ومن المحفوظ إذا تأخرت الشبكة ثانيتين ونصفًا أو ردّت بخطأ. وبقية الملفات من المحفوظ أولًا.
+// ولا يلمس العامل إلا ملفات البرنامج: في كلاودفلير تمرّ رسائل الساعي بالعنوان نفسه
+const ROOT = new URL('./', location).pathname, MINE = new Set(FILES.map(f => new URL(f, location).pathname));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(new URL('./', location).pathname)) return;
+  const u = new URL(e.request.url), p = u.pathname === ROOT ? ROOT + 'index.html' : u.pathname;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || !MINE.has(p)) return;
   e.respondWith((async () => {
-    const page = e.request.mode === 'navigate', c = await caches.open(SHELL);
-    const old = await c.match(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname, { ignoreSearch: true });
+    const page = e.request.mode === 'navigate', c = await caches.open(SHELL), old = await c.match(p);
     if (!page && old) return old;
-    const net = fetch(e.request).then(r => { if (r.ok && r.status === 200) c.put(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname, r.clone()); return r; });
+    const net = fetch(e.request).then(r => { if (r.ok && r.status === 200) c.put(p, r.clone()); return r; });
     if (!old) return net;
-    return Promise.race([net.catch(() => old), sleep(2500).then(() => old)]);
+    return Promise.race([net.then(r => r.ok ? r : old, () => old), sleep(2500).then(() => old)]);
   })());
 });
 

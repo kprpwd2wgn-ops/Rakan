@@ -1,17 +1,22 @@
-/* ===== ساعي «نداء المهمة» =====
-   خدمة إيصال صغيرة تخص هذا البيت وحده، تعمل في Cloudflare Workers المجانية. كُتبت يوم ٢٢ ديسمبر ٢٠٢٦، لأن ntfy.sh أوقفت
-   يوم ١٦ ديسمبر استقبال الرسائل من صفحات المواقع الأخرى، ونصحت من عنده صفحة ويب بأن تكون له خدمته الخاصة.
+/* ===== «نداء المهمة» في كلاودفلير: البرنامج كله، وساعيه =====
+   خدمة صغيرة تخص هذا البيت وحده، تعمل في Cloudflare Workers المجانية على https://nida.almuhimma.workers.dev
 
-   تفهم طلبات ntfy التي يرسلها core.js، ولا شيء غيرها، فتعمل الصفحتان معها ومع أي خادم ntfy بلا تغيير:
+   ١) البرنامج نفسه (page): الصفحتان والأصوات والأيقونات محفوظة في مخزن كلاودفلير (SITE)، وتُفتح منه. مصدرها نسخة GitHub Pages: حين تُفتح الصفحة
+      (كل عشر دقائق على الأكثر) تنظر الخدمة في ملف site.json هناك، وفيه بصمة كل ملف. إذا تغيّر أخذت الملفات الجديدة وحدها، وتأكدت من بصمة كل ملف،
+      ثم بدّلت الإصدار مرة واحدة. فلا تُعرض نسخة ناقصة، ولا يتوقف البرنامج إذا توقف GitHub. وPOST /v1/update تفعل ذلك فورًا (tools/mission-cloud.js).
+   ٢) الساعي (Postman): كُتب يوم ٢٢ ديسمبر ٢٠٢٦، لأن ntfy.sh أوقفت يوم ١٦ ديسمبر استقبال الرسائل من صفحات المواقع الأخرى، ونصحت من عنده صفحة
+      ويب بأن تكون له خدمته الخاصة. يفهم طلبات ntfy التي يرسلها core.js، ولا شيء غيرها، فتعمل الصفحتان معه ومع أي خادم ntfy بلا تغيير:
      POST /<قناة>               رسالة، أو ملف مع ?f=اسم · ?delay=60s تؤجلها · ?cache=no لا تُحفظ
      GET  /<قناة,قناة>/sse      استماع مباشر · ?since=all أو رقم آخر رسالة وصلت
      GET  /file/<اسم>           ملف الصورة والصوت
      GET  /v1/config            مفتاح تنبيهات الويب
      POST /v1/webpush           أي القنوات تنبّه هذا الجهاز وهو مغلق
+     GET  /v1/health            هل تعمل الخدمة، وأي إصدار تعرض
    لا تقرأ الخدمة شيئًا: كل ما يصلها شُفّر في الجهازين برمز الربط. ولا يوجد سرّ يُضبط باليد: تصنع مفتاح التنبيهات أول مرة وتحفظه عندها. */
 import { DurableObject } from 'cloudflare:workers';
 
-const PAGES = ['https://kprpwd2wgn-ops.github.io'];        // الصفحات المسموح لها، ولا تُقبل صفحة من موقع آخر
+const GIT = 'https://kprpwd2wgn-ops.github.io', SRC = GIT + '/Rakan/mission/';   // نسخة GitHub: مصدر الملفات، وصفحاتها وحدها مسموح لها مع صفحات هذا العنوان
+const LOOK = 600000;                                       // كل كم ننظر هل صدر إصدار جديد
 const KEEP = 12 * 3600;                                    // تبقى الرسالة والملف ١٢ ساعة ثم يُمسحان
 const TEXT = 4096, FILE = 2 * 1048576, PART = 1048576;     // أكبر رسالة، وأكبر ملف، وحجم القطعة في المخزن
 const BURST = 120, PER_SEC = 2;                            // طلبات الجهاز الواحد: ١٢٠ دفعة ثم اثنان في الثانية
@@ -29,15 +34,44 @@ const cat = (...a) => { const out = new Uint8Array(a.reduce((n, x) => n + x.leng
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 const no = (http, code, error) => json({ code, http, error }, http);
 
+/* ---------- البرنامج نفسه، من مخزن كلاودفلير ---------- */
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', mp3: 'audio/mpeg' };
+const HEAD = { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'none'; object-src 'none'" };
+const postman = env => env.POSTMAN.get(env.POSTMAN.idFromName('home'), { locationHint: 'me' }), from = (env, f) => fetch((env.SRC || SRC) + f, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+let LIVE = null, READ = 0, ASKED = 0; const MEM = new Map();   // الإصدار المعروض، وملفاته بأسماء بصماتها (فلا يصير المحفوظ منها قديمًا أبدًا)
+async function site(env) {
+  if (!LIVE || Date.now() - READ > 30000) { const s = await env.SITE.get('site', { type: 'json', cacheTtl: 30 }).catch(() => null); if (s) LIVE = s; READ = Date.now(); }
+  return LIVE;
+}
+async function page(req, env, ctx, u) {
+  const go = req.headers.get('Sec-Fetch-Mode') === 'navigate', to = f => Response.redirect(u.origin + f, 302);
+  const f = u.pathname.slice(1) || 'index.html'; if (/^ipad\/?$/i.test(f)) return to('/ipad.html');       // /ipad أسهل لمن يكتب العنوان بيده
+  let s = await site(env); if (!s) s = LIVE = await postman(env).copy(true).catch(() => null);         // أول مرة في عمر الخدمة
+  else if (f.endsWith('.html') && Date.now() - ASKED > LOOK) { ASKED = Date.now(); ctx.waitUntil(postman(env).copy().catch(e => console.log('update', e && e.message))); }
+  const h = s && Object.hasOwn(s.files, f) ? s.files[f] : ''; if (s && !h) return go ? to('/') : no(404, 40401, 'page not found');
+  const head = { ...HEAD, 'Content-Type': TYPES[f.split('.').pop()] || 'application/octet-stream' }, tag = { ETag: `"${h.slice(0, 32)}"` };
+  if (h && (req.headers.get('If-None-Match') || '').includes(h.slice(0, 32))) return new Response(null, { status: 304, headers: { ...head, ...tag } });
+  let b = h && (MEM.get(h) || await env.SITE.get('f:' + h, { type: 'arrayBuffer', cacheTtl: 86400 }).catch(() => null));
+  if (b) { if (MEM.size > 200) MEM.clear(); MEM.set(h, b); Object.assign(head, tag); }
+  else { const r = await from(env, f).catch(() => null); if (!r || !r.ok) return no(503, 50302, 'try again'); b = await r.arrayBuffer(); }     // المخزن لا يردّ: من نسخة GitHub مباشرة، بلا بصمة لأنها قد تكون إصدارًا آخر
+  return new Response(req.method === 'HEAD' ? null : b, { headers: head });
+}
+
 export default {
-  async fetch(req, env) {
-    const o = req.headers.get('Origin') || '', ours = PAGES.includes(o) || (!!env.LOCAL && /^http:\/\/127\.0\.0\.1:\d+$/.test(o));
-    if (!o && new URL(req.url).pathname === '/') return new Response('ساعي «نداء المهمة» يعمل ✅', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  async fetch(req, env, ctx) {
+    const u = new URL(req.url), p = u.pathname, o = req.headers.get('Origin') || '', by = req.headers.get('Sec-Fetch-Site'), get = req.method === 'GET' || req.method === 'HEAD';
+    if (get && !/^\/(v1\/|file\/|nm[0-9a-f]{32})/.test(p)) return page(req, env, ctx, u);
+    // صفحة من هذا العنوان لا يذكر المتصفح موقعها عند القراءة، فنقبل ما لا موقع له إلا إذا قال المتصفح إنه من موقع آخر
+    const ours = o === u.origin || o === GIT || by === 'same-origin' || (!o && get && (!by || by === 'none')) || (!!env.LOCAL && /^http:\/\/127\.0\.0\.1:\d+$/.test(o));
     if (!ours) return no(403, 40301, 'this relay serves one page only');
-    const cors = { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': '*', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+    const cors = o ? { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': '*', 'Access-Control-Max-Age': '86400', Vary: 'Origin' } : {};
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     let r;
-    try { r = await env.POSTMAN.get(env.POSTMAN.idFromName('home'), { locationHint: 'me' }).fetch(req); } catch (e) { console.log('postman', e && e.message); r = no(503, 50301, 'try again'); }
+    try {
+      if (p === '/v1/health') { const s = await site(env); r = json({ healthy: !!s, ...(s && { v: s.v, id: s.id }) }); }
+      else if (p === '/v1/update' && !get) { const s = LIVE = await postman(env).copy(true); READ = Date.now(); r = json({ v: s.v, id: s.id, files: Object.keys(s.files).length }); }
+      else r = await postman(env).fetch(req);
+    } catch (e) { console.log(p === '/v1/update' ? 'update' : 'postman', e && e.message); r = no(503, 50301, p === '/v1/update' ? String(e && e.message).slice(0, 120) : 'try again'); }
     const out = new Response(r.body, r); for (const k in cors) out.headers.set(k, cors[k]);
     return out;
   },
@@ -71,6 +105,34 @@ export class Postman extends DurableObject {
     const t = Date.now(); if (this.hits.size > 2000) this.hits.clear();
     const h = this.hits.get(ip) || { n: BURST, t }; h.n = Math.min(BURST, h.n + (t - h.t) / 1000 * PER_SEC); h.t = t; this.hits.set(ip, h);
     if (h.n < 1) return true; h.n--; return false;
+  }
+
+  /* ---------- أخذ الإصدار الجديد من نسخة GitHub ----------
+     كل ملف في المخزن باسم بصمته (f:<بصمة>)، و«site» يقول أي بصمة لكل اسم. يُكتب «site» في الآخر، فيتبدّل الإصدار كله معًا أو لا يتبدّل.
+     تبقى ملفات الإصدار السابق حتى الذي بعده، لأن صفحة مفتوحة قد تطلبها */
+  copy(now) { return this.job || (this.job = this.take(now).finally(() => { this.job = null; })); }
+  async take(must) {
+    const t = Date.now(), was = await this.ctx.storage.get('site'); if (was && t - (this.looked || 0) < (must ? 3000 : LOOK)) return was; this.looked = t;
+    const get = async f => { const r = await from(this.env, f + '?' + t); if (!r.ok) throw new Error('source ' + r.status + ' ' + f); return r; };
+    const next = await (await get('site.json')).json(), files = next.files || {}, all = Object.entries(files);
+    if (!/^[0-9a-f]{12}$/.test(next.id) || !['index.html', 'ipad.html', 'sw.js'].every(f => files[f]) || all.length > 300 || !all.every(([f, h]) => /^[\w-]+(\/[\w-]+)*\.\w+$/.test(f) && /^[0-9a-f]{64}$/.test(h))) throw new Error('bad site.json');
+    if (was && was.id === next.id) return was;
+    const live = was ? Object.values(was.files) : [], part = await this.ctx.storage.get('part') || [], have = new Set([...live, ...(was ? was.old : []), ...part]);
+    const need = [...new Map(all.filter(([, h]) => !have.has(h)).map(([f, h]) => [h, f]))];
+    for (let i = 0; i < need.length; i += 5) {
+      if (i >= 40) { this.looked = 0; throw new Error('more to copy'); }                                 // للطلب الواحد ٥٠ تنزيلًا على الأكثر: تكمل المرة التالية من هنا
+      const got = await Promise.allSettled(need.slice(i, i + 5).map(async ([h, f]) => {
+        const b = await (await get(f)).arrayBuffer(), x = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b)), v => v.toString(16).padStart(2, '0')).join('');
+        if (x !== h) throw new Error('not ready ' + f);                                                  // خوادم GitHub تعطي الملف القديم حتى عشر دقائق بعد النشر
+        await this.env.SITE.put('f:' + h, b); return h;
+      }));
+      part.push(...got.filter(r => r.value).map(r => r.value)); await this.ctx.storage.put('part', part);
+      const bad = got.find(r => r.reason); if (bad) throw bad.reason;
+    }
+    const use = new Set(all.map(a => a[1])), old = live.filter(h => !use.has(h)), s = { id: next.id, v: next.v, at: t, files, old };
+    await this.env.SITE.put('site', JSON.stringify(s)); await this.ctx.storage.put('site', s); await this.ctx.storage.delete('part'); console.log('site', s.v, s.id, need.length);
+    for (const h of have) if (!use.has(h) && !old.includes(h)) await this.env.SITE.delete('f:' + h);
+    return s;
   }
 
   /* ---------- النشر ---------- */
@@ -151,7 +213,7 @@ export class Postman extends DurableObject {
   }
   async token(aud) {
     const h = this.jwt[aud]; if (h && h.until > now()) return h.t;
-    const { sign } = await this.vapid(), part = o => b64u(TE.encode(JSON.stringify(o))), body = part({ typ: 'JWT', alg: 'ES256' }) + '.' + part({ aud, exp: now() + 12 * 3600, sub: PAGES[0] });
+    const { sign } = await this.vapid(), part = o => b64u(TE.encode(JSON.stringify(o))), body = part({ typ: 'JWT', alg: 'ES256' }) + '.' + part({ aud, exp: now() + 12 * 3600, sub: GIT });
     const t = body + '.' + b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, sign, TE.encode(body)));
     this.jwt[aud] = { t, until: now() + 6 * 3600 }; return t;
   }

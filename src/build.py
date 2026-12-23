@@ -255,6 +255,12 @@ def build_bathroom():
     S=os.path.join(R,'bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
     G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; G['b_center']=G['L']-G['models']['b']['basin']['c']
     room_page(G,I,rd('page.html'),{'/*SVG*/':rd('svg.css'),'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'bathroom.html')
+# ---- الحمام الثاني، مروش مكان الجاكوزي: python3 src/build.py bathroom2  ->  bathroom-2.html ----
+# مثل صفحة الحمام الأول: الأرقام من src/bathroom2/geom.py (في geom.json)، والصور من assets.py (في images.json)، والطريقة في README.md هناك
+def build_bathroom2():
+    S=os.path.join(R,'bathroom2'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
+    G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']
+    room_page(G,I,rd('page.html'),{'/*SVG*/':rd('svg.css'),'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'bathroom-2.html')
 # ---- حمام بعرض متر: python3 src/build.py smallbath  ->  small-bathroom.html ----
 # مثل صفحة الحمام الأول: الأرقام من src/small-bathroom/geom.py (في geom.json)، والصور من assets.py (في images.json)، والطريقة في README.md هناك
 def small_bath():        # المقاسات والرسوم التي تشترك فيها الصفحة وورقة الطباعة
@@ -385,4 +391,4 @@ def build_typo():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,'typo-hunters.html'),'w',encoding='utf-8').write(html)
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom','smallbath']): build_bathroom() if n=='bathroom' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_robo() if n=='robo' else build(n)
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_robo() if n=='robo' else build(n)

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/*BASE*/">
+<title>مقاسات الحمام للطباعة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* ثلاث صفحات A4: المخطط 1:20، ثم الجدران 1:25، ثم قائمة الشراء وترتيب العمل. يصنعها tools/bathroom-2-pdf.js */
+@page{size:A4;margin:12mm 13mm 14mm}
+:root{--ground:#fff;--pale:#EDF6F2;--ink:#12352D;--soft:#456159;--line:#C6DAD2;--laser:#C4121D;--wall:#64736D}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 13px/1.65 Alexandria,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,p,ul,ol{margin:0;padding:0}
+h1{font-size:25px;line-height:1.3;font-weight:700}h2{font-size:17px;font-weight:600;margin-bottom:4px}
+.page{break-after:page;display:grid;gap:14px;align-content:start}.page:last-child{break-after:auto}
+.soft{color:var(--soft);font-size:12.5px}
+svg{display:block}
+.side{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.side li{list-style:none;padding:7px 0;border-top:1px solid var(--line)}.side b{font-weight:600}
+.row{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.minis{display:grid;grid-template-columns:auto auto;gap:22px;justify-content:start;font-weight:600;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:2.5px 0;border-top:1px solid var(--line);vertical-align:baseline;padding-inline-end:8px}
+thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}tbody th{width:20%}tbody td{width:42%}tbody td:last-child{width:38%}
+td small{font-size:12px;color:var(--soft);margin-inline-start:9px}
+ol{padding-inline-start:20px;columns:2;column-gap:28px}ol li{padding:2px 0;break-inside:avoid}ol b{font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.three img{width:100%;height:172px;object-fit:cover;display:block;border-radius:6px}
+/*SVG*/
+</style>
+</head>
+<body>
+<section class="page">
+  <div><h1>الحمام: مروش مكان الجاكوزي</h1>
+  <p>المخطط من فوق بمقياس 1:20 (كل سنتيمتر على الورق 20 سم في الحمام). الأرقام بالسنتيمتر.</p></div>
+  <div class="side"><svg id="plan"></svg>
+  <ul>
+    <li><b>الحمام:</b> طول {{L}}، عرض {{W}}.</li>
+    <li><b>المروش:</b> {{glass.y}} سم من آخر الحمام، بعرضه كله، بلا عتبة.</li>
+    <li><b>حاجز الزجاج:</b> عرض {{glass.w}} وارتفاع {{glass.h}}، مثبت في جدار الشباكين بعد الشباك بـ {{win_glass}} سم، ومن أعلاه قضيب إلى الجدار الأيسر.</li>
+    <li><b>مدخل المروش:</b> {{opening}} سم بلا باب.</li>
+    <li><b>الصفاية:</b> طول {{drain_w}} عند جدار آخر الحمام، والميل إليها {{slope}}٪ ({{drop}} سم).</li>
+    <li><b>المغسلة:</b> عرض {{basin.w}} وعمق {{basin.d}}، وأمامها {{basin_front}} سم.</li>
+    <li><b>الكرسي:</b> في مكانه، مركزه على {{wc_door}} سم من جدار الباب، وأمامه {{wc_front}} سم.</li>
+    <li><b>الباب:</b> عرض {{door.w}}، يفتح للداخل على الجدار الأيسر.</li>
+    <li class="soft">أماكن الشباكين والباب والكرسي وعرضها، وارتفاع السقف، مقدّرة من رسمة باليد. تُقاس في الموقع قبل العمل.</li>
+  </ul></div>
+</section>
+<section class="page">
+  <div><h1>ارتفاعات الجدران</h1><p>بمقياس 1:25. على الجانبين الارتفاع عن الأرض، وفي الأعلى مكان الشباكين، وفي الأسفل المسافات بين مراكز القطع.</p></div>
+  <div><h2>جدار الشباكين</h2><svg id="wallW"></svg></div>
+  <div class="row"><div><h2>جدار المروش</h2><svg id="wallS"></svg></div>
+  <div><h2>الآن وبعد</h2><div class="minis"><div>الآن<svg id="now"></svg></div><div>بعد<svg id="then"></svg></div></div>
+  <p class="soft" style="margin-top:8px">يُزال الجاكوزي والمنصة والدرج. المروش يأخذ ماء الجاكوزي وصرفه، والمغسلة تلتف ربع دورة إلى جدار الشباكين، والكرسي في مكانه.</p></div></div>
+</section>
+<section class="page">
+  <h1>قائمة الشراء وترتيب العمل</h1>
+  <table><thead><tr><th>القطعة</th><th>المقاس (سم)</th><th>اللون والخامة</th></tr></thead><tbody id="items"></tbody></table>
+  <p class="soft">كمية البلاط معها 10٪ زيادة للقص. مقاومة الانزلاق R10 للأرض وR11 للمروش. القطع الذهبية كلها من شركة واحدة، لأن درجة الذهبي تختلف بين الشركات.</p>
+  <div><h2>ترتيب العمل</h2><ol>
+    <li>يُقفل الماء، ويفصل كهربائي خط الجاكوزي من القاطع.</li>
+    <li>إزالة الجاكوزي والمنصة والدرج، وفحص المواسير والرطوبة تحتها.</li>
+    <li>فحص عمق الصفاية: نحو 9 سم تحت البلاط (المنخفضة 6.5). إذا لم يكفِ ترتفع أرض المروش عتبة واحدة بقدر ما ينقص.</li>
+    <li>السباكة وأسلاك الكهرباء على المراكز في صفحة الجدران.</li>
+    <li>عزل الأرض كلها وجدران المروش إلى فوق رأسه، ثم يبقى الماء على العزل يومًا كاملًا.</li>
+    <li>البلاط: أرض المروش من بلاط صغير لا ينزلق، وحافة الشباك داخل المروش تميل إلى الداخل.</li>
+    <li>قياس الزجاج بعد البلاط: مقسّى 8 أو 10 ملم، مع قضيب التثبيت.</li>
+    <li>تركيب القطع. إنارة المروش IP65، والمرآة المضيئة IP44، ولا مقابس كهرباء داخل الحمام.</li>
+  </ol></div>
+  <div class="three"><img src="bathroom-2/door.webp" alt=""><img src="bathroom-2/in.webp" alt=""><img src="bathroom-2/wood.webp" alt=""></div>
+</section>
+<script>
+{
+const G = /*GEOM*/null, A = null;
+/*DRAW*/
+const $ = id => document.getElementById(id), px = 96 / 2.54;
+drawPlan($('plan'), { scale: px / 20 }); drawWall($('wallW'), { scale: px / 25 }); drawShower($('wallS'), { scale: px / 25 });
+drawMini($('now'), 'now', { scale: px / 54 }); drawMini($('then'), 'then', { scale: px / 54 });
+drawItems($('items'));
+}
+</script>
+</body>
+</html>

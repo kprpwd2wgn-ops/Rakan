@@ -6,7 +6,7 @@
 <title>مقاسات الحمام للطباعة</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
 <style>
-/* ثلاث صفحات A4: المخطط 1:20، ثم الجدران 1:25، ثم الجدول وترتيب العمل والألوان الثلاثة. يصنعها tools/bathroom-2-pdf.js */
+/* ثلاث صفحات A4: المخطط 1:20، ثم الجدران 1:25، ثم قائمة الشراء وترتيب العمل. يصنعها tools/bathroom-2-pdf.js */
 @page{size:A4;margin:12mm 13mm 14mm}
 :root{--ground:#fff;--pale:#EDF6F2;--ink:#12352D;--soft:#456159;--line:#C6DAD2;--laser:#C4121D;--wall:#64736D}
 *{box-sizing:border-box}
@@ -21,10 +21,10 @@ svg{display:block}
 .row{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
 .minis{display:grid;grid-template-columns:auto auto;gap:22px;justify-content:start;font-weight:600;text-align:center}
 table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:3.5px 0;border-top:1px solid var(--line);vertical-align:baseline;padding-inline-end:8px}
-thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}tbody th{width:20%}tbody td{width:42%}tbody td:last-child{width:38%}
+td small{font-size:12px;color:var(--soft);margin-inline-start:9px}
 ol{padding-inline-start:20px;columns:2;column-gap:28px}ol li{padding:2px 0;break-inside:avoid}ol b{font-weight:600}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.three img{width:100%;height:262px;object-fit:cover;object-position:50% 45%;display:block}
-.three span{display:flex;gap:7px;align-items:center;padding-top:5px;font-weight:600}.three i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.three img{width:100%;height:205px;object-fit:cover;display:block;border-radius:6px}
 /*SVG*/
 </style>
 </head>
@@ -53,9 +53,9 @@ ol{padding-inline-start:20px;columns:2;column-gap:28px}ol li{padding:2px 0;break
   <p class="soft" style="margin-top:8px">يُزال الجاكوزي والمنصة والدرج. المروش يأخذ ماء الجاكوزي وصرفه، والمغسلة تلتف ربع دورة إلى جدار الشباكين، والكرسي في مكانه.</p></div></div>
 </section>
 <section class="page">
-  <h1>القطع وترتيب العمل</h1>
-  <table><thead><tr><th>القطعة</th><th>في التصميم (سم)</th><th>أكبر ما يدخل</th></tr></thead><tbody id="rows"></tbody></table>
-  <p class="soft">بلاط الجدران {{tiles.walls}} متر مربع، والأرض {{tiles.floor}}، منها {{tiles.shower}} للمروش. مع 10٪ للقص: {{tiles.walls10}} و{{tiles.floor10}}.</p>
+  <h1>قائمة الشراء وترتيب العمل</h1>
+  <table><thead><tr><th>القطعة</th><th>المقاس (سم)</th><th>اللون والخامة</th></tr></thead><tbody id="items"></tbody></table>
+  <p class="soft">كمية البلاط معها 10٪ زيادة للقص. مقاومة الانزلاق R10 للأرض وR11 للمروش. القطع الذهبية كلها من شركة واحدة، لأن درجة الذهبي تختلف بين الشركات.</p>
   <div><h2>ترتيب العمل</h2><ol>
     <li>يُقفل الماء، ويفصل كهربائي خط الجاكوزي من القاطع.</li>
     <li>إزالة الجاكوزي والمنصة والدرج، وفحص المواسير والرطوبة تحتها.</li>
@@ -66,7 +66,7 @@ ol{padding-inline-start:20px;columns:2;column-gap:28px}ol li{padding:2px 0;break
     <li>قياس الزجاج بعد البلاط: مقسّى 8 أو 10 ملم، مع قضيب التثبيت.</li>
     <li>تركيب القطع. إنارة المروش IP65، والمرآة المضيئة IP44، ولا مقابس كهرباء داخل الحمام.</li>
   </ol></div>
-  <div><h2>اللون المختار</h2><div class="three"><div><img src="bathroom-2/door-w.webp" alt=""><span><i></i>أبيض: رخام وخلاطات فضية</span></div><div><img src="bathroom-2/door-b.webp" alt=""><span><i></i>بيج: حجر وخلاطات ذهبية</span></div><div><img src="bathroom-2/door-g.webp" alt=""><span><i></i>رمادي: حجر وخلاطات سوداء</span></div></div></div>
+  <div class="three"><img src="bathroom-2/door.webp" alt=""><img src="bathroom-2/in.webp" alt=""><img src="bathroom-2/wood.webp" alt=""></div>
 </section>
 <script>
 {
@@ -75,9 +75,7 @@ const G = /*GEOM*/null, A = null;
 const $ = id => document.getElementById(id), px = 96 / 2.54;
 drawPlan($('plan'), { scale: px / 20 }); drawWall($('wallW'), { scale: px / 25 }); drawShower($('wallS'), { scale: px / 25 });
 drawMini($('now'), 'now', { scale: px / 54 }); drawMini($('then'), 'then', { scale: px / 54 });
-$('rows').innerHTML = [['حاجز الزجاج', `عرض ${G.glass.w}، ارتفاع ${G.glass.h}، سماكة 1`, `عرض ${G.max.glass}`], ['المغسلة وخزانتها', `عرض ${G.basin.w}، عمق ${G.basin.d}، على ارتفاع ${G.basin.rim}`, `عرض ${G.max.basin[0]}، عمق ${G.max.basin[1]}`], ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, `عرض ${G.max.mirror[0]}`],
-  ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `عمق ${G.max.wc_d}`], ['رأس المروش والخلاط', `قطر الرأس ${G.head.d} على ارتفاع ${G.head.z}، والخلاط على ${G.mixer}`, ''], ['صفاية المروش', `طول ${G.drain_w}، عرض ${G.drain.w}`, ''], ['الرف في الجدار', `عرض ${G.niche_w}، ارتفاع ${G.niche_h}، عمق ${G.niche.d}`, ''], ['الشطاف', `على ارتفاع ${G.shattaf.h}`, ''], ['قضيب المناشف', `طول ${G.towel_w}، على ارتفاع ${G.towel.h}، على الجدار الأيسر`, '']]
-  .map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+drawItems($('items'));
 }
 </script>
 </body>

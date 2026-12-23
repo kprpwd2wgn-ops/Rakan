@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حمام بمروش زجاجي</title>
-<meta name="claude:search" content="تصميم حمام طويل 379.3 في 159.6&nbsp;سم بعد إزالة الجاكوزي: مروش بحاجز زجاج شفاف ومغسلة وكرسي على جدار الشباكين، بثلاثة ألوان. فيه صور مجسّمة ومخطط من فوق وارتفاعات الجدران بالمقاسات وصورة 360 وترتيب العمل. Bathroom remodel with dimensions, jacuzzi to walk-in shower, floor plan, elevations, 3D renders.">
+<meta name="claude:search" content="تصميم حمام طويل 379.3 في 159.6&nbsp;سم بعد إزالة الجاكوزي: مروش بحاجز زجاج شفاف ومغسلة وكرسي على جدار الشباكين، ببلاط بيج وخلاطات ذهبية وخزانة خشب. فيه صور مجسّمة ومخطط من فوق وارتفاعات الجدران بالمقاسات وصورة 360 وقائمة شراء وترتيب العمل. Beige bathroom remodel with dimensions, jacuzzi to walk-in shower, floor plan, elevations, 3D renders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
@@ -14,7 +14,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:#124438;--ground:#08231C;--pale:#0D2F26;--ink:#E5F4EE;--soft:#A6C8BC;--line:#2A5347;--laser:#FF7A7E;--beam:#F0404A;--wall:#7A8A83;--btn:#C9E4DA;--btnink:#08231C;color-scheme:dark}}
 :root[data-theme="dark"]{--glass:#124438;--ground:#08231C;--pale:#0D2F26;--ink:#E5F4EE;--soft:#A6C8BC;--line:#2A5347;--laser:#FF7A7E;--beam:#F0404A;--wall:#7A8A83;--btn:#C9E4DA;--btnink:#08231C;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.75 Alexandria,'Segoe UI',Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 h1{font-weight:700;font-size:clamp(34px,5vw,58px);line-height:1.18;text-wrap:balance}
@@ -41,15 +41,19 @@ button,.go{font:500 15px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;min-height:46
   .hero img{height:min(80vh,760px);object-fit:cover;object-position:50% 62%}
 }
 
-/* اختيار اللون: يبقى ظاهرًا مع الصور */
-.tabs{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:9px max(16px,calc(50vw - 590px))}
+/* صورة أو خطوط */
 .seg{display:inline-flex;background:var(--pale);border-radius:24px;padding:3px}
 .seg button{background:none;color:var(--soft);min-height:44px;padding:0 20px}
 .seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink)}
-.tabs .seg{display:flex;max-width:480px}.tabs .seg button{flex:1;padding:0 8px}
-.dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003;flex:none}
-.dot.w{background:linear-gradient(135deg,#FAFBFB 55%,#C9CED0 55%)}.dot.b{background:linear-gradient(135deg,#E3D5C0 55%,#C29A5B 55%)}.dot.g{background:linear-gradient(135deg,#B5B6B2 55%,#1B1B1C 55%)}
-.finish{padding-bottom:0}
+
+/* الخامات: صورة قريبة وكلام للمحل */
+.mats{display:grid;gap:18px;margin-top:8px}
+.mats figure{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center}
+.mats img{width:100%;height:auto;border-radius:12px}
+.mats figcaption{font-size:15px;line-height:1.7}
+.mats b{display:block;font-size:18px;font-weight:600}
+@media(min-width:600px) and (max-width:899px){.mats{grid-template-columns:1fr 1fr;gap:26px 22px}.mats figure{align-items:start}}
+@media(min-width:900px){.mats{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.mats figure{grid-template-columns:1fr;gap:12px;align-items:start;align-content:start}}
 
 /* الصورة بالمقاسات */
 .wide{display:grid;gap:14px}
@@ -102,9 +106,10 @@ thead th{font-size:15px;font-weight:500;color:var(--soft);padding:0 0 10px;paddi
 td,tbody th{border-top:1px solid var(--line);padding:12px 0;padding-inline-end:10px;vertical-align:baseline}
 tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 tbody th{width:27%}
+td small{display:block;font-size:14px;color:var(--soft)}
 @media(max-width:480px){table{font-size:15px}td,tbody th,thead th{padding-inline-end:8px}}
 .pairs{display:grid;gap:52px}
-@media(min-width:900px){.pairs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+@media(min-width:900px){.pairs{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}}
 
 /* ترتيب العمل */
 .steps{counter-reset:s;list-style:none;display:grid;gap:22px;margin-top:22px}
@@ -146,27 +151,26 @@ svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
 <header class="hero">
   <div class="say">
     <h1>مروش مكان الجاكوزي</h1>
-    <p>المروش في آخر الحمام خلف حاجز زجاج شفاف، ثم المغسلة، ثم الكرسي، كلها على جدار الشباكين كما في الرسمة. الحمام <span class="num">379.3 في 159.6&nbsp;سم</span>.</p>
+    <p>المروش في آخر الحمام خلف حاجز زجاج شفاف، ثم المغسلة، ثم الكرسي، كلها على جدار الشباكين كما في الرسمة. الحمام <span class="num">379.3 في 159.6&nbsp;سم</span>، ببلاط بيج وخلاطات ذهبية وخزانة خشب.</p>
   </div>
-  <img data-pic="door" src="bathroom-2/door-w.webp" width="1056" height="1320" alt="الحمام من الباب: الكرسي في الأمام على اليمين، ثم المغسلة والمرآة، ثم المروش خلف حاجز زجاج شفاف، وشباك فوق الكرسي وشباك داخل المروش">
+  <img src="bathroom-2/door.webp" width="1056" height="1320" alt="الحمام من الباب: الكرسي في الأمام على اليمين، ثم المغسلة والمرآة، ثم المروش خلف حاجز زجاج شفاف، وشباك فوق الكرسي وشباك داخل المروش">
 </header>
 
-<div class="tabs" id="color"><div class="seg" role="group" aria-label="لون الحمام">
-  <button type="button" data-pick="w"><i class="dot w"></i>أبيض</button><button type="button" data-pick="b"><i class="dot b"></i>بيج</button><button type="button" data-pick="g"><i class="dot g"></i>رمادي</button>
-</div></div>
-
 <main>
-<section class="band finish">
-  <p data-c="w">رخام أبيض بعروق رمادية، وخلاطات فضية، وخزانة خشب فاتح. يجعل المكان أوسع في العين، والفضي أسهل في التنظيف.</p>
-  <p data-c="b">حجر بيج، وخلاطات ذهبية غير لامعة، وخزانة خشب بني. أدفأ الثلاثة، ولا تظهر عليه آثار الماء بسرعة.</p>
-  <p data-c="g">حجر رمادي، وخلاطات سوداء، وخزانة خشب فاتح. الأسود تظهر عليه بقع الماء الجافة أسرع من الفضي.</p>
-  <p class="soft">اللون لم يُذكر، فهذه ثلاثة اختيارات بالتوزيع نفسه. الاختيار يغيّر كل صور الصفحة.</p>
+<section class="band stack">
+  <h2>الألوان والخامات</h2>
+  <div class="mats">
+    <figure><img src="bathroom-2/wall.webp" width="730" height="730" alt="بلاط الجدار البيج الفاتح، وفيه رف داخل الجدار عليه عبوات وفوقها إضاءة"><figcaption><b>الجدران</b>حجر بيج فاتح، قطع 60 في 120. الترويبة بلون البلاط.</figcaption></figure>
+    <figure><img src="bathroom-2/floor.webp" width="760" height="760" alt="أرض المروش مربعات صغيرة، وبعدها بلاط الأرض الكبير، وبينهما الزجاج"><figcaption><b>الأرض</b>الحجر نفسه أغمق درجة: 60 في 60، وللمروش مربعات 10 في 10. ومقاومة الانزلاق R10 للأرض وR11 للمروش.</figcaption></figure>
+    <figure><img src="bathroom-2/wood.webp" width="760" height="760" alt="خزانة معلّقة من خشب بني بدرجين، فوقها حوض أبيض وخلاط ذهبي"><figcaption><b>الخزانة</b>خشب بني متوسط مثل الجوز، بدرجين بلا مقابض. والحوض والكرسي أبيض.</figcaption></figure>
+    <figure><img src="bathroom-2/metal.webp" width="760" height="760" alt="خلاط المغسلة ذهبي مطفي على حوض أبيض"><figcaption><b>المعدن</b>ذهبي مطفي، وكله من شركة واحدة، لأن درجة الذهبي تختلف بين الشركات. والأثبت طلاء PVD.</figcaption></figure>
+  </div>
 </section>
 
 <section class="band wide">
   <h2>الحمام كله من الجنب</h2>
   <p>كأن الجدار الأيسر غير موجود. الأرقام بالسنتيمتر.</p>
-  <figure class="model"><img data-pic="long" src="bathroom-2/long-w.webp" width="1700" height="1076" alt="مقطع طولي للحمام: المروش يسارًا خلف الزجاج، ثم المغسلة والمرآة، ثم الشباك والكرسي، والباب يمينًا"><svg id="longDims" class="over" role="img" aria-label="طول الحمام 379.3، والمروش 120، والزجاج ارتفاعه 205، والمغسلة عرضها 90 وارتفاعها&nbsp;85، ومقعد الكرسي 42"></svg></figure>
+  <figure class="model"><img src="bathroom-2/long.webp" width="1700" height="1076" alt="مقطع طولي للحمام: المروش يسارًا خلف الزجاج، ثم المغسلة والمرآة، ثم الشباك والكرسي، والباب يمينًا"><svg id="longDims" class="over" role="img" aria-label="طول الحمام 379.3، والمروش 120، والزجاج ارتفاعه 205، والمغسلة عرضها 90 وارتفاعها&nbsp;85، ومقعد الكرسي 42"></svg></figure>
   <button class="start nums" type="button">إخفاء المقاسات</button>
 </section>
 
@@ -180,7 +184,7 @@ svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
     <h2>هل المسافات مريحة؟</h2>
     <p>نعم. أمام المغسلة <span class="num">114.6&nbsp;سم</span>، وأمام الكرسي <span class="num">94.6&nbsp;سم</span>. أقل المسموح في <a href="https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf" target="_blank" rel="noopener">كود السباكة الدولي</a> <span class="num">53.3&nbsp;سم</span>.</p>
     <p>المروش بلا باب، ومدخله من الجهة اليسرى <span class="num">59.6&nbsp;سم</span>. والباب يفتح للداخل على الجدار الأيسر ولا يضرب شيئًا.</p>
-    <figure class="model cut"><img data-pic="hero" src="bathroom-2/hero-w.webp" width="1200" height="1126" loading="lazy" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات"><svg id="heroDims" class="over" role="img" aria-label="الحمام 379.3 في 159.6&nbsp;سم، والزجاج 100، ومدخل المروش 59.6، وأمام المغسلة 114.6، وأمام الكرسي 94.6"></svg></figure>
+    <figure class="model cut"><img src="bathroom-2/hero.webp" width="1200" height="1126" loading="lazy" alt="مجسّم الحمام من فوق بزاوية، وعليه المقاسات"><svg id="heroDims" class="over" role="img" aria-label="الحمام 379.3 في 159.6&nbsp;سم، والزجاج 100، ومدخل المروش 59.6، وأمام المغسلة 114.6، وأمام الكرسي 94.6"></svg></figure>
     <button class="start nums" type="button">إخفاء المقاسات</button>
   </div>
 </section>
@@ -220,27 +224,18 @@ svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
       <div class="view" id="view"><canvas id="pano" tabindex="0" role="img" aria-label="صورة دائرية من داخل الحمام، تُدار بالسحب أو بأسهم لوحة المفاتيح"></canvas><div class="wait" id="wait">تُفتح الصورة…</div><button class="big" id="big" type="button">تكبير</button></div>
       <div class="spots" id="spots"></div>
     </div>
-    <figure><img data-pic="in" src="bathroom-2/in-w.webp" width="900" height="1125" loading="lazy" alt="من داخل المروش باتجاه الباب: المغسلة والمرآة خلف الزجاج، ثم الكرسي، والباب في الآخر"><figcaption>من داخل المروش باتجاه الباب</figcaption></figure>
+    <figure><img src="bathroom-2/in.webp" width="900" height="1125" loading="lazy" alt="من داخل المروش باتجاه الباب: المغسلة والمرآة خلف الزجاج، ثم الكرسي، والباب في الآخر"><figcaption>من داخل المروش باتجاه الباب</figcaption></figure>
   </div>
 </section>
 
 <section class="band pairs">
   <div class="stack">
-    <h2>مقاسات القطع</h2>
+    <h2>قائمة الشراء</h2>
     <table>
-      <thead><tr><th scope="col">القطعة</th><th scope="col">في التصميم (سم)</th><th scope="col">أكبر ما يدخل</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">حاجز الزجاج</th><td>عرض&nbsp;100، ارتفاع&nbsp;205، سماكة 1</td><td>عرض&nbsp;100</td></tr>
-        <tr><th scope="row">المغسلة وخزانتها</th><td>عرض&nbsp;90، عمق&nbsp;45</td><td>عرض&nbsp;120، عمق&nbsp;50</td></tr>
-        <tr><th scope="row">المرآة</th><td>عرض&nbsp;70، ارتفاع&nbsp;95</td><td>عرض&nbsp;80</td></tr>
-        <tr><th scope="row">الكرسي</th><td>عرض&nbsp;36، عمق&nbsp;65</td><td>عمق&nbsp;75</td></tr>
-        <tr><th scope="row">رأس المروش</th><td>قطره&nbsp;28، على ارتفاع&nbsp;210</td><td></td></tr>
-        <tr><th scope="row">صفاية المروش</th><td>طول&nbsp;90، عرض&nbsp;7</td><td></td></tr>
-        <tr><th scope="row">الرف في الجدار</th><td>عرض&nbsp;50، ارتفاع&nbsp;30، عمق&nbsp;9</td><td></td></tr>
-        <tr><th scope="row">بلاط الجدران</th><td>60 في 120، صفّان</td><td></td></tr>
-      </tbody>
+      <thead><tr><th scope="col">القطعة</th><th scope="col">المقاس (سم)</th><th scope="col">اللون والخامة</th></tr></thead>
+      <tbody id="items"></tbody>
     </table>
-    <p class="soft">بلاط الجدران 23.7 متر مربع، والأرض 6.1، منها 1.9 للمروش. يُضاف 10٪ للقص: 27 و7.</p>
+    <p class="soft">كمية البلاط معها 10٪ زيادة للقص.</p>
   </div>
   <div class="stack" id="need">
     <h2>قياسات لم تُذكر</h2>
@@ -275,14 +270,14 @@ svg g :is(path,rect,circle,line){vector-effect:non-scaling-stroke}
 
 <section class="band end">
   <h2>للسباك والمقاول</h2>
-  <p>المخطط وارتفاعات الجدران والمقاسات في ثلاث صفحات A4، والمخطط بمقياس 1:20.</p>
+  <p>المخطط بمقياس 1:20، وارتفاعات الجدران، وقائمة الشراء وترتيب العمل، في ثلاث صفحات A4.</p>
   <a class="go" href="https://kprpwd2wgn-ops.github.io/Rakan/bathroom-2/plan.pdf" target="_blank" rel="noopener">ملف المقاسات (PDF)</a>
 </section>
 </main>
 
 <script>
 {
-const G = {"W":159.6,"L":379.3,"H":240.0,"windows":[{"c":80.0,"w":60.0,"y0":50.0,"y1":110.0,"z":145.0,"h":55.0},{"c":255.0,"w":60.0,"y0":225.0,"y1":285.0,"z":145.0,"h":55.0}],"door":{"x":5.0,"w":75.0,"h":205.0},"wc":{"c":299.3,"w":36.0,"d":65.0,"seat":42.0,"tank":80.0,"tank_d":17.0,"y0":281.3,"y1":317.3},"glass":{"y":120.0,"w":100.0,"h":205.0,"t":1.0,"x":59.599999999999994},"head":{"x":109.6,"arm":42.0,"z":210.0,"d":28.0},"mixer":108.0,"hand":150.0,"drain":{"x0":64.6,"x1":154.6,"y":6.0,"w":7.0},"niche":{"x0":24.599999999999994,"x1":74.6,"z0":120.0,"z1":150.0,"d":9.0},"tile":{"w":60.0,"h":120.0,"x0":19.599999999999994},"basin":{"w":90.0,"d":45.0,"y0":135.0,"h":5.0,"rim":85.0,"cab":38.0,"y1":225.0,"c":180.0},"mirror":{"w":70.0,"h":95.0,"bottom":105.0},"shattaf":{"y":270.3,"h":65.0,"valve":28.0},"paper":{"y":329.3,"h":70.0},"towel":{"y0":132.0,"y1":192.0,"h":140.0},"fdrain":{"x":146.0,"y":349.3,"s":10.0},"now":{"deck":170.0,"tub":[150.0,166.0],"steps":{"x0":0.0,"x1":82.0,"n":3,"l":72.0},"basin":{"x0":90.0,"x1":152.0,"d":36.0}},"max":{"glass":100,"basin":[120,50],"wc_d":75,"mirror":[80,95]},"code":{"front":53.3,"side":38.1,"opening":55.9},"tiles":{"floor":6.053628,"shower":1.9152,"walls":23.6697,"floor10":7.0,"walls10":27},"slope":2.0,"drop":2.4,"opening":59.599999999999994,"basin_front":114.6,"wc_front":94.6,"wc_door":80.0,"wc_basin":74.30000000000001,"glass_basin":15.0,"win_glass":10.0,"niche_w":50.0,"niche_h":30.0,"drain_w":90.0,"head_side":50.0,"towel_w":60.0,"dry":259.3}, A = {"long":{"T0":[0.0362,0.9553],"T1":[0.9632,0.9553],"S0":[0.0723,0.9192],"S1":[0.3396,0.9192],"G0":[0.3501,0.8953],"G1":[0.3494,0.1981],"B0":[0.3941,0.7601],"B1":[0.568,0.7601],"V0":[0.5854,0.8515],"V1":[0.5855,0.5923],"Q0":[0.7696,0.8664],"Q1":[0.7699,0.7335]},"hero":{"L0":[0.0426,0.5853],"L1":[0.6887,0.9638],"W0":[0.7856,0.9543],"W1":[0.9712,0.7333],"G0":[0.3268,0.1843],"G1":[0.4712,0.1],"O0":[0.2696,0.6698],"O1":[0.3527,0.6044],"F0":[0.3948,0.7412],"F1":[0.5462,0.6099],"C0":[0.5684,0.8402],"C1":[0.6904,0.7186]}};
+const G = {"W":159.6,"L":379.3,"H":240.0,"windows":[{"c":80.0,"w":60.0,"y0":50.0,"y1":110.0,"z":145.0,"h":55.0},{"c":255.0,"w":60.0,"y0":225.0,"y1":285.0,"z":145.0,"h":55.0}],"door":{"x":5.0,"w":75.0,"h":205.0},"wc":{"c":299.3,"w":36.0,"d":65.0,"seat":42.0,"tank":80.0,"tank_d":17.0,"y0":281.3,"y1":317.3},"glass":{"y":120.0,"w":100.0,"h":205.0,"t":1.0,"x":59.599999999999994},"head":{"x":109.6,"arm":42.0,"z":210.0,"d":28.0},"mixer":108.0,"hand":150.0,"drain":{"x0":64.6,"x1":154.6,"y":6.0,"w":7.0},"niche":{"x0":24.599999999999994,"x1":74.6,"z0":120.0,"z1":150.0,"d":9.0},"tile":{"w":60.0,"h":120.0,"x0":19.599999999999994},"basin":{"w":90.0,"d":45.0,"y0":135.0,"h":5.0,"rim":85.0,"cab":38.0,"y1":225.0,"c":180.0},"mirror":{"w":70.0,"h":95.0,"bottom":105.0},"shattaf":{"y":270.3,"h":65.0,"valve":28.0},"paper":{"y":329.3,"h":70.0},"towel":{"y0":132.0,"y1":192.0,"h":140.0},"fdrain":{"x":146.0,"y":349.3,"s":10.0},"now":{"deck":170.0,"tub":[150.0,166.0],"steps":{"x0":0.0,"x1":82.0,"n":3,"l":72.0},"basin":{"x0":90.0,"x1":152.0,"d":36.0}},"max":{"glass":100,"basin":[120,50],"wc_d":75,"mirror":[80,95]},"code":{"front":53.3,"side":38.1,"opening":55.9},"tiles":{"floor":6.053628,"shower":1.9152,"dry":4.138427999999999,"walls":23.6697,"dry10":5.0,"shower10":2.5,"walls10":27},"slope":2.0,"drop":2.4,"opening":59.599999999999994,"basin_front":114.6,"wc_front":94.6,"wc_door":80.0,"wc_basin":74.30000000000001,"glass_basin":15.0,"win_glass":10.0,"niche_w":50.0,"niche_h":30.0,"drain_w":90.0,"head_side":50.0,"towel_w":60.0,"dry":259.3}, A = {"long":{"T0":[0.0362,0.9553],"T1":[0.9632,0.9553],"S0":[0.0723,0.9192],"S1":[0.3396,0.9192],"G0":[0.3501,0.8953],"G1":[0.3494,0.1981],"B0":[0.3941,0.7601],"B1":[0.568,0.7601],"V0":[0.5854,0.8515],"V1":[0.5855,0.5923],"Q0":[0.7696,0.8664],"Q1":[0.7699,0.7335]},"hero":{"L0":[0.0426,0.5853],"L1":[0.6887,0.9638],"W0":[0.7856,0.9543],"W1":[0.9712,0.7333],"G0":[0.3268,0.1843],"G1":[0.4712,0.1],"O0":[0.2696,0.6698],"O1":[0.3527,0.6044],"F0":[0.3948,0.7412],"F1":[0.5462,0.6099],"C0":[0.5684,0.8402],"C1":[0.6904,0.7186]}};
 // رسوم الحمام من المقاسات (G من geom.py): تستعملها الصفحة وملف الطباعة. الوحدة سنتيمتر، والنص بحجم ثابت بالبكسل.
 const n1 = v => String(Math.round(v * 10) / 10);
 
@@ -417,33 +412,45 @@ function drawOver(svg, key, shown = true) {
   svg.innerHTML = shown ? D[key].map(([a, b, v, f]) => slant(a, b, n1(v), f)).join('') : '';
 }
 
-const $ = id => document.getElementById(id), all = q => document.querySelectorAll(q);
-let color = 'w', photo = true, shown = true;
+// ---- قائمة الشراء: القطعة، ومقاسها، وملاحظة عن المقاس أو الكمية، ولونها وخامتها ----
+const GOLD = 'ذهبي مطفي', area = v => `الكمية ${n1(v)} م²`;
+const ITEMS = [
+  ['حاجز الزجاج', `عرض ${G.glass.w}، ارتفاع ${G.glass.h}`, `أكبر عرض ${G.max.glass}`, `زجاج شفاف مقسّى، ومعدنه ${GOLD}`],
+  ['المغسلة وخزانتها', `عرض ${G.basin.w}، عمق ${G.basin.d}`, `أكبر عرض ${G.max.basin[0]}، وعمق ${G.max.basin[1]}`, 'حوض أبيض، وخزانة معلّقة خشب بني'],
+  ['خلاط المغسلة', 'بفتحة واحدة', '', GOLD],
+  ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, `أكبر عرض ${G.max.mirror[0]}`, 'إطار ذهبي رفيع، وإضاءة خلفها'],
+  ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `أكبر عمق ${G.max.wc_d}`, 'أبيض'],
+  ['الشطاف', `على ارتفاع ${G.shattaf.h}`, '', GOLD],
+  ['حامل المناديل', `على ارتفاع ${G.paper.h}`, '', GOLD],
+  ['رأس المروش', `قطره ${G.head.d}، على ارتفاع ${G.head.z}`, '', `${GOLD}، ومعه خلاط ودش يد`],
+  ['صفاية المروش', `طول ${G.drain_w}، عرض ${G.drain.w}`, '', GOLD],
+  ['الرف في الجدار', `عرض ${G.niche_w}، ارتفاع ${G.niche_h}، عمق ${G.niche.d}`, '', 'ببلاط الجدار، وفي أعلاه إضاءة'],
+  ['قضيب المناشف', `طول ${G.towel_w}، على ارتفاع ${G.towel.h}`, '', GOLD],
+  ['بلاط الجدران', `${G.tile.w} في ${G.tile.h}`, area(G.tiles.walls10), 'حجر بيج فاتح'],
+  ['بلاط الأرض', '60 في 60', area(G.tiles.dry10), 'الحجر نفسه، أغمق درجة'],
+  ['بلاط أرض المروش', '10 في 10', area(G.tiles.shower10), 'بلون الأرض'],
+];
+const tie = s => s.replace(/(\d) في (?=\d)/g, '$1\u00a0في ').replace(/ (?=\d)/g, '\u00a0');        // الرقم مع كلمته في سطر واحد
+const drawItems = el => { el.innerHTML = ITEMS.map(([a, b, c, d]) => `<tr><th scope="row">${a}</th><td>${tie(b)}${c && `<small>${tie(c)}</small>`}</td><td>${d}</td></tr>`).join(''); };
 
-const pic = (n, c = color) => `bathroom-2/${n}-${c}.webp`, planPic = () => photo && `bathroom-2/plan-${color}.webp`;
+const $ = id => document.getElementById(id), all = q => document.querySelectorAll(q);
+let photo = true, shown = true;
+
 const over = () => { drawOver($('longDims'), 'long', shown); drawOver($('heroDims'), 'hero', shown); };
-function draw() { over(); drawPlan($('plan'), { photo: planPic() }); drawWall($('wallW')); drawShower($('wallS')); drawMini($('now'), 'now'); drawMini($('then'), 'then'); }
-function pick(c) {                     // اللون يغيّر كل الصور
-  color = c;
-  for (const b of all('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === c);
-  for (const p of all('[data-c]')) p.hidden = p.dataset.c !== c;
-  for (const i of all('[data-pic]')) i.src = pic(i.dataset.pic);
-  if (photo) drawPlan($('plan'), { photo: planPic() }); look();
-}
-for (const b of all('[data-pick]')) b.addEventListener('click', () => { pick(b.dataset.pick); try { history.replaceState(null, '', '#' + color); } catch {} });
+const plan = () => drawPlan($('plan'), { photo: photo && 'bathroom-2/plan.webp' });
+function draw() { over(); plan(); drawWall($('wallW')); drawShower($('wallS')); drawMini($('now'), 'now'); drawMini($('then'), 'then'); }
 let last = 0;
 new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== last) { last = w; draw(); } }).observe(document.documentElement);
 for (const q of ['longDims', 'heroDims']) new ResizeObserver(over).observe($(q));
 document.fonts && document.fonts.ready.then(draw);
 for (const b of all('.nums')) b.onclick = () => { shown = !shown; for (const x of all('.nums')) x.textContent = shown ? 'إخفاء المقاسات' : 'إظهار المقاسات'; over(); };
-const plan = v => { photo = v; $('asPhoto').setAttribute('aria-pressed', v); $('asLines').setAttribute('aria-pressed', !v); drawPlan($('plan'), { photo: planPic() }); };
-$('asPhoto').onclick = () => plan(true); $('asLines').onclick = () => plan(false);
+for (const [id, v] of [['asPhoto', true], ['asLines', false]]) $(id).onclick = () => { photo = v; $('asPhoto').setAttribute('aria-pressed', v); $('asLines').setAttribute('aria-pressed', !v); plan(); };
 
 // ---- الصورة الدائرية: مُظلِّل صغير يحسب اتجاه النظر لكل نقطة ----
 const cv = $('pano'), box = $('view'), eye = [55, 232, 150], still = matchMedia('(prefers-reduced-motion: reduce)');      // eye: مكان الكاميرا في scene.py
 const at = (x, y, z) => [Math.atan2(x - eye[0], eye[1] - y), Math.max(-.95, Math.atan2(z - eye[2], Math.hypot(x - eye[0], y - eye[1])))];
 let [yaw, pit] = at(96, 60, 122), zoom = 1, gl, U, img, queued = 0, anim = 0;
-function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع صورة اللون المختار
+function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع الصورة
   gl = gl || cv.getContext('webgl'); if (!gl) return false;
   if (!U) {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
@@ -493,23 +500,19 @@ const full = on => { box.classList.toggle('full', on); $('big').textContent = on
 $('big').onclick = () => full(!box.classList.contains('full'));
 addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
 $('spots').replaceChildren(...[['المروش', 104, 20, 112], ['المغسلة', 142, G.basin.c, 108], ['الكرسي', 122, G.wc.c, 48], ['الباب', G.door.x + 40, G.L, 108], ['الشباك', G.W, G.windows[1].c, G.windows[1].z + 24]].map(([s, ...p]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => goTo(at(...p)); return b; }));
-const pics = {}; let near = false;
 // تُحضر الصورة ملفًا ثم تُفك، فتعمل داخل رابط التشغيل أيضًا
 const load = async u => { try { return await createImageBitmap(await (await fetch(u)).blob()); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
-function look() {        // يفتح الصورة الدائرية للون المختار
-  if (!near) return;
-  const c = color, say = t => { $('wait').textContent = t || ''; $('wait').hidden = !t; };
-  if (!img) say('تُفتح الصورة…');
-  (pics[c] = pics[c] || load(`bathroom-2/pano-${c}.jpg`)).then(i => { if (c !== color) return; img = i; if (!setup()) throw 0; say(''); $('big').hidden = $('spots').hidden = false; paint(); })
-    .catch(() => { delete pics[c]; if (c !== color) return; say('لم تُفتح الصورة الدائرية هنا. الصورة التي معها تبيّن الحمام من الداخل.'); $('big').hidden = $('spots').hidden = true; });
+async function look() {
+  try { img = await load('bathroom-2/pano.jpg'); if (!setup()) throw 0; $('wait').hidden = true; paint(); }
+  catch { $('wait').textContent = 'لم تُفتح الصورة الدائرية هنا. الصورة التي معها تبيّن الحمام من الداخل.'; $('big').hidden = $('spots').hidden = true; }
 }
 // لا تُطلب الصورة إلا حين يقترب القارئ من مكانها
-new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { near = true; o.disconnect(); look(); } }, { rootMargin: '900px' }).observe(box);
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); look(); } }, { rootMargin: '900px' }).observe(box);
 new ResizeObserver(again).observe(cv);
 cv.addEventListener('webglcontextlost', e => e.preventDefault());
 cv.addEventListener('webglcontextrestored', () => { U = null; if (img) { setup(); paint(); } });
 
-pick(['w', 'b', 'g'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'w');
+drawItems($('items'));
 }
 </script>
 </body>

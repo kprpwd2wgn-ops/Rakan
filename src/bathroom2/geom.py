@@ -53,9 +53,9 @@ CODE = dict(front=53.3, side=38.1, opening=55.9)        # كود السباكة 
 
 def tiles():
     """كمية البلاط بالمتر المربع: الأرضية، والجدران حتى السقف بعد طرح الباب والشباكين (بلا هالك)."""
-    floor = W * L / 1e4
+    floor, shower, up = W * L / 1e4, W * GLASS['y'] / 1e4, lambda v: math.ceil(v * 1.1 * 2) / 2      # up: مع 10٪ للقص، إلى أقرب نصف متر أعلى
     walls = (2 * (W + L) * H - DOOR['w'] * DOOR['h'] - sum(w['w'] * w['h'] for w in WINDOWS)) / 1e4
-    return dict(floor=floor, shower=W * GLASS['y'] / 1e4, walls=walls, floor10=math.ceil(floor * 1.1 * 2) / 2, walls10=math.ceil(walls * 1.1))
+    return dict(floor=floor, shower=shower, dry=floor - shower, walls=walls, dry10=up(floor - shower), shower10=up(shower), walls10=math.ceil(walls * 1.1))
 
 
 def data():

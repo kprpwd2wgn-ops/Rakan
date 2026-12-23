@@ -2,7 +2,7 @@
 const cv = $('pano'), box = $('view'), eye = [55, 232, 150], still = matchMedia('(prefers-reduced-motion: reduce)');      // eye: مكان الكاميرا في scene.py
 const at = (x, y, z) => [Math.atan2(x - eye[0], eye[1] - y), Math.max(-.95, Math.atan2(z - eye[2], Math.hypot(x - eye[0], y - eye[1])))];
 let [yaw, pit] = at(96, 60, 122), zoom = 1, gl, U, img, queued = 0, anim = 0;
-function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع صورة اللون المختار
+function setup() {        // أول مرة (أو بعد ضياع السياق) يُبنى المظلِّل، ثم تُوضع الصورة
   gl = gl || cv.getContext('webgl'); if (!gl) return false;
   if (!U) {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
@@ -52,18 +52,14 @@ const full = on => { box.classList.toggle('full', on); $('big').textContent = on
 $('big').onclick = () => full(!box.classList.contains('full'));
 addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
 $('spots').replaceChildren(...[['المروش', 104, 20, 112], ['المغسلة', 142, G.basin.c, 108], ['الكرسي', 122, G.wc.c, 48], ['الباب', G.door.x + 40, G.L, 108], ['الشباك', G.W, G.windows[1].c, G.windows[1].z + 24]].map(([s, ...p]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => goTo(at(...p)); return b; }));
-const pics = {}; let near = false;
 // تُحضر الصورة ملفًا ثم تُفك، فتعمل داخل رابط التشغيل أيضًا
 const load = async u => { try { return await createImageBitmap(await (await fetch(u)).blob()); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
-function look() {        // يفتح الصورة الدائرية للون المختار
-  if (!near) return;
-  const c = color, say = t => { $('wait').textContent = t || ''; $('wait').hidden = !t; };
-  if (!img) say('تُفتح الصورة…');
-  (pics[c] = pics[c] || load(`bathroom-2/pano-${c}.jpg`)).then(i => { if (c !== color) return; img = i; if (!setup()) throw 0; say(''); $('big').hidden = $('spots').hidden = false; paint(); })
-    .catch(() => { delete pics[c]; if (c !== color) return; say('لم تُفتح الصورة الدائرية هنا. الصورة التي معها تبيّن الحمام من الداخل.'); $('big').hidden = $('spots').hidden = true; });
+async function look() {
+  try { img = await load('bathroom-2/pano.jpg'); if (!setup()) throw 0; $('wait').hidden = true; paint(); }
+  catch { $('wait').textContent = 'لم تُفتح الصورة الدائرية هنا. الصورة التي معها تبيّن الحمام من الداخل.'; $('big').hidden = $('spots').hidden = true; }
 }
 // لا تُطلب الصورة إلا حين يقترب القارئ من مكانها
-new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { near = true; o.disconnect(); look(); } }, { rootMargin: '900px' }).observe(box);
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); look(); } }, { rootMargin: '900px' }).observe(box);
 new ResizeObserver(again).observe(cv);
 cv.addEventListener('webglcontextlost', e => e.preventDefault());
 cv.addEventListener('webglcontextrestored', () => { U = null; if (img) { setup(); paint(); } });

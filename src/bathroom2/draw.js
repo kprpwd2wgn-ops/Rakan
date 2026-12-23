@@ -131,3 +131,24 @@ function drawOver(svg, key, shown = true) {
     hero: [['L0', 'L1', G.L], ['W0', 'W1', G.W], ['G0', 'G1', G.glass.w], ['O0', 'O1', G.opening], ['F0', 'F1', G.basin_front], ['C0', 'C1', G.wc_front]] };
   svg.innerHTML = shown ? D[key].map(([a, b, v, f]) => slant(a, b, n1(v), f)).join('') : '';
 }
+
+// ---- قائمة الشراء: القطعة، ومقاسها، وملاحظة عن المقاس أو الكمية، ولونها وخامتها ----
+const GOLD = 'ذهبي مطفي', area = v => `الكمية ${n1(v)} م²`;
+const ITEMS = [
+  ['حاجز الزجاج', `عرض ${G.glass.w}، ارتفاع ${G.glass.h}`, `أكبر عرض ${G.max.glass}`, `زجاج شفاف مقسّى، ومعدنه ${GOLD}`],
+  ['المغسلة وخزانتها', `عرض ${G.basin.w}، عمق ${G.basin.d}`, `أكبر عرض ${G.max.basin[0]}، وعمق ${G.max.basin[1]}`, 'حوض أبيض، وخزانة معلّقة خشب بني'],
+  ['خلاط المغسلة', 'بفتحة واحدة', '', GOLD],
+  ['المرآة', `عرض ${G.mirror.w}، ارتفاع ${G.mirror.h}`, `أكبر عرض ${G.max.mirror[0]}`, 'إطار ذهبي رفيع، وإضاءة خلفها'],
+  ['الكرسي', `عرض ${G.wc.w}، عمق ${G.wc.d}`, `أكبر عمق ${G.max.wc_d}`, 'أبيض'],
+  ['الشطاف', `على ارتفاع ${G.shattaf.h}`, '', GOLD],
+  ['حامل المناديل', `على ارتفاع ${G.paper.h}`, '', GOLD],
+  ['رأس المروش', `قطره ${G.head.d}، على ارتفاع ${G.head.z}`, '', `${GOLD}، ومعه خلاط ودش يد`],
+  ['صفاية المروش', `طول ${G.drain_w}، عرض ${G.drain.w}`, '', GOLD],
+  ['الرف في الجدار', `عرض ${G.niche_w}، ارتفاع ${G.niche_h}، عمق ${G.niche.d}`, '', 'ببلاط الجدار، وفي أعلاه إضاءة'],
+  ['قضيب المناشف', `طول ${G.towel_w}، على ارتفاع ${G.towel.h}`, '', GOLD],
+  ['بلاط الجدران', `${G.tile.w} في ${G.tile.h}`, area(G.tiles.walls10), 'حجر بيج فاتح'],
+  ['بلاط الأرض', '60 في 60', area(G.tiles.dry10), 'الحجر نفسه، أغمق درجة'],
+  ['بلاط أرض المروش', '10 في 10', area(G.tiles.shower10), 'بلون الأرض'],
+];
+const tie = s => s.replace(/(\d) في (?=\d)/g, '$1\u00a0في ').replace(/ (?=\d)/g, '\u00a0');        // الرقم مع كلمته في سطر واحد
+const drawItems = el => { el.innerHTML = ITEMS.map(([a, b, c, d]) => `<tr><th scope="row">${a}</th><td>${tie(b)}${c && `<small>${tie(c)}</small>`}</td><td>${d}</td></tr>`).join(''); };

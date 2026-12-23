@@ -10,3 +10,4 @@
 svg g.man path{fill:none;stroke:#79BFC7;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}.man circle{fill:#79BFC7}
 svg g.man.hit path{stroke:#E58A8D}.man.hit circle{fill:#E58A8D}
 .pt circle{fill:#C4121D;stroke:#fff;stroke-width:1.5}.pt path{fill:none;stroke:#C4121D;stroke-width:1.6}svg .pn{fill:#fff;font-size:12.5px;font-weight:600}
+.porc.hit{stroke:#C4121D}.porc.hit :is(path,rect){fill:#F8D9DA}

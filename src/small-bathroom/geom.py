@@ -74,7 +74,7 @@ def points(m):
     M = MODELS[m]; q, b = M['wc'], M['basin']; h = HUNG
     return [dict(n='خلاط المروش', x=0.0, y=SH['set_y'], z=SH['mixer'], t='حار وبارد، بينهما 15'), dict(n='صفاية المروش', x=W / 2, y=SH['drain_y'] + 2, z=None, t=f"طولها {SH['drain_w']:.0f}"),
             dict(n='صرف الكرسي', x=0.0, y=q['c'], z=h['outlet'], t='ماسورة 11 داخل الجدار'), dict(n='صندوق ماء الكرسي', x=0.0, y=q['c'], z=h['plate'], t=f"زر الدفع؛ التجويف {h['niche_w']:.0f} × {h['niche_h']:.0f}، وعمقه {h['niche_d']:.0f}"),
-            dict(n='الشطاف', x=0.0, y=M['shat']['p'] + 2.6, z=SHAT['valve'], t=f"بارد، ومقبضه على {SHAT['h']:.0f}"), dict(n='الصفاية الثانية', x=DRAIN[m][0], y=DRAIN[m][1], z=None, t='لباقي الأرضية'),
+            dict(n='الشطاف', x=0.0, y=M['shat']['p'] + 3.0, z=SHAT['valve'], t=f"بارد، ومقبضه على {SHAT['h']:.0f}"), dict(n='الصفاية الثانية', x=DRAIN[m][0], y=DRAIN[m][1], z=None, t='لباقي الأرضية'),
             dict(n='ماء المغسلة', x=0.0, y=b['c'], z=BASIN['water'], t='حار وبارد، بينهما 15'), dict(n='صرف المغسلة', x=0.0, y=b['c'], z=BASIN['waste'], t='')]
 
 

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/*BASE*/">
+<title>حمام بعرض متر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* أربع صفحات A4: المخطط 1:15 ومقاسات القطع، ثم الجدران 1:20 (الورقة بالعرض)، ثم نقاط السباكة ومقطع الكرسي، ثم الصورة وما قبل البناء.
+   الجدولان والقائمة منقولة من page.html وقت البناء. يصنعها tools/small-bathroom-pdf.js */
+@page{size:A4;margin:12mm 13mm 14mm}
+@page wide{size:A4 landscape;margin:12mm 13mm 14mm}
+:root{--ground:#fff;--pale:#EAF6F7;--ink:#0C3B42;--soft:#3F6167;--line:#C9DADC;--laser:#C4121D;--wall:#687073;--btn:#0C3B42;--btnink:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 13px/1.7 Alexandria,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,p,ul{margin:0;padding:0}
+h1{font-size:24px;line-height:1.35;font-weight:700}h2{font-size:16px;font-weight:600;margin-bottom:4px}
+a{color:inherit}
+.page{break-after:page;display:grid;gap:16px;align-content:start}.page:last-child{break-after:auto}.page.wide{page:wide}
+.soft{color:var(--soft);font-size:12px}
+svg{display:block}
+.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:start}
+.three{display:flex;justify-content:space-between;align-items:end}
+.model{position:relative;width:390px}.model img{width:100%;display:block}.model svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:6px 0;border-top:1px solid var(--line);vertical-align:baseline;padding-inline-end:8px}
+thead th{border:0;color:var(--soft);font-weight:500;font-size:12px}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+td .soft,th .soft{display:block;font-weight:400}
+.pts td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pts th i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#C4121D;color:#fff;font-size:12px;margin-inline-end:7px}
+.check{list-style:none;columns:2;column-gap:30px}.check li{break-inside:avoid;padding-bottom:11px;font-size:12.5px;line-height:1.65}.check b{display:block;font-size:13.5px;font-weight:600}
+/*SVG*/
+</style>
+</head>
+<body>
+<section class="page">
+  <div><h1>حمام بعرض متر: المخطط من فوق</h1>
+  <p>المقياس 1:15، والأرقام بالسنتيمتر. تُطبع الورقة بالحجم الأصلي (100%) ليبقى المقياس صحيحًا.</p></div>
+  <div class="two"><svg id="plan"></svg>
+    <div><h2>مقاسات القطع (سم)</h2><table>/*SIZES*/</table></div></div>
+</section>
+<section class="page wide">
+  <div><h1>ارتفاعات الجدران</h1><p>المقياس 1:20. على الجانبين الارتفاع عن البلاط، وفي الأسفل المسافات بين مراكز القطع. الإطار الأحمر المتقطع تجويف صندوق ماء الكرسي: عرضه {{hung.niche_w}}، وارتفاعه {{hung.niche_h}}، وعمقه {{hung.niche_d}}.</p></div>
+  <div class="three"><div><h2>الجدار الأيسر</h2><svg id="wallL"></svg></div><div><h2>جدار الشباك</h2><svg id="wallN"></svg></div><div><h2>جدار الباب</h2><svg id="wallD"></svg></div></div>
+</section>
+<section class="page">
+  <div><h1>نقاط السباكة</h1><p>المسافات بالسنتيمتر من وجه البلاط. من وجه البلك قبل التلييس يُضاف {{FIN}}.</p></div>
+  <div class="two"><svg id="pts"></svg>
+    <table class="pts"><thead><tr><th>النقطة</th><th>عن الشباك</th><th>عن الأيسر</th><th>الارتفاع</th></tr></thead><tbody>/*POINTS*/</tbody></table></div>
+  <div class="two"><svg id="meter"></svg>
+    <div><h2>مقطع عند الكرسي</h2><p>كرسي معلّق بروزه {{hung.d}}، ولا يزيد عن {{fits.wc.1}}. يبقى أمامه {{models.a.use.front}} سم. مقعده على ارتفاع {{hung.seat}}، وزر الدفع على {{hung.plate}}.</p></div></div>
+</section>
+<section class="page">
+  <h1>قبل البناء</h1>
+  <div class="two"><div class="model"><img id="pic" src="small-bathroom/hero.webp" alt=""><svg id="dims"></svg></div>
+    <div><p>العرض {{OUT_W}} سم مع البلك، والطول {{IN_L}} بدون البلك.</p><p>بعد التلييس والبلاط يبقى من الداخل {{W}} في {{L}} سم.</p></div></div>
+  <ul class="check">/*CHECK*/</ul>
+</section>
+<script>
+{
+const G = /*GEOM*/null, A = /*ANCHORS*/null;
+/*DRAW*/
+const $ = id => document.getElementById(id), px = 96 / 2.54;
+drawPlan($('plan'), { scale: px / 15 }); for (const w of 'LND') drawWall($('wall' + w), w, { scale: px / 20 });
+drawPoints($('pts'), { scale: px / 20 }); drawMeter($('meter'), { block: G.BLOCK, sides: 1, std: false }, { scale: px / 15 });
+const pic = $('pic'), dims = () => drawHero($('dims')); pic.complete ? dims() : pic.onload = dims; document.fonts.ready.then(dims);
+}
+</script>
+</body>
+</html>

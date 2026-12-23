@@ -257,19 +257,21 @@ def build_bathroom():
     room_page(G,I,rd('page.html'),{'/*SVG*/':rd('svg.css'),'/*DRAW*/':rd('draw.js'),'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'bathroom.html')
 # ---- حمام بعرض متر: python3 src/build.py smallbath  ->  small-bathroom.html ----
 # مثل صفحة الحمام الأول: الأرقام من src/small-bathroom/geom.py (في geom.json)، والصور من assets.py (في images.json)، والطريقة في README.md هناك
-def small_bath():        # المقاسات وما تحتاجه الصفحة وملف الطباعة معًا (يقرؤها tools/small-bathroom-pdf.js من build/ أيضًا)
+def small_bath():        # المقاسات والرسوم التي تشترك فيها الصفحة وورقة الطباعة
     import math
     S=os.path.join(R,'small-bathroom'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
     G=json.loads(rd('geom.json')); I=json.loads(rd('images.json')); G['img']=I['img']; a=G['models']['a']
     G['side_glass']=a['wc']['c']-G['gy']-G['glass']['t']; G['side_sink']=a['basin']['y0']-a['wc']['c']; G['needs_up']=math.ceil(G['needs']); G['hole']=[G['door']['w']+2*G['door']['frame'],G['door']['h']+G['door']['frame']]
-    G['pair']=G['img']['door'][1]*G['img']['hero-a'][0]/G['img']['hero-a'][1]*1.12
     n=lambda v:f'{v+1e-9:.1f}'.rstrip('0').rstrip('.')
-    rows=''.join(f"<tr><th scope=\"row\"><i>{i}</i>{p['n']}"+(f"<span class=\"soft\">{p['t']}</span>" if p['t'] else '')+f"</th><td>{n(p['y'])}</td><td>{n(p['x']) if p['x'] else 'عليه'}</td><td>{'الأرض' if p['z'] is None else n(p['z'])}</td></tr>\n" for i,p in enumerate(G['points'],1))
+    rows=''.join(f"<tr><th scope=\"row\"><i>{i}</i>{p['n']}"+(f"<span class=\"soft\">{p['t']}</span>" if p['t'] else '')+f"</th><td>{n(p['y'])}</td><td>{n(p['x']) if p['x'] else 0}</td><td>{'الأرض' if p['z'] is None else n(p['z'])}</td></tr>\n" for i,p in enumerate(G['points'],1))
     svg=open(os.path.join(R,'bathroom','svg.css'),encoding='utf-8').read()+rd('svg.css')
     return G,I,rd,{'/*SVG*/':svg,'/*DRAW*/':rd('draw.js'),'/*POINTS*/':rows}
 def build_smallbath():
     G,I,rd,parts=small_bath()
-    room_page(G,I,rd('page.html'),{**parts,'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'small-bathroom.html')
+    page=rd('page.html'); room_page(G,I,page,{**parts,'/*APP*/':rd('app.js'),'/*PANO*/':rd('pano.js')},'small-bathroom.html')
+    if os.environ.get('PRINT_OUT'):     # ورقة الطباعة، يطلبها tools/small-bathroom-pdf.js: جدول المقاسات وقائمة «قبل البناء» من الصفحة نفسها
+        part=lambda k:page.split('<!--%s-->'%k)[1]
+        room_page(G,I,rd('print.html'),{**parts,'/*BASE*/':'file://'+os.path.abspath(O)+'/','/*SIZES*/':part('SIZES'),'/*CHECK*/':part('CHECK')},os.environ['PRINT_OUT'])
 # ---- اقرأ مع سارا ورايان Read with Sara & Ryan: python3 src/build.py read  ->  read-with-sara-brian.html ----
 # The page is src/read/page.html with its scripts in src/read/js/ (content, stories, voices, engine, mic, app), put inline.
 # Its voices: tools/read-voices.py (the lines come from src/read/lines.js).

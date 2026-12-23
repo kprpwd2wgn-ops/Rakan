@@ -1,5 +1,5 @@
 // رسوم الحمام الجديد من المقاسات (G من geom.py): تستعملها الصفحة وملف الطباعة. الوحدة سنتيمتر، والنص بحجم ثابت بالبكسل.
-// النموذج a رسمة الأم (الكرسي على الجدار الأيسر بجانب المغسلة)، وهو المرسوم هنا كله؛ وb فكرة ثانية لها صورة مجسّمة فقط (drawHero).
+// المرسوم كله رسمة الأم (النموذج a: الكرسي على الجدار الأيسر بجانب المغسلة). النموذج b في geom.py فكرة ثانية لم تطلبها، فليست في الصفحة.
 const n1 = v => String(Math.round(v * 10) / 10);
 const W = G.W, L = G.L, F = G.FIN, T = G.BLOCK + G.FIN, TL = 20 + F, GY = G.gy, GL = G.glass, SH = G.shower, HU = G.hung, BA = G.basin, MI = G.mirror, WI = G.window, DO = G.door, M = G.models.a;
 const loop = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -44,7 +44,7 @@ function shell(swing = true) {
 // ---------------------------------------------------------------- المخطط من فوق
 function drawPlan(svg, o = {}) {
   if (!o.scale && svg.clientWidth < 40) return;
-  const cw = svg.clientWidth, mL = 58, mR = 30, mT = 50, wide = TL + W + T, k = o.scale || Math.min((cw - mL - mR) / wide, 2.75), w = o.scale ? mL + mR + wide * k : cw, x0 = (w - mL - mR - wide * k) / 2;
+  const cw = svg.clientWidth, mL = 58, mR = 30, mT = 50, wide = TL + W + T, k = o.scale || Math.min((cw - mL - mR) / wide, 2.35), w = o.scale ? mL + mR + wide * k : cw, x0 = (w - mL - mR - wide * k) / 2;
   const X = x => x0 + mL + (x + TL) * k, Y = y => mT + (y + T) * k, h = Y(L + T + DO.w) + 8, d = M.door, b = M.basin, q = M.wc; size(svg, w, h, o);
   const side = (y, s) => txt(X(-F - (y === q.c ? HU.niche_d / 2 : 10)), Y(y), s, { rot: -90, c: 'w' }), stops = [0, GY, q.y0, q.y1, b.y0, b.y1, L];
   svg.innerHTML = `<g transform="translate(${X(0)} ${Y(0)}) scale(${k})">${shell()}${o.photo ? `<image href="${o.photo}" width="${W}" height="${L}" preserveAspectRatio="none"/>` : floor + showerTop + drainTop + wcTop + basinTop + shatTop}${niche}</g>`
@@ -59,7 +59,7 @@ function drawPlan(svg, o = {}) {
 // ---------------------------------------------------------------- الجدران كما يراها من في الداخل. wall: L الأيسر · N جدار الشباك · D جدار الباب
 function drawWall(svg, wall, o = {}) {
   if (!o.scale && svg.clientWidth < 40) return;
-  const long = wall === 'L', len = long ? L : W, top = 240, e = DO.frame, mS = 40, mT = 8, mB = 46, cw = svg.clientWidth, k = o.scale || Math.min((cw - 2 * mS) / L, 2.3), w = o.scale ? 2 * mS + len * k : cw, x0 = (w - len * k) / 2;
+  const long = wall === 'L', len = long ? L : W, top = 240, e = DO.frame, mS = 40, mE = long ? mS : 8, mT = 8, mB = 46, cw = svg.clientWidth, k = o.scale || Math.min((cw - mS - mE) / len, 2.3), w = o.scale ? mS + mE + len * k : cw, x0 = mS + (w - mS - mE - len * k) / 2;
   const X = u => x0 + u * k, Y = z => mT + (top - z) * k, h = Y(0) + mB, z = v => top - v, by = Y(0) + 20; size(svg, w, h, o);
   // أرقام الارتفاع على الجانبين؛ المتقاربة تتباعد حتى لا تتداخل
   const levels = (list, right) => { let last = -1e9; return list.sort((p, r) => r[0] - p[0]).map(([v, u]) => { const y = Y(v), ty = Math.max(y, last + 15), ex = right ? X(len) + 6 : X(0) - 6; last = ty;
@@ -70,10 +70,10 @@ function drawWall(svg, wall, o = {}) {
     art = R(gu, 0, GY, top, 'wetw') + `<path d="M${L - 120} 0V${top}" class="grout"/><path d="M${su} ${z(SH.mixer)}V${z(SH.head + 9)}" class="pipe"/><ellipse cx="${su}" cy="${z(SH.head)}" rx="12" ry="1.6" class="chr"/>${R(su - 13.5, z(SH.mixer + 2.2), 27, 4.4, 'chr', 2)}<path d="M${gu} ${z(0)}V${z(GL.h)}" class="glass"/>`
       + `<rect x="${wu - HU.niche_w / 2}" y="${z(HU.niche_h)}" width="${HU.niche_w}" height="${HU.niche_h}" class="dev"/>` + R(wu - 12.3, z(pz), 24.6, 16.4, 'chr', 1.6) + R(wu - 10.6, z(pz - 1.7), 12.2, 13, 'porc', 1) + R(wu + 2.3, z(pz - 1.7), 8.3, 13, 'porc', 1)
       + `<g class="porc"><path d="M${wu - 9} ${z(HU.low)}C${wu - 14} ${z(16)} ${wu - 17.6} ${z(27)} ${wu - 17.6} ${z(39)}H${wu + 17.6}C${wu + 17.6} ${z(27)} ${wu + 14} ${z(16)} ${wu + 9} ${z(HU.low)}Z"/>${R(wu - 18, z(HU.lid), 36, 5.2, '', 2.4)}</g>` + R(U(M.paper.p) - 5, z(77), 10, 10, 'porc', 2)
-      + `<path d="M${hu} ${z(G.shat.h + 8)}V${z(G.shat.h - 3)}" class="tap"/><path d="M${hu} ${z(G.shat.h - 3)}C${hu - 4} ${z(30)} ${hu - 4} ${z(9)} ${hu} ${z(9)}S${hu + 3} ${z(18)} ${hu + 3} ${z(G.shat.valve)}" class="hose"/><circle cx="${hu}" cy="${z(G.shat.h)}" r="1.8" class="chr"/><circle cx="${hu + 3}" cy="${z(G.shat.valve)}" r="1.8" class="chr"/>`
+      + `<path d="M${hu} ${z(G.shat.h + 8)}V${z(G.shat.h - 3)}" class="tap"/><path d="M${hu} ${z(G.shat.h - 3)}C${hu + 3.6} ${z(30)} ${hu + 3.6} ${z(9)} ${hu} ${z(9)}S${hu - 3} ${z(18)} ${hu - 3} ${z(G.shat.valve)}" class="hose"/><circle cx="${hu}" cy="${z(G.shat.h)}" r="1.8" class="chr"/><circle cx="${hu - 3}" cy="${z(G.shat.valve)}" r="1.8" class="chr"/>`
       + R(bc - r, z(MI.bottom + MI.h), MI.w, MI.h, 'mir', r) + `<path d="M${bc} ${z(BA.waste)}V${z(BA.rim - BA.h)}" class="tap"/><path d="M${bc - 20} ${z(BA.rim)}h40v4q0 9 -9 9h-22q-9 0 -9 -9Z" class="porc"/><path d="M${bc} ${z(BA.rim)}v-11" class="tap"/>`;
     over = txt(X(su + 14), Y(160), 'مروش', { c: 't i' }) + txt(X(bc), Y(MI.bottom + MI.h / 2), 'مرآة', { c: 't i' }) + txt(X(bc), Y(MI.bottom + MI.h / 2) + 17, `${MI.w} × ${MI.h}`, { c: 'n ink' }) + txt(X(bc), Y(BA.rim - 6.4), 'مغسلة', { c: 's i' })
-      + txt(X(wu), Y(26), 'كرسي', { c: 's i' }) + txt(X(hu), Y(G.shat.h + 8) - 11, 'شطاف', { c: 's i' }) + txt(X(wu), Y(HU.niche_h) - 10, 'صندوق الماء', { c: 's i' }) + txt(X(0) + 5, Y(top - 8), 'جهة الباب', { c: 's i', at: 'end' }) + txt(X(L) - 5, Y(top - 8), 'جهة الشباك', { c: 's i', at: 'start' })
+      + txt(X(wu), Y(26), 'كرسي', { c: 's i' }) + txt(X(hu - 6) - 4, Y(40), 'شطاف', { c: 's i', at: 'start' }) + txt(X(wu), Y(HU.niche_h) - 10, 'صندوق الماء', { c: 's i' }) + txt(X(0) + 5, Y(top - 8), 'جهة الباب', { c: 's i', at: 'end' }) + txt(X(L) - 5, Y(top - 8), 'جهة الشباك', { c: 's i', at: 'start' })
       + levels([[GL.h, gu], [MI.bottom + MI.h, bc], [MI.bottom, bc], [BA.rim, bc - 20], [G.shat.h, hu]], false) + levels([[SH.head, su + 12], [SH.mixer, su + 13], [HU.plate, wu + 12], [HU.seat, wu + 18]], true);
     stops = [0, bc, hu, wu, gu, su, L]; axes = [bc, hu, wu, su];
   } else if (wall === 'N') {
@@ -95,7 +95,7 @@ function meter(c) {
 function drawMeter(svg, c, o = {}) {
   if (!o.scale && svg.clientWidth < 40) return;
   const m = meter(c), mS = 4, mT = 52, mB = 32, top = 138, lw = 17, all = 100 + lw, cw = Math.min(svg.clientWidth || 1e9, 560), k = o.scale || (cw - 2 * mS) / all, w = o.scale ? 2 * mS + all * k : svg.clientWidth, x0 = (w - all * k) / 2 + lw * k;
-  const X = x => x0 + x * k, Y = z => mT + (top - z) * k, h = Y(-7) + mB, z = v => top - v, two = c.sides === 2, n0 = (two ? c.block : 0) + F, n9 = n0 + m.w, bad = m.ok === 'no', s = c.std ? 15.5 : 0; size(svg, w, h, o);
+  const X = x => x0 + x * k, Y = z => mT + (top - z) * k, h = Y(-7) + mB, z = v => top - v, two = c.sides === 2, n0 = (two ? c.block : 0) + F, n9 = n0 + m.w, bad = m.ok === 'no', s = c.std ? 15.5 : 0, out = m.front <= 0, leg = 64.6 + s; size(svg, w, h, o);
   const cut = x => R(x, 0, c.block, top, 'blk') + loop(7, i => R(x + 2.2, Math.max(0, z(20 * i + 17.4)), c.block - 4.4, i === 6 ? 15.4 : 14.8, 'cell') + `<path d="M${x} ${z(20 * i)}h${c.block}" class="joint"/>`);
   const wc = c.std ? `<path d="M4 ${top}H44C47 ${z(20)} 58 ${z(28)} 59 ${z(39.6)}H4Z"/>${R(0, z(80), 16.5, 46, '', 1.6)}<path d="M18 ${z(39.8)}H58Q60 ${z(39.8)} 60 ${z(42.3)}T57 ${z(44.6)}H18Z"/>`
     : `<path d="M0 ${z(39.4)}V${z(9)}H18C30 ${z(12)} 45 ${z(24)} 47 ${z(39.4)}Z"/><path d="M4 ${z(39.6)}H46Q48 ${z(39.6)} 48 ${z(42)}T45 ${z(44.4)}H4Z"/>`;
@@ -103,8 +103,8 @@ function drawMeter(svg, c, o = {}) {
   // شخص جالس من الجنب: خطوط سميكة مدوّرة، وركبته على مسافة G.knee من الجدار
   const man = `<g transform="translate(${s} 0)" class="man${bad ? ' hit' : ''}"><circle cx="21" cy="${z(122)}" r="9.5"/><path d="M17 ${z(57)}L19 ${z(98)}" stroke-width="20"/><path d="M18 ${z(54)}L60 ${z(53)}" stroke-width="14"/><path d="M61.5 ${z(51)}L58 ${z(8)}" stroke-width="10"/><path d="M58 ${z(4)}H70" stroke-width="7"/><path d="M21 ${z(96)}L25 ${z(72)}L46 ${z(64)}" stroke-width="7.5"/></g>`;
   svg.innerHTML = `<g transform="translate(${X(0)} ${mT}) scale(${k})">${two ? '' : R(-lw, 0, lw, top, 'wall')}${R(n0, 0, m.w, top, 'tile')}<path d="M${n0} ${z(60)}H${n9}M${n0} ${z(120)}H${n9}" class="grout"/>${R(n0 - F, 0, F, top, 'fin')}${R(n9, 0, F, top, 'fin')}${(two ? [0, 100 - c.block] : [100 - c.block]).map(cut).join('')}`
-    + `<g transform="translate(${n0} 0)">${tank}<g class="porc">${wc}</g>${man}</g>${R(-lw, top, all, 7, 'slabc')}</g>` + dim(X(0), 13, X(100), 13, n1(G.OUT_W)) + dim(X(n0), 37, X(n9), 37, n1(m.w)) + (two ? [0, 100 - c.block] : [100 - c.block]).map(x => dim(X(x), Y(-7) + 14, X(x + c.block), Y(-7) + 14, n1(c.block))).join('')
-    + dim(X(n0 + m.d), Y(28), X(n9), Y(28), n1(m.front), m.front * k < 32 ? { y: Y(28) - 17 } : {}) + txt(X(n0 + (c.std ? 34 : 24)), Y(c.std ? 20 : 28), 'كرسي', { c: 's i' });
+    + `<g transform="translate(${n0} 0)">${tank}<g class="porc${out ? ' hit' : ''}">${wc}</g>${out ? '' : man}</g>${R(-lw, top, all, 7, 'slabc')}</g>` + dim(X(0), 13, X(100), 13, n1(G.OUT_W)) + dim(X(n0), 37, X(n9), 37, n1(m.w)) + (two ? [0, 100 - c.block] : [100 - c.block]).map(x => dim(X(x), Y(-7) + 14, X(x + c.block), Y(-7) + 14, n1(c.block))).join('')
+    + (out ? '' : dim(X(n0 + m.d), Y(28), X(n9), Y(28), n1(m.front), (m.w - leg) * k > 28 ? { x: X(n0 + (leg + m.w) / 2) } : {})) + txt(X(n0 + (c.std ? 34 : 24)), Y(c.std ? 20 : 28), 'كرسي', { c: 's i' });
 }
 
 // ---------------------------------------------------------------- نقاط السباك على المخطط، بالأرقام نفسها التي في الجدول
@@ -118,20 +118,20 @@ function drawPoints(svg, o = {}) {
 }
 
 // ---------------------------------------------------------------- المقاسات على الصورة المجسّمة (A: مواضع النقاط على الصورة من الكاميرا نفسها)
-function drawHero(svg, m, shown = true) {
-  const w = svg.clientWidth, h = svg.clientHeight, fs = w < 520 ? 13 : 15, q = A[m], p = k => [q[k][0] * w, q[k][1] * h], pt = k => p(k).map(v => v.toFixed(1)).join(' '), u = G.models[m].use; if (w < 40) return;
+function drawHero(svg, shown = true) {
+  const w = svg.clientWidth, h = svg.clientHeight, fs = w < 520 ? 13 : 15, p = k => [A[k][0] * w, A[k][1] * h], pt = k => p(k).map(v => v.toFixed(1)).join(' '), u = M.use; if (w < 40) return;
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   const slant = (a, b, s) => {
     const [x1, y1] = p(a), [x2, y2] = p(b), bw = s.length * fs * .62 + 10, bh = fs + 7; let r = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; if (r > 90) r -= 180; if (r < -90) r += 180;
     return `<g class="dim"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="3"/><circle cx="${x2}" cy="${y2}" r="3"/><g transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${r})"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="4" class="tag"/><text class="n" text-anchor="middle" dy=".36em" style="font-size:${fs}px">${s}</text></g></g>`;
   };
   const name = (k, dx, dy, s) => {
-    const [x, y] = p(k), lx = x + dx * w, ly = y + dy * h, bw = s.length * fs * .56 + 20, bh = fs + 11;
+    const [x, y] = p(k), lx = x + dx * w, ly = y + dy * h, bw = s.length * fs * .56 + 26, bh = fs + 11;
     return `<g class="lab"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="3"/><rect x="${lx - bw / 2}" y="${ly - bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}"/><text x="${lx}" y="${ly}" dy=".36em" text-anchor="middle" direction="rtl" style="font-size:${fs}px">${s}</text></g>`;
   };
   // درفة الباب مفتوحة للخارج، وقوس فتحها
   const face = (...k) => `<path d="M${k.map(pt).join('L')}Z"/>`;
   const leaf = `<path d="M${Array.from({ length: 13 }, (_, i) => pt('arc' + String(i).padStart(2, '0'))).join('L')}" class="swing"/><g class="leaf3">${[[0, 3], [3, 2], [2, 1], [0, 1]].map(([i, j]) => face(`leaf${i}t`, `leaf${j}t`, `leaf${j}b`, `leaf${i}b`)).join('')}<g class="up">${face('leaf0t', 'leaf1t', 'leaf2t', 'leaf3t')}</g></g>`;
-  svg.innerHTML = leaf + (!shown ? '' : m === 'b' ? slant('F0', 'F1', n1(u.front)) : slant('L0', 'L1', n1(G.IN_L)) + slant('W0', 'W1', n1(G.OUT_W)) + slant('N0', 'N1', n1(W)) + slant('F0', 'F1', n1(u.front)) + slant('P0', 'P1', n1(u.sink)) + slant('S0', 'S1', n1(GY))
+  svg.innerHTML = leaf + (!shown ? '' : slant('L0', 'L1', n1(G.IN_L)) + slant('W0', 'W1', n1(G.OUT_W)) + slant('N0', 'N1', n1(W)) + slant('F0', 'F1', n1(u.front)) + slant('P0', 'P1', n1(u.sink)) + slant('S0', 'S1', n1(GY))
     + name('shat', -.17, .10, 'شطاف') + name('glass', -.15, -.09, 'زجاج') + name('plate', -.13, -.10, 'زر الدفع'));
 }

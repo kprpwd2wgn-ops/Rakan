@@ -62,12 +62,12 @@ WR.fix = async (F, text, o = {}) => {
       const b = await L.tap('[data-f],[data-keep],[data-edit]', stage);
       if (b.dataset.keep !== undefined) skip.add(wrong.toLowerCase() + x.kind);
       else if (b.dataset.edit !== undefined) { const ww = F.write('word'); F.useDesk(); const g = await L.then1(ww.ask({ text: wrong })); text = TH.apply(text, r.issues, { 0: g }); if (same(g, wrong)) skip.add(wrong.toLowerCase() + x.kind); }
-      else { SFX.ok(); text = TH.apply(text, r.issues, { 0: fx[+b.dataset.f] }); note.push([wrong.trim() || '(mark)', fx[+b.dataset.f], x.sp]); if (/^(shrinky|tailer|sticky)$/.test(x.sp)) SV.fixed(x.sp); }
+      else { SFX.ok(); text = TH.apply(text, r.issues, { 0: fx[+b.dataset.f] }); note.push([wrong.trim() || '(mark)', fx[+b.dataset.f], x.sp, x.kind]); if (/^(shrinky|tailer|sticky)$/.test(x.sp)) SV.fixed(x.sp); }
     }
     r = find(text); SV.tick();
   }
   // his wrong words come back in the next warm-ups
-  let added = 0; for (const [wrong, right, sp] of note) { if (!/^[A-Za-z']{3,}$/.test(right) || !/^[A-Za-z']+$/.test(wrong) || !sp || sp === 'shrinky' && !/'/.test(right)) continue; const d = wordOf(right); if (d) SV.mark(d.w, false, wrong, sp); else if (added++ < 3 && right.toLowerCase() !== wrong.toLowerCase()) { SV.addOwn(right.toLowerCase()); SV.mark(right.toLowerCase(), false, wrong, sp); } }
+  let added = 0; for (const [wrong, right, sp, kind] of note) { if (kind && !/^(apos|odd|pair)$/.test(kind) || kind === 'pair' && (sp === 'tailer' || /[a-z]'s$/.test(right) && !/^it's$/i.test(right)) || !/^[A-Za-z']{3,}$/.test(right) || !/^[A-Za-z']+$/.test(wrong) || !sp || sp === 'shrinky' && !/'/.test(right)) continue; const d = wordOf(right); if (d) SV.mark(d.w, false, wrong, sp); else if (added++ < 3 && right.toLowerCase() !== wrong.toLowerCase()) { SV.addOwn(right.toLowerCase()); SV.mark(right.toLowerCase(), false, wrong, sp); } }
   F.noDesk(); return { text, found: n0, fixed, note };
 };
 /* the clean copy, saved in his notebook */

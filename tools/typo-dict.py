@@ -22,7 +22,7 @@ OUT_OF_BOUNDS = re.compile(r'''^(sex\w*|porn\w*|fuck\w*|shit\w*|bitch\w*|bastard
 |kill\w*|murder\w*|suicid\w*|terror\w*|genocid\w*|bomb\w*|massacre\w*|behead\w*|tortur\w*|satan\w*|devil\w*|demon\w*|witch\w*|hell|bra|bras|panties|lingerie|thong|bikini\w*|stripper\w*|lust\w*|fetish\w*|hooker\w*|pimp\w*|abortion\w*|pregnan\w*|horny|kinky|slave\w*|corpse\w*|coffin\w*)$'''.replace('\n', ''), re.I)
 
 # real words that a child nearly always writes for another one (rite for right, lite for light): the checker must not take them
-NEVER = set('''rite rites lite wright thru hart strait straits mite mites busses leafs fanny whit wold cher tho nite'''.split())
+NEVER = set('''rite rites lite wright thru hart strait straits mite mites busses leafs fanny whit wold cher tho nite wen hes shes pleas bred ante storey buss wat wich ware wud yer'''.split())
 
 
 
@@ -64,12 +64,13 @@ def main():
     extra = sorted((own | few) - have, key=lambda w: -word_frequency(w, 'en'))
     print('words of the program that the lists did not have:', ' '.join(extra))
     out = [w for i, w in enumerate(out) if i < 17000 or w in easy]      # everyday words, however seldom adults write them (crayon, crumb)
-    core, kid = ({w for l in x.split('\n') if not l.startswith('#') for w in l.split()} for x in (ROOT / 'src/typo/kidwords.txt').read_text(encoding='utf-8').split('# topics\n'))
+    core, kid, more = ({w for l in x.split('\n') if not l.startswith('#') for w in l.split()} for x in re.split('# topics\n|# more\n', (ROOT / 'src/typo/kidwords.txt').read_text(encoding='utf-8')))
     kid |= core
-    print('words of kidwords.txt that the lists did not have:', ' '.join(sorted(kid - set(out) - set(extra))))
-    out = sorted((set(out) | set(extra) | kid) - NEVER, key=lambda w: (-word_frequency(w, 'en'), w))
+    print('words of kidwords.txt that the lists did not have:', ' '.join(sorted((kid | more) - set(out) - set(extra))))
+    out = sorted((set(out) | set(extra) | kid | more) - NEVER, key=lambda w: (-word_frequency(w, 'en'), w))
     first = {w for w in out if w in kid or w in own or any(b in kid and w in ends(b) for b in bases(w))} | set(out[:500])
-    rest = [w for w in out if w not in first]
+    new = more - set(own) - {w for w in scowl if w in easy}
+    rest = [w for w in out if w not in first and w not in new] + [w for w in out if w in new and w not in first]          # «more» stands last
     (ROOT / 'src/typo/dict.txt').write_text('\n'.join(' '.join(sorted(x)) for x in (core & set(out), first - core, rest[:3000], rest[3000:8000], rest[8000:])) + '\n', encoding='utf-8')
     print(len(out), 'words,', len(first), 'of them first,', (ROOT / 'src/typo/dict.txt').stat().st_size, 'bytes')
 

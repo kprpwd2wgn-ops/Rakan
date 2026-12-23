@@ -78,6 +78,8 @@ function bot() {
     detective: () => { if (!$('.wall') || !/^find:/.test(UI.want)) return false; const l = UI.want.slice(5).split(',').filter(Boolean).map(Number), all = $$('.dsign:not(.done)'); if (!l.length) return true; if ($('.dsign.got')) return true; return click(R() < 0.85 ? $(`.dsign[data-i="${l[0]}"]`) : all[Math.floor(R() * all.length)], 'sign'); },
   };
   B.gm = () => ['invasion', 'snake', 'code', 'race', 'cross', 'detective'].some(k => G[k]());
+  // the snake moves at most once a frame: look before every move, however slow the machine is, or the bot circles round a letter for ever
+  const steer = () => { if (B.on && $('.snk')) G.snake(); requestAnimationFrame(steer); }; requestAnimationFrame(steer);
   /* ---------- the layout of a screen ---------- */
   const moving = e => { for (let p = e; p && p !== document.body; p = p.parentElement) if (p.getAnimations().some(a => a.playState === 'running')) return true; return false; };
   B.look = () => {
@@ -88,7 +90,9 @@ function bot() {
       if (/^(BUTTON)$/.test(e.tagName) && !e.classList.contains('zs') && !e.classList.contains('st-s') && e.scrollWidth > e.clientWidth + 2) say('text wider than its button', e);
     }
     // the pencil's drawing area is as big inside as it is shown
-    const pad = $('.pad canvas'); if (vis(pad) && UI.kbd && UI.kbd.pad) { const r = pad.getBoundingClientRect(), q = UI.kbd.pad; if (Math.abs(r.width - q.W) > 1.5 || Math.abs(r.height - q.H) > 1.5) say(`the drawing area is ${q.W}x${q.H} inside and ${Math.round(r.width)}x${Math.round(r.height)} on the screen`, pad); }
+    // (it is measured after the next frame: the page learns its new size there, as the iPad is turned)
+    const pad = $('.pad canvas'), odd = () => { if (!vis(pad) || !UI.kbd || !UI.kbd.pad || UI.kbd.pad.c !== pad) return ''; const r = pad.getBoundingClientRect(), q = UI.kbd.pad; return Math.abs(r.width - q.W) > 1.5 || Math.abs(r.height - q.H) > 1.5 ? `the drawing area is ${q.W}x${q.H} inside and ${Math.round(r.width)}x${Math.round(r.height)} on the screen` : ''; };
+    if (odd()) requestAnimationFrame(() => setTimeout(() => { const m = odd(); if (m && !B.seen[m]) { B.seen[m] = 1; B.lay.push(m); } }, 0));
     // the main button can be reached
     for (const s of ['[data-next]', '[data-cover]', '[data-go]', '[data-self]', '#start', '[data-a=mission]']) for (const e of $$('#app ' + s)) { if (!vis(e)) continue; const r = e.getBoundingClientRect(); if (r.bottom > H + 1 || r.top < -1) { let p = e.parentElement, ok = false; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if (/auto|scroll/.test(o) && p.scrollHeight > p.clientHeight + 1) { ok = true; break; } p = p.parentElement; } if (!ok) say('a button out of reach', e); } }
     B.lay.push(...out); return out;

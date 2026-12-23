@@ -12,7 +12,7 @@ EX.frame = (o = {}) => {
   const F = { L, z, stage: $('#st'), desk: $('#desk'), writer: null, mode: '',
     /* the writing window, made once and kept, so the device's keyboard stays open */
     write(mode = 'word', opt = {}) { if (this.mode !== mode) { this.writer = new UI.Writer(this.desk, { mode, ...opt }); this.mode = mode; } this.desk.classList.remove('hide'); UI.kbd = this.writer; return this.writer; },
-    noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; },
+    noDesk() { this.desk.classList.add('hide'); this.stage.onclick = null; UI.kbd = null; if (this.writer) this.writer.lock(); }, useDesk() { this.desk.classList.remove('hide'); UI.kbd = this.writer; if (this.writer) this.writer.size(); },
     /* one word in the middle of a sentence exercise */
     one: { ask: x => F.write('word').ask(x), lock() { } } };
   // a new remark or answer is always brought into view, above the keyboard

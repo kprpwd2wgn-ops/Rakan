@@ -193,7 +193,7 @@ w keys | مَفَاتِيحُ | 🔑
 w window | نَافِذَةٌ | 🪟
 w grandpa | جَدٌّ | 👴
 s I want to win! I'm so close. | أُرِيدُ أَنْ أَفُوزَ! أَنَا قَرِيبٌ جِدًّا مِنَ الْفَوْزِ.
-s A rainbow has seven colors. | لِقَوْسِ قُزَحَ سَبْعَةُ أَلْوَانٍ.
+s A rainbow has seven colors. | أَلْوَانُ قَوْسِ قُزَحَ سَبْعَةٌ.
 s A fish has no legs. | لَيْسَ لِلسَّمَكَةِ أَرْجُلٌ.
 s A house has some windows. | لِلْبَيْتِ بَعْضُ النَّوَافِذِ.
 qg My brother [got] a trophy. | get, getted
@@ -327,7 +327,7 @@ adv Enjoy your life and be happy. | اِسْتَمْتِعْ بِحَيَاتِ�
 w enjoy | يَسْتَمْتِعُ | 😄
 t A Fun Day | يَوْمٌ مُمْتِعٌ
 > كَلِمَاتٌ صَغِيرَةٌ تَأْتِي بَعْدَ الْفِعْلِ، وَتُخْبِرُنَا مَعَ مَنْ حَدَثَ الْفِعْلُ.
-tab هُوَ رَأَى مَنْ؟
+tab مَنِ الَّذِي رَآهُ؟
 r He saw me. | رَآنِي.
 r He saw you. | رَآكَ.
 r He saw him. | رَآهُ.

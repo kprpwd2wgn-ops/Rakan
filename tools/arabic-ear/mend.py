@@ -8,8 +8,9 @@ times as much, and a word that was right may come out wrong this time.
 
 judged.json is what ear.py wrote. The worst lines come first; --limit stops before that many characters were billed. Run again with the same
 out.json it goes on: only parts that are still wrong are asked for, and only in ways not tried yet (the ways are the names in fix.py's forms:
-ipa, again, spell, bang, strong, compact, sukun, ipa3, whole).
+ipa, again, spell, bang, strong, compact, sukun, ipa3, whole, stress, firm, gap, beat).
 A line with no pause inside is one part, and is asked for whole.
+--hand hand.json tries what is written there and nothing else: {the text of a part: [SSML, ...]} (it prints what was heard each time).
 """
 import argparse
 import json
@@ -124,7 +125,7 @@ def part_text(text, a, b):
 
 
 def forms(text, wrong):
-    return {name: s for r in (4, 3, 2, 1) for name, s in fix.forms(text, wrong, r)}
+    return {name: s for r in (5, 4, 3, 2, 1) for name, s in fix.forms(text, wrong, r)}
 
 
 def run(a):
@@ -143,10 +144,16 @@ def run(a):
                            best=round(sum(w['cost'] + 1 if w['bad'] else .25 * w['one'] for w in ws), 1), ssml=None, take=None, form='old', tried=[]))
         state[e['text']] = dict(old=e['clip'], was=e['score'], best=e['score'], ssml=None, take=None, form='old', words=e['words'], wrong=[], parts=ps)
     order = sorted(state, key=lambda t: -state[t]['was'])
-    for way in a.ways.split(','):
+    hand = json.loads(Path(a.hand).read_text(encoding='utf-8')) if a.hand else {}
+    for way in ['hand'] if hand else a.ways.split(','):
         jobs = []
         for t in order:
             for k, p in enumerate(state[t]['parts']):
+                for s in hand.get(p['text'], []):
+                    if s not in p['tried']:
+                        jobs.append((t, k, s))
+                if hand:
+                    continue
                 if p['wrong'] and p['best'] >= a.good and way not in p['tried']:
                     s = forms(p['text'], set(p['wrong'])).get(way)
                     if s:
@@ -167,8 +174,10 @@ def run(a):
         print(f'  recorded, {vb.usage()} characters billed so far', flush=True)
         for (t, k, s), e in zip(jobs, ear.listen([(state[t]['parts'][k]['text'], fix.take_file(s, way)) for t, k, s in jobs])):
             p = state[t]['parts'][k]
-            p['tried'].append(way)
-            if e['score'] < p['best'] - .3:
+            p['tried'].append(s if hand else way)
+            if hand:
+                print(f'  {e["score"]:5} (best {p["best"]}) {p["text"][:30]} | {s[:120]} | ' + ' '.join(f'{w["say"]}>{w["m"]}~{w["n"]}' for w in e['words'] if w['bad'] or w['one'] >= 1.5))
+            if e['score'] < p['best'] - (.05 if hand else .3):
                 p.update(best=e['score'], ssml=s, take=e['clip'], form=way)
         settle(state, {t for t, _, _ in jobs})
         out_file.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -233,5 +242,6 @@ if __name__ == '__main__':
     p.add_argument('--min', type=float, default=2.0)
     p.add_argument('--good', type=float, default=1.0)
     p.add_argument('--limit', type=int, default=0)
+    p.add_argument('--hand')
     p.add_argument('--dry', action='store_true')
     run(p.parse_args())

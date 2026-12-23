@@ -65,7 +65,7 @@ def word_phones(word, after_word, g_words=None):
                     P += ["'", vw]
                 i += 1; continue
             pc, psh, pv, _ = prev
-            if i == 1 and pc in 'وفكبلأ' and (pv == KASRA or (pv == FATHA and (nx[2] == SUKUN or (nx[2] == '' and nx2[1]) or nx[1] or (nx[0] == 'ل' and nx[2] == KASRA and nx2[0] == 'ا')))):
+            if (i == 1 and pc in 'وفكبلأ' or i == 2 and L[0][0] in 'وف' and L[0][2] == FATHA and pc in 'بكل') and (pv == KASRA or (pv == FATHA and (nx[2] == SUKUN or (nx[2] == '' and nx2[1]) or nx[1] or (nx[0] == 'ل' and nx[2] == KASRA and nx2[0] == 'ا')))):
                 i += 1; continue                      # wasl after a prefix: silent
             if pv == KASRA and pc == 'ل' and i >= 2:  # «الِاكْتِشَافِ»: the second wasl alif
                 i += 1; continue
@@ -120,7 +120,7 @@ def word_phones(word, after_word, g_words=None):
 def pausal(word, P):
     """The reading of the word at a stop."""
     L = letters(word); P = list(P)
-    if not L: return P
+    if len(L) < 2: return P          # a lone وَ
     last = L[-1]
     if last[0] in ('ا', 'ى') and (last[2] == AN or (len(L) > 1 and L[-2][2] == AN)):
         if len(L) > 1 and L[-2][0] == 'ة': return P[:-3] if P[-2:] == ['a', 'n'] else P
@@ -140,6 +140,44 @@ def shorten(P):
     return P
 
 
+# names and foods from other languages: a long or a short vowel in them is not a mistake
+LOAN = re.compile('سيدني|يزابيل|مارك|ستراليا|سوبرمارك|هاواي|ديربان|مايك|بيدروك|هونولولو|مايونيز|سباغيتي|بيتز|شوكولات|نوفمبر|ديسمبر|كتوبر|سبتمبر|بريل|'
+                  'طوكيو|لندن|باريس|فريقيا|يفل|برلين|كاتشب|كاميرا|تلفاز|تلفزيون|ميكروفون|كروني|ساندويت|روبو|تراكتور|بيلي|بيت$|سوزان|كواك|لكتروني')
+
+
+def also(word, P, paused):
+    """Other right ways to say a word: they are not mistakes."""
+    out, plain, last = [], bare(word), letters(word)[-1:]
+    if P[-2:] == ['i', 'y']: out.append(P[:-2] + ['I'])                         # الْمَاضِيَ at a stop
+    if P[-3:] == ['i', 'y', ':']: out += [P[:-3] + ['I'], P[:-1]]               # صِحِّيٌّ at a stop
+    if paused and P[-1:] == ['I']: out += [P[:-1] + ['i', 'y']]
+    if paused and P[-1:] == ['y'] and P[-2:-1] in (['a'], ['A']): out.append(P + [':'])  # دُبَيْ
+    if paused and P[-1:] == [':'] and P[-2] != 'y': out.append(P[:-1])                       # الصَّفِّ, أَوَدُّ
+    if paused and len(P) > 2 and P[-1] in 'yw' and P[-2] not in ':aiuAIU': out.append(P[:-1] + ['I' if P[-1] == 'y' else 'U'])   # الْمَشْيُ, نَحْوَ
+    for k in range(len(P) - 2):
+        if P[k] == 'A' and P[k + 1] in 'yw' and P[k + 2] in 'aiuAIU': out.append(P[:k + 2] + [':'] + P[k + 2:])    # شَايٌ
+    if paused and plain.endswith('ة') and P[-1:] == ['a']: out.append(P + ['h'])         # مَدْرَسَهْ, the older reading of ة at a stop
+    if not paused and P[-3:] == ['i', 'y', 'a'] and plain.endswith('ي'): out.append(P[:-3] + ['I'])     # الثَّانِيَ عَشَرَ
+    if not paused and P[-2:] == ['a', 'n'] and last and last[0][0] in 'اى': out.append(P[:-2] + ['A'])   # جِدًّا as before a stop
+    for a, b in (('t', 'j'), ('d', 'j'), ('d', 't'), ('T', 't')):                # مَتْجَر، عُدْتُ: the first runs into the second
+        for k in range(len(P) - 1):
+            if P[k] == a and P[k + 1] == b: out.append(P[:k] + [b, ':'] + P[k + 2:])
+    for k in range(len(P) - 1):
+        if P[k] == 't' and P[k + 1] == 'b': out.append(P[:k] + ['d'] + P[k + 1:])            # يَتْبَعُ
+    if 'iliktir' in ''.join(P): out.append(' '.join(P).replace('k t i r', 'k t r').split())   # إِلِكْتِرُونِيّ
+    return out
+
+
+def meet(a, b):
+    """Two words said together, the end of the first run into the second (هَلْ لِ, بَطَلٍ نَشِيطٍ, مِنْ مَا, مِنْ بَعْدِ), or None."""
+    if not a or not b or a[-1] in ':aiuAIU' or b[0] in ':aiuAIU':
+        return None
+    if a[-1] == b[0]: return a, [':'] + b[1:]
+    if a[-1] == 'n' and b[0] in 'mlrwy' or a[-1] + b[0] in ('dt', 'td', 'tT', 'Tt', 'lr'): return a[:-1] + [b[0]], [':'] + b[1:]
+    if a[-1] == 'n' and b[0] == 'b': return a[:-1] + ['m'], b
+    return None
+
+
 def phones(text):
     text = unicodedata.normalize('NFC', text).replace('\u0640', '')
     ms = list(WORD.finditer(text)); out = []; after = False
@@ -149,6 +187,7 @@ def phones(text):
         if wasl and after and out:
             alone = word_phones(w, False)[0]     # said after a tiny stop, with its hamza
             out[-1]['open'] = (out[-1]['full'], pausal(w, alone) if stop else alone)
+            out[-1]['long'] = out[-1]['full']        # said slowly, عَلَى الْ… keeps its long vowel
             out[-1]['full'] = shorten(out[-1]['full'])
         if not P: continue
         out.append({'w': w, 'full': P, 'pause': pausal(w, P) if stop else None, 'at': m.start()})

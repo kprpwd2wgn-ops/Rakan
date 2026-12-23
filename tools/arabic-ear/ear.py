@@ -182,14 +182,24 @@ def flat(seq):
 
 def readings(text):
     """The words, and for each place where a reader may choose, the choices: a stop drops the word's ending; before a word that starts
-    with hamzat al-wasl («مَا اسْمُكَ») a small stop keeps the long vowel and says the hamza; a tanween there may link with an i."""
+    with hamzat al-wasl («مَا اسْمُكَ») a small stop keeps the long vowel and says the hamza; a tanween there may link with an i; the end
+    of a word may run into the next one (g2p.meet()); and the other right ways of g2p.also()."""
     W = g2p.phones(text)
     opts = []
     for k, w in enumerate(W):
         if w['pause'] is not None and w['pause'] != w['full']:
             opts.append([{k: w['pause']}, {k: w['full']}])
         elif w.get('open') and k + 1 < len(W):
-            opts.append([{}, {k: w['open'][0], k + 1: w['open'][1]}] + ([{k: w['full'] + ['i']}] if w['full'][-1:] == ['n'] else []))
+            opts.append([{}, {k: w['open'][0], k + 1: w['open'][1]}, {k: w['long']}] + ([{k: w['full'] + ['i']}] if w['full'][-1:] == ['n'] else []))
+        paused = w['pause'] is not None
+        more = g2p.also(w['w'], w['pause'] if paused else w['full'], paused)
+        if more:
+            opts.append([{}] + [{k: p} for p in more])
+        if not paused and k + 1 < len(W):
+            q = W[k + 1]
+            met = g2p.meet(w['full'], q['pause'] if q['pause'] is not None else q['full'])
+            if met:
+                opts.append([{}, {k: met[0], k + 1: met[1]}])
     return W, opts
 
 
@@ -230,6 +240,7 @@ def judge(text, lp):
         b0 = len(lp) - 1 if hi == len(lab) - 1 else (sp[hi][1] + sp[hi + 1][0]) // 2
         got, d, seen = [], 0, False
         gw = any(g in g2p.bare(w['w']) for g in G_WORD)
+        loan = g2p.LOAN.search(g2p.bare(w['w']))
         for r, h in ed:
             if r is not None and r > hi:
                 break
@@ -239,6 +250,8 @@ def judge(text, lp):
                 continue
             seen = seen or r is not None
             got.append(TOK[H[h]] if h is not None else '-')
+            if loan and r is not None and h is not None and TOK[lab[r]] in 'aiuAIU' and TOK[lab[r]].lower() == TOK[H[h]].lower():
+                continue
             if (r is None or h is None or lab[r] != H[h]) and not (gw and r is not None and TOK[lab[r]] == 'j'):
                 d += 1
         out.append(dict(w=w['w'], say=''.join(q[k]), got=''.join(got), d=d, cost=round(float(path[a0:b0 + 1].sum()), 1)))

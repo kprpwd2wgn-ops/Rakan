@@ -22,6 +22,10 @@ The ways of asking (she hears only the sound; the page shows the line as it is w
            sukun   the last word before a stop ends in a sukun
            ipa3    the wrong words and the ones beside them in IPA
   round 4  whole   every word in IPA
+  round 5  stress  the wrong words in IPA with the stress marked: where it falls decides how long the vowels and doubled consonants sound
+           firm    stress and strong together
+           gap     stress, with a tiny break before a wrong word that begins with a hamza (Brian drops it: يَلْعَبُ أَلْعَابَ)
+           beat    every word in IPA with the stress marked
 What was learned by hand on 23 Dec 2026: a word that loses its hamza after another word (يَلْعَبُ أَلْعَابَ) keeps it after a comma or
 <break strength="weak"/>, and in no other way; ظ at the end wants a shadda (لَاحِظّْ).
 """
@@ -58,21 +62,50 @@ def ipa(phones):
     return ''.join(out)
 
 
-def strong(phones):
-    """the sound of a word before a stop, its last consonant held: Brian swallows it"""
+ARTICLE = re.compile('^(?:[\u0648\u0641]\u064e)?(?:(?:\u0628\u0650|\u0643\u064e)?\u0627\u064e?|\u0644\u0650)\u0644(?![\u064e\u064f]|\u0650(?!\u0627))')   # (وَ/فَ)(بِ/كَ)ال, لِل
+
+
+def beat(phones, word):
+    """(where the stressed syllable begins, the phones with every doubled consonant written twice). It is the last syllable when that ends in
+    a long vowel and a consonant or in two consonants, else the one before it when it is long or closed, else the one before that; never the article."""
+    P = []
+    for p in phones:
+        P.append(P[-1] if p == ':' else p)
+    V = [i for i, p in enumerate(P) if p in 'aiuAIU']
+    if not V:
+        return 0, P
+    starts = [0] + [max(v - 1, V[k] + 1) for k, v in enumerate(V[1:])]
+    ends = starts[1:] + [len(P)]
+    weight = [(2 if P[v] in 'AIU' else 1) + ends[k] - v - 1 for k, v in enumerate(V)]
+    n = len(V)
+    at = n - 1 if n == 1 or weight[-1] >= 3 else n - 2 if n == 2 or weight[-2] >= 2 else n - 3
+    if at == 0 and n > 1 and V[0] > 0 and ARTICLE.match(word):
+        at = 1
+    return starts[at], P
+
+
+def say(phones, word, stop, mark=False, hold=False):
+    """The IPA of one word. stop: a pause comes after it, and its last a is held, since Brian drops a short one there (الْإِنْجِلِيزِيَّةُ, مَدْرَسَةٌ).
+    mark: with the stress marked. hold: its last consonant before a stop is doubled, and a hamza there tripled: Brian swallows it."""
+    at, P = beat(phones, word) if mark else (0, phones)
     last = phones[-1]
-    return ipa(phones) + ('' if last in ':aiuAIU' else IPA[last] * (2 if last == "'" else 1))
+    end = '' if not stop else 'ː' if last == 'a' else '' if not hold or last in ':aiuAIU' else IPA[last] * (2 if last == "'" else 1)
+    return ipa(P[:at]) + ('ˈ' if mark else '') + ipa(P[at:]) + end
 
 
-def tagged(text, words, say=ipa):
-    """The line with these words (by number) said from IPA, and the g-words of brian_sounds.py as always."""
+def tagged(text, words, mark=False, hold=False, gap=False):
+    """The line with these words (by number) said from IPA, and the g-words of brian_sounds.py as always. gap: a tiny break before such a
+    word when it begins with a hamza."""
     W, out, at = g2p.phones(text), [], 0
     g = {m.start(): bs.sound(m.group(), first, last) for m, first, last in bs._words(text) if bs._has_stem(m.group())}
     for k, w in enumerate(W):
-        sound = g.get(w['at']) or ((ipa if w['pause'] is None else say)(w['pause'] if w['pause'] is not None else w['full']) if k in words else None)
+        stop = w['pause'] is not None
+        P = w['pause'] if stop else w['full']
+        sound = g.get(w['at']) or (say(P, w['w'], stop, mark, hold) if k in words else None)
         if sound is None:
             continue
-        out.append(escape(text[at:w['at']]) + f'<phoneme ph="{sound}">ا</phoneme>')   # ipa is the default alphabet: 15 characters less
+        rest = '<break strength="weak"/>' if gap and k in words and k and P[0] == "'" and W[k - 1]['pause'] is None else ''
+        out.append(escape(text[at:w['at']]) + rest + f'<phoneme ph="{sound}">ا</phoneme>')   # ipa is the default alphabet: 15 characters less
         at = w['at'] + len(w['w'])
     return ''.join(out) + escape(text[at:])
 
@@ -107,11 +140,14 @@ def forms(text, wrong, rnd):
     if rnd == 1:
         out = [('again', bs.plain(text)), ('ipa', tagged(text, wrong))]
     elif rnd == 2:
-        out = [('spell', bs.plain(spell(text))), ('bang', bs.plain(bang(text))), ('strong', tagged(text, wrong, strong))]
+        out = [('spell', bs.plain(spell(text))), ('bang', bs.plain(bang(text))), ('strong', tagged(text, wrong, hold=True))]
     elif rnd == 3:
         out = [('compact', bs.plain(compact(text))), ('sukun', bs.plain(sukun(text))), ('ipa3', tagged(text, near))]
-    else:
+    elif rnd == 4:
         out = [('whole', tagged(text, set(range(len(W)))))]
+    else:
+        out = [('stress', tagged(text, wrong, True)), ('firm', tagged(text, wrong, True, True)), ('gap', tagged(text, wrong, True, gap=True)),
+               ('beat', tagged(text, set(range(len(W))), True))]
     seen, uniq = {s for r in range(1, rnd) for _, s in forms(text, wrong, r)}, []   # what an earlier round has sent already
     for name, s in out:
         if s not in seen:

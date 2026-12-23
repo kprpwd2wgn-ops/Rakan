@@ -27,7 +27,7 @@ s [B] I'm going diving. | سَأَغُوصُ فِي الْبَحْرِ.
 s [B] I'm going to stay at an English camp. | سَأُقِيمُ فِي مُخَيَّمٍ لِتَعَلُّمِ الْإِنْجِلِيزِيَّةِ.
 w sightseeing | زِيَارَةُ الْأَمَاكِنِ السِّيَاحِيَّةِ | 📸
 w skiing | التَّزَلُّجُ عَلَى الثَّلْجِ | ⛷️
-w diving | الْغَوْصُ | 🤿
+w diving | الْغَوْصُ فِي الْبَحْرِ | 🤿
 w English camp | مُخَيَّمُ اللُّغَةِ الْإِنْجِلِيزِيَّةِ | 🏕️
 qa How long does it take to get there? | It takes about six hours. | I'm going to Dubai. | I'm going diving.
 qa What are you going to do there? | I'm going sightseeing. | It takes two hours. | It's 60 riyals.
@@ -53,7 +53,7 @@ s The Eiffel Tower is in Paris. | بُرْجُ إِيفِلْ فِي بَارِ�
 s The Burj Khalifa is in Dubai. | بُرْجُ خَلِيفَةَ فِي دُبَيْ.
 s The Kingdom Tower is in Riyadh. | بُرْجُ الْمَمْلَكَةِ فِي الرِّيَاضِ.
 w tower | بُرْجٌ | 🗼
-w London | لَنْدَنُ | 🎡
+w London | لَنْدَنُ فِي بِرِيطَانِيَا | 🎡
 w Berlin | بَرْلِينُ | 🏛️
 w Durban | دِيرْبَانُ، فِي جَنُوبِ إِفْرِيقِيَا | 🏖️
 qa Where is the Kingdom Tower? | In Riyadh. | In Paris. | In Dubai.
@@ -215,7 +215,7 @@ qg With health and [education]. | globe, ships
 qa What is the poem about? | Saudi Arabia. | Australia. | A little lamb.
 qm leader | سُكَّانٌ; تَعْلِيمٌ
 qm bright | قَوِيٌّ; صَغِيرٌ
-w ships | سُفُنٌ | 🚢
+w ships | سُفُنٌ كَبِيرَةٌ | 🚢
 tab كَلِمَاتٌ وَعَكْسُهَا
 r big, small | كَبِيرٌ، صَغِيرٌ
 r wrong, right | خَطَأٌ، صَوَابٌ
@@ -308,7 +308,7 @@ r October | أُكْتُوبَرُ: الشَّهْرُ الْعَاشِرُ
 r November | نُوفَمْبَرُ: الشَّهْرُ الْحَادِيَ عَشَرَ
 r December | دِيسَمْبَرُ: الشَّهْرُ الثَّانِيَ عَشَرَ
 end
-> كَثِيرٌ مِنَ الشُّهُورِ تُشْبِهُ أَسْمَاءَهَا بِالْعَرَبِيَّةِ، فَاسْتَمِعْ وَقَارِنْ!
+> أَسْمَاءُ الشُّهُورِ تُشْبِهُ أَسْمَاءَهَا بِالْعَرَبِيَّةِ.
 qg January, February, [March]. | May, July
 qa Which month comes after June? | July. | May. | March.
 qa What is the last month of the year? | December. | January. | August.
@@ -418,12 +418,12 @@ ql pic[ture] | tion, cher
 ql ca[tch] | ch, sh
 t Knock, knock! | نُكْتَةُ مَنْ بِالْبَابِ؟
 > هَذِهِ نُكْتَةٌ مَشْهُورَةٌ: يَقُولُ الزَّائِرُ اسْمًا، ثُمَّ يَتَحَوَّلُ الِاسْمُ إِلَى جُمْلَةٍ مُضْحِكَةٍ!
-s [A] Knock, knock! | طَقْ، طَقْ!
+s [A] Knock, knock! | طَقْ طَقْ!
 s [B] Who's there? | مَنْ بِالْبَابِ؟
 s [A] Lettuce. | خَسٌّ!
 s [B] Lettuce who? | أَيُّ خَسٍّ؟
 s [A] Lettuce in. It's cold out here! | دَعُونَا نَدْخُلْ! الْجَوُّ بَارِدٌ فِي الْخَارِجِ. | سِرُّ النُّكْتَةِ: كَلِمَةُ ‹lettuce› صَوْتُهَا مِثْلُ ‹let us› أَيْ: دَعُونَا!
-s [A] Knock, knock! | طَقْ، طَقْ!
+s [A] Knock, knock! | طَقْ طَقْ!
 s [B] Who's there? | مَنْ بِالْبَابِ؟
 s [A] Isabel. | إِيزَابِيلْ.
 s [B] Isabel who? | إِيزَابِيلْ مَنْ؟
@@ -433,7 +433,7 @@ w bell | جَرَسٌ | 🔔
 w necessary | ضَرُورِيٌّ | ❗
 qa Knock, knock! | Who's there? | Good night. | You're welcome.
 qg Lettuce in. It's [cold] out here! | knock, bell
-you Knock, knock! | Who's there? | طَقْ، طَقْ! | Who's there?
+you Knock, knock! | Who's there? | طَقْ طَقْ! | Who's there?
 qp knee | knife, knob
 qp needle | bubble, table
 qk night

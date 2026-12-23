@@ -8,13 +8,15 @@ that Robo in «روبو يشرح We Can! 3» gets «الإنجليزية» wrong
 one Azure gives the vowelled spelling, so «جُولْف» keeps its long u.
 
 ssml(text) gives the escaped text with those words wrapped. tag(text) is '' for a line with none of them and 'g:'
-otherwise: the voice tools put it in front of the text when naming its clip, so a clip made before this fix is recorded
-again. unknown(text) lists words that hold one of the stems but cannot be read (a new prefix or ending): add them
+otherwise ('g2:' with such a word ending in ة before a pause): the voice tools put it in front of the text when naming its clip,
+so a clip made before this fix is recorded again. unknown(text) lists words that hold one of the stems but cannot be read (a new prefix or ending): add them
 before recording, or Brian says them with ج again. Run this file to see how every such word in the lessons is sent.
 
 How a word is read: an optional prefix (بِ وَ فَ كَ), an optional «ال», the stem, an optional alif of the tanween. The
 ending comes from the word's last haraka. «ال» loses its a after another word («فِي الْإِنْجِلِيزِيَّةِ» = fi l-ʔingilīziyyati),
-and the last word before a pause (the end, or . ، ؟ ! : ؛) drops its case ending, as Azure does with plain text.
+and the last word before a pause (the end, or . ، ؟ ! : ؛) drops its case ending, as Azure does with plain text. There the a of a
+final ة is given as a long one: from a short one Brian said «al-ingiliziyy», with no a at all (heard on 23 Dec 2026 by the checker
+and seen in a spectrogram), and from the long one he says it as he says «الْعَرَبِيَّةُ» from plain text.
 
 LINES (tools/brian-lines.json) holds whole lines that came out wrong and how each one is sent instead: {line: SSML}. On
 22 Dec 2026 she said that Robo gets many Arabic words wrong («هناك الكثير من الكلمات العربيه ينطقها بشكل خاطئ / تأكد من كل
@@ -75,7 +77,7 @@ def sound(word, first, last):
     base = STEMS[stem]
     if last:   # a pause: no case ending; -an after an alif becomes a long a, and ة is silent
         end = 'aː' if end == 'an' and alif and not stem.endswith('ة') else ''
-        base = base if end else PAUSED.get(stem, base)
+        base = base + 'ː' if stem.endswith('ة') else base if end else PAUSED.get(stem, base)
     if stem.endswith('ة') and end:
         base += 't'
     head = PREFIX.get(pre, '')
@@ -117,7 +119,8 @@ def plain(text):
 def tag(text):
     if text in LINES:
         return 'l' + hashlib.sha1(LINES[text].encode()).hexdigest()[:8] + ':'
-    return 'g:' if any(_has_stem(m.group()) for m, _, _ in _words(text)) else ''
+    held = [(m.group(), last) for m, _, last in _words(text) if _has_stem(m.group())]
+    return '' if not held else 'g2:' if any(last and 'ة' in w for w, last in held) else 'g:'
 
 
 def unknown(text):

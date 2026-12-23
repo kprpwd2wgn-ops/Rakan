@@ -149,7 +149,7 @@ you Which subject do you like most? | I like science. | أَيَّ مَادَّ�
 t This year, last year | تَغَيَّرَ الْحَالُ!
 s This year Amal likes art. Last year she liked math. | هَذِهِ السَّنَةَ أَمَلُ تُحِبُّ الرَّسْمَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّتِ الرِّيَاضِيَّاتِ.
 s This year Hashim likes science. Last year he liked history. | هَذِهِ السَّنَةَ هَاشِمٌ يُحِبُّ الْعُلُومَ. السَّنَةَ الْمَاضِيَةَ أَحَبَّ التَّارِيخَ.
-s My favorite subjects are PE and Arabic. | مَادَّتَايَ الْمُفَضَّلَتَانِ هُمَا التَّرْبِيَةُ الْبَدَنِيَّةُ وَاللُّغَةُ الْعَرَبِيَّةُ.
+s My favorite subjects are PE and Arabic. | مَادَّتَايَ الْمُفَضَّلَتَانِ: التَّرْبِيَةُ الْبَدَنِيَّةُ، وَاللُّغَةُ الْعَرَبِيَّةُ.
 s Our family trip was great. | رِحْلَةُ عَائِلَتِنَا كَانَتْ رَائِعَةً.
 s What subject did you like most last year? | أَيَّ مَادَّةٍ أَحْبَبْتَ أَكْثَرَ السَّنَةَ الْمَاضِيَةَ؟
 w Arabic | اللُّغَةُ الْعَرَبِيَّةُ | 📖

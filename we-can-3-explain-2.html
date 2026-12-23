@@ -685,6 +685,9 @@ Object.assign(ART, {
 });
 
 const PH = (() => { const RS = { ph: {} }, U = { esc: s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) };
+/* The letter rules behind a word's card: which letters of a word work as a team, are silent or are a word ending, and how a long
+   word is cut into chunks. Taken on 23 Dec 2026 from the reading program (src/read/js/engine.js, as it was on 19 Dec 2026) and
+   kept here on its own, because letters.js (SAYS, LIKE, CUT) and PH_AR in windows.js were checked against it word by word. */
 /* ---------------- letter patterns ---------------- */
 const PH = RS.ph = {};
 const HEART = PH.HEART = new Set(('the a to do you your of said was they are were where there here what who whose whole one two once eye eyes come comes some done love have give gives live could would should ' +

@@ -187,16 +187,15 @@ def build_wecan():
     print('built we-can-3-explain.html',len(html),content.stats(book))
 # ---- روبو يشرح We Can! 3 — الجزء الثاني: python3 src/build.py wecan2  ->  we-can-3-explain-2.html ----
 # The same program as the first part (src/wecan/app.js, mic.js, stations.js, art.js, style.css) with its own lessons, words and
-# screens from src/wecan2/ (content/*.txt and words.txt, read by book.py; windows.js, art.js, style.css). The letter patterns of a
-# word come from the reading program (the «letter patterns» part of src/read/js/engine.js). Voices: tools/wecan2-voices.py.
+# screens from src/wecan2/ (content/*.txt and words.txt, read by book.py; windows.js, art.js, ph.js and letters.js: the letter
+# patterns of a word; style.css). Voices: tools/wecan2-voices.py.
 def build_wecan2():
     import re
     S1,S2=os.path.join(R,'wecan'),os.path.join(R,'wecan2'); rd=lambda d,f:open(os.path.join(d,f),encoding='utf-8').read()
     sys.path.insert(0,S2); import book as bk
     b=bk.load(); assert not b['idle'],b['idle']; b.pop('idle')
     data=json.dumps(b,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-    eng=rd(os.path.join(R,'read','js'),'engine.js'); a,z=eng.index('/* ---------------- letter patterns'),eng.index('/* ---------------- voices')
-    ph="const PH = (() => { const RS = { ph: {} }, U = { esc: s => String(s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])) };\n"+eng[a:z].rstrip()+"\nreturn PH; })();"
+    ph="const PH = (() => { const RS = { ph: {} }, U = { esc: s => String(s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])) };\n"+rd(S2,'ph.js').rstrip()+"\nreturn PH; })();"
     html=rd(S2,'page.html')
     for k,v in (('/*CSS*/',rd(S1,'style.css')),('/*CSS2*/',rd(S2,'style.css')),('/*DATA*/',data),('/*ART*/',rd(S1,'art.js')),('/*ART2*/',rd(S2,'art.js')),('/*PH*/',ph),('/*LETTERS*/',rd(S2,'letters.js')),
                 ('/*APP*/',rd(S1,'app.js')),('/*MIC*/',rd(S1,'mic.js')),('/*STATIONS*/',rd(S1,'stations.js')),('/*WINDOWS*/',rd(S2,'windows.js'))):

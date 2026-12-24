@@ -44,7 +44,7 @@ GM.memory = {
 GM.swift = {
   t: 'البرق: صح أم خطأ', ic: 'wind', v: 'desert:storm', dom: 1, go: 'أسرع!',
   how: [['hands', 'اسحب البطاقة يمينًا إذا كانت صحيحة'], ['scales', 'واسحبها يسارًا إذا كانت خاطئة'], ['star', 'أجوبة صحيحة متتالية تضاعف نقاطك']],
-  fact: ['كان سلمة بن الأكوع (ر) سريعًا جدًا، حتى قال النبي ﷺ عنه: «خير رجّالتنا سلمة». أي: خير من يجري على قدميه.', ['mus 4678']],
+  fact: ['كان سلمة بن الأكوع (ر) سريعًا جدًا، حتى قال النبي ﷺ عنه: «خير رجّالتنا سلمة». أي: خير من يجري على قدميه.', ['mus 1807']],
   init(g) {
     const T = Object.values(QS).filter(q => q.k === 'tf').map(q => ({ q, t: q.q, y: !!q.y })), Q = quizFor(70, q => q.q.length < 78).map(q => { const y = Math.random() < .5; return { q, t: q.q, a: y ? q.o[0] : one(q.o.slice(1)), y }; }), N = heFirst().slice(0, 24).map(h => { const y = Math.random() < .5, o = y ? h : one(HES.filter(x => x !== h && x.ti !== h.ti && SHE.includes(x.id) === SHE.includes(h.id))); return { t: 'من هو؟ ' + h.ti, a: o.t, y, he: h }; });
     g.L = mixUp([...mixUp(T).slice(0, 10), ...Q.slice(0, 34), ...N.slice(0, 14)]); g.i = 0; g.T = 60; g.cmb = 0; g.ok = 0; g.max = 0; g.chip('c', 'fire', '×١'); g.chip('s', 'star', '٠'); g.gui.innerHTML = `<div class="swf"><div class="swk"></div><div class="sbt"><button class="bt no" data-y="0" data-q="1">${ico('close')}خطأ</button><button class="bt ok" data-y="1" data-q="1">${ico('check')}صح</button></div></div>`; $$('[data-y]', g.gui).forEach(b => b.onclick = () => this.ans(g, +b.dataset.y)); this.card(g);

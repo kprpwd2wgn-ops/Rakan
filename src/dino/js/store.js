@@ -19,7 +19,7 @@ const SV = {
     let raw = null; try { raw = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { }
     P = raw && raw.v ? clean(raw) : FRESH(); this.apply();
   },
-  apply() { NUM.west = !!P.set.west; VO.level = P.set.voice; SFX.on = P.set.sfx; },
+  apply() { NUM.west = !!P.set.west; document.body.classList.toggle('west', NUM.west); VO.level = P.set.voice; SFX.on = P.set.sfx; },
   /* نافذة قديمة مفتوحة لا تمحو ما كُتب في نافذة أخرى */
   save() {
     if (this.stale) return;

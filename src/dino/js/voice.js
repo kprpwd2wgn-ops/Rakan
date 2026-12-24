@@ -66,7 +66,7 @@ const VO = {
       this.clip(this.key(id)).then(buf => {
         if (j.dead) return; if (!buf || !this.ctx) { if (this.job === j) this.job = null; return done('none'); }
         clearTimeout(late); this.wake();
-        const c = this.ctx, s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
+        const c = this.ctx, s = c.createBufferSource(); s.buffer = buf; if (o.rate) s.playbackRate.value = o.rate; s.connect(c.destination);
         let seen = c.currentTime, still = 0;
         j.w = setInterval(() => { const t = c.currentTime; if (document.hidden || t > seen) { seen = t; still = 0; return; } still += 500; if (still % 1000 === 0) this.wake(); if (still >= 4000 && !j.dead) { this.stuck = true; clearInterval(j.w); j.dead = true; if (this.job === j) this.job = null; try { s.onended = null; s.stop(); } catch (e) { } done('none'); } }, 500);
         s.onended = () => { clearInterval(j.w); if (j.dead) return; j.dead = true; if (this.job === j) this.job = null; done('end'); };

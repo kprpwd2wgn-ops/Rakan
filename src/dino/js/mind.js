@@ -46,11 +46,11 @@ const MIND = {
     const S = 22, all = r + ghost, H = all * S + 4, WW = c * S + 4, col = ['#ff7a45', '#2fa7dc', '#a472e3', '#35b57c'], o = []; let row = 0, g = 0, left = split ? Math.abs(split[0]) : r;
     for (let i = 0; i < all; i++) {
       if (split && row >= left && g < split.length - 1) { g++; left += Math.abs(split[g]); }
-      const minus = split && split[g] < 0, gh = i >= r, ex = i >= r - extra && !gh, f = minus || gh ? 'none' : ex ? '#f2495c' : col[g % 4];
+      const minus = split && split[g] < 0, gh = i >= r, ex = i >= r - extra && !gh, f = minus || gh ? 'none' : ex ? '#f2495c' : col[g % 4]; o.push(`<g class="g${g}">`);
       for (let j = 0; j < c; j++) { const x = 2 + j * S + S / 2, y = 2 + i * S + S / 2; o.push(kind === 'egg' ? `<ellipse cx="${x}" cy="${y}" rx="7" ry="8.6" fill="${f}" stroke="${gh ? '#f2495c' : '#12332f'}" stroke-width="1.8" ${gh ? 'stroke-dasharray="3 3"' : ''}/>` : `<circle cx="${x}" cy="${y}" r="7.6" fill="${f}" stroke="${gh ? '#f2495c' : minus ? '#8a9a96' : '#12332f'}" stroke-width="1.8" ${gh ? 'stroke-dasharray="3 3"' : ''}/>${minus ? `<path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#f2495c" stroke-width="2.4"/>` : ''}`); }
-      row++;
+      o.push('</g>'); row++;
     }
-    return `<svg class="grid" viewBox="0 0 ${WW} ${H}" style="${w ? `width:${w}px` : `aspect-ratio:${WW}/${H}`}" aria-hidden="true">${o.join('')}</svg>`;
+    return `<svg class="grid" viewBox="0 0 ${WW} ${H}" style="aspect-ratio:${WW}/${H};--ar:${(WW / H).toFixed(3)};--gw:${w || Math.round(WW * 1.5)}px" aria-hidden="true">${o.join('')}</svg>`;
   },
   tip(q) {
     const t = this.trick(q.x, q.y, q.prefer), r = t.split.reduce((s, v) => s + Math.abs(v), 0);

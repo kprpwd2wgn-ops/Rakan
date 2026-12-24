@@ -7,10 +7,16 @@ const el = h => { const t = document.createElement('template'); t.innerHTML = h.
 const GONE = { gone: true };
 class Scope {
   constructor(root) { this.root = root; this.dead = false; this.off = []; this.rej = new Set(); }
-  on(t, ev, fn, o) { t.addEventListener(ev, fn, o); this.off.push(() => t.removeEventListener(ev, fn, o)); return this; }
+  on(t, ev, fn, o) { t.addEventListener(ev, fn, o); const f = () => t.removeEventListener(ev, fn, o); (this.tmp || this.off).push(f); return this; }
   /* لمسة على عنصر فيه data-a */
   acts(map, root = this.root) { this.on(root, 'click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !root.contains(b)) return; const f = map[b.dataset.a]; if (f) { SFX.tap(); f(b.dataset.v, b, e); } }); return this; }
-  promise(fn) { return new Promise((res, rej) => { if (this.dead) return rej(GONE); const r = () => rej(GONE); this.rej.add(r); fn(v => { this.rej.delete(r); res(v); }, rej); }); }
+  /* وعد ينتهي مع الشاشة. ما يُستمع إليه داخله يتوقف حين يتحقق */
+  promise(fn) {
+    return new Promise((res, rej) => {
+      if (this.dead) return rej(GONE); const mine = [], end = () => mine.splice(0).forEach(f => f()), r = () => { end(); rej(GONE); }, was = this.tmp; this.rej.add(r); this.tmp = mine;
+      try { fn(v => { this.rej.delete(r); end(); res(v); }, rej); } finally { this.tmp = was; }
+    });
+  }
   wait(ms) { return this.promise(res => { const t = setTimeout(res, UI.fast ? Math.min(ms, 20) : ms); this.off.push(() => clearTimeout(t)); }); }
   after(ms, fn) { const t = setTimeout(() => { if (!this.dead) fn(); }, UI.fast ? Math.min(ms, 20) : ms); this.off.push(() => clearTimeout(t)); return t; }
   every(ms, fn) { const t = setInterval(() => { if (!this.dead) fn(); }, ms); this.off.push(() => clearInterval(t)); return t; }
@@ -46,7 +52,7 @@ const UI = {
   /* فقاعة سلحوف: نص وصوت. تعود حين ينتهي الصوت */
   bubble(host, id, o = {}) {
     const t = LINES[id] ? T(LINES[id]) : o.html || id; host.innerHTML = `<div class="who">${o.who === 'nassay' ? ART.nassay({ look: o.look || 0, bare: 1 }) : ART.turtle(o.mood || '')}</div><div class="say"><p>${t}</p></div>`; host.classList.remove('pop'); void host.offsetWidth; host.classList.add('pop');
-    const w = $('.who', host); if (LINES[id] && VO.has(id)) w.classList.add('talk'); return VO.say(id).then(r => { w.classList.remove('talk'); return r; });
+    const w = $('.who', host); if (LINES[id] && VO.has(id)) w.classList.add('talk'); return VO.say(id, { need: o.need || 2, rate: o.who === 'nassay' ? .8 : 0 }).then(r => { w.classList.remove('talk'); return r; });
   },
   /* لوحة الأرقام. on.key(النص) مع كل ضغطة، on.ok(العدد) */
   pad(host, s, on, o = {}) {
@@ -88,7 +94,8 @@ const UI = {
         if (pad) { pad.off = true; } const w = MIND.why(q, v), last = tries >= 2;
         await UI.explain(s, w, last ? { ans: q } : {}); if (pad) { pad.clear(); pad.off = false; } if (last && slot) { slot.dataset.ghost = N(q.ans); slot.classList.add('ghost'); }
       };
-      if (o.mode === 'pick') UI.picks(o.pad, s, o.list || (o.list = q.list || MIND.opts(q, o.n || 4)), judge, { cls: o.pcls, html: q.phtml });
+      UI.now = { t: 'ask', q, card, el: o.pad };
+      if ((q.mode || o.mode) === 'pick') UI.picks(o.pad, s, o.list || (o.list = q.list || MIND.opts(q, o.n || 4)), judge, { cls: o.pcls, html: q.phtml });
       else pad = UI.pad(o.pad, s, { key: v => { clearTimeout(tm); show(v); if (v !== '' && +v === q.ans) { if (L > 1) judge(+v); else tm = setTimeout(() => judge(+v), UI.fast ? 1 : 320); } }, ok: v => { clearTimeout(tm); judge(v); } }, { max: Math.max(3, L + 1) });
       if (o.hint) o.hint(async () => { if (over) return; q.helped = true; await UI.explain(s, q.op ? MIND.tip(q) : { html: `<p>${q.tip || ''}</p>`, pic: q.pic || '' }, { hint: 1 }); });
     });

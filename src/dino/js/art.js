@@ -121,9 +121,9 @@ ${hat ? `<g transform="translate(116 40) scale(1.35)">${DINO.HATS[hat]}</g>` : '
     const s = L[id] || L[2], r = rnd((typeof id === 'number' ? id : id.charCodeAt(0)) * 37 + 5), k = 'sc' + (++uid), G = o.ground || 640; let h = '';
     h += `<rect width="1200" height="900" fill="url(#${k}s)"/>`;
     if (s.night) h += stars(r, 70, 480);
-    h += `<circle cx="${o.sunx || 910}" cy="${G - 440}" r="66" fill="${s.sun}" opacity=".95"/><circle cx="${o.sunx || 910}" cy="${G - 440}" r="104" fill="${s.sun}" opacity=".25"/>`;
+    const Y = v => Math.max(70 + (v - G + 520) * .25, v), sy = Math.max(150, G - 440); h += `<circle cx="${o.sunx || 910}" cy="${sy}" r="66" fill="${s.sun}" opacity=".95"/><circle cx="${o.sunx || 910}" cy="${sy}" r="104" fill="${s.sun}" opacity=".25"/>`;
     if (s.bow) h += bow(420, G + 40, 470, 18);
-    if (!s.night && !s.volcano) h += `<g class="drift">${cloud(210, G - 470, 1.5)}${cloud(640, G - 520, 1.1, .75)}${cloud(1050, G - 340, 1.2, .8)}</g>`;
+    if (!s.night && !s.volcano) h += `<g class="drift">${cloud(210, Y(G - 470), 1.5)}${cloud(640, Y(G - 520), 1.1, .75)}${cloud(1050, Y(G - 340), 1.2, .8)}</g>`;
     h += `<path d="${s.peaks ? peak(r, G - 60, 260, 6) : hill(r, G - 60, 190, 5)}" fill="${s.far}"/>`;
     if (s.volcano) h += prop('volcano', 330, G + 10, 1.75);
     h += `<path d="${hill(r, G - 10, 120, 4)}" fill="${s.mid}"/>`;
@@ -168,6 +168,7 @@ ${hat ? `<g transform="translate(116 40) scale(1.35)">${DINO.HATS[hat]}</g>` : '
     sound: '<path d="M4 9.5v5h3.6L13 19V5L7.6 9.5Z" fill="currentColor"/><path d="M16.4 9q2.4 3 0 6M19 6.5q4.4 5.5 0 11" fill="none"/>', mute: '<path d="M4 9.5v5h3.6L13 19V5L7.6 9.5Z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/>',
     star: '<path d="M12 2.6l2.9 6.1l6.7 .8l-4.9 4.6l1.3 6.6L12 17.4l-6 3.3l1.3 -6.6L2.4 9.5l6.7 -.8Z" fill="currentColor"/>', lock: '<rect x="5" y="11" width="14" height="9.5" rx="2.4" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none"/>',
     bulb: '<path d="M12 3a6.4 6.4 0 0 0 -3.6 11.7c.7 .6 1 1.3 1 2.3h5.2c0 -1 .3 -1.7 1 -2.3A6.4 6.4 0 0 0 12 3ZM9.8 20.4h4.4" fill="none"/>', turn: '<path d="M19 8.5A7.8 7.8 0 1 0 20 13M19.6 3.6v5.2h-5.2" fill="none"/>', heart: '<path d="M12 20.4C4.5 15 2.8 11 3.6 7.8C4.8 3.8 9.8 3.4 12 7.2C14.2 3.4 19.2 3.8 20.4 7.8C21.2 11 19.5 15 12 20.4Z" fill="currentColor"/>',
+    pen: '<path d="M4.5 19.5l1-4.2L16.6 4.2a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.7 18.5Z" fill="none"/><path d="M14.4 6.4l3.2 3.2" fill="none"/>',
     mic: '<rect x="9" y="2.8" width="6" height="11.4" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2" fill="none"/>', clock: '<circle cx="12" cy="12.4" r="8.6" fill="none"/><path d="M12 7.4v5.2l3.4 2" fill="none"/>', del: '<path d="M4 6h10.5L21 12l-6.5 6H4ZM7.4 9.4l5 5.2M12.4 9.4l-5 5.2" fill="none"/>',
     flame: '<path d="M12.6 2.4C13.4 6.4 18.8 8.6 18.8 14.2C18.8 18.4 15.8 21.4 12 21.4C8.2 21.4 5.2 18.6 5.2 14.6C5.2 11.6 7 9.8 8 7.6C9 9 9.4 9.8 9.8 10.8C11.4 8.6 12.8 5.6 12.6 2.4Z" fill="currentColor"/>', family: '<circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.6" cy="8" r="2.6" fill="currentColor"/><path d="M2.6 20c0 -5 2 -8 5.4 -8s5.4 3 5.4 8ZM14.6 20h6.6c0 -4 -1.4 -7 -4.6 -7c-1 0 -1.8 .3 -2.5 .9" fill="currentColor"/>',
     copy: '<rect x="8" y="8" width="12" height="12.6" rx="2.4" fill="none"/><path d="M5 15.4V5.6C5 4.4 5.8 3.6 7 3.6h8.4" fill="none"/>', plus: '<path d="M12 5v14M5 12h14" fill="none"/>', minus: '<path d="M5 12h14" fill="none"/>', info: '<circle cx="12" cy="12" r="9" fill="none"/><path d="M12 11v5.4M12 7.4v.2" fill="none"/>',

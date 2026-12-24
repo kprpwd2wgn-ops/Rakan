@@ -78,7 +78,7 @@ F.land = {
 };
 class Land extends Field {
   constructor(spec) { super('land', 0); this.spec = spec; const [r, also] = spec.slice(5).split('+'), R = r.split(','), A = (also || '').split(',').filter(Boolean), P0 = [...R, ...A].map(k => geo(...LAND[k])), xs = P0.map(p => p[0]), ys = P0.map(p => p[1]), pad = 95, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad * .8, w = Math.max(320, x1 - x0), h = Math.max(300, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; this.M = Object.assign(Object.create(F.land), { route: R, also: A, view: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2] }); this.S = { u: {} }; }
-  draw(c, W, H, dpr, now) { if (this.M.t === undefined) this.M.t = now; const [x0, y0, x1, y1] = this.M.view, w = x1 - x0, h = y1 - y0, a = W / H; /* لا نخرج عن حدود الخريطة */ const vw = Math.max(w, h * a), vh = vw / a; let cx = clamp((x0 + x1) / 2, vw / 2, 1120 - vw / 2), cy = clamp((y0 + y1) / 2, vh / 2, 2000 - vh / 2); if (vw > 1120) cx = 560; this.S = { u: {}, view: [cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2] }; super.draw(c, W, H, dpr, now); }
+  draw(c, W, H, dpr, now) { if (this.M.t === undefined) this.M.t = now; const [x0, y0, x1, y1] = this.M.view, w = x1 - x0, h = y1 - y0, a = W / H; /* لا نخرج عن حدود الخريطة */ const vw = Math.max(w, h * a), vh = vw / a; let cx = clamp((x0 + x1) / 2, vw / 2, 1120 - vw / 2), cy = clamp((y0 + y1) / 2, vh / 2, 2000 - vh / 2); if (vw > 1120) cx = 560; if (this.free) { cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; } this.S = { u: {}, view: [cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2] }; super.draw(c, W, H, dpr, now); }
 }
 /* ---------- بدر ---------- */
 F.badr = {

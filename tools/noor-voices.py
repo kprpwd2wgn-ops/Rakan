@@ -44,7 +44,10 @@ VOICE = {'n': 'ar-SA-HamedNeural', 'h': 'ar-SA-ZariyahNeural'}
 OUT, CACHE, SENT = ROOT / 'light-caravan/voices', ROOT / '.voice-cache/noor', ROOT / 'src/noor/voices.json'
 LUFS, KBPS = -14.5, 40
 LINES, CHARS = 12, 1000   # أكثر من هذا في الطلب الواحد قد يتوقف
-FIX = {}
+FIX = [   # (نمط، بديله) في المُرسَل. كل واحد جُرّب وسُمع بأداة tools/arabic-ear/
+    (r'(?<![\u0621-\u0652])بْن([َُِ])', r'ابْن\1'),          # «سعدُ بْنُ معاذ» كان يقولها «بُونُ»
+    (r'عَدُوًّا(?=[،.!؟:]|$)', 'عَدُوَّا'), (r'عَدُوًّا', 'عَدُوَّنْ'),   # كان يقولها «عدويّا»
+]
 
 
 def fnv36(text):
@@ -61,8 +64,8 @@ def fnv36(text):
 
 def said(text):
     t = content.speech(text)
-    for a, b in FIX.items():
-        t = t.replace(a, b)
+    for a, b in FIX:
+        t = re.sub(a, b, t)
     return t
 
 

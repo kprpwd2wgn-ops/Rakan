@@ -346,7 +346,7 @@ def build_mission():
 # The Cloudflare copy (src/robo/worker.js, https://robo.almuhimma.workers.dev) takes the three programs from GitHub Pages by this list: every
 # file with its SHA-256, the short names (go), and the ?v= of each voice pack. It is written again after each build of the three; after new
 # voice packs alone, run it by itself. node tools/robo-cloud.js asks the copy to look at once and checks what it shows.
-ROBO={'1':'we-can-3-explain','2':'we-can-3-explain-2','science':'science-3-explain'}
+ROBO={'1':'we-can-3-explain','2':'we-can-3-explain-2','science':'science-3-explain','noor':'light-caravan'}
 def build_robo():
     cloud_list('robo/site.json',{'':'robo/index.html',**{k:p+'.html' for k,p in ROBO.items()}},ROBO.values(),['robo/index.html'])
 # the list a Cloudflare copy takes its programs by (robo, read and typo): out the list, go the short names, progs the programs (page, icons, voice packs), names other files

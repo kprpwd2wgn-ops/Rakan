@@ -10,7 +10,7 @@ treasure: خِرقة الطريق | shirt | تذكّرك بأقدام مشت ف�
 letter: ل
 lesson: اصبر، ولا تخبر الناس بكل خير تعمله.
 game: stones
-heroes: abumusa,abbad,ammar,jabir,abuhurayra
+heroes: abumusa,usayd,ammar,jabir,abuhurayra
 
 == khiraq | story | حذاء من الخِرَق | prints
 @ land:madinah,riqa

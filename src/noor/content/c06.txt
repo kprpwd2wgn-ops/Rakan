@@ -10,7 +10,7 @@ treasure: مفتاح الحصن | key | يذكّرك بحصون خيبر الت�
 letter: ه
 lesson: هداية إنسان واحد خير من كل كنوز الدنيا.
 game: forts
-heroes: ali,jafar,safiyyah,abdullahrawaha,amiribnakwa
+heroes: ali,jafar,abumusa,asmaumays,ibnakwa
 
 == tariq | story | حصون فوق الصخور | wall
 @ land:madinah,khaybar

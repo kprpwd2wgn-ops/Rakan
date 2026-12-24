@@ -16,6 +16,7 @@ const TIMES = {
   day: { sky: ['#2f86b8', '#6cb7d3', '#bfe3dc', '#f6edcd'], orb: ['sun', .78, .16], haze: '#cfe0d3', sand: ['#f3d49a', '#cf9a5b'], rock: '#a8765a', lit: '#ffe2b0', shade: '#6b4a4a', wash: ['#fff2c9', .04], stars: 0, dark: 0 },
   noon: { sky: ['#3f8fb0', '#8cc3c9', '#f0dfae', '#ffd68a'], orb: ['sun', .5, .1], haze: '#f7d596', sand: ['#ffdc93', '#e0a14f'], rock: '#b97d52', lit: '#fff0c4', shade: '#7f4f3d', wash: ['#ffcf6e', .12], stars: 0, dark: 0 },
   dusk: { sky: ['#2a2f5e', '#7d4a78', '#d9695c', '#ffb765'], orb: ['sun', .28, .58], haze: '#d9806a', sand: ['#d68d63', '#7a4048'], rock: '#75465c', lit: '#ffb984', shade: '#3a2647', wash: ['#d8495a', .13], stars: .3, dark: .45 },
+  deep: { sky: ['#081229', '#10203f', '#1c3557', '#3a5f7a'], orb: null, haze: '#3f6479', sand: ['#6f6b69', '#2c3345'], rock: '#33435c', lit: '#9fb9cf', shade: '#111d33', wash: ['#14305e', .26], stars: 1, dark: 1 },
   storm: { sky: ['#39454f', '#66737a', '#96938a', '#c2ae8c'], orb: null, haze: '#a89c86', sand: ['#b9a079', '#7a6650'], rock: '#6c665f', lit: '#c9bfa5', shade: '#3b3a3c', wash: ['#6d6a5a', .18], stars: 0, dark: .4 },
 };
 
@@ -42,8 +43,9 @@ P.mount = (c, { w = 400, h = 160, seed = 1, col = '#a8765a', lit = '#ffe2b0', sh
 /* كثيب: سطح مضيء وظهر في الظل وخطوط الريح */
 P.dune = (c, { w = 500, h = 70, a = '#f3d49a', b = '#cf9a5b', k = .4, deep = 200, lines = 4 }) => {
   const x0 = -w / 2, xp = x0 + w * k, x1 = w / 2;
-  c.beginPath(); c.moveTo(x0, 0); c.bezierCurveTo(x0 + w * .16, -h * .1, xp - w * .1, -h, xp, -h); c.bezierCurveTo(xp + w * .12, -h, x1 - w * .2, -h * .08, x1, 0); c.lineTo(x1, deep); c.lineTo(x0, deep); c.closePath(); c.fillStyle = vgrad(c, -h, h * .9 + 20, [a, mix(a, b, .55), b]); c.fill();
-  c.beginPath(); c.moveTo(xp, -h); c.bezierCurveTo(xp + w * .12, -h, x1 - w * .2, -h * .08, x1, 0); c.lineTo(x1, h * .5); c.bezierCurveTo(xp + w * .2, h * .5, xp + w * .02, h * .1, xp - w * .03, -h * .2); c.bezierCurveTo(xp - w * .03, -h * .7, xp, -h, xp, -h); c.fillStyle = fade(mix(b, '#5a3344', .35), .34); c.fill();
+  // الكثيب الكبير أرض المشهد كلها؛ والصغير يذوب أسفله في الرمل فلا تظهر له حافة
+  const flat = w >= 1200; c.beginPath(); c.moveTo(x0, 0); c.bezierCurveTo(x0 + w * .16, -h * .1, xp - w * .1, -h, xp, -h); c.bezierCurveTo(xp + w * .12, -h, x1 - w * .2, -h * .08, x1, 0); if (flat) { c.lineTo(x1, deep); c.lineTo(x0, deep); } else { c.quadraticCurveTo(x1 - w * .22, h * .5 + 12, xp, h * .55 + 14); c.quadraticCurveTo(x0 + w * .2, h * .5 + 12, x0, 0); } c.closePath(); c.fillStyle = flat ? vgrad(c, -h, h * .9 + 20, [a, mix(a, b, .55), b]) : vgrad(c, -h, h * .55 + 14, [a, mix(a, b, .5), fade(b, 0)]); c.fill();
+  c.beginPath(); c.moveTo(xp, -h); c.bezierCurveTo(xp + w * .12, -h, x1 - w * .2, -h * .08, x1, 0); c.quadraticCurveTo(xp + w * .16, h * .42, xp - w * .03, -h * .2); c.bezierCurveTo(xp - w * .03, -h * .7, xp, -h, xp, -h); c.fillStyle = fade(mix(b, '#5a3344', .35), .3); c.fill();
   c.lineWidth = 1.3; c.lineCap = 'round'; for (let i = 0; i < lines; i++) { const y = -h * .55 + i * h * .3; c.strokeStyle = fade(b, .4); c.beginPath(); c.moveTo(xp - w * (.05 + i * .055), y); c.quadraticCurveTo(xp - w * (.11 + i * .06), y + 3, xp - w * (.17 + i * .06), y + h * .13); c.stroke(); }
 };
 

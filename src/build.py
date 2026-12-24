@@ -397,4 +397,25 @@ def build_typo():
     print('built typo-hunters.html',len(html),len(book['zones']),'zones',sum(len(z['secrets']) for z in book['zones']),'secrets')
     # the list for its Cloudflare copy, https://typo.almuhimma.workers.dev (src/typo/wrangler.jsonc); node tools/typo-cloud.js asks the copy to look at once and checks what it shows
     p='typo-hunters'; cloud_list(p+'/site.json',{'':p+'.html'},[p],icons=('-icon.png',))
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_robo() if n=='robo' else build(n)
+# ---- قافلة النور (الغزوات والصحابة): python3 src/build.py noor  ->  light-caravan.html ----
+# النصوص: src/noor/content/*.txt، يقرؤها ويفحصها src/noor/content.py. الصفحة هي page.html ومعها style.css وخطوط src/noor/fonts/ (رخصة SIL OFL)
+# وكل ما في src/noor/js/. الأصوات (حامد وزارية): tools/noor-voices.py. الفحص: node tools/noor-check.js ثم node tools/noor-play.js
+def build_noor():
+    import importlib.util, base64, re
+    S=os.path.join(R,'noor'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
+    spec=importlib.util.spec_from_file_location('noor_content',os.path.join(S,'content.py'))
+    content=importlib.util.module_from_spec(spec); spec.loader.exec_module(content)
+    book=content.load(); assert not content.errors,'\n'.join(content.errors)
+    face=lambda name,w,f:"@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"%(name,w,b64(os.path.join(S,'fonts',f)))
+    fonts='\n'.join([face('Rakkas',400,'rakkas.woff2'),face('Noto Naskh Arabic',500,'naskh-500.woff2'),face('Noto Naskh Arabic',700,'naskh-700.woff2'),face('Scheherazade New',400,'quran.woff2')])
+    icon=''; p='light-caravan'
+    if os.path.exists(os.path.join(O,p+'-icon-192.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="%s-icon-v2.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%(p,b64(os.path.join(S,'fonts','favicon.png')))
+    html=rd('page.html'); parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':json.dumps(book,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')}
+    for k in re.findall(r'/\*([A-Z0-9]+)\*/',html):
+        if '/*%s*/'%k not in parts: parts['/*%s*/'%k]=rd('js/%s.js'%k.lower())
+    for k,v in parts.items(): assert html.count(k)==1,k; assert '</script' not in v.lower(),k
+    html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
+    open(os.path.join(O,p+'.html'),'w',encoding='utf-8').write(html)
+    print('built',p+'.html',len(html.encode())//1024,'KB',len(book['ch']),'chapters',len(book['he']),'companions')
+    if os.path.exists(os.path.join(O,p,'voices','packs.json')): build_robo()
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_robo() if n=='robo' else build(n)

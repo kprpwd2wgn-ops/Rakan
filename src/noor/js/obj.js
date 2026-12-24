@@ -95,6 +95,7 @@ const OBJ = {
     rain: '<path d="M22 54q-18-2-14-18 4-12 18-10 6-18 26-16 18 2 20 18 20-2 20 14t-18 12Z" fill="#dfe9ee"/><g stroke="#3d86a8" stroke-width="5"><path d="M26 66l-6 14M46 66l-6 22M66 66l-6 14M84 66l-6 20"/></g>',
     wind: '<path d="M4 34h56q14 0 14-12T62 10 50 20M4 52h76q14 0 14 13T81 78 68 68M4 70h38q12 0 12 11t-10 9" fill="none" stroke-width="9"/><path d="M4 34h56q14 0 14-12T62 10 50 20M4 52h76q14 0 14 13T81 78 68 68M4 70h38q12 0 12 11t-10 9" fill="none" stroke="#dfe9ee" stroke-width="4.5"/>',
     arrows: '<g stroke-width="4"><path d="M20 88 30 26M50 90V18M80 88 70 26" stroke="#7b5136"/></g><path d="M22 28h16L32 8ZM42 20h16L50 0ZM62 28h16L68 8Z" fill="#cfd8dc"/><path d="M14 56h72l-6 38H20Z" fill="#9c5a34"/><path d="M16 66h68M18 82h64" stroke="#f2b84b" stroke-width="4"/>',
+    kaaba: '<path d="M8 88h84l-8 6H16Z" fill="#d9b98a"/><path d="M16 26 58 16v72L16 84Z" fill="#2a2430"/><path d="M58 16 86 26v56L58 88Z" fill="#17131c"/><path d="M16 38 58 30v9L16 46ZM58 30l28 7v8l-28-6Z" fill="#f2b84b" stroke-width="2"/><path d="M30 84V58l12-2v29Z" fill="#f2b84b"/>',
     crescent: '<path d="M66 8A44 44 0 1 0 92 66 36 36 0 0 1 66 8Z" fill="#f2b84b"/><path d="M78 24l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff3d8" stroke-width="2"/>',
   },
   svg(n, cls = '') { return `<svg class="ob ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="${this.k}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${this.d[n] || this.d.star}</g></svg>`; },

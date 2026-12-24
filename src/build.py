@@ -399,7 +399,7 @@ def build_typo():
     p='typo-hunters'; cloud_list(p+'/site.json',{'':p+'.html'},[p],icons=('-icon.png',))
 # ---- قافلة النور (الغزوات والصحابة): python3 src/build.py noor  ->  light-caravan.html ----
 # النصوص: src/noor/content/*.txt، يقرؤها ويفحصها src/noor/content.py. الصفحة هي page.html ومعها style.css وخطوط src/noor/fonts/ (رخصة SIL OFL)
-# وكل ما في src/noor/js/. الأصوات (حامد وزارية): tools/noor-voices.py. الفحص: node tools/noor-check.js ثم node tools/noor-play.js
+# وكل ما في src/noor/js/. الأصوات (حامد وزارية): tools/noor-voices.py. الفحص: node tools/noor-play.js
 def build_noor():
     import importlib.util, base64, re
     S=os.path.join(R,'noor'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()

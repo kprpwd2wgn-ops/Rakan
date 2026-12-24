@@ -325,8 +325,8 @@ def load():
     return {'ch': chapters, 'gr': groups, 'he': heroes, 'hu': huda}
 
 
-def lines(data):
-    """[(الحزمة، المتكلم، النص)] كل ما يُقال، بترتيب الأهمية: أسطر الرحلات، ثم الصحابة، ثم أسباب الأسئلة."""
+def lines(data, stages=False):
+    """[(الحزمة، المتكلم، النص)] كل ما يُقال، بترتيب الأهمية: أسطر الرحلات، ثم الصحابة، ثم أسباب الأسئلة (ومعها رقم المرحلة إذا طُلب)."""
     out, why = [('core', 'h', x['t']) for b in data['hu'].values() for x in b], []
     for ch in data['ch']:
         for s in ch['st']:
@@ -342,7 +342,7 @@ def lines(data):
                     out.append(('s-' + g['id'], 'h' if x['k'] == 'h' else 'n', x['t']))
                 elif 'r' in x:
                     why.append(('s-' + g['id'], 'n', x['r']))
-    return out + why
+    return [(*x, 1 if x[0].startswith('s-') else 0) for x in out] + [(*x, 2) for x in why] if stages else out + why
 
 
 def fetch_quran(path):

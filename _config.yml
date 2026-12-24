@@ -1,0 +1,14 @@
+# إعداد موقع GitHub Pages: ما لا تحتاجه أي صفحة لا يُنشر (يبقى في المستودع للأدوات)، حتى لا يتجاوز الموقع ١ غيغابايت.
+# مقاطع الأصوات المفردة هنا هي التي تُحزم منها ملفات voices/، والصفحات تقرأ الحزم وحدها. قبل إضافة مجلد: تأكد أن لا صفحة تطلبه.
+exclude:
+  - src/
+  - tools/
+  - brian/
+  - sara/spell/
+  - word-falcon/arw/
+  - word-falcon/ar/
+  - word-falcon-2/ar/
+  - word-falcon-3/ar/
+  - word-falcon-4/ar/
+  - word-falcon-5/ar/
+  - word-falcon-6/ar/

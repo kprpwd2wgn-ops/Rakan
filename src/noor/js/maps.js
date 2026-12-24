@@ -22,12 +22,21 @@ class Field {
   draw(c, W, H, dpr, now) {
     if (this.key !== W + 'x' + H + 'x' + dpr) this.build(W, H, dpr); if (this.t0 === null) this.t0 = now; const t = now - this.t0, k = this.tween(t), [x0, y0, x1, y1] = this.view, s = Math.min(W / (x1 - x0), H / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, [w, h] = this.M.size; this.sc = s;
     c.fillStyle = this.M.edge || '#d9b27c'; c.fillRect(0, 0, W * dpr, H * dpr); c.save(); c.translate(W * dpr / 2, H * dpr / 2); c.scale(s * dpr, s * dpr); c.translate(-cx, -cy); c.drawImage(this.img, 0, 0, w, h);
-    const z = clamp(1.15 / s, .55, 2.3); if (this.M.live) this.M.live(c, now, this.i, z);
+    const z = clamp(1.15 / s, .55, 2.3); LBL = []; if (this.M.live) this.M.live(c, now, this.i, z); const own = LBL; LBL = [];
     for (const a of this.S.arrows || []) arrow(c, a, clamp((t - .5) / 1.2, 0, 1), now, z);
     const ids = Object.keys(this.pos).sort((a, b) => this.pos[a].y - this.pos[b].y); for (const id of ids) unit(c, this.M.units[id], this.pos[id], now, z);
-    for (const L of [...(this.M.labels || []), ...(this.S.labels || [])]) label(c, L[0], L[1], L[2], z, L[3]);
-    if (this.zone) { c.strokeStyle = '#fff'; c.lineWidth = 3 * z; c.setLineDash([9 * z, 7 * z]); c.lineDashOffset = -now * 20; c.beginPath(); c.arc(this.zone[0], this.zone[1], this.zone[2], 0, TAU); c.stroke(); c.setLineDash([]); }
+    for (const L of [...(this.S.labels || []), ...(this.M.labels || [])]) lab(L[0], L[1], L[2], z, L[3]); this.names(c, [...LBL, ...own], W / s, H / s, cx, cy, s);
+    for (const o of this.zone || []) { c.strokeStyle = '#fff'; c.lineWidth = 3 * z; c.setLineDash([9 * z, 7 * z]); c.lineDashOffset = -now * 20; c.beginPath(); c.arc(...o, 0, TAU); c.stroke(); c.setLineDash([]); }
     this.taps = this.taps.filter(p => now - p[4] < .7); for (const p of this.taps) { const u = (now - p[4]) / .7; c.globalAlpha = 1 - u; blob(c, p[0] + p[2] * easeOut(u) / s, p[1] + p[3] * easeOut(u) / s, 3 * z, 3 * z, '#fff6d6'); } c.globalAlpha = 1; c.restore(); this.inv = [s, W, H, cx, cy];
+  }
+  /* الأسماء آخرًا: كل اسم داخل الصورة وتحت العنوان، ولا يركب اسم على اسم */
+  names(c, L, w, h, cx, cy, s) {
+    const x0 = cx - w / 2 + 6 / s, x1 = cx + w / 2 - 6 / s, y0 = cy - h / 2 + (this.free ? 4 : Math.min(66, h * s * .2)) / s, y1 = cy + h / 2 - 5 / s, D = [];
+    for (const [t, X, Y, z, o, a] of L) {
+      const f = Math.max((o.f || 21) * z, 14 / s), hw = wide(c, t) * f / 2, hh = f * .5; if (X + hw < x0 || X - hw > x1 || Y + hh < cy - h / 2 - 10 / s || Y - hh > y1 + 5 / s) continue; const x = clamp(X, x0 + hw, Math.max(x0 + hw, x1 - hw)); let y = clamp(Y, y0 + hh, y1 - hh), up = 0;
+      for (let i = 0; i < 8; i++) { const q = D.find(d => Math.abs(d[0] - x) < d[2] + hw - 2 / s && Math.abs(d[1] - y) < d[3] + hh - 1 / s); if (!q) break; const dn = q[1] + q[3] + hh, u = q[1] - q[3] - hh; up = up || (y < q[1] ? -1 : 1); if (up < 0 && u - hh < y0) up = 1; if (up > 0 && dn + hh > y1) up = -1; y = up < 0 ? u : dn; }
+      D.push([x, y, hw, hh]); c.globalAlpha = a; label(c, t, x, y, 1, { ...o, f }); c.globalAlpha = 1;
+    }
   }
   /* من نقطة على الشاشة إلى نقطة على الخريطة */
   un(px, py) { const [s, W, H, cx, cy] = this.inv; return [(px - W / 2) / s + cx, (py - H / 2) / s + cy]; }
@@ -45,6 +54,7 @@ const lava = (c, x, y, w, h, seed) => { const r = rng(seed * 7); c.fillStyle = '
 const town = (c, x, y, n, seed = 1, s = 26) => { const r = rng(seed * 17); Array.from({ length: n }, () => [x + (r() - .5) * s * 4.6, y + (r() - .5) * s * 2.1]).sort((a, b) => a[1] - b[1]).forEach((p, i) => on(c, 'house', p[0], p[1], { w: s * (1 + r() * .3), h: s * .75, seed: i + seed })); };
 const path = (c, pts, w = 4, col = 'rgba(255,248,226,.75)', dash = [10, 9]) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.setLineDash(dash); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.restore(); };
 const FONT = "'Rakkas',serif";
+let LBL = []; const lab = (t, x, y, z = 1, o = {}, a = 1) => LBL.push([t, x, y, z, o, a]), WID = {}, wide = (c, t) => { if (WID[t]) return WID[t]; c.save(); c.font = `100px ${FONT}`; const w = c.measureText(t).width / 100; c.restore(); if (document.fonts.status === 'loaded') WID[t] = w; return w; };
 const label = (c, s, x, y, z = 1, o = {}) => { const f = (o.f || 21) * z; c.save(); c.font = `${f}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = f * .3; c.strokeStyle = o.dark ? 'rgba(20,20,40,.75)' : 'rgba(255,246,222,.94)'; c.fillStyle = o.col || (o.dark ? '#fff3d8' : '#4a2c26'); c.direction = 'rtl'; c.strokeText(s, x, y); c.fillText(s, x, y); c.restore(); };
 const arrow = (c, [x1, y1, x2, y2, side = 'm', bend = 0], k, now, z) => {
   if (k <= 0) return; const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend, q = u => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2], e = easeOut(k), n = 24, col = SIDE[side][0];
@@ -59,7 +69,7 @@ const unit = (c, u, p, now, z) => {
   else if (u.kind === 'camp') { for (let i = 0; i < (u.show || 5); i++) { c.save(); c.translate(((i % 3) - 1) * 32 + (i > 2 ? 16 : 0), Math.floor(i / 3) * 17); P.cone(c, { w: 28, trim: S[0], col: u.side === 'm' ? '#f7ecd6' : '#d9c6b0' }); c.restore(); } }
   else { const T = troop(u); c.fillStyle = 'rgba(80,40,30,.13)'; rbox(c, -T.w / 2 - 3, -T.h / 2 - 2 + b, T.w + 6, T.h + 6, 7); c.fill(); c.drawImage(T.i, -T.w / 2, -T.h / 2 + b, T.w, T.h); }
   const top = u.kind ? -14 : -troop(u).h / 2; if (u.flag !== 0) { c.save(); c.translate(0, top + 5); P.flag(c, { h: 44 * z, w: 27 * z, col: S[0], edge: u.side === 'q' ? '#2a2430' : '#fff', k: p.x }, now); c.restore(); }
-  const y = u.kind ? (u.kind === 'cav' ? 22 : 28) * (u.s || 1) + 12 * z : troop(u).h / 2 + 15 * z; if (p.a > .5 && (u.t || p.o.t)) label(c, p.o.t || u.t, 0, y, z, { f: 17, col: S[2] }); c.restore();
+  const y = u.kind ? (u.kind === 'cav' ? 22 : 28) * (u.s || 1) + 12 * z : troop(u).h / 2 + 15 * z; if (p.a > .5 && (u.t || p.o.t)) lab(p.o.t || u.t, p.x, p.y + y, z, { f: 17, col: S[2] }, p.a); c.restore();
 };
 /* ---------- خريطة غرب الجزيرة والشام: الشمال فوق ---------- */
 const LAND = { makkah: [39.83, 21.42, 'مكة', 'kaaba'], madinah: [39.61, 24.47, 'المدينة', 'palm'], badr: [38.79, 23.78, 'بدر', 'well'], thawr: [40.02, 21.12, 'غار ثور', 'cave'], coast: [39.0, 22.35, '', ''], coast2: [39.0, 23.1, '', ''], quba: [39.66, 24.24, 'قباء', ''], uhud: [39.72, 24.75, 'أُحُد', 'mount'], khaybar: [39.35, 25.75, 'خيبر', 'gate'], hudaybiyah: [39.42, 21.5, 'الحديبية', 'tree'], hunayn: [40.42, 21.62, 'حُنين', ''], taif: [40.62, 21.12, 'الطائف', 'wall'], tabuk: [36.57, 28.38, 'تبوك', 'tent'], mutah: [35.7, 31.1, 'مؤتة', 'banner'], sham: [36.3, 33.2, 'الشام', ''], hijr: [37.95, 26.8, 'الحِجْر', 'cave'], najd: [42.3, 25.0, 'نجد', ''], habasha: [38.4, 15.6, 'الحبشة', ''], jeddah: [39.2, 21.5, '', ''], hamra: [39.45, 24.27, 'حمراء الأسد', 'fire'], riqa: [40.6, 25.0, 'ذات الرقاع', 'rock'], marr: [39.72, 21.68, 'مَرّ الظهران', 'fire'], yemen: [43.5, 15.8, 'اليمن', ''] };
@@ -73,7 +83,7 @@ F.land = {
   },
   live(c, now, i, z) { const R = this.route; if (!R) return; const pts = R.map(k => geo(...LAND[k])), cum = [0]; for (let j = 1; j < pts.length; j++) cum[j] = cum[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); const L = cum[cum.length - 1], t = now - this.t, k = L ? clamp((t - .7) / clamp(L / 130, 1.6, 4.5), 0, 1) : 1, D = L * ease(k), at = d => { let j = 1; while (j < cum.length - 1 && cum[j] < d) j++; const u = cum[j] - cum[j - 1] ? (d - cum[j - 1]) / (cum[j] - cum[j - 1]) : 0; return [lerp(pts[j - 1][0], pts[j][0], u), lerp(pts[j - 1][1], pts[j][1], u), pts[j][0] - pts[j - 1][0]]; };
     if (L) { for (const [w, col, da] of [[11, 'rgba(255,248,226,.9)', []], [6, '#b3262e', [12 * z, 9 * z]]]) { c.save(); c.strokeStyle = col; c.lineWidth = w * z; c.lineCap = 'round'; c.lineJoin = 'round'; c.setLineDash(da); c.beginPath(); c.moveTo(...pts[0]); for (let j = 1; j < pts.length && cum[j - 1] < D; j++) cum[j] <= D ? c.lineTo(...pts[j]) : c.lineTo(...at(D).slice(0, 2)); c.stroke(); c.restore(); } }
-    [...new Set([...R, ...(this.also || [])])].forEach(k2 => { const [lo, la, n, o] = LAND[k2]; if (!n) return; const [x, y] = geo(lo, la); c.save(); c.translate(x, y); blob(c, 0, 0, 11 * z, 8 * z, '#fff6de'); blob(c, 0, 0, 6.5 * z, 4.6 * z, '#b3262e'); if (o && P[o]) { c.save(); c.translate(0, -5 * z); c.scale(z, z); o === 'kaaba' ? P.kaaba(c, { w: 36 }) : o === 'palm' ? (P.palm(c, { h: 44, seed: 2 }), c.translate(20, 2), P.palm(c, { h: 34, seed: 4, lean: -.1 })) : o === 'mount' ? P.mount(c, { w: 66, h: 26, seed: 112, peaks: 4, col: '#a4513d', lit: '#f0b27e', shade: '#5b2c33' }) : o === 'well' ? P.well(c, { s: 13 }) : 0; c.restore(); } else if (o) OBJ.put(c, o, 0, -27 * z, 44 * z); c.restore(); label(c, n, x, y + 20 * z, z, { f: 21 }); });
+    [...new Set([...R, ...(this.also || [])])].forEach(k2 => { const [lo, la, n, o] = LAND[k2]; if (!n) return; const [x, y] = geo(lo, la); c.save(); c.translate(x, y); blob(c, 0, 0, 11 * z, 8 * z, '#fff6de'); blob(c, 0, 0, 6.5 * z, 4.6 * z, '#b3262e'); if (o && P[o]) { c.save(); c.translate(0, -5 * z); c.scale(z, z); o === 'kaaba' ? P.kaaba(c, { w: 36 }) : o === 'palm' ? (P.palm(c, { h: 44, seed: 2 }), c.translate(20, 2), P.palm(c, { h: 34, seed: 4, lean: -.1 })) : o === 'mount' ? P.mount(c, { w: 66, h: 26, seed: 112, peaks: 4, col: '#a4513d', lit: '#f0b27e', shade: '#5b2c33' }) : o === 'well' ? P.well(c, { s: 13 }) : 0; c.restore(); } else if (o) OBJ.put(c, o, 0, -27 * z, 44 * z); c.restore(); if (k2 !== this.hide) lab(n, x, y + 20 * z, z, { f: 21 }); });
     if (L && !this.plain) { const p = at(D); c.save(); c.translate(p[0], p[1] - 4 * z); c.scale(p[2] > 0 ? -z : z, z); P.camel(c, { s: .42, load: 2, gait: k < 1 ? 1 : 0 }, now); c.restore(); } },
 };
 class Land extends Field {
@@ -87,7 +97,7 @@ F.badr = {
   paint(c) { c.fillStyle = '#3f93ab'; c.beginPath(); c.moveTo(0, 60); c.bezierCurveTo(120, 200, 60, 420, 110, 560); c.bezierCurveTo(140, 680, 90, 760, 130, 800); c.lineTo(0, 800); c.fill(); c.strokeStyle = 'rgba(255,248,226,.7)'; c.lineWidth = 5; c.stroke(); hill(c, 520, 130, 420, 100, 101, { peaks: 4 }); hill(c, 850, 250, 260, 110, 103); hill(c, 860, 700, 300, 110, 105); on(c, 'dune', 420, 330, { w: 330, h: 40, deep: 26, a: '#f7e0ae', b: '#d9ab6c' }); on(c, 'dune', 500, 640, { w: 420, h: 52, deep: 26, a: '#f7e0ae', b: '#d9ab6c' }); path(c, [[780, 0], [700, 140], [610, 260]]); path(c, [[640, 800], [600, 680], [560, 600]]); path(c, [[170, 800], [180, 560], [200, 300], [250, 0]]); for (const [x, y] of [[430, 430], [520, 410], [600, 436], [500, 470]]) on(c, 'well', x, y, { s: 15 }); grove(c, 700, 420, 90, 40, 6, 3, 40); },
   labels: [['إلى المدينة ↗', 712, 70, { f: 17 }], ['إلى مكة ↓', 706, 742, { f: 17 }], ['ساحل البحر', 118, 330, { f: 17, dark: 1 }], ['آبار بدر', 520, 496, { f: 18 }]],
   states: [
-    { u: { k: [230, 260, { flip: 0 }], m: [700, 150] }, arrows: [[640, 200, 540, 340, 'm', .1]] },
+    { u: { k: [230, 260, { flip: 0 }], m: [650, 250] }, arrows: [[585, 285, 535, 365, 'm', .1]] },
     { u: { k: [190, 640], m: [540, 330], q: [560, 660] }, arrows: [[226, 330, 196, 560, 'x', .1], [600, 780, 566, 712, 'q', 0]] },
     { u: { m: [520, 386], q: [540, 650] } },
     { u: { m: [500, 356], q: [510, 560] }, arrows: [[440, 520, 440, 440, 'q', 0], [570, 390, 570, 486, 'm', 0]] },
@@ -99,7 +109,7 @@ F.uhud = {
   size: [1000, 800], view: [150, 60, 850, 720], edge: '#dcb67c',
   units: { m: { side: 'm', n: 650, each: 5, cols: 19, t: 'المسلمون ٧٠٠' }, a: { side: 'm', n: 50, each: 1, cols: 10, gap: 6, t: 'الرماة ٥٠', k: 'a' }, q: { side: 'q', n: 2800, each: 10, cols: 28, t: 'قريش ٣٠٠٠', k: 'q' }, h: { side: 'q', kind: 'cav', show: 6, s: 1.15, t: 'خيل قريش ٢٠٠' }, a1: { side: 'm', n: 10, cols: 5, gap: 6, t: 'بقي نحو ١٠', k: 'a1' } },
   paint(c) { hill(c, 500, 214, 900, 190, 112, { peaks: 6, flat: .2, col: '#a4513d', lit: '#f0b27e', shade: '#5b2c33' }); c.strokeStyle = '#8fb7c0'; c.lineWidth = 15; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 520); c.bezierCurveTo(240, 480, 330, 560, 560, 530); c.bezierCurveTo(760, 500, 860, 560, 1000, 530); c.stroke(); c.strokeStyle = '#c6dfe2'; c.lineWidth = 5; c.stroke(); hill(c, 600, 486, 150, 62, 8, { peaks: 2, col: '#b0694c', lit: '#ffd9a8', shade: '#6a3a3c' }); grove(c, 280, 700, 240, 70, 14, 5, 38); grove(c, 800, 690, 200, 70, 10, 7, 38); town(c, 520, 730, 9, 3, 24); },
-  labels: [['جبل أُحُد', 470, 96, { f: 27, col: '#5e2a22' }], ['جبل الرماة', 690, 470, { f: 18 }], ['المدينة ↓', 520, 770, { f: 19 }]],
+  labels: [['جبل أُحُد', 470, 96, { f: 27, col: '#5e2a22' }], ['جبل الرماة', 600, 506, { f: 17 }], ['المدينة ↓', 520, 770, { f: 19 }]],
   states: [
     { u: { q: [300, 440], m: [470, 300] } },
     { u: { q: [300, 440], m: [460, 306], a: [600, 416], h: [210, 330] } },
@@ -116,7 +126,7 @@ F.khandaq = {
   units: { m: { side: 'm', n: 3000, each: 10, cols: 30, t: 'المسلمون ٣٠٠٠' }, q: { side: 'q', n: 4000, each: 10, cols: 27, t: 'قريش وحلفاؤها', k: 'q' }, g: { side: 'x', n: 6000, each: 10, cols: 33, t: 'غطفان ومن معها', k: 'g' }, h: { side: 'q', kind: 'cav', flag: 0 } },
   paint(c) { hill(c, 560, 96, 760, 86, 112, { peaks: 6, flat: .2, col: '#a4513d', lit: '#f0b27e', shade: '#5b2c33' }); lava(c, 120, 520, 210, 470, 3); lava(c, 890, 500, 200, 500, 5); hill(c, 430, 500, 170, 74, 17, { peaks: 2 }); grove(c, 500, 760, 560, 110, 34, 9, 40); town(c, 520, 610, 13, 5, 25); on(c, 'mosque', 520, 570, { w: 86 }); },
   live(c, now, i, z) { if (i < 1) return; const k = i === 1 ? .55 : 1, A = [[205, 420], [290, 352], [400, 330], [520, 322], [640, 330], [740, 352], [812, 396]], n = Math.round((A.length - 1) * k * 10); const pt = u => { const j = Math.min(A.length - 2, Math.floor(u)), f = u - j; return [lerp(A[j][0], A[j + 1][0], f), lerp(A[j][1], A[j + 1][1], f)]; }; for (const [w, col] of [[30, '#c98f62'], [22, '#4a2c30'], [12, '#2c1a26']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); for (let q = 0; q <= n; q++) { const p = pt(q / 10); q ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); } if (i === 1) { const p = pt(n / 10); OBJ.put(c, 'spade', p[0] + 6, p[1] - 22 + Math.sin(now * 6) * 5, 52 * z); } },
-  labels: [['جبل أُحُد', 570, 40, { f: 20 }], ['حَرّة واقم', 892, 500, { f: 18, dark: 1 }], ['حَرّة الوَبَرة', 116, 520, { f: 18, dark: 1 }], ['جبل سَلْع', 420, 518, { f: 17 }], ['نخيل المدينة', 500, 800, { f: 19 }]],
+  labels: [['جبل أُحُد', 570, 120, { f: 20 }], ['حَرّة واقم', 892, 500, { f: 18, dark: 1 }], ['حَرّة الوَبَرة', 116, 520, { f: 18, dark: 1 }], ['جبل سَلْع', 420, 518, { f: 17 }], ['نخيل المدينة', 500, 800, { f: 19 }]],
   states: [
     { u: { m: [540, 440] } },
     { u: { m: [540, 440] }, labels: [['حفر الخندق', 420, 292, { f: 20, col: '#5e2a22' }]] },

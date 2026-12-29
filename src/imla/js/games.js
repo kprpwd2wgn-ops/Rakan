@@ -5,7 +5,7 @@ const GSEL = { d: '' };
 const poolFor = ds => WORDS.filter(o => o.L !== 'yy' && ds.includes(o.t));
 /* كيس الكلمات: ما أخطأ فيه أولًا، والحروف موزّعة، ولا تتكرر كلمة حتى ينتهي الكيس */
 const bagOf = ds => { let L = []; return ok => { for (let g = 0; g < 2; g++) { if (!L.length) { const A = poolFor(ds), by = {}; A.forEach(o => { (by[o.t + o.c] = by[o.t + o.c] || []).push(o); }); Object.values(by).forEach(x => x.sort((a, b) => (ST.q[b.id] ? 1 : 0) - (ST.q[a.id] ? 1 : 0) || Math.random() - .5)); const Q1 = Object.values(by); while (Q1.some(x => x.length)) mixUp(Q1).forEach(x => { if (x.length) L.push(x.shift()); }); } const i = ok ? L.findIndex(ok) : 0; if (i >= 0) return L.splice(i, 1)[0]; L = []; } return poolFor(ds)[0]; }; };
-const magsOf = (o, a) => `<div class="mags g">${optsFor(o).map(c => MAG(c, o.t, a)).join('')}</div>`;
+const magsOf = (o, a) => { const L = optsFor(o); return `<div class="mags g m${L.length}">${L.map(c => MAG(c, o.t, a)).join('')}</div>`; };
 /* بعد الخطأ: الحرف الصحيح ودليله، بلا كلام */
 const lesson1 = o => `<div class="ls1"><div class="pw">${WD(o, { cls: 'in1' })}</div>${PROOF(o)}</div>`;
 
@@ -87,7 +87,7 @@ SCR.play = root => { root.innerHTML = top1('ساحة اللعب') + `<p class="c
 SCR.game = (root, id) => {
   const g = GAMES[id], ds = [...doorsSel()], bag = bagOf(ds), T = []; let on = true; root.innerHTML = top1(g.n, { x: `<span class="gsc" aria-live="off"></span><span class="ghr"></span>` }) + `<div class="stage gst g-${id}"></div>`; const st = $('.stage', root), miss = [];
   const G = {
-    doors: ds, next: bag, ok: () => on && root.isConnected, hit(o, ok) { note(o.id, ok, null); if (!ok && !miss.includes(o)) miss.push(o); }, score(n, u) { $('.gsc', root).innerHTML = n === '' ? '' : `<b>${typeof n === 'number' ? AR(n) : n}</b>${u ? `<small>${u}</small>` : ''}`; }, hearts(n) { $('.ghr', root).innerHTML = '<i class="on"></i>'.repeat(Math.max(0, n)) + '<i></i>'.repeat(Math.max(0, 3 - n)); },
+    doors: ds, next: bag, ok: () => on && root.isConnected, hit(o, ok) { note(o.id, ok, null); if (!ok && !miss.includes(o)) miss.push(o); }, score(n, u) { $('.gsc', root).innerHTML = n === '' ? '' : `${u ? '' : '<i class="gs1"></i>'}<b>${typeof n === 'number' ? AR(n) : n}</b>${u ? `<small>${u}</small>` : ''}`; }, hearts(n) { $('.ghr', root).innerHTML = '<i class="on"></i>'.repeat(Math.max(0, n)) + '<i></i>'.repeat(Math.max(0, 3 - n)); },
     every(ms, f) { const t = setInterval(() => { if (document.hidden) return; f(); }, ms / FAST); T.push(t); },
     end(n, o) { if (!on) return; on = false; T.forEach(clearInterval); const b = ST.g[id] || { hi: 0, n: 0 }, best = !g.two && (g.lo ? !b.hi || n < b.hi : n > b.hi); b.n++; if (best) b.hi = n; ST.g[id] = b; SV.save(); root.classList.remove('full'); st.className = 'stage'; $('.ghr', root).innerHTML = ''; st.innerHTML = `<section class="finb"><div class="fr">${ST.bot && Object.keys(ST.bot).length ? BOT(ST.bot, 'hop') : ROBO('jump', { arm: 'up', mood: 'ok' })}</div>${o.st != null ? `<div class="bigst">${starRow(o.st)}</div>` : ''}<p class="cen big1">${o.t}</p>${best && n ? '<span class="tag gold">أفضل نتيجة لك</span>' : ''}${miss.length ? `<div class="plt mis"><small>الكلمات التي تحتاج إلى نظر</small><div class="ex">${miss.slice(0, 8).map(missChip).join('')}</div></div>` : ''}<div class="bts"><button class="bt" data-a="again1">${ico('again')}<span>العب مرة أخرى</span></button><button class="bt w" data-a="go:play">ألعاب أخرى</button></div></section>`; if (o.duo || o.st == null || o.st) { SFX.big(); FX.rain(100); } },
   };

@@ -42,7 +42,7 @@ class Stage {
   dress(k) { this.ch.innerHTML = CHAM({ t: this.t, skin: k, cls: 'live' }); this.c = this.ch.firstElementChild; }
   size() {
     const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; this.w = w; this.h = h; this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const wide = w > h * 1.9, k = this.o.solo ? Math.min(h / 214, w / 280) : wide ? Math.min(h * .82 / 214, w * .3 / 260) : Math.min(h * .43 / 214, w * .46 / 260), x = this.o.solo ? w / 2 - 134 * k : w - 262 * k - Math.min(14, w * .02), y = this.o.solo ? h - 206 * k : wide ? h * .5 - 176 * k + h * .3 : 2;
+    const wide = !this.o.solo && w > h * 1.75, k = this.o.solo ? Math.min(h / 214, w / 280) : wide ? Math.min(h * .82 / 214, w * .3 / 260) : Math.min(h * .43 / 214, w * .46 / 260), x = this.o.solo ? w / 2 - 134 * k : w - 262 * k - Math.min(14, w * .02), y = this.o.solo ? h - 206 * k : wide ? h * .5 - 176 * k + h * .3 : 2;
     this.k = k; this.cx = x; this.cy = y; this.ch.setAttribute('transform', `translate(${x} ${y}) scale(${k})`); const by = y + 179 * k, x0 = this.o.solo ? -20 : x - 34 * k;
     this.back.innerHTML = `<path class="wood" d="M${w + 20} ${by + 13 * k}Q${(x0 + w) / 2} ${by - 5 * k} ${x0} ${by + 3 * k}q${-12 * k} ${5 * k} ${-4 * k} ${11 * k}Q${(x0 + w) / 2} ${by + 14 * k} ${w + 20} ${by + 38 * k}Z"/>` + [[.18, -1, 1], [.02, 1, .8]].map(([f, d, s]) => { const lx = x0 + (w - x0) * f, ly = by + (d > 0 ? 9 : 3) * k; return `<path class="lf" transform="translate(${lx} ${ly}) rotate(${d > 0 ? 122 : -142}) scale(${s * k * 1.3})" d="M0 0Q16-20 44-8 34 18 0 0Z"/>`; }).join('');
     const wx = wide ? { cx: (w - 262 * k) / 2 + 8, max: w - 262 * k - 34 } : { cx: w / 2, max: w - 30 }; this.word.fit({ ...wx, y: wide ? h * .72 : h * .8, fs: this.o.fs ? Math.min(this.o.fs, h * .5) : Math.min(h * (wide ? .5 : .37), 170) });
@@ -62,9 +62,10 @@ class Stage {
   }
   /* يضع حرفًا جديدًا: يخرج على طرف اللسان */
   async place(L, id) {
-    const a = this.word.ahead(L, id), N = this.word.node(a.p), c = a.p.h0 + a.p.a / 2; N.g.classList.add('new', 'gone'); this.fly.append(N.g); const mv = this.word.to(L.filter(l => l.id !== id).length ? this.gap(L, id) : L, { ms: 300 });
-    await this.lick(a, () => { N.g.remove(); this.word.draw(L); const n = this.word.N.get(id); if (n) n.g.classList.add('new'); SFX.pop(); this.ring(a); }, (q, out, t) => { if (out) N.g.setAttribute('transform', `translate(${q.x} ${q.y}) scale(${(a.k * (.3 + .7 * t)).toFixed(4)}) translate(${-c} 230)`); }); await mv;
+    const a = this.word.ahead(L, id), N = this.word.node(a.p), c = a.p.h0 + a.p.a / 2; N.g.classList.add('new', 'gone'); this.fly.append(N.g); N.g.setAttribute('transform', 'scale(0)'); await this.word.to(L, { ms: 200, skip: id });
+    await this.lick(a, () => { N.g.remove(); this.word.drop(id); SFX.pop(); this.ring(a); }, (q, out, t) => { if (out) N.g.setAttribute('transform', `translate(${q.x} ${q.y}) scale(${(a.k * (.3 + .7 * t)).toFixed(4)}) translate(${-c} 230)`); });
   }
-  gap(L, id) { return L.filter(l => l.id !== id); }
+  /* لون الكلمة وما يدخل فيها: لون الزمن الذي نذهب إليه. fin: الكلمة كاملة بلون زمنها */
+  hue(t, fin) { this.word.g.dataset.t = this.fly.dataset.t = t; this.word.g.classList.toggle('fin', !!fin); }
   ring(p) { const r = sv('circle', { class: 'ring', cx: p.x, cy: p.y, r: 10 }); this.fly.append(r); tween(420, t => { r.setAttribute('r', 10 + 46 * t); r.style.opacity = 1 - t; }).then(() => r.remove()); }
 }

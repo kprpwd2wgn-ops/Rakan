@@ -52,8 +52,10 @@ class Word {
     for (const [id, N] of [...this.N]) if (!keep.has(id)) { this.N.delete(id); const x = N.x; moves.push(t => { Word.put(N.g, x + N.p.a / 2 * t, 0, 1 - t); N.g.style.opacity = 1 - t; if (t === 1) N.g.remove(); }); }
     P.forEach(p => {
       let N = this.N.get(p.l.id);
+      if (!N && p.l.id === o.skip) return;
       if (!N) { N = this.node(p); this.N.set(p.l.id, N); this.g.append(N.g); N.g.classList.add('new'); const x = p.x, c = p.h0 + p.a / 2; moves.push(t => { const s = Math.max(.01, EASE.back(t)); Word.put(N.g, x + c * (1 - s), -260 * (1 - s), s); }); return; }
-      const x0 = N.x, x1 = p.x; N.x = x1; N.p = p; if (N.d !== p.d) { N.d = p.d; N.body.setAttribute('d', p.d); } N.hit.setAttribute('x', p.h0); N.hit.setAttribute('width', p.a);
+      const x0 = N.x, x1 = p.x, flip = N.p.l.c !== p.l.c && N.d !== p.d; N.x = x1; N.p = p;
+      if (N.d !== p.d) { N.d = p.d; if (!flip) N.body.setAttribute('d', p.d); else moves.push(t => { const s = Math.abs(1 - 2 * t); if (t >= .5) N.body.setAttribute('d', p.d); N.body.setAttribute('transform', t === 1 ? '' : `translate(0 ${-230 * (1 - s)}) scale(1 ${Math.max(.02, s).toFixed(3)})`); }); } N.hit.setAttribute('x', p.h0); N.hit.setAttribute('width', p.a);
       moves.push(t => Word.put(N.g, x0 + (x1 - x0) * t));
       const want = new Map(p.mk.map(m => [m[0], m]));
       for (const [k, m] of [...N.M]) if (!want.has(k)) { N.M.delete(k); moves.push(t => { Word.put(m.g, m.x, m.y - 160 * t, 1 + t * .5); m.g.style.opacity = 1 - t; if (t === 1) m.g.remove(); }); }
@@ -64,6 +66,10 @@ class Word {
     });
     await tween(ms, t => { moves.forEach(f => f(t)); this.setPos({ x: g0.x + (g1.x - g0.x) * t, y: g0.y + (g1.y - g0.y) * t, k: g0.k + (g1.k - g0.k) * t }); });
   }
+  /* الحرف الجديد في مكانه فورًا (بعد to مع skip) */
+  drop(id) { const p = this.P.find(q => q.l.id === id); if (!p || this.N.has(id)) return; const N = this.node(p); N.g.classList.add('new'); Word.put(N.g, p.x); this.g.append(N.g); this.N.set(id, N); }
+  /* أقرب حرف إلى نقطة على المسرح */
+  near(x) { let b = null, d = 1e9; this.N.forEach((N, id) => { const c = this.pos.x + (N.x + N.p.h0 + N.p.a / 2) * this.pos.k, q = Math.abs(c - x); if (q < d) { d = q; b = id; } }); return d < 70 ? b : null; }
   /* وسط حرف أو حركته بمقياس المسرح */
   spot(id, mark) { const N = this.N.get(id), p = this.pos; if (!N) return { x: p.x, y: p.y }; const m = mark && [...N.M.values()].pop(); return m ? { x: p.x + (N.x + m.x) * p.k, y: p.y + m.y * p.k } : { x: p.x + (N.x + N.p.h0 + N.p.a / 2) * p.k, y: p.y - 230 * p.k }; }
   /* مكان الحرف الجديد قبل أن يدخل */

@@ -436,4 +436,26 @@ def build_dino():
     open(os.path.join(O,'dino.html'),'w',encoding='utf-8').write(html)
     print('built dino.html',len(html.encode())//1024,'KB')
     if 'dino' in ROBO.values(): build_robo()
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_robo() if n=='robo' else build(n)
+# ---- فعلول يحوّل الأفعال: python3 src/build.py verbs  ->  verbs.html ----
+# الصفحة هي src/verbs/page.html ومعها style.css وخطوط src/verbs/fonts/ (رخصة SIL OFL)، والأفعال من src/verbs/content.py، وقطع الحروف من glyphs.json (تصنعها tools/verbs-glyphs.py)، وكل ما في src/verbs/js/
+# الأصوات (حامد): python3 tools/verbs-voices.py. الفحص: node tools/verbs-check.js ثم node tools/verbs-play.js
+def build_verbs():
+    import importlib.util, base64, re
+    S=os.path.join(R,'verbs'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
+    spec=importlib.util.spec_from_file_location('verbs_content',os.path.join(S,'content.py'))
+    content=importlib.util.module_from_spec(spec); spec.loader.exec_module(content)
+    bank=content.load(); assert not content.errors,'\n'.join(content.errors)
+    AR='U+0600-06FF,U+200C-200F,U+2190-2193'; LA='U+0020-005F,U+00A0-00FF,U+2010-2026'
+    face=lambda name,w,f,u:"@font-face{font-family:'%s';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}"%(name,w,b64(os.path.join(S,'fonts',f)),u)
+    fonts='\n'.join(face(n,w,'%s-%d%s.woff2'%(k,w,x),u) for n,k,W in (('Baloo Bhaijaan 2','baloo',(500,700)),('Verbs Naskh','naskh',(700,))) for w in W for x,u in (('',AR),('-p',LA)))
+    icon=''; p='verbs'
+    if os.path.exists(os.path.join(O,p+'-icon-192.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="%s-icon-v2.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%(p,b64(os.path.join(S,'fonts','favicon.png')))
+    html=rd('page.html'); parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':json.dumps(bank,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'/*GLYPHS*/':rd('glyphs.json')}
+    for k in re.findall(r'/\*([A-Z0-9]+)\*/',html):
+        if '/*%s*/'%k not in parts: parts['/*%s*/'%k]=rd('js/%s.js'%k.lower())
+    for k,v in parts.items(): assert html.count(k)==1,k; assert '</script' not in v.lower(),k
+    html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
+    open(os.path.join(O,p+'.html'),'w',encoding='utf-8').write(html)
+    print('built',p+'.html',len(html.encode())//1024,'KB',len(bank),'verbs')
+    if p in ROBO.values(): build_robo()
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','verbs','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_verbs() if n=='verbs' else build_robo() if n=='robo' else build(n)

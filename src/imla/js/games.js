@@ -81,7 +81,7 @@ const GAMES = {
 
 /* ---------- الشاشات ---------- */
 const doorsSel = () => { if (!GSEL.d) { const D = DOORS.filter(d => d.st.some(doneL)); GSEL.d = D.length === 1 ? D[0].id : D.length ? 'ABCD' : 'A'; } return GSEL.d; };
-const doorPick = act => `<div class="dpk" role="group" aria-label="بأيّ كلمات؟">${[...DOORS.map(d => [d.id, d.L.join(' '), d.n]), ['ABCD', 'الكل', 'كل الأبواب']].map(([k, t, n]) => `<button class="dp ${doorsSel() === k ? 'on' : ''}" style="--dc:${k.length > 1 ? '#22313A' : `var(--d${k})`}" data-a="${act}:${k}" aria-label="${n}" aria-pressed="${doorsSel() === k}">${t}</button>`).join('')}</div>`;
+const doorPick = (act, cur = doorsSel()) => `<div class="dpk" role="group" aria-label="بأيّ كلمات؟">${[...DOORS.map(d => [d.id, d.L.join(' '), d.n]), ['ABCD', 'الكل', 'كل الأبواب']].map(([k, t, n]) => `<button class="dp ${cur === k ? 'on' : ''}" style="--dc:${k.length > 1 ? '#22313A' : `var(--d${k})`}" data-a="${act}:${k}" aria-label="${n}" aria-pressed="${cur === k}">${t}</button>`).join('')}</div>`;
 ACT.dps = (a, b) => { GSEL.d = a; const w = b.closest('.dpk'); $$('.dp', w).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); };
 SCR.play = root => { root.innerHTML = top1('ساحة اللعب') + `<p class="cen mut">بأيّ كلمات تلعب؟</p>${doorPick('dps')}<div class="gms">${Object.entries(GAMES).map(([k, g]) => { const b = ST.g[k]; return `<button class="gm plt" data-a="go:game:${k}"><i class="scw a"></i><i class="scw b"></i><span class="gart">${g.art}</span><b>${g.n}</b><small>${g.d}</small>${b && !g.two ? `<em>${g.lo ? `أفضل نتيجة: ${cnt(b.hi, 'محاولة', 'محاولتان', 'محاولات', 'محاولة')}` : `أفضل نتيجة: ${AR(b.hi)}`}</em>` : ''}</button>`; }).join('')}</div>`; };
 SCR.game = (root, id) => {

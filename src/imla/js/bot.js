@@ -65,8 +65,8 @@ const BOTPART = (s, v, c = '#1C6FD6') => `<svg class="bpart" viewBox="${VBOX[s]}
 const BOT = (b = ST.bot, cls = '') => { const c = BOTC[b.col || 0], g = (s, x) => BP[s][hasPart(s, b[s]) ? b[s] || 0 : 0](x || c); return `<svg class="bot ${cls}" viewBox="0 -10 260 334" aria-hidden="true"><ellipse cx="130" cy="318" rx="78" ry="7" fill="#22313A" opacity=".18"/><g class="b-feet">${g('feet')}</g><g class="b-up"><g class="b-arms">${g('arms')}</g>${g('body')}<rect x="116" y="152" width="28" height="20" rx="4" fill="#51626C"/><g class="b-head">${b.helm && hasPart('helm', 1) ? '' : g('ant')}${g('head')}${g('eyes')}<path d="M116 137q14 11 28 0" fill="none" stroke="#22313A" stroke-width="5" stroke-linecap="round"/>${b.helm && hasPart('helm', 1) ? `<g transform="translate(0 -31)">${b.ant ? g('ant') : ''}</g>${g('helm')}` : ''}</g></g></svg>`; };
 
 /* ---------- شاشة روبوتي ---------- */
-SCR.bot = root => {
-  let sl = 'head'; const got = LESSONS.filter(doneL).length;
+SCR.bot = (root, at) => {
+  let sl = at || 'head'; const got = LESSONS.filter(doneL).length;
   root.innerHTML = top1('روبوتي') + `<div class="botw"><button class="bots" data-a="bj" aria-label="المس روبوتك">${BOT()}</button><div class="botp"><p class="cen mut">${got ? `معك ${cnt(got, 'قطعة', 'قطعتان', 'قطع')} من ${AR(LESSONS.length)}. كل محطة تكملها تعطيك قطعة.` : 'كل محطة تكملها تعطيك قطعة لروبوتك.'}</p><div class="tabs" role="tablist"></div><div class="prts"></div></div></div>`;
   const draw = () => {
     $('.bots', root).innerHTML = BOT(); $('.tabs', root).innerHTML = [...SLOT, ['helm', 'الخوذة'], ['col', 'اللون']].map(([k, n]) => `<button class="tab ${k === sl ? 'on' : ''}" role="tab" aria-selected="${k === sl}" data-a="bs:${k}">${n}</button>`).join('');

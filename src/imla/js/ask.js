@@ -5,8 +5,8 @@ const spotsOf = s => {
   const L = [...s], n = L.length, R = []; if (n < 2) return R; if ('اأإآ'.includes(L[0])) R.push(['B', 0]); for (let i = 1; i < n - 1; i++) if (HAMZA.includes(L[i])) R.push(['D', i]);
   if ('اىي'.includes(L[n - 1])) R.push(['A', n - 1]); if ('تةه'.includes(L[n - 1])) R.push(['C', n - 1]); if (HAMZA.includes(L[n - 1])) R.push(['Z', n - 1]); return R;
 };
-/* كل كلمة في القوائم تشبه المكتوبة في حرفها المقصود فقط */
-const findW = s => { const f = fold(s), A = WORDS.filter(o => fold(o.w) === f && o.L !== 'yy' && Math.abs([...o.s].length - [...s].length) <= 1), Y = A.length ? [] : WORDS.filter(o => o.L === 'yy' && o.s === s); return [...A, ...Y].filter((o, i, B) => B.findIndex(x => x.w === o.w && x.t === o.t) === i); };
+/* الكلمة كما كُتبت إن كانت في القوائم، وإلا فكل كلمة تشبهها ولا تختلف عنها إلا في الحرف المحيّر */
+const findW = s => { const f = fold(s), r = rough(s), n = [...s].length, E = WORDS.filter(o => o.s === s), A = E.length ? E : WORDS.filter(o => o.L !== 'yy' && ((fold(o.w) === f && Math.abs([...o.s].length - n) <= 1) || rough(o.w) === r)); return A.filter((o, i, B) => B.findIndex(x => x.w === o.w && x.t === o.t) === i); };
 const Rs = (c, w) => ({ c, w });
 /* كلمات شاعت كتابتها على غير القاعدة */
 const ODD = [[/تو[أءا]م/, Rs('أ', 'تَوْأَم: هكذا نكتبها في كتبنا.')], [/^[يتنأ]ي[أئ]س/, Rs('أ', 'يَيْأَس: هكذا نكتبها في كتبنا.')]];
@@ -27,7 +27,7 @@ const TREE = {
   C() { return { q: 'قف عليها: ماذا تسمع في آخرها؟', o: [['تاء', Rs('ت', 'cf')], ['هاء', { q: 'أكملها بكلمة بعدها: ماذا تسمع؟', o: [['تاء', Rs('ة', 'ct')], ['هاء', Rs('ه', 'ch')]] }]] }; },
   D(s, i) {
     const x = ODD.find(([r]) => r.test(s)); if (x) return x[1]; const P = [...s][i - 1], of = (p, h) => { if (p === 'Y') return Rs('ئ', 'dYa'); if ((p === 'A' || p === 'W') && h === 'a') return Rs('ء', 'd' + p + 'a'); const b = p === 'A' || p === 'W' ? 's' : p, w = POW[h] >= POW[b] ? h : b, k = 'd' + p + h; return Rs(SEAT[w], WHY[k] ? k : `${VN[h] || 'سكون'} الهمزة وقبلها ${VN[p]}، والأقوى يختار الكرسي.`); };
-    const H = p => ({ q: 'ما حركة الهمزة نفسها؟', vv: 1, o: ['i', 'u', 'a', ...(p === 'A' || p === 'W' ? [] : ['s'])].map(h => [VN[h], of(p, h), h]) }), B = { q: 'ما حركة الحرف الذي قبلها؟', vv: 1, o: ['i', 'u', 'a', 's'].map(p => [VN[p], H(p), p]) };
+    const H = p => ({ q: 'ما حركة الهمزة نفسها؟', vv: 1, o: ['i', 'u', 'a', ...('AWs'.includes(p) ? [] : ['s'])].map(h => [VN[h], of(p, h), h]) }), B = { q: 'ما حركة الحرف الذي قبلها؟', vv: 1, o: ['i', 'u', 'a', 's'].map(p => [VN[p], H(p), p]) };
     if (P === 'ا') return H('A'); if (P === 'ي') return { q: 'هل الياء قبلها ساكنة، مثل: بِيئَة؟', o: [['نعم', of('Y')], ['لا، عليها حركة', B]] }; if (P === 'و') return { q: 'هل الواو قبلها ساكنة، مثل: مُرُوءَة؟', o: [['نعم', H('W')], ['لا، عليها حركة', B]] }; return B;
   },
   /* الهمزة في آخر الكلمة: تتبع حركة ما قبلها وحدها */
@@ -37,12 +37,12 @@ const SPN = { A: 'آخر الكلمة', B: 'أول الكلمة', C: 'آخر ا�
 
 SCR.ask = (root, word0) => {
   root.innerHTML = top1('اسأل روبو', { x: voBt() }) + `<div class="askw"><div class="askt">${ROBO('', { arm: 'point' })}<div class="sp1"><b>أيّ كلمة تحيّرك؟</b><small>اكتبها كما تظن، ونكشف حروفها معًا.</small></div></div><div class="askb"></div></div>`; const B = $('.askb', root); let s = '', put = {};
-  const start = () => { VO.stop(); TOK++; B.innerHTML = '<div class="askp"></div>'; const p = new Pad($('.askp', B), { ok: t => { t = t.replace(/[^\u0621-\u064a ]/g, '').trim().split(' ')[0]; if ([...t].length < 2) return toast('اكتب كلمة كاملة'); SFX.lever(); open(t); } }); const b = $('.ok span', p.n) || $('.bt span', p.n); if (b) b.textContent = 'اكشف'; };
-  const open = t => { s = t; put = {}; let A = findW(t); if (A.length) return known(A, t); const b = strip(t); A = b === t ? [] : findW(b).filter(o => o.t !== 'B'); A.length ? known(A, b, 1) : tree(t); };
-  const again = '<div class="bts"><button class="bt" data-a="ar">كلمة أخرى</button></div>';
+  const start = () => { VO.stop(); TOK++; root.classList.remove('askd'); B.innerHTML = '<div class="askp"></div>'; const p = new Pad($('.askp', B), { ok: t => { t = t.replace(/[^\u0621-\u064a ]/g, '').trim().split(' ')[0]; if ([...t].length < 2) return toast('اكتب كلمة كاملة'); SFX.lever(); open(t); } }); const b = $('.ok span', p.n) || $('.bt span', p.n); if (b) b.textContent = 'اكشف'; };
+  const open = t => { s = t; put = {}; root.classList.add('askd'); let A = findW(t); if (A.length) return known(A, t); const b = strip(t); A = b === t ? [] : findW(b).filter(o => o.t !== 'B'); A.length ? known(A, b, 1) : tree(t); };
+  const again = '<div class="bts"><button class="bt" data-a="ar">كلمة أخرى</button></div>', notIt = '<div class="bts"><button class="bt" data-a="ar">كلمة أخرى</button><button class="bt w" data-a="at">لا أقصد هذه الكلمة</button></div>';
   /* كلمة نعرفها: الجهاز يشرحها */
   const known = (A, t, al) => {
-    B.innerHTML = `<div class="askr">${A.length > 1 ? `<div class="tabs">${A.map((o, i) => `<button class="tab ${i ? '' : 'on'}" data-a="ak:${i}">${o.t === A[0].t && A.filter(x => x.t === o.t).length > 1 ? o.w : SPN[o.t]}</button>`).join('')}</div>` : ''}<p class="qt res"></p><div class="dvh"></div><div class="lns"></div>${again}</div>`;
+    B.innerHTML = `<div class="askr">${A.length > 1 ? `<div class="tabs">${A.map((o, i) => `<button class="tab ${i ? '' : 'on'}" data-a="ak:${i}">${o.t === A[0].t && A.filter(x => x.t === o.t).length > 1 ? o.w : SPN[o.t]}</button>`).join('')}</div>` : ''}<p class="qt res"></p><div class="dvh"></div><div class="lns"></div>${A.some(o => o.s === t) ? again : notIt}</div>`; root._at = () => { TOK++; VO.stop(); tree(s); };
     const show = async i => { const o = A[i], right = [...t].length === [...o.s].length ? [...t][o.i] === o.c : false; $$('.tab', B).forEach((x, j) => x.classList.toggle('on', i === j)); $('.res', B).innerHTML = al ? `هي كلمة ${WD(o)} وقبلها «ال»` : right && t === o.s ? `كتبتَها صحيحة: ${WD(o)}` : `نكتبها هكذا: ${WD(o)}`; const h = $('.dvh', B), d = device(o, h), L = $('.lns', B); L.innerHTML = ''; const lev = $('.lev', h); if (lev) lev.dataset.a = 'dva'; root._dv = async () => { L.innerHTML = ''; if (!await d.run()) return; L.innerHTML = d.why.map(x => `<p class="ln">${lineHTML(x).html}</p>`).join(''); for (const [j, x] of d.why.entries()) if (!L.children[j] || !await sayLine(L.children[j], x)) return; }; root._dv(); };
     root._ak = show; show(0);
   };
@@ -59,4 +59,4 @@ SCR.ask = (root, word0) => {
 };
 /* الكلمة وكل مكان محيّر فيها ملوّن، أو خانة إن كنا نسأل عنه الآن */
 const mixSpots = (t, S, put, on) => { const L = [...t]; let h = ''; L.forEach((c, i) => { const s = S.find(x => x[1] === i); if (!s) { h += c; return; } const k = put[i] || c, T = s[0] === 'Z' ? 'D' : s[0], p = L[i - 1], n = L[i + 1], pc = p && (S.find(x => x[1] === i - 1) ? put[i - 1] || p : p), a = pc && linksOn(pc) && linksBack(k) ? ZWJ : '', b = n && linksOn(k) && linksBack(n) ? ZWJ : ''; if (i === on && !put[i]) h += (pc && linksOn(pc) ? ZWJ : '') + '<b class="slot"></b>' + (b || (n && linksOn(k) ? ZWJ : '')); else h += `${a}<b class="x" style="--c:${put[i] ? colOf(k, T) : 'inherit'}">${a}${k}${b}</b>${b}`; }); return h; };
-ACT.ar = (a, b) => b.closest('.scr')._ar(); ACT.ak = (a, b) => b.closest('.scr')._ak(+a); ACT.an = (a, b) => b.closest('.scr')._an(+a); ACT.dva = (a, b) => b.closest('.scr')._dv();
+ACT.ar = (a, b) => b.closest('.scr')._ar(); ACT.at = (a, b) => b.closest('.scr')._at(); ACT.ak = (a, b) => b.closest('.scr')._ak(+a); ACT.an = (a, b) => b.closest('.scr')._an(+a); ACT.dva = (a, b) => b.closest('.scr')._dv();

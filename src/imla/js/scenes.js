@@ -12,9 +12,11 @@ const fly = async (from, to, c, col, ms = 520) => {
 };
 /* الحرف ينزل في خانته في اللوحة */
 const fill = (plt, o, c = o.c) => { const w = $('.wd', plt); if (w) { w.outerHTML = WD(o, { put: c === o.c ? null : c, cls: 'in1' }); } plt.classList.add('full'); };
-const plate = (o, cls = '', x = '') => `<div class="plt ${cls}"><i class="scw a"></i><i class="scw b"></i>${o ? (emo(o.e) || '') : ''}<div class="pw">${x || HOLE(o)}</div>${o && o.m && !o.e ? `<small>${o.m}</small>` : ''}</div>`;
+const plate = (o, cls = '', x = '') => `<div class="plt ${cls} ${o && o.m && !o.e ? 'wm' : ''}"><i class="scw a"></i><i class="scw b"></i>${o ? (emo(o.e) || '') : ''}<div class="pw">${x || HOLE(o)}</div>${o && o.m && !o.e ? `<small>${o.m}</small>` : ''}</div>`;
 const sgn = (c, t, x = '') => `<div class="sgn" style="--c:${colOf(c, t)}"><b>${c}</b><span>${x || LSHORT[t][c]}</span></div>`;
 const lever = `<button class="lev" data-a="dv" aria-label="شغّل الجهاز"><i class="arm"><i class="kn"></i></i><i class="bs"></i></button>`;
+/* الصف أضيق من كلماته: نصغّر خطها درجة درجة (‎--sk) حتى تتسع، ونعيد الحساب إذا تغيّر العرض */
+const snug = (root, box, need) => { const f = () => { const W = box.clientWidth; if (W) for (const k of [1, .92, .85, .78, .71, .64, .58, .52]) { root.style.setProperty('--sk', k); if (need() <= W) break; } }; f(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(f); if ('ResizeObserver' in window) { let w = box.clientWidth; const ro = new ResizeObserver(() => { if (!box.isConnected) return ro.disconnect(); if (Math.abs(box.clientWidth - w) > 1) { w = box.clientWidth; f(); } }); ro.observe(box); } return f; };
 /* أي جهاز يكشف هذه الكلمة؟ */
 const devOf = o => o.t === 'A' ? ('LY'.includes(o.k) ? 'count' : 'vtnp'.includes(o.k) ? 'mach' : 'mem') : o.t === 'B' ? ('3456'.includes(o.k) && o.k ? 'count' : 'waw') : o.t === 'C' ? 'light' : 'scale';
 /* عدد الحروف، والمشدّد حرفان */
@@ -53,7 +55,7 @@ const DV = {
     const nx = o.ev.split(' ').slice(1).join(' '), S = o.c === 'ت' ? 'ت' : 'ه', G = o.c === 'ه' ? 'ه' : 'ت', sh = c => c === 'ه' ? 'هـ' : c, cc = c => colOf(c, 'C'), pa = o.c === 'ة' ? { ...o, w: glue(chop(o.w).map((x, i, A) => i === A.length - 1 ? { c: x.c, m: '' } : x)) } : o;
     host.innerHTML = `<div class="dv lightd"><div class="sky"><svg class="tl" viewBox="0 0 70 150" aria-hidden="true"><rect x="30" y="104" width="10" height="46" fill="#46566B"/><rect x="6" y="3" width="58" height="104" rx="16" fill="#33444F" stroke="#1B262D" stroke-width="3"/><circle class="lr" cx="35" cy="32" r="19"/><circle class="lg" cx="35" cy="78" r="19"/></svg><div class="ears"><div class="ear r"><small>إذا وقفنا نسمع</small><b style="--c:${cc(S)}">${sh(S)}</b></div><div class="ear g"><small>إذا أكملنا نسمع</small><b style="--c:${cc(G)}">${sh(G)}</b></div></div></div>
 <div class="road"><div class="truck"><div class="cab"><svg viewBox="0 0 74 78" aria-hidden="true"><path d="M20 10h34q8 0 12 12l6 16v26H20Z" fill="#FF7A2F" stroke="#8A3400" stroke-width="3" stroke-linejoin="round"/><path d="M42 18h12q4 0 6 7l4 13H42Z" fill="#D7ECFF" stroke="#8A3400" stroke-width="3"/><circle cx="48" cy="64" r="11" fill="#22313A"/><circle cx="48" cy="64" r="4.5" fill="#fff"/><path d="M20 10H4v54h16" fill="#46566B" stroke="#22313A" stroke-width="3"/></svg></div><div class="load">${plate(o, '', HOLE(o))}<i class="wh"></i><i class="wh"></i></div><div class="load two"><div class="plt"><div class="pw"><span class="wd">${nx}</span></div></div><i class="wh"></i><i class="wh"></i></div></div></div><div class="mrow">${lever}<div class="eq"><b style="--c:${cc(S)}">${sh(S)}</b><i>ثم</i><b style="--c:${cc(G)}">${sh(G)}</b><i>=</i><b class="r" style="--c:${cc(o.c)}">${o.c}</b></div></div></div>`;
-    const R = $('.dv', host), big = $('.load .pw', R);
+    const R = $('.dv', host), big = $('.load .pw', R); snug(R, $('.road', R), () => $('.cab', R).offsetWidth + $('.load', R).offsetWidth + $('.two .wd', R).offsetWidth + 42);
     return {
       async run() {
         const ok = live(host); R.classList.remove('s1', 's2', 's3', 's4', 'red', 'grn'); big.innerHTML = HOLE(o); void R.offsetWidth; R.classList.add('on', 'red'); SFX.lever(); R.classList.add('s1'); await wait(350); if (!ok()) return false;
@@ -67,11 +69,11 @@ const DV = {
     const s = seat(o.w, o.i), L = chop(o.w), P = L[o.i - 1], tilt = s.win === 'h' ? (POW[s.h] === POW[{ A: 's', W: 's', Y: 'i' }[s.p] || s.p] ? 0 : 1) : s.win === 'p' ? -1 : 0, free = s.seat === 'ء';
     const cells = L.map((x, i) => `<span class="cl ${i === o.i ? 'h' : i === o.i - 1 ? 'p' : ''}">${i === o.i ? '<u>ء</u>' + x.m : x.c + x.m}</span>`).join('');
     host.innerHTML = `<div class="dv scaled t${tilt}"><div class="trw">${plate(o, 'top', `<span class="cells">${cells}</span>`)}<div class="ch1">${free ? `<div class="twoa"><b>${P.c}${s.p === 'A' ? 'أ' : ''}</b><i></i></div>` : ''}${SEAT_ART(o.c)}</div></div><div class="bal"><svg class="beam" viewBox="0 0 320 70" aria-hidden="true"><path d="M160 20 186 68h-52Z" fill="#46566B" stroke="#22313A" stroke-width="3" stroke-linejoin="round"/><g class="bm"><rect x="16" y="12" width="288" height="13" rx="6.5" fill="#E9A23B" stroke="#8A5200" stroke-width="3"/><path d="M34 14q28 20 56 0M230 14q28 20 56 0" fill="#FFC531" stroke="#8A5200" stroke-width="3"/><circle cx="160" cy="18" r="8" fill="#fff" stroke="#22313A" stroke-width="3"/></g></svg><div class="pan1 p"><div class="wb">${WEIGHT(s.p)}</div><small>قبل الهمزة: ${VN[s.p]}</small></div><div class="pan1 h"><div class="wb">${WEIGHT(s.h)}</div><small>على الهمزة: ${VN[s.h]}</small></div>${lever}</div></div>`;
-    const R = $('.dv', host);
+    const R = $('.dv', host), fit1 = snug(R, R, () => $('.trw .plt', R).offsetWidth + $('.ch1', R).offsetWidth + 16);
     return {
       async run() {
-        const ok = live(host); R.classList.remove('s1', 's2', 's3', 's4'); $('.top .pw', R).innerHTML = `<span class="cells">${cells}</span>`; $('.top', R).classList.remove('full'); void R.offsetWidth; R.classList.add('on'); SFX.lever(); if (!await tell(o.w) || !ok()) return false;
-        R.classList.add('s1'); SFX.swish(); await wait(650); if (!ok()) return false; R.classList.add('s2'); SFX.drop(); await wait(760); if (!ok()) return false; R.classList.add('s3'); SFX.clack(); await wait(free ? 900 : 520); if (!ok()) return false; R.classList.add('s4'); SFX.pop(); await wait(520); if (!ok()) return false; $('.top .pw', R).innerHTML = WD(o, { cls: 'in1' }); $('.top', R).classList.add('full'); SFX.stamp(); return true;
+        const ok = live(host); R.classList.remove('s1', 's2', 's3', 's4'); $('.top .pw', R).innerHTML = `<span class="cells">${cells}</span>`; fit1(); $('.top', R).classList.remove('full'); void R.offsetWidth; R.classList.add('on'); SFX.lever(); if (!await tell(o.w) || !ok()) return false;
+        R.classList.add('s1'); SFX.swish(); await wait(650); if (!ok()) return false; R.classList.add('s2'); SFX.drop(); await wait(760); if (!ok()) return false; R.classList.add('s3'); SFX.clack(); await wait(free ? 900 : 520); if (!ok()) return false; R.classList.add('s4'); SFX.pop(); await wait(520); if (!ok()) return false; $('.top .pw', R).innerHTML = WD(o, { cls: 'in1' }); $('.top', R).classList.add('full'); fit1(); SFX.stamp(); return true;
       },
     };
   },

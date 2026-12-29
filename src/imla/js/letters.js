@@ -40,6 +40,8 @@ const hole = (w, i) => { const L = chop(w), p = L[i - 1], n = L[i + 1], x = L[i]
 const waw = w => { const L = chop(w); if (L[0].c === 'ا') L[0].m = ''; return 'وَ' + glue(L); };
 /* رسم الكلمة بلا همزات ولا نقط، حتى نعرف الكلمة ولو أخطأ في الحرف المقصود */
 const fold = t => bare(t).replace(/[أإآ]/g, 'ا').replace(/[ىي]/g, 'ي').replace(/[ةه]/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '');
+/* أكثر تساهلًا، حرفًا بحرف: كل همزة في الوسط أو الآخر واحدة، وألف الآخر وياؤه واحد، والتاء والهاء في الآخر واحد؛ فنعرف «دعى» و«مدرسه» و«سؤل» */
+const rough = t => [...bare(t)].map((c, i, L) => i && HAMZA.includes(c) ? 'ء' : !i && 'اأإآ'.includes(c) ? 'ا' : i < L.length - 1 ? c : 'اىي'.includes(c) ? 'ى' : 'تةه'.includes(c) ? 'ه' : c).join('');
 /* ما كتبه الطفل من لوحة جهازه: بلا حركات ولا مسافات زائدة */
 const tidy = t => bare(String(t)).replace(/[\u200c-\u200f\u202a-\u202e\ufeff]/g, '').replace(/لاَ/g, 'لا').replace(/\s+/g, ' ').trim();
 

@@ -436,4 +436,21 @@ def build_dino():
     open(os.path.join(O,'dino.html'),'w',encoding='utf-8').write(html)
     print('built dino.html',len(html.encode())//1024,'KB')
     if 'dino' in ROBO.values(): build_robo()
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_robo() if n=='robo' else build(n)
+# ---- روبو يشرح الإملاء (الألف والهمزتان والتاء والهاء): python3 src/build.py imla  ->  robo-imla.html ----
+# الصفحة هي src/imla/page.html ومعها style.css وخطّا src/imla/fonts/ (Noto Naskh Arabic للكلمات وChanga للشاشة، رخصة SIL OFL) وملفات src/imla/js/ بالترتيب في IMLA.
+# الكلمات والشروح كلها في js/words.js وsay.js وlessons.js. الأصوات (براين): python3 tools/imla-voices.py. الفحص: node tools/imla-check.js ثم node tools/imla-play.js
+IMLA=['words','letters','say','lessons','glyphs','art','base','sound','ui','scenes','views','quiz','write','play','games','bot','ask','pages','app']
+def build_imla():
+    import base64, re
+    S=os.path.join(R,'imla'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
+    face=lambda n,f,w,u:"@font-face{font-family:%s;font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')%s}"%(n,w,b64(os.path.join(S,'fonts',f)),';unicode-range:'+u if u else '')
+    fonts='\n'.join([face('Naskh','naskh.woff2','400 700',''),face('Changa','changa-ar.woff2','200 800','U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC'),face('Changa','changa-la.woff2','200 800','U+0020-007E,U+00AB,U+00BB,U+00D7,U+2013-2026,U+2212')])
+    icon=''; p='robo-imla'
+    if os.path.exists(os.path.join(O,p+'-icon-v2.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="%s-icon-v2.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%(p,b64(os.path.join(S,'fonts','favicon.png')))
+    code='\n'.join(rd('js/%s.js'%k) for k in IMLA if os.path.exists(os.path.join(S,'js',k+'.js')) or k in IMLA[:11])
+    parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*CODE*/':code}; html=rd('page.html')
+    for k,v in parts.items(): assert html.count(k)==1,k; assert '</script' not in v.lower(),k
+    html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
+    open(os.path.join(O,p+'.html'),'w',encoding='utf-8').write(html); print('built',p+'.html',len(html.encode())//1024,'KB')
+    if p in ROBO.values(): build_robo()
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','imla','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_imla() if n=='imla' else build_robo() if n=='robo' else build(n)

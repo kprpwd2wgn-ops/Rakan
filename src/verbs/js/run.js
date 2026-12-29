@@ -9,7 +9,7 @@ class Run {
   constructor(host, v, from, to, o = {}) {
     Object.assign(this, { v, from, to, o, i: 0, bad: 0, why: '' }); this.S = STEPS(v, from, to); this.st = [v[FORM[from]], ...this.S.map(s => s.st)]; this.mode = o.mode || 'watch';
     this.n = el(`<section class="run"><div class="stg" data-t="${from}">${o.bare ? '' : `<div class="way"><span class="chip" data-t="${from}">${TN[from]}</span>${ico('next')}<span class="chip" data-t="${to}">${TN[to]}</span></div>`}<div class="dots" aria-hidden="true">${this.S.map(() => '<i></i>').join('')}</div></div><div class="rcard" aria-live="polite"></div><div class="rctl"></div></section>`);
-    host.append(this.n); this.stage = stageIn($('.stg', this.n)); this.card = $('.rcard', this.n); this.ctl = $('.rctl', this.n); this.stage.svg.addEventListener('click', e => this.tapWord(e)); this.reset();
+    host.append(this.n); this.stage = stageIn($('.stg', this.n)); this.card = $('.rcard', this.n); this.ctl = $('.rctl', this.n); this.stage.svg.addEventListener('click', e => this.tapWord(e)); this.stage.word.plan(this.st); this.reset();
   }
   live() { return this.n.isConnected && !this.dead; }
   reset() { this.i = 0; this.bad = 0; this.wrongAt = -1; this.paint(); this.mode === 'do' ? this.intro('حوّله أنت') : this.intro('شاهد كيف'); }
@@ -63,6 +63,8 @@ class Run {
   }
   optOk(s, j) { const a = s.ask; return a.k === 'har' ? [FT, DM, KS, SK][j] === a.ok : a.k === 'yes' ? [1, 0][j] === a.ok : a.opts[j] === a.ok; }
   finish() {
+    /* ضغطتان متتاليتان على «النتيجة» لا تقفزان عنها */
+    const c = this.ctl; c.style.pointerEvents = 'none'; setTimeout(() => { c.style.pointerEvents = ''; }, 420 * SPEED);
     this.want = null; this.n.classList.add('end'); const { v, to } = this; this.stage.word.clear(); this.say(`${trio(v, to, this.from)}<p class="sen">${sent(v, to)}${ear(v['s' + to])}</p>`, 'end'); this.dots(); burstAt($('.stg', this.n), 26); SFX.cheer();
     if (this.mode === 'do') { note(v, this.from + this.to, !this.bad, this.why); }
     if (this.o.done) return this.o.done(this);

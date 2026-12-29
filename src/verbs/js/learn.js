@@ -101,7 +101,7 @@ SCR.lesson = (root, id) => {
 };
 /* آخر الدرس: النجوم، و«تذكّر»، والدرس التالي */
 const endScreen = (root, o) => {
-  root.innerHTML = `<section class="fin"><div class="perch"></div><h1>${o.t}</h1><div class="big3">${starRow(o.st)}</div>${o.line ? `<div class="rcard mem"><small>تذكّر</small><p class="rl">${tk(o.line)}</p>${ear(o.line)}</div>` : ''}<div class="bts">${o.next ? `<button class="bt g big" data-a="swap:lesson:${o.next.id}">${ico('leaf')}<span>${o.next.t}</span></button>` : ''}${o.more || ''}<button class="bt w" data-a="back">${ico('home')}<span>رجوع</span></button></div></section>`;
+  root.innerHTML = `<section class="fin"><div class="perch"></div><div class="fh"><h1>${o.t}</h1>${o.sub ? `<p class="mut">${o.sub}</p>` : ''}</div><div class="big3">${starRow(o.st)}</div>${o.line ? `<div class="rcard mem"><small>تذكّر</small><p class="rl">${tk(o.line)}</p>${ear(o.line)}</div>` : ''}<div class="bts">${o.next ? `<button class="bt g big" data-a="swap:lesson:${o.next.id}">${ico('leaf')}<span>${o.next.t}</span></button>` : ''}${o.more || ''}<button class="bt w" data-a="back">${ico('home')}<span>رجوع</span></button></div></section>`;
   const S = stageIn($('.perch', root), { solo: 1, t: 'n' }); S.cls('hop', 700); let k = 0; const f = () => { if (!S.dead && root.isConnected) { S.tense('pman'[k++ % 4]); setTimeout(f, 900); } }; f(); SFX.big(); FX.rain(o.st * 40); if (o.line) setTimeout(() => { if (!S.dead) tell(o.line); }, 700 * SPEED);
 };
 ACT.swap = a => { const [n, ...r] = a.split(':'); go(n, r.join(':'), { swap: 1 }); };

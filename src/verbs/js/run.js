@@ -14,7 +14,7 @@ class Run {
   live() { return this.n.isConnected && !this.dead; }
   reset() { this.i = 0; this.bad = 0; this.wrongAt = -1; this.paint(); this.mode === 'do' ? this.intro('حوّله أنت') : this.intro('شاهد كيف'); }
   /* الكلمة كما هي بعد i خطوة، بلا حركة */
-  paint() { const i = this.i, s = this.S[i - 1], done = i === this.S.length, end = !s || done || this.S[i].from !== s.from, t = !s ? this.from : end ? s.to : s.from; this.stage.tense(t); this.n.querySelector('.stg').dataset.t = t; this.stage.hue(s ? s.to : this.from, end); this.stage.word.draw(this.st[i]); if (s && !end) this.stage.word.tint(s.ids); this.dots(); }
+  paint() { this.n.classList.remove('end'); const i = this.i, s = this.S[i - 1], done = i === this.S.length, end = !s || done || this.S[i].from !== s.from, t = !s ? this.from : end ? s.to : s.from; this.stage.tense(t); this.n.querySelector('.stg').dataset.t = t; this.stage.hue(s ? s.to : this.from, end); this.stage.word.draw(this.st[i]); if (s && !end) this.stage.word.tint(s.ids); this.dots(); }
   dots() { $$('.dots i', this.n).forEach((d, j) => { d.className = j < this.i ? 'on' : j === this.i ? 'at' : ''; if (j < this.i) d.dataset.t = this.S[j].to; }); }
   say(html, cls = '') { this.card.className = 'rcard ' + cls; this.card.innerHTML = html; }
   line(s, x = '') { const [i, n] = OPI[s.op]; return `<span class="op" data-t="${s.to}">${ico(i)}<b>${n}</b></span><p class="rl">${tk(SAY[s.say])}</p>${x}`; }
@@ -63,7 +63,7 @@ class Run {
   }
   optOk(s, j) { const a = s.ask; return a.k === 'har' ? [FT, DM, KS, SK][j] === a.ok : a.k === 'yes' ? [1, 0][j] === a.ok : a.opts[j] === a.ok; }
   finish() {
-    this.want = null; const { v, to } = this; this.stage.word.clear(); this.say(`${trio(v, to, this.from)}<p class="sen">${sent(v, to)}${ear(v['s' + to])}</p>`, 'end'); this.dots(); burstAt($('.stg', this.n), 26); SFX.cheer();
+    this.want = null; this.n.classList.add('end'); const { v, to } = this; this.stage.word.clear(); this.say(`${trio(v, to, this.from)}<p class="sen">${sent(v, to)}${ear(v['s' + to])}</p>`, 'end'); this.dots(); burstAt($('.stg', this.n), 26); SFX.cheer();
     if (this.mode === 'do') { note(v, this.from + this.to, !this.bad, this.why); }
     if (this.o.done) return this.o.done(this);
     this.btns(`<button class="bt w" data-k="again">${ico('again')}<span>مرة أخرى</span></button><button class="bt g" data-k="flip">${this.mode === 'watch' ? ico('hand') + '<span>حوّله أنت</span>' : ico('dice') + '<span>فعل آخر</span>'}</button>`);

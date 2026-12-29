@@ -12,10 +12,10 @@ const spot = k => `<svg class="spot" viewBox="0 0 64 64" aria-hidden="true">${SP
 /* فعل اليوم: واحد كل يوم من الأفعال الشائعة */
 const verbDay = () => { const L = BANK.filter(v => v.l === 1), n = Math.floor(new Date(day() + 'T12:00').getTime() / 864e5); return L[(n * 37) % L.length]; };
 SCR.home = root => {
-  const G = ST.go && ST.go.d === day() ? ST.go : null, i = G ? G.i : 0, done = G && i >= G.L.length, v = verbDay(), L = LES.filter(l => ST.L[l.id]).length;
+  const G = plan(), i = G.i, done = i >= G.L.length, v = verbDay(), L = LES.filter(l => ST.L[l.id]).length;
   root.innerHTML = `<header class="top hm"><h1>فَعْلول <span>يحوّل الأفعال</span></h1>${pill()}<button class="rnd" data-a="snd" aria-label="الصوت">${ico(ST.set.vo || ST.set.sfx ? 'say' : 'mute')}</button></header>
 <section class="hero"><div class="stg" data-t="p"></div><div class="tri" role="group" aria-label="حوّل الفعل">${['p', 'm', 'a'].map(t => `<button class="tn" data-t="${t}" data-to="${t}"><small>${WHEN[t]}</small><b>${TN[t]}</b></button>`).join('')}</div></section>
-<button class="bt g big trip" data-a="go:day">${ico(done ? 'check' : 'play')}<span>${done ? 'أنهيت رحلة اليوم' : i ? 'أكمل رحلة اليوم' : 'رحلة اليوم'}</span><i class="pd" aria-hidden="true">${[0, 1, 2, 3].map(k => `<u class="${k < i ? 'on' : ''}"></u>`).join('')}</i></button>
+<button class="bt g big trip" data-a="go:day">${ico(done ? 'check' : 'play')}<span>${done ? 'أنهيت رحلة اليوم' : i ? 'أكمل رحلة اليوم' : 'رحلة اليوم'}</span><i class="pd" aria-hidden="true">${plan().L.map((_, k) => `<u class="${k < i ? 'on' : ''}"></u>`).join('')}</i></button>
 <nav class="tiles">${[['tree', 'tree', 'شجرة الأفعال', L ? `${AR(L)} من ${AR(LES.length)} درسًا` : 'دروس قصيرة'], ['mach', 'mach', 'آلة التحويل', 'أيّ فعل تريد'], ['games', 'game', 'الألعاب', AR(Object.keys(GAMES).length) + ' ألعاب'], ['book', 'book', 'دفتر الأفعال', AR(BANK.length) + ' فعلًا'], ['exam', 'exam', 'الاختبار', ST.T.length ? 'آخر درجة: ' + AR(ST.T[ST.T.length - 1].s) + ' من ٢٠' : '٢٠ سؤالًا'], ['skin', 'skin', 'نقوش فعلول', AR(SKIN.filter(s => s[2] <= stars()).length) + ' من ' + AR(SKIN.length)]].map(([g, s, t, x]) => `<button class="tile" data-a="go:${g}">${spot(s)}<b>${t}</b><small>${x}</small></button>`).join('')}</nav>
 <footer class="ft"><button class="lnk" data-a="go:gate">${ico('grown')}للوالدين</button></footer>`;
   /* الفعل يتحول أمامه بلمسة: أمسِ، الآن، يا …! */

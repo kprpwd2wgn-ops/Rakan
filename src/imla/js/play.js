@@ -71,7 +71,7 @@ ACT.sh = a => { if (SHOW) SHOW.act(+a); }; ACT.dv = () => { if (SHOW && SHOW.run
 
 /* ---------- شاشة المحطة ---------- */
 SCR.st = (root, id, o) => {
-  const l = LS[id], d = DR[l.t]; root.style.setProperty('--dc', `var(--d${l.t})`); const hasS = l.sc.length, from = ST.at && ST.at.st === id ? ST.at.i : 0; let sh = null, dead = false;
+  const l = LS[id], d = DR[l.t]; root.style.setProperty('--dc', `var(--d${l.t})`); VO.fetch('l-' + id, 'w-' + l.t, 's-' + id, 'why'); const hasS = l.sc.length, from = ST.at && ST.at.st === id ? ST.at.i : 0; let sh = null, dead = false;
   root.innerHTML = top1(l.n, { x: (hasS ? `<button class="bt s w skip" data-a="stgo">${'تدرّب'}</button>` : '') + voBt() }) + `<div class="bar" aria-hidden="true"></div><div class="stage"></div>`; const bar = $('.bar', root), stg = $('.stage', root);
   const dots = i => { bar.innerHTML = l.sc.map((_, j) => `<i class="${j === i ? 'n' : j < i ? 'ok' : ''}"></i>`).join(''); };
   const train = () => { if (dead) return; if (sh) { sh.off(); sh = null; } const sk = $('.skip', root); if (sk) sk.outerHTML = `<button class="bt s w skip" data-a="stsh">الشرح</button>`; ST.at = { st: id, i: 90 }; SV.save(); stg.className = 'stage qs'; if (o.train !== 0) new Run(stg, tasksOf(l), { st: id, hint: !l.top, bar, fin: r => finish(l, r) }); };

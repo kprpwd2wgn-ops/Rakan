@@ -1,0 +1,31 @@
+:root{--bg:#E6F4DA;--bg2:#D3EBC2;--lf1:#BFE0A8;--lf2:#9ECF8B;--ink:#12352B;--mut:#466357;--card:#FFFFFF;--card2:#F4FBEE;--edge:#12352B;--soft:#12352b1f;--wood:#8A5A3B;--wood2:#6B4229;
+--p:#F28C28;--pd:#9A4506;--pl:#FFE6C8;--m:#27B583;--md:#00664A;--ml:#CDF3E1;--a:#9464DB;--ad:#54279E;--al:#E9DDFF;--n:#8CCB3F;--nd:#3E6B12;--nl:#E6F6CB;
+--sun:#FFC62E;--ok:#0E8A5F;--no:#C9283E;--okl:#CDF3E1;--nol:#FFDCE0;--ui:'Baloo Bhaijaan 2','Segoe UI',Tahoma,sans-serif;--bk:'Verbs Naskh','Geeza Pro','Traditional Arabic',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E241D;--bg2:#143229;--lf1:#193E31;--lf2:#22513F;--ink:#EDF7E8;--mut:#A9C6B6;--card:#17352B;--card2:#1D4035;--edge:#061611;--soft:#edf7e826;--wood:#7A5036;--wood2:#573420;
+--pd:#FFB66B;--pl:#4A2E12;--md:#6FE3B9;--ml:#0F4636;--ad:#CDB0FF;--al:#38265A;--nd:#BCE58A;--nl:#2C4516;--ok:#4FD6A0;--no:#FF8593;--okl:#0F4636;--nol:#4E1B25;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0E241D;--bg2:#143229;--lf1:#193E31;--lf2:#22513F;--ink:#EDF7E8;--mut:#A9C6B6;--card:#17352B;--card2:#1D4035;--edge:#061611;--soft:#edf7e826;--wood:#7A5036;--wood2:#573420;
+--pd:#FFB66B;--pl:#4A2E12;--md:#6FE3B9;--ml:#0F4636;--ad:#CDB0FF;--al:#38265A;--nd:#BCE58A;--nl:#2C4516;--ok:#4FD6A0;--no:#FF8593;--okl:#0F4636;--nol:#4E1B25;color-scheme:dark}
+[data-t=p]{--t:var(--p);--td:var(--pd);--tl:var(--pl)}[data-t=m]{--t:var(--m);--td:var(--md);--tl:var(--ml)}[data-t=a]{--t:var(--a);--td:var(--ad);--tl:var(--al)}[data-t=n]{--t:var(--n);--td:var(--nd);--tl:var(--nl)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 18px/1.65 var(--ui);-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+/* ---------- فعلول ---------- */
+.cham{--c1:#8CCB3F;--c2:#5E9E22;--c3:#E4F7B4}.cham[data-t=p]{--c1:#F28C28;--c2:#C4600F;--c3:#FFD9A0}.cham[data-t=m]{--c1:#27B583;--c2:#0F7F59;--c3:#C4F3DC}.cham[data-t=a]{--c1:#9464DB;--c2:#6638AE;--c3:#E0CEFF}
+.cham{--l:#12352B}.cham .c1{fill:var(--c1)}.cham .c2{fill:var(--c2)}.cham .c3{fill:var(--c3)}.cham .ln{stroke:var(--l);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.cham path,.cham circle{transition:fill .45s,stroke .45s}
+.cham .limb{fill:none;stroke-linecap:round;stroke-width:13}.cham .limb.out{stroke:var(--l);stroke-width:23}.cham .limb.c1{stroke:var(--c1)}.cham .limb.c2{stroke:var(--c2)}
+.cham .skin{fill:var(--c2);stroke:var(--c2)}.cham .skin>:not([fill]){stroke:none}
+.cham .rib{fill:none;stroke:var(--c2);stroke-width:5;stroke-linecap:round}
+.cham .lips{fill:none;stroke:var(--l);stroke-width:5;stroke-linecap:round}.cham .gape{display:none;fill:#7C1D34;stroke:var(--l);stroke-width:5;stroke-linejoin:round}.cham .ink{fill:var(--l)}.cham .blush{fill:#FF7D6E;opacity:.6}
+.cham .lid{fill:var(--c1);opacity:0}.cham .lid2{stroke:var(--l);stroke-width:4;opacity:0;stroke-linecap:round}.cham.wink .lid,.cham.wink .lid2,.cham.sleep .lid,.cham.sleep .lid2{opacity:1}
+.cham.open .gape{display:block}.cham.open .lips{display:none}
+/* ---------- الكلمة ---------- */
+.stage{display:block;width:100%;height:100%;overflow:visible}
+.wd .bd,.fly .bd{fill:var(--ink)}.wd .hr path,.fly .hr path{fill:var(--ink)}.wd .hit{fill:transparent}
+.wd path,.fly path{transition:fill .3s}
+.lt.on>.bd,.lt.new>.bd{fill:var(--t)}.hr.new path,.lt.new .hr path{fill:var(--t)}.lt.gone .bd,.lt.gone .hr path{fill:var(--t)}.lt.bad>.bd,.hr.bad path{fill:var(--no)}
+.tongue .tl{fill:none;stroke:#E4577A;stroke-linecap:round}.tongue .tb{fill:#E4577A;stroke:#A92A4E;stroke-width:3}.ring{fill:none;stroke:var(--sun);stroke-width:7}
+.wood{fill:var(--wood);stroke:var(--wood2);stroke-width:3}.lf{fill:var(--lf2);stroke:#12352b55;stroke-width:1.5}
+.ws{height:var(--h,2.2em);width:calc(var(--h,2.2em)*var(--r));display:inline-block;vertical-align:middle;overflow:visible;fill:currentColor}
+.ws .lt.on path{fill:var(--t)}.ws .hr.on{fill:var(--t)}
+.hsvg{height:1em;fill:currentColor}.hsvg .hole{fill:none;stroke:currentColor;stroke-width:22;stroke-dasharray:44 38;opacity:.45}

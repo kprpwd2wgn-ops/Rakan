@@ -1,0 +1,160 @@
+{
+"note": "how some lines were sent to Azure (the others as they are written in lines.json), and lines to ask for once more, with the forms to try",
+"sent": {
+"l-sea-a-3a": "وَالْآنَ أَرْبَعُ <phoneme ph=\"maħaːˈraːt\">ا</phoneme>. كَمْ <phoneme ph=\"luʔˈluʔatan\">ا</phoneme> فِيهَا كُلِّهَا؟",
+"story-2": "وَفِي يَوْمٍ مِنَ الْأَيَّامِ، <phoneme ph=\"ˈhabbat\">ا</phoneme> عَاصِفَةٌ مُشَاغِبَةٌ اسْمُهَا <phoneme ph=\"ʕaːˈsˤuːf\">ا</phoneme>، فَبَعْثَرَتِ الْأَرْقَامَ فِي كُلِّ مَكَانٍ!",
+"l-sea-a-3b": "<phoneme ph=\"ˈʔarbaʕu madʒmuːˈʕaːt\">ا</phoneme>، فِي كُلٍّ مِنْهَا ثَلَاثُ لَآلِئَ: <phoneme ph=\"ʔarˈbaʕatun ˈfiː θaˈlaːθatin juˈsaːwi ˈθnaj ˈʕaʃar\">ا</phoneme>.",
+"story-3": "اِلْتَقَطَتِ الْأَرْقَامَ عَشَرَةُ وُحُوشٍ مُشَاغِبَةٍ، وَلَنْ تُعِيدَهَا إِلَّا لِمَنْ <phoneme ph=\"ˈjutqinu\">ا</phoneme> <phoneme ph=\"dˤdˤarˈba\">ا</phoneme> <phoneme ph=\"walˈqismah\">ا</phoneme>.",
+"story-4": "أَنَا فَنُّوكٌ، وَهَذَا صَدِيقِي <phoneme ph=\"ʃaːˈhiːn\">ا</phoneme>. هَيَّا نَسْتَعِيدُ الْأَرْقَامَ مَعًا، مِنْ قَاعِ الْبَحْرِ إِلَى النُّجُومِ!",
+"l-sea-a-5a": "نُرَتِّبُ اللَّآلِئَ فِي صُفُوفٍ أَيْضًا. لِنُضِفْ صَفًّا بَعْدَ صَفِّ!",
+"l-sea-a-6b": "<phoneme ph=\"ˈlam jataˈɣajjar ˈʃajʔ\">ا</phoneme>! ثَلَاثَةٌ فِي أَرْبَعَةٍ يُسَاوِي أَرْبَعَةً فِي ثَلَاثَةٍ.",
+"l-sea-b-1a": "«ضِعْفُ» من l-sea-b-1b",
+"l-sea-b-1b": "ضِيعْفُ أَرْبَعَةٍ هُوَ ثَمَانِيَةٌ، لِأَنَّ اثْنَيْنِ فِي أَرْبَعَةٍ يُسَاوِي ثَمَانِيَةً.",
+"l-sea-b-5a": "وَهَذِهِ أَرْبَعُ <phoneme ph=\"maħaːˈraːt\">ا</phoneme>. <phoneme ph=\"linafˈtaħhaː\">ا</phoneme>!",
+"l-sea-b-5b": "كُلُّهَا فَارِغَةٌ! أَيُّ عَدَدٍ نَضْرِبُهُ فِي <phoneme ph=\"ˈsˤifrin\">ا</phoneme> <phoneme ph=\"juˈsaːwiː\">ا</phoneme> صِفْرًا.",
+"l-sea-c-1a": "<phoneme ph=\"ˈmaʕana ˈθnataː ˈʕaʃrata luʔˈluʔatan\">ا</phoneme> وَثَلَاثَةُ أَصْدِقَاءَ. لِنُوَزِّعْهَا بِالْعَدْلِ!",
+"l-oasis-b-2a": "كَمْ قَفْزَةً مِنْ خَمْسَةٍ حَتَّا نَصِلَ إِلَى عِشْرِينَ؟",
+"l-souq-b-2a": "وَالْآنَ نُوَزِّعُ خَمْسَ عَشْرَةَ تَمْرَةً عَلَى <phoneme ph=\"θaˈlaːθatiʔ ʔasˤdiˈqaːʔʔ\">ا</phoneme>.",
+"l-oasis-b-3a": "الْقِسْمَةُ عَلَى عَشَرَةٍ سَهْلَةٌ جِدَّا. لِنَضْغَطْ عَلَى الْأَصْفَارِ!",
+"l-souq-b-3a": "كَمْ قَفْزَةً مِنْ ثَلَاثَةٍ حَتَّا نَصِلَ إِلَى أَرْبَعَةٍ وَعِشْرِينَ؟",
+"l-oasis-b-4a": "«أَصْدِقَاءَ» من l-souq-b-2a",
+"l-dunes-a-2a": "«الضِّعْفُ» من l-souq-a-2a و l-sea-b-1b",
+"l-souq-a-1b": "فِي السِّلَالِ كُلِّهَا <phoneme ph=\"ˈθnataː\">ا</phoneme> عَشْرَةَ تَمْرَةً.",
+"l-souq-a-2a": "لِجَدْوَلِ ثَلَاثَةٍ حِيلَةٌ: نَأْخُذُ <phoneme ph=\"ˈdˤdˤiʕf\">ا</phoneme>، ثُمَّ نُضِيفُ مَرَّةً أُخْرَى.",
+"l-souq-a-2b": "«ضِعْفُ» من l-sea-b-1b",
+"l-rocks-a-1a": "لِجَدْوَلِ سِتَّةٍ نَأْخُذُ خَمْسَةَ صُفُوفٍ، ثُمَّ نُضِيفُ صَفَّا.",
+"l-rocks-a-3a": "<phoneme ph=\"lilˈʕadadi ˈsittatin ˈsirrun\">ا</phoneme> مَعَ الْأَعْدَادِ الزَّوْجِيَّةِ. <phoneme ph=\"linakˈʃifh\">ا</phoneme>!",
+"l-forest-a-1a": "جَدْوَلُ تِسْعَةٍ جَارُ الْعَشَرَةِ! مَعَنَا عَشَرَةُ صُفُوفٍ، <phoneme ph=\"liˈnaħðif ˈsˤaffaː\">ا</phoneme>.",
+"l-forest-a-2m": "قَبْلَهَا ثَلَاثُ أَصَابِعَ، وَبَعْدَهَا سِتُّ: تِسْعَةٌ فِي أَرْبَعَةٍ يُسَاوِي سِتَّةً وَثَلَاثِينَ. لِنُجَرِّبْ أَصَابِعَ أُخْرَى!",
+"l-cave-b-3b": "لَمْ <phoneme ph=\"ˈtaʕud\">ا</phoneme> صَعْبَةً! <phoneme ph=\"ˈxamsah\">ا</phoneme>، <phoneme ph=\"ˈsittah\">ا</phoneme>، <phoneme ph=\"ˈsabʕah\">ا</phoneme>، <phoneme ph=\"θaˈmaːnijah\">ا</phoneme>.",
+"l-snow-a-2a": "<phoneme ph=\"ˈxabarun ˈsaːrr\">ا</phoneme>! <phoneme ph=\"ˈnaʕrifu ˈmuʕðˤama\">ا</phoneme> جَدْوَلِ سَبْعَةٍ مِنْ قَبْلُ. لِنُضِئْهُ!",
+"l-snow-b-1a": "فِي الْأُسْبُوعِ <phoneme ph=\"ˈsabʕatu\">ا</phoneme> أَيَّامٍ. لِنُضِفْ ثَلَاثَةَ <phoneme ph=\"ʔasaːˈbiːʕ\">ا</phoneme>!",
+"l-snow-b-1b": "فِي ثَلَاثَةِ <phoneme ph=\"ʔasaːˈbiːʕa\">ا</phoneme> وَاحِدٌ وَعِشْرُونَ يَوْمًا.",
+"l-snow-b-2b": "خَمْسَةُ <phoneme ph=\"ʔasaːˈbiːʕ\">ا</phoneme>: خَمْسَةٌ <phoneme ph=\"waθalaːˈθuːna\">ا</phoneme> عَلَى <phoneme ph=\"ˈsabʕatin\">ا</phoneme> يُسَاوِي خَمْسَةً.",
+"l-clouds-a-1a": "جَدْوَلُ أَحَدَ عَشَرَ مِثْلُ <phoneme ph=\"lmirˈʔaː\">ا</phoneme>! <phoneme ph=\"linakˈʃifh\">ا</phoneme>.",
+"l-clouds-b-2b": "الْبَاقِي اثْنَانِ. <phoneme ph=\"ˈwahuwa ˈdaːʔiman ˈʔasˤɣaru ˈmina lʕaˈdadi\">ا</phoneme> الَّذِي نَقْسِمُ عَلَيْهِ.",
+"l-clouds-a-2a": "لِجَدْوَلِ <phoneme ph=\"ˈθnaj\">ا</phoneme> عَشَرَ نَقْسِمُ الْعَدَدَ إِلَى عَشَرَةٍ <phoneme ph=\"waθˈnajn\">ا</phoneme>.",
+"l-clouds-b-1a": "<phoneme ph=\"ˈmaʕanaː\">ا</phoneme> ثَلَاثَ عَشْرَةَ قَطْرَةَ مَطَرٍ وَأَرْبَعُ غُيُومٍ. <phoneme ph=\"linuwazˈziʕhaː\">ا</phoneme>!",
+"l-space-a-1b": "ثَلَاثُونَ <phoneme ph=\"ˈwaθnaː\">ا</phoneme> عَشَرَ: أَرْبَعَةَ عَشَرَ فِي ثَلَاثَةٍ يُسَاوِي اثْنَيْنِ وَأَرْبَعِينَ.",
+"l-space-b-3b": "عَشَرَةٌ وَثَلَاثَةٌ: <phoneme ph=\"ʔiθˈnaːni\">ا</phoneme> <phoneme ph=\"waxamˈsuːna\">ا</phoneme> <phoneme ph=\"ˈʕalaː\">ا</phoneme> <phoneme ph=\"ʔarˈbaʕatin\">ا</phoneme> <phoneme ph=\"juˈsaːwiː\">ا</phoneme> <phoneme ph=\"θaˈlaːθata\">ا</phoneme> <phoneme ph=\"ˈʕaʃar\">ا</phoneme>.",
+"ok-1": "<phoneme ph=\"mumˈtaːz\">ا</phoneme>!",
+"ok-2": "<phoneme ph=\"ˈraːʔiʕ\">ا</phoneme>!",
+"ok-6": "تَفْكِيرٌ ذَكِيُّ!",
+"no-2": "قَرِيبٌ جِدَّا! لِنَنْظُرْ مَعًا.",
+"end-2": "عَمَلٌ جَيِّدٌ جِدَّا!",
+"b-crab-hi": "أَنَا قَبْقُوبٌ! لِي مِخْلَبَانِ، وَلَا أَحَدَ يَعْرِفُ <phoneme ph=\"dˤdˤiʕˈfa\">ا</phoneme> أَسْرَعَ مِنِّي!",
+"b-crab-1": "هَا! ضَرْبَةُ حَظِّ!",
+"b-crab-3": "<phoneme ph=\"ˈʔaːj\">ا</phoneme>! مَنْ عَلَّمَكُمْ هَذَا؟",
+"b-dhub-2": "آهْ! هَذَا <phoneme ph=\"sˤaˈħiːħ\">ا</phoneme>.",
+"b-dhub-bye": "أَنْتُمْ أَبْطَالٌ حَقَّا! خُذُوا الرَّقْمَيْنِ خَمْسَةً وَعَشَرَةً، وَسَأَحْرُسُ الْوَاحَةَ مَعَكُمْ.",
+"b-jar-1": "رَأَيْتُكُمْ <phoneme ph=\"biˈʕajni\">ا</phoneme> <phoneme ph=\"lwusˈtˤaː\">ا</phoneme>!",
+"b-spider-2": "تَشَابَكَتْ <phoneme ph=\"ˈʔardʒuliː\">ا</phoneme>!",
+"b-cat-hi": "أَنَا <phoneme ph=\"namˈmuːr\">ا</phoneme>! <phoneme ph=\"ˈliː\">ا</phoneme> سَبْعَةُ قُلُوبٍ، فَهَلْ تَصِلُونَ إِلَى <phoneme ph=\"ʔaːˈxirihaː\">ا</phoneme>؟",
+"b-cat-3": "<phoneme ph=\"ˈðajliː\">ا</phoneme> تَجَمَّدَ مِنَ الدَّهْشَةِ!",
+"b-storm-hi": "أَنَا <phoneme ph=\"ʕaːˈsˤuːf\">ا</phoneme>! أَنَا مَنْ بَعْثَرَ الْأَرْقَامَ كُلَّهَا، وَلَنْ تَعُودَ أَبَدًا!",
+"b-allies": "<phoneme ph=\"ʔasˤdiˈqaːʔunaː ˈmaʕanaː\">ا</phoneme>!",
+"b-jar-2": "<phoneme ph=\"ˈʔawh\">ا</phoneme>! <phoneme ph=\"ˈlaː\">ا</phoneme> تَكْسِرُونِي!",
+"finale": "<phoneme ph=\"ˈʕaːdati\">ا</phoneme> الْأَرْقَامُ! صَارَ الْوُحُوشُ <phoneme ph=\"lʕaˈʃaratu\">ا</phoneme> <phoneme ph=\"ʔasˤdiˈqaːʔ\">ا</phoneme>، وَرَجَعَ كُلُّ رَقْمٍ إِلَى مَكَانِهِ.",
+"sky-done": "<phoneme ph=\"ʔaˈdˤaːʔati\">ا</phoneme> السَّمَاءُ!",
+"b-beetle-3": "سِتُّ أَرْجُلٍ <phoneme ph=\"ˈwalaː\">ا</phoneme> <phoneme ph=\"ʔastaˈtˤiːʕu\">ا</phoneme> الْهَرَبَ!",
+"b-worm-1": "<phoneme ph=\"saˈʔaqdˤimu\">ا</phoneme> هَذَا <phoneme ph=\"ssuˈʔaːl\">ا</phoneme>!",
+"b-worm-2": "<phoneme ph=\"ˈʔawh\">ا</phoneme>! <phoneme ph=\"ˈʔinθanat\">ا</phoneme> حَلْقَةٌ!",
+"b-worm-3": "بَطْنِي <phoneme ph=\"judaɣˈdiɣuniː\">ا</phoneme>!",
+"b-worm-bye": "سَأَنَامُ الْآنَ فِي <phoneme ph=\"ʃarˈnaqatiː\">ا</phoneme>، وَحِينَ <phoneme ph=\"ˈʔasˤħuː\">ا</phoneme> <phoneme ph=\"saʔaˈkuːnu\">ا</phoneme> فَرَاشَةً! خُذُوا الرَّقْمَ تِسْعَةً."
+},
+"again": {
+"l-sea-b-1a": [
+"الضِّيعْفُ يَعْنِي أَنْ نَأْخُذَ الْعَدَدَ مَرَّتَيْنِ. لِنُضَاعِفْ أَرْبَعَةً!"
+],
+"l-souq-a-2b": [
+"ضِيعْفُ سِتَّةٍ هُوَ اثْنَا عَشَرَ، وَمَعَهَا سِتَّةٌ أُخْرَى تَصِيرُ ثَمَانِيَةَ عَشَرَ."
+],
+"l-dunes-a-2a": [
+"لِجَدْوَلِ أَرْبَعَةٍ حِيلَةٌ سَهْلَةٌ: الضِّيعْفُ، ثُمَّ الضِّيعْفُ مَرَّةً أُخْرَى!"
+],
+"l-souq-b-2a": [
+"وَالْآنَ <phoneme ph=\"nuˈwazziʕu\">ا</phoneme> خَمْسَ عَشْرَةَ تَمْرَةً عَلَى <phoneme ph=\"θaˈlaːθatiʔ ʔasˤdiˈqaːʔʔ\">ا</phoneme>."
+],
+"l-oasis-b-4a": [
+"لِنُوَزِّعْ عِشْرِينَ تَمْرَةً عَلَى <phoneme ph=\"ˈxamsatiʔ ʔasˤdiˈqaːʔʔ\">ا</phoneme>."
+],
+"b-cat-bye": [
+"خَسِرْتُ قُلُوبِي السَّبْعَةَ، <phoneme ph=\"wakaˈsabtuʔ ʔasˤdiˈqaːʔʔ\">ا</phoneme>! الرَّقْمُ سَبْعَةٌ لَكُمْ."
+],
+"l-clouds-a-1a": [
+"جَدْوَلُ أَحَدَ عَشَرَ مِثْلُ الْمِرْآهْ! <phoneme ph=\"linakˈʃifhu\">ا</phoneme>.",
+"جَدْوَلُ أَحَدَ عَشَرَ <phoneme ph=\"ˈmiθlu lmirˈʔaːh\">ا</phoneme>! <phoneme ph=\"linakˈʃifuh\">ا</phoneme>."
+],
+"l-rocks-a-3a": [
+"لِلْعَدَدِ سِتَّةٍ سِرٌّ مَعَ الْأَعْدَادِ الزَّوْجِيَّةِ. <phoneme ph=\"linakˈʃifhu\">ا</phoneme>!"
+],
+"l-sea-c-1b": [
+"أَخَذَ كُلُّ صَدِيقٍ <phoneme ph=\"ˈʔarbaʕa laˈʔaːliʔʔ\">ا</phoneme>. هَذِهِ هِيَ الْقِسْمَةُ!"
+],
+"l-sea-c-1a": [
+"<phoneme ph=\"ˈmaʕana θnaˈtaː ˈʕaʃrata ˈluʔluʔa\">ا</phoneme>، وَثَلَاثَةُ أَصْدِقَاءَ. لِنُوَزِّعْهَا بِالْعَدْلِ!",
+"مَعَنَا اِثْنَتَا، عَشْرَةَ لُؤْلُؤَةً وَثَلَاثَةُ أَصْدِقَاءَ. لِنُوَزِّعْهَا بِالْعَدْلِ!"
+],
+"b-beetle-3": [
+"سِتُّ أَرْجُلٍ <phoneme ph=\"waˈlaːʔ ʔastaˈtˤiːʕu lˈharab\">ا</phoneme>!",
+"سِتُّ أَرْجُلٍ وَلَا <break strength=\"weak\"/><phoneme ph=\"ʔastaˈtˤiːʕu\">ا</phoneme> الْهَرَبَ!"
+],
+"l-sea-a-1a": [
+"وَجَدْنَا ثَلَاثَ مَحَارَاتٍ فِي قَاعِ الْبَحْرِ! <phoneme ph=\"linafˈtaħhaː wanaˈʕudda llaˈʔaːliʔʔ\">ا</phoneme>."
+],
+"look-again": [
+"لِنَنْظُرْ مَرَّةً أُخْرَى <phoneme ph=\"bihuˈduːʔʔ\">ا</phoneme>."
+],
+"l-souq-b-1a": [
+"مَعَنَا خَمْسَ عَشْرَةَ تَمْرَةً، وَكُلُّ كِيسٍ يَسَعُ ثَلَاثًا. <phoneme ph=\"ˈkam ˈkiːsan ˈnamlaʔʔ\">ا</phoneme>؟"
+],
+"b-allies": [
+"أَصْدِقَاؤُنَا <phoneme ph=\"maʕaˈnaː\">ا</phoneme>!"
+],
+"l-sea-a-6b": [
+"<phoneme ph=\"lam jataˈɣajjar ˈʃajʔʔ\">ا</phoneme>! ثَلَاثَةٌ فِي أَرْبَعَةٍ يُسَاوِي أَرْبَعَةً فِي ثَلَاثَةٍ."
+],
+"l-souq-a-1b": [
+"فِي السِّلَالِ <phoneme ph=\"ˈkulliha θnaˈtaː ˈʕaʃrata\">ا</phoneme> تَمْرَةً."
+],
+"b-jar-1": [
+"رَأَيْتُكُمْ <phoneme ph=\"biˈʕajni lˈwustˤaː\">ا</phoneme>!",
+"رَأَيْتُكُمْ بِعَيْنِي الْوُسْطَا!"
+],
+"b-worm-2": [
+"<phoneme ph=\"ʔawh\">ا</phoneme>! <phoneme ph=\"ʔinˈθanat ˈħalqah\">ا</phoneme>!",
+"أُوهْ! اِنْثَنَتْ، حَلْقَهْ!"
+],
+"sky-done": [
+"<phoneme ph=\"ʔaˈdˤaːʔʔati ssaˈmaːʔʔ\">ا</phoneme>!",
+"أَضَاأَتِ السَّمَاءْ!"
+],
+"b-worm-1": [
+"<phoneme ph=\"saʔaqˈdˤdˤimu ˈhaːða ssuˈʔaːl\">ا</phoneme>!"
+],
+"l-snow-b-3a": [
+"عَائِلَةُ سَبْعَةٍ وَتِسْعَةٍ <phoneme ph=\"waθaˈlaːθatin wasitˈtiːn\">ا</phoneme>."
+],
+"b-cat-3": [
+"<phoneme ph=\"ˈðajliː taˈdʒammada mina dˈdahʃa\">ا</phoneme>!"
+],
+"b-worm-bye": [
+"سَأَنَامُ الْآنَ فِي شَرْنَقَتِي، وَحِينَ <phoneme ph=\"ˈʔasˤħuː saʔaˈkuːnu faˈraːʃa\">ا</phoneme>! خُذُوا الرَّقْمَ تِسْعَةً."
+],
+"x-d-100": [
+"<phoneme ph=\"ˈmiʔatun ʕala kam\">ا</phoneme>."
+],
+"x-d-40": [
+"<phoneme ph=\"ʔarbaˈʕuːna ʕala kam\">ا</phoneme>."
+],
+"n-108": [
+"<phoneme ph=\"ˈmiʔatun waθaˈmaːnija\">ا</phoneme>."
+],
+"n-110": [
+"<phoneme ph=\"ˈmiʔatun waˈʕaʃara\">ا</phoneme>."
+],
+"q-d-110-10": [
+"<phoneme ph=\"ˈmiʔatun waˈʕaʃaratun ʕala ˈʕaʃara\">ا</phoneme>."
+]
+}
+}

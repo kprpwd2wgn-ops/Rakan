@@ -475,4 +475,21 @@ def build_imla():
     html=re.sub('|'.join(re.escape(k) for k in parts),lambda m:parts[m.group(0)],html)
     open(os.path.join(O,p+'.html'),'w',encoding='utf-8').write(html); print('built',p+'.html',len(html.encode())//1024,'KB')
     if p in ROBO.values(): build_robo()
-for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','verbs','imla','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_verbs() if n=='verbs' else build_imla() if n=='imla' else build_robo() if n=='robo' else build(n)
+# ---- مغامرة فنّوك (الضرب والقسمة: عشرة عوالم): python3 src/build.py fannouk  ->  fannouk.html ----
+# الصفحة هي src/fannouk/index.html، ويوضع فيها كل ما تطلبه من css/ وjs/ (الخطوط داخل css/fonts.css: Baloo Bhaijaan 2 وMarhey، رخصة SIL OFL).
+# رابط التشغيل يأخذ ملفات src/fannouk/ نفسها مفردة، وأصواته في voices/ لا في fannouk/voices/. الأصوات (براين): python3 tools/fannouk-voices.py. الفحص: node tools/fannouk-play.js
+def build_fannouk():
+    import base64, re
+    S=os.path.join(R,'fannouk'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); p='fannouk'
+    def code(m):
+        t=rd(m[1]); assert '</script' not in t.lower() and '<!--' not in t,m[1]; return '<script>\n'+t+'</script>'
+    html=rd('index.html'); about=re.search(r'name="claude:search" content="([^"]*)"',html)[1].split('. ')[0]+'.'
+    html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>\n'+rd(m[1])+'</style>',html)
+    html=re.sub(r'<script src="([^"]+)"></script>',code,html); assert not re.search(r'(src|href)="(css|js)/',html)
+    old="const DIR = 'voices';"; assert html.count(old)==1; html=html.replace(old,"const DIR = 'fannouk/voices';")
+    head='<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="فنّوك">\n'
+    head+=''.join('<meta property="og:%s" content="%s">\n'%x for x in (('title','مغامرة فنّوك'),('description',about),('type','website'),('url',B+p+'.html'),('image',B+p+'-icon-192.png')))
+    if os.path.exists(os.path.join(S,'favicon.png')): head+='<link rel="apple-touch-icon" sizes="180x180" href="%s-icon-v2.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">\n'%(p,base64.b64encode(open(os.path.join(S,'favicon.png'),'rb').read()).decode())
+    at='<meta name="theme-color"'; assert html.count(at)==1; html=html.replace(at,head+at)
+    open(os.path.join(O,p+'.html'),'w',encoding='utf-8').write(html); print('built',p+'.html',len(html.encode())//1024,'KB')
+for n in (sys.argv[1:] or list(APPS)+['ollie','genius','falcon','leveltest','wecan','wecan2','wecantest','read','science','sciencetest','sciencepaper','mission','typo','noor','dino','verbs','imla','fannouk','bathroom','bathroom2','smallbath']): build_bathroom() if n=='bathroom' else build_bathroom2() if n=='bathroom2' else build_smallbath() if n=='smallbath' else build_ollie() if n=='ollie' else build_genius() if n=='genius' else build_falcon() if n=='falcon' else build_leveltest() if n=='leveltest' else build_wecan() if n=='wecan' else build_wecan2() if n=='wecan2' else build_wecantest() if n=='wecantest' else build_read() if n=='read' else build_science() if n=='science' else build_sciencetest() if n=='sciencetest' else build_sciencepaper() if n=='sciencepaper' else build_mission() if n=='mission' else build_typo() if n=='typo' else build_noor() if n=='noor' else build_dino() if n=='dino' else build_verbs() if n=='verbs' else build_imla() if n=='imla' else build_fannouk() if n=='fannouk' else build_robo() if n=='robo' else build(n)

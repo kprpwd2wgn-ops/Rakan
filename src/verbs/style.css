@@ -242,7 +242,7 @@ section.fin{grid-template-rows:minmax(100px,1fr) auto auto auto auto;gap:8px}.fi
 .gmr[data-g=cmd]{grid-template-rows:minmax(160px,1fr) auto}.fst{min-height:380px}.gmr[data-g=fix]{grid-template-rows:minmax(220px,1fr) auto}.stps li>i{width:50px;height:50px}.stps::before{right:22px}.dayw .perch{min-height:86px}.dayw{grid-template-rows:minmax(86px,1fr) auto auto}
 .qb{min-height:64px}.qbig{min-height:96px}
 }
-@media (max-width:359px) and (max-height:600px) and (orientation:portrait){.tabs button{font-size:0}.tabs .ic{display:block;width:27px;height:27px}.vpick b{font-size:23px}}
+@media (max-width:359px) and (max-height:600px) and (orientation:portrait){.mwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.tabs span,.vpick .ic{display:none}.tabs .ic{display:block;width:27px;height:27px}.vpick{padding:0 6px}.vpick b{font-size:23px}.rnd2{width:48px}}
 /* الجوال على جنبه: المشهد في نصف، والكلام والأزرار في نصف */
 @media (max-height:500px) and (orientation:landscape){
 .scr{gap:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.top h1,.hm h1{font-size:20px}.rnd{width:44px;height:44px;box-shadow:0 3px 0 var(--edge)}.pill{height:42px}.bt{min-height:48px;padding:3px 16px;box-shadow:0 4px 0 var(--edge)}.rcard{min-height:0;padding:7px 14px;font-size:19px;gap:3px}.perch,.stg{min-height:0}.body{width:100%}

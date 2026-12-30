@@ -84,7 +84,7 @@ const pickVerb = f => {
 };
 SCR.mach = (root, arg) => {
   if (arg) { const [p, d] = arg.split('|'); if (VB[p]) MACH.v = VB[p]; if (d) { MACH.from = d[0]; MACH.to = d[1]; } } if (!MACH.v) MACH.v = VB['كَتَبَ'];
-  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch" aria-label="شاهد">${ico('eye')}شاهد</button><button role="tab" data-m="do" aria-label="حوّل أنت">${ico('hand')}حوّل أنت</button></div><div class="rhost"></div></div>`;
+  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch" aria-label="شاهد">${ico('eye')}<span>شاهد</span></button><button role="tab" data-m="do" aria-label="حوّل أنت">${ico('hand')}<span>حوّل أنت</span></button></div><div class="rhost"></div></div>`;
   const host = $('.rhost', root), bar = $('.dirs', root), tabs = () => $$('.tabs button', root).forEach(b => b.setAttribute('aria-selected', b.dataset.m === MACH.mode));
   const show = () => {
     ALIVE.forEach(s => s.end()); ALIVE = []; if (MACH.run) MACH.run.dead = true; VO.stop(); host.replaceChildren(); $('.vpick b', root).textContent = MACH.v.p; tabs();

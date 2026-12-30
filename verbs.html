@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فَعْلول يحوّل الأفعال</title>
-<meta name="claude:search" content="برنامج عربي للأطفال يشرح تحويل الفعل من الماضي إلى المضارع والأمر والعكس. الحرباء فعلول تأخذ بلسانها الحرف الذي يُحذف وتضع الحرف الذي يُزاد، خطوة خطوة، في مئتين وخمسة وأربعين فعلًا. فيه دروس قصيرة على شجرة الأفعال، وألعاب، ودفتر للأفعال، واختبار، وصفحة للوالدين.">
+<meta name="claude:search" content="برنامج عربي للأطفال يشرح تحويل الفعل من الماضي إلى المضارع والأمر والعكس. الحرباء فعلول تأخذ بلسانها الحرف الذي يُحذف وتضع الحرف الذي يُزاد، خطوة خطوة، في مئتين وستة وأربعين فعلًا. فيه دروس قصيرة على شجرة الأفعال، وألعاب، ودفتر للأفعال، واختبار، وصفحة للوالدين.">
 <meta name="theme-color" content="#E6F4DA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E241D" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -263,7 +263,7 @@ section.fin{grid-template-rows:minmax(100px,1fr) auto auto auto auto;gap:8px}.fi
 .gmr[data-g=cmd]{grid-template-rows:minmax(160px,1fr) auto}.fst{min-height:380px}.gmr[data-g=fix]{grid-template-rows:minmax(220px,1fr) auto}.stps li>i{width:50px;height:50px}.stps::before{right:22px}.dayw .perch{min-height:86px}.dayw{grid-template-rows:minmax(86px,1fr) auto auto}
 .qb{min-height:64px}.qbig{min-height:96px}
 }
-@media (max-width:359px) and (max-height:600px) and (orientation:portrait){.tabs button{font-size:0}.tabs .ic{display:block;width:27px;height:27px}.vpick b{font-size:23px}}
+@media (max-width:359px) and (max-height:600px) and (orientation:portrait){.mwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.tabs span,.vpick .ic{display:none}.tabs .ic{display:block;width:27px;height:27px}.vpick{padding:0 6px}.vpick b{font-size:23px}.rnd2{width:48px}}
 /* الجوال على جنبه: المشهد في نصف، والكلام والأزرار في نصف */
 @media (max-height:500px) and (orientation:landscape){
 .scr{gap:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.top h1,.hm h1{font-size:20px}.rnd{width:44px;height:44px;box-shadow:0 3px 0 var(--edge)}.pill{height:42px}.bt{min-height:48px;padding:3px 16px;box-shadow:0 4px 0 var(--edge)}.rcard{min-height:0;padding:7px 14px;font-size:19px;gap:3px}.perch,.stg{min-height:0}.body{width:100%}
@@ -1017,7 +1017,7 @@ const pickVerb = f => {
 };
 SCR.mach = (root, arg) => {
   if (arg) { const [p, d] = arg.split('|'); if (VB[p]) MACH.v = VB[p]; if (d) { MACH.from = d[0]; MACH.to = d[1]; } } if (!MACH.v) MACH.v = VB['كَتَبَ'];
-  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch" aria-label="شاهد">${ico('eye')}شاهد</button><button role="tab" data-m="do" aria-label="حوّل أنت">${ico('hand')}حوّل أنت</button></div><div class="rhost"></div></div>`;
+  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch" aria-label="شاهد">${ico('eye')}<span>شاهد</span></button><button role="tab" data-m="do" aria-label="حوّل أنت">${ico('hand')}<span>حوّل أنت</span></button></div><div class="rhost"></div></div>`;
   const host = $('.rhost', root), bar = $('.dirs', root), tabs = () => $$('.tabs button', root).forEach(b => b.setAttribute('aria-selected', b.dataset.m === MACH.mode));
   const show = () => {
     ALIVE.forEach(s => s.end()); ALIVE = []; if (MACH.run) MACH.run.dead = true; VO.stop(); host.replaceChildren(); $('.vpick b', root).textContent = MACH.v.p; tabs();

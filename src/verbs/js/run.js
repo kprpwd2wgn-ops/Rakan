@@ -7,7 +7,7 @@ const WHYOF = { addYu: 'yu', addYa: 'ya', suk1: 'suk1', earD: 'ear', earK: 'ear'
 const PROMPT = s => { const a = s.ask; return a.k === 'del' ? 'الْمِسِ الحرف الذي نحذفه' : a.k === 'har' ? 'أيّ حركة نضع على الحرف الملوّن؟' : a.k === 'sub' ? 'ماذا يصير الحرف الملوّن؟' : a.k === 'yes' ? 'هل نزيد ألفًا في أوله؟' : a.opts === YAS ? 'أيّ ياء نزيد في أوله؟' : a.opts === ALS ? 'أيّ ألف نزيد في أوله؟' : 'أيّ حرف علة يعود؟'; };
 class Run {
   constructor(host, v, from, to, o = {}) {
-    Object.assign(this, { v, from, to, o, i: 0, bad: 0, why: '' }); this.S = STEPS(v, from, to); this.st = [v[FORM[from]], ...this.S.map(s => s.st)]; this.mode = o.mode || 'watch';
+    Object.assign(this, { v, from, to, o, i: 0, bad: 0, why: '' }); VO.warm(v); this.S = STEPS(v, from, to); this.st = [v[FORM[from]], ...this.S.map(s => s.st)]; this.mode = o.mode || 'watch';
     this.n = el(`<section class="run"><div class="stg" data-t="${from}">${o.bare ? '' : `<div class="way"><span class="chip" data-t="${from}">${TN[from]}</span>${ico('next')}<span class="chip" data-t="${to}">${TN[to]}</span></div>`}<div class="dots" aria-hidden="true">${this.S.map(() => '<i></i>').join('')}</div></div><div class="rcard" aria-live="polite"></div><div class="rctl"></div></section>`);
     host.append(this.n); this.stage = stageIn($('.stg', this.n)); this.card = $('.rcard', this.n); this.ctl = $('.rctl', this.n); this.stage.svg.addEventListener('click', e => this.tapWord(e)); this.stage.word.plan(this.st); this.reset();
   }
@@ -84,7 +84,7 @@ const pickVerb = f => {
 };
 SCR.mach = (root, arg) => {
   if (arg) { const [p, d] = arg.split('|'); if (VB[p]) MACH.v = VB[p]; if (d) { MACH.from = d[0]; MACH.to = d[1]; } } if (!MACH.v) MACH.v = VB['كَتَبَ'];
-  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch">${ico('eye')}شاهد</button><button role="tab" data-m="do">${ico('hand')}حوّل أنت</button></div><div class="rhost"></div></div>`;
+  root.innerHTML = `${top1('آلة التحويل')}<div class="mwrap"><div class="mbar"><button class="vpick" data-k="pick"><small>الفعل</small><b class="nsk"></b>${ico('search')}</button><button class="rnd2" data-k="dice" aria-label="فعل عشوائي">${ico('dice')}</button></div><div class="dirs" role="group" aria-label="من زمن إلى زمن"></div><div class="tabs" role="tablist"><button role="tab" data-m="watch" aria-label="شاهد">${ico('eye')}شاهد</button><button role="tab" data-m="do" aria-label="حوّل أنت">${ico('hand')}حوّل أنت</button></div><div class="rhost"></div></div>`;
   const host = $('.rhost', root), bar = $('.dirs', root), tabs = () => $$('.tabs button', root).forEach(b => b.setAttribute('aria-selected', b.dataset.m === MACH.mode));
   const show = () => {
     ALIVE.forEach(s => s.end()); ALIVE = []; if (MACH.run) MACH.run.dead = true; VO.stop(); host.replaceChildren(); $('.vpick b', root).textContent = MACH.v.p; tabs();

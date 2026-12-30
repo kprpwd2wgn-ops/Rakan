@@ -44,6 +44,8 @@ const VO = {
     return this.packs[name] || (this.packs[name] = get(url).then(ab => ab || (url.includes('?') ? get(url.split('?')[0]) : null)).then(ab => { if (!ab) delete this.packs[name]; return ab; }));
   },
   fetch(...names) { this.ready(() => names.forEach(n => this.pack(n))); },
+  /* حزمة فعل اختير للسؤال أو الآلة تُحضَّر قبل أن يُقال */
+  warm(v) { if (this.idx && ST.set.vo && v) { const e = this.idx.c[this.key(v.p)]; if (e) this.pack(e[0]); } return v; },
   clip(k) {
     if (this.bufs.has(k)) return this.bufs.get(k); const e = this.idx && this.idx.c[k]; if (!e || !this.ctx) return Promise.resolve(null);
     const p = this.pack(e[0]).then(ab => ab ? new Promise(res => { try { const d = this.ctx.decodeAudioData(ab.slice(e[1], e[1] + e[2]), res, () => res(null)); if (d && d.catch) d.catch(() => res(null)); } catch (err) { res(null); } }) : null).then(b => { if (!b) this.bufs.delete(k); return b; });

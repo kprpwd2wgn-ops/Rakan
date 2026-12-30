@@ -4,7 +4,7 @@
 const LAST = [];                                       /* آخر الأفعال التي ظهرت، حتى لا يتكرر فعل قريبًا */
 const pickV = (o = {}) => {
   if (o.v) return typeof o.v === 'string' ? VB[o.v] : o.v; let L = BANK.filter(v => (!o.k || o.k.includes(v.k)) && v.l <= (o.l || 1) && (!o.f || o.f(v))); const N = L.filter(v => !LAST.includes(v.p)); if (N.length) L = N;
-  const v = one(L); LAST.push(v.p); if (LAST.length > 26) LAST.shift(); return v;
+  const v = one(L); LAST.push(v.p); if (LAST.length > 26) LAST.shift(); return VO.warm(v);
 };
 /* ثلاثة أخطاء أو أكثر من WRONG، والأقرب إلى الصعوبة المطلوبة أولًا */
 const wrongs = (v, to, n = 3, lv = 2.4) => mixUp(WRONG(v, to)).sort((a, b) => Math.abs(a[2] - lv) - Math.abs(b[2] - lv)).slice(0, n);

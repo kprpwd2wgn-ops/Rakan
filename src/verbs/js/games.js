@@ -76,7 +76,7 @@ const GAMES = {
   fly: {
     t: 'لسان فعلول', sub: 'كُل الزمن المطلوب وحده', how: 'الذباب يحمل أفعالًا. المس كل ذبابة عليها الزمن المطلوب، واترك الباقي يطير.', need: 'kin4',
     play: G => {
-      G.area.innerHTML = '<p class="ftop"></p><div class="fst stg"></div>'; const H = $('.fst', G.area), N = $('.ftop', G.area), OR = mixUp(['p', 'm', 'a']), S = stageIn(H, { solo: 1, side: 1, sc: [.4, .6], t: OR[0] }); let T = OR[0], r = 0, got = 0, L = [], last = performance.now(), gap = 0, busy = false, queue = null, msg = 0; const LH = innerWidth > 759 ? 124 : 94, COL = ['#8AB6F9', '#FF9BB3', '#FFD35C', '#B9C6BF', '#7FD6D0'];
+      G.area.innerHTML = '<p class="ftop"></p><div class="fst stg"></div>'; const H = $('.fst', G.area), N = $('.ftop', G.area), OR = mixUp(['p', 'm', 'a']), S = stageIn(H, { solo: 1, side: 1, sc: [.4, .6], t: OR[0] }); let T = OR[0], r = 0, got = 0, L = [], last = performance.now(), gap = 0, busy = false, queue = null, msg = 0; const LH = (() => { const b = el(`<button class="bug">${BUG('#fff')}<span class="nsk">كَتَبَ</span></button>`); H.append(b); const n = b.offsetHeight; b.remove(); return Math.min(innerWidth > 759 ? 124 : 94, Math.max(60, H.clientHeight - n - 20)); })(), COL = ['#8AB6F9', '#FF9BB3', '#FFD35C', '#B9C6BF', '#7FD6D0'];
       const head = () => { N.className = 'ftop'; N.innerHTML = `<span>المس كل فعل</span>${chip(T)}`; gdots(G, r * 5 + got, 15); };
       const put = (b, k = 1) => { b.n.style.transform = `translate(${b.x.toFixed(1)}px,${(b.y + (b.eat ? 0 : Math.sin(b.a) * 7)).toFixed(1)}px)${k === 1 ? '' : ` scale(${k.toFixed(3)})`}`; };
       const spawn = () => {

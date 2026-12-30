@@ -110,14 +110,14 @@ def sound(word, first, last):
 
 
 def aah(word, first):
-    """The IPA of a word in «اة» before a pause («الْحَيَاةِ» = lħaˈjaːh), or None."""
-    m = re.fullmatch('(%s)?(ال)?(%s)' % ('|'.join(PREFIX), '|'.join(AAH)), _bare(unicodedata.normalize('NFC', word)))
+    """The IPA of a word in «اة» before a pause («الْحَيَاةِ» = lħaˈjaːh, «لِلصَّلَاةِ» = lisˤsˤaˈlaːh), or None."""
+    m = re.fullmatch('(%s)?(ال|لل)?(%s)' % ('|'.join(PREFIX), '|'.join(AAH)), _bare(unicodedata.normalize('NFC', word)))
     if not m:
         return None
     pre, al, stem = m.groups()
     head = PREFIX.get(pre, '')
     if al:
-        head += ('' if head or not first else 'a') + SUN.get(stem[0], 'l')
+        head += ('li' if al == 'لل' else '' if head or not first else 'a') + SUN.get(stem[0], 'l')
     return head + AAH[stem]
 
 

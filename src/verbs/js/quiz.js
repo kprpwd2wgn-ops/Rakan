@@ -1,5 +1,5 @@
 /* ===== الأسئلة =====
-   ASK[نوع](خيارات) يصنع سؤالًا: {v, dir, p نص السؤال, big ما يُعرض, o الاختيارات [{h, ok, why, say}], lay شكلها, line سببها حين لا سبب للاختيار}
+   ASK[نوع](خيارات) يصنع سؤالًا: {v, dir, p نص السؤال, big ما يُعرض, o الاختيارات [{h, ok, why, say}], lay شكلها, hear يُقال say وحده حين يظهر السؤال, full ما يُكتب مكان الجملة بعد الجواب}
    QZ(مكان، سؤال، بعد الإجابة) يعرضه ويصححه فورًا، ويقول سبب الخطأ */
 const LAST = [];                                       /* آخر الأفعال التي ظهرت، حتى لا يتكرر فعل قريبًا */
 /* كم صيغة من الفعل لها صوت؛ والذي يُسمع أكثر يأتي أكثر */
@@ -44,10 +44,10 @@ const QZ = (host, q, done, o = {}) => {
   if (!q.big) $('.qbig', n).remove(); host.append(n); let over = false; const F = $('.qf', n), ch = $('.cham', n);
   const pick = (x, b) => {
     if (over) return; over = true; const ok = !!x.ok, B = $$('.qb', n), good = q.o.findIndex(y => y.ok); B.forEach(y => { y.disabled = true; }); B[good].classList.add('ok'); if (!ok) { b.classList.add('no'); SFX.no(); ch.classList.add('no'); } else { SFX.ok(); ch.classList.add('hop'); burstAt(b, 12, { v: 300 }); }
-    const g = $('.gap', n); if (g) g.innerHTML = `<b class="vb">${tk(q.fillw || (q.fill ? tokOf(q.v, q.fill) : ''))}</b>`; if (q.end) { const h = $('.qbig .hu', n); if (h) h.outerHTML = wd(q.end, 'hu" data-t="' + (q.dir ? q.dir[1] : 'm')); }
+    const g = $('.gap', n); if (g) g.innerHTML = `<b class="vb">${tk(q.fillw || (q.fill ? tokOf(q.v, q.fill) : ''))}</b>`; if (q.full) $('.qbig .sen', n).innerHTML = q.full; if (q.end) { const h = $('.qbig .hu', n); if (h) h.outerHTML = wd(q.end, 'hu" data-t="' + (q.dir ? q.dir[1] : 'm')); }
     const line = ok ? '' : whyLine(x.why); n.classList.add(ok ? 'good' : 'bad'); F.innerHTML = `${line ? `<p class="rw">${tk(line)}</p>` : ok ? '' : ''}<button class="bt g big" data-n><span>التالي</span>${ico('next')}</button>`; if (!o.quiet) note(q.v, q.dir, ok, x.why);
     const nx = $('[data-n]', F); let went = false; const on = () => { if (went) return; went = true; VO.stop(); done(ok, q); }; nx.onclick = () => { SFX.tap(); on(); }; nx.focus({ preventScroll: true });
     const s = ok ? q.o[good].say || q.end : line; tell(s || '', { on: ok ? null : $('.rw', F) }).then(r => { if (ok && !went && n.isConnected && r !== 'stop') setTimeout(() => { if (n.isConnected) on(); }, 900 * SPEED); }); F.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
-  $$('.qb', n).forEach((b, i) => { b.onclick = () => pick(q.o[i], b); }); return n;
+  $$('.qb', n).forEach((b, i) => { b.onclick = () => pick(q.o[i], b); }); if (q.hear) { const e = $('.ear', n); e.classList.add('on', 'xl'); VO.say(q.say).then(() => e.classList.remove('on')); } return n;
 };

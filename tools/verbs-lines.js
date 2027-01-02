@@ -1,6 +1,6 @@
 // قائمة كل ما يُقال في «فعلول يحوّل الأفعال»: يفتح verbs.html ويجمع الأسطر من البرنامج نفسه، ويكتبها في verbs-lines.json.
 // الاستعمال: node tools/verbs-lines.js      (بعد البناء؛ ثم python3 tools/verbs-voices.py، ثم node tools/verbs-play.js voice)
-// لكل سطر: id مفتاحه في packs.json، وtext نصه المشكول، وpack الحزمة، وkind نوعه: w فعل وحده (يُقال بحركة آخره)، n اسم وحده، s جملة، x شرح.
+// لكل سطر: id مفتاحه في packs.json، وtext نصه المشكول، وpack الحزمة، وkind نوعه: w فعل وحده (يُقال بحركة آخره)، n اسم وحده، s جملة، x شرح، h جملة قالها حامد كاملة في برنامج آخر (تُنسخ ولا تُسجَّل).
 // لا يُقال غيرها: لا تعليمات ولا عناوين ولا مديح (قاعدة الأم)، فهذه تُكتب على الشاشة فقط.
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), ROOT = path.join(__dirname, '..');
 (async () => {
@@ -13,6 +13,8 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
     for (const l of LES) { for (const s of l.s) if (s[0] === 'say') add(s[1], 'les', 'x'); add(l.r, 'les', 'x'); }
     NOUN.forEach(w => add(w, 'les', 'n')); for (const k in ACTS) for (const t of 'pma') add(actSay(k, t), 'act', 's');
     BANK.forEach((v, i) => { const n = 1 + (i / 24 | 0); for (const t of 'pma') add(v[t], 'w' + n, 'w'); for (const t of 'pma') add(v['s' + t], 's' + n, 's'); });
+    /* جمل قالها حامد كاملة (content/heard.txt): كل ثماني جمل حزمة، فلا تُحمّل اللعبة إلا القليل */
+    SAIDL.forEach((x, i) => add(x.s, 'h' + (1 + (i / 8 | 0)), 'h'));
     return [...out.values()];
   });
   await b.close();

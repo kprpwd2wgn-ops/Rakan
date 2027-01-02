@@ -1,5 +1,5 @@
 /* ===== الألعاب =====
-   GAMES[اسم] = {t اسمها، sub سطر قصير، how كيف نلعب (يُكتب ولا يُقال)، need الدرس الذي يسبقها في رحلة اليوم، play(G)}.
+   GAMES[اسم] = {t اسمها، sub سطر قصير، how كيف نلعب (يُكتب ولا يُقال)، need الدرس الذي يسبقها في رحلة اليوم، ears لعبة تُسمع فلا تظهر بلا صوت، play(G)}.
    G اللعبة الجارية: area مكانها، st شريط حالها، ok وno ما أصابه من أول مرة وما أخطأ فيه، hint() ما الذي يُضغط الآن (للتجربة الآلية).
    النجوم من صحة الجواب لا من السرعة، إلا سباق الدقيقة */
 let GM = null;
@@ -8,6 +8,17 @@ const GKIN = () => [...new Set([...KNOWK(), 'sal', 'fa3', 'faa'])];
 const GDIR = () => { const K = KNOWN(); return K.length ? K : ['pm']; };
 const gdots = (G, n, of) => { G.st.innerHTML = of > 10 ? `<b class="gnum">${AR(n)}<small>/${AR(of)}</small></b>` : `<span class="gdt" role="img" aria-label="${AR(n)} من ${AR(of)}">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`; };
 const still = G => !G.over && G.area.isConnected;
+/* اختيارات تحت المسرح [[ما يُكتب، سبب الخطأ أو لا شيء للصحيح]]: الخطأ يُشطب ويُكتب سببه، وتنتهي بالصحيح. F سطر السبب، d الاتجاه الذي يُحسب له */
+const gpick = (G, S, O, F, L, v, d = null) => new Promise(done => {
+  let miss = 0; O.className = 'qo ' + (L.length === 4 ? 'g2' : 'col3'); O.replaceChildren(); F.textContent = '';
+  mixUp(L).forEach(([h, why]) => {
+    const b = el(`<button class="qb">${h}</button>`); O.append(b); if (!why) G.hint = () => b.disabled ? null : b;
+    b.onclick = () => {
+      if (why) { SFX.no(); b.disabled = true; b.classList.add('no'); S.cls('no', 600); if (!miss++) { G.no++; note(v, d, false, why); } const l = whyLine(why); F.textContent = tk(l); tell(l); return; }
+      G.hint = () => null; SFX.ok(); $$('.qb', O).forEach(x => { x.disabled = true; }); b.classList.add('ok'); F.textContent = ''; if (!miss) { G.ok++; note(v, d, true); } done();
+    };
+  });
+});
 
 /* ---------- الرسوم ---------- */
 const MINI = (t, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${CHAM({ t, skin: ST.skin })}</g>`;
@@ -21,6 +32,7 @@ const EYE = '<svg viewBox="-34 -34 68 68" aria-hidden="true"><circle class="ln" 
 const TXT = (s, x, y, z, c = '#12352B') => `<text x="${x}" y="${y}" text-anchor="middle" class="nskt" style="font-size:${z}px;fill:${c}">${s}</text>`;
 const GART = {
   cmd: () => gsvg(BOUGH + MINI('a', 74, 18, .5) + '<path class="ln" d="M6 12h82v42H56L44 68V54H6Z" fill="#fff"/>' + TXT('اِقْفِزْ!', 47, 43, 27)),
+  tel: () => gsvg(BOUGH + MINI('p', 106, 43, .37) + `<g class="talk" transform="translate(2 0) scale(.6)">${FONE.replace(/<\/?svg[^>]*>/g, '')}</g>`),
   fly: () => gsvg(BOUGH + MINI('m', 84, 30, .44) + '<path d="M96 76Q70 60 44 38" stroke="#E4577A" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(36 32) scale(.8)">' + BUG('#8AB6F9').replace(/<\/?svg[^>]*>/g, '') + '</g>'),
   train: () => gsvg(`<path class="ln" d="M0 121h200" fill="none"/><g transform="translate(4 38) scale(.62)">${ENG.replace(/<\/?svg[^>]*>/g, '')}</g>` + [['#F28C28', 68], ['#27B583', 112], ['#9464DB', 156]].map(([c, x]) => `<rect class="ln" x="${x}" y="58" width="38" height="46" rx="6" fill="${c}"/><rect class="ln" x="${x + 6}" y="48" width="26" height="16" rx="4" fill="#F3DDB3"/><circle class="ln" cx="${x + 10}" cy="110" r="8" fill="#8FA79A"/><circle class="ln" cx="${x + 28}" cy="110" r="8" fill="#8FA79A"/>`).join('')),
   fix: () => gsvg('<rect class="ln" x="14" y="26" width="172" height="86" rx="18" fill="#fff"/>' + TXT('يَكْتُبْ', 92, 84, 50) + `<g transform="translate(146 42) scale(.72)">${WORM}</g>`),
@@ -29,12 +41,14 @@ const GART = {
 };
 
 /* ---------- إطار اللعبة ---------- */
-SCR.games = root => { root.innerHTML = `${top1('الألعاب')}<div class="gms">${Object.entries(GAMES).map(([k, g]) => { const r = ST.G[k]; return `<button class="gm" data-a="go:game:${k}"><span class="gart">${GART[k]()}</span><b>${g.t}</b><small>${g.sub}</small>${r && r.n ? `<span class="gsr">${starRow(r.st)}${r.hi ? `<em>أفضل عدد: ${AR(r.hi)}</em>` : ''}</span>` : '<span class="nw">جديدة</span>'}</button>`; }).join('')}</div>`; };
+/* لعبة السمع تظهر حيث توجد الجمل المسجّلة؛ وإذا أطفأ الطفل الصوت بقيت، وزرها يشغّله */
+const GALL = () => Object.keys(GAMES).filter(k => !GAMES[k].ears || canHear());
+SCR.games = root => { root.innerHTML = `${top1('الألعاب')}<div class="gms">${GALL().map(k => { const g = GAMES[k], r = ST.G[k]; return `<button class="gm" data-a="go:game:${k}"><span class="gart">${GART[k]()}</span><b>${g.t}</b><small>${g.sub}</small>${r && r.n ? `<span class="gsr">${starRow(r.st)}${r.hi ? `<em>أفضل عدد: ${AR(r.hi)}</em>` : ''}</span>` : '<span class="nw">جديدة</span>'}</button>`; }).join('')}</div>`; if (!VO.idx) VO.ready(() => { if (root.isConnected) SCR.games(root); }); };
 SCR.game = (root, arg) => {
-  const [a, j] = String(arg || 'fly').split(':'), id = GAMES[a] ? a : 'fly', g = GAMES[id];
-  root.innerHTML = `<header class="top play"><button class="rnd" data-a="gquit" aria-label="خروج">${ico('close')}</button><h1>${g.t}</h1><div class="gst" aria-live="polite"></div></header><div class="gmr" data-g="${id}"><section class="gin"><div class="gart">${GART[id]()}</div><p class="rl">${g.how}</p><button class="bt g big puls" data-k>${ico('play')}<span>العب</span></button></section></div>`;
+  const [a, j] = String(arg || 'fly').split(':'), id = GAMES[a] && (!VO.idx || GALL().includes(a)) ? a : 'fly', g = GAMES[id], mute = g.ears && !ST.set.vo;
+  root.innerHTML = `<header class="top play"><button class="rnd" data-a="gquit" aria-label="خروج">${ico('close')}</button><h1>${g.t}</h1><div class="gst" aria-live="polite"></div></header><div class="gmr" data-g="${id}"><section class="gin"><div class="gart">${GART[id]()}</div><p class="rl">${g.how}</p><button class="bt g big puls" data-k>${ico(mute ? 'say' : 'play')}<span>${mute ? 'شغّل الصوت والعب' : 'العب'}</span></button></section></div>`;
   const G = GM = { id, g, day: j === 'day', root, area: $('.gmr', root), st: $('.gst', root), ok: 0, no: 0, over: false, off: [] }, b = $('[data-k]', root);
-  G.hint = () => b; b.onclick = () => { SFX.whoosh(); G.hint = () => null; G.area.replaceChildren(); G.on = true; g.play(G); };
+  G.hint = () => b; b.onclick = async () => { if (g.ears && !canHear()) { await VO.load(); if (G.over || G.on) return; if (!canHear()) return void toast('الأصوات لم تصل بعد', 'mute'); } if (mute) { ST.set.vo = 1; SV.save(); } SFX.whoosh(); G.hint = () => null; G.area.replaceChildren(); G.on = true; g.play(G); };
   return () => { G.over = true; G.off.forEach(f => f()); G.off = []; if (GM === G) GM = null; };
 };
 ACT.gquit = async () => { const G = GM; if (G && G.on && !G.over && G.ok + G.no > 2 && !(await ask('نوقف اللعبة؟', 'لن تُحسب هذه الجولة.', 'نعم', 'أكمل اللعب'))) return; back1(); };
@@ -52,18 +66,12 @@ const GAMES = {
       G.area.innerHTML = '<div class="cst stg" data-t="a"></div><section class="cbox"><p class="qp"></p><p class="sen bub"></p><div class="qo"></div><p class="rw" aria-live="polite"></p></section>';
       const S = stageIn($('.cst', G.area), { solo: 1, side: 2, sc: [.8, .7], t: 'a' }), P = mixUp(Object.keys(ACTS)).slice(0, 5), Q = $('.qp', G.area), B = $('.bub', G.area), O = $('.qo', G.area), F = $('.rw', G.area), hard = !!ST.L.ma1;
       const ASKS = { a: 'مُرْ فعلول! أيّ فعل يأمره؟', m: 'ماذا يفعل فعلول الآن؟', p: 'توقّف. ماذا فعل فعلول؟' };
-      const step = (p, t) => new Promise(done => {
-        const v = VB[p], w = t === 'p' ? v.p.replace(/^اِ/, 'ا') : v[t], full = actSay(p, t); S.tense(t); $('.cst', G.area).dataset.t = t; Q.textContent = ASKS[t]; F.textContent = ''; let miss = 0;
+      const step = async (p, t) => {
+        const v = VB[p], w = t === 'p' ? v.p.replace(/^اِ/, 'ا') : v[t], full = actSay(p, t); S.tense(t); $('.cst', G.area).dataset.t = t; Q.textContent = ASKS[t];
         const put = x => { B.innerHTML = full.split(w).map(tk).join(x ? `<b class="vb" data-t="${t}">${tk(w)}</b>` : `<span class="gap" data-t="${t}"><i></i></span>`); }; put(0);
-        const L = [[w, ''], ...['p', 'm', 'a'].filter(x => x !== t).map(x => [v[x], ISW[x]])]; if (hard) L.push(...wrongs(v, t, 1, 2.6)); O.className = 'qo ' + (L.length === 4 ? 'g2' : 'col3'); O.innerHTML = '';
-        mixUp(L).forEach(([h, why]) => {
-          const b = el(`<button class="qb">${wd(h)}</button>`); O.append(b); if (!why) G.hint = () => b.disabled ? null : b;
-          b.onclick = async () => {
-            if (why) { SFX.no(); b.disabled = true; b.classList.add('no'); S.cls('no', 600); if (!miss++) { G.no++; note(v, null, false); } const l = whyLine(why); F.textContent = tk(l); tell(l); return; }
-            G.hint = () => null; SFX.ok(); $$('.qb', O).forEach(x => { x.disabled = true; }); b.classList.add('ok'); F.textContent = ''; if (!miss) { G.ok++; note(v, null, true); } put(1); done(full);
-          };
-        });
-      });
+        const L = [[w, ''], ...['p', 'm', 'a'].filter(x => x !== t).map(x => [v[x], ISW[x]])]; if (hard) L.push(...wrongs(v, t, 1, 2.6));
+        await gpick(G, S, O, F, L.map(([h, why]) => [wd(h), why]), v); put(1); return full;
+      };
       for (let i = 0; i < P.length && still(G); i++) {
         gdots(G, i, P.length); const say = async s => { const r = await tell(s); if (still(G)) await wait(r === 'end' ? 500 : 1700); };
         const f = await step(P[i], 'a'); if (!still(G)) return; const stop = doAct(S, ACTS[P[i]][0]); G.off = [stop]; await say(f); if (!still(G)) return;
@@ -72,6 +80,8 @@ const GAMES = {
       if (still(G)) { gdots(G, P.length, P.length); gEnd(G, { sub: 'أمرته، ورأيته، وحكيت عنه.' }); }
     },
   },
+  /* ---------- هاتف الغابة: جمل كاملة بصوت حامد (ears.js) ---------- */
+  tel: { t: 'هاتف الغابة', sub: 'اسمع الجملة والتقط فعلها', how: 'ترنّ زهرة الهاتف. المسها واسمع الجملة، ثم اختر الفعل الذي سمعته، وحوّله.', need: 'pm1', ears: 1, play: G => TEL(G) },
   /* ---------- لسان فعلول: ذباب عليه أفعال، ونأكل زمنًا واحدًا ---------- */
   fly: {
     t: 'لسان فعلول', sub: 'كُل الزمن المطلوب وحده', how: 'الذباب يحمل أفعالًا. المس كل ذبابة عليها الزمن المطلوب، واترك الباقي يطير.', need: 'kin4',
@@ -104,7 +114,7 @@ const GAMES = {
     play: G => {
       G.area.innerHTML = `<div class="tq"><div class="tnx" aria-hidden="true"></div><div class="tcur"></div></div><p class="rw" aria-live="polite"></p><div class="rail"><div class="train">${['p', 'm', 'a'].map(t => `<button class="wag" data-t="${t}" aria-label="عربة ${TNA[t]}"><span class="sl"><i></i><i></i><i></i></span><b>${TN[t]}</b><u></u><u></u></button>`).join('')}${ENG}</div></div>`;
       const C = $('.tcur', G.area), X = $('.tnx', G.area), F = $('.rw', G.area), TR = $('.train', G.area), W = $$('.wag', G.area), box = (x, c = '') => `<div class="box ${c}"><i></i>${wd(x.v[x.t])}</div>`; let q = [], n = 0, fill, cur, busy = false, miss = 0, trip = 0; const K = [...new Set([...EASY, ...KNOWK()])];
-      const load = () => { fill = { p: 0, m: 0, a: 0 }; $$('.sl i', TR).forEach(i => { i.innerHTML = ''; i.className = ''; }); q = mixUp(['p', 'p', 'p', 'm', 'm', 'm', 'a', 'a', 'a']).map(t => ({ t, v: pickV({ k: K, l: trip ? 2 : 1 }) })); };
+      const load = () => { fill = { p: 0, m: 0, a: 0 }; $$('.sl i', TR).forEach(i => { i.innerHTML = ''; i.className = ''; }); q = mixUp(['p', 'p', 'p', 'm', 'm', 'm', 'a', 'a', 'a']).map(t => ({ t, v: pickV({ k: K, l: trip ? 2 : 1, f: v => v.p !== v.a }) })); }; /* شَمَّ ماضٍ وأمر معًا: لا يُسأل عن زمنه وحده */
       const next = () => {
         cur = q.shift(); miss = 0; gdots(G, n, 18); if (!cur) return leave1(); C.innerHTML = box(cur, 'in'); X.innerHTML = q.slice(0, 2).map(x => box(x, 'sm')).join(''); busy = false; const b = C.firstElementChild; let p0 = null;
         b.onpointerdown = e => { if (busy) return; p0 = [e.clientX, e.clientY]; try { b.setPointerCapture(e.pointerId); } catch (x) { } b.classList.add('drag'); };

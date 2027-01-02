@@ -404,13 +404,13 @@ def sure(s):
     return s[0] <= 1.2 and s[1] >= .35 and s[2] >= .8
 
 
-def weigh(part, top=5):
+def weigh(part, top=5, only=()):
     """أفضل قصاصات كل فعل تُسمع أربع مرات، ثم أصحّ اثنتين ست مرات أخرى (steady). وما سُمع من قبل لا يُعاد. يكتب steady-k-n-….json"""
     k, n = part
     old, want = weighed(), lambda o: g2p.phones(o['v'])[0]['full']
     by = collections.defaultdict(list)
     for o in heard(True):
-        if o['far'] < 3 and int(hashlib.sha1(o['v'].encode()).hexdigest(), 16) % n == k:
+        if o['far'] < 3 and (not only or o['v'] in only) and int(hashlib.sha1(o['v'].encode()).hexdigest(), 16) % n == k:
             by[o['v']].append(o)
     todo = []
     for v, O in by.items():
@@ -432,7 +432,7 @@ def weigh(part, top=5):
     again = [i for q in near.values() for i in q]
     for i, s in zip(again, steady([(want(todo[i]), CACHE / 'cuts' / f"{todo[i]['name']}.wav") for i in again], 3, 2, 10) if again else []):
         S[i] = (*(round((2 * a + 3 * b) / 5, 2) for a, b in zip(S[i][:3], s[:3])), s[3])
-    (CACHE / f'steady-{k}-{n}-{len(old)}.json').write_text(json.dumps({o['name']: [o['v'], *s] for o, s in zip(todo, S)}, ensure_ascii=False), encoding='utf-8')
+    (CACHE / f"steady-{k}-{n}-{len(old)}{'-only' if only else ''}.json").write_text(json.dumps({o['name']: [o['v'], *s] for o, s in zip(todo, S)}, ensure_ascii=False), encoding='utf-8')
     print(f"{len(by)} فعلًا، وسُمعت {len(todo)} قصاصة مرات، وقُبل منها {sum(map(sure, S))} لـ {len({o['v'] for o, s in zip(todo, S) if sure(s)})} فعلًا")
 
 
@@ -486,6 +486,18 @@ def names():
     return N
 
 
+def told():
+    """الجمل الكاملة في content/heard.txt، كل واحدة بملفها كما سُجّلت."""
+    L, N = lines(), {}
+    for ln in (ROOT / 'src/verbs/content/heard.txt').read_text(encoding='utf-8').splitlines():
+        t = nfc(ln.partition('|')[2].strip()) if ln[:1] != '#' else ''
+        if t and t not in L:
+            print('لا تسجيل لهذه الجملة: ' + t)
+        elif t:
+            N[t] = (0, dict(name=hashlib.sha1(str(L[t].relative_to(ROOT)).encode()).hexdigest()[:14], text=t, file=str(L[t])))
+    return N
+
+
 def moves():
     """جمل الخطوات («نَزِيدُ حَرْفَ الْيَاءِ.») من tools/verbs-join.py --steps: أوضحها لكل جملة."""
     N = {}
@@ -509,7 +521,7 @@ def pick():
     keys = ('name', 'text', 'file', 'file2', 'a', 'cut', 'cut2', 'b', 'c', 'r', 'tail', 'how', 'alone')
     path = lambda q: str(Path(q).relative_to(ROOT))
     rows = [json.dumps(v, ensure_ascii=False) + ': ' + json.dumps({k: path(o[k]) if k in ('file', 'file2') else round(o[k], 3) if type(o[k]) is float else o[k]
-                                                                   for k in keys if k in o}, ensure_ascii=False) for v, (_, o) in sorted({**best, **names(), **moves()}.items())]
+                                                                   for k in keys if k in o}, ensure_ascii=False) for v, (_, o) in sorted({**best, **names(), **moves(), **told()}.items())]
     CUTS.write_text('{\n' + ',\n'.join(rows) + '\n}\n', encoding='utf-8')
     print(f"{len(best)} من {len(V)} فعلًا له قصاصة أكيدة، منها {sum(1 for _, o in best.values() if o.get('join'))} من قطعتين؛ و{len(moves())} من جمل الخطوات")
 
@@ -518,7 +530,8 @@ if __name__ == '__main__':
     if '--pick' in sys.argv:
         pick()
     elif '--weigh' in sys.argv:
-        weigh(tuple(map(int, sys.argv[sys.argv.index('--weigh') + 1].split('/'))))
+        opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+        weigh(tuple(map(int, opt('--weigh', '0/1').split('/'))), int(opt('--top', 5)), set(opt('--only', '').split()) or (set(verbs()) - set(settled()) if '--left' in sys.argv else ()))
     else:
         p = sys.argv[sys.argv.index('--part') + 1] if '--part' in sys.argv else '0/1'
         main(tuple(map(int, p.split('/'))), '--more' in sys.argv or '--inside' in sys.argv, '--inside' in sys.argv)

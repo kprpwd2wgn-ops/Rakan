@@ -446,13 +446,16 @@ def build_verbs():
     S=os.path.join(R,'verbs'); rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
     spec=importlib.util.spec_from_file_location('verbs_content',os.path.join(S,'content.py'))
     content=importlib.util.module_from_spec(spec); spec.loader.exec_module(content)
-    bank=content.load(); assert not content.errors,'\n'.join(content.errors)
+    js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    bank=content.load(); said=content.said(bank); assert not content.errors,'\n'.join(content.errors)
+    cuts=json.load(open(os.path.join(S,'cuts.json'),encoding='utf-8'))
+    for v in bank: v.update({'h':1} if all(v[k] in cuts for k in 'pma') else {})       # تُسمع صيغه الثلاث: منها فعل اليوم
     AR='U+0600-06FF,U+200C-200F,U+2190-2193'; LA='U+0020-005F,U+00A0-00FF,U+2010-2026'
     face=lambda name,w,f,u:"@font-face{font-family:'%s';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}"%(name,w,b64(os.path.join(S,'fonts',f)),u)
     fonts='\n'.join(face(n,w,'%s-%d%s.woff2'%(k,w,x),u) for n,k,W in (('Baloo Bhaijaan 2','baloo',(500,700)),('Verbs Naskh','naskh',(700,))) for w in W for x,u in (('',AR),('-p',LA)))
     icon=''; p='verbs'
     if os.path.exists(os.path.join(O,p+'-icon-192.png')): icon='<link rel="apple-touch-icon" sizes="180x180" href="%s-icon-v2.png">\n<link rel="icon" type="image/png" href="data:image/png;base64,%s">'%(p,b64(os.path.join(S,'fonts','favicon.png')))
-    html=rd('page.html'); parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':json.dumps(bank,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'/*GLYPHS*/':rd('glyphs.json')}
+    html=rd('page.html'); parts={'<!--ICON-->':icon,'/*FONTS*/':fonts,'/*CSS*/':rd('style.css'),'/*BOOK*/':js(bank),'/*SAID*/':js(said),'/*GLYPHS*/':rd('glyphs.json')}
     for k in re.findall(r'/\*([A-Z0-9]+)\*/',html):
         if '/*%s*/'%k not in parts: parts['/*%s*/'%k]=rd('js/%s.js'%k.lower())
     for k,v in parts.items(): assert html.count(k)==1,k; assert '</script' not in v.lower(),k

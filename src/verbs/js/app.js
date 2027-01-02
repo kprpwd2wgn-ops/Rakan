@@ -9,8 +9,8 @@ const SPOT = {
   skin: '<path class="l" d="M32 8C16 8 6 19 6 32s11 24 24 24c5 0 6-3 5-6-2-5 1-8 6-8h7c6 0 10-4 10-11C58 17 47 8 32 8Z" fill="#E6D3B3"/><circle class="l" cx="20" cy="27" r="5" fill="#F28C28"/><circle class="l" cx="33" cy="20" r="5" fill="#27B583"/><circle class="l" cx="46" cy="27" r="5" fill="#9464DB"/><circle class="l" cx="19" cy="41" r="5" fill="#8CCB3F"/>',
 };
 const spot = k => `<svg class="spot" viewBox="0 0 64 64" aria-hidden="true">${SPOT[k]}</svg>`;
-/* فعل اليوم: واحد كل يوم من الأفعال الشائعة */
-const verbDay = () => { const L = BANK.filter(v => v.l === 1), n = Math.floor(new Date(day() + 'T12:00').getTime() / 864e5); return L[(n * 37) % L.length]; };
+/* فعل اليوم: واحد كل يوم من الأفعال الشائعة التي تُسمع صيغها الثلاث (h من build.py) */
+const verbDay = () => { const E = BANK.filter(v => v.l === 1), H = E.filter(v => v.h), L = H.length > 20 ? H : E, n = Math.floor(new Date(day() + 'T12:00').getTime() / 864e5); return L[(n * 37) % L.length]; };
 SCR.home = root => {
   const G = plan(), i = G.i, done = i >= G.L.length, v = verbDay(), L = LES.filter(l => ST.L[l.id]).length;
   root.innerHTML = `<header class="top hm"><h1>فَعْلول <span>يحوّل الأفعال</span></h1>${pill()}<button class="rnd" data-a="snd" aria-label="الصوت">${ico(ST.set.vo || ST.set.sfx ? 'say' : 'mute')}</button></header>

@@ -51,7 +51,7 @@ def corpus(L):
     return S
 
 
-def pairs(V, S, few=6, per=12):
+def pairs(V, S, few=6, per=12, most=3):
     """{الفعل: [(الكلفة، (السطر، أول القطعة، آخرها)، (السطر، أولها، آخرها)، عدد أصوات الأولى، طول الحرف المشترك)]}"""
     idx = collections.defaultdict(list)
     for n, (_, P, *_) in enumerate(S):
@@ -87,11 +87,11 @@ def pairs(V, S, few=6, per=12):
                 Z.append((.6 - .2 * same + (.2 if before == '|' else 0) + (0 if nxt == '|' else vh.PRIOR.get(nxt, .5)), n, i))
             A, Z = sorted(A)[:few], sorted(Z)[:few * 3]
             C += [(round(kind + a[0] + z[0], 2), a[1:], z[1:], j, e - j) for a in A for z in Z if a[1] != z[1]]
-        # أفضل الأزواج، ولا تتكرر قطعة أكثر من ثلاث مرات
+        # أفضل الأزواج، ولا تتكرر الأولى أكثر من most مرة: قد تكون الثواني كلها من آخر جملة بطبقة منخفضة لا تصلح (لَعِبَ)
         C.sort()
         seen, keep = collections.Counter(), []
         for c in C:
-            if seen[('a', c[1], c[3])] < 3 and seen[('z', c[2], c[3])] < 2:
+            if seen[('a', c[1], c[3])] < most and seen[('z', c[2], c[3])] < 2:
                 seen[('a', c[1], c[3])] += 1
                 seen[('z', c[2], c[3])] += 1
                 keep.append(c)
@@ -305,7 +305,7 @@ def main(k, n, only=(), wide=False):
     done = vh.settled() if wide else {o['v'] for o in vh.heard() if o['far'] < vh.GOOD and not o.get('join')}
     S = corpus(L)
     V = [v for v in V if (v in only if only else v not in done and int(hashlib.sha1(v.encode()).hexdigest(), 16) % n == k)]
-    C, asks = pairs(V, S, 18, 60) if wide else pairs(V, S), collections.defaultdict(dict)
+    C, asks = pairs(V, S, 18, 60, 30) if wide else pairs(V, S), collections.defaultdict(dict)
     for v, rows in C.items():
         for cost, a, z, j, size in rows:
             q = len(g2p.phones(v)[0]['full'])

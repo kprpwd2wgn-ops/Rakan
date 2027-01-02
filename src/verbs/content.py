@@ -69,9 +69,27 @@ def load():
     return out
 
 
+def said(V):
+    """{الصيغة: جملة قالها حامد كاملة وفيها هذا الفعل} من content/heard.txt"""
+    forms, out = [v[t] for v in V for t in 'pma'], {}
+    for n, ln in enumerate(open(os.path.join(HERE, 'content', 'heard.txt'), encoding='utf-8'), 1):
+        ln = ln.strip()
+        if not ln or ln[0] == '#': continue
+        f, _, s = (x.strip() for x in ln.partition('|'))
+        where = f'heard.txt سطر {n}'
+        if forms.count(f) != 1: errors.append(f'{where}: {f} ليس في البنك، أو لصيغتين (مثل شَمَّ)')
+        if f in out: errors.append(f'{where}: {f} مكرر')
+        T = [w.strip('.،!؟:؛') for w in s.split()]
+        if T.count(f) != 1: errors.append(f'{where}: {f} ليس في جملته مرة واحدة')
+        elif s.split()[T.index(f)] != f and f[-1] != S: errors.append(f'{where}: {f} قبل وقفة، فلا تُسمع حركة آخره')
+        if s[-1] not in '.!؟': errors.append(f'{where}: بلا علامة في آخره')
+        vowelled(s, where); out[f] = s
+    return out
+
+
 if __name__ == '__main__':
-    V = load(); import collections, sys
-    print(len(V), 'فعلًا', dict(collections.Counter(v['k'] for v in V)), 'المستويات', dict(collections.Counter(v['l'] for v in V)))
+    V = load(); H = said(V); import collections, sys
+    print(len(V), 'فعلًا', dict(collections.Counter(v['k'] for v in V)), 'المستويات', dict(collections.Counter(v['l'] for v in V)), '| جمل تُسمع', len(H))
     if '--show' in sys.argv:
         for v in V: print(v['sp'], v['sm'], v['sa'])
     if '--json' in sys.argv: __import__('json').dump(V, open(sys.argv[sys.argv.index('--json') + 1], 'w', encoding='utf-8'), ensure_ascii=False)

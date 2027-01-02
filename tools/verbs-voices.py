@@ -51,8 +51,9 @@ VOICE = 'ar-SA-HamedNeural'
 OUT, CACHE, SENT, HANDS = ROOT / 'verbs/voices', ROOT / '.voice-cache/verbs', ROOT / 'src/verbs/voices.json', ROOT / 'src/verbs/hand.json'
 CUTS = json.loads((ROOT / 'src/verbs/cuts.json').read_text(encoding='utf-8')) if (ROOT / 'src/verbs/cuts.json').exists() else {}
 LUFS, KBPS = -14.5, {'s': 32}      # جمل الأفعال كثيرة، فملفاتها أصغر
+CUT_KBPS = {'h': 48}               # جمل حامد الكاملة (content/heard.txt): مسجّلة في برامج أخرى بـ ٤٨ أو ٦٤، وبقية القصاصات بـ ٥٦
 LINES, CHARS = 20, 1000            # طلب واحد
-ORDER = ['w', 'x', 'n', 's']
+ORDER = ['w', 'x', 'n', 's']        # وجمل h لا تُسجَّل: هي تسجيلات موجودة
 WAY = 'carry'                      # كيف يُرسل الفعل الذي آخره حركة (انظر ways)
 CARRY = ' أَحْمَدُ.'                  # كلمة أولها همزة: يسهل قصّ الفعل قبلها، وهي فاعل أو مفعول لا يغيّر الفعل
 MORE = {'تَكْتُبُ', 'أَكْتُبُ', 'نَكْتُبُ', 'كَتَبْتُ', 'اجْتَهَدَ'}      # أمثلة في الشرح ليست من أفعال القائمة
@@ -234,10 +235,10 @@ def hamed():
     return m
 
 
-def finish(vh, text, cut, dest):
+def finish(vh, text, cut, dest, kbps=56):
     """قصاصة wav تصير مقطعًا: بلا بقايا مما حولها، وبالعلوّ نفسه الذي لبقية الأسطر."""
     x = vh.clean(vh.pcm(str(cut)), ' ' not in text and full(text)[-1] in 'aiuAIU')
-    vb.level((vh.np.clip(x, -1, 1) * 32767).astype('<i2').tobytes(), dest, LUFS, 56)
+    vb.level((vh.np.clip(x, -1, 1) * 32767).astype('<i2').tobytes(), dest, LUFS, kbps)
 
 
 def clippings(L):
@@ -256,7 +257,7 @@ def clippings(L):
                 vh.make(vh.pcm(path), path, e['a'], e['b'], e['tail'], tuple(e['how']), tuple(e['alone']), e['name'])
             finish(vh, l['text'], f, cutting(l))
         else:
-            finish(vh, l['text'], path, cutting(l))
+            finish(vh, l['text'], path, cutting(l), CUT_KBPS.get(l['kind'], 56))
 
 
 def carried(rows):
@@ -315,7 +316,7 @@ def pack(L):
     data, c, sent, missing, old = {}, {}, {}, 0, 0
     for l in L:
         f, name = best(l)
-        missing += not clip(l).exists()
+        missing += l['kind'] != 'h' and not clip(l).exists()
         if not f:
             continue
         old += f != clip(l)

@@ -6,7 +6,7 @@ const KNOWN = () => DALL.filter(d => ST.L[{ pm: 'pm1', ma: 'ma1', pa: 'pa1', mp:
 const KNOWK = () => { const K = ['sal']; [['pm3', 'fa3', 'faa'], ['pm4', 'afa'], ['pm5', 'wsl', 'taf'], ['ajw', 'ajw'], ['naq', 'naq'], ['mit', 'mit'], ['hmz', 'hmz'], ['mud', 'mud']].forEach(([l, ...k]) => { if (ST.L[l]) K.push(...k); }); return K; };
 const weakK = () => { const K = KNOWN(), f = d => { const a = ST.D[d]; return a && a[1] > 3 ? a[0] / a[1] : .55; }; return K.sort((a, b) => f(a) - f(b))[0]; };
 /* لعبة اليوم: أقلها لعبًا مما تعلّم درسه، أو سيتعلمه اليوم (T) */
-const DGAME = (T = []) => { const n = k => (ST.G[k] || {}).n || 0; return Object.keys(GAMES).filter(k => !GAMES[k].need || ST.L[GAMES[k].need] || T.includes(GAMES[k].need)).sort((a, b) => n(a) - n(b))[0]; };
+const DGAME = (T = []) => { const n = k => (ST.G[k] || {}).n || 0; return GALL().filter(k => (!GAMES[k].ears || ST.set.vo) && (!GAMES[k].need || ST.L[GAMES[k].need] || T.includes(GAMES[k].need))).sort((a, b) => n(a) - n(b))[0]; };
 /* في أول الأيام درسان قصيران، فلا يُطلب منه تحويل لم يتعلمه بعد؛ وبعد آخر درس يعود إلى أقل الدروس نجومًا */
 const plan = () => {
   if (!ST.go || ST.go.d !== day()) {

@@ -87,6 +87,7 @@ const SFX = {
   lick() { this.hit({ f: 900, f2: 3600, l: .16, v: .16, a: .03 }); this.hit({ f: 5200, l: .03, v: .16, d: .15 }); },
   gulp() { this.hit({ t: 'lowpass', f: 620, f2: 170, l: .13, v: .4 }); this.hit({ t: 'lowpass', f: 330, f2: 120, l: .1, v: .35, d: .11 }); },
   tick() { this.hit({ f: 3400, l: .02, v: .1 }); },
+  ring() { for (let i = 0; i < 9; i++) this.hit({ f: 3000 + (i % 2) * 1100, l: .05, v: .09, q: 1.1, d: i * .065 }); },
   buzz() { for (let i = 0; i < 4; i++) this.hit({ f: 1300 + (i % 2) * 300, l: .05, v: .04, q: 4, d: i * .05 }); },
   whoosh() { this.hit({ f: 300, f2: 2400, l: .34, v: .16, a: .1 }); },
   knock() { this.hit({ t: 'lowpass', f: 420, f2: 120, l: .07, v: .5 }); this.hit({ f: 1500, l: .02, v: .12 }); },

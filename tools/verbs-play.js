@@ -65,14 +65,16 @@ const inside = () => {
     while (GM && !GM.over) {
       const G = GM, h = G.hint(); if (performance.now() - last > 9000) { B.bad('اللعبة توقفت'); return -1; } if (performance.now() - T0 > max) { B.bad('اللعبة لا تنتهي'); return -1; } if (!h) { await w(4); continue; } last = performance.now(); const slip = err();
       if (h.x !== undefined && !h.click) { const s = $('.fxs svg'), S = ALIVE[ALIVE.length - 1]; if (slip) { const ids = [...S.word.N.keys()], r = s.getBoundingClientRect(), o = ids.map(i => r.left + S.word.spot(i).x).filter(x => Math.abs(x - h.x) > 25)[0]; if (o) { B.at(s, o, h.y); await w(20); continue; } } B.at(s, h.x, h.y); }
-      else if (!slip) B.tap(h); else {
-        const all = { cmd: '.qb', race: '.qb', train: '.wag', mem: '.mc:not(.up)', fly: '.bug' }[id], X = $$(all, G.area).filter(x => x !== h && !x.disabled && !x.contains(h)); let x = X[0]; if (id === 'mem') x = X[Math.random() * X.length | 0]; if (id === 'fly') { const t = TX[$('.nsk', h).textContent]; x = X.find(b => TX[$('.nsk', b).textContent] !== t && !b.classList.contains('gone') && !b.classList.contains('cau')); if (x) { x.click(); await w(10); continue; } x = h; } if (x) B.tap(x); else B.tap(h);
+      else if (!slip || h.matches('.fon')) B.tap(h); else {
+        const all = { cmd: '.qb', race: '.qb', tel: '.qb', train: '.wag', mem: '.mc:not(.up)', fly: '.bug' }[id], X = $$(all, G.area).filter(x => x !== h && !x.disabled && !x.contains(h)); let x = X[0]; if (id === 'mem') x = X[Math.random() * X.length | 0]; if (id === 'fly') { const t = TX[$('.nsk', h).textContent]; x = X.find(b => TX[$('.nsk', b).textContent] !== t && !b.classList.contains('gone') && !b.classList.contains('cau')); if (x) { x.click(); await w(10); continue; } x = h; } if (x) B.tap(x); else B.tap(h);
       }
       if (++n % 4 === 0) B.look(); await w(id === 'train' ? 30 : 8);
     }
     await w(30); return B.end();
   };
   B.fresh = o => { ST = FRESH(); Object.assign(ST, o); SV.save(); };
+  /* الأصوات وصلت: لعبة السمع وأسئلته لا تظهر قبلها */
+  B.ears = async () => { for (let i = 0; i < 200 && !VO.idx; i++) await w(20); if (!canHear()) B.bad('لا جمل مسجّلة تُسمع'); };
   /* تلوّن الخلفية وراء النص، ونسبة الوضوح */
   B.contrast = () => {
     const P = c => { const m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?/.exec(c); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; }, lum = c => { const f = c.slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
@@ -80,8 +82,8 @@ const inside = () => {
   };
 };
 
-/* الحركات لا تنتظر الشاشة: كل إطار يأتي فورًا، فتقصر التجربة ولا يتغير ما يُفحص */
-const quick = () => { window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 3); window.cancelAnimationFrame = i => clearTimeout(i); const s = document.createElement('style'); s.textContent = '*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}html.fast{opacity:0}'; document.head.append(s); document.documentElement.classList.add('fast'); }; /* ولا تُرسم الشاشة إلا للصورة */
+/* الحركات لا تنتظر الشاشة: كل إطار يأتي فورًا، وكل مقطع صوت قصير جدًّا، فتقصر التجربة ولا يتغير ما يُفحص (والمقاطع نفسها تُفكّ كلها في voice) */
+const quick = () => { VO.clip = () => Promise.resolve(VO.ctx ? VO.ctx.createBuffer(1, 64, 8000) : null); window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 3); window.cancelAnimationFrame = i => clearTimeout(i); const s = document.createElement('style'); s.textContent = '*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}html.fast{opacity:0}'; document.head.append(s); document.documentElement.classList.add('fast'); }; /* ولا تُرسم الشاشة إلا للصورة */
 
 /* ---------- المتصفح ---------- */
 let browser; const VOICE = {};
@@ -90,7 +92,7 @@ const open = async (size, o = {}) => {
   p.on('pageerror', e => note(p.where, 'خطأ في الصفحة: ' + e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) note(p.where, 'console: ' + m.text().slice(0, 200)); }); p.on('request', r => { if (!r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) note(p.where, 'طلب من خارج البرنامج: ' + r.url()); });
   if (o.route) await o.route(p); await p.goto(base + '/verbs.html' + (o.hash ? '#' + o.hash : '')); await p.evaluate(inside); if (!o.slow) await p.evaluate(quick); await p.evaluate(s => { SPEED = s; }, o.speed || .012); return p;
 };
-const take = async p => { const L = await p.evaluate(() => PLAYER.out.splice(0)); L.forEach(m => note(p.where, m)); done += await p.evaluate(() => { const n = PLAYER.acts; PLAYER.acts = 0; return n; }); };
+const take = async p => { const L = await p.evaluate(() => PLAYER.out.splice(0)); L.forEach(m => note(p.where, m)); const n = await p.evaluate(() => { const k = PLAYER.acts; PLAYER.acts = 0; return k; }); done += n; };
 const shut = async p => { await take(p); await p.context().close(); };
 const shot = async (p, n) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.evaluate(() => document.documentElement.classList.remove('fast')); await p.screenshot({ path: path.join(SHOTS, n + '.png') }); await p.evaluate(() => document.documentElement.classList.add('fast')); } };
 const LES_N = 32;
@@ -106,9 +108,9 @@ const RUN = {
     }));
   },
   async games() {
-    await Promise.all([['cmd', PHONE], ['cmd', WIDE], ['fly', PHONE], ['fly', WIDE], ['train', PHONE], ['train', TALL], ['fix', SMALL], ['fix', WIDE], ['mem', PHONE], ['mem', WIDE], ['race', PHONE], ['race', TALL]].filter(x => !ONLY || x[0] === ONLY).map(async ([id, size], k) => {
+    await Promise.all([['cmd', PHONE], ['cmd', WIDE], ['tel', PHONE], ['tel', WIDE], ['tel', LOW], ['tel', SMALL], ['fly', PHONE], ['fly', WIDE], ['train', PHONE], ['train', TALL], ['fix', SMALL], ['fix', WIDE], ['mem', PHONE], ['mem', WIDE], ['race', PHONE], ['race', TALL]].filter(x => !ONLY || x[0] === ONLY).map(async ([id, size], k) => {
       const p = await open(size, { speed: id === 'fly' ? .03 : .012 }); for (const slip of k % 2 ? [3] : [0]) {
-        p.where = `${size.join('x')}`; const n = await p.evaluate(async ([id, slip]) => { PLAYER.where = `لعبة ${id}${slip ? ' مع أخطاء' : ''}`; PLAYER.fresh({ L: { pm1: { st: 3, n: 1, d: day() }, pm3: { st: 3, n: 1, d: day() }, ma1: { st: 3, n: 1, d: day() }, ajw: { st: 3, n: 1, d: day() } } }); PLAYER.slip = slip; go('game', id); const s = await PLAYER.game(id); if (s >= 0 && (ST.G[id] || {}).st !== s) PLAYER.bad('لم تُحفظ النجوم'); return s; }, [id, slip]);
+        p.where = `${size.join('x')}`; const n = await p.evaluate(async ([id, slip]) => { PLAYER.where = `لعبة ${id}${slip ? ' مع أخطاء' : ''}`; await PLAYER.ears(); PLAYER.fresh({ L: { pm1: { st: 3, n: 1, d: day() }, pm3: { st: 3, n: 1, d: day() }, ma1: { st: 3, n: 1, d: day() }, ajw: { st: 3, n: 1, d: day() } } }); PLAYER.slip = slip; go('game', id); const s = await PLAYER.game(id); if (s >= 0 && (ST.G[id] || {}).st !== s) PLAYER.bad('لم تُحفظ النجوم'); return s; }, [id, slip]);
         if (!slip && n !== 3) note(p.where, `لعبة ${id}: نجومها ${n} بلا خطأ`); await shot(p, `game-${id}-${size[0]}-end`);
       } await shut(p);
     }));
@@ -186,10 +188,10 @@ const RUN = {
   },
   /* كل شاشة بكل مقاس، فاتحة وليلية، ومعها وضوح الألوان */
   async screens() {
-    const H = ['home', 'tree', 'games', 'day', 'mach:كَتَبَ|pm', 'mach:اِسْتَقْبَلَ|pa', 'book', 'verb:اِسْتَقْبَلَ', 'verb:قَالَ', 'verb:مَشَى', 'exam', 'skin', 'gate', 'par', 'game:cmd', 'game:fly', 'game:train', 'game:fix', 'game:mem', 'game:race'];
+    const H = ['home', 'tree', 'games', 'day', 'mach:كَتَبَ|pm', 'mach:اِسْتَقْبَلَ|pa', 'book', 'verb:اِسْتَقْبَلَ', 'verb:قَالَ', 'verb:مَشَى', 'exam', 'skin', 'gate', 'par', 'game:cmd', 'game:tel', 'game:fly', 'game:train', 'game:fix', 'game:mem', 'game:race'];
     await Promise.all([PHONE, SMALL, WIDE, TALL, LOW, [1366, 1024], [320, 568]].flatMap(s => [[s, 0], [s, 1]]).map(async ([size, dark]) => {
       const p = await open(size, { dark }); p.where = size.join('x') + (dark ? ' ليلي' : ''); await p.evaluate(async H => {
-        const d0 = day(); for (const full of [0, 1]) { PLAYER.fresh(full ? { L: Object.fromEntries(LES.map(l => [l.id, { st: 1 + l.i % 3, n: 2, d: d0 }])), G: { fly: { hi: 0, n: 3, st: 2 }, race: { hi: 14, n: 2, st: 3 }, exam: { hi: 0, n: 1, st: 3 } }, D: { pm: [7, 10], ma: [3, 9], pa: [1, 1] }, R: { 'اِسْتَقْبَلَ|pm': { b: 0, d: d0, n: 12 } }, W: { ear: 12 }, T: [{ d: d0, s: 20 }, { d: d0, s: 9 }], day: { [d0]: { m: 122, a: 340, ok: 310, go: 1 } } } : {}); for (const h of H) { PLAYER.where = h; const i = h.indexOf(':'); go(i < 0 ? h : h.slice(0, i), i < 0 ? undefined : h.slice(i + 1)); PLAYER.look(); PLAYER.contrast(); PLAYER.acts++; if (/^game:/.test(h)) { GM.hint().click(); await PLAYER.w(30); PLAYER.look(); PLAYER.contrast(); } } } PLAYER.where = 'اختيار فعل'; go('mach'); $('[data-k=pick]').click(); PLAYER.look(); PLAYER.contrast();
+        await PLAYER.ears(); const d0 = day(); for (const full of [0, 1]) { PLAYER.fresh(full ? { L: Object.fromEntries(LES.map(l => [l.id, { st: 1 + l.i % 3, n: 2, d: d0 }])), G: { fly: { hi: 0, n: 3, st: 2 }, race: { hi: 14, n: 2, st: 3 }, exam: { hi: 0, n: 1, st: 3 } }, D: { pm: [7, 10], ma: [3, 9], pa: [1, 1] }, R: { 'اِسْتَقْبَلَ|pm': { b: 0, d: d0, n: 12 } }, W: { ear: 12 }, T: [{ d: d0, s: 20 }, { d: d0, s: 9 }], day: { [d0]: { m: 122, a: 340, ok: 310, go: 1 } } } : {}); for (const h of H) { PLAYER.where = h; const i = h.indexOf(':'); go(i < 0 ? h : h.slice(0, i), i < 0 ? undefined : h.slice(i + 1)); PLAYER.look(); PLAYER.contrast(); PLAYER.acts++; if (/^game:/.test(h)) { GM.hint().click(); await PLAYER.w(30); PLAYER.look(); PLAYER.contrast(); } } } PLAYER.where = 'اختيار فعل'; go('mach'); $('[data-k=pick]').click(); PLAYER.look(); PLAYER.contrast();
       }, H); await shut(p);
     }));
   },
@@ -204,7 +206,7 @@ const RUN = {
   async touch() {
     await Promise.all([1, 2, 3].map(async k => {
       const p = await open(k === 2 ? WIDE : PHONE, { speed: .25, slow: 1 }); await p.evaluate(async k => {
-        let r = k * 7919; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, S = ['home', 'tree', 'games', 'mach', 'day', 'lesson:kin1', 'lesson:pm1', 'lesson:ma2', 'lesson:pm2', 'game:cmd', 'game:fly', 'game:train', 'game:fix', 'game:mem', 'game:race', 'exam', 'skin', 'book']; PLAYER.fresh({ L: { pm1: { st: 1, n: 1, d: day() }, ma1: { st: 1, n: 1, d: day() } } }); const T0 = performance.now(); let last = '';
+        let r = k * 7919; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, S = ['home', 'tree', 'games', 'mach', 'day', 'lesson:kin1', 'lesson:pm1', 'lesson:ma2', 'lesson:pm2', 'game:cmd', 'game:tel', 'game:fly', 'game:train', 'game:fix', 'game:mem', 'game:race', 'exam', 'skin', 'book']; PLAYER.fresh({ L: { pm1: { st: 1, n: 1, d: day() }, ma1: { st: 1, n: 1, d: day() } } }); const T0 = performance.now(); let last = '';
         while (performance.now() - T0 < 22000) { if (rnd() < .035 || !CUR) { const h = S[rnd() * S.length | 0], i = h.indexOf(':'); $$('.veil').forEach(v => v.shut && v.shut()); go(i < 0 ? h : h.slice(0, i), i < 0 ? undefined : h.slice(i + 1)); } PLAYER.where = 'لمسات سريعة ' + CUR.name + ' ' + (CUR.arg || ''); const L = $$('button').filter(b => !b.disabled && b.offsetParent && !/wipe/.test(b.dataset.k || '')); const b = L[rnd() * L.length | 0]; if (b) { b.click(); if (rnd() < .5) b.click(); PLAYER.acts++; } const s = $('.stage'); if (s && rnd() < .3) { const q = s.getBoundingClientRect(); s.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: q.left + rnd() * q.width, clientY: q.top + q.height * .75 })); } await PLAYER.w(rnd() * 40); if (!document.querySelector('main.scr')) { PLAYER.bad('شاشة فارغة'); break; } }
         PLAYER.look();
       }, k); await shut(p);
@@ -215,7 +217,6 @@ const RUN = {
     await p.evaluate(async () => {
       for (let i = 0; i < 150 && !VO.idx; i++) await PLAYER.w(20);
       if (!VO.idx) return PLAYER.bad('لم تُحمّل الأصوات');
-      VO.clip = () => Promise.resolve(VO.ctx.createBuffer(1, 64, 8000)); /* مقاطع قصيرة حتى لا تطول التجربة */
       const says = LES.flatMap(l => [l.r, ...l.s.filter(x => x[0] === 'say').map(x => x[1])]), all = [...Object.values(SAY), ...Object.values(WHY), ...Object.values(QSAY), ...says];
       const L = [...new Set(all.filter(x => typeof x === 'string' && x))].filter(t => !VO.has(t)), n = el('<p class="rl"></p>'); let ex = 0; document.body.append(n);
       for (const t of L) {
@@ -230,15 +231,23 @@ const RUN = {
         if (VO.log.join() !== want.join()) PLAYER.bad(`قال ${VO.log.length} من ${want.length} أمثلة`);
       }
       if (L.length && !ex) PLAYER.bad('لم يُسمع أي مثال');
-      n.remove();
+      /* جملة الخطوة («نزيد حرف الياء.»): تُقال أولًا وعنوانها مضيء، ثم يمشي الضوء على الشرح */
+      const MV = MOVES.filter(m => VO.has(m)), tag = el('<b class="op"></b>'), mute = L.find(t => !t.split(' ').some(w => VO.has(w.replace(/[.،؟!:؛«»]/g, '')))); document.body.append(tag); if (!MV.length) PLAYER.bad('لا صوت لأي جملة من جمل الخطوات');
+      for (const m of MV) {
+        PLAYER.acts++; PLAYER.where = 'جملة «' + m + '»'; n.textContent = tk(mute); VO.log.length = 0; let was = 0, early = 0;
+        const see = new MutationObserver(() => { if (tag.classList.contains('lit')) { was++; if (n.querySelector('.on')) early++; } }); see.observe(tag, { attributes: true }); see.observe(n, { subtree: true, attributes: true, childList: true });
+        const r = await tell(mute, { pre: m, tag, on: n }); await PLAYER.w(2); see.disconnect();
+        if (r !== 'end' || VO.log.join() !== VO.key(m)) PLAYER.bad(`انتهى بـ ${r} وقال ${VO.log.length}`); if (!was || early) PLAYER.bad(was ? 'مشى الضوء على الشرح قبل أن تنتهي' : 'لم يضئ عنوان الخطوة'); if (tag.classList.contains('lit')) PLAYER.bad('بقي العنوان مضيئًا');
+      }
+      n.remove(); tag.remove();
       /* «شاهد»: يضغط الطفل «التالي» قبل أن يصل الضوء إلى آخر السطر */
-      PLAYER.where = 'ضوء والطفل يضغط'; SPEED = .3; go('mach'); await PLAYER.w(60); const on = () => $$('.wlk').length; let seen = 0;
+      PLAYER.where = 'ضوء والطفل يضغط'; VO.log.length = 0; SPEED = .3; go('mach'); await PLAYER.w(60); const on = () => $$('.wlk').length; let seen = 0;
       for (let i = 0; i < 40; i++) {
         const b = $('.rctl [data-k=go]') || $('.rctl [data-k=next]'); if (!b) break; b.click(); PLAYER.acts++;
         for (let j = 0; j < 90 && !$('.rctl [data-k=next]') && !$('.rctl [data-k=flip]'); j++) await PLAYER.w(20);
         await PLAYER.w(150); if (on() > 1) PLAYER.bad('ضوءان معًا'); seen += on(); if ($('.rctl [data-k=flip]')) break;
       }
-      if (!seen) PLAYER.bad('لم يمشِ الضوء في «شاهد»');
+      if (!seen) PLAYER.bad('لم يمشِ الضوء في «شاهد»'); if (!VO.log.some(k => MV.some(m => VO.key(m) === k))) PLAYER.bad('لم تُقل جملة الخطوة في «شاهد»');
       await PLAYER.w(300); if (on()) PLAYER.bad('بقي الضوء بعد النتيجة');
     });
     await shut(p);
@@ -253,11 +262,13 @@ const RUN = {
         for (let i = 0; i < 100 && !VO.idx; i++) await PLAYER.w(20); if (!VO.idx) { PLAYER.bad('لم تُحمّل الأصوات'); return []; } const C = VO.idx.c; L.forEach(t => { C[VO.key(t)] = ['core', 3, 844]; }); VO.fns.forEach(f => f()); PLAYER.where = 'صوت';
         const r = await VO.say(L[0]); if (r !== 'end') PLAYER.bad('المقطع لم يُسمع: ' + r);
         if (part < 2) for (let i = part; i < LES.length; i += 4) { PLAYER.where = 'صوت درس ' + LES[i].id; PLAYER.slip = 5; go('lesson', LES[i].id); if (!(await PLAYER.play(12000))) break; PLAYER.end(); await PLAYER.w(60); }
-        else if (part === 2) for (const g of ['cmd', 'fix', 'mem', 'train']) { PLAYER.where = 'صوت لعبة ' + g; PLAYER.fresh({ L: { pm1: { st: 3, n: 1, d: day() }, ma1: { st: 3, n: 1, d: day() } } }); PLAYER.slip = 4; go('game', g); await PLAYER.game(g); }
+        else if (part === 2) for (const g of ['cmd', 'fix', 'mem', 'train', 'tel']) { PLAYER.where = 'صوت لعبة ' + g; PLAYER.fresh({ L: { pm1: { st: 3, n: 1, d: day() }, ma1: { st: 3, n: 1, d: day() } } }); PLAYER.slip = 4; go('game', g); await PLAYER.game(g); }
         else for (let i = 2; i < LES.length; i += 4) { PLAYER.where = 'صوت درس ' + LES[i].id; PLAYER.slip = 6; go('lesson', LES[i].id); if (!(await PLAYER.play(12000))) break; PLAYER.end(); await PLAYER.w(60); }
         if ($$('.ear').some(b => b.hidden)) PLAYER.bad('زر سماع مخفي مع وجود الصوت'); return Object.keys(PLAYER.said);
       }, [LINES, part === 4 ? 1 : part === 1 ? 2 : part === 2 ? 3 : 0]); said.forEach(t => { VOICE[t] = 1; }); await shut(p);
     }));
+    /* المقاطع الحقيقية: كل واحد في حزمته يُفكّ، وطوله معقول */
+    const q = await open(PHONE, { slow: 1 }); q.where = 'المقاطع'; await q.mouse.click(5, 5); const n = await q.evaluate(async () => { await PLAYER.ears(); PLAYER.where = 'حزم الأصوات'; const K = Object.keys(VO.idx.c); for (const k of K) { const b = await VO.clip(k), d = b ? b.duration : 0; if (d < .2 || d > 9) PLAYER.bad(`المقطع ${k} في ${VO.idx.c[k][0]}: ${d ? d.toFixed(2) + ' ثانية' : 'لا يُفكّ'}`); } PLAYER.acts += K.length; return K.length; }); await shut(q); if (process.env.LOG) console.log('مقاطع فُكّت:', n);
     const S = new Set(LINES), miss = Object.keys(VOICE).filter(t => !S.has(t)); if (miss.length) note('الصوت', `${miss.length} سطرًا يُقال وليس في القائمة، مثل: ${miss.slice(0, 5).join(' | ')}`);
   },
 };

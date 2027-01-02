@@ -22,7 +22,8 @@
   .ear/venv/bin/python3 tools/verbs-hamed.py --pick           يختار أصحّ قصّة لكل فعل، ويكتب src/verbs/cuts.json: من أي مقطع، ومن أين إلى أين؛ وما لم
                                                               يُسمع كما كُتب سمعًا ثابتًا يبقى صامتًا
 ثم .ear/venv/bin/python3 tools/verbs-voices.py يحزم، وبعده:
-  .ear/venv/bin/python3 tools/verbs-hamed.py --packed k/n     يسمع كل فعل كما هو داخل الحزم (بعد الضبط والضغط)، ويقول أيّها لم يعد يُسمع كما كُتب
+  .ear/venv/bin/python3 tools/verbs-hamed.py --packed k/n     يسمع كل فعل كما هو داخل الحزم (بعد الضبط والضغط)، ويقول أيّها لم يُسمع كما كُتب في هذه المرات؛
+                                                              ثم --confirm (يضمّ هذا السمع إلى ما قبله، ويبدّل ما نزل) و--pick والحزم مرة أخرى
 """
 import collections
 import glob
@@ -560,7 +561,7 @@ def moves():
 
 
 def packed(part):
-    """الأفعال كما هي في verbs/voices/ بعد الضبط والضغط: كل واحد يُسمع ست مرات بجوار غيره. يكتب packed-k-n.json"""
+    """الأفعال كما هي في verbs/voices/ بعد الضبط والضغط: كل واحد يُسمع ست مرات بجوار غيره. يكتب packed-k-n.json، ويضمّه --confirm إلى ما سُمع من قبل."""
     from importlib import util
     spec = util.spec_from_file_location('vv', ROOT / 'tools/verbs-voices.py')
     vv = util.module_from_spec(spec)
@@ -574,7 +575,8 @@ def packed(part):
             f.write_bytes((vv.OUT / J['packs'][name].partition('?')[0]).read_bytes()[at:at + size])
             rows.append((v, f))
     S = steady([(g2p.phones(v)[0]['full'], f) for v, f in rows], 3, 2, 77)
-    (CACHE / f'packed-{part[0]}-{part[1]}.json').write_text(json.dumps({v: s for (v, _), s in zip(rows, S)}, ensure_ascii=False), encoding='utf-8')
+    C = json.loads(CUTS.read_text(encoding='utf-8'))
+    (CACHE / f'packed-{part[0]}-{part[1]}.json').write_text(json.dumps({C[v]['name']: [*s, 6] for (v, _), s in zip(rows, S)}, ensure_ascii=False), encoding='utf-8')
     bad = sorted([(s[0], v, *s) for (v, _), s in zip(rows, S) if not sure(s)], reverse=True)
     print(f'{len(rows)} فعلًا في الحزم، ولم يُسمع منها كما كُتب {len(bad)}')
     for _, v, *s in bad:
@@ -637,8 +639,8 @@ def choices():
     for o in heard(True):
         q = S.get(o['name'])
         if q and (sure(just(o['v'], q)) or o['name'] in T):
-            g = proof(o['v'], q, T.get(o['name']))
-            if sure(g):
+            g, t = proof(o['v'], q, T.get(o['name'])), T.get(o['name'])
+            if sure(g) and (not t or just(o['v'], t)[1] >= .5):        # وفي السمع المستقل: المكتوب هو ما سُمع في نصف المرات أو أكثر
                 R[o['v']][o['name']] = (g[0] + .6 * (1 - g[1]) + .15 * max(0, 2 - g[2]) + rank({**o, 'far': 0, 'cost': 0}), o)
     return {v: sorted(L.values(), key=lambda q: q[0]) for v, L in R.items()}
 
@@ -684,6 +686,12 @@ def ends(part=(0, 1), top=3):
 def confirm(rounds=8, workers=3):
     """الأوضح من بين كثيرات قد يكون الحظ هو الذي رفعه (يتغيّر السمع بتغيّر الجيران)، فأوضح قصاصة لكل فعل تُسمع ست مرات أخرى في كل جولة حتى تكفي
     (proven)؛ وإن نزلت تحت غيرها سُمعت تلك، حتى يثبت لكل فعل أوضح قصاصاته حقًّا."""
+    for f in glob.glob(str(CACHE / 'packed-*.json')):
+        T = confirmed()
+        for n, s in json.loads(Path(f).read_text(encoding='utf-8')).items():
+            T[n] = mix(T[n], s) if n in T else s
+        SOUND.write_text(json.dumps(T, ensure_ascii=False), encoding='utf-8')
+        os.unlink(f)
     for k in range(rounds):
         T, C = confirmed(), choices()
         todo = [L[0][1] for v, L in sorted(C.items()) if not proven(L[0][1], T)]

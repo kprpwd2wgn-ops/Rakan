@@ -2,9 +2,11 @@
    ASK[نوع](خيارات) يصنع سؤالًا: {v, dir, p نص السؤال, big ما يُعرض, o الاختيارات [{h, ok, why, say}], lay شكلها, line سببها حين لا سبب للاختيار}
    QZ(مكان، سؤال، بعد الإجابة) يعرضه ويصححه فورًا، ويقول سبب الخطأ */
 const LAST = [];                                       /* آخر الأفعال التي ظهرت، حتى لا يتكرر فعل قريبًا */
+/* كم صيغة من الفعل لها صوت؛ والذي يُسمع أكثر يأتي أكثر */
+const heard = v => 'pma'.split('').filter(t => VO.has(v[t])).length;
 const pickV = (o = {}) => {
   if (o.v) return typeof o.v === 'string' ? VB[o.v] : o.v; let L = BANK.filter(v => (!o.k || o.k.includes(v.k)) && v.l <= (o.l || 1) && (!o.f || o.f(v))); const N = L.filter(v => !LAST.includes(v.p)); if (N.length) L = N;
-  const v = one(L); LAST.push(v.p); if (LAST.length > 26) LAST.shift(); return VO.warm(v);
+  const two = [one(L), one(L)], v = two[heard(two[1]) > heard(two[0]) ? 1 : 0]; LAST.push(v.p); if (LAST.length > 26) LAST.shift(); return VO.warm(v);
 };
 /* ثلاثة أخطاء أو أكثر من WRONG، والأقرب إلى الصعوبة المطلوبة أولًا */
 const wrongs = (v, to, n = 3, lv = 2.4) => mixUp(WRONG(v, to)).sort((a, b) => Math.abs(a[2] - lv) - Math.abs(b[2] - lv)).slice(0, n);

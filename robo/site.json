@@ -1,5 +1,5 @@
 {
- "id": "700d45cbb27f",
+ "id": "fab0f7015cac",
  "go": {
   "": "robo/index.html",
   "1": "we-can-3-explain.html",
@@ -227,10 +227,22 @@
   "robo-imla/voices/pack-w-dy.mp3": "cbf5c17b441226245ed0720c690952d8b28f7d84066c0d398334a41e85620155",
   "robo-imla/voices/pack-w-yy.mp3": "0e16fc25d944a9f84d560e21bcf4da7db87c0c2251257c7fd98a0f4daf897429",
   "robo-imla/voices/packs.json": "d493e6f9352e20fed9a0c20b4a04241fe6fe7f36b8290fb85e6bdadc8eae80cd",
-  "verbs.html": "4b82ea114909398a8e472abb8c4f841a4fad6e0237b8d3494cc1f50f408f4724",
+  "verbs.html": "d63a987ccfc62b653b9179a6997143af28cc9b589ed713985e58e43a4d5088f3",
   "verbs-icon-v2.png": "e06ee146cb4237cd9d277b663463c003cc245f595c4e4d166b58f5f40c5e1b81",
   "verbs-icon-192.png": "b73a0b2a2b94a223b388414bf61b943c712e73d1a2e1a8d62c5085977ba6ec53",
-  "verbs/voices/packs.json": "49e6335d7454701c42ba1223133efc62b45114c24b823a9d0750ab5b05d65a58"
+  "verbs/voices/pack-les.mp3": "6763999932d5c126310c19e4d1e650c6cad16b4851b46a9f3609f74e72588cdc",
+  "verbs/voices/pack-w1.mp3": "7afac597f00c9a7541bfc63c580dc78484d2db4152e32e3635191e4e531d5049",
+  "verbs/voices/pack-w10.mp3": "b74ce6b71ddb1a2f2f8b45d3bc65e9c52665a7dd6c6717e7dec5f1dcac737e2a",
+  "verbs/voices/pack-w11.mp3": "3de67acdb70a0fd6a913640533c92357c265f2d0e539f9d217ba11c2d83b4c88",
+  "verbs/voices/pack-w2.mp3": "99277ffe446bc5bc5c74ad568e3799b4ea8518327dcd0a74291d3dfb6fd907ba",
+  "verbs/voices/pack-w3.mp3": "650da6e618ef320769debb8e8b4d21f0e19eb10853652fd5b4ca685f6a19a537",
+  "verbs/voices/pack-w4.mp3": "6b859da7e8dd2e75dd6c3a2771339b28393995e90cbd855fd9563b08b816ce82",
+  "verbs/voices/pack-w5.mp3": "7c6f6a0ba086d6822d2879cb4711b10d58191cdd439e0d5648f41837d04f26bd",
+  "verbs/voices/pack-w6.mp3": "14d1beae889c0f292d38104d144cf892a3b991faac69df413895376c2a337483",
+  "verbs/voices/pack-w7.mp3": "a59c95f0e182220936f4d557ae0e7416badbdb82c18446b7914c597e86dd9bd4",
+  "verbs/voices/pack-w8.mp3": "dc3f2f32fa81e2784675181ab09bda05fd78fbcf42e7c5f3aa19ecc52e57142a",
+  "verbs/voices/pack-w9.mp3": "8d08ace6c035d82ec6418e1aa4a1120b2ece971af39fde19c3d23534491e6c44",
+  "verbs/voices/packs.json": "da243439fdfd93402adefeaad1a32c9c9bb4161767b513651ffda03ff160ad69"
  },
  "v": {
   "we-can-3-explain/voices/pack-core.mp3": "e9016bc9",
@@ -428,6 +440,18 @@
   "robo-imla/voices/pack-w-dl.mp3": "34518c69",
   "robo-imla/voices/pack-w-dw.mp3": "fb4b9257",
   "robo-imla/voices/pack-w-dy.mp3": "92feef11",
-  "robo-imla/voices/pack-w-yy.mp3": "a5cda44c"
+  "robo-imla/voices/pack-w-yy.mp3": "a5cda44c",
+  "verbs/voices/pack-les.mp3": "fdb638c8",
+  "verbs/voices/pack-w1.mp3": "2607aa08",
+  "verbs/voices/pack-w2.mp3": "a28e5c94",
+  "verbs/voices/pack-w3.mp3": "c88d2a61",
+  "verbs/voices/pack-w4.mp3": "96f4b6c8",
+  "verbs/voices/pack-w5.mp3": "1b46e6d6",
+  "verbs/voices/pack-w6.mp3": "7f9752e8",
+  "verbs/voices/pack-w7.mp3": "2cebbafd",
+  "verbs/voices/pack-w8.mp3": "86263d9d",
+  "verbs/voices/pack-w9.mp3": "049c97e0",
+  "verbs/voices/pack-w10.mp3": "ef3d6c0d",
+  "verbs/voices/pack-w11.mp3": "1eb21533"
  }
 }

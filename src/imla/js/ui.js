@@ -16,7 +16,7 @@ const bt = (t, a, c = '', i = '') => `<button class="bt ${c}" data-a="${a}">${i 
 const WD = (o, p = {}) => { const w = p.tash === 0 ? bare(o.w) : o.w, i = p.at == null ? o.i : p.at, c = cut(w, i, p.put), k = p.put || o.c; return `<span class="wd ${p.cls || ''}">${c.a}<b class="x" style="--c:${p.plain ? 'inherit' : colOf(k, o.t)}">${c.x}</b>${c.b}</span>`; };
 /* الكلمة وفي مكان الحرف فراغ (خانة) */
 const HOLE = (o, p = {}) => { const w = p.tash === 0 ? bare(o.w) : o.w, h = hole(w, o.i); return `<span class="wd ${p.cls || ''}">${h.a}<b class="slot" data-slot></b>${h.b}</span>`; };
-/* كلمة الدليل، وحرفها المهم بلونه: يَدْعُو الواو، يَرْمِي الياء، مدرسةُ خالد التاء */
+/* كلمة الدليل، وحرفها المهم بلونه: يَدْعُو الواو، يَرْمِي الياء، غرفةُ النوم التاء */
 const EV = (o, p = {}) => {
   const t = p.ev || o.ev; if (!t) return ''; const W = t.split(' '), L = chop(W[0]); let i = -1, col = '';
   if (o.t === 'A') { for (let j = L.length - 1; j > 0; j--) if ('وي'.includes(L[j].c) && !(o.k === 'v' && j < L.length - 1)) { i = j; break; } col = i < 0 ? '' : colOf(L[i].c === 'و' ? 'ا' : 'ى', 'A'); }
@@ -70,11 +70,22 @@ const burstAt = (n, k = 40, o) => { const r = n.getBoundingClientRect(); FX.burs
 
 /* ---------- سطر روبو على الشاشة: كل كلمة في عنصر ليتبعها الضوء مع الصوت ---------- */
 const lineHTML = t => { const W = []; const html = t.split(' ').map(s => { W.push(bare(s).replace(/[^\u0621-\u064a]/g, '').length + .8 + (/[.؟!]/.test(s) ? 6 : /[،:؛]/.test(s) ? 3.5 : 0)); return `<span>${ST.set.tash ? s : bare(s)}</span>`; }).join(' '); return { html, W }; };
-const sayLine = async (node, text) => {
+/* سطر لا تسجيل له: تمشي الإضاءة عليه بسرعة القراءة، والكلمة التي لها تسجيل (من ex) تُسمع حين يصل إليها. يرجع false إذا تغيّرت الشاشة */
+let PACE = 0;
+const pace = async (node, text, ex) => {
+  const me = ++PACE, S = $$('span', node), T = text.split(' '), ok = () => me === PACE && node.isConnected, said = new Set(); node.classList.add('go');
+  for (let i = 0; i < S.length && ok(); i++) {
+    S.forEach((s, j) => { s.classList.toggle('rd', j < i); s.classList.toggle('on', j === i); }); const w = T[i].replace(/[.،؟!:؛«»]/g, '');
+    if (ex && ex.has(w) && !said.has(w) && VO.has(w)) { said.add(w); if (await VO.say(w) === 'stop') ex = null; else await wait(140); }
+    else await wait(170 + bare(w).length * 62 + (/[.؟!]/.test(T[i]) ? 380 : /[،:؛]/.test(T[i]) ? 200 : 0));
+  }
+  const r = ok(); if (node.isConnected) { node.classList.remove('go'); S.forEach(s => s.classList.remove('on', 'rd')); } return r;
+};
+const sayLine = async (node, text, ex) => {
   const { W } = lineHTML(text), S = $$('span', node), sum = W.reduce((a, b) => a + b, 0), cum = []; W.reduce((a, b, i) => cum[i] = a + b, 0); let last = -1;
   const off = () => { node.classList.remove('go'); S.forEach(s => s.classList.remove('on', 'rd')); };
   const r = await VO.say(text, { at: (t, d) => { if (!node.isConnected) return; if (t > 1e8) return off(); node.classList.add('go'); const x = clamp((t - .08) / Math.max(.3, d - .25), 0, 1) * sum; let i = cum.findIndex(v => x < v); if (i < 0) i = S.length - 1; if (i !== last) { S.forEach((s, j) => { s.classList.toggle('rd', j < i); s.classList.toggle('on', j === i); }); last = i; } } }); off();
-  if (r === 'none') { await wait(readMs(text)); return true; } return r !== 'stop';
+  return r === 'none' ? pace(node, text, ex) : r !== 'stop';
 };
 /* لمسة على كلمة تنطقها */
-ACT.say = (a, b) => { const o = BYID[a]; const t = o ? o.w : a; if (b) { b.classList.add('saying'); } VO.say(t).then(r => { if (b) b.classList.remove('saying'); if (r === 'none' && ST.set.vo) toast('هذه الكلمة بلا صوت الآن'); }); };
+ACT.say = (a, b) => { const o = BYID[a]; const t = o ? o.w : a; if (b) { b.classList.add('saying'); } VO.say(t).then(r => { if (b) b.classList.remove('saying'); if (r === 'none' && ST.set.vo) toast('لا تسجيل لهذه الكلمة، اقرأها أنت'); }); };

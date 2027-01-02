@@ -1,6 +1,7 @@
 /* ===== الصوت =====
-   VO: أسطر روبو بصوت براين المسجّلة من أزور وحدها؛ لا صوت الجهاز أبدًا، والسطر الذي لا مقطع له يبقى مكتوبًا.
-       الحزم في robo-imla/voices/ (packs.json: مفتاح السطر = r + بصمة نصه)، تصنعها tools/imla-voices.py.
+   VO: تسجيلات حامد وبراين الموجودة في برامجنا الأخرى (قرار الأم يوم ٢ يناير ٢٠٢٧: أيّ صوت عربي موجود، ولا تسجيل جديد).
+       لا صوت الجهاز أبدًا، والسطر الذي لا تسجيل له يبقى مكتوبًا، وتمشي عليه الإضاءة بسرعة القراءة (pace في ui.js).
+       الحزم في robo-imla/voices/ (packs.json: مفتاح السطر = r + بصمة نصه)، تجمعها tools/imla-voices.py.
    SFX: ضجيج قصير فقط (تروس، ختم، طرقة)، بلا نغمات ولا موسيقى.
    UNMUTE: ليُسمع الصوت ولو كان زر الصامت في الآيفون مضغوطًا. */
 const UNMUTE = {
@@ -21,12 +22,13 @@ const UNMUTE = {
   }
 };
 const VO = {
-  dir: 'robo-imla/voices', ctx: null, idx: null, packs: {}, bufs: new Map(), loading: null, job: null, fns: [], log: [], stuck: false,
+  dir: 'robo-imla/voices', ctx: null, idx: null, packs: {}, bufs: new Map(), loading: null, off: false, job: null, log: [], stuck: false,
   load() {
-    if (this.loading) return this.loading; if (location.protocol === 'file:') return this.loading = Promise.resolve();
-    return this.loading = fetch(this.dir + '/packs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.c && j.packs) { this.idx = j; this.fns.forEach(f => { try { f(); } catch (e) { } }); } }).catch(() => { });
+    if (this.loading) return this.loading; if (location.protocol === 'file:') { this.off = true; return this.loading = Promise.resolve(); }
+    return this.loading = fetch(this.dir + '/packs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.c && j.packs) this.idx = j; }).catch(() => { }).then(() => { this.off = !this.idx; });
   },
-  ready(f) { if (this.idx) f(); else this.fns.push(f); },
+  /* قبل اختيار الكلمات ننتظر الفهرس لحظة، لنختار ما له صوت؛ ولا ننتظر إذا كان موجودًا أو لم يصل */
+  ready(f) { if (this.idx || this.off) f(); else Promise.race([this.load(), wait(1500)]).then(f); },
   /* داخل لمسة؛ والساعة التي وقفت بعد قفل الشاشة أو مكالمة تُستبدل */
   unlock() {
     UNMUTE.go();
@@ -37,13 +39,16 @@ const VO = {
   wake() { const c = this.ctx; if (!c || c.state === 'running' || c.state === 'closed') return; try { const p = c.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } },
   key: t => 'r' + fnv(t),
   has(t) { return !!(ST.set.vo && this.idx && this.idx.c[this.key(t)]); },
+  /* لا تسجيل له بلا شك: فلا نعرض زر السماع */
+  mute(t) { return !!(this.idx && !this.idx.c[this.key(t)]); },
   pack(name) {
     if (!this.idx || !this.idx.packs[name]) return Promise.resolve(null);
     const mp3 = ab => { const b = new Uint8Array(ab, 0, Math.min(3, ab.byteLength)); return b.length === 3 && ((b[0] === 73 && b[1] === 68 && b[2] === 51) || (b[0] === 255 && (b[1] & 224) === 224)); };
     const url = this.dir + '/' + this.idx.packs[name], get = u => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && mp3(ab) ? ab : null).catch(() => null);
     return this.packs[name] || (this.packs[name] = get(url).then(ab => ab || (url.includes('?') ? get(url.split('?')[0]) : null)).then(ab => { if (!ab) delete this.packs[name]; return ab; }));
   },
-  fetch(...names) { this.ready(() => names.forEach(n => this.pack(n))); },
+  /* يحضر حزم هذه النصوص قبل أن تُقال */
+  want(...T) { if (!ST.set.vo) return; this.load().then(() => { if (this.idx) new Set(T.flat(2).filter(Boolean).map(t => (this.idx.c[this.key(t)] || [])[0]).filter(Boolean)).forEach(n => this.pack(n)); }); },
   clip(k) {
     if (this.bufs.has(k)) return this.bufs.get(k); const e = this.idx && this.idx.c[k]; if (!e || !this.ctx) return Promise.resolve(null);
     const p = this.pack(e[0]).then(ab => ab ? new Promise(res => { try { const d = this.ctx.decodeAudioData(ab.slice(e[1], e[1] + e[2]), res, () => res(null)); if (d && d.catch) d.catch(() => res(null)); } catch (err) { res(null); } }) : null).then(b => { if (!b) this.bufs.delete(k); return b; });

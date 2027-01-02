@@ -27,18 +27,20 @@ const SLIP = {
 };
 const slipText = (steps, slips) => { const s = slips.find(x => x !== 'O') || slips[0]; if (s !== 'O') return SLIP[s]; const k = steps.find(x => x[0] !== '='); return !k ? SLIP.O : k[0] === '-' ? 'ينقصها حرف.' : k[0] === '+' ? 'فيها حرف زائد.' : k[0] === 'x' ? 'حرفان تبادلا المكان.' : SLIP.O; };
 
+/* سبب الخطأ مكتوبًا تحته سطرًا سطرًا */
+const whyIn = async (box, L) => { const n = el('<div class="fbl"></div>'); box.append(n); for (const t of L) { n.innerHTML = `<p class="ln">${lineHTML(t).html}</p>`; if (!await sayLine(n.firstChild, t) || !n.isConnected) return; } };
 /* كتابة كلمة: w المشكولة، o كائنها، shown ما يظهر قبل الكتابة */
 const writeQ = (host, w, o, p, head) => {
   const heard = VO.has(p.say || w), say = p.say || w; qShell(host, heard ? 'اسمعها، ثم اكتبها' : 'انظر إليها جيدًا، ثم اكتبها', `<div class="plt qp wq1"><i class="scw a"></i><i class="scw b"></i>${head}<div class="look"></div>${hearBt(say)}</div>`); host.classList.add('hasPad'); const lk = $('.look', host); let tries = 0;
   /* بلا صوت: تظهر الكلمة لحظة ثم تختفي */
-  const peek = async (ms = 2300) => { lk.innerHTML = `<div class="pw">${w}</div>`; await wait(ms); if (lk.isConnected && !lk.dataset.keep) lk.innerHTML = '<button class="hint" data-a="peek">' + ico('eye') + '<span>أرني مرة أخرى</span></button>'; }; host._peek = () => peek(1600); if (!heard) { $('.hr', host).style.display = 'none'; peek(); } else if (!p.quiet) VO.say(say);
+  const peek = async (ms = 2300) => { lk.innerHTML = `<div class="pw"><span class="wd">${w}</span></div>`; await wait(ms); if (lk.isConnected && !lk.dataset.keep) lk.innerHTML = '<button class="hint" data-a="peek">' + ico('eye') + '<span>أرني مرة أخرى</span></button>'; }; host._peek = () => peek(1600); if (!heard) { $$('.hr', host).forEach(x => x.remove()); peek(); } else if (!p.quiet) VO.say(say);
   const pad = new Pad($('.qz', host), {
     ok: async got => {
       const m = mark(got, w); $$('.fb,.difw', host).forEach(x => x.remove()); if (p.test) { p.first(m.ok, got); pad.stop(); SFX.clack(); return; } if (!tries) p.first(m.ok, got); tries++; host.classList.add('tried');
       if (m.ok) { pad.stop(); $('.pad', host).classList.add('gone'); lk.dataset.keep = 1; lk.innerHTML = `<div class="pw">${WD(o)}</div>`; $('.plt', host).classList.add('good'); SFX.stamp(); if (tries === 1) { burstAt($('.plt', host), 26); setTimeout(() => SFX.ok(), 120); } const go = await FB.show(host, o, tries === 1, tries === 1 ? linesOf(o) : [], { say: w, proof: tries === 1 ? 1 : 0, head: tries === 1 ? 0 : 'أصلحتَها!' }); return p.done(go && tries === 1); }
       SFX.no(); const t = slipText(m.steps, m.slips), d = el(`<div class="difw">${diffHTML(m.steps)}<p>${t}</p></div>`); $('.plt', host).after(d);
       if (tries >= 2) { lk.dataset.keep = 1; lk.innerHTML = `<div class="pw">${WD(o)}</div>`; pad.set(''); $('p', d).textContent = 'انظر إلى الكلمة الصحيحة، ثم اكتبها.'; }
-      if (m.slips.some(x => x !== 'O')) { const L = linesOf(o); for (const l of L) if (!await tell(l) || !host.isConnected) return; } else VO.say(say);
+      if (m.slips.some(x => x !== 'O')) whyIn(d, linesOf(o)); else VO.say(say);
     },
   }); return pad;
 };
@@ -56,13 +58,13 @@ const pairs = (got, want) => {
 /* إملاء جملة: x من LINES */
 Q.writeS = (x, host, p) => {
   const heard = VO.has(x.w); qShell(host, heard ? 'اسمع الجملة، ثم اكتبها' : 'اقرأ الجملة جيدًا، ثم اكتبها', `<div class="plt qp wq1 sent"><i class="scw a"></i><i class="scw b"></i><div class="look"></div>${hearBt(x.w)}</div>`); host.classList.add('hasPad'); const lk = $('.look', host), P = parts(x.txt); let tries = 0;
-  const peek = async (ms = 4200) => { lk.innerHTML = `<div class="pw sm">${x.w}</div>`; await wait(ms); if (lk.isConnected && !lk.dataset.keep) lk.innerHTML = '<button class="hint" data-a="peek">' + ico('eye') + '<span>أرني مرة أخرى</span></button>'; }; host._peek = () => peek(3000); if (!heard) { $('.hr', host).style.display = 'none'; peek(); } else VO.say(x.w);
+  const peek = async (ms = 4200) => { lk.innerHTML = `<div class="pw sm">${x.w}</div>`; await wait(ms); if (lk.isConnected && !lk.dataset.keep) lk.innerHTML = '<button class="hint" data-a="peek">' + ico('eye') + '<span>أرني مرة أخرى</span></button>'; }; host._peek = () => peek(3000); if (!heard) { $$('.hr', host).forEach(n => n.remove()); peek(); } else if (!p.quiet) VO.say(x.w);
   const pad = new Pad($('.qz', host), {
     long: 1, ok: async got => {
       const R = pairs(got, x.w), bad = R.filter(([g, w]) => g !== bare(w)); $$('.fb,.difw', host).forEach(n => n.remove()); if (!tries) { P.filter(q => q.on).forEach(q => { const o = wordIn(x, q.w), r = R.find(y => y[1].replace(PUN, '') === q.w); if (o.ref) p.word && p.word(o.ref, !!r && r[0] === bare(q.w)); }); p.first(!bad.length, got); } tries++; host.classList.add('tried');
-      if (!bad.length) { pad.stop(); $('.pad', host).classList.add('gone'); lk.dataset.keep = 1; lk.innerHTML = `<div class="pw sm">${P.map(q => (q.on ? WD(wordIn(x, q.w)) : `<span class="wd">${q.w}</span>`) + q.post).join(' ')}</div>`; $('.plt', host).classList.add('good'); SFX.stamp(); burstAt($('.plt', host), 30); setTimeout(() => SFX.ok(), 120); host.append(el(`<div class="fb ok"><h3>${ico('check')}${tries === 1 ? 'جملة صحيحة كلها!' : 'أصلحتَها!'}</h3></div>`)); const go = await tell(x.w); return p.done(go && tries === 1); }
+      if (!bad.length) { pad.stop(); $('.pad', host).classList.add('gone'); lk.dataset.keep = 1; lk.innerHTML = `<div class="pw sm">${P.map(q => (q.on ? WD(wordIn(x, q.w)) : `<span class="wd">${q.w}</span>`) + q.post).join(' ')}</div>`; $('.plt', host).classList.add('good'); SFX.stamp(); burstAt($('.plt', host), 30); setTimeout(() => SFX.ok(), 120); host.append(el(`<div class="fb ok"><h3>${ico('check')}${tries === 1 ? 'جملة صحيحة كلها!' : 'أصلحتَها!'}</h3></div>`)); const r = await VO.say(x.w); if (r === 'none') await wait(700); return p.done(r !== 'stop' && tries === 1); }
       SFX.no(); const show = tries >= 2; const d = el(`<div class="difw"><div class="wbw">${R.map(([g, w]) => !w ? `<span class="p">${g}</span>` : !g ? `<span class="g">${show ? w : '؟'}</span>` : g === bare(w) ? `<span>${g}</span>` : `<span class="x">${show ? w : g}</span>`).join(' ')}</div><p>${show ? 'هذه الجملة الصحيحة. اكتبها مرة أخرى.' : cnt(bad.length, 'كلمة', 'كلمتان', 'كلمات') + (bad.length === 1 ? ' تحتاج إلى إصلاح.' : ' تحتاج إلى إصلاح.')}</p></div>`); $('.plt', host).after(d);
-      const f = bad.find(([g, w]) => g && w), q = f && P.find(y => y.w === f[1].replace(PUN, '')); if (f) { const m = mark(f[0], f[1]); $('p', d).insertAdjacentHTML('afterend', `<div class="one">${diffHTML(m.steps)}<small>${slipText(m.steps, m.slips)}</small></div>`); if (q && q.on && m.slips.some(s => s !== 'O')) { const o = wordIn(x, q.w); for (const l of linesOf(o)) if (!await tell(l) || !host.isConnected) return; } }
+      const f = bad.find(([g, w]) => g && w), q = f && P.find(y => y.w === f[1].replace(PUN, '')); if (f) { const m = mark(f[0], f[1]); $('p', d).insertAdjacentHTML('afterend', `<div class="one">${diffHTML(m.steps)}<small>${slipText(m.steps, m.slips)}</small></div>`); if (q && q.on && m.slips.some(s => s !== 'O')) whyIn(d, linesOf(wordIn(x, q.w))); }
     },
   });
 };

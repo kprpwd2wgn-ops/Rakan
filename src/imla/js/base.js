@@ -82,15 +82,6 @@ const due = () => Object.keys(ST.q).filter(k => ITEM[k] && ST.q[k].d <= day()).s
 /* نسبة الصحيح في قاعدة: null قبل خمس إجابات */
 const pct = k => { const r = ST.r[k]; return r && r.a >= 5 ? Math.round(r.ok / r.a * 100) : null; };
 
-/* ---------- كلمات الجمل: لكل كلمة مقصودة سببها ----------
-   كلمة الجملة قد تكون بـ«ال» أو بحركة أخرى، فنردّها إلى كلمتها في القوائم، وإلا حسبناها أو أخذناها من هنا. */
-const strip = s => s.replace(/^[وفبكل]?ال(?=[\u0621-\u064a]{2})/, '').replace(/^بال/, '');
-const SPECIAL = { 'لَيْلَى': ['aL'], 'يَحْيَى': ['aL'], 'اسْمُكَ': ['bs'], 'أَرْنَبِي': ['bq'], 'أُخْتِي': ['bq'], 'أَخِيكَ': ['bq'], 'أَغْلِقِ': ['b4'], 'حَقِيبَتِي': ['cx'], 'مَدْرَسَتُنَا': ['cx'], 'سَيَّارَتَهُ': ['cx'] };
-/* مكان الحرف المقصود في كلمة الجملة */
-const spotIn = (x, w) => { if (x.st === 'c6') { const L = chop(w); for (let i = L.length - 1; i > 0; i--) if (L[i].c === 'ت') return i; } return spot(x.t, w); };
-const poolOf = (w, t) => { const b = bare(w); return WORDS.find(o => o.t === t && o.L !== 'yy' && o.s === b) || WORDS.find(o => o.t === t && o.L !== 'yy' && o.s === strip(b)) || null; };
-/* الكلمة المقصودة في جملة كأنها كلمة من القوائم: {w, s, i, c, t, why:[مفاتيح], ref الكلمة الأصل} */
-const wordIn = (x, w) => { const i = spotIn(x, w), L = chop(w), r = poolOf(w, x.t), why = SPECIAL[w] || (x.t === 'D' ? (() => { const s = seat(w, i); return ['d' + s.p + s.h]; })() : r ? reason(r) : null); return { w, s: bare(w), i, c: L[i].c, h: L[i].m, t: x.t, why, ref: r, ev: r ? r.ev : '', k: r ? r.k : '', m: '', e: '', L: r ? r.L : '' }; };
 /* حروف الباب التي يختار منها */
 const OPTS = { A: ['ا', 'ى'], B: ['ا', 'أ', 'إ'], C: ['ت', 'ة', 'ه'], D: ['أ', 'ؤ', 'ئ', 'ء'] };
 /* الخطأ الأقرب الذي يكتبه الأطفال مكان الحرف الصحيح */

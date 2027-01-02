@@ -5,17 +5,21 @@
 الأخرى (صقر الكلمات بأجزائه، ولغتي، والرياضيات، والعلوم، وجدول الضرب …). حين يقف حامد على الفعل يسكّن آخره (سُمع ١١٤ فعلًا قالها وحدها فلم
 تُقل حركة الآخر في واحد)، وحين يأتي الفعل في وسط الكلام يقول حركته كاملة: «يَكْتُبُ أَحْمَدُ». فهذه الأداة تجد كل موضع يقول فيه فعلًا من أفعال البرنامج
 بأصواته نفسها، وتعرف أين يبدأ وأين ينتهي (tools/arabic-ear/ear.py يضع كل صوت في وقته، ثم يُضبط الحد على تغيّر الصوت نفسه)، فتقصّه، وتمدّ
-حركة آخره قليلًا حتى تُسمع، ثم تسمع كل قصّة مرتين ولا تأخذ إلا ما سُمع كما كُتب تمامًا.
+حركة آخره قليلًا حتى تُسمع، ثم تسمع كل قصّة مرات ولا تأخذ إلا ما سُمع كما كُتب.
 
-لا تأخذ من تسجيل في غير صوت حامد، ولا تصنع صوتًا جديدًا: قصّ وتمديد يسير فقط. والتسجيل الكامل من أزور أصحّ: حين يعمل المفتاح يحلّ مكان
+لا تأخذ من تسجيل في غير صوت حامد، ولا تصنع صوتًا جديدًا: قصّ ووصل وتمديد يسير فقط. والتسجيل الكامل من أزور أصحّ: حين يعمل المفتاح يحلّ مكان
 القصاصات وحده (tools/verbs-voices.py --record).
 
 الاستعمال (قبله مرة في الجلسة: bash tools/arabic-ear/setup.sh):
   .ear/venv/bin/python3 tools/verbs-hamed.py [--part k/n]     يقصّ ويسمع (المجلد .voice-cache/verbs/cuts/)، ويمكن تقسيم العمل على تشغيلات معًا
   .ear/venv/bin/python3 tools/verbs-hamed.py --more [--part k/n]   بعد ‎--pick‎: مواضع وصيغ أكثر لما لم يصحّ بعد
   .ear/venv/bin/python3 tools/verbs-hamed.py --inside [--part k/n] ثم داخل الكلمات أيضًا: «رَتِّبْ» من «يُرَتِّبُ»
-  .ear/venv/bin/python3 tools/verbs-hamed.py --pick           يختار أصحّ قصّة لكل فعل، ويكتب src/verbs/cuts.json: من أي مقطع، ومن أين إلى أين
-ثم python3 tools/verbs-voices.py يحزم.
+  .ear/venv/bin/python3 tools/verbs-join.py [--part k/n]      ما لم يقله حامد كاملًا بحركة آخره: يجمعه من قطعتين من كلامه (ومعه ‎--steps‎ جمل الخطوات)
+  .ear/venv/bin/python3 tools/verbs-hamed.py --weigh k/n      يسمع أفضل قصاصات كل فعل عشر مرات بين مقاطع مختلفة: المرة الواحدة لا تكفي لكلمة وحدها
+  .ear/venv/bin/python3 tools/verbs-join.py --wide [--part k/n]   أزواج أكثر لما لم تثبت له قصاصة بعد، ثم ‎--weigh‎ مرة أخرى
+  .ear/venv/bin/python3 tools/verbs-hamed.py --pick           يختار أصحّ قصّة لكل فعل، ويكتب src/verbs/cuts.json: من أي مقطع، ومن أين إلى أين؛ وما لم
+                                                              يُسمع كما كُتب سمعًا ثابتًا يبقى صامتًا
+ثم .ear/venv/bin/python3 tools/verbs-voices.py يحزم.
 """
 import collections
 import glob
@@ -363,14 +367,14 @@ def sit(items):
     return out
 
 
-def steady(rows, rounds=4, workers=4):
+def steady(rows, rounds=4, workers=4, seed=0):
     """[(الأصوات المكتوبة، المقطع)] ← لكل مقطع بعد سمعه مرات بجوار مقاطع مختلفة: (متوسط ميل المستمعَين إلى قراءة أخرى، كم مرة سمعا المكتوب نفسه من ١،
     متوسط بُعد أقرب خلط في الآخر، ماذا سُمع). مرة واحدة لا تكفي لكلمة وحدها: يتغيّر السمع بتغيّر ما حولها."""
     import random
     G, jobs = collections.defaultdict(list), []
     for r in range(rounds):
         q = [(i, w, str(c)) for i, (w, c) in enumerate(rows)]
-        random.Random(r).shuffle(q)
+        random.Random(seed + r).shuffle(q)
         n = max(1, min(workers, len(q) // 8))
         jobs += [q[k::n] for k in range(n)]
     with ProcessPoolExecutor(workers) as ex:
@@ -401,9 +405,9 @@ def sure(s):
 
 
 def weigh(part, top=5):
-    """أفضل قصاصات كل فعل تُسمع مرات كثيرة (steady)، وما سُمع من قبل لا يُعاد. يكتب steady-k-n.json"""
+    """أفضل قصاصات كل فعل تُسمع أربع مرات، ثم أصحّ اثنتين ست مرات أخرى (steady). وما سُمع من قبل لا يُعاد. يكتب steady-k-n-….json"""
     k, n = part
-    old = weighed()
+    old, want = weighed(), lambda o: g2p.phones(o['v'])[0]['full']
     by = collections.defaultdict(list)
     for o in heard(True):
         if o['far'] < 3 and int(hashlib.sha1(o['v'].encode()).hexdigest(), 16) % n == k:
@@ -420,9 +424,21 @@ def weigh(part, top=5):
                 break
         if not any(old.get(o['name']) and sure(old[o['name']]) and old[o['name']][0] < .3 and not o.get('join') for o in L):
             todo += [o for o in L if o['name'] not in old]
-    S = steady([(g2p.phones(o['v'])[0]['full'], CACHE / 'cuts' / f"{o['name']}.wav") for o in todo], workers=2) if todo else []
+    S = steady([(want(o), CACHE / 'cuts' / f"{o['name']}.wav") for o in todo], 2, 2) if todo else []
+    near = collections.defaultdict(list)
+    for i, o in sorted(enumerate(todo), key=lambda q: S[q[0]][0] + .6 * (1 - S[q[0]][1])):
+        if len(near[o['v']]) < 2 and S[i][0] < 3:
+            near[o['v']].append(i)
+    again = [i for q in near.values() for i in q]
+    for i, s in zip(again, steady([(want(todo[i]), CACHE / 'cuts' / f"{todo[i]['name']}.wav") for i in again], 3, 2, 10) if again else []):
+        S[i] = (*(round((2 * a + 3 * b) / 5, 2) for a, b in zip(S[i][:3], s[:3])), s[3])
     (CACHE / f'steady-{k}-{n}-{len(old)}.json').write_text(json.dumps({o['name']: [o['v'], *s] for o, s in zip(todo, S)}, ensure_ascii=False), encoding='utf-8')
     print(f"{len(by)} فعلًا، وسُمعت {len(todo)} قصاصة مرات، وقُبل منها {sum(map(sure, S))} لـ {len({o['v'] for o, s in zip(todo, S) if sure(s)})} فعلًا")
+
+
+def settled():
+    """الأفعال التي لها قصاصة أكيدة."""
+    return {q[0] for f in glob.glob(str(CACHE / 'steady-*.json')) for q in json.loads(Path(f).read_text(encoding='utf-8')).values() if sure(q[1:])}
 
 
 def weighed():

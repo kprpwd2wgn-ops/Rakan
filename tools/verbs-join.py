@@ -6,9 +6,10 @@
 حرف ممدود النطق (ر ل ن م ع …)، وتُختار القطعتان المتقاربتان في الطبقة والعلوّ، ثم يُسمع الناتج مرتين، ولا يؤخذ إلا ما سُمع كما كُتب تمامًا.
 القصّ والتمديد وحدهما من tools/verbs-hamed.py، وهذا يزيد عليه الوصل فقط.
 
-الاستعمال (بعد tools/verbs-hamed.py، وقبل --pick):
+الاستعمال (بعد tools/verbs-hamed.py، وقبل --weigh و --pick؛ الترتيب كله في أعلى ذلك الملف):
   .ear/venv/bin/python3 tools/verbs-join.py [--part k/n] [--only 'أفعال']     يكتب .voice-cache/verbs/join-k-n.json
-  .ear/venv/bin/python3 tools/verbs-hamed.py --pick           يأخذ القصاصة الكاملة أولًا، ثم أصحّ وصلة
+  .ear/venv/bin/python3 tools/verbs-join.py --wide [--part k/n]   أزواج أكثر لما لم تثبت له قصاصة بعد
+  .ear/venv/bin/python3 tools/verbs-join.py --steps               جمل الخطوات: «نَزِيدُ حَرْفَ الْيَاءِ.» و«نَحْذِفُ حَرْفَ الْأَلِفِ.»
 """
 import collections
 import hashlib
@@ -276,8 +277,8 @@ def weld(xa, A, xz, Z, end, c, how, alone, low=.8):
 
 
 def build(job):
-    """كل وصلات فعل واحد."""
-    v, rows, paths = job
+    """كل وصلات فعل واحد. fresh: ما لم يُصنع من قبل فقط."""
+    v, rows, paths, fresh = job
     X, out = {p: vh.pcm(p) for p in paths}, []
     for o in rows:
         A, Z = o['A'], o['Z']
@@ -288,6 +289,8 @@ def build(job):
                 continue
             name = 'j' + hashlib.sha1(f"{o['pa']}|{o['pz']}|{A['a']:.3f}|{A['cut']:.3f}|{Z['cut']:.3f}|{end:.3f}|{how}|3".encode()).hexdigest()[:13]
             f = vh.CACHE / 'cuts' / f'{name}.wav'
+            if fresh and f.exists():
+                continue
             f.parent.mkdir(parents=True, exist_ok=True)
             raw = (np.clip(y / max(.05, np.abs(y).max()) * .7, -1, 1) * 32767).astype('<i2').tobytes()
             vh.subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', str(f)], input=raw, check=True)
@@ -296,12 +299,13 @@ def build(job):
     return out
 
 
-def main(k, n, only=()):
+def main(k, n, only=(), wide=False):
+    """wide: بعد ‎--weigh‎، أزواج أكثر لكل فعل ليست له قصاصة أكيدة بعد."""
     L, V = vh.lines(), vh.verbs()
-    done = {o['v'] for o in vh.heard() if o['far'] < vh.GOOD and not o.get('join')}
+    done = vh.settled() if wide else {o['v'] for o in vh.heard() if o['far'] < vh.GOOD and not o.get('join')}
     S = corpus(L)
     V = [v for v in V if (v in only if only else v not in done and int(hashlib.sha1(v.encode()).hexdigest(), 16) % n == k)]
-    C, asks = pairs(V, S), collections.defaultdict(dict)
+    C, asks = pairs(V, S, 18, 60) if wide else pairs(V, S), collections.defaultdict(dict)
     for v, rows in C.items():
         for cost, a, z, j, size in rows:
             q = len(g2p.phones(v)[0]['full'])
@@ -329,13 +333,13 @@ def main(k, n, only=()):
                     continue
                 db = abs(20 * np.log10(max(A[1]['v'], 1e-4) / max(Z[1]['v'], 1e-4)))
                 R.append(dict(cost=cost, gap=max(0, leap - .12) * 4 + max(0, db - 4) * .05, A=A[1], Z=Z[1], pa=A[0], pz=Z[0], c=q[j], ta=S[a[0]][0], tz=S[z[0]][0]))
-            R = sorted(R, key=lambda o: o['cost'] + o['gap'])[:5]
+            R = sorted(R, key=lambda o: o['cost'] + o['gap'])[:5 + 9 * wide]
             if R:
-                jobs.append((v, R, sorted({o[p] for o in R for p in ('pa', 'pz')})))
+                jobs.append((v, R, sorted({o[p] for o in R for p in ('pa', 'pz')}), wide))
         for o in ex.map(build, jobs, chunksize=4):
             made += o
     vh.hear(made)
-    (vh.CACHE / f'join-{k}-{n}.json').write_text(json.dumps(made, ensure_ascii=False), encoding='utf-8')
+    (vh.CACHE / f"join-{'w' * wide}{k}-{n}.json").write_text(json.dumps(made, ensure_ascii=False), encoding='utf-8')
     good = {o['v'] for o in made if o['far'] < vh.GOOD}
     print(f'{len(V)} فعلًا ناقصًا، منها {len(jobs)} لها قطعتان، {len(made)} وصلة، وسُمع كما كُتب {len(good)}')
 
@@ -397,4 +401,4 @@ if __name__ == '__main__':
         steps(only=sys.argv[sys.argv.index('--steps') + 1] if len(sys.argv) > 2 else '')
         sys.exit()
     p = sys.argv[sys.argv.index('--part') + 1] if '--part' in sys.argv else '0/1'
-    main(*map(int, p.split('/')), sys.argv[sys.argv.index('--only') + 1].split() if '--only' in sys.argv else ())
+    main(*map(int, p.split('/')), sys.argv[sys.argv.index('--only') + 1].split() if '--only' in sys.argv else (), '--wide' in sys.argv)

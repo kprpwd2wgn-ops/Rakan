@@ -1,12 +1,12 @@
 // يجرّب «فعلول يحوّل الأفعال» كله في متصفح: كل درس، وكل لعبة، وآلة التحويل بكل أفعال البنك، والاختبار، والدفتر، وأيامًا من «رحلة اليوم».
 // يجيب صوابًا ويخطئ أحيانًا، ويفحص في كل خطوة: لا خطأ في الصفحة، ولا كلام مقطوع أو خارج الشاشة، ولا زر أصغر من الإصبع أو تحت شيء يغطيه.
-// الاستعمال: node tools/verbs-play.js [الأجزاء: lessons games mach fit days exam book screens home touch light voice] [--shots مجلد] [--only كلمة]
+// الاستعمال: node tools/verbs-play.js [الأجزاء: lessons games mach fit long days exam book screens home touch light voice] [--shots مجلد] [--only كلمة]
 //   بلا أجزاء: كلها، معًا. الوقت نحو دقيقة ونصف. اسم جزء وحده للتجربة السريعة بعد تغيير صغير.
 //   light يمرّ على كل سطر شرح لا تسجيل له: هل يمشي الضوء على كلماته كلها، وهل تُسمع أمثلته، وهل يقف حين يضغط الطفل «التالي».
 //   voice يجرّب الصوت بمقاطع وهمية لكل سطر في verbs-lines.json، ويقول أيّ سطر يُقال في البرنامج وليس في القائمة.
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), A = process.argv.slice(2), opt = k => { const i = A.indexOf('--' + k); return i < 0 ? '' : A.splice(i, 2)[1]; };
-const SHOTS = opt('shots'), ONLY = opt('only'), ALL = ['lessons', 'games', 'mach', 'fit', 'days', 'exam', 'book', 'screens', 'home', 'touch', 'light', 'voice'], PARTS = A.length ? A : ALL;
+const SHOTS = opt('shots'), ONLY = opt('only'), ALL = ['lessons', 'games', 'mach', 'fit', 'long', 'days', 'exam', 'book', 'screens', 'home', 'touch', 'light', 'voice'], PARTS = A.length ? A : ALL;
 const PHONE = [390, 740], SMALL = [360, 640], WIDE = [1080, 704], TALL = [820, 1106], LOW = [844, 390];
 const bad = [], note = (w, m) => { const s = `${w}: ${m}`; if (!bad.includes(s)) { bad.push(s); if (bad.length < 60) console.log('✗ ' + s); } }; let done = 0, base;
 const TYPE = { html: 'text/html; charset=utf-8', json: 'application/json', mp3: 'audio/mpeg', png: 'image/png' };
@@ -143,6 +143,21 @@ const RUN = {
       }, [W, H]).then(r => process.env.LOG && console.log(p.where, 'أعمق نقطة تحت السطر وأعلاها:', r)); await shut(p);
     }));
   },
+  /* أطول الأفعال في كل سؤال من أسئلة الدروس والاختبار ولعبتين، بكل مقاس، ثم يُدار الهاتف: لا كلمة تخرج من زرها */
+  async long() {
+    await Promise.all([PHONE, SMALL, LOW, [568, 320], [740, 360], WIDE, TALL].map(async (size, k) => {
+      const p = await open(size); await p.evaluate(async games => {
+        const len = v => { const P = PRON(v); return Math.max(...[v.p, v.m, v.a, ...P.p, ...P.m, ...P.a].map(x => bare(x).length)); }, L = Object.keys(KINDS).flatMap(k => BANK.filter(v => v.k === k).sort((a, b) => len(b) - len(a)).slice(0, 8));
+        await PLAYER.ears(); BANK.splice(0, BANK.length, ...L); PLAYER.fresh({ L: Object.fromEntries(LES.map(l => [l.id, { st: 3, n: 1, d: day() }])) }); PLAYER.where = 'أطول الأفعال'; go('lesson', 's5'); const t0 = performance.now(); while (!$('.qz') && performance.now() - t0 < 4000) { PLAYER.step(); await PLAYER.w(3); }
+        const H = $('.qz').parentElement, seen = new Set(), Q = LES.flatMap(l => l.s.filter(x => x[0] === 'q')).filter(x => { const s = JSON.stringify(x.slice(1, 3)); return !seen.has(s) && seen.add(s); }), make = x => ASK[x[1]]({ ...x[2], l: 3 }), small = () => { const n = $('.qb .nsk'); if (n && parseFloat(getComputedStyle(n).fontSize) < 21) PLAYER.bad('خط الخيارات صغير: ' + n.textContent); };
+        for (const x of Q) for (let i = 0; i < 7; i++) { PLAYER.where = `أطول الأفعال: ${x[1]}`; H.replaceChildren(); QZ(H, make(x), () => {}, { quiet: 1 }); await 0; PLAYER.look(H); small(); PLAYER.acts++; }
+        PLAYER.where = 'أطول الأفعال: الاختبار'; for (let r = 0; r < 3; r++) { EX = { q: Array.from({ length: 20 }, (_, i) => make(Q[(r * 20 + i) % Q.length])), a: Array(20).fill(-1), i: 0 }; go('paper'); for (let i = 0; i < 20; i++) { $$('.nums button')[i].click(); await 0; PLAYER.look(); small(); PLAYER.acts++; } }
+        for (const g of games) { PLAYER.where = 'أطول الأفعال: لعبة ' + g; PLAYER.slip = 3; go('game', g); await PLAYER.game(g); }
+        EX = { q: Array.from({ length: 20 }, () => ASK.pro({ k: ['wsl', 'afa', 'taf', 'faa', 'fa3'].filter(k => KINDS[k]), l: 3 })), a: Array(20).fill(-1), i: 0 }; go('paper'); PLAYER.where = 'أطول الأفعال: يُدار الهاتف';
+      }, k % 2 ? ['cmd'] : ['race']);
+      for (const s of [[size[1], size[0]], size]) { await p.setViewportSize({ width: s[0], height: s[1] }); await p.waitForTimeout(60); await p.evaluate(async () => { for (let i = 0; i < 20; i++) { if (i) { $$('.nums button')[i].click(); await 0; } PLAYER.look(); } $$('.nums button')[0].click(); }); } await shut(p);
+    }));
+  },
   /* أيام كثيرة من رحلة اليوم بساعة مصنوعة */
   async days() {
     /* نصف الأيام من أول يوم، ونصفها بعد عشرين درسًا حتى ما بعد آخر درس */
@@ -277,6 +292,6 @@ const RUN = {
   await new Promise(r => server.listen(0, r)); base = `http://localhost:${server.address().port}`; browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); const t0 = Date.now(), T = [];
   const go1 = async k => { const t = Date.now(); try { await RUN[k](); } catch (e) { note(k, 'توقفت التجربة: ' + e.message.split('\n')[0]); } T.push(`${k} ${((Date.now() - t) / 1000).toFixed(0)}ث`); };
   /* مجموعتان، حتى لا يزدحم الجهاز */
-  const G = [['lessons', 'games', 'exam', 'book', 'home'], ['mach', 'fit', 'days', 'screens', 'touch', 'light', 'voice']].map(g => g.filter(k => PARTS.includes(k))); for (const g of G) await Promise.all(g.map(go1));
+  const G = [['lessons', 'games', 'exam', 'book', 'home'], ['mach', 'fit', 'long', 'days', 'screens', 'touch', 'light', 'voice']].map(g => g.filter(k => PARTS.includes(k))); for (const g of G) await Promise.all(g.map(go1));
   await browser.close(); server.close(); console.log(`${bad.length ? '✗ ' + bad.length + ' ملاحظة' : '✓ لا أخطاء'} | ${done} ضغطة | ${((Date.now() - t0) / 1000).toFixed(0)} ثانية (${T.join('، ')})`); process.exit(bad.length ? 1 : 0);
 })();

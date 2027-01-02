@@ -17,9 +17,12 @@
   .ear/venv/bin/python3 tools/verbs-join.py [--part k/n]      ما لم يقله حامد كاملًا بحركة آخره: يجمعه من قطعتين من كلامه (ومعه ‎--steps‎ جمل الخطوات)
   .ear/venv/bin/python3 tools/verbs-hamed.py --weigh k/n      يسمع أفضل قصاصات كل فعل عشر مرات بين مقاطع مختلفة: المرة الواحدة لا تكفي لكلمة وحدها
   .ear/venv/bin/python3 tools/verbs-join.py --wide [--part k/n]   أزواج أكثر لما لم تثبت له قصاصة بعد، ثم ‎--weigh‎ مرة أخرى
+  .ear/venv/bin/python3 tools/verbs-hamed.py --ends k/n       لما لم يثبت: القصاصة نفسها وآخرها أقصر أو أنعم (يُسمع بعد حركته أول الكلمة التالية)، ثم ‎--weigh k/n --left --top 14‎ و‎--confirm‎
+  .ear/venv/bin/python3 tools/verbs-hamed.py --confirm        القصاصة التي فازت على كثيرات قد رفعها الحظ: تُسمع ١٢ إلى ٢٤ مرة أخرى، فإن نزلت جُرّبت التي بعدها
   .ear/venv/bin/python3 tools/verbs-hamed.py --pick           يختار أصحّ قصّة لكل فعل، ويكتب src/verbs/cuts.json: من أي مقطع، ومن أين إلى أين؛ وما لم
                                                               يُسمع كما كُتب سمعًا ثابتًا يبقى صامتًا
-ثم .ear/venv/bin/python3 tools/verbs-voices.py يحزم.
+ثم .ear/venv/bin/python3 tools/verbs-voices.py يحزم، وبعده:
+  .ear/venv/bin/python3 tools/verbs-hamed.py --packed k/n     يسمع كل فعل كما هو داخل الحزم (بعد الضبط والضغط)، ويقول أيّها لم يعد يُسمع كما كُتب
 """
 import collections
 import glob
@@ -234,15 +237,35 @@ def clean(x, vowel):
     return x
 
 
+def save(name, y):
+    """الصوت في ملف القصاصة، بعلوّ واحد."""
+    f = CACHE / 'cuts' / f'{name}.wav'
+    f.parent.mkdir(parents=True, exist_ok=True)
+    raw = (np.clip(y / max(.05, np.abs(y).max()) * .7, -1, 1) * 32767).astype('<i2').tobytes()
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', str(f)], input=raw, check=True)
+
+
+def reend(base, off, fade, k=1):
+    """القصاصة نفسها وآخرها أقصر (off) وأنعم (fade) بالثواني: لما يُسمع بعد حركته أول الكلمة التالية؛ أو حركتها الأخيرة ممدودة (k ضعفًا): لما لا تُسمع.
+    يرجع باسمها."""
+    name = 'e' + hashlib.sha1(f'{base}|{off}|{fade}{f"|{k}" if k != 1 else ""}'.encode()).hexdigest()[:13]
+    if not (CACHE / 'cuts' / f'{name}.wav').exists():
+        y = pcm(CACHE / 'cuts' / f'{base}.wav').astype('float64')
+        y = y[:len(y) - int((.07 + off) * SR)]
+        L = len(y) / SR
+        if k != 1:
+            y = wsola(y, [0, L - .1, L], [0, L - .1, L - .1 + .1 * k])
+        n = min(len(y), int(fade * SR))
+        y[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 1.3
+        save(name, np.pad(y, (0, int(.07 * SR))))
+    return name
+
+
 def make(x, path, a, b, tail, how, alone, name=None):
     """يحفظ القصاصة ويرجع باسمها."""
     name = name or hashlib.sha1(f'{path}|{a:.3f}|{b:.3f}|{tail}|{how}|4'.encode()).hexdigest()[:14]
-    f = CACHE / 'cuts' / f'{name}.wav'
-    if not f.exists():
-        y = piece(x, a, b, tail, how, alone)
-        f.parent.mkdir(parents=True, exist_ok=True)
-        raw = (np.clip(y / max(.05, np.abs(y).max()) * .7, -1, 1) * 32767).astype('<i2').tobytes()
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', str(f)], input=raw, check=True)
+    if not (CACHE / 'cuts' / f'{name}.wav').exists():
+        save(name, piece(x, a, b, tail, how, alone))
     return name
 
 
@@ -349,6 +372,15 @@ def rivals(want):
     return [want + [q] for q in 'aiu'] + ([want[:-1]] if len(want) > 3 and z != ':' else [])
 
 
+MIXED = {'q': 'kT', 'T': 'tq'}
+
+
+def same(w):
+    """المكتوب، وما يسمعه المستمعان مكانه وهو صحيح: ق وط قبل كسرة أو ضمة في أول كلمة وحدها، فهما يخلطان بينهما وبين ك وت حتى في كلمات قالها حامد
+    كاملة («قِطَّةٌ» سُمعت «كِطَّة» في أكثر المرات). والحرف الأول صحيح دائمًا لأن القصاصة من كلمة مكتوبة."""
+    return [w] + [[c] + w[1:] for c in (MIXED.get(w[0], '') if w[1:2] and w[1] in 'iuIU' else '')]
+
+
 def sit(items):
     """[(رقم، الأصوات، المقطع)] معًا في نوافذ واحدة ← لكل مقطع ولكل مستمع: كم يفضّل قراءة أخرى، وهل سمع المكتوب نفسه، وكم يبعد أقرب خلط في الآخر، وماذا سمع"""
     N, out, want = ear.nets(), [], {i: list(w) for i, w, _ in items}
@@ -360,10 +392,11 @@ def sit(items):
             if len(lp) < len(w) + 2:
                 out.append((i, 30., 0, -30., '?'))
                 continue
-            t, h = ear.ctc(lp, ids(w)), [c for c, _ in ear.greedy(lp)]
-            r = [ear.ctc(lp, ids(q)) for q in rivals(w)]
+            t, near = min((ear.ctc(lp, ids(q)), q) for q in same(w))
+            h = [c for c, _ in ear.greedy(lp)]
+            r = [ear.ctc(lp, ids(q)) for q in rivals(near)]
             g = ear.ctc(lp, h) if h else 30.
-            out.append((i, max(0., t - min([g] + r)), int(h == ids(w)), min(r) - t, ''.join(ear.TOK[c] for c in h)))
+            out.append((i, max(0., t - min([g] + r)), int(h in [ids(q) for q in same(w)]), min(r) - t, ''.join(ear.TOK[c] for c in h)))
     return out
 
 
@@ -404,10 +437,26 @@ def sure(s):
     return s[0] <= 1.2 and s[1] >= .35 and s[2] >= .8
 
 
-def weigh(part, top=5, only=()):
-    """أفضل قصاصات كل فعل تُسمع أربع مرات، ثم أصحّ اثنتين ست مرات أخرى (steady). وما سُمع من قبل لا يُعاد. يكتب steady-k-n-….json"""
+def among(O, rounds, workers, seed):
+    """steady لقصاصات O، ومعها جيران واضحون إن كانت قليلة: السمع بين مقاطع قليلة وصمت كثير لا يثبت («قِفْ» تُسمع «بِفْ» مع عشرة، وتصحّ مع سبعين)."""
+    T, near, seen = confirmed(), [], set()
+    if len(O) < 120:
+        for o in heard(True):
+            if o['name'] in T and T[o['name']][0] < .15 and T[o['name']][1] > .8 and o['v'] not in seen:
+                seen.add(o['v'])
+                near.append(o)
+        near = near[::max(1, len(near) // 60)][:60]
+    return steady([(g2p.phones(o['v'])[0]['full'], CACHE / 'cuts' / f"{o['name']}.wav") for o in O + near], rounds, workers, seed)[:len(O)]
+
+
+def weigh(part, top=5, only=(), again=False):
+    """أفضل قصاصات كل فعل تُسمع أربع مرات، ثم أصحّ اثنتين ست مرات أخرى (steady). وما سُمع من قبل لا يُعاد إلا مع again. يكتب steady-k-n-….json"""
     k, n = part
-    old, want = weighed(), lambda o: g2p.phones(o['v'])[0]['full']
+    old, T = weighed(), confirmed()
+    if again:
+        mine = {o['name'] for o in heard(True) if o['v'] in only}
+        old, T = ({q: s for q, s in D.items() if q not in mine} for D in (old, T))
+        SOUND.write_text(json.dumps(T, ensure_ascii=False), encoding='utf-8')
     by = collections.defaultdict(list)
     for o in heard(True):
         if o['far'] < 3 and (not only or o['v'] in only) and int(hashlib.sha1(o['v'].encode()).hexdigest(), 16) % n == k:
@@ -416,34 +465,35 @@ def weigh(part, top=5, only=()):
     for v, O in by.items():
         seen, L = collections.Counter(), []
         for o in sorted(O, key=rank):
-            key = (o['file'], o.get('file2'))
-            if seen[key] < 2 and o['name'] not in [q['name'] for q in L]:
+            key = (o['file'], o.get('file2'), o.get('base'))
+            if seen[key] < 2 + ('base' in o) and o['name'] not in [q['name'] for q in L]:
                 seen[key] += 1
                 L.append(o)
             if len(L) == top:
                 break
-        if not any(old.get(o['name']) and sure(old[o['name']]) and old[o['name']][0] < .3 and not o.get('join') for o in L):
+        if not any(old.get(o['name']) and sure(old[o['name']]) and old[o['name']][0] < .3 and not o.get('join') and (o['name'] not in T or firm(v, old[o['name']], T[o['name']])) for o in L):
             todo += [o for o in L if o['name'] not in old]
-    S = steady([(want(o), CACHE / 'cuts' / f"{o['name']}.wav") for o in todo], 2, 2) if todo else []
+    S = among(todo, 2, 2, 0) if todo else []
     near = collections.defaultdict(list)
     for i, o in sorted(enumerate(todo), key=lambda q: S[q[0]][0] + .6 * (1 - S[q[0]][1])):
         if len(near[o['v']]) < 2 and S[i][0] < 3:
             near[o['v']].append(i)
     again = [i for q in near.values() for i in q]
-    for i, s in zip(again, steady([(want(todo[i]), CACHE / 'cuts' / f"{todo[i]['name']}.wav") for i in again], 3, 2, 10) if again else []):
+    for i, s in zip(again, among([todo[i] for i in again], 3, 2, 10) if again else []):
         S[i] = (*(round((2 * a + 3 * b) / 5, 2) for a, b in zip(S[i][:3], s[:3])), s[3])
-    (CACHE / f"steady-{k}-{n}-{len(old)}{'-only' if only else ''}.json").write_text(json.dumps({o['name']: [o['v'], *s] for o, s in zip(todo, S)}, ensure_ascii=False), encoding='utf-8')
+    (CACHE / f"steady-{k}-{n}-{len(old)}{'-only' if only else ''}{'-again' if again else ''}.json").write_text(json.dumps({o['name']: [o['v'], *s] for o, s in zip(todo, S)}, ensure_ascii=False), encoding='utf-8')
     print(f"{len(by)} فعلًا، وسُمعت {len(todo)} قصاصة مرات، وقُبل منها {sum(map(sure, S))} لـ {len({o['v'] for o, s in zip(todo, S) if sure(s)})} فعلًا")
 
 
 def settled():
-    """الأفعال التي لها قصاصة أكيدة."""
-    return {q[0] for f in glob.glob(str(CACHE / 'steady-*.json')) for q in json.loads(Path(f).read_text(encoding='utf-8')).values() if sure(q[1:])}
+    """الأفعال التي لها قصاصة مقبولة لم تسقط في السمع المستقل (--confirm)."""
+    T = confirmed()
+    return {v for v, L in choices().items() if proven(L[0][1], T)}
 
 
 def weighed():
     R = {}
-    for f in glob.glob(str(CACHE / 'steady-*.json')):
+    for f in sorted(glob.glob(str(CACHE / 'steady-*.json')), key=os.path.getmtime):        # الأخير يغلب
         R.update({k: q[1:] for k, q in json.loads(Path(f).read_text(encoding='utf-8')).items()})
     return R
 
@@ -509,16 +559,150 @@ def moves():
     return N
 
 
-def pick():
-    """أوضح قصاصة لكل فعل، بعد السمع الثابت؛ والفعل الذي لا قصاصة أكيدة له يبقى صامتًا."""
-    S, V, best = weighed(), verbs(), {}
+def packed(part):
+    """الأفعال كما هي في verbs/voices/ بعد الضبط والضغط: كل واحد يُسمع ست مرات بجوار غيره. يكتب packed-k-n.json"""
+    from importlib import util
+    spec = util.spec_from_file_location('vv', ROOT / 'tools/verbs-voices.py')
+    vv = util.module_from_spec(spec)
+    spec.loader.exec_module(vv)
+    J, D, rows = json.loads((vv.OUT / 'packs.json').read_text(encoding='utf-8')), CACHE / 'packed', []
+    D.mkdir(parents=True, exist_ok=True)
+    for i, v in enumerate(v for v in verbs() if 'h' + vv.fnv36(v) in J['c']):
+        if i % part[1] == part[0]:
+            name, at, size = J['c']['h' + vv.fnv36(v)]
+            f = D / f'{vv.fnv36(v)}.mp3'
+            f.write_bytes((vv.OUT / J['packs'][name].partition('?')[0]).read_bytes()[at:at + size])
+            rows.append((v, f))
+    S = steady([(g2p.phones(v)[0]['full'], f) for v, f in rows], 3, 2, 77)
+    (CACHE / f'packed-{part[0]}-{part[1]}.json').write_text(json.dumps({v: s for (v, _), s in zip(rows, S)}, ensure_ascii=False), encoding='utf-8')
+    bad = sorted([(s[0], v, *s) for (v, _), s in zip(rows, S) if not sure(s)], reverse=True)
+    print(f'{len(rows)} فعلًا في الحزم، ولم يُسمع منها كما كُتب {len(bad)}')
+    for _, v, *s in bad:
+        print('  ', v, *s)
+
+
+SOUND = CACHE / 'sound.json'
+
+
+def confirmed():
+    """{القصاصة: ماذا سُمع في الجولة الثانية المستقلة (--confirm)}"""
+    return json.loads(SOUND.read_text(encoding='utf-8')) if SOUND.exists() else {}
+
+
+def mix(a, b):
+    """سمعان لقصاصة واحدة معًا، كل واحد بعدد مراته: [الميل، كم سُمع المكتوب، بُعد أقرب خلط، ماذا سُمع، كم مرة]"""
+    n, m = (q[4] if len(q) > 4 else 6 for q in (a, b))
+    C = collections.Counter()
+    for q in (a, b):
+        for w in q[3].split():
+            h, _, c = w.rpartition('×')
+            C[h] += int(c)
+    return [*(round((x * n + y * m) / (n + m), 3) for x, y in zip(a[:3], b[:3])), ' '.join(f'{h}×{c}' for h, c in C.most_common(4)), n + m]
+
+
+PLAIN = str.maketrans('TDSZq', 'tds*k')
+
+
+def just(v, s):
+    """سمعٌ بلا ما لا يُعدّ خطأ: الحرف في القصاصة من كلمة مكتوبة فلا يتبدّل، والمستمعان يخلطان المفخّم بالمرقّق (طَبَخَ = تَبَخَ) ويسمعان الهمزة همزتين؛
+    أما الحركات وطولها والشدّة وما بعد آخر الفعل فتُحاسَب كلها. فما ساوى المكتوب بعد هذا فهو مسموع كما كُتب، وينقص ميل المستمعَين بقدره."""
+    flat = lambda h: h.translate(PLAIN).replace("''", "'")
+    w, n, ok = flat(''.join(g2p.phones(v)[0]['full'])), 0, 0
+    for q in s[3].split():
+        h, _, c = q.rpartition('×')
+        n, ok = n + int(c), ok + int(c) * (flat(h) == w)
+    p = max(s[1], ok / max(n, s[4] if len(s) > 4 else 6 if n <= 6 else 10))
+    return [s[0] * (1 - p) / (1 - s[1]) if p > s[1] else s[0], p, *s[2:]]
+
+
+def proof(v, a, b=None):
+    """كل ما سُمع من القصاصة: السمع الذي اختيرت به بوزن قليل (الأوضح من بين كثيرات قد رفعه الحظ)، وما بعده بعدد مراته."""
+    a, b = just(v, a), b and just(v, b)
+    if not b:
+        return [a[0] + .2, a[1] - .1, a[2] - .4]
+    n = b[4] if len(b) > 4 else 6
+    return [(x * 3 + y * n) / (3 + n) for x, y in zip(a[:3], b[:3])]
+
+
+def firm(v, a, b):
+    return sure(proof(v, a, b))
+
+
+ENOUGH = 18
+
+
+def choices():
+    """{الفعل: [(كم هي بعيدة، القصاصة)]} مما يُقبل بكل ما سُمع منه حتى الآن، أوضحها أولًا."""
+    S, T, R = weighed(), confirmed(), collections.defaultdict(dict)
     for o in heard(True):
         q = S.get(o['name'])
-        if q and sure(q):
-            s = q[0] + .6 * (1 - q[1]) + rank({**o, 'far': 0, 'cost': 0})
-            if o['v'] not in best or s < best[o['v']][0]:
-                best[o['v']] = (s, o)
-    keys = ('name', 'text', 'file', 'file2', 'a', 'cut', 'cut2', 'b', 'c', 'r', 'tail', 'how', 'alone')
+        if q and (sure(just(o['v'], q)) or o['name'] in T):
+            g = proof(o['v'], q, T.get(o['name']))
+            if sure(g):
+                R[o['v']][o['name']] = (g[0] + .6 * (1 - g[1]) + .15 * max(0, 2 - g[2]) + rank({**o, 'far': 0, 'cost': 0}), o)
+    return {v: sorted(L.values(), key=lambda q: q[0]) for v, L in R.items()}
+
+
+def proven(o, T):
+    """سُمعت مرات تكفي؟ ثماني عشرة، أو اثنتا عشرة إن كانت واضحة جدًّا."""
+    b = T.get(o['name']) and just(o['v'], T[o['name']])
+    n = b and (b[4] if len(b) > 4 else 6)
+    return bool(b) and (n >= ENOUGH or n >= 12 and b[0] < .35 and b[1] >= .75 and b[2] >= 1.5)
+
+
+ENDS = {'more': [(.015, .08), (.03, .07), (.03, .1), (.05, .07), (.065, .08)], 'less': [(0, .05, 1.3), (0, .06, 1.6), (.02, .05, 1.6)], '': [(0, .11), (.02, .07)]}
+
+
+def fault(v, s):
+    """ماذا يُسمع في آخر القصاصة مكان المكتوب: 'more' بعده صوت زائد (أول الكلمة التالية)، أو 'less' لا تُسمع حركته، أو ''."""
+    w, n = ''.join(g2p.phones(v)[0]['full']), collections.Counter()
+    for q in s.split():
+        h, _, c = q.rpartition('×')
+        n['more' if h.startswith(w) and len(h) > len(w) else 'less' if w[-1] in 'aiu' and h == w[:-1] else 'ok' if h == w else ''] += int(c)
+    return max(('more', 'less', ''), key=lambda k: (n[k] > 1, k != '', n[k])) if sum(n.values()) else ''
+
+
+def ends(part=(0, 1), top=3):
+    """لكل فعل لم يثبت: أوضح قصاصاته، وآخرها أقصر أو أنعم أو ممدود بحسب ما يُسمع في آخرها (ENDS). يكتب cuts-e-k-n-….json، وبعده --weigh --left و--confirm."""
+    S, T, ok, by = weighed(), confirmed(), settled(), collections.defaultdict(dict)
+    have = {(o['base'], tuple(o['end'])) for o in heard(True) if 'base' in o}
+    for o in heard(True):
+        q = S.get(o['name'])
+        if q and o['v'] not in ok and 'base' not in o and int(hashlib.sha1(o['v'].encode()).hexdigest(), 16) % part[1] == part[0]:
+            g = proof(o['v'], q, T.get(o['name']))
+            if g[2] > -1.5 and g[0] < 5:
+                by[o['v']][o['name']] = (g[0] - .6 * g[1], o, (T.get(o['name']) or q)[3])
+    made = []
+    for v, L in by.items():
+        for _, o, s in sorted(L.values(), key=lambda q: q[0])[:top]:
+            made += [{**o, 'base': o['name'], 'end': list(e), 'name': reend(o['name'], *e)} for e in ENDS[fault(v, s)] if (o['name'], e) not in have]
+    hear(made)
+    (CACHE / f'cuts-e-{part[0]}-{part[1]}-{len(have)}.json').write_text(json.dumps(made, ensure_ascii=False), encoding='utf-8')
+    print(f"{len(by)} فعلًا لم يثبت، {len(made)} قصاصة بآخر آخر، وسُمع كما كُتب منها {len({o['v'] for o in made if o['far'] < GOOD})} فعلًا")
+
+
+def confirm(rounds=8, workers=3):
+    """الأوضح من بين كثيرات قد يكون الحظ هو الذي رفعه (يتغيّر السمع بتغيّر الجيران)، فأوضح قصاصة لكل فعل تُسمع ست مرات أخرى في كل جولة حتى تكفي
+    (proven)؛ وإن نزلت تحت غيرها سُمعت تلك، حتى يثبت لكل فعل أوضح قصاصاته حقًّا."""
+    for k in range(rounds):
+        T, C = confirmed(), choices()
+        todo = [L[0][1] for v, L in sorted(C.items()) if not proven(L[0][1], T)]
+        print(f"الجولة {k + 1}: {len(C)} فعلًا له قصاصة مقبولة، ثبت منها {len(C) - len(todo)}", flush=True)
+        if not todo:
+            break
+        for o, s in zip(todo, among(todo, 3, workers, 500 + 10 * k + len(todo))):
+            T[o['name']] = mix(T[o['name']], [*s, 6]) if o['name'] in T else [*s, 6]
+        SOUND.write_text(json.dumps(T, ensure_ascii=False), encoding='utf-8')
+
+
+def pick():
+    """أوضح قصاصة لكل فعل، بعد السمع الثابت والجولة المستقلة بعده؛ والفعل الذي لا قصاصة أكيدة له يبقى صامتًا."""
+    T, V, best = confirmed(), verbs(), {}
+    for v, L in choices().items():
+        L = [q for q in L if proven(q[1], T)]
+        if L:
+            best[v] = L[0]
+    keys = ('name', 'base', 'end', 'text', 'file', 'file2', 'a', 'cut', 'cut2', 'b', 'c', 'r', 'tail', 'how', 'alone')
     path = lambda q: str(Path(q).relative_to(ROOT))
     rows = [json.dumps(v, ensure_ascii=False) + ': ' + json.dumps({k: path(o[k]) if k in ('file', 'file2') else round(o[k], 3) if type(o[k]) is float else o[k]
                                                                    for k in keys if k in o}, ensure_ascii=False) for v, (_, o) in sorted({**best, **names(), **moves(), **told()}.items())]
@@ -529,9 +713,15 @@ def pick():
 if __name__ == '__main__':
     if '--pick' in sys.argv:
         pick()
+    elif '--ends' in sys.argv:
+        ends(tuple(map(int, sys.argv[sys.argv.index('--ends') + 1].split('/'))))
+    elif '--confirm' in sys.argv:
+        confirm()
+    elif '--packed' in sys.argv:
+        packed(tuple(map(int, sys.argv[sys.argv.index('--packed') + 1].split('/'))))
     elif '--weigh' in sys.argv:
         opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-        weigh(tuple(map(int, opt('--weigh', '0/1').split('/'))), int(opt('--top', 5)), set(opt('--only', '').split()) or (set(verbs()) - set(settled()) if '--left' in sys.argv else ()))
+        weigh(tuple(map(int, opt('--weigh', '0/1').split('/'))), int(opt('--top', 5)), set(opt('--only', '').split()) or (set(verbs()) - set(settled()) if '--left' in sys.argv else ()), '--again' in sys.argv)
     else:
         p = sys.argv[sys.argv.index('--part') + 1] if '--part' in sys.argv else '0/1'
         main(tuple(map(int, p.split('/'))), '--more' in sys.argv or '--inside' in sys.argv, '--inside' in sys.argv)

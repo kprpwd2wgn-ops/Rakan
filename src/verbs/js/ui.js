@@ -13,6 +13,15 @@ const bt = (t, a, c = '', i = '') => `<button class="bt ${c}" data-a="${a}">${i 
 /* كلمة بخط النسخ الكبير */
 const wd = (t, c = '') => `<b class="nsk ${c}">${t}</b>`;
 const tk = t => ST.set.tash ? t : bare(t);
+/* الكلمات الطويلة («اِسْتَيْقِظُوا» والهاتف على جنبه): إذا كان أطول الخيارات، أو أطول صيغ الفعل الثلاث، أوسع من مكانه صغر خطها كلها معًا؛
+   وإن لم تسع الصيغَ ثلاثةُ أعمدة صارت ثلاثة صفوف. يعمل وحده على كل ما يُضاف إلى الصفحة قبل أن يُرسم، وحين يُدار الجهاز */
+const GRP = '.qo,.trio', snug = G => {
+  const W = $$('.nsk', G), B = $$('.qb,.tf', G), size = f => W.forEach(n => { n.style.fontSize = f ? f + 'px' : ''; }); if (!W.length) return; G.classList.remove('stk'); size();
+  const over = () => B.some(b => b.scrollWidth > b.clientWidth + 1 || $$('.nsk', b).some(n => n.offsetWidth > b.clientWidth - 4));
+  for (let f = parseFloat(getComputedStyle(W[0]).fontSize); f > 21 && over(); f -= 2) size(f - 2); if (G.matches('.trio') && over()) { size(); G.classList.add('stk'); }
+};
+new MutationObserver(L => { const S = new Set(); L.forEach(m => m.addedNodes.forEach(n => { if (!(n instanceof HTMLElement)) return; const g = n.closest(GRP); g ? S.add(g) : $$(GRP, n).forEach(x => S.add(x)); })); S.forEach(snug); }).observe(document.body, { childList: true, subtree: true });
+addEventListener('resize', () => $$(GRP).forEach(snug));
 /* وسم الزمن: لون واسم */
 const chip = (t, x = '') => `<span class="chip" data-t="${t}">${TN[t]}${x}</span>`;
 

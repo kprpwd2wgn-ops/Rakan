@@ -249,12 +249,15 @@ def clippings(L):
         e = CUTS[l['text']]
         path = str(ROOT / e['file'])
         if 'a' in e:
-            f = vh.CACHE / 'cuts' / f"{e['name']}.wav"
-            if not f.exists() and 'file2' in e:          # من قطعتين: تأتي من الحزم، أو من verbs-join.py
+            base = e.get('base', e['name'])
+            f, first = (vh.CACHE / 'cuts' / f'{n}.wav' for n in (e['name'], base))
+            if not f.exists() and not first.exists() and 'file2' in e:          # من قطعتين: تأتي من الحزم، أو من verbs-join.py
                 print('لا توجد قصاصة «' + l['text'] + '»: شغّل tools/verbs-join.py')
                 continue
+            if not f.exists() and not first.exists():
+                vh.make(vh.pcm(path), path, e['a'], e['b'], e['tail'], tuple(e['how']), tuple(e['alone']), base)
             if not f.exists():
-                vh.make(vh.pcm(path), path, e['a'], e['b'], e['tail'], tuple(e['how']), tuple(e['alone']), e['name'])
+                vh.reend(base, *e['end'])
             finish(vh, l['text'], f, cutting(l))
         else:
             finish(vh, l['text'], path, cutting(l), CUT_KBPS.get(l['kind'], 56))

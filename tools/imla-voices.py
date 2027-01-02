@@ -222,7 +222,7 @@ def pack(lines, got):
         n, name = 1, tag
         while len(packs.get(name, b'')) + len(data) > BIG and name in packs:
             n += 1
-            name = f'{tag}.{n}'
+            name = f'{tag}-{n}'      # بلا نقطة: خدمة كلاودفلير ترفض التحديث كله إذا وجدت في اسم ملف أكثر من نقطة
         buf = packs.setdefault(name, bytearray())
         index[key(text)] = [name, len(buf), len(data)]
         buf.extend(data)

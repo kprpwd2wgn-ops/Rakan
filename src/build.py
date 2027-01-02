@@ -357,6 +357,8 @@ def cloud_list(out,go,progs,names=(),icons=('-icon-v2.png','-icon-192.png')):
         names+=[p+'.html',*[p+i for i in icons]]+[f'{p}/voices/{f}' for f in sorted(os.listdir(os.path.join(O,p,'voices'))) if f.endswith(('.mp3','.json'))]
         for a in json.loads(rd(f'{p}/voices/packs.json'))['packs'].values():
             f,ver=a.split('?v='); f=f'{p}/voices/{f}'; assert hashlib.sha1(rd(f)).hexdigest()[:8]==ver,(f,'is not the pack packs.json tells of: pack the voices again'); v[f]=ver
+    import re; bad=[n for n in names if not re.fullmatch(r'[\w-]+(/[\w-]+)*\.(html|json|png|mp3)',n,re.A)]
+    if bad or len(names)>400: sys.exit(f'{out}: the Cloudflare service (src/robo/worker.js) would refuse the whole update: {len(names)} files (400 at most), names it does not take: {bad[:4]}')
     for f in names: files[f]=hashlib.sha256(rd(f)).hexdigest()
     cid=hashlib.sha256(json.dumps([go,files,v]).encode()).hexdigest()[:12]
     open(os.path.join(O,out),'w',encoding='utf-8').write(json.dumps({'id':cid,'go':go,'files':files,'v':v},indent=1)+'\n'); print('built',out,cid,len(files),'files')

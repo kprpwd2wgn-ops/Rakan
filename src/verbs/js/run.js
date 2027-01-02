@@ -73,7 +73,7 @@ class Run {
   }
 }
 /* الصور الثلاث معًا: كل صورة بلون زمنها، والمطلوبة مضيئة */
-const trio = (v, hi, from) => `<div class="trio">${['p', 'm', 'a'].map(t => `<button class="tf${t === hi ? ' hi' : ''}${t === from ? ' fr' : ''}" data-t="${t}" data-a="hear:${v[t]}" data-q="1"><small>${TN[t]}</small>${wd(v[t])}</button>`).join('')}</div>`;
+const trio = (v, hi, from) => `<div class="trio">${['p', 'm', 'a'].map(t => `<button class="tf${t === hi ? ' hi' : ''}${t === from ? ' fr' : ''}" data-t="${t}" data-a="hear:${v[t]}" data-q="1"><small>${TN[t]}${spk(v[t])}</small>${wd(v[t])}</button>`).join('')}</div>`;
 
 /* ---------- شاشة الآلة ---------- */
 const MACH = { v: null, from: 'p', to: 'm', mode: 'watch' };

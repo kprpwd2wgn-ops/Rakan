@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
-"""أصوات «فعلول يحوّل الأفعال» (verbs.html) بصوت براين (en-US-BrianMultilingualNeural داخل ‎<lang xml:lang='ar-SA'>‎)، وهو الصوت الذي
-اختارته الأم له يوم ٣٠ ديسمبر ٢٠٢٦ («ابغى صوت براين»)، وصوت روبو في برامج «روبو يشرح». يسجّل الناقص من أزور، ثم يحزم المقاطع في
-verbs/voices/ (pack-<الحزمة>.mp3 و packs.json).
+"""أصوات «فعلول يحوّل الأفعال» (verbs.html) بصوت حامد (ar-SA-HamedNeural)، وهو الصوت الذي طلبته الأم أخيرًا يوم ٣٠ ديسمبر ٢٠٢٦ («ضع صوت حامد
+لا مشكله»؛ وكانت قد طلبت براين في الصباح نفسه، ومفتاح أزور متوقف). يسجّل الناقص من أزور، ثم يحزم المقاطع في verbs/voices/
+(pack-<الحزمة>.mp3 و packs.json).
 
 ما يُقال كله في verbs-lines.json، ويكتبه node tools/verbs-lines.js من البرنامج نفسه، فلا يُكتب سطر هنا.
 الترتيب ترتيب أهمية: الأفعال وحدها، ثم الشرح وأسباب الأخطاء، ثم الأسماء، ثم جمل الأفعال؛ فإذا انتهت حصة أزور المجانية
 (٥٠٠ ألف حرف في الشهر) بقي الأقل أهمية، ويُكمَل أول الشهر التالي بالأمر نفسه. والسطر الذي لا مقطع له يظهر مكتوبًا بلا صوت.
 
-الفعل وحده (kind w): آخر حركته هي الدرس كله (كَتَبَ يَكْتُبُ اُكْتُبْ)، وبراين يسكّن آخر الكلمة حين يقف: سُمعت مقاطعه لأربعة وثمانين فعلًا في
-برامج روبو، فلم تُقل حركة الآخر إلا في واحد. فلا يُرسل الفعل كما هو، بل برموز نطقه (IPA) وفيها الحركة الأخيرة. WAY يقول كيف يُرسل، و‎--try‎
-يسجّل عشرة أفعال بكل طريقة ويقول ماذا سُمع: يُشغَّل مرة قبل أول تسجيل، ثم تُثبَّت أصح طريقة في WAY. ومثله الفعل الذي يأتي مثالًا في
-الشرح قبل وقفة («الْمَاضِي آخِرُهُ فَتْحَةٌ: كَتَبَ»): يُرسل من أول عبارته برموز نطقه (lesson).
+الفعل وحده (kind w): آخر حركته هي الدرس كله (كَتَبَ يَكْتُبُ اُكْتُبْ)، وحامد يسكّن آخر الكلمة حين يقف: سُمع ١١٤ فعلًا قالها وحدها في البرامج الأخرى فلم
+تُقل حركة الآخر في واحد. لكنه يقولها دائمًا في وسط الكلام، فالفعل الذي آخره حركة يُرسل وبعده كلمة أولها همزة («كَتَبَ أَحْمَدُ.»)، ثم يُقصّ منها وحده
+ويُسمع (WAY = 'carry'). وما آخره سكون أو حرف مدّ يُرسل وحده. و‎--try‎ يقارن ذلك برموز النطق (IPA) في عشرة أفعال، فإن كانت أصحّ تُثبَّت في WAY.
+ومثله الفعل الذي يأتي مثالًا في الشرح قبل وقفة («الْمَاضِي آخِرُهُ فَتْحَةٌ: كَتَبَ»): يُرسل من أول عبارته برموز نطقه (lesson).
 
-ما بقي من الكلام يُرسل كما في برامج روبو الأخرى (tools/brian_sounds.py). وما أصلحه السمع يُكتب في src/verbs/hand.json ‏{النص: ما يُرسل}، ولا
-يُكتب في tools/brian-lines.json المشترك، لأن الأفعال نفسها كلمات في برامج أخرى تريدها بلا حركة الآخر.
+وإلى أن يعمل المفتاح: tools/verbs-hamed.py قصّ الأفعال التي قالها حامد في وسط كلامه في البرامج الأخرى (src/verbs/cuts.json)، فتُحزم القصاصة
+للفعل الذي لم يُسجَّل بعد، ويحلّ التسجيل مكانها حين يأتي.
+
+وما أصلحه السمع يُكتب في src/verbs/hand.json ‏{النص: ما يُرسل}.
 
 الحزم وحدها في git. المقاطع المفردة في .voice-cache/verbs/ (غير مرفوعة)، وفي جلسة جديدة تُستخرج من الحزم.
 packs.json: ‏{packs: {اسم: 'pack-اسم.mp3?v=بصمة'}، c: {'h' + fnv للنص: [الحزمة، البداية، الطول]}، done}. و src/verbs/voices.json يحفظ
 بصمة ما أُرسل فعلًا لكل مقطع، فإذا تغيّر النطق وحده أُعيد التسجيل.
 
 الاستعمال (قبله مرة في الجلسة: bash tools/arabic-ear/setup.sh؛ و P = AZURE_SPEECH_KEY=dummy .ear/venv/bin/python3 tools/verbs-voices.py):
-  python3 tools/verbs-voices.py            يقول ما بقي، ويحزم الموجود
+  .ear/venv/bin/python3 tools/verbs-voices.py     يقول ما بقي، ويحزم الموجود
   P --try                                  عشرة أفعال بكل طريقة، وماذا سُمع في كل واحدة
   P --record [--limit حروف] [--back]       يسجّل الناقص ثم يحزم (‎--back‎: من الآخر إلى الأول، بجانب تشغيل ثانٍ من الأول)
   P --verbs [--limit حروف]                 يسمع كل فعل وحده مرتين، ويعيد ما لم يُسمع كما كُتب بطرق أخرى، ويثبّت أصحها
@@ -30,6 +32,8 @@ packs.json: ‏{packs: {اسم: 'pack-اسم.mp3?v=بصمة'}، c: {'h' + fnv ل
   P --hand tries.json                      ‏{النص: [ما يُرسل، ...]}: يسجّل كل صياغة ويقول ماذا سُمع؛ ومعه ‎--keep‎ يثبّت الأولى لكل نص
 """
 import hashlib
+import html
+import importlib.util
 import json
 import re
 import shutil
@@ -40,16 +44,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/arabic-ear')]
-import brian_sounds as bs  # noqa: E402
 import g2p  # noqa: E402
 import voice_batch as vb  # noqa: E402
 
-VOICE = vb.BRIAN
+VOICE = 'ar-SA-HamedNeural'
 OUT, CACHE, SENT, HANDS = ROOT / 'verbs/voices', ROOT / '.voice-cache/verbs', ROOT / 'src/verbs/voices.json', ROOT / 'src/verbs/hand.json'
+CUTS = json.loads((ROOT / 'src/verbs/cuts.json').read_text(encoding='utf-8')) if (ROOT / 'src/verbs/cuts.json').exists() else {}
 LUFS, KBPS = -14.5, {'s': 32}      # جمل الأفعال كثيرة، فملفاتها أصغر
 LINES, CHARS = 20, 1000            # طلب واحد
 ORDER = ['w', 'x', 'n', 's']
-WAY = 'ipa'                        # كيف يُرسل الفعل وحده (انظر ways)
+WAY = 'carry'                      # كيف يُرسل الفعل الذي آخره حركة (انظر ways)
+CARRY = ' أَحْمَدُ.'                  # كلمة أولها همزة: يسهل قصّ الفعل قبلها، وهي فاعل أو مفعول لا يغيّر الفعل
 MORE = {'تَكْتُبُ', 'أَكْتُبُ', 'نَكْتُبُ', 'كَتَبْتُ', 'اجْتَهَدَ'}      # أمثلة في الشرح ليست من أفعال القائمة
 HAND = json.loads(HANDS.read_text(encoding='utf-8')) if HANDS.exists() else {}
 IPA = {"'": 'ʔ', 'b': 'b', 't': 't', '^': 'θ', 'j': 'dʒ', 'H': 'ħ', 'x': 'x', 'd': 'd', '*': 'ð', 'r': 'r', 'z': 'z', 's': 's', '$': 'ʃ',
@@ -95,6 +100,10 @@ def spoken(phones, mark='ˈ', end=''):
     return ''.join(IPA[p] for p in P[:s]) + mark + ''.join(IPA[p] for p in P[s:]) + (end if P[-1] in 'aiu' else '')
 
 
+def plain(text):
+    return html.escape(text, quote=False)
+
+
 def ph(ipa):
     return f'<phoneme ph="{ipa}">ا</phoneme>'      # ipa هو الافتراضي، وما داخل الوسم لا يُقال
 
@@ -111,7 +120,9 @@ def ways(word):
     s, last = spoken(p), IPA[p[-1]] if p[-1] not in ':aiuAIU' else ''
     W = {'ipa': ph(s), 'hold': ph(spoken(p, end='ˑ')), 'bang': ph(s) + '!', 'slow': f'<prosody rate="-14%">{ph(s)}</prosody>',
          'flat': ph(spoken(p, mark='')), 'stop': ph(spoken(p, end='ʔ')), 'firm': ph(s + last) if last else '', 'tah': ph(tah(s)) if 'tˤ' in s else '',
-         'plain': bs.plain(word), 'shout': bs.plain(word) + '!'}
+         'plain': plain(word), 'shout': plain(word) + '!'}
+    if p[-1] in 'aiu':
+        W = {'carry': plain(word) + CARRY, **W}
     return {k: v for k, v in W.items() if v}
 
 
@@ -128,12 +139,12 @@ def examples(text):
 
 
 def lesson(text):
-    """سطر شرح كما يُرسل: كل مثال يُقال من أول عبارته في وسم واحد مع حركة آخره، والباقي كما في برامج روبو الأخرى."""
+    """سطر شرح كما يُرسل: كل مثال يُقال من أول عبارته في وسم واحد مع حركة آخره، والباقي كما كُتب."""
     W, out, at = g2p.phones(text), [], 0
     for a, k in examples(text):
-        out.append(bs.plain(text[at:W[a]['at']]) + ph(' '.join(spoken(w['full']) for w in W[a:k + 1])))
+        out.append(plain(text[at:W[a]['at']]) + ph(' '.join(spoken(w['full']) for w in W[a:k + 1])))
         at = W[k]['at'] + len(W[k]['w'])
-    return ''.join(out) + bs.plain(text[at:])
+    return ''.join(out) + plain(text[at:])
 
 
 def said(line):
@@ -142,8 +153,8 @@ def said(line):
     if text in HAND:
         return HAND[text]
     if line['kind'] == 'w':
-        return ways(text)[WAY]
-    return bs.LINES[text] if text in bs.LINES and not examples(text) else lesson(text)
+        return ways(text).get(WAY) or plain(text)
+    return lesson(text)
 
 
 def mark(line):
@@ -152,6 +163,18 @@ def mark(line):
 
 def clip(line):
     return CACHE / f'{mark(line)}.mp3'
+
+
+def cutting(line):
+    """قصاصة الفعل من تسجيلات حامد القديمة، لما لم يُسجَّل بعد."""
+    e = CUTS.get(line['text'])
+    return CACHE / f"cut-{e['name']}.mp3" if e else None
+
+
+def best(line):
+    """المقطع الذي يُحزم لهذا السطر، وبصمته: التسجيل، وإلا فالقصاصة."""
+    c = cutting(line)
+    return (clip(line), mark(line)) if clip(line).exists() else (c, c.stem) if c and c.exists() else (None, '')
 
 
 def load():
@@ -172,8 +195,9 @@ def unpack(L):
         return 0
     data, got = {}, 0
     for l in L:
-        dest, e = clip(l), idx['c'].get(l['id'])
-        if dest.exists() or not e or sent.get(l['id']) != mark(l):
+        e, s = idx['c'].get(l['id']), sent.get(l['id'])
+        dest = clip(l) if s == mark(l) else cutting(l) if cutting(l) and s == cutting(l).stem else None
+        if not dest or dest.exists() or not e:
             continue
         if e[0] not in data:
             p = OUT / f'pack-{e[0]}.mp3'
@@ -187,45 +211,115 @@ def unpack(L):
 
 
 def take(ssml, kind='w'):
-    """يسجّل صياغات [(مفتاح، ما يُرسل)] لم تُسجَّل بعد، كلًّا في ملف باسم ما أُرسل."""
+    """يسجّل صياغات [(مفتاح، ما يُرسل)] لم تُسجَّل بعد، كلًّا في ملف باسم ما أُرسل؛ والفعل الذي بعده كلمة يُقصّ منها."""
     dest = {k: CACHE / 'take' / f"{hashlib.sha1((VOICE + '|' + s).encode()).hexdigest()[:12]}.mp3" for k, s in ssml}
-    need = [(k, s) for k, s in ssml if not dest[k].exists()]
-    for batch in vb.batches(need, LINES, CHARS):
-        vb.record(batch, VOICE, lambda k, pcm: vb.level(pcm, dest[k], LUFS, KBPS.get(kind, 40)))
+    need = {k: s for k, s in ssml if not dest[k].exists()}
+    tied = {k: dest[k].with_name('raw-' + dest[k].name) for k, s in need.items() if s.endswith(CARRY)}
+    for batch in vb.batches([(k, s) for k, s in need.items() if k not in tied or not tied[k].exists()], LINES, CHARS):
+        vb.record(batch, VOICE, lambda k, pcm: vb.level(pcm, tied.get(k, dest[k]), LUFS, 96 if k in tied else KBPS.get(kind, 40)))
+    owner = {need[k][:-len(CARRY)]: k for k in tied}
+    for t, (_, f) in (carried([(t, tied[k]) for t, k in owner.items()]) if owner else {}).items():
+        finish(hamed(), t, f, dest[owner[t]])
     return dest
 
 
+def hamed():
+    """tools/verbs-hamed.py، وفيه القصّ."""
+    if 'verbs_hamed' in sys.modules:
+        return sys.modules['verbs_hamed']
+    spec = importlib.util.spec_from_file_location('verbs_hamed', ROOT / 'tools/verbs-hamed.py')
+    m = importlib.util.module_from_spec(spec)
+    sys.modules['verbs_hamed'] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+def finish(vh, text, cut, dest):
+    """قصاصة wav تصير مقطعًا: بلا بقايا مما حولها، وبالعلوّ نفسه الذي لبقية الأسطر."""
+    x = vh.clean(vh.pcm(str(cut)), full(text)[-1] in 'aiuAIU')
+    vb.level((vh.np.clip(x, -1, 1) * 32767).astype('<i2').tobytes(), dest, LUFS, 56)
+
+
+def clippings(L):
+    """القصاصات المختارة (src/verbs/cuts.json) تصير مقاطع؛ والتي ليست في هذه الجلسة تُقصّ من جديد من ملفها. ومعها الأسماء التي قالها حامد وحدها."""
+    todo = [l for l in L if cutting(l) and not clip(l).exists() and not cutting(l).exists()]
+    vh = hamed() if todo else None
+    for l in todo:
+        e = CUTS[l['text']]
+        path = str(ROOT / e['file'])
+        if 'a' in e:
+            f = vh.CACHE / 'cuts' / f"{e['name']}.wav"
+            if not f.exists():
+                vh.make(vh.pcm(path), path, e['a'], e['b'], e['tail'], tuple(e['how']), tuple(e['alone']), e['name'])
+            finish(vh, l['text'], f, cutting(l))
+        else:
+            finish(vh, l['text'], path, cutting(l))
+
+
+def carried(rows):
+    """[(الفعل، مقطع «الفعل أَحْمَدُ.»)] ← {الفعل: (كم يبعد ما سُمع، أصحّ قصاصة)}"""
+    vh = hamed()
+    jobs = {v + CARRY: (str(f), [(v, 0, 0, len(full(v)))]) for v, f in rows}
+    out = {}
+    for o in vh.hear(vh.cut_all(jobs, 3)):
+        if o['v'] not in out or o['far'] < out[o['v']][0]:
+            out[o['v']] = (o['far'], vh.CACHE / 'cuts' / f"{o['name']}.wav")
+    return out
+
+
+def settle(L):
+    """الأفعال التي سُجّلت وبعدها كلمة: تُقصّ وتُسمع، وأصحّ قصاصة تصير مقطع الفعل."""
+    todo = {l['text']: l for l in L if l['kind'] == 'w' and not clip(l).exists() and raw(l).exists()}
+    got = carried([(t, raw(l)) for t, l in todo.items()]) if todo else {}
+    for t, (far, f) in got.items():
+        finish(hamed(), t, f, clip(todo[t]))
+    if todo:
+        print(f'قُصّ {len(got)} من {len(todo)} فعلًا؛ وسُمع كما كُتب {sum(far < .5 for far, _ in got.values())}')
+
+
+def raw(line):
+    return CACHE / 'carry' / f'{mark(line)}.mp3'
+
+
+def keep(line, pcm):
+    """المسجَّل إلى مكانه؛ والفعل الذي بعده كلمة ينتظر القصّ."""
+    if line['kind'] == 'w' and said(line).endswith(CARRY):
+        vb.level(pcm, raw(line), LUFS, 96)
+    else:
+        vb.level(pcm, clip(line), LUFS, KBPS.get(line['kind'], 40))
+
+
 def record(L, limit=0, back=False):
-    bad = sorted({w for l in L if l['kind'] != 'w' and l['text'] not in HAND for w in bs.unknown(l['text'])})
-    if bad:
-        sys.exit('كلمات لا تعرف tools/brian_sounds.py كيف تُقال: ' + ' '.join(bad))
-    todo = [l for l in L if not clip(l).exists()]
+    there = lambda l: clip(l).exists() or raw(l).exists()
+    todo = [l for l in L if not there(l)]
     done, t0, B = 0, time.time(), []
     for kind in ORDER:
         B += [(kind, b) for b in vb.batches([(l, said(l)) for l in todo if l['kind'] == kind], LINES, CHARS)]
     for kind, batch in reversed(B) if back else B:
-        batch = [x for x in batch if not clip(x[0]).exists()]        # تشغيل ثانٍ يأتي من الطرف الآخر
+        batch = [x for x in batch if not there(x[0])]        # تشغيل ثانٍ يأتي من الطرف الآخر
         if not batch:
             continue
         if limit and vb.usage() >= limit:
             return print(f'وقفنا عند {vb.usage()} حرفًا كما طُلب')
-        vb.record(batch, VOICE, lambda l, pcm: vb.level(pcm, clip(l), LUFS, KBPS.get(l['kind'], 40)))
+        vb.record(batch, VOICE, keep)
         done += len(batch)
         print(f'{done}/{len(todo)}  {kind}  {vb.usage()} حرفًا  {time.time() - t0:.0f} ث', flush=True)
 
 
 def pack(L):
+    clippings(L)
     OUT.mkdir(parents=True, exist_ok=True)
-    data, c, sent, missing = {}, {}, {}, 0
+    data, c, sent, missing, old = {}, {}, {}, 0, 0
     for l in L:
-        f = clip(l)
-        if not f.exists():
-            missing += 1
+        f, name = best(l)
+        missing += not clip(l).exists()
+        if not f:
             continue
+        old += f != clip(l)
         b, buf = f.read_bytes(), data.setdefault(l['pack'], bytearray())
         c[l['id']] = [l['pack'], len(buf), len(b)]
         buf += b
-        sent[l['id']] = mark(l)
+        sent[l['id']] = name
     packs = {}
     for name, buf in data.items():
         (OUT / f'pack-{name}.mp3').write_bytes(buf)
@@ -235,7 +329,7 @@ def pack(L):
             f.unlink()
     (OUT / 'packs.json').write_text(json.dumps({'packs': packs, 'c': c, 'done': not missing}, separators=(',', ':')), encoding='utf-8')
     SENT.write_text(json.dumps(sent, indent=0, sort_keys=True) + '\n', encoding='utf-8')
-    print(f'{len(c)} مقطعًا في {len(packs)} حزمة، {sum(map(len, data.values())) / 1e6:.1f} ميغابايت؛ الناقص {missing} سطرًا')
+    print(f'{len(c)} مقطعًا في {len(packs)} حزمة ({old} منها قصاصات)، {sum(map(len, data.values())) / 1e6:.1f} ميغابايت؛ ما لم يُسجَّل بعد {missing} سطرًا')
     return missing
 
 
@@ -375,6 +469,7 @@ if __name__ == '__main__':
         try:
             record(L, int(val('--limit', 0)), '--back' in A)
         finally:
+            settle(L)
             pack(L)
     elif '--verbs' in A:
         try:

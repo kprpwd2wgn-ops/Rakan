@@ -81,7 +81,7 @@ def sentences(ssml):
 
 
 def request(body, voice, key_region, head=''):
-    lang = 'ar-SA' if voice == BRIAN else 'en-US'
+    lang = 'ar-SA' if voice == BRIAN or voice.startswith('ar-') else 'en-US'
     if voice == BRIAN:   # a multilingual voice: say which language, or it guesses
         body = f"<lang xml:lang='ar-SA'>{body}</lang>"
     inner = head + body

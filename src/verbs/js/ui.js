@@ -56,8 +56,10 @@ const burstAt = (n, k = 34, o) => { const r = n.getBoundingClientRect(); FX.burs
 /* ---------- كلام يُقال ويُكتب ---------- */
 /* زر سماع: يظهر فقط حين يكون للسطر مقطع مسجّل */
 const ear = (t, c = '') => `<button class="ear ${c}" data-a="hear:${esc(t)}" data-q="1" aria-label="اسمع"${VO.has(t) ? '' : ' hidden'}>${ico('say')}</button>`;
+/* علامة صغيرة على الكلمة التي تُسمع باللمس */
+const spk = t => `<i class="spk" data-w="${esc(t)}"${VO.has(t) ? '' : ' hidden'}>${ico('say')}</i>`;
 ACT.hear = (t, b) => { b.classList.add('on'); VO.say(t).then(() => b.classList.remove('on')); };
-VO.ready(() => $$('.ear[hidden]').forEach(b => { if (VO.has(b.dataset.a.slice(5))) b.hidden = false; }));
+VO.ready(() => $$('.ear[hidden],.spk[hidden]').forEach(b => { if (VO.has(b.dataset.w || b.dataset.a.slice(5))) b.hidden = false; }));
 /* يقول السطر إن كان مسجّلًا، وإلا انتظر وقت قراءته */
 const tell = async (t, o = {}) => { const r = await VO.say(t); if (r === 'none' && o.read) await wait(clamp(bare(t).length * 55, 900, 3600)); return r; };
 /* الجملة وفيها الفعل ملوّن بلون زمنه */

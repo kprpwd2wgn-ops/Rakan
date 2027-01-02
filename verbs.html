@@ -89,7 +89,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;text-wrap:balance}
 .op1{min-height:76px;border-radius:19px;background:var(--card);border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge);display:grid;place-items:center;font-size:62px;line-height:1}.op1 .nsk{font-size:39px;line-height:1.7}.yn .op1{font-size:23px;font-weight:700;min-height:58px}
 .op1.ok{background:var(--okl);border-color:var(--ok)}.op1.no{opacity:.35}.op1.hint{animation:puls 1s infinite;border-color:var(--ok)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tf{background:var(--card2);border:2.5px solid var(--td);border-radius:16px;padding:5px 4px 2px;display:grid;justify-items:center;color:var(--td);min-width:0}.tf small{font-size:15px;font-weight:700}.tf .nsk{font-size:clamp(23px,7.2vw,36px);line-height:1.75;white-space:nowrap}.tf.hi{background:var(--tl);box-shadow:0 0 0 3px var(--td)}
+.tf{background:var(--card2);border:2.5px solid var(--td);border-radius:16px;padding:5px 4px 2px;display:grid;justify-items:center;color:var(--td);min-width:0}.tf small{font-size:15px;font-weight:700;display:flex;align-items:center;gap:4px}.spk{display:inline-flex}.spk[hidden]{display:none}.spk svg{width:19px;height:19px}.tf .nsk{font-size:clamp(23px,7.2vw,36px);line-height:1.75;white-space:nowrap}.tf.hi{background:var(--tl);box-shadow:0 0 0 3px var(--td)}
 .sen{font-family:var(--bk);font-weight:700;font-size:25px;line-height:1.9;margin-top:4px}
 /* ---------- فعلول ---------- */
 .cham{--c1:#8CCB3F;--c2:#5E9E22;--c3:#E4F7B4}.cham[data-t=p]{--c1:#F28C28;--c2:#C4600F;--c3:#FFD9A0}.cham[data-t=m]{--c1:#27B583;--c2:#0F7F59;--c3:#C4F3DC}.cham[data-t=a]{--c1:#9464DB;--c2:#6638AE;--c3:#E0CEFF}
@@ -768,7 +768,7 @@ class Stage {
 }
 
 /* ===== الصوت =====
-   VO: أسطر براين المسجّلة من أزور وحدها؛ لا صوت الجهاز أبدًا، والسطر الذي لا مقطع له يبقى مكتوبًا.
+   VO: أسطر حامد المسجّلة من أزور وحدها؛ لا صوت الجهاز أبدًا، والسطر الذي لا مقطع له يبقى مكتوبًا.
        الحزم في verbs/voices/ (packs.json: مفتاح السطر h + بصمة نصه)، تصنعها tools/verbs-voices.py.
    SFX: ضجيج قصير فقط، بلا نغمات ولا موسيقى.
    UNMUTE: ليُسمع الصوت ولو كان زر الصامت في الآيفون مضغوطًا. */
@@ -924,8 +924,10 @@ const burstAt = (n, k = 34, o) => { const r = n.getBoundingClientRect(); FX.burs
 /* ---------- كلام يُقال ويُكتب ---------- */
 /* زر سماع: يظهر فقط حين يكون للسطر مقطع مسجّل */
 const ear = (t, c = '') => `<button class="ear ${c}" data-a="hear:${esc(t)}" data-q="1" aria-label="اسمع"${VO.has(t) ? '' : ' hidden'}>${ico('say')}</button>`;
+/* علامة صغيرة على الكلمة التي تُسمع باللمس */
+const spk = t => `<i class="spk" data-w="${esc(t)}"${VO.has(t) ? '' : ' hidden'}>${ico('say')}</i>`;
 ACT.hear = (t, b) => { b.classList.add('on'); VO.say(t).then(() => b.classList.remove('on')); };
-VO.ready(() => $$('.ear[hidden]').forEach(b => { if (VO.has(b.dataset.a.slice(5))) b.hidden = false; }));
+VO.ready(() => $$('.ear[hidden],.spk[hidden]').forEach(b => { if (VO.has(b.dataset.w || b.dataset.a.slice(5))) b.hidden = false; }));
 /* يقول السطر إن كان مسجّلًا، وإلا انتظر وقت قراءته */
 const tell = async (t, o = {}) => { const r = await VO.say(t); if (r === 'none' && o.read) await wait(clamp(bare(t).length * 55, 900, 3600)); return r; };
 /* الجملة وفيها الفعل ملوّن بلون زمنه */
@@ -1006,7 +1008,7 @@ class Run {
   }
 }
 /* الصور الثلاث معًا: كل صورة بلون زمنها، والمطلوبة مضيئة */
-const trio = (v, hi, from) => `<div class="trio">${['p', 'm', 'a'].map(t => `<button class="tf${t === hi ? ' hi' : ''}${t === from ? ' fr' : ''}" data-t="${t}" data-a="hear:${v[t]}" data-q="1"><small>${TN[t]}</small>${wd(v[t])}</button>`).join('')}</div>`;
+const trio = (v, hi, from) => `<div class="trio">${['p', 'm', 'a'].map(t => `<button class="tf${t === hi ? ' hi' : ''}${t === from ? ' fr' : ''}" data-t="${t}" data-a="hear:${v[t]}" data-q="1"><small>${TN[t]}${spk(v[t])}</small>${wd(v[t])}</button>`).join('')}</div>`;
 
 /* ---------- شاشة الآلة ---------- */
 const MACH = { v: null, from: 'p', to: 'm', mode: 'watch' };
@@ -1040,7 +1042,7 @@ const pickV = (o = {}) => {
 /* ثلاثة أخطاء أو أكثر من WRONG، والأقرب إلى الصعوبة المطلوبة أولًا */
 const wrongs = (v, to, n = 3, lv = 2.4) => mixUp(WRONG(v, to)).sort((a, b) => Math.abs(a[2] - lv) - Math.abs(b[2] - lv)).slice(0, n);
 const opt = (h, ok, why, say) => ({ h, ok, why, say });
-const NOUN = ['كِتَابٌ', 'قَلَمٌ', 'مَاءٌ', 'كُرَةٌ', 'بَيْتٌ', 'شَجَرَةٌ', 'حَقِيبَةٌ', 'سَمَاءٌ', 'مَدْرَسَةٌ', 'بَابٌ', 'قَمَرٌ', 'تُفَّاحَةٌ', 'سَيَّارَةٌ', 'نَافِذَةٌ'];
+const NOUN = ['كِتَابٌ', 'قَلَمٌ', 'مَاءٌ', 'قِطَّةٌ', 'بَيْتٌ', 'شَجَرَةٌ', 'مِفْتَاحٌ', 'سَمَاءٌ', 'مَدْرَسَةٌ', 'بَابٌ', 'قَمَرٌ', 'تُفَّاحَةٌ', 'سَيَّارَةٌ', 'نَافِذَةٌ'];
 const QSAY = { noun: 'هَذَا اسْمٌ، وَلَيْسَ فِعْلًا.', verb: 'هَذَا فِعْلٌ، لِأَنَّهُ يَدُلُّ عَلَى عَمَلٍ.', cnt3: 'هَذَا الْفِعْلُ ثَلَاثَةُ أَحْرُفٍ.', cnt4: 'هَذَا الْفِعْلُ أَرْبَعَةُ أَحْرُفٍ.', cnt5: 'هَذَا الْفِعْلُ خَمْسَةُ أَحْرُفٍ.', cntS: 'الْحَرْفُ الْمُشَدَّدُ نَعُدُّهُ حَرْفَيْنِ.', whenP: 'أَمْسِ مَعَ الْفِعْلِ الْمَاضِي.', whenM: 'الْآنَ مَعَ الْفِعْلِ الْمُضَارِعِ.', whenA: 'النِّدَاءُ بِيَا مَعَ فِعْلِ الْأَمْرِ.', ana: 'مَعَ أَنَا يَبْدَأُ الْمُضَارِعُ بِهَمْزَةٍ.', nahnu: 'مَعَ نَحْنُ يَبْدَأُ الْمُضَارِعُ بِنُونٍ.', huwa: 'مَعَ هُوَ يَبْدَأُ الْمُضَارِعُ بِيَاءٍ.', hiya: 'مَعَ هِيَ يَبْدَأُ الْمُضَارِعُ بِتَاءٍ.', anaP: 'مَعَ أَنَا نَزِيدُ تَاءً مَضْمُومَةً فِي آخِرِ الْمَاضِي.', nahnuP: 'مَعَ نَحْنُ نَزِيدُ نُونًا وَأَلِفًا فِي آخِرِ الْمَاضِي.', huwaP: 'مَعَ هُوَ لَا نَزِيدُ شَيْئًا فِي آخِرِ الْمَاضِي.', hiyaP: 'مَعَ هِيَ نَزِيدُ تَاءً سَاكِنَةً فِي آخِرِ الْمَاضِي.', boy: 'لِلْوَلَدِ لَا نَزِيدُ شَيْئًا فِي آخِرِ الْأَمْرِ.', girl: 'لِلْبِنْتِ نَزِيدُ يَاءً فِي آخِرِ الْأَمْرِ.', many: 'لِلْجَمَاعَةِ نَزِيدُ وَاوًا وَأَلِفًا فِي آخِرِ الْأَمْرِ.' };
 const ISW = { p: 'isP', m: 'isM', a: 'isA' }, WHENS = { p: 'whenP', m: 'whenM', a: 'whenA' };
 /* سؤال ما قبل الأخير: من الأفعال التي لها حركة واحدة صحيحة */
@@ -1478,7 +1480,7 @@ ${R.H.length ? `<section><h2>أفعال تعود للمراجعة</h2><div class
 ${R.W.length ? `<section><h2>أكثر الأخطاء</h2><ul class="wl">${R.W.map(([k, n]) => `<li><span>${bare(WHY[k])}</span><b>${AR(n)}</b></li>`).join('')}</ul></section>` : ''}
 ${R.w.length ? `<section><h2>آخر الأيام</h2><table class="dys"><tr><th>اليوم</th><th>دقائق</th><th>أسئلة</th><th>صحيح</th><th>الرحلة</th></tr>${R.w.map(([d, x]) => `<tr><td>${AR(+d.slice(8))}/${AR(+d.slice(5, 7))}</td><td>${AR(x.m)}</td><td>${AR(x.a)}</td><td>${AR(pct([x.ok, x.a]))}٪</td><td>${x.go ? 'أكملها' : '—'}</td></tr>`).join('')}</table></section>` : ''}
 <section><h2>كيف يعمل البرنامج؟</h2><p>«رحلة اليوم» تكفي كل يوم: مراجعة، ثم درس، ثم ثلاثة أفعال يحوّلها بنفسه، ثم لعبة. نحو ربع ساعة. الفعل الذي يخطئ فيه يعود بعد يوم، ثم بعد ٣ و٧ و١٤ و٣٠ يومًا. والدروس كلها مفتوحة، فاختاروا ما يوافق درس المدرسة.</p></section>
-<section><h2>الإعدادات</h2>${sw('vo', 'صوت الشرح', VO.idx && VO.idx.packs.core ? 'يقول الأفعال والقواعد' : 'لم يُسجَّل بعد، والشرح مكتوب')}${sw('sfx', 'المؤثرات', 'أصوات قصيرة، بلا موسيقى')}${sw('tash', 'التشكيل في الشرح', 'الأفعال مشكولة دائمًا')}${sw('big', 'خط أكبر', 'لكل الشاشات')}</section>
+<section><h2>الإعدادات</h2>${sw('vo', 'صوت الشرح', !VO.idx || !Object.keys(VO.idx.c).length ? 'لم يُسجَّل بعد، والشرح مكتوب' : VO.idx.packs.core ? 'حامد يقول الأفعال والقواعد' : 'حامد يقول الأفعال، والشرح مكتوب')}${sw('sfx', 'المؤثرات', 'أصوات قصيرة، بلا موسيقى')}${sw('tash', 'التشكيل في الشرح', 'الأفعال مشكولة دائمًا')}${sw('big', 'خط أكبر', 'لكل الشاشات')}</section>
 <section><h2>التقرير والنقل</h2><div class="bts"><button class="bt w" data-k="copy">${ico('copy')}<span>انسخ التقرير</span></button><button class="bt w" data-k="code">${ico('copy')}<span>انسخ رمز النقل</span></button><button class="bt w" data-k="paste">${ico('again')}<span>عندي رمز نقل</span></button></div><p class="mut">رمز النقل يحمل تقدّم الطفل إلى جهاز آخر. لا يُرسل شيء إلى أي مكان.</p><button class="lnk" data-k="wipe">امسح التقدّم وابدأ من جديد</button></section></div>`;
   const put = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m, 'check'); } catch (e) { dlg(`<h2>انسخ النص</h2><textarea class="ta" readonly>${esc(t)}</textarea><div class="bts"><button class="bt g" data-x>إغلاق</button></div>`); } };
   root.onclick = async e => { const k = (e.target.closest('[data-k]') || { dataset: {} }).dataset.k; if (!k) return; SFX.tap(); if (k === 'copy') put(txt(), 'نُسخ التقرير'); else if (k === 'code') put(SV.code(), 'نُسخ الرمز'); else if (k === 'paste') { const d = dlg('<h2>ألصق رمز النقل</h2><textarea class="ta" aria-label="الرمز"></textarea><p class="rw"></p><div class="bts"><button class="bt g" data-y>انقل</button><button class="bt w" data-x>إلغاء</button></div>'); $('[data-y]', d).onclick = () => { const x = SV.read($('textarea', d).value); if (!x) { $('.rw', d).textContent = 'هذا الرمز غير كامل.'; return; } ST = x; SV.save(); d.shut(); toast('نُقل التقدّم', 'check'); go('par', null, { swap: 1 }); }; } else if (k === 'wipe' && await ask('مسح كل التقدّم؟', 'لا يمكن الرجوع عن هذا.', 'امسح', 'لا')) { ST = FRESH(); SV.save(); go('home'); } };

@@ -17,7 +17,10 @@ class Run {
   paint() { this.n.classList.remove('end'); const i = this.i, s = this.S[i - 1], done = i === this.S.length, end = !s || done || this.S[i].from !== s.from, t = !s ? this.from : end ? s.to : s.from; this.stage.tense(t); this.n.querySelector('.stg').dataset.t = t; this.stage.hue(s ? s.to : this.from, end); this.stage.word.draw(this.st[i]); if (s && !end) this.stage.word.tint(s.ids); this.dots(); }
   dots() { $$('.dots i', this.n).forEach((d, j) => { d.className = j < this.i ? 'on' : j === this.i ? 'at' : ''; if (j < this.i) d.dataset.t = this.S[j].to; }); }
   say(html, cls = '') { this.card.className = 'rcard ' + cls; this.card.innerHTML = html; }
-  line(s, x = '') { const [i, n] = OPI[s.op]; return `<span class="op" data-t="${s.to}">${ico(i)}<b>${n}</b></span><p class="rl">${tk(SAY[s.say])}</p>${x}`; }
+  /* «نزيد حرف الياء» فوق سبب الخطوة؛ ويقولها حامد */
+  act(s) { return move(s, this.st[this.S.indexOf(s)]); }
+  line(s) { const [i, n] = OPI[s.op], m = this.act(s); return `<span class="op" data-t="${s.to}">${ico(i)}<b>${m ? tk(m).replace('.', '') : n}</b></span><p class="rl">${tk(SAY[s.say])}</p>`; }
+  tellStep(s, read) { return tell(SAY[s.say], { pre: this.act(s), tag: $('.op', this.card), on: $('.rl', this.card), read }); }
   btns(html) { this.ctl.innerHTML = html; }
   intro(t) {
     this.say(`<p class="rl">${wd(this.v[this.from])} فعل ${TN[this.from]}. نريد <b data-t="${this.to}" class="tc">${TNA[this.to]}</b>.</p>`, 'in');
@@ -38,12 +41,12 @@ class Run {
     await this.apply(); if (!this.live()) return; this.busy = 0; const k = this.i, last = k === this.S.length;
     this.btns(`<button class="bt w" data-k="prev" aria-label="الخطوة السابقة">${ico('back')}</button><button class="bt g big" data-k="next"><span>${last ? 'النتيجة' : 'التالي'}</span>${ico('next')}</button>`);
     $('[data-k=prev]', this.ctl).onclick = () => { SFX.tap(); this.prev(); }; $('[data-k=next]', this.ctl).onclick = () => { SFX.tap(); this.next(); };
-    const r = await tell(SAY[s.say]); if (this.live() && this.i === k && r !== 'stop') { const b = $('[data-k=next]', this.ctl); if (b) b.classList.add('puls'); }
+    const r = await this.tellStep(s); if (this.live() && this.i === k && r !== 'stop') { const b = $('[data-k=next]', this.ctl); if (b) b.classList.add('puls'); }
   }
   prev() { if (this.busy) return; VO.stop(); this.i = Math.max(0, this.i - 1); this.paint(); if (!this.i) return this.intro('شاهد كيف'); this.say(this.line(this.S[this.i - 1])); }
   /* ---------- حوّل أنت ---------- */
   async askNext() {
-    if (!this.live()) return; if (this.i >= this.S.length) return this.finish(); const s = this.S[this.i], a = s.ask; if (!a) { this.busy = 1; this.say(this.line(s)); this.btns(''); await Promise.all([this.apply(), tell(SAY[s.say], { read: 1 })]); this.busy = 0; if (this.live()) this.askNext(); return; }
+    if (!this.live()) return; if (this.i >= this.S.length) return this.finish(); const s = this.S[this.i], a = s.ask; if (!a) { this.busy = 1; this.say(this.line(s)); this.btns(''); await Promise.all([this.apply(), this.tellStep(s, 1)]); this.busy = 0; if (this.live()) this.askNext(); return; }
     const w = this.stage.word; w.clear(); this.miss = 0; this.say(`<p class="rl q">${PROMPT(s)}</p>`, 'ask'); this.want = a;
     if (a.k === 'del') { this.btns(''); w.g.classList.add('can'); return; }
     if (a.id) w.tint([a.id]); else if (a.k === 'yes') w.tint(s.ids);
@@ -56,10 +59,10 @@ class Run {
     if (this.busy || !this.want) return; const s = this.S[this.i], w = this.stage.word;
     if (!ok) {
       SFX.no(); this.miss++; this.bad++; const y = WHYOF[s.say], line = y && !/^keep|^drop$|^hol$/.test(y) ? WHY[y] : SAY[s.say]; if (!this.why) this.why = y || ''; if (b) { b.disabled = true; b.classList.add('no'); } else { const N = w.N.get(id); if (N) { N.g.classList.add('bad'); setTimeout(() => N.g.classList.remove('bad'), 900); } }
-      this.say(`<p class="rl q">${PROMPT(s)}</p><p class="rw">${tk(line)}</p>`, 'ask bad'); w.shake(); this.stage.cls('no', 600); if (this.o.miss) this.o.miss(s); tell(line);
+      this.say(`<p class="rl q">${PROMPT(s)}</p><p class="rw">${tk(line)}</p>`, 'ask bad'); w.shake(); this.stage.cls('no', 600); if (this.o.miss) this.o.miss(s); tell(line, { on: $('.rw', this.card) });
       if (this.miss > 1) { if (s.ask.k === 'del') w.tint([s.ask.id]); else $$('.op1', this.ctl).forEach((x, j) => { if (this.optOk(s, j)) x.classList.add('hint'); }); } return;
     }
-    this.busy = 1; this.want = null; SFX.ok(); w.g.classList.remove('can'); if (b) { b.classList.add('ok'); $$('.op1', this.ctl).forEach(x => { x.disabled = true; }); } await wait(140); this.say(this.line(s), 'yes'); await Promise.all([this.apply(), tell(SAY[s.say], { read: 1 })]); if (!this.live()) return; this.busy = 0; this.askNext();
+    this.busy = 1; this.want = null; SFX.ok(); w.g.classList.remove('can'); if (b) { b.classList.add('ok'); $$('.op1', this.ctl).forEach(x => { x.disabled = true; }); } await wait(140); this.say(this.line(s), 'yes'); await Promise.all([this.apply(), this.tellStep(s, 1)]); if (!this.live()) return; this.busy = 0; this.askNext();
   }
   optOk(s, j) { const a = s.ask; return a.k === 'har' ? [FT, DM, KS, SK][j] === a.ok : a.k === 'yes' ? [1, 0][j] === a.ok : a.opts[j] === a.ok; }
   finish() {

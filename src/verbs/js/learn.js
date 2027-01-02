@@ -54,7 +54,7 @@ const nextL = () => LES.find(l => !ST.L[l.id]) || null;
 
 /* ---------- صور الشرح ---------- */
 /* الاسم المنوّن يُكتب نصًا: قطع الحروف المتحركة للأفعال وحدها */
-const card = ([w, t, on, hr]) => `<div class="lc" data-t="${t}">${t === 'n' ? wd(w) : wsvg(w, { on, hr })}</div>`;
+const card = ([w, t, on, hr]) => `<button class="lc" data-t="${t}" data-a="hear:${esc(w)}" data-q="1" aria-label="${esc(w)}">${t === 'n' ? wd(w) : wsvg(w, { on, hr })}${spk(w)}</button>`;
 const VIS = o => o.w ? `<div class="lcs">${o.w.map(card).join('')}</div>` : o.tr ? trio(VB[o.tr], o.hi) : o.s ? `<div class="sens">${o.s.map(([p, t]) => `<p class="sen" data-t="${t}">${sent(VB[p], t)}</p>`).join('')}</div>`
   : o.n ? `<div class="cnt">${cut(o.n).flatMap(l => l.s ? [{ ...l, s: 0, m: SK }, { ...l, s: 0 }] : [l]).map((l, i) => `<div class="cl"><b class="nsk">${glue([l])}</b><i>${AR(i + 1)}</i></div>`).join('')}</div>`
     : o.pr ? `<div class="prs">${o.pr.map(([p, d, on, hr]) => `<div class="pr">${card([VB[p][d[0]], d[0]])}${ico('next')}${card([VB[p][d[1]], d[1], on, hr])}</div>`).join('')}</div>`
@@ -71,7 +71,7 @@ const SORT = (host, kind, n, done, score) => {
   const S = SORTS[kind], node = el(`<section class="srt"><p class="qp">${S.p}</p><div class="sw"></div><p class="rw" aria-live="polite"></p><div class="bks">${S.b.map((b, i) => `<button class="bk" data-t="${b.t}" data-i="${i}"><span>${b.h}</span><i>٠</i></button>`).join('')}</div></section>`); host.append(node); let i = 0, cur = null, busy = false, miss = 0; const W = $('.sw', node), F = $('.rw', node), N = S.b.map(() => 0);
   const next = () => { if (!node.isConnected) return; if (i >= n) return done(); i++; miss = 0; let c = S.mk(), g = 0; while (cur && c.k === cur.k && Math.random() < .45 && g++ < 6) c = S.mk(); cur = c; W.innerHTML = `<div class="fw" data-t="${c.dir ? 'm' : 'n'}">${c.w}</div>`; F.textContent = ''; busy = false; };
   $$('.bk', node).forEach((b, j) => { b.onclick = async () => {
-    if (busy) return; const ok = S.b[j].k === cur.k; if (!ok) { SFX.no(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); const L = whyLine(cur.why); F.textContent = tk(L); if (!miss) { score(false, cur); note(cur.v, cur.dir, false, cur.why); } miss++; tell(L); return; }
+    if (busy) return; const ok = S.b[j].k === cur.k; if (!ok) { SFX.no(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); const L = whyLine(cur.why); F.textContent = tk(L); if (!miss) { score(false, cur); note(cur.v, cur.dir, false, cur.why); } miss++; tell(L, { on: F }); return; }
     busy = true; SFX.pop(); if (!miss) { score(true, cur); note(cur.v, cur.dir, true); } N[j]++; $('i', b).textContent = AR(N[j]); b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); F.textContent = ''; const f = $('.fw', W), c = cur; if (c.full) { f.innerHTML = wd(c.full); f.classList.add('tc'); f.dataset.t = 'm'; const r = await tell(c.full); await wait(r === 'end' ? 120 : 560); }
     const a = f.getBoundingClientRect(), z = b.getBoundingClientRect(); await tween(260, t => { f.style.transform = `translate(${(z.left + z.width / 2 - a.left - a.width / 2) * t}px,${(z.top + 20 - a.top - a.height / 2) * t}px) scale(${1 - t * .7})`; f.style.opacity = 1 - t * t; }, 'io'); next(); }; });
   next(); node.cheat = () => S.b.findIndex(b => b.k === cur.k); return node;
@@ -88,7 +88,7 @@ const PLAY = (root, items, o) => {
     if (PL !== P || !root.isConnected) return; ALIVE.forEach(s => s.end()); ALIVE = []; VO.stop(); body.replaceChildren(); P.t = performance.now(); $('.bar i', root).style.width = P.i / P.items.length * 100 + '%'; const x = P.items[P.i]; scrollTo(0, 0); if (!x) { PL = null; return o.end(P); } const next = () => { P.i++; show(); }, early = () => performance.now() - P.t < 380 * SPEED;
     if (x[0] === 'say') {
       const n = el(`<section class="say"><div class="perch"></div><div class="vis">${VIS(x[2])}</div><div class="rcard"><p class="rl">${tk(x[1])}</p>${ear(x[1])}</div><button class="bt g big" data-n><span>التالي</span>${ico('next')}</button></section>`); body.append(n); const t = x[2].w ? x[2].w[0][1] : x[2].pr ? x[2].pr[0][1][1] : x[2].t || (x[2].s ? x[2].s[0][1] : 'n'), S = stageIn($('.perch', n), { solo: 1, t }); S.cls('hop', 700); if (x[2].tr || (x[2].s && x[2].s.length > 1)) { const L = x[2].tr ? ['p', 'm', 'a'] : x[2].s.map(z => z[1]); let k = 0; const f = () => { if (!n.isConnected) return; S.tense(L[k++ % L.length]); setTimeout(f, 1300); }; f(); }
-      const b = $('[data-n]', n); b.onclick = () => { if (early()) return; SFX.tap(); next(); }; tell(x[1]).then(r => { if (r !== 'stop') b.classList.add('puls'); });
+      const b = $('[data-n]', n); b.onclick = () => { if (early()) return; SFX.tap(); next(); }; tell(x[1], { on: $('.rl', n) }).then(r => { if (r !== 'stop') b.classList.add('puls'); });
     } else if (x[0] === 'run') {
       const v = pickV(x[3]), r = new Run(body, v, x[2][0], x[2][1], { mode: x[1], done: R => { if (x[1] === 'do') mark(R.bad ? (R.bad < 3 ? .5 : 0) : 1); R.btns(`<button class="bt g big puls" data-n><span>التالي</span>${ico('next')}</button>`); $('[data-n]', R.ctl).onclick = () => { SFX.tap(); next(); }; tell(v[x[2][1]]); } }); P.run = r;
     } else if (x[0] === 'q') { const q = x[3] || ASK[x[1]](x[2]); P.q = q; QZ(body, q, ok => { if (!x[4]) { mark(ok ? 1 : 0); if (!ok && P.again < 4) { P.again++; P.items.push(['q', x[1], x[2], ASK[x[1]]({ ...x[2], v: q.v, t: q.fill || x[2].t, d: q.dir || x[2].d }), 1]); } } next(); }); if (x[4]) $('.qp', body).insertAdjacentHTML('beforebegin', '<span class="re">مرة أخرى</span>'); }
@@ -103,7 +103,7 @@ SCR.lesson = (root, id) => {
 /* آخر الدرس: النجوم، و«تذكّر»، والدرس التالي */
 const endScreen = (root, o) => {
   root.innerHTML = `<section class="fin"><div class="perch"></div><div class="fh"><h1>${o.t}</h1>${o.sub ? `<p class="mut">${o.sub}</p>` : ''}</div><div class="big3">${starRow(o.st)}</div>${o.line ? `<div class="rcard tdk"><small>تذكّر</small><p class="rl">${tk(o.line)}</p>${ear(o.line)}</div>` : ''}<div class="bts">${o.next ? `<button class="bt g big" data-a="swap:lesson:${o.next.id}">${ico('leaf')}<span>${o.next.t}</span></button>` : ''}${o.more || ''}<button class="bt w" data-a="back">${ico('home')}<span>رجوع</span></button></div></section>`;
-  const S = stageIn($('.perch', root), { solo: 1, t: 'n' }); S.cls('hop', 700); let k = 0; const f = () => { if (!S.dead && root.isConnected) { S.tense('pman'[k++ % 4]); setTimeout(f, 900); } }; f(); SFX.big(); FX.rain(o.st * 40); if (o.line) setTimeout(() => { if (!S.dead) tell(o.line); }, 700 * SPEED);
+  const S = stageIn($('.perch', root), { solo: 1, t: 'n' }); S.cls('hop', 700); let k = 0; const f = () => { if (!S.dead && root.isConnected) { S.tense('pman'[k++ % 4]); setTimeout(f, 900); } }; f(); SFX.big(); FX.rain(o.st * 40); if (o.line) setTimeout(() => { if (!S.dead) tell(o.line, { on: $('.tdk .rl', root) }); }, 700 * SPEED);
 };
 ACT.swap = a => { const [n, ...r] = a.split(':'); go(n, r.join(':'), { swap: 1 }); };
 /* ---------- شجرة الأفعال ---------- */

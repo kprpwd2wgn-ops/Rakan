@@ -60,7 +60,25 @@ const ear = (t, c = '') => `<button class="ear ${c}" data-a="hear:${esc(t)}" dat
 const spk = t => `<i class="spk" data-w="${esc(t)}"${VO.has(t) ? '' : ' hidden'}>${ico('say')}</i>`;
 ACT.hear = (t, b) => { b.classList.add('on'); VO.say(t).then(() => b.classList.remove('on')); };
 VO.ready(() => $$('.ear[hidden],.spk[hidden]').forEach(b => { if (VO.has(b.dataset.w || b.dataset.a.slice(5))) b.hidden = false; }));
-/* يقول السطر إن كان مسجّلًا، وإلا انتظر وقت قراءته */
-const tell = async (t, o = {}) => { const r = await VO.say(t); if (r === 'none' && o.read) await wait(clamp(bare(t).length * 55, 900, 3600)); return r; };
+/* سطر شرح لا تسجيل له: يمشي الضوء على كلماته بسرعة القراءة، والفعل الذي فيه مثالًا يُسمع حين يصل إليه. يرجع stop إذا تغيّر ما على الشاشة */
+const PLAIN = ['يَبْدَأُ', 'بَدَأَ', 'يَعُودُ', 'يَبْقَى']; /* كلمات من كلام الشرح نفسه، لا أمثلة */
+let STEP = 0;
+const walk = async (n, text) => {
+  const me = ++STEP, T = text.split(' '), here = () => me === STEP && n.isConnected && !document.hidden; n.innerHTML = T.map(x => `<span>${esc(tk(x))}</span>`).join(' '); const S = [...n.children]; n.classList.add('wlk'); await wait(260);
+  for (let i = 0; i < T.length && here(); i++) {
+    S.forEach((s, j) => s.classList.toggle('on', j === i)); const w = T[i].replace(/[.،؟!:؛«»]/g, ''), eg = !PLAIN.includes(w);
+    const C = eg ? $$('.lc,.tf', n.closest('.scr') || n).filter(x => x.dataset.a === 'hear:' + w) : []; C.forEach(x => x.classList.add('lit')); /* بطاقة المثال تضيء مع كلمته */
+    const r = eg && VO.has(w) && ST.set.vo ? await VO.say(w) : ''; if (r !== 'stop') await wait(r === 'end' ? 160 : 190 + bare(w).length * 62 + (/[.؟!]$/.test(T[i]) ? 300 : /[،:؛]$/.test(T[i]) ? 180 : 0));
+    C.forEach(x => x.classList.remove('lit')); if (r === 'stop') break;
+  }
+  const ok = here(); if (me === STEP) { n.classList.remove('wlk'); S.forEach(s => s.classList.remove('on')); } return ok ? 'end' : 'stop';
+};
+/* يقول السطر إن كان مسجّلًا؛ وإلا قال جملته القصيرة (pre، وعنصرها tag) ثم مشى عليه الضوء (on: عنصره على الشاشة)، أو انتظر وقت قراءته (read) */
+const tell = async (t, o = {}) => {
+  const me = ++STEP, r = await VO.say(t); if (r !== 'none') return r;
+  const pre = async () => { if (!o.pre || !VO.has(o.pre)) return r; o.tag.classList.add('lit'); const q = await VO.say(o.pre); o.tag.classList.remove('lit'); return q; };
+  if (o.read) return (await Promise.all([pre(), wait(clamp(bare(t).length * 55, 900, 3600))]))[0];
+  const q = await pre(); return q === 'stop' || me !== STEP ? 'stop' : o.on && !calm() ? walk(o.on, t) : q;
+};
 /* الجملة وفيها الفعل ملوّن بلون زمنه */
 const sent = (v, t, o = {}) => { const s = v['s' + t], w = bare(v[t]), T = s.split(' '), nz = x => bare(x).replace(/[.،!؟]/g, ''), i = T.findIndex(x => nz(x) === w); return T.map((x, j) => j === i ? (o.gap ? `<span class="gap" data-t="${t}">${o.gap === 1 ? '<i></i>' : o.gap}</span>${/[.،!؟]$/.test(x) ? x.slice(-1) : ''}` : `<b class="vb" data-t="${t}">${tk(x)}</b>`) : tk(x)).join(' '); };

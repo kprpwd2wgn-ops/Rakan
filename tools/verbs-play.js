@@ -1,11 +1,12 @@
 // يجرّب «فعلول يحوّل الأفعال» كله في متصفح: كل درس، وكل لعبة، وآلة التحويل بكل أفعال البنك، والاختبار، والدفتر، وأيامًا من «رحلة اليوم».
 // يجيب صوابًا ويخطئ أحيانًا، ويفحص في كل خطوة: لا خطأ في الصفحة، ولا كلام مقطوع أو خارج الشاشة، ولا زر أصغر من الإصبع أو تحت شيء يغطيه.
-// الاستعمال: node tools/verbs-play.js [الأجزاء: lessons games mach fit days exam book screens home touch voice] [--shots مجلد] [--only كلمة]
+// الاستعمال: node tools/verbs-play.js [الأجزاء: lessons games mach fit days exam book screens home touch light voice] [--shots مجلد] [--only كلمة]
 //   بلا أجزاء: كلها، معًا. الوقت نحو دقيقة ونصف. اسم جزء وحده للتجربة السريعة بعد تغيير صغير.
+//   light يمرّ على كل سطر شرح لا تسجيل له: هل يمشي الضوء على كلماته كلها، وهل تُسمع أمثلته، وهل يقف حين يضغط الطفل «التالي».
 //   voice يجرّب الصوت بمقاطع وهمية لكل سطر في verbs-lines.json، ويقول أيّ سطر يُقال في البرنامج وليس في القائمة.
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), A = process.argv.slice(2), opt = k => { const i = A.indexOf('--' + k); return i < 0 ? '' : A.splice(i, 2)[1]; };
-const SHOTS = opt('shots'), ONLY = opt('only'), ALL = ['lessons', 'games', 'mach', 'fit', 'days', 'exam', 'book', 'screens', 'home', 'touch', 'voice'], PARTS = A.length ? A : ALL;
+const SHOTS = opt('shots'), ONLY = opt('only'), ALL = ['lessons', 'games', 'mach', 'fit', 'days', 'exam', 'book', 'screens', 'home', 'touch', 'light', 'voice'], PARTS = A.length ? A : ALL;
 const PHONE = [390, 740], SMALL = [360, 640], WIDE = [1080, 704], TALL = [820, 1106], LOW = [844, 390];
 const bad = [], note = (w, m) => { const s = `${w}: ${m}`; if (!bad.includes(s)) { bad.push(s); if (bad.length < 60) console.log('✗ ' + s); } }; let done = 0, base;
 const TYPE = { html: 'text/html; charset=utf-8', json: 'application/json', mp3: 'audio/mpeg', png: 'image/png' };
@@ -209,6 +210,39 @@ const RUN = {
       }, k); await shut(p);
     }));
   },
+  async light() {
+    const p = await open(PHONE, { speed: .02 }); await p.mouse.click(5, 5);
+    await p.evaluate(async () => {
+      for (let i = 0; i < 150 && !VO.idx; i++) await PLAYER.w(20);
+      if (!VO.idx) return PLAYER.bad('لم تُحمّل الأصوات');
+      VO.clip = () => Promise.resolve(VO.ctx.createBuffer(1, 64, 8000)); /* مقاطع قصيرة حتى لا تطول التجربة */
+      const says = LES.flatMap(l => [l.r, ...l.s.filter(x => x[0] === 'say').map(x => x[1])]), all = [...Object.values(SAY), ...Object.values(WHY), ...Object.values(QSAY), ...says];
+      const L = [...new Set(all.filter(x => typeof x === 'string' && x))].filter(t => !VO.has(t)), n = el('<p class="rl"></p>'); let ex = 0; document.body.append(n);
+      for (const t of L) {
+        PLAYER.acts++; PLAYER.where = 'ضوء «' + t + '»'; n.textContent = tk(t); VO.log.length = 0; const lit = [], T = t.split(' ');
+        const see = new MutationObserver(() => { const i = [...n.children].findIndex(s => s.classList.contains('on')); if (i >= 0 && lit[lit.length - 1] !== i) lit.push(i); });
+        see.observe(n, { subtree: true, attributes: true }); const r = await tell(t, { on: n }); await PLAYER.w(2); see.disconnect();
+        const want = T.map(w => w.replace(/[.،؟!:؛«»]/g, '')).filter(w => VO.has(w) && !PLAIN.includes(w)).map(w => VO.key(w)); ex += want.length;
+        if (r !== 'end') PLAYER.bad('انتهى بـ ' + r);
+        if (lit.join() !== T.map((_, i) => i).join()) PLAYER.bad('الضوء مشى على ' + lit.join());
+        if (n.textContent !== tk(t)) PLAYER.bad('تغيّر النص إلى ' + n.textContent);
+        if (n.querySelector('.on') || n.classList.contains('wlk')) PLAYER.bad('بقي الضوء بعد آخر كلمة');
+        if (VO.log.join() !== want.join()) PLAYER.bad(`قال ${VO.log.length} من ${want.length} أمثلة`);
+      }
+      if (L.length && !ex) PLAYER.bad('لم يُسمع أي مثال');
+      n.remove();
+      /* «شاهد»: يضغط الطفل «التالي» قبل أن يصل الضوء إلى آخر السطر */
+      PLAYER.where = 'ضوء والطفل يضغط'; SPEED = .3; go('mach'); await PLAYER.w(60); const on = () => $$('.wlk').length; let seen = 0;
+      for (let i = 0; i < 40; i++) {
+        const b = $('.rctl [data-k=go]') || $('.rctl [data-k=next]'); if (!b) break; b.click(); PLAYER.acts++;
+        for (let j = 0; j < 90 && !$('.rctl [data-k=next]') && !$('.rctl [data-k=flip]'); j++) await PLAYER.w(20);
+        await PLAYER.w(150); if (on() > 1) PLAYER.bad('ضوءان معًا'); seen += on(); if ($('.rctl [data-k=flip]')) break;
+      }
+      if (!seen) PLAYER.bad('لم يمشِ الضوء في «شاهد»');
+      await PLAYER.w(300); if (on()) PLAYER.bad('بقي الضوء بعد النتيجة');
+    });
+    await shut(p);
+  },
   /* الصوت بمقاطع وهمية: كل سطر يُقال موجود في القائمة، والدرس يمشي مع الصوت */
   async voice() {
     const F = path.join(ROOT, 'verbs-lines.json'); if (!fs.existsSync(F)) return console.log('voice: لا قائمة أسطر بعد (node tools/verbs-lines.js)'); const LINES = JSON.parse(fs.readFileSync(F, 'utf8')).lines.map(l => l.text);
@@ -232,6 +266,6 @@ const RUN = {
   await new Promise(r => server.listen(0, r)); base = `http://localhost:${server.address().port}`; browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); const t0 = Date.now(), T = [];
   const go1 = async k => { const t = Date.now(); try { await RUN[k](); } catch (e) { note(k, 'توقفت التجربة: ' + e.message.split('\n')[0]); } T.push(`${k} ${((Date.now() - t) / 1000).toFixed(0)}ث`); };
   /* مجموعتان، حتى لا يزدحم الجهاز */
-  const G = [['lessons', 'games', 'exam', 'book', 'home'], ['mach', 'fit', 'days', 'screens', 'touch', 'voice']].map(g => g.filter(k => PARTS.includes(k))); for (const g of G) await Promise.all(g.map(go1));
+  const G = [['lessons', 'games', 'exam', 'book', 'home'], ['mach', 'fit', 'days', 'screens', 'touch', 'light', 'voice']].map(g => g.filter(k => PARTS.includes(k))); for (const g of G) await Promise.all(g.map(go1));
   await browser.close(); server.close(); console.log(`${bad.length ? '✗ ' + bad.length + ' ملاحظة' : '✓ لا أخطاء'} | ${done} ضغطة | ${((Date.now() - t0) / 1000).toFixed(0)} ثانية (${T.join('، ')})`); process.exit(bad.length ? 1 : 0);
 })();

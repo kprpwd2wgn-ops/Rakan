@@ -1,4 +1,12 @@
 {"voice":"ar-SA-HamedNeural","lines":[
+{"id":"hnkgv85","text":"نَزِيدُ حَرْفَ الْيَاءِ.","pack":"core","kind":"x"},
+{"id":"h3ubt4s","text":"نَحْذِفُ حَرْفَ الْيَاءِ.","pack":"core","kind":"x"},
+{"id":"hhzv12r","text":"نَزِيدُ حَرْفَ الْأَلِفِ.","pack":"core","kind":"x"},
+{"id":"h4ia5hc","text":"نَحْذِفُ حَرْفَ الْأَلِفِ.","pack":"core","kind":"x"},
+{"id":"h6poh80","text":"نَزِيدُ حَرْفَ الْوَاوِ.","pack":"core","kind":"x"},
+{"id":"hqmmjcd","text":"نَحْذِفُ حَرْفَ الْوَاوِ.","pack":"core","kind":"x"},
+{"id":"hi4tvi6","text":"نَزِيدُ حَرْفَ الْهَمْزَةِ.","pack":"core","kind":"x"},
+{"id":"h1v2t55","text":"نَحْذِفُ حَرْفَ الْهَمْزَةِ.","pack":"core","kind":"x"},
 {"id":"h1ewv2mq","text":"نَحْذِفُ الْهَمْزَةَ مِنْ أَوَّلِ الْمَاضِي.","pack":"core","kind":"x"},
 {"id":"h138msh5","text":"نَحْذِفُ الْأَلِفَ مِنْ أَوَّلِ الْمَاضِي.","pack":"core","kind":"x"},
 {"id":"h1o8ktop","text":"الْوَاوُ فِي أَوَّلِ الْمَاضِي تَسْقُطُ فِي الْمُضَارِعِ.","pack":"core","kind":"x"},

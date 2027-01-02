@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
   const L = await p.evaluate(() => {
     const out = new Map(), add = (text, pack, kind) => { if (!text || out.has(text)) return; out.set(text, { id: VO.key(text), text, pack, kind }); };
     /* الشرح أولًا: خطوات التحويل، وأسباب الأخطاء، ثم الدروس، ثم أوامر فعلول، ثم الأفعال وجملها (كل ٢٤ فعلًا في حزمة، بترتيب الدفتر: نوعًا بعد نوع) */
-    for (const k in SAY) add(SAY[k], 'core', 'x'); for (const k in WHY) add(WHY[k], 'core', 'x'); for (const k in QSAY) add(QSAY[k], 'core', 'x');
+    MOVES.forEach(t => add(t, 'core', 'x')); for (const k in SAY) add(SAY[k], 'core', 'x'); for (const k in WHY) add(WHY[k], 'core', 'x'); for (const k in QSAY) add(QSAY[k], 'core', 'x');
     for (const l of LES) { for (const s of l.s) if (s[0] === 'say') add(s[1], 'les', 'x'); add(l.r, 'les', 'x'); }
     NOUN.forEach(w => add(w, 'les', 'n')); for (const k in ACTS) for (const t of 'pma') add(actSay(k, t), 'act', 's');
     BANK.forEach((v, i) => { const n = 1 + (i / 24 | 0); for (const t of 'pma') add(v[t], 'w' + n, 'w'); for (const t of 'pma') add(v['s' + t], 's' + n, 's'); });

@@ -47,7 +47,7 @@ const QZ = (host, q, done, o = {}) => {
     const g = $('.gap', n); if (g) g.innerHTML = `<b class="vb">${tk(q.fillw || (q.fill ? tokOf(q.v, q.fill) : ''))}</b>`; if (q.end) { const h = $('.qbig .hu', n); if (h) h.outerHTML = wd(q.end, 'hu" data-t="' + (q.dir ? q.dir[1] : 'm')); }
     const line = ok ? '' : whyLine(x.why); n.classList.add(ok ? 'good' : 'bad'); F.innerHTML = `${line ? `<p class="rw">${tk(line)}</p>` : ok ? '' : ''}<button class="bt g big" data-n><span>التالي</span>${ico('next')}</button>`; if (!o.quiet) note(q.v, q.dir, ok, x.why);
     const nx = $('[data-n]', F); let went = false; const on = () => { if (went) return; went = true; VO.stop(); done(ok, q); }; nx.onclick = () => { SFX.tap(); on(); }; nx.focus({ preventScroll: true });
-    const s = ok ? q.o[good].say || q.end : line; tell(s || '').then(r => { if (ok && !went && n.isConnected && r !== 'stop') setTimeout(() => { if (n.isConnected) on(); }, 900 * SPEED); }); F.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const s = ok ? q.o[good].say || q.end : line; tell(s || '', { on: ok ? null : $('.rw', F) }).then(r => { if (ok && !went && n.isConnected && r !== 'stop') setTimeout(() => { if (n.isConnected) on(); }, 900 * SPEED); }); F.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
   $$('.qb', n).forEach((b, i) => { b.onclick = () => pick(q.o[i], b); }); return n;
 };

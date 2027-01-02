@@ -236,7 +236,7 @@ def hamed():
 
 def finish(vh, text, cut, dest):
     """قصاصة wav تصير مقطعًا: بلا بقايا مما حولها، وبالعلوّ نفسه الذي لبقية الأسطر."""
-    x = vh.clean(vh.pcm(str(cut)), full(text)[-1] in 'aiuAIU')
+    x = vh.clean(vh.pcm(str(cut)), ' ' not in text and full(text)[-1] in 'aiuAIU')
     vb.level((vh.np.clip(x, -1, 1) * 32767).astype('<i2').tobytes(), dest, LUFS, 56)
 
 
@@ -249,6 +249,9 @@ def clippings(L):
         path = str(ROOT / e['file'])
         if 'a' in e:
             f = vh.CACHE / 'cuts' / f"{e['name']}.wav"
+            if not f.exists() and 'file2' in e:          # من قطعتين: تأتي من الحزم، أو من verbs-join.py
+                print('لا توجد قصاصة «' + l['text'] + '»: شغّل tools/verbs-join.py')
+                continue
             if not f.exists():
                 vh.make(vh.pcm(path), path, e['a'], e['b'], e['tail'], tuple(e['how']), tuple(e['alone']), e['name'])
             finish(vh, l['text'], f, cutting(l))
